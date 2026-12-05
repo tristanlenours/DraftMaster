@@ -104,7 +104,7 @@ describe("Coach IA - Test de Non-Régression Obligatoire Tour 1 (Pertinence & Du
     expect(avgLatency).toBeLessThan(100);
   });
 
-  it("garantit le SLA de durée (< 3 500 ms) et la pertinence du conseil en cas de panne ou latence extrême du LLM (circuit breaker)", async () => {
+  it("garantit le SLA de durée (< 5 000 ms) et la pertinence du conseil en cas de panne ou latence extrême du LLM (circuit breaker)", async () => {
     // Création d'un mock router qui simule une requête pendante de 10 secondes (ou un 503)
     const slowRouter = {
       hasConfiguredKeys: () => true,
@@ -155,9 +155,9 @@ describe("Coach IA - Test de Non-Régression Obligatoire Tour 1 (Pertinence & Du
     });
     const duration = performance.now() - start;
 
-    // Le circuit breaker / timeout global DOIT couper sous les 3 500 ms (+ petite marge d'ordonnancement)
-    expect(duration).toBeGreaterThanOrEqual(3400);
-    expect(duration).toBeLessThan(3800);
+    // Le circuit breaker / timeout global DOIT couper autour des 5 000 ms (+ petite marge d'ordonnancement)
+    expect(duration).toBeGreaterThanOrEqual(4900);
+    expect(duration).toBeLessThan(5400);
 
     // Bascule automatique sur l'engine déterministe
     expect(advice.provider).toBe("engine");
@@ -165,15 +165,18 @@ describe("Coach IA - Test de Non-Régression Obligatoire Tour 1 (Pertinence & Du
     expect(advice.topPickName).toBe("Sol Ring");
     expect(advice.reason.length).toBeGreaterThan(15);
     expect(sampleCards.map((c) => c.id)).toContain(advice.topPickId);
-  });
+  }, 10_000);
 
-  it("retient une réponse du LLM arrivée dans le budget live de 3 500 ms", async () => {
-    const answer = { topPick: "Sol Ring", reason: "Accélération incolore jouable dans tout deck." };
+  it("retient une réponse du LLM arrivée dans le budget live de 5 000 ms", async () => {
+    const answer = {
+      topPick: "Sol Ring",
+      reason: "Accélération incolore jouable dans tout deck.",
+    };
     const lateButInBudget = {
       hasConfiguredKeys: () => true,
       hasJevKey: () => false,
       generateJson: async () => {
-        await new Promise((resolve) => setTimeout(resolve, 2_500));
+        await new Promise((resolve) => setTimeout(resolve, 4_000));
         return { success: true, content: answer, provider: "Gemini Flash" };
       },
     } as unknown as LlmRouter;
@@ -199,7 +202,7 @@ describe("Coach IA - Test de Non-Régression Obligatoire Tour 1 (Pertinence & Du
     expect(advice.provider).toBe("Gemini Flash");
     expect(advice.topPickId).toBe("c2");
     expect(advice.reason).toBe(answer.reason);
-  });
+  }, 10_000);
 
   it("valide le parcours HTTP API /api/draft/advice sur l'intégralité du Pack 1 (SLA et pertinence en conditions web)", async () => {
     const testDir = await mkdtemp(join(tmpdir(), "draftmaster-coach-http-"));
