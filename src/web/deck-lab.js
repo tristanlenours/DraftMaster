@@ -1,5 +1,6 @@
 import { getCardDisplayName, readCardLanguage } from "./card-language.js";
 import { prepareDeckPhotoRegions } from "./deck-photo-upload.js";
+import {printList} from "./proxy-transfer.js";
 import { formatMtgaDeckText, parseMtgaDeckText } from "./mtga-deck-text.js";
 
 let initialized = false;
@@ -303,7 +304,9 @@ function renderResult(result) {
         setStatus("Copie impossible sur cet appareil.", "error");
       }
     });
-    root.append(copy);
+    const print=node("button","deck-lab-copy","Imprimer le deck proposé");
+    print.type="button";print.onclick=()=>printList(formatMtgaDeckText({cards:build.final,basicLands:build.basicLands}),element("deck-lab-cube").value);
+    root.append(copy,print);
     root.append(
       node("p", "deck-lab-hint", "La disponibilité de chaque carte dans Arena n'est pas vérifiée."),
     );
@@ -450,6 +453,10 @@ export async function initDeckLabView(preferredCubeKey) {
     });
     element("deck-lab-cube").addEventListener("change", invalidateResult);
     element("deck-lab-photo-confirm").addEventListener("change", updatePhotoGate);
+    element("deck-lab-print").onclick=()=>{
+      if(photoReviewRequired&&!element("deck-lab-photo-confirm").checked)return setStatus("Confirmez la liste issue de la photo.","error");
+      try{printList(element("deck-lab-text").value,element("deck-lab-cube").value);}catch(error){setStatus(error.message,"error");}
+    };
     element("deck-lab-rate").addEventListener("click", () => void analyze("rate"));
     element("deck-lab-pimp").addEventListener("click", () => void analyze("pimp"));
     element("deck-lab-photo-trigger").addEventListener("click", () =>

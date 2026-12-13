@@ -3036,6 +3036,9 @@
               <button class="multi-secondary-btn" id="multi-copy-export" type="button">
                 Copier pour MTGA
               </button>
+              <button class="multi-secondary-btn" id="multi-print" type="button">
+                Imprimer le deck
+              </button>
               <button class="multi-secondary-btn" id="multi-download-export" type="button">
                 Télécharger .txt
               </button>
@@ -3101,6 +3104,7 @@
                 📷 Importer une photo
               </button>
               <input id="deck-lab-photo" type="file" accept="image/*" tabindex="-1" />
+              <button type="button" id="deck-lab-print">Imprimer la liste et la réserve</button>
               <button type="button" id="deck-lab-rate">Rate my deck</button>
               <button type="button" id="deck-lab-pimp">Pimp my deck</button>
             </div>
@@ -3398,10 +3402,9 @@
             <span class="proxy-eyebrow">BASE DE SCANS HD • IMPRESSION PROXIES FR</span>
             <h1 class="proxy-studio-title">Studio Scans &amp; Proxies</h1>
             <p class="proxy-studio-subtitle">
-              Chaque carte dispose d'un <strong>scan classique HD</strong> et d'une
-              <strong>illustration originale populaire</strong> (Borderless, Showcase, Secret Lair,
-              Rétro) avec texte en français automatique ou personnalisé, prêts pour planches A4
-              (63×88 mm) ou export PNG.
+              Choisis une suggestion ou cherche une carte.
+              <strong>Accepter et imprimer</strong> remplace une carte du cube partagé et prépare
+              ton panier. Pour un simple essai, utilise <strong>+ Imprimer</strong>.
             </p>
           </div>
           <div class="proxy-studio-header-side">
@@ -3414,6 +3417,93 @@
 
         <div class="proxy-feedback-banner" id="proxy-studio-feedback" hidden role="status"></div>
 
+        <details class="production" id="prepare-night">
+          <summary>Préparer la prochaine soirée</summary>
+          <p id="night-report"></p>
+          <div class="production-row">
+            <button id="night-all" class="proxy-btn-primary">Préparer en français</button>
+            <button id="night-maybe" class="proxy-mini-btn">Ajouter la maybeboard</button>
+            <button id="night-new" class="proxy-mini-btn">Nouvelles entrées non imprimées</button>
+            <button id="night-tokens" class="proxy-mini-btn">Jetons du panier</button>
+            <button id="night-cube-tokens" class="proxy-mini-btn">Jetons du cube</button>
+          </div>
+          <p>
+            Les jetons liés par Scryfall sont ajoutés en un exemplaire par modèle. Vérifiez les
+            quantités avant impression.
+          </p>
+          <textarea
+            class="proxy-input"
+            id="night-owned"
+            aria-label="Cartes possédées"
+            placeholder="Cartes possédées au format MTGA, une par ligne"
+          ></textarea>
+          <div class="production-row">
+            <button id="night-missing" class="proxy-mini-btn">
+              Compléter ma collection pour ce cube
+            </button>
+            <button id="night-confirm" class="proxy-mini-btn">
+              Confirmer les impressions · partager les quantités avec la guilde
+            </button>
+            <button id="night-preview" class="proxy-mini-btn">
+              Personnaliser et exporter le PDF
+            </button>
+          </div>
+          <p id="night-status" role="status"></p>
+        </details>
+        <section class="production" aria-label="Projets partagés">
+          <strong>Projets de la guilde</strong>
+          <div class="production-row">
+            <input
+              id="project-name"
+              placeholder="Nom du projet"
+              aria-label="Nom du projet"
+              maxlength="100"
+            />
+            <button id="project-save" class="proxy-mini-btn">
+              Partager une copie du panier et des images
+            </button>
+            <select id="project-list" aria-label="Projets de la guilde"></select>
+            <button id="project-reload" class="proxy-mini-btn">Actualiser</button>
+            <button id="project-open" class="proxy-mini-btn" disabled>Ouvrir</button>
+          </div>
+          <p id="project-status" role="status">
+            Une copie conserve les visuels, quantités et réglages. Chaque enregistrement crée une
+            version.
+          </p>
+        </section>
+        <details class="production" id="production-tools">
+          <summary>Impression avancée · qualité et profil d’imprimante</summary>
+          <div class="production-row">
+            <button class="proxy-btn-primary" id="print-max">Qualité maximale</button>
+            <button class="proxy-mini-btn" id="print-light">Compenser une impression sombre</button>
+          </div>
+          <p>
+            Les corrections s’appliquent aux planches. Les scans bruts gardent leur définition
+            native. Les grandes séries à 1200 ppp demandent davantage de mémoire.
+          </p>
+          <div id="print-fields"></div>
+          <div class="production-row">
+            <input aria-label="Nom du profil" id="printer-name" value="Maison" maxlength="60" />
+            <button class="proxy-mini-btn" id="print-save-profile">Enregistrer le profil</button>
+            <button class="proxy-mini-btn" id="print-load-profile">Charger le profil</button>
+          </div>
+        </details>
+        <section id="proxy-workshop" aria-label="Liste partagée du cube"></section>
+        <dialog id="workshop-dialog" aria-labelledby="workshop-title">
+          <form method="dialog" class="proxy-fr-form">
+            <h2 id="workshop-title"></h2>
+            <strong id="workshop-subtitle"></strong>
+            <p>Échange immédiat pour toute la guilde. Seul ton panier reçoit le proxy.</p>
+            <label for="workshop-filter">Filtrer les sorties par nom anglais</label>
+            <input id="workshop-filter" class="proxy-input" type="search" />
+            <label for="workshop-out">Carte à sortir · ★ suggestion du coach</label>
+            <select id="workshop-out" class="proxy-select"></select>
+            <p id="workshop-reason"></p>
+            <p id="workshop-message" role="alert"></p>
+            <button type="button" class="proxy-btn-primary" id="workshop-confirm">Confirmer</button>
+            <button class="proxy-mini-btn">Annuler</button>
+          </form>
+        </dialog>
         <!-- Toolbar -->
         <div class="proxy-controls-panel">
           <div class="proxy-controls-row">
@@ -3423,13 +3513,17 @@
             </div>
 
             <div class="proxy-control-group proxy-search-group">
-              <label for="proxy-search-input">Rechercher (FR / VO)</label>
+              <label for="proxy-search-input">Recherche globale (FR / VO)</label>
               <input
                 type="search"
                 id="proxy-search-input"
                 class="proxy-input"
-                placeholder="Foudre, Lightning Bolt, Black Lotus..."
+                placeholder="Pétale de lotus, Lightning Bolt…"
               />
+              <button type="button" class="proxy-mini-btn" id="proxy-lookup">
+                Chercher aussi sur Scryfall
+              </button>
+              <small id="proxy-lookup-status" role="status"></small>
             </div>
 
             <div class="proxy-control-group">
@@ -3458,15 +3552,73 @@
             </div>
           </div>
 
+          <div class="art-toolbar">
+            <button type="button" class="proxy-mini-btn" id="art-mode" aria-pressed="false">
+              Galerie
+            </button>
+            <span id="art-hint">Recherchez une carte pour comparer ses illustrations.</span>
+          </div>
+          <section id="art-gallery" hidden aria-label="Galerie des illustrations">
+            <div class="art-toolbar">
+              <button
+                type="button"
+                class="proxy-mini-btn"
+                id="art-prev"
+                aria-label="Carte précédente"
+              >
+                ←
+              </button>
+              <strong id="art-title"></strong>
+              <button
+                type="button"
+                class="proxy-mini-btn"
+                id="art-next"
+                aria-label="Carte suivante"
+              >
+                →
+              </button>
+              <select id="art-sort" class="proxy-select" aria-label="Classer les illustrations">
+                <option value="popular">Sélection</option>
+                <option value="votes">Votes de la guilde</option>
+                <option value="copies">Les plus imprimées</option>
+                <option value="hearts">Mes favoris</option>
+              </select>
+              <button type="button" class="proxy-mini-btn" id="art-all" aria-pressed="false">
+                Toutes les éditions
+              </button>
+            </div>
+            <div id="art-strip"></div>
+            <div class="art-toolbar">
+              <button type="button" class="proxy-btn-primary" id="art-add">
+                Ajouter au panier
+              </button>
+              <button type="button" class="proxy-mini-btn" id="art-more">Détails et MPC</button>
+              <span id="art-status" role="status"></span>
+            </div>
+          </section>
           <div class="proxy-controls-row proxy-controls-row-secondary">
             <div class="proxy-control-group">
               <span class="proxy-inline-label">Version par défaut</span>
-              <div class="proxy-segmented-control" role="group" aria-label="Version d'illustration par défaut">
-                <button type="button" class="proxy-seg-btn active" id="proxy-global-classic">
+              <div
+                class="proxy-segmented-control"
+                role="group"
+                aria-label="Version d'illustration par défaut"
+              >
+                <button
+                  type="button"
+                  class="proxy-seg-btn active"
+                  id="proxy-global-classic"
+                  aria-pressed="true"
+                >
                   Classique
                 </button>
-                <button type="button" class="proxy-seg-btn" id="proxy-global-original">
-                  Originale populaire ✨
+                <button
+                  type="button"
+                  class="proxy-seg-btn"
+                  id="proxy-global-original"
+                  aria-pressed="false"
+                >
+                  Alternative collector ✨
                 </button>
               </div>
             </div>
@@ -3491,7 +3643,8 @@
             <div class="proxy-control-group">
               <label for="proxy-export-dpi-select">Résolution export</label>
               <select id="proxy-export-dpi-select" class="proxy-select">
-                <option value="2">600 DPI (1490×2080)</option>
+                <option value="4">1200 DPI (2980×4160)</option>
+                <option value="2" selected>600 DPI (1490×2080)</option>
                 <option value="1">300 DPI (745×1040)</option>
               </select>
             </div>
@@ -3559,8 +3712,34 @@
               <span>Papier</span>
               <select id="proxy-opt-page-format" class="proxy-select proxy-select-compact">
                 <option value="a4">A4</option>
+                <option value="a3">A3</option>
+                <option value="a5">A5</option>
+                <option value="photo">10 × 15 cm</option>
+                <option value="custom">Sur mesure</option>
                 <option value="letter">Letter</option>
               </select>
+            </label>
+            <label class="proxy-inline-select">
+              <span id="proxy-paper-dimensions" hidden>
+                <input
+                  id="proxy-paper-width"
+                  type="number"
+                  aria-label="Largeur du papier en mm"
+                  min="80"
+                  max="600"
+                  value="210"
+                />
+                ×
+                <input
+                  id="proxy-paper-height"
+                  type="number"
+                  aria-label="Hauteur du papier en mm"
+                  min="100"
+                  max="900"
+                  value="297"
+                />
+                mm
+              </span>
             </label>
             <label class="proxy-inline-select">
               <span>Fond perdu</span>
@@ -3616,6 +3795,15 @@
       </div>
     </section>
 
+    <dialog id="proxy-proof" aria-label="Contrôle avant impression">
+      <div class="proof-tools">
+        <button type="button" class="proxy-mini-btn" id="proof-toggle">Voir la source</button>
+        <button type="button" class="proxy-mini-btn" id="proof-zoom">Taille réelle</button>
+        <button type="button" class="proxy-btn-primary" id="proof-close">Fermer</button>
+      </div>
+      <p id="proof-info" role="status"></p>
+      <div id="proof-scroll"><img alt="Épreuve du recto" /></div>
+    </dialog>
     <!-- Proxy Print Picker & French Text Editor Modal -->
     <div
       class="proxy-modal-backdrop"
@@ -3640,18 +3828,53 @@
         <div class="proxy-picker-body">
           <div class="proxy-picker-left">
             <div class="proxy-segmented-control proxy-picker-slot-switch">
-              <button type="button" class="proxy-seg-btn active" id="proxy-picker-slot-classic">
+              <button
+                type="button"
+                class="proxy-seg-btn active"
+                id="proxy-picker-slot-classic"
+                aria-pressed="true"
+              >
                 Scan Classique
               </button>
-              <button type="button" class="proxy-seg-btn" id="proxy-picker-slot-original">
+              <button
+                type="button"
+                class="proxy-seg-btn"
+                id="proxy-picker-slot-original"
+                aria-pressed="false"
+              >
                 Illustration Originale ✨
               </button>
             </div>
             <div class="proxy-picker-preview-frame">
               <img id="proxy-picker-preview-img" src="" alt="Aperçu Proxy HD" />
             </div>
+            <select
+              class="proxy-select"
+              id="proxy-card-mode"
+              aria-label="Langue et rendu de cette carte"
+            >
+              <option value="">Suivre le réglage de la planche</option>
+              <option value="hybrid">Français · scan ou traduction</option>
+              <option value="force_fr">Français · texte recomposé</option>
+              <option value="raw">Scan dans sa langue d’origine</option>
+            </select>
             <div class="proxy-picker-preview-meta" id="proxy-picker-preview-meta"></div>
-            <button type="button" class="proxy-btn-primary proxy-btn-full" id="proxy-picker-download-btn">
+            <button type="button" class="proxy-btn-primary" id="proxy-picker-add">
+              Ajouter cette édition au panier
+            </button>
+            <button type="button" class="proxy-mini-btn" id="proxy-inspect">
+              Contrôler et zoomer
+            </button>
+            <div id="proxy-community" aria-live="polite"></div>
+            <button type="button" class="proxy-mini-btn" id="proxy-upscale">
+              Améliorer avec Gemini 4K · payant
+            </button>
+            <small id="proxy-ai-status" role="status"></small>
+            <button
+              type="button"
+              class="proxy-btn-primary proxy-btn-full"
+              id="proxy-picker-download-btn"
+            >
               ⬇️ Télécharger ce PNG HD (745×1040)
             </button>
           </div>
@@ -3667,20 +3890,43 @@
             </div>
 
             <div class="proxy-picker-pane" id="proxy-picker-pane-prints">
+              <input
+                id="proxy-set-search"
+                class="proxy-input"
+                type="search"
+                aria-label="Rechercher une édition"
+                placeholder="Édition, code ou numéro · MPS 15"
+              />
               <div class="proxy-picker-filter-bar">
                 <label for="proxy-picker-filter-select">Filtrer les impressions :</label>
                 <select id="proxy-picker-filter-select" class="proxy-select">
                   <option value="all">Toutes (EN &amp; FR)</option>
-                  <option value="alt">Illustrations spéciales (Borderless, Showcase, Secret Lair...)</option>
+                  <option value="alt">
+                    Illustrations spéciales (Borderless, Showcase, Secret Lair...)
+                  </option>
                   <option value="fr">Impressions françaises officielles</option>
-                  <option value="mpc">MPC Autofill — rendus communautaires HD (jusqu'à 1200 DPI)</option>
+                  <option value="mpc">
+                    MPC Autofill — rendus communautaires HD (jusqu'à 1200 DPI)
+                  </option>
                   <option value="mpc_fr">MPC Autofill — rendus déjà en français</option>
                 </select>
               </div>
+              <button id="print-compare" class="proxy-mini-btn">
+                Comparer la qualité · scans et MPC
+              </button>
+              <div id="quality-list" class="production-row" role="status"></div>
               <div class="proxy-picker-prints-list" id="proxy-picker-prints-list"></div>
             </div>
 
             <div class="proxy-picker-pane" id="proxy-picker-pane-french" hidden>
+              <button type="button" class="proxy-btn-secondary" id="proxy-translate">
+                Traduire la VO avec Gemini
+              </button>
+              <p role="status" id="proxy-translation-status"></p>
+              <details id="proxy-original-text">
+                <summary>Comparer avec le texte Oracle</summary>
+                <p></p>
+              </details>
               <p class="proxy-fr-source-badge" id="proxy-fr-source-badge"></p>
               <div class="proxy-fr-form">
                 <label for="proxy-fr-name-input">Nom français</label>
@@ -3690,13 +3936,18 @@
                 <input type="text" id="proxy-fr-type-input" class="proxy-input" />
 
                 <label for="proxy-fr-rules-input">
-                  Texte de règles français (utilisez {W}, {U}, {B}, {R}, {G}, {T}, {1} pour les symboles)
+                  Texte de règles français (utilisez {W}, {U}, {B}, {R}, {G}, {T}, {1} pour les
+                  symboles)
                 </label>
                 <textarea id="proxy-fr-rules-input" class="proxy-textarea" rows="6"></textarea>
 
                 <label for="proxy-fr-flavor-input">Texte d'ambiance (optionnel)</label>
                 <input type="text" id="proxy-fr-flavor-input" class="proxy-input" />
 
+                <label class="proxy-checkbox-label">
+                  <input type="checkbox" id="proxy-share-french" />
+                  Partager ce texte relu avec la guilde
+                </label>
                 <div class="proxy-fr-form-actions">
                   <button type="button" class="proxy-btn-secondary" id="proxy-fr-reset-btn">
                     Réinitialiser (auto)
@@ -3764,8 +4015,8 @@
               <label>
                 <input type="radio" name="proxy-custom-mode" value="scan" checked />
                 <span>
-                  <strong>Carte complète (VO)</strong> — le texte anglais est effacé et remplacé
-                  par votre texte français (cadres modernes M15)
+                  <strong>Carte complète (VO)</strong> — le texte anglais est effacé et remplacé par
+                  votre texte français (cadres modernes M15)
                 </span>
               </label>
               <label>
@@ -3828,13 +4079,23 @@
             />
 
             <label for="proxy-custom-rules">
-              Texte de règles ({T}, {W}, {2/U}… pour les symboles ; le texte entre parenthèses
-              passe en italique)
+              Texte de règles ({T}, {W}, {2/U}… pour les symboles ; le texte entre parenthèses passe
+              en italique)
             </label>
-            <textarea id="proxy-custom-rules" class="proxy-textarea" rows="5" maxlength="1200"></textarea>
+            <textarea
+              id="proxy-custom-rules"
+              class="proxy-textarea"
+              rows="5"
+              maxlength="1200"
+            ></textarea>
 
             <label for="proxy-custom-flavor">Texte d'ambiance (optionnel)</label>
-            <textarea id="proxy-custom-flavor" class="proxy-textarea" rows="2" maxlength="400"></textarea>
+            <textarea
+              id="proxy-custom-flavor"
+              class="proxy-textarea"
+              rows="2"
+              maxlength="400"
+            ></textarea>
 
             <div class="proxy-custom-row proxy-custom-row-two">
               <div>
@@ -3892,11 +4153,18 @@
           <span id="proxy-print-summary">63×88 mm • 9 cartes par page</span>
         </div>
         <div class="proxy-print-toolbar-actions">
+          <div class="production-row">
+            <span>Cliquer sur une carte · mm</span>
+            <label>X <input id="print-dx" type="number" step="0.1" min="-600" max="600" /></label>
+            <label>Y <input id="print-dy" type="number" step="0.1" min="-900" max="900" /></label>
+            <span id="print-warning" role="status"></span>
+          </div>
+          <button type="button" class="proxy-btn-primary" id="print-pdf">Télécharger le PDF</button>
           <button type="button" class="proxy-btn-secondary" id="proxy-print-close-btn">
             Fermer
           </button>
           <button type="button" class="proxy-btn-primary" id="proxy-btn-trigger-print">
-            🖨️ Imprimer / Enregistrer en PDF
+            Imprimer
           </button>
         </div>
       </div>
@@ -4227,6 +4495,8 @@
             >
               🖨️ Scans HD &amp; Proxy FR
             </button>
+            <a class="modal-proxy-shortcut-btn" id="modal-print-link">Imprimer cette carte</a>
+            <a class="modal-proxy-shortcut-btn" id="modal-swap-link" hidden>Accepter et imprimer</a>
             <div class="modal-quadrant-panel">
               <span class="panel-heading">Théorie des Quadrants (Zvi Mowshowitz)</span>
               <div class="quadrant-scores-grid">
@@ -4405,6 +4675,9 @@
                 </div>
 
                 <div class="upgrade-action-row">
+                  <button type="button" class="btn-inspect-upgrade" id="modal-print-upgrade" hidden>
+                    Imprimer la suggestion
+                  </button>
                   <button type="button" class="btn-inspect-upgrade" id="modal-btn-inspect-upgrade">
                     🔍 Consulter la fiche de la carte proposée
                   </button>

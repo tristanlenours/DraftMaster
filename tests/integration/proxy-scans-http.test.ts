@@ -20,6 +20,15 @@ describe("Proxy Scans HTTP API integration", () => {
   let tempDir: string;
   let server: Server;
   let baseUrl: string;
+  let privateServer: Server;
+  let privateUrl: string;
+  let cookie: string;
+  function override(init: RequestInit) {
+    return fetch(privateUrl + "/api/proxy-scans/override", {
+      ...init,
+      headers: { "Content-Type": "application/json", cookie },
+    });
+  }
   let imageFetchCount = 0;
   let symbolFetchCount = 0;
   let mpcApiFetchCount = 0;
@@ -32,6 +41,41 @@ describe("Proxy Scans HTTP API integration", () => {
     const stubFetch: typeof fetch = (input, init) => {
       const url =
         typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      if (url === "https://api.scryfall.com/cards/collection") {
+        const token = "aaaaaaaa-1111-2222-3333-444444444444";
+        return Promise.resolve(
+          Response.json({
+            data:
+              typeof init?.body === "string" && init.body.includes(token)
+                ? [
+                    {
+                      id: token,
+                      name: "Spirit",
+                      image_uris: { png: "https://cards.scryfall.io/t.png" },
+                    },
+                  ]
+                : [
+                    {
+                      oracle_id: LIGHTNING_BOLT_ORACLE_ID,
+                      all_parts: [
+                        { component: "token", id: token },
+                        { component: "token", id: token },
+                      ],
+                    },
+                  ],
+          }),
+        );
+      }
+      if (url.startsWith("https://api.scryfall.com/cards/named?fuzzy=")) {
+        return Promise.resolve(
+          Response.json({
+            id: "print",
+            name: "Lightning Bolt",
+            oracle_id: LIGHTNING_BOLT_ORACLE_ID,
+            image_uris: { png: "https://cards.scryfall.io/sample.png" },
+          }),
+        );
+      }
       if (url.startsWith("https://mpcfill.com/2/")) {
         mpcApiFetchCount += 1;
         if (url.endsWith("/2/sources/")) {
@@ -187,6 +231,25 @@ describe("Proxy Scans HTTP API integration", () => {
     );
     await writeFile(join(tempDir, "fonts", "notes.txt"), "ignored");
 
+    privateServer = createServer(
+      createRequestHandler({
+        authEnabled: true,
+        sitePassword: "proxy-test",
+        isTestEnv: true,
+        proxyScansCatalogPath: join(tempDir, "proxy-scans.json"),
+        proxyScansFetch: stubFetch,
+      }),
+    );
+    await new Promise<void>((resolve) => {
+      privateServer.listen(0, "127.0.0.1", resolve);
+    });
+    privateUrl = "http://127.0.0.1:" + String((privateServer.address() as AddressInfo).port);
+    const login = await fetch(privateUrl + "/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: "proxy-test" }),
+    });
+    cookie = login.headers.get("set-cookie")?.split(";")[0] ?? "";
     server = createServer(handler);
     await new Promise<void>((resolvePromise) => {
       server.listen(0, "127.0.0.1", () => {
@@ -198,6 +261,11 @@ describe("Proxy Scans HTTP API integration", () => {
   });
 
   afterAll(async () => {
+    await new Promise<void>((resolve) => {
+      privateServer.close(() => {
+        resolve();
+      });
+    });
     await new Promise<void>((resolvePromise, rejectPromise) => {
       server.close((err) => {
         if (err) rejectPromise(err);
@@ -215,6 +283,31 @@ describe("Proxy Scans HTTP API integration", () => {
     expect(body.catalog.cardCount).toBe(0);
   });
 
+  it("resolves external cards by Oracle identity and keeps paid calls disabled by default", async () => {
+    const found = await fetch(`${baseUrl}/api/proxy-scans/lookup?name=Lightning%20Bolt`);
+    expect(await found.json()).toMatchObject({
+      ok: true,
+      card: { name: "Lightning Bolt", oracleId: LIGHTNING_BOLT_ORACLE_ID },
+    });
+    const invalid = await fetch(`${baseUrl}/api/proxy-scans/lookup?name=x`);
+    expect(invalid.status).toBe(400);
+    const disabled = await fetch(`${baseUrl}/api/proxy-scans/upscale`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    expect(disabled.status).toBe(503);
+  });
+
+  it("resolves distinct linked tokens by print id", async () => {
+    const res = await fetch(baseUrl + "/api/proxy-scans/tokens", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: [LIGHTNING_BOLT_ORACLE_ID] }),
+    });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ missing: 0, cards: [{ name: "Spirit" }] });
+  });
   it("fetches and curates classic + popular original prints and French metadata via /api/proxy-scans/prints", async () => {
     const res = await fetch(
       `${baseUrl}/api/proxy-scans/prints?oracleId=${LIGHTNING_BOLT_ORACLE_ID}&name=Lightning%20Bolt`,
@@ -258,8 +351,16 @@ describe("Proxy Scans HTTP API integration", () => {
     expect(imageFetchCount).toBe(1);
   });
 
+  it("disables shared catalog changes without guild authentication", async () => {
+    const result = await fetch(baseUrl + "/api/proxy-scans/override", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    expect(result.status).toBe(403);
+  });
   it("persists print & custom French text overrides atomically into the catalog", async () => {
-    const saveRes = await fetch(`${baseUrl}/api/proxy-scans/override`, {
+    const saveRes = await override({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -421,14 +522,14 @@ describe("Proxy Scans HTTP API integration", () => {
       pngUrl: `/api/proxy-scans/mpc/image/${MPC_ID}?size=full`,
       largeUrl: `/api/proxy-scans/mpc/image/${MPC_ID}?size=thumb`,
     };
-    const ok = await fetch(`${baseUrl}/api/proxy-scans/override`, {
+    const ok = await override({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ oracleId: LIGHTNING_BOLT_ORACLE_ID, original: mpcVariant }),
     });
     expect(ok.status).toBe(200);
 
-    const foreign = await fetch(`${baseUrl}/api/proxy-scans/override`, {
+    const foreign = await override({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -471,7 +572,7 @@ describe("Proxy Scans HTTP API integration", () => {
     await writeFile(catalogPath, JSON.stringify(catalog));
 
     const post = (payload: Record<string, unknown>) =>
-      fetch(`${baseUrl}/api/proxy-scans/override`, {
+      override({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ oracleId, ...payload }),

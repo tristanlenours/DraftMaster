@@ -44,8 +44,12 @@ function sampleBorderColor(ctx, width, height) {
  * Returns a blob URL of the card image with corners filled and `bleedMm` of
  * bleed on each side. With `bleedMm = 0` only the corners are filled.
  */
-export async function createBleedImageUrl(sourceUrl, bleedMm) {
-  const key = `${sourceUrl}|${bleedMm}`;
+export async function createBleedImageUrl(
+  sourceUrl,
+  bleedMm,
+  { brightness = 100, contrast = 100, saturation = 100, sharpness = 0 } = {},
+) {
+  const key = `${sourceUrl}|${bleedMm}|${brightness}|${contrast}|${saturation}|${sharpness}`;
   if (bleedCache.has(key)) return bleedCache.get(key);
   const promise = (async () => {
     const img = await loadImage(sourceUrl);
@@ -59,7 +63,25 @@ export async function createBleedImageUrl(sourceUrl, bleedMm) {
     card.width = width;
     card.height = height;
     const cctx = card.getContext("2d", { willReadFrequently: true });
+    cctx.filter =
+      "brightness(" + brightness + "%) contrast(" + contrast + "%) saturate(" + saturation + "%)";
     cctx.drawImage(img, 0, 0);
+    if (sharpness) {
+      const pixels = cctx.getImageData(0, 0, width, height);
+      const data = pixels.data,
+        copy = data.slice(),
+        stride = width * 4;
+      for (let y = 1; y < height - 1; y++)
+        for (let x = 1; x < width - 1; x++)
+          for (let channel = 0; channel < 3; channel++) {
+            const i = y * stride + x * 4 + channel;
+            data[i] +=
+              (sharpness / 400) *
+              (4 * copy[i] - copy[i - 4] - copy[i + 4] - copy[i - stride] - copy[i + stride]);
+          }
+      cctx.putImageData(pixels, 0, 0);
+    }
+    cctx.filter = "none";
     const border = sampleBorderColor(cctx, width, height);
     cctx.globalCompositeOperation = "destination-over";
     cctx.fillStyle = border;

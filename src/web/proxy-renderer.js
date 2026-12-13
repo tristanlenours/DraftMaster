@@ -130,7 +130,7 @@ export function toProxiedImageUrl(remoteOrLocalUrl) {
 }
 
 export function shouldUseFrenchCanvasRender(variant, french, renderMode = "hybrid") {
-  if (!variant) return false;
+  if (!variant || variant.frozen) return false;
   if (renderMode === "raw") return false;
   if (renderMode === "force_fr") return true;
   if (french?.source === "custom") return true;
@@ -865,6 +865,21 @@ function drawFullArtFrenchProxy(ctx, card, variant, french, fullScanImage, artIm
  * Renders the requested proxy card (official FR scan or synthesized HD FR proxy)
  * and returns a `{ dataUrl, width, height, renderedAsFrenchProxy }` payload.
  */
+const approved = new Map();
+
+export function enhancementKey({ variant, french, renderMode, engine }) {
+  return JSON.stringify([variant?.scryfallId, variant?.pngUrl, french, renderMode, engine]);
+}
+
+export function approveImage(key, image) {
+  if (image) approved.set(key, image);
+  else approved.delete(key);
+}
+
+export function approvedImage(params) {
+  return approved.get(enhancementKey(params));
+}
+
 export async function renderProxyCardDataUrl({
   card,
   variant,
@@ -874,6 +889,8 @@ export async function renderProxyCardDataUrl({
   engine = "retext",
   outputScale = 1,
 }) {
+  const enhanced = approvedImage({ variant, french, renderMode, engine });
+  if (face === "front" && enhanced) return enhanced;
   const effectiveVariant =
     face === "back" && variant?.backFace
       ? {
@@ -941,7 +958,7 @@ export async function renderProxyCardDataUrl({
   }
 
   const resolvedEngine = resolveFrenchEngine(effectiveVariant, effectiveCard, engine);
-  const scale = resolvedEngine === "retext" ? Math.max(1, Math.min(2, outputScale)) : 1;
+  const scale = Math.max(1, Math.min(4, outputScale));
   const cacheKey = JSON.stringify([
     effectiveVariant?.scryfallId || card?.slug,
     face,
@@ -964,6 +981,7 @@ export async function renderProxyCardDataUrl({
       try {
         const retextCanvas = await renderRetextedCanvas({
           scanImage,
+          variant: effectiveVariant,
           card: effectiveCard,
           french: effectiveFrench,
           hasFaceIcon: Boolean(variant?.backFace),
@@ -985,9 +1003,10 @@ export async function renderProxyCardDataUrl({
   }
 
   const canvas = document.createElement("canvas");
-  canvas.width = PROXY_CANVAS_WIDTH;
-  canvas.height = PROXY_CANVAS_HEIGHT;
+  canvas.width = PROXY_CANVAS_WIDTH * scale;
+  canvas.height = PROXY_CANVAS_HEIGHT * scale;
   const ctx = canvas.getContext("2d");
+  ctx?.scale(scale,scale);
 
   const fullArtStyle = isFullArtStyleVariant(effectiveVariant);
   const [fullScanImage, artImage] = await Promise.all([
@@ -1020,9 +1039,9 @@ export async function renderProxyCardDataUrl({
   }
 
   const result = {
-    dataUrl: canvas.toDataURL("image/png"),
-    width: PROXY_CANVAS_WIDTH,
-    height: PROXY_CANVAS_HEIGHT,
+    dataUrl: await canvasToUrl(canvas),
+    width: canvas.width,
+    height: canvas.height,
     renderedAsFrenchProxy: true,
     engine: "frame",
   };
@@ -1085,7 +1104,7 @@ export function clearProxyRenderCache() {
  * @returns {Promise<HTMLCanvasElement>}
  */
 export async function renderCustomCardCanvas({ customCard, image, outputScale = 1 }) {
-  const scale = Math.max(1, Math.min(2, outputScale));
+  const scale = Math.max(1, Math.min(4, outputScale));
   const card = toRenderCard(customCard);
   const french = toFrenchText(customCard);
   const sourceWidth = image.naturalWidth || image.width;
@@ -1147,7 +1166,7 @@ export async function canvasToPngBytes(canvas) {
  * the community render is kept as-is (VO) rather than damaged.
  */
 async function renderMpcVariant({ card, variant, french, renderMode, outputScale }) {
-  const scale = Math.max(1, Math.min(2, outputScale));
+  const scale = Math.max(1, Math.min(4, outputScale));
   const wantsFrench = renderMode !== "raw" && !variant.isOfficialFrenchScan;
   const cacheKey = JSON.stringify([
     variant.scryfallId,

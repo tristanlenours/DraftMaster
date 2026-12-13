@@ -1,3 +1,11 @@
+import { artActivity } from "./art-activity.ts";
+import { linkedTokens } from "./tokens.ts";
+import { projects } from "./projects.ts";
+import { communityCard } from "./community.ts";
+import { Conflict, type createWorkshopStore } from "../cube-workshop/store.ts";
+import { InvalidChange, type WorkshopCard, type Change } from "../cube-workshop/workshop.ts";
+import { translateCard } from "./translate.ts";
+import { upscaleProxy } from "./gemini-upscale.ts";
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -52,6 +60,10 @@ const FONT_CONTENT_TYPES: Readonly<Record<string, string>> = {
 };
 
 export interface ProxyScansHttpDependencies {
+  readonly workshop?: ReturnType<typeof createWorkshopStore>;
+  readonly allowChanges?: boolean;
+  readonly translationKey?: string | undefined;
+  readonly upscaleKey?: string | undefined;
   readonly catalogPath: string;
   readonly imageCacheDir: string;
   /**
@@ -81,13 +93,16 @@ function sendJson(response: ServerResponse, status: number, body: unknown): void
   response.end(JSON.stringify(body));
 }
 
-async function readJsonBody(request: IncomingMessage): Promise<unknown> {
+async function readJsonBody(
+  request: IncomingMessage,
+  limit = MAX_OVERRIDE_BODY_BYTES,
+): Promise<unknown> {
   const chunks: Uint8Array[] = [];
   let size = 0;
   for await (const chunk of request) {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     size += buffer.byteLength;
-    if (size > MAX_OVERRIDE_BODY_BYTES) {
+    if (size > limit) {
       throw new Error("Requête trop volumineuse.");
     }
     chunks.push(buffer);
@@ -180,6 +195,43 @@ async function fetchAllScryfallPrints(
 }
 
 export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHttpDependencies>) {
+  let translationBusy = false;
+  async function resolveWorkshopCard(id: string, printId: string): Promise<WorkshopCard> {
+    if (!UUID_PATTERN.test(id)) throw new InvalidChange("Identité de carte invalide.");
+    const local = await dependencies.resolveCardFallback?.(id, null);
+    if (local)
+      return {
+        oracleId: id,
+        name: local.name,
+        typeLine: local.typeLine,
+        oracleText: local.oracleText,
+      };
+    if (!UUID_PATTERN.test(printId))
+      throw new InvalidChange("Recherchez cette carte sur Scryfall.");
+    const result = await fetchImpl("https://api.scryfall.com/cards/" + printId, {
+      headers: SCRYFALL_HEADERS,
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!result.ok) throw new InvalidChange("Carte Scryfall introuvable.");
+    const print = (await result.json()) as ScryfallPrint;
+    if (print.oracle_id !== id) throw new InvalidChange("Édition incompatible.");
+    const face = print.card_faces?.[0] ?? print;
+    return {
+      oracleId: id,
+      name: print.name,
+      scryfallId: print.id,
+      imageUrl: face.image_uris?.png ?? "",
+      typeLine: face.type_line ?? "",
+      oracleText: face.oracle_text ?? "",
+      manaCost: face.mana_cost ?? "",
+    };
+  }
+  let upscaleBusy = false;
+  let nextUpscale = 0;
+  const activity =
+    dependencies.workshop && dependencies.allowChanges
+      ? artActivity(dependencies.workshop.directory)
+      : null;
   const fetchImpl = dependencies.fetchImpl ?? fetch;
 
   let cachedCatalog: { readonly mtimeMs: number; readonly data: ProxyScansCatalog } | null = null;
@@ -281,6 +333,342 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
       return false;
     }
 
+    if (pathname === "/api/proxy-scans/art") {
+      if (!activity) {
+        sendJson(response, 403, { ok: false, error: "Guilde indisponible." });
+        return true;
+      }
+      try {
+        if (request.method === "GET") {
+          const stats = await activity.stats(
+            parsedUrl.searchParams.get("oracleId"),
+            request.headers["x-gallery-member"],
+          );
+          sendJson(response, 200, { ok: true, ...stats });
+        } else if (
+          request.method === "POST" &&
+          request.headers["content-type"] === "application/json" &&
+          request.headers["sec-fetch-site"] !== "cross-site"
+        ) {
+          await activity.update(await readJsonBody(request, 256 * 1024));
+          sendJson(response, 200, { ok: true });
+        } else sendJson(response, 405, { ok: false, error: "Requête invalide." });
+      } catch (error) {
+        sendJson(response, error instanceof InvalidChange ? 400 : 500, {
+          ok: false,
+          error: error instanceof InvalidChange ? error.message : "Activité indisponible.",
+        });
+      }
+      return true;
+    }
+    if (pathname === "/api/proxy-scans/projects") {
+      if (!dependencies.allowChanges || !dependencies.workshop) {
+        sendJson(response, 403, { ok: false, error: "Connexion à la guilde requise." });
+        return true;
+      }
+      try {
+        const post =
+          request.method === "POST" &&
+          request.headers["content-type"] === "application/json" &&
+          request.headers["sec-fetch-site"] !== "cross-site";
+        if (!post && request.method !== "GET") throw new InvalidChange("Requête invalide.");
+        const result = await projects(
+          dependencies.workshop.directory,
+          parsedUrl.searchParams,
+          post ? await readJsonBody(request, 48 * 1024 * 1024) : undefined,
+        );
+        if (Buffer.isBuffer(result)) {
+          response.writeHead(200, {
+            "Content-Type": "image/png",
+            "Cache-Control": "private, max-age=86400",
+            "X-Content-Type-Options": "nosniff",
+          });
+          response.end(result);
+        } else sendJson(response, 200, result);
+      } catch (error) {
+        sendJson(response, error instanceof InvalidChange ? 400 : 500, {
+          ok: false,
+          error:
+            error instanceof InvalidChange
+              ? error.message
+              : "Projet indisponible ou trop volumineux.",
+        });
+      }
+      return true;
+    }
+    if (pathname === "/api/proxy-scans/library") {
+      if (!dependencies.allowChanges || !dependencies.workshop) {
+        sendJson(response, 403, { ok: false, error: "Connexion à la guilde requise." });
+        return true;
+      }
+      try {
+        const entry = communityCard(
+          dependencies.workshop.directory,
+          parsedUrl.searchParams.get("oracleId") ?? "",
+        );
+        const id = parsedUrl.searchParams.get("image");
+        if (request.method === "GET" && id) {
+          const bytes = await entry.image(id);
+          response.writeHead(200, {
+            "Content-Type": "image/png",
+            "Cache-Control": "private, max-age=86400",
+            "X-Content-Type-Options": "nosniff",
+          });
+          response.end(bytes);
+        } else if (request.method === "GET")
+          sendJson(response, 200, { ok: true, records: await entry.list() });
+        else if (
+          request.method === "POST" &&
+          request.headers["content-type"] === "application/json" &&
+          request.headers["sec-fetch-site"] !== "cross-site"
+        ) {
+          const input = (await readJsonBody(request, 48 * 1024 * 1024)) as Record<string, unknown>;
+          sendJson(response, 200, { ok: true, record: await entry.save(input) });
+        } else sendJson(response, 405, { ok: false, error: "Requête invalide." });
+      } catch (error) {
+        sendJson(response, error instanceof InvalidChange ? 400 : 500, {
+          ok: false,
+          error:
+            error instanceof InvalidChange
+              ? error.message
+              : "Bibliothèque indisponible. Vérifiez le PNG et le stockage.",
+        });
+      }
+      return true;
+    }
+
+    if (pathname === "/api/proxy-scans/workshop" || pathname === "/api/proxy-scans/translate") {
+      const cube = parsedUrl.searchParams.get("cube") ?? "";
+      const translate = pathname.endsWith("/translate");
+      const store = dependencies.workshop;
+      try {
+        if (
+          !translate &&
+          (!store ||
+            ![
+              "titou_tribal",
+              "titou_arena_peasant_plus",
+              "cedric_cube",
+              "nico_candyshop",
+              "hugues_pauper",
+            ].includes(cube))
+        )
+          throw new InvalidChange("Cube inconnu.");
+        if (!translate && store && request.method === "GET") {
+          sendJson(response, 200, {
+            ok: true,
+            editable: !!dependencies.allowChanges,
+            list: await store.describe(cube, await store.load(cube)),
+          });
+          return true;
+        }
+        if (
+          !dependencies.allowChanges ||
+          request.method !== "POST" ||
+          request.headers["content-type"] !== "application/json" ||
+          request.headers["sec-fetch-site"] === "cross-site"
+        ) {
+          sendJson(response, 403, { ok: false, error: "Connexion à la guilde requise." });
+          return true;
+        }
+        const body = (await readJsonBody(request, 4096)) as Record<string, unknown> | null;
+        if (!body) throw new InvalidChange("Commande invalide.");
+        const id = typeof body.oracleId === "string" ? body.oracleId : "";
+        const printId = typeof body.scryfallId === "string" ? body.scryfallId : "";
+        if (translate) {
+          const key = dependencies.translationKey;
+          if (!key) {
+            sendJson(response, 503, {
+              ok: false,
+              error: "Traduction Gemini désactivée sur le serveur.",
+            });
+            return true;
+          }
+          if (translationBusy) {
+            sendJson(response, 429, {
+              ok: false,
+              error: "Traduction en cours. Réessayez dans quelques secondes.",
+            });
+            return true;
+          }
+          translationBusy = true;
+          try {
+            const card = await resolveWorkshopCard(id, printId);
+            const source = {
+              name: card.name,
+              typeLine: card.typeLine ?? "",
+              oracleText: card.oracleText ?? "",
+            };
+            const french = await translateCard(source, key, fetchImpl);
+            sendJson(response, 200, { ok: true, french, source });
+          } finally {
+            translationBusy = false;
+          }
+          return true;
+        }
+        if (!store || typeof body.base !== "string" || typeof body.revision !== "number")
+          throw new InvalidChange("Révision manquante.");
+        let change: Change;
+        if (body.action === "undo") change = { action: "undo" };
+        else if (
+          body.action === "review" &&
+          typeof body.exchange === "number" &&
+          typeof body.author === "string" &&
+          typeof body.comment === "string" &&
+          (body.verdict === "keep" || body.verdict === "retry" || body.verdict === "cut")
+        )
+          change = {
+            action: "review",
+            exchange: body.exchange,
+            author: body.author,
+            comment: body.comment,
+            verdict: body.verdict,
+          };
+        else if (body.action === "swap" && typeof body.slot === "number")
+          change = {
+            action: "swap",
+            card: await resolveWorkshopCard(id, printId),
+            slot: body.slot,
+          };
+        else if (body.action === "suggest" || body.action === "withdraw")
+          change = { action: body.action, card: await resolveWorkshopCard(id, printId) };
+        else throw new InvalidChange("Commande inconnue.");
+        sendJson(response, 200, {
+          ok: true,
+          editable: true,
+          list: await store.describe(
+            cube,
+            await store.save(cube, body.base, body.revision, change),
+          ),
+        });
+      } catch (error) {
+        if (error instanceof InvalidChange || error instanceof Conflict)
+          sendJson(response, error instanceof Conflict ? 409 : 400, {
+            ok: false,
+            error: error.message,
+          });
+        else
+          sendJson(response, translate ? 502 : 500, {
+            ok: false,
+            error: translate
+              ? "Traduction indisponible ou incohérente. Texte inchangé."
+              : "Liste indisponible. Actualisez avant de réessayer.",
+          });
+      }
+      return true;
+    }
+
+    if (pathname === "/api/proxy-scans/upscale") {
+      const key = dependencies.upscaleKey;
+      if (
+        request.method !== "POST" ||
+        request.headers["content-type"] !== "application/json" ||
+        request.headers["sec-fetch-site"] === "cross-site"
+      ) {
+        sendJson(response, 400, { ok: false });
+      } else if (!key) {
+        sendJson(response, 503, {
+          ok: false,
+          error:
+            "IA désactivée. Vérifiez le mot de passe du site, PROXY_GEMINI_ENABLED et la clé Gemini côté serveur.",
+        });
+      } else if (upscaleBusy || Date.now() < nextUpscale) {
+        sendJson(response, 429, {
+          ok: false,
+          error: "Une génération à la fois. Réessayez dans une minute.",
+        });
+      } else {
+        upscaleBusy = true;
+        try {
+          const body = (await readJsonBody(request, 16 * 1024 * 1024)) as {
+            image?: unknown;
+          } | null;
+          if (
+            typeof body?.image !== "string" ||
+            !/^iVBORw0KGgo[A-Za-z0-9+/]+=*$/u.test(body.image)
+          ) {
+            sendJson(response, 400, { ok: false, error: "PNG attendu." });
+          } else {
+            nextUpscale = Date.now() + 60000;
+            const image = await upscaleProxy(body.image, key, fetchImpl);
+            sendJson(response, 200, { ok: true, image });
+          }
+        } catch {
+          sendJson(response, 502, {
+            ok: false,
+            error: "Échec Gemini. Vérifiez la taille, le quota et l’accès à Gemini 3 Pro Image.",
+          });
+        } finally {
+          upscaleBusy = false;
+        }
+      }
+      return true;
+    }
+
+    if (pathname === "/api/proxy-scans/tokens") {
+      try {
+        if (request.method !== "POST" || request.headers["content-type"] !== "application/json")
+          throw new InvalidChange("Liste attendue.");
+        sendJson(
+          response,
+          200,
+          await linkedTokens(await readJsonBody(request, 65536), fetchImpl, SCRYFALL_HEADERS),
+        );
+      } catch (error) {
+        sendJson(response, error instanceof InvalidChange ? 400 : 502, {
+          ok: false,
+          error: error instanceof InvalidChange ? error.message : "Jetons Scryfall indisponibles.",
+        });
+      }
+      return true;
+    }
+    if (pathname === "/api/proxy-scans/lookup") {
+      const name = parsedUrl.searchParams.get("name")?.trim() ?? "";
+      if (request.method !== "GET" || name.length < 2 || name.length > 150) {
+        sendJson(response, 400, { ok: false, error: "Nom attendu (2 à 150 caractères)." });
+        return true;
+      }
+      try {
+        const res = await fetchImpl(
+          "https://api.scryfall.com/cards/named?fuzzy=" + encodeURIComponent(name),
+          { headers: SCRYFALL_HEADERS },
+        );
+        if (res.status === 404) {
+          sendJson(response, 404, {
+            ok: false,
+            error: "Nom inconnu ou ambigu. Précisez le nom anglais.",
+          });
+          return true;
+        }
+        if (!res.ok) throw new Error();
+        const print = (await res.json()) as ScryfallPrint & { colors?: string[]; cmc?: number };
+        const face = print.card_faces?.[0] ?? print;
+        if (!print.oracle_id || !UUID_PATTERN.test(print.oracle_id)) throw new Error();
+        sendJson(response, 200, {
+          ok: true,
+          card: {
+            oracleId: print.oracle_id,
+            slug: cardNameToSlug(print.name),
+            name: print.name,
+            scryfallId: print.id,
+            imageUrl: face.image_uris?.png ?? face.image_uris?.large,
+            colors: print.colors ?? [],
+            cmc: print.cmc,
+            typeLine: face.type_line,
+            manaCost: face.mana_cost,
+            oracleText: face.oracle_text,
+            power: face.power,
+            toughness: face.toughness,
+            loyalty: face.loyalty,
+            presentInCubes: [],
+          },
+        });
+      } catch {
+        sendJson(response, 502, { ok: false, error: "Recherche Scryfall indisponible." });
+      }
+      return true;
+    }
+
     // 1. GET /api/proxy-scans/catalog
     if (pathname === "/api/proxy-scans/catalog") {
       if (request.method !== "GET") {
@@ -343,7 +731,18 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
 
       try {
         const prints = await fetchAllScryfallPrints(query, fetchImpl);
-        const selection = selectBestProxyVariants(prints, fallbackInput);
+        const first = prints.find((p) => p.lang === "en") ?? prints[0];
+        const selection = selectBestProxyVariants(
+          prints,
+          fallbackFromCatalog || !first
+            ? fallbackInput
+            : {
+                ...fallbackInput,
+                name: first.name,
+                typeLine: first.type_line ?? "",
+                oracleText: first.oracle_text ?? "",
+              },
+        );
         printsCache.set(cacheKey, { fetchedAt: Date.now(), result: selection });
         sendJson(response, 200, { ok: true, ...selection, cached: false });
       } catch (err) {
@@ -610,6 +1009,10 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
 
     // 4. POST /api/proxy-scans/override
     if (pathname === "/api/proxy-scans/override") {
+      if (!dependencies.allowChanges || request.headers["sec-fetch-site"] === "cross-site") {
+        sendJson(response, 403, { ok: false, error: "Connexion à la guilde requise." });
+        return true;
+      }
       if (request.method !== "POST") {
         sendJson(response, 405, { ok: false, error: "Méthode non autorisée." });
         return true;

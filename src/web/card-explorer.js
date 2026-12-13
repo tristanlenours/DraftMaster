@@ -1,3 +1,5 @@
+import {currentCards,workshop,inWorkshop} from "./cube-workshop.js";
+import {libraryCards,myCards}  from "./proxy-library.js";
 // Card explorer: tier matrix, list views, filtering and the hover popover.
 import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
 import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl } from "./card-language.js";
@@ -25,6 +27,8 @@ function getCubeTierThresholds(cubeKey) {
 // Determine Tier from active Cube analysis or ranking if available, otherwise from Power Ranking score
 export function getCardTier(card, cubeKey = state.activeCubeKey) {
   if (cubeKey) {
+    const live=workshop(cubeKey);
+    if(live?.revision&&live.analysis?.tiers[card.oracleId])return live.analysis.tiers[card.oracleId];
     const rankings = computeCubeRankings(cubeKey);
     const cardKey = card.oracleId || card.slug || card.name;
     if (rankings && rankings[cardKey]?.relativeTier) {
@@ -80,11 +84,12 @@ function getFilteredCards() {
   let baseCards = [];
   if (state.cardsViewMode === "maybeboard") {
     const suggestions = state.cubesSuggestions[cubeKey]?.maybeboard || [];
-    baseCards = suggestions.map((item) => getOrBuildCardObject(item.card, cubeKey));
+    const all=libraryCards();
+    const shared=workshop(cubeKey)?.maybes||[];
+    const combined=[...shared.map(card=>all.get(card.oracleId)||card),...suggestions.map((item) => getOrBuildCardObject(item.card, cubeKey))];
+    baseCards=[...new Map(combined.filter(card=>!inWorkshop(card,cubeKey)).map(card=>[card.oracleId,card])).values()];
   } else {
-    baseCards = state.cards.filter((card) => {
-      return card.presentInCubes && card.presentInCubes.includes(cubeKey);
-    });
+    baseCards = currentCards(cubeKey,libraryCards());
   }
 
   return baseCards.filter((card) => {
@@ -135,9 +140,7 @@ export function renderMatrix() {
   const cubeKey = state.activeCubeKey;
   const cubeName = CUBE_CONFIGS[cubeKey]?.name || "Cube";
 
-  const totalInCube = state.cards.filter(
-    (c) => c.presentInCubes && c.presentInCubes.includes(cubeKey),
-  ).length;
+  const totalInCube = currentCards(cubeKey,libraryCards()).length;
 
   if (state.onlyUpgrades) {
     elements.resultsStats.innerHTML = `
@@ -158,7 +161,10 @@ export function renderMatrix() {
       });
     }
   } else if (state.cardsViewMode === "maybeboard") {
-    elements.resultsStats.innerHTML = `<span class="stats-count">${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} suggérée${filteredCards.length > 1 ? "s" : ""}</span>`;
+    const manual = myCards(cubeKey).filter(card => !inWorkshop(card,cubeKey) && [card.name, card.frenchName].some(name => name?.toLowerCase().includes(state.searchQuery.toLowerCase())));
+    elements.resultsStats.innerHTML = `<span class="stats-count">${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} suggérée${filteredCards.length > 1 ? "s" : ""}</span>
+      <a class="proxy-mini-btn" href="/proxies?cube=${encodeURIComponent(cubeKey)}">+ Ajouter via Proxy</a>
+      ${manual.length ? `<span>Mes ajouts locaux · ${manual.map(card => `<a href="/proxies?cube=${encodeURIComponent(cubeKey)}&amp;card=${encodeURIComponent(card.name)}">${escapeHtml(card.frenchName || card.name)}</a>`).join(" · ")}</span>` : ""}`;
   } else if (state.onlyShared) {
     elements.resultsStats.innerHTML = `
       <span class="stats-count">${filteredCards.length} cartes affichées</span>
@@ -181,6 +187,12 @@ export function renderMatrix() {
     elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} répertoriée${filteredCards.length > 1 ? "s" : ""} dans ${cubeName}`;
   }
 
+  const list=workshop(cubeKey);
+  if(list?.revision){
+    const info=document.createElement("span");
+    info.textContent=" · Liste partagée v"+list.revision+" · "+list.cards.length+" exemplaires · tiers recalculés · affinités publiées";
+    elements.resultsStats.append(info);
+  }
   // Clear desktop table
   elements.matrixTbody.innerHTML = "";
   // Clear mobile list

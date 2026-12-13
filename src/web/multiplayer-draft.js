@@ -1,3 +1,4 @@
+import {printList} from "./proxy-transfer.js";
 import { loadImageWithFallback } from "./card-image.js";
 import {
   getCardDisplayName,
@@ -891,6 +892,9 @@ export function initMultiplayerDraftView() {
     getElements().recommendDeck?.addEventListener("click", () => void recommendDeck());
     getElements().analyzeDeck?.addEventListener("click", () => void saveDeck(false));
     getElements().finalizeDeck?.addEventListener("click", () => void saveDeck(true));
+    document.getElementById("multi-print")?.addEventListener("click",async()=>{
+      try{printList(await fetchMtgaExport());}catch(e){showFeedback(e.message,true);}
+    });
     getElements().copyExport?.addEventListener("click", () => void copyMtgaExport());
     getElements().downloadExport?.addEventListener("click", () => void downloadMtgaExport());
     getElements().copyTournamentExport?.addEventListener(
