@@ -390,8 +390,8 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
       },
     );
 
-    // Live picks give the LLM 3 500 ms before falling back to the engine (coach-first-round-regression).
-    const coachTimeoutMs = options.timeoutMs ?? (options.isPrefetch ? 12000 : 3500);
+    // Live picks give the LLM 5 000 ms before falling back to JEV / engine (coach-first-round-regression).
+    const coachTimeoutMs = options.timeoutMs ?? (options.isPrefetch ? 12000 : 5000);
 
     let timeoutId: NodeJS.Timeout | undefined;
     const llmTimeoutPromise = new Promise<never>((_, reject) => {
@@ -414,7 +414,7 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
             priorities?: string[];
             signalsTip?: string;
           };
-        }>(system, user, { maxTokens: 500, preferBaseTier: true, timeoutMs: coachTimeoutMs }),
+        }>(system, user, { maxTokens: 1024, preferBaseTier: true, timeoutMs: coachTimeoutMs }),
         llmTimeoutPromise,
       ]);
     } finally {

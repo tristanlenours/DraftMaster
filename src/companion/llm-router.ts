@@ -75,14 +75,20 @@ export interface JevDecisionResponse {
   provider: string;
 }
 
-const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "openrouter/auto";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-const JEV_MODEL = process.env.JEV_MODEL || "~typesafe/jev-latest";
+const DEFAULT_OPENROUTER_MODEL = "openrouter/auto";
+const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+const DEFAULT_JEV_MODEL = "~typesafe/jev-latest";
+
+function supportsThinkingBudget(model: string): boolean {
+  return !/flash-lite/i.test(model);
+}
 
 export class LlmRouter {
   private geminiKeys: string[] = [];
   private geminiKeyCooldowns: Map<string, number> = new Map();
-  private currentGeminiIndex = Math.floor(Math.random() * 8);
+  private geminiModel = DEFAULT_GEMINI_MODEL;
+  private openrouterModel = DEFAULT_OPENROUTER_MODEL;
+  private jevModel = DEFAULT_JEV_MODEL;
   private openrouterKey = "";
   private jevKey = "";
 
@@ -91,12 +97,17 @@ export class LlmRouter {
   }
 
   private loadEnv() {
+    this.geminiModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+    this.openrouterModel = process.env.OPENROUTER_MODEL?.trim() || DEFAULT_OPENROUTER_MODEL;
+    this.jevModel = process.env.JEV_MODEL?.trim() || DEFAULT_JEV_MODEL;
+
     const rawGeminiKeys: string[] = [];
-    if (process.env.GEMINI_API_KEYS) {
-      rawGeminiKeys.push(...process.env.GEMINI_API_KEYS.split(",").map((k) => k.trim()));
-    }
+    // Prioritize GEMINI_API_KEY (primary / paid tier key) ahead of fallback pool keys.
     if (process.env.GEMINI_API_KEY) {
       rawGeminiKeys.push(...process.env.GEMINI_API_KEY.split(",").map((k) => k.trim()));
+    }
+    if (process.env.GEMINI_API_KEYS) {
+      rawGeminiKeys.push(...process.env.GEMINI_API_KEYS.split(",").map((k) => k.trim()));
     }
     for (const [key, val] of Object.entries(process.env)) {
       if (key.startsWith("GEMINI_API_KEY_") && val) {
@@ -138,6 +149,10 @@ export class LlmRouter {
     return this.geminiKeys;
   }
 
+  public getGeminiModel(): string {
+    return this.geminiModel;
+  }
+
   public getAvailableGeminiKeyCount(): number {
     const now = Date.now();
     return this.geminiKeys.filter((k) => (this.geminiKeyCooldowns.get(k) ?? 0) <= now).length;
@@ -161,13 +176,8 @@ export class LlmRouter {
 
   private getAvailableGeminiKeys(): string[] {
     const now = Date.now();
-    const available = this.geminiKeys.filter((k) => (this.geminiKeyCooldowns.get(k) ?? 0) <= now);
-    if (available.length <= 1) {
-      return available;
-    }
-    const startIdx = this.currentGeminiIndex % available.length;
-    this.currentGeminiIndex = (this.currentGeminiIndex + 1) % available.length;
-    return [...available.slice(startIdx), ...available.slice(0, startIdx)];
+    // Always preserve priority order: primary key (index 0) is tried first unless in cooldown.
+    return this.geminiKeys.filter((k) => (this.geminiKeyCooldowns.get(k) ?? 0) <= now);
   }
 
   public async generateJson<T>(
@@ -181,11 +191,11 @@ export class LlmRouter {
     },
   ): Promise<LlmResponse<T>> {
     const isFinalDeckCoach = options?.profile === "final-deck-coach@1";
-    const maxTokens = options?.maxTokens ?? (isFinalDeckCoach ? 2000 : 500);
-    const preferGemini = options?.preferBaseTier === true || isFinalDeckCoach;
-    const jsonTimeoutMs = options?.timeoutMs ?? (isFinalDeckCoach ? 8000 : 2500);
+    const maxTokens = options?.maxTokens ?? (isFinalDeckCoach ? 2400 : 1024);
+    const preferGemini = options?.preferBaseTier !== false;
+    const jsonTimeoutMs = options?.timeoutMs ?? (isFinalDeckCoach ? 8000 : 5000);
 
-    // Low-latency profiles try Gemini first, then retain OpenRouter as the configured fallback.
+    // Prioritize Gemini (starting with the primary key) by default, with OpenRouter as fallback.
     if (preferGemini && this.hasAvailableGeminiKey()) {
       try {
         const gemRes = await this.callGeminiJson<T>(
@@ -199,7 +209,7 @@ export class LlmRouter {
             success: true,
             content: gemRes,
             provider: "Gemini Flash",
-            model: GEMINI_MODEL,
+            model: this.geminiModel,
           };
         }
       } catch (err: any) {
@@ -207,7 +217,7 @@ export class LlmRouter {
       }
     }
 
-    // 1. Try OpenRouter (openrouter/auto)
+    // Fallback (or explicit primary when preferBaseTier === false): OpenRouter
     if (this.openrouterKey) {
       try {
         const deepRes = await this.callOpenRouterJson<T>(
@@ -221,7 +231,7 @@ export class LlmRouter {
             success: true,
             content: deepRes,
             provider: "OpenRouter (Auto)",
-            model: OPENROUTER_MODEL,
+            model: this.openrouterModel,
           };
         }
       } catch (err: any) {
@@ -229,7 +239,7 @@ export class LlmRouter {
       }
     }
 
-    // 2. Fallback to Gemini Flash only if not already tried above
+    // Fallback to Gemini Flash only if not already tried above
     if (!preferGemini && this.hasAvailableGeminiKey()) {
       try {
         const gemRes = await this.callGeminiJson<T>(
@@ -243,7 +253,7 @@ export class LlmRouter {
             success: true,
             content: gemRes,
             provider: "Gemini Flash",
-            model: GEMINI_MODEL,
+            model: this.geminiModel,
           };
         }
       } catch (err: any) {
@@ -260,9 +270,10 @@ export class LlmRouter {
     options?: { preferBaseTier?: boolean; maxTokens?: number },
   ): Promise<LlmResponse<string>> {
     const maxTokens = options?.maxTokens ?? (options?.preferBaseTier ? 3000 : 6000);
+    const preferGemini = options?.preferBaseTier !== false;
 
-    // If base tier explicitly preferred (e.g. bots), try Gemini first
-    if (options?.preferBaseTier && this.hasAvailableGeminiKey()) {
+    // Prioritize Gemini (starting with the primary key) by default, with OpenRouter as fallback.
+    if (preferGemini && this.hasAvailableGeminiKey()) {
       try {
         const gemRes = await this.callGeminiText(systemPrompt, userPrompt);
         if (gemRes) {
@@ -273,7 +284,7 @@ export class LlmRouter {
       }
     }
 
-    // 1. Try OpenRouter Premium (DeepSeek V4.1 Flash)
+    // Fallback (or explicit primary when preferBaseTier === false): OpenRouter
     if (this.openrouterKey) {
       try {
         const deepRes = await this.callOpenRouterText(systemPrompt, userPrompt, maxTokens);
@@ -285,8 +296,8 @@ export class LlmRouter {
       }
     }
 
-    // 2. Fallback to Gemini Flash
-    if (this.hasAvailableGeminiKey()) {
+    // Fallback to Gemini Flash only if not already tried above
+    if (!preferGemini && this.hasAvailableGeminiKey()) {
       try {
         const gemRes = await this.callGeminiText(systemPrompt, userPrompt);
         if (gemRes) {
@@ -310,40 +321,41 @@ export class LlmRouter {
     provider: "DeepSeek V4.1 Flash (OpenRouter)" | "Gemini Flash" | "None";
   }> {
     const maxTokens = options?.maxTokens ?? (options?.preferBaseTier ? 3000 : 6000);
+    const preferGemini = options?.preferBaseTier !== false;
 
-    // 1. Try OpenRouter Premium (DeepSeek V4.1 Flash) SSE
-    if (!options?.preferBaseTier && this.openrouterKey) {
-      try {
-        const full = await this.streamOpenRouter(messages, onToken, maxTokens);
-        if (full && full.length > 0) {
-          return { success: true, fullText: full, provider: "DeepSeek V4.1 Flash (OpenRouter)" };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] OpenRouter stream failed, falling back to Gemini:", err.message);
-      }
-    }
-
-    // 2. Fallback Gemini Flash SSE
-    if (this.hasAvailableGeminiKey()) {
+    // 1. Prioritize Gemini Flash SSE (primary key first) by default
+    if (preferGemini && this.hasAvailableGeminiKey()) {
       try {
         const full = await this.streamGemini(messages, onToken);
         if (full && full.length > 0) {
           return { success: true, fullText: full, provider: "Gemini Flash" };
         }
       } catch (err: any) {
-        console.error("[LlmRouter] Gemini stream failed:", err.message);
+        console.warn("[LlmRouter] Gemini stream failed, falling back to OpenRouter:", err.message);
       }
     }
 
-    // 3. Fallback OpenRouter if base tier failed
-    if (options?.preferBaseTier && this.openrouterKey) {
+    // 2. Fallback (or explicit primary when preferBaseTier === false): OpenRouter SSE
+    if (this.openrouterKey) {
       try {
-        const full = await this.streamOpenRouter(messages, onToken);
+        const full = await this.streamOpenRouter(messages, onToken, maxTokens);
         if (full && full.length > 0) {
           return { success: true, fullText: full, provider: "DeepSeek V4.1 Flash (OpenRouter)" };
         }
       } catch (err: any) {
-        console.error("[LlmRouter] OpenRouter stream fallback failed:", err.message);
+        console.warn("[LlmRouter] OpenRouter stream failed:", err.message);
+      }
+    }
+
+    // 3. Fallback Gemini SSE only if not already tried above
+    if (!preferGemini && this.hasAvailableGeminiKey()) {
+      try {
+        const full = await this.streamGemini(messages, onToken);
+        if (full && full.length > 0) {
+          return { success: true, fullText: full, provider: "Gemini Flash" };
+        }
+      } catch (err: any) {
+        console.error("[LlmRouter] Gemini stream fallback failed:", err.message);
       }
     }
 
@@ -353,11 +365,11 @@ export class LlmRouter {
   private async callGeminiJson<T>(
     systemPrompt: string,
     userPrompt: string,
-    maxTokens = 2000,
+    maxTokens = 2400,
     timeoutMs = 5000,
   ): Promise<T | null> {
     const keys = this.getAvailableGeminiKeys();
-    const perKeyTimeout = keys.length > 1 ? Math.min(timeoutMs, 3500) : timeoutMs;
+    const perKeyTimeout = keys.length > 1 ? Math.min(timeoutMs, 5000) : timeoutMs;
     for (const key of keys) {
       const outcome = await this.executeGeminiJsonRequest(
         key,
@@ -413,6 +425,9 @@ export class LlmRouter {
           responseMimeType: "application/json",
           temperature: 0.1,
           maxOutputTokens: maxTokens,
+          ...(supportsThinkingBudget(this.geminiModel)
+            ? { thinkingConfig: { thinkingBudget: 0 } }
+            : {}),
         },
       });
 
@@ -422,7 +437,7 @@ export class LlmRouter {
         {
           hostname: "generativelanguage.googleapis.com",
           port: 443,
-          path: `/v1beta/models/${GEMINI_MODEL}:generateContent`,
+          path: `/v1beta/models/${this.geminiModel}:generateContent`,
           method: "POST",
           agent: httpsKeepAliveAgent,
           headers: {
@@ -518,6 +533,9 @@ export class LlmRouter {
         contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
         generationConfig: {
           temperature: 0.2,
+          ...(supportsThinkingBudget(this.geminiModel)
+            ? { thinkingConfig: { thinkingBudget: 0 } }
+            : {}),
         },
       });
 
@@ -525,7 +543,7 @@ export class LlmRouter {
         {
           hostname: "generativelanguage.googleapis.com",
           port: 443,
-          path: `/v1beta/models/${GEMINI_MODEL}:generateContent`,
+          path: `/v1beta/models/${this.geminiModel}:generateContent`,
           method: "POST",
           agent: httpsKeepAliveAgent,
           headers: {
@@ -606,14 +624,19 @@ export class LlmRouter {
 
       const payload = JSON.stringify({
         contents: [{ parts: [{ text: combined }] }],
-        generationConfig: { temperature: 0.3 },
+        generationConfig: {
+          temperature: 0.3,
+          ...(supportsThinkingBudget(this.geminiModel)
+            ? { thinkingConfig: { thinkingBudget: 0 } }
+            : {}),
+        },
       });
 
       const req = https.request(
         {
           hostname: "generativelanguage.googleapis.com",
           port: 443,
-          path: `/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`,
+          path: `/v1beta/models/${this.geminiModel}:streamGenerateContent?alt=sse`,
           method: "POST",
           agent: httpsKeepAliveAgent,
           headers: {
@@ -677,7 +700,7 @@ export class LlmRouter {
   ): Promise<T | null> {
     return new Promise((resolve) => {
       const payload = JSON.stringify({
-        model: OPENROUTER_MODEL,
+        model: this.openrouterModel,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: systemPrompt },
@@ -754,7 +777,7 @@ export class LlmRouter {
   ): Promise<string | null> {
     return new Promise((resolve) => {
       const payload = JSON.stringify({
-        model: OPENROUTER_MODEL,
+        model: this.openrouterModel,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -813,7 +836,7 @@ export class LlmRouter {
   ): Promise<string> {
     return new Promise((resolve, reject) => {
       const payload = JSON.stringify({
-        model: OPENROUTER_MODEL,
+        model: this.openrouterModel,
         stream: true,
         messages,
         temperature: 0.3,
@@ -896,7 +919,7 @@ export class LlmRouter {
       };
     }
 
-    const model = options?.model || JEV_MODEL;
+    const model = options?.model || this.jevModel;
     const timeoutMs = options?.timeoutMs ?? 10_000;
 
     return new Promise((resolve) => {
