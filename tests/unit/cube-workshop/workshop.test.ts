@@ -3,6 +3,21 @@ import { changeList, type Workshop } from "../../../src/cube-workshop/workshop.t
 const a = { oracleId: "a", name: "Alpha" },
   b = { oracleId: "b", name: "Beta" };
 const base: Workshop = { cards: [a, a], maybes: [], history: [] };
+it("edits a physical copy independently and never undoes a swap on a reindexed list", () => {
+  const swapped = changeList(base, { action: "swap", card: b, slot: 1 }, "1");
+  const copy = { ...a, scryfallId: "first" };
+  const added = changeList(swapped, { action: "add", card: copy }, "2");
+  expect(added.cards).toEqual([a, b, copy]);
+  const other = { ...a, scryfallId: "second" };
+  const edited = changeList(added, { action: "edition", slot: 2, card: other }, "3");
+  expect(edited.cards).toEqual([a, b, other]);
+  expect(() => changeList(added, { action: "edition", slot: 1, card: other }, "")).toThrow();
+  expect(() => changeList(added, { action: "remove", slot: -1 }, "")).toThrow();
+  const removed = changeList(edited, { action: "remove", slot: 0 }, "4");
+  expect(removed.cards).toEqual([b, other]);
+  expect(() => changeList(removed, { action: "undo" }, "")).toThrow();
+  expect(added.cards).toEqual([a, b, copy]);
+});
 it("ties each playtest to one active exchange and preserves feedback after undo", () => {
   const next = changeList(base, { action: "swap", card: b, slot: 1 }, "now");
   const review = {

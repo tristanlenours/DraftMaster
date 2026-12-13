@@ -1,4 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import type { createWorkshopStore } from "../cube-workshop/store.ts";
+import { trainingSnapshot } from "../cube-workshop/training.ts";
 
 import type { CoachLanguageModel } from "../coach-advice/coach-language-model.ts";
 import type { FriendProfile } from "../bots/friends/profiles.ts";
@@ -8,6 +10,7 @@ import { isValidSoloSessionId, type SoloDraftStore } from "./solo-draft-store.ts
 import { createFileSoloResultOutputs, type SoloResultOutputs } from "./solo-result-outputs.ts";
 
 export interface SoloDraftHttpDependencies {
+  readonly workshop?: ReturnType<typeof createWorkshopStore>;
   readonly store: SoloDraftStore;
   readonly finalDeckCoach: FinalDeckCoach;
   /** External advice provider; absent means deterministic engine only. */
@@ -182,8 +185,27 @@ export function createSoloDraftHttpHandler(dependencies: Readonly<SoloDraftHttpD
         if (!playerName) throw new SoloRequestError(400, "Le nom du joueur est obligatoire.");
         const cubeKey = optionalString(body.cubeKey) ?? "titou_tribal";
         if (!CUBE_KEY_PATTERN.test(cubeKey)) throw new SoloRequestError(400, "Cube inconnu.");
+        let practice;
+        if (body.workshopRevision !== undefined) {
+          const current = await dependencies.workshop?.load(cubeKey);
+          if (
+            !current?.revision ||
+            current.revision !== body.workshopRevision ||
+            current.base !== body.workshopBase
+          )
+            throw new SoloRequestError(
+              409,
+              "La liste physique a changé. Actualisez le cube avant de drafter.",
+            );
+          try {
+            practice = trainingSnapshot(cubeKey, current);
+          } catch (error) {
+            throw new SoloRequestError(400, errorMessage(error));
+          }
+        }
 
         const session = await SoloDraftSession.create({
+          practice,
           playerName,
           magicienSlug: optionalString(body.magicienSlug),
           cubeKey,

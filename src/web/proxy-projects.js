@@ -125,7 +125,7 @@ export function projectsUI(s, selections, mode, showBasket) {
         Object.entries(french).filter(([, v]) => typeof v === "string"),
       );
       items.push({
-        id: card.oracleId,
+        id: card.printKey || card.oracleId,
         name: card.name,
         quantity,
         front,

@@ -1,0 +1,361 @@
+#cards-selection {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 90;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  border: 1px solid var(--border-bright);
+  box-shadow: 0 10px 24px #0009;
+  border-radius: 12px;
+  padding: 6px;
+  background: var(--bg-surface);
+  white-space: nowrap;
+}
+.mana-active:has(#cards-selection:not([hidden])) #mana-board {
+  padding-bottom: 105px;
+}
+#cards-filters,
+.mana-active .matrix-tip {
+  display: none;
+}
+@media (min-width: 769px) and (max-width: 1510px) {
+  #view-cards .controls-bar-inner {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  #view-cards .controls-bar-inner .lang-filter-group {
+    display: none;
+  }
+  #view-cards .controls-bar-inner .search-group {
+    min-width: 132px;
+    flex: 1;
+  }
+  #view-cards .search-input-wrapper,
+  #view-cards #card-search-input {
+    min-width: 0;
+    width: 100%;
+  }
+  #view-cards .controls-bar-inner .pill-btn {
+    padding-inline: 7px;
+  }
+  #view-cards .controls-bar-inner .cmc-chip {
+    min-width: 24px;
+  }
+  #view-cards #cube-select {
+    max-width: 264px;
+  }
+}
+@media (min-width: 1241px) and (max-width: 1440px) {
+  body:has(.view-cards:not([hidden])) .header-inner {
+    gap: 10px;
+  }
+  body:has(.view-cards:not([hidden])) .nav-tab-btn {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 768px) {
+  .mana-active #cards-filters {
+    display: block;
+    margin-left: auto;
+    order: 1;
+  }
+  .mana-active .cards-switch:nth-of-type(2),
+  .mana-active #cards-draft {
+    order: 2;
+  }
+  .mana-active #cards-status {
+    order: 3;
+  }
+  .mana-active:not(.show-filters)
+    .controls-bar-inner
+    .control-group:not(:first-child):not(.search-group) {
+    display: none;
+  }
+  .mana-active .control-group-label {
+    display: none;
+  }
+  .mana-active .meta-subbar .view-mode-toggle {
+    display: none;
+  }
+  .mana-active.show-filters .meta-subbar .view-mode-toggle {
+    display: flex;
+  }
+  .mana-active .mana-curve button {
+    padding: 5px 3px;
+    min-width: 45px;
+  }
+  .mana-active .mana-curve strong:after {
+    height: 25px;
+  }
+}
+.cards-tools,
+#mana-board {
+  max-width: 1700px;
+  margin: auto;
+  padding: 14px 16px;
+}
+.cards-tools,
+.cards-switch,
+.mana-curve,
+#edition-form,
+.mana-copy > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cards-tools button,
+.cards-dialog button,
+.mana-copy button,
+.mana-curve button,
+.cards-dialog input {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 9px 13px;
+}
+.cards-tools button:hover,
+.cards-dialog button:hover,
+.mana-curve button:hover,
+.mana-copy button:hover {
+  border-color: #86b6ff;
+  background: var(--bg-card-hover);
+}
+.cards-switch {
+  gap: 0;
+}
+.cards-switch button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.cards-switch button:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.cards-switch [aria-pressed="true"] {
+  background: #352b15;
+  color: #ffda7a;
+  border-color: #a77d1d;
+}
+.cards-tools .cards-primary,
+.cards-dialog .cards-primary,
+#cards-print {
+  background: #96c1ff;
+  border-color: #96c1ff;
+  color: #0c1b33;
+}
+.cards-tools .cards-primary:hover,
+.cards-dialog .cards-primary:hover,
+#cards-print:hover {
+  background: #c3deff;
+}
+.cards-tools :disabled,
+.cards-dialog :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+#cards-status,
+.cards-dialog p,
+#solo-version {
+  font-size: 0.86rem;
+  color: #b8c8db;
+  line-height: 1.55;
+}
+#cards-draft {
+  margin-left: auto;
+}
+#cards-status:not(:empty) {
+  width: 100%;
+}
+#mana-board[hidden],
+#matrix-container[hidden],
+#edition-form[hidden],
+.cards-tools [hidden] {
+  display: none !important;
+}
+.mana-curve {
+  align-items: stretch;
+  margin-bottom: 20px;
+  gap: 4px;
+  background: var(--bg-surface);
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.mana-curve button {
+  background: transparent;
+  border: 1px solid transparent;
+  flex: 1;
+  min-width: 52px;
+  padding: 8px 6px;
+  color: #c2d8fa;
+  font-variant-numeric: tabular-nums;
+}
+.mana-curve strong {
+  display: block;
+  color: white;
+}
+.mana-curve strong:after {
+  content: "";
+  display: block;
+  width: 85%;
+  height: 44px;
+  margin: 6px auto;
+  border-radius: 4px;
+  background: linear-gradient(to top, #4378ca, #85b7ff var(--height), #202b3b var(--height));
+}
+.mana-curve .mana-lands strong:after {
+  background: linear-gradient(to top, #926419, #edc668 var(--height), #312b20 var(--height));
+}
+.mana-curve .mana-lands {
+  color: #ffda7a;
+}
+.mana-copy:hover {
+  border-color: var(--border-bright);
+}
+.cards-tools button:focus-visible,
+.cards-dialog button:focus-visible,
+#mana-board button:focus-visible {
+  outline: 2px solid #ffda7a;
+  outline-offset: 2px;
+}
+#mana-board h3 {
+  margin: 18px 0 12px;
+  font-size: 1rem;
+  text-align: left;
+  scroll-margin-top: 200px;
+}
+.mana-grid,
+#edition-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(182px, 1fr));
+  gap: 12px;
+}
+.mana-copy {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 6px;
+  gap: 6px;
+}
+.mana-copy:has(:checked) {
+  outline: 2px solid #93bcff;
+}
+.mana-copy .mana-view,
+#edition-choices button {
+  padding: 0 0 6px;
+  background: none;
+  border-color: transparent;
+  overflow-wrap: anywhere;
+}
+.mana-copy img,
+#edition-choices img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 63/88;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 7px;
+  background: var(--bg-card);
+}
+.mana-copy small {
+  color: #b8c8db;
+  text-align: center;
+  margin-top: auto;
+}
+.mana-copy > div {
+  justify-content: center;
+  gap: 4px;
+}
+.mana-copy input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+.mana-copy > div button {
+  font-size: 0.76rem;
+  padding: 7px 5px;
+}
+.cards-dialog {
+  width: min(820px, 94vw);
+  max-height: 88dvh;
+  overflow: auto;
+  margin: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  color: var(--text-primary);
+  border-radius: 16px;
+  padding: 22px;
+}
+.cards-dialog::backdrop {
+  background: #030912cb;
+}
+.cards-dialog .cards-close {
+  float: right;
+}
+.cards-dialog h2 {
+  font-size: 1.3rem;
+}
+.cards-dialog p {
+  margin: 14px 0;
+}
+.cards-dialog input,
+#solo-cube {
+  max-width: 100%;
+  min-width: 0;
+}
+#edition-name {
+  flex: 1 1 200px;
+  cursor: text;
+}
+#solo-cube {
+  width: min(100%, 340px);
+}
+@media (max-width: 600px) {
+  .cards-tools,
+  #mana-board {
+    padding: 10px;
+  }
+  .cards-tools {
+    gap: 6px;
+  }
+  .cards-tools button {
+    font-size: 0.78rem;
+    padding: 9px;
+  }
+  .cards-switch:first-child {
+    width: 100%;
+  }
+  .cards-switch button {
+    flex: 1;
+  }
+  .mana-grid,
+  #edition-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mana-copy {
+    padding: 4px;
+  }
+  .mana-copy > div button {
+    padding: 8px 4px;
+  }
+  .mana-copy > div {
+    gap: 3px;
+  }
+  .cards-dialog {
+    padding: 14px;
+  }
+  #mana-board h3 {
+    scroll-margin-top: 90px;
+  }
+}

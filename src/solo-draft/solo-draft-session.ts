@@ -2,6 +2,7 @@ import type { CardCatalog } from "../cards/card-catalog.ts";
 import { toCardEvaluationInput } from "../cards/evaluation-input.ts";
 import { loadCoachContext, type CoachContext } from "../cubes/coach-context.ts";
 import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
+import { practiceContext } from "../cube-workshop/training.ts";
 import {
   getDraftView,
   buildDraftReport,
@@ -283,7 +284,9 @@ export class SoloDraftSession {
         `Failed to load CoachContext: ${coachContextResult.error.code}: ${coachContextResult.error.message}`,
       );
     }
-    const coachContext = coachContextResult.value;
+    const coachContext = input.practice
+      ? practiceContext(coachContextResult.value, input.practice)
+      : coachContextResult.value;
     const snapshot: CubeSnapshot = coachContext.snapshot;
     const catalog: Readonly<CardCatalog> = coachContext.catalog;
 
@@ -314,6 +317,15 @@ export class SoloDraftSession {
         analysis?.pedagogy?.howToPlay ?? analysis?.analysis ?? doc.objectiveAnalysis.summary;
 
       const enriched: EnrichedCard = {
+        ...(input.practice
+          ? {
+              workshopPrint: card.printingId,
+              setCode: card.setCode,
+              collectorNumber: card.collectorNumber,
+              lang: card.lang ?? "en",
+              doubleFaced: card.doubleFaced ?? false,
+            }
+          : {}),
         instanceId: card.instanceId,
         oracleId,
         name,
@@ -489,6 +501,7 @@ export class SoloDraftSession {
       languageModel: input.languageModel,
       startedAtTimestamp: restoring.startedAtTimestamp,
     });
+    if (input.practice) session.homologated = false;
     session.prefetchPickAdvice();
     return session;
   }
@@ -529,6 +542,9 @@ export class SoloDraftSession {
       seed: this.seed,
       cubeKey: this.cubeKey,
       cubeName: this.cubeName,
+      ...(this.snapshot.source.provider === "DraftMaster"
+        ? { workshopRevision: this.snapshot.source.cubeRevision }
+        : {}),
       coachContext: {
         contextVersion: this.coachContext.contextVersion,
         snapshotId: this.coachContext.snapshotId,
@@ -1587,7 +1603,8 @@ export class SoloDraftSession {
         playerName: this.playerName,
         seed: this.seed,
         evaluation: humanDeckSummary,
-        isPublished: Boolean(input.publishToLeaderboard),
+        isPublished:
+          this.snapshot.source.provider !== "DraftMaster" && Boolean(input.publishToLeaderboard),
         isNewHighScore: false,
         reports,
         seats: adminSeats,
@@ -1818,6 +1835,12 @@ export class SoloDraftSession {
       magicienSlug: this.magicienSlug,
       cubeKey: this.snapshot.cubeKey,
       humanPicks: [...this.recordedPicks],
+      ...(this.snapshot.source.provider === "DraftMaster"
+        ? {
+            practice: this.snapshot,
+            practiceProfile: this.coachContext.cubeMeta.meta.activeSnapshotId,
+          }
+        : {}),
       isHomologated: this.homologated,
       startedAtTimestamp: this.startedAt,
       draftDurationSeconds: this.draftSeconds,
@@ -1837,6 +1860,7 @@ export class SoloDraftSession {
         playerName: saved.playerName,
         magicienSlug: saved.magicienSlug,
         cubeKey: saved.cubeKey ?? "titou_tribal",
+        practice: saved.practice,
         seed: saved.seed,
         explicitSessionId: saved.sessionId,
         seatAssignments: saved.seatAssignments,
@@ -1844,6 +1868,11 @@ export class SoloDraftSession {
       { startedAtTimestamp: saved.startedAtTimestamp },
     );
 
+    if (
+      saved.practice &&
+      saved.practiceProfile !== session.coachContext.cubeMeta.meta.activeSnapshotId
+    )
+      throw new Error("Le profil de l’atelier a changé.");
     for (const pickId of saved.humanPicks) {
       if (session.status === "drafting") {
         session.makePick(pickId, { prefetchAdvice: false });
@@ -1853,7 +1882,8 @@ export class SoloDraftSession {
     // Replayed picks recompute durations from "now"; the saved ones are authoritative.
     if (saved.draftDurationSeconds !== undefined) session.draftSeconds = saved.draftDurationSeconds;
     if (saved.totalDurationSeconds !== undefined) session.totalSeconds = saved.totalDurationSeconds;
-    if (saved.isHomologated !== undefined) session.homologated = saved.isHomologated;
+    if (!saved.practice && saved.isHomologated !== undefined)
+      session.homologated = saved.isHomologated;
 
     if (saved.lockedResult) {
       session.lockedResult = saved.lockedResult;
@@ -1954,6 +1984,8 @@ export class SoloDraftSession {
   public async publishToLeaderboard(
     outputs: SoloResultOutputs | undefined = this.resultOutputs ?? undefined,
   ): Promise<SoloLeaderboardPublication> {
+    if (this.snapshot.source.provider === "DraftMaster")
+      throw new Error("Les essais de l’atelier ne sont pas publiables.");
     const locked = this.lockedResult;
     if (!locked) {
       throw new Error("Aucun résultat de draft disponible pour publication.");

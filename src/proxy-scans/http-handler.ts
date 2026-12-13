@@ -3,6 +3,7 @@ import { linkedTokens } from "./tokens.ts";
 import { projects } from "./projects.ts";
 import { communityCard } from "./community.ts";
 import { Conflict, type createWorkshopStore } from "../cube-workshop/store.ts";
+import { exportCsv, importCsv, fromPrint } from "../cube-workshop/cubecobra.ts";
 import { InvalidChange, type WorkshopCard, type Change } from "../cube-workshop/workshop.ts";
 import { translateCard } from "./translate.ts";
 import { upscaleProxy } from "./gemini-upscale.ts";
@@ -196,9 +197,27 @@ async function fetchAllScryfallPrints(
 
 export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHttpDependencies>) {
   let translationBusy = false;
-  async function resolveWorkshopCard(id: string, printId: string): Promise<WorkshopCard> {
+  async function resolveWorkshopCard(
+    id: string,
+    printId: string,
+    physical = false,
+  ): Promise<WorkshopCard> {
     if (!UUID_PATTERN.test(id)) throw new InvalidChange("Identité de carte invalide.");
     const local = await dependencies.resolveCardFallback?.(id, null);
+    if (physical && UUID_PATTERN.test(printId)) {
+      const response = await fetchImpl("https://api.scryfall.com/cards/" + printId, {
+        headers: SCRYFALL_HEADERS,
+        signal: AbortSignal.timeout(12000),
+      }).catch(() => null);
+      if (response?.ok) {
+        const card = fromPrint((await response.json()) as ScryfallPrint);
+        if (card.oracleId !== id || card.scryfallId !== printId)
+          throw new InvalidChange("Édition incompatible.");
+        return card;
+      }
+      if (!local) throw new InvalidChange("Impression Scryfall introuvable.");
+      // Offline swaps retain the catalog identity. The guild must pick an edition before export.
+    }
     if (local)
       return {
         oracleId: id,
@@ -455,6 +474,18 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
         )
           throw new InvalidChange("Cube inconnu.");
         if (!translate && store && request.method === "GET") {
+          if (parsedUrl.searchParams.get("format") === "csv") {
+            const list = await store.load(cube);
+            const csv = exportCsv(list.cards);
+            response.writeHead(200, {
+              "Content-Type": "text/csv; charset=utf-8",
+              "Cache-Control": "no-store",
+              "Content-Disposition":
+                'attachment; filename="' + cube + "-v" + String(list.revision) + '.csv"',
+            });
+            response.end(csv);
+            return true;
+          }
           sendJson(response, 200, {
             ok: true,
             editable: !!dependencies.allowChanges,
@@ -471,7 +502,10 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
           sendJson(response, 403, { ok: false, error: "Connexion à la guilde requise." });
           return true;
         }
-        const body = (await readJsonBody(request, 4096)) as Record<string, unknown> | null;
+        const body = (await readJsonBody(request, translate ? 4096 : 2 * 1024 * 1024)) as Record<
+          string,
+          unknown
+        > | null;
         if (!body) throw new InvalidChange("Commande invalide.");
         const id = typeof body.oracleId === "string" ? body.oracleId : "";
         const printId = typeof body.scryfallId === "string" ? body.scryfallId : "";
@@ -509,7 +543,38 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
         if (!store || typeof body.base !== "string" || typeof body.revision !== "number")
           throw new InvalidChange("Révision manquante.");
         let change: Change;
-        if (body.action === "undo") change = { action: "undo" };
+        if (
+          (body.action === "preview" || body.action === "import") &&
+          typeof body.csv === "string"
+        ) {
+          const current = await store.load(cube);
+          if (current.revision !== body.revision || current.base !== body.base)
+            throw new Conflict("La liste a changé. Vérifiez à nouveau le fichier.");
+          const result = await importCsv(body.csv, current.cards, fetchImpl);
+          if (body.action === "preview") {
+            sendJson(response, 200, {
+              ok: true,
+              count: result.cards.length,
+              skipped: result.skipped,
+            });
+            return true;
+          }
+          change = { action: "import", cards: result.cards };
+        } else if (body.action === "remove" && typeof body.slot === "number")
+          change = { action: "remove", slot: body.slot };
+        else if (body.action === "add" || body.action === "edition") {
+          if (!UUID_PATTERN.test(printId) || !UUID_PATTERN.test(id))
+            throw new InvalidChange("Édition manquante.");
+          const current = await store.load(cube);
+          let card = current.cards.find((c) => c.scryfallId === printId && c.setCode);
+          card ??= await resolveWorkshopCard(id, printId, true);
+          if (card.oracleId !== id || card.scryfallId !== printId)
+            throw new InvalidChange("Édition incompatible.");
+          if (body.action === "add") change = { action: "add", card };
+          else if (typeof body.slot === "number")
+            change = { action: "edition", card, slot: body.slot };
+          else throw new InvalidChange("Exemplaire manquant.");
+        } else if (body.action === "undo") change = { action: "undo" };
         else if (
           body.action === "review" &&
           typeof body.exchange === "number" &&
@@ -527,7 +592,7 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
         else if (body.action === "swap" && typeof body.slot === "number")
           change = {
             action: "swap",
-            card: await resolveWorkshopCard(id, printId),
+            card: await resolveWorkshopCard(id, printId, true),
             slot: body.slot,
           };
         else if (body.action === "suggest" || body.action === "withdraw")
@@ -651,6 +716,10 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
             slug: cardNameToSlug(print.name),
             name: print.name,
             scryfallId: print.id,
+            setCode: print.set,
+            collectorNumber: print.collector_number,
+            lang: print.lang,
+            doubleFaced: !!print.card_faces?.[1]?.image_uris,
             imageUrl: face.image_uris?.png ?? face.image_uris?.large,
             colors: print.colors ?? [],
             cmc: print.cmc,
@@ -706,7 +775,9 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
 
       const resolvedName = fallbackFromCatalog?.name ?? nameParam;
       const resolvedOracleId = fallbackFromCatalog?.oracleId ?? oracleId ?? "";
-      const cacheKey = resolvedOracleId || resolvedName.toLowerCase();
+      const editions = parsedUrl.searchParams.get("editions") === "1";
+      const cacheKey =
+        (resolvedOracleId || resolvedName.toLowerCase()) + (editions ? ":editions" : "");
       const existingCached = printsCache.get(cacheKey);
       if (
         !forceRefresh &&
@@ -732,17 +803,35 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
       try {
         const prints = await fetchAllScryfallPrints(query, fetchImpl);
         const first = prints.find((p) => p.lang === "en") ?? prints[0];
-        const selection = selectBestProxyVariants(
-          prints,
-          fallbackFromCatalog || !first
-            ? fallbackInput
-            : {
-                ...fallbackInput,
-                name: first.name,
-                typeLine: first.type_line ?? "",
-                oracleText: first.oracle_text ?? "",
-              },
-        );
+        const selection = {
+          ...selectBestProxyVariants(
+            prints,
+            fallbackFromCatalog || !first
+              ? fallbackInput
+              : {
+                  ...fallbackInput,
+                  name: first.name,
+                  typeLine: first.type_line ?? "",
+                  oracleText: first.oracle_text ?? "",
+                },
+          ),
+          ...(editions
+            ? {
+                editions: prints
+                  .filter(
+                    (p) =>
+                      p.oracle_id === resolvedOracleId &&
+                      (p.image_uris ?? p.card_faces?.[0]?.image_uris),
+                  )
+                  .map((p) => ({
+                    scryfallId: p.id,
+                    lang: p.lang,
+                    setCode: p.set,
+                    collectorNumber: p.collector_number,
+                  })),
+              }
+            : {}),
+        };
         printsCache.set(cacheKey, { fetchedAt: Date.now(), result: selection });
         sendJson(response, 200, { ok: true, ...selection, cached: false });
       } catch (err) {

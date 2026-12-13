@@ -71,6 +71,7 @@ const DEFAULT_LOBBY_BOTS = [
 ];
 
 async function fetchFrenchCard(card, onUpdate) {
+  if (card?.workshopPrint) return;
   if (!card || !card.name) return;
   if (card.frenchImageUrl) return;
 
@@ -436,6 +437,7 @@ export class SoloDraftController {
       }
 
       const s = data.session;
+      this.useSessionVersion(s);
       this.sessionId = s.sessionId;
       this.seed = s.seed;
       this.status = s.status;
@@ -540,6 +542,15 @@ export class SoloDraftController {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  useSessionVersion(session) {
+    this.workshopRevision = session.workshopRevision;
+    const toggle=document.getElementById("publish-to-leaderboard-toggle");
+    if(toggle){
+      toggle.disabled=Boolean(this.workshopRevision);
+      if(toggle.disabled)toggle.checked=false;
+    }
+  }
+
   async handleStartDraft() {
     let rawName = this.dom.playerNameInput?.value?.trim() || "";
     // Sanitize: max 16 chars, alphanumeric, french accented letters, spaces, hyphens, underscores
@@ -568,6 +579,8 @@ export class SoloDraftController {
         body: JSON.stringify({
           playerName: this.playerName,
           magicienSlug,
+          cubeKey: this.callbacks.getCubeKey?.() || "titou_tribal",
+          ...this.callbacks.getPractice?.(),
           seed,
           botIds: this.currentLobbyBots ? this.currentLobbyBots.map((b) => b.id) : undefined,
           randomizeSeats: true,
@@ -578,6 +591,7 @@ export class SoloDraftController {
       if (!data.ok) throw new Error(data.error || "Impossible de démarrer le draft.");
 
       const s = data.session;
+      this.useSessionVersion(s);
       this.sessionId = s.sessionId;
       this.seed = s.seed;
       this.status = s.status;
@@ -674,7 +688,7 @@ export class SoloDraftController {
     }
     if (this.dom.arenaHomologatedBadge) {
       if (session.isHomologated === false) {
-        this.dom.arenaHomologatedBadge.textContent = "🎓 Entraînement (Conseil IA)";
+        this.dom.arenaHomologatedBadge.textContent = this.workshopRevision ? "Entraînement · liste v"+this.workshopRevision : "🎓 Entraînement (Conseil IA)";
         this.dom.arenaHomologatedBadge.className = "hud-pill pill-training";
       } else {
         this.dom.arenaHomologatedBadge.textContent = "🛡️ Homologué";
@@ -1907,7 +1921,8 @@ export class SoloDraftController {
     } else {
       if (rankBadge) rankBadge.hidden = true;
       if (trainingBadge) trainingBadge.hidden = false;
-      if (publishTrainingBtn) {
+      if (publishTrainingBtn && this.workshopRevision) publishTrainingBtn.style.display = "none";
+      if (publishTrainingBtn && !this.workshopRevision) {
         publishTrainingBtn.style.display = "inline-flex";
         publishTrainingBtn.disabled = false;
         publishTrainingBtn.innerHTML = "<span>🏆 Inscrire ce score au Mur des Records !</span>";

@@ -11,6 +11,7 @@
     <meta name="theme-color" content="#0e1115" />
     <title>LMCDEU — Les Magiciens : Cube Digital Extended Universe</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./cards-workshop.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -920,12 +921,51 @@
          VIEW 3: CARDS & RANKING MATRIX
          ========================================================================== -->
     <section class="app-view view-cards" id="view-cards" hidden style="display: none">
+      <div class="cards-tools">
+        <div class="cards-switch" role="group" aria-label="Affichage des cartes">
+          <button id="cards-ranking" aria-pressed="true">Classement</button>
+          <button id="cards-mana" aria-pressed="false">Courbe de mana</button>
+        </div>
+        <button id="cards-add" class="cards-primary" hidden>＋ Ajouter une carte</button>
+        <div class="cards-switch" role="group" aria-label="CubeCobra">
+          <button id="cards-import" title="Importer le CSV CubeCobra" hidden>Importer CSV</button>
+          <button id="cards-export" title="Exporter le cube complet vers CubeCobra" disabled>Exporter CSV</button>
+        </div>
+        <div id="cards-selection" hidden>
+          <button id="cards-print">Imprimer la sélection</button>
+          <button id="cards-clear" aria-label="Effacer la sélection">×</button>
+        </div>
+        <button id="cards-draft">Draft solo →</button>
+        <button id="cards-filters" aria-expanded="false">Filtres</button>
+        <span id="cards-status" role="status"></span>
+      </div>
+      <dialog id="edition-dialog" class="cards-dialog" aria-labelledby="edition-title">
+        <button class="cards-close" aria-label="Fermer">×</button>
+        <h2 id="edition-title">Ajouter une carte</h2>
+        <p id="edition-cube"></p>
+        <form id="edition-form">
+          <input type="search" id="edition-name" aria-label="Nom de carte" placeholder="Nom anglais ou français" required minlength="2" maxlength="160" list="edition-names">
+          <datalist id="edition-names"></datalist>
+          <button class="cards-primary">Rechercher</button>
+        </form>
+        <p role="status" id="edition-message"></p>
+        <div id="edition-choices"></div>
+      </dialog>
+      <dialog id="import-dialog" class="cards-dialog" aria-labelledby="import-title">
+        <button class="cards-close" aria-label="Fermer">×</button>
+        <h2 id="import-title">Importer depuis CubeCobra</h2>
+        <p id="import-cube"></p>
+        <p>Choisissez le CSV de CubeCobra. Seule la liste principale sera remplacée. Les échanges précédents resteront dans l’historique, sans possibilité d’annulation.</p>
+        <input type="file" id="cards-file" accept=".csv,text/csv" aria-label="CSV CubeCobra">
+        <p role="status" id="import-message"></p>
+        <button id="import-confirm" class="cards-primary" disabled>Remplacer la liste partagée</button>
+      </dialog>
       <!-- Main Limited Grades Matrix Controls Bar -->
       <nav class="controls-bar" aria-label="Filtres du tableau de classement">
         <div class="controls-bar-inner">
           <!-- Set Filter Dropdown -->
           <div class="control-group">
-            <span class="control-group-label">Set</span>
+            <span class="control-group-label">Cube</span>
             <div class="select-wrapper">
               <select id="cube-select" aria-label="Sélectionner le Cube de la communauté">
                 <option value="titou_tribal" selected>👑 Titou — Tribal & Chromatique</option>
@@ -942,7 +982,7 @@
             <span class="control-group-label">Type</span>
             <div class="select-wrapper">
               <select id="type-select" aria-label="Filtrer par type de carte">
-                <option value="ALL">All types</option>
+                <option value="ALL">Tous les types</option>
                 <option value="Creature">Creature</option>
                 <option value="Instant">Instant</option>
                 <option value="Sorcery">Sorcery</option>
@@ -956,14 +996,14 @@
 
           <!-- Mana Value (CMC) Filter Chips -->
           <div class="control-group">
-            <span class="control-group-label">Mana Value</span>
+            <span class="control-group-label">Valeur de mana</span>
             <div
               class="cmc-chips-group"
               id="cmc-chips-group"
               role="group"
               aria-label="Filtrer par valeur de mana"
             >
-              <button class="cmc-chip active" data-cmc="ALL">All</button>
+              <button class="cmc-chip active" data-cmc="ALL">Tous</button>
               <button class="cmc-chip" data-cmc="0">0</button>
               <button class="cmc-chip" data-cmc="1">1</button>
               <button class="cmc-chip" data-cmc="2">2</button>
@@ -976,13 +1016,13 @@
 
           <!-- Search Input -->
           <div class="control-group search-group">
-            <span class="control-group-label">Search</span>
+            <span class="control-group-label">Recherche</span>
             <div class="search-input-wrapper">
               <span class="search-icon">🔍</span>
               <input
                 type="search"
                 id="card-search-input"
-                placeholder="Search card..."
+                placeholder="Rechercher une carte…"
                 aria-label="Rechercher une carte par son nom"
               />
             </div>
@@ -990,7 +1030,7 @@
 
           <!-- Shared Across Cubes Filter -->
           <div class="control-group shared-filter-group">
-            <span class="control-group-label">Cross-Cube</span>
+            <span class="control-group-label">Comparaison</span>
             <button
               id="shared-filter-btn"
               class="action-btn pill-btn"
@@ -1080,6 +1120,7 @@
       </div>
 
       <!-- The Limited Grades Tier Matrix Table (Desktop & Tablet) -->
+      <section id="mana-board" aria-label="Courbe de mana" hidden></section>
       <main class="matrix-container" id="matrix-container">
         <div class="matrix-table-wrapper">
           <table class="tier-matrix" id="tier-matrix">
@@ -1972,9 +2013,11 @@
 
           <div class="lobby-cube-info-banner">
             <span class="cube-badge-tag">🎲 CUBE SÉLECTIONNÉ</span>
-            <span class="cube-badge-name"
-              >Titou's Tribal & Chromatic Cube (545 cartes uniques)</span
-            >
+            <label for="solo-cube" class="cube-badge-name">Cube</label>
+            <select id="solo-cube" class="proxy-select" aria-label="Cube du Draft solo"></select>
+            <label id="solo-practice" hidden><input type="checkbox" id="solo-use-workshop"> Tester la liste physique en entraînement</label>
+            <span id="solo-version" role="status"></span>
+            <button type="button" class="proxy-mini-btn" id="solo-cards">Voir les cartes</button>
             <span class="cube-badge-meta">45 picks • 3 packs de 15 cartes • 8 sièges</span>
           </div>
 
