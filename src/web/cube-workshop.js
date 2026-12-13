@@ -44,7 +44,7 @@ function projectSuggestions(cube, list) {
   );
   state.cubesSuggestions[cube] = { ...base, maybeboard, upgrades };
 }
-function install(cube, result) {
+export function install(cube, result) {
   const list = result.list;
   if ((lists.get(cube)?.revision ?? -1) > list.revision) return;
   lists.set(cube, {
@@ -76,6 +76,10 @@ export function currentCards(cube, all) {
 }
 const verdicts = { keep: "Garder", retry: "Retester", cut: "Sortir" };
 function describe(event) {
+  if (event.action === "import") return "Import CubeCobra · " + event.count + " exemplaires";
+  if (event.action === "remove") return "Retrait · " + event.removed.name;
+  if (event.action === "add" || event.action === "edition")
+    return (event.action === "add" ? "Ajout · " : "Édition · ") + event.card.name + " · " + event.card.setCode + " #" + event.card.collectorNumber;
   if (event.action === "review")
     return (
       "Essai de " +
@@ -325,8 +329,9 @@ export function createWorkshopUI({ redraw, notify, addToBasket, showCards }) {
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     });
     const undone = new Set(list.history.map((event) => event.reverses));
+    const boundary = list.history.findLastIndex(e => e.action === "import" || e.action === "remove");
     const changes = list.history.filter(
-      (event, index) => event.action === "swap" && !undone.has(index),
+      (event, index) => index > boundary && event.action === "swap" && !undone.has(index),
     );
     const added = new Map(
       changes.filter((e) => list.ids.has(e.card.oracleId)).map((e) => [e.card.oracleId, e.card]),

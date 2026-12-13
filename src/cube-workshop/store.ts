@@ -14,7 +14,24 @@ export function createWorkshopStore(root: string, directory: string) {
     ) as {
       cards: {
         mainboard: {
+          cmc?: number;
+          tags?: string[];
+          finish?: string;
+          status?: string;
+          notes?: string;
+          colors?: string[];
+          colorCategory?: string;
+          type_line?: string;
           details: {
+            cmc: number;
+            colors: string[];
+            set: string;
+            collector_number: string;
+            layout: string;
+            language: string;
+            rarity: string;
+            artist: string;
+            mtgo_id?: number;
             oracle_id: string;
             name: string;
             scryfall_id: string;
@@ -25,14 +42,32 @@ export function createWorkshopStore(root: string, directory: string) {
         }[];
       };
     };
-    const cards = raw.cards.mainboard.map(({ details: d }): WorkshopCard => {
+    const cards = raw.cards.mainboard.map(({ details: d, ...row }): WorkshopCard => {
       if (!d.oracle_id || !d.name) throw new Error("Missing identity");
       return {
         oracleId: d.oracle_id,
         name: d.name,
         scryfallId: d.scryfall_id,
+        setCode: d.set,
+        collectorNumber: d.collector_number,
+        lang: d.language,
+        doubleFaced: ["transform", "modal_dfc", "double_faced_token", "reversible_card"].includes(
+          d.layout,
+        ),
+        cmc: row.cmc ?? d.cmc,
+        colors: row.colors ?? d.colors,
+        metadata: {
+          tags: row.tags?.join(", ") ?? "",
+          status: row.status ?? "Not Owned",
+          Finish: row.finish ?? "Non-foil",
+          Notes: row.notes ?? "",
+          Rarity: d.rarity,
+          Artist: d.artist,
+          "MTGO ID": String(d.mtgo_id ?? ""),
+          "Color Category": row.colorCategory ?? "",
+        },
         imageUrl: d.image_normal,
-        typeLine: d.type ?? "",
+        typeLine: row.type_line ?? d.type ?? "",
         oracleText: d.oracle_text ?? "",
       };
     });
@@ -66,7 +101,14 @@ export function createWorkshopStore(root: string, directory: string) {
       throw new Conflict(
         "La liste CubeCobra a changé. Réconciliation requise avant de modifier le cube.",
       );
-    return data;
+    // Older workshop revisions predate the printing metadata.
+    const byId = new Map(start.cards.map((card) => [card.scryfallId, card]));
+    return {
+      ...data,
+      cards: data.cards.map((card) =>
+        card.setCode ? card : { ...byId.get(card.scryfallId), ...card },
+      ),
+    };
   }
   async function save(cube: string, base: string, revision: number, change: Change) {
     const current = await load(cube);

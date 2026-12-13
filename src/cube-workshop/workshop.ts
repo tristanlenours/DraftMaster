@@ -6,8 +6,18 @@ export interface WorkshopCard {
   readonly typeLine?: string;
   readonly oracleText?: string;
   readonly manaCost?: string;
+  readonly cmc?: number;
+  readonly colors?: readonly string[];
+  readonly setCode?: string;
+  readonly collectorNumber?: string;
+  readonly lang?: string;
+  readonly doubleFaced?: boolean;
+  readonly metadata?: Readonly<Record<string, string>>;
 }
-export type Change =
+type Edit =
+  | { action: "add"; card: WorkshopCard }
+  | { action: "edition"; card: WorkshopCard; slot: number }
+  | { action: "remove"; slot: number }
   | { action: "suggest" | "withdraw"; card: WorkshopCard }
   | { action: "swap"; card: WorkshopCard; slot: number }
   | {
@@ -18,7 +28,8 @@ export type Change =
       comment: string;
     }
   | { action: "undo" };
-type Event = Change & {
+export type Change = Edit | { action: "import"; cards: readonly WorkshopCard[] };
+type Event = (Edit | { action: "import"; count: number }) & {
   at: string;
   removed?: WorkshopCard;
   fromMaybes?: boolean;
@@ -34,11 +45,56 @@ export class InvalidChange extends Error {}
 export function changeList(current: Workshop, change: Change, at: string): Workshop {
   const cards = [...current.cards];
   let maybes = [...current.maybes];
+  const boundary = current.history.findLastIndex(
+    (e) => e.action === "import" || e.action === "remove",
+  );
+  if (change.action === "import") {
+    if (
+      !change.cards.length ||
+      change.cards.length > 2000 ||
+      change.cards.some((c) => !c.scryfallId)
+    )
+      throw new InvalidChange("La liste doit contenir de 1 à 2 000 impressions identifiées.");
+    const ids = new Set(change.cards.map((c) => c.oracleId));
+    return {
+      cards: [...change.cards],
+      maybes: maybes.filter((c) => !ids.has(c.oracleId)),
+      history: [...current.history, { action: "import", count: change.cards.length, at }],
+    };
+  }
   let event: Event = { ...change, at };
-  if (change.action === "review") {
+  if (change.action === "add") {
+    if (!change.card.scryfallId || cards.length >= 2000)
+      throw new InvalidChange("Impression manquante ou limite de 2 000 cartes atteinte.");
+    cards.push(change.card);
+    maybes = maybes.filter((c) => c.oracleId !== change.card.oracleId);
+  } else if (change.action === "edition" || change.action === "remove") {
+    const removed = cards[change.slot];
+    if (!removed || !Number.isSafeInteger(change.slot))
+      throw new InvalidChange("Exemplaire introuvable.");
+    if (change.action === "remove") cards.splice(change.slot, 1);
+    else {
+      if (!change.card.scryfallId || removed.oracleId !== change.card.oracleId)
+        throw new InvalidChange("Édition incompatible.");
+      cards[change.slot] = removed.metadata
+        ? {
+            ...change.card,
+            metadata: {
+              ...removed.metadata,
+              "MTGO ID": "",
+              Artist: "",
+              Rarity: "",
+              ...change.card.metadata,
+            },
+          }
+        : change.card;
+    }
+    event = { ...event, removed };
+  } else if (change.action === "review") {
     const swap = current.history[change.exchange];
     if (
       !Number.isInteger(change.exchange) ||
+      change.exchange <= boundary ||
       swap?.action !== "swap" ||
       current.history.some((item) => item.reverses === change.exchange) ||
       current.history
@@ -62,7 +118,7 @@ export function changeList(current: Workshop, change: Change, at: string): Works
   } else if (change.action === "undo") {
     const reversed = new Set(current.history.map((item) => item.reverses));
     const index = current.history.findLastIndex(
-      (item, i) => item.action === "swap" && !reversed.has(i),
+      (item, i) => i > boundary && item.action === "swap" && !reversed.has(i),
     );
     const last = current.history[index];
     if (

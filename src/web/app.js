@@ -11,7 +11,7 @@ import { deactivateMultiplayerDraftView, initMultiplayerDraftView } from "./mult
 import { loadAndRenderLeaderboard, openDeckReviewModal } from "./records-view.js";
 import { SoloDraftController, openDeckShowcaseModal } from "./solo-draft.js";
 import { initTournamentManagementView } from "./tournaments.js";
-import {refreshWorkshop} from "./cube-workshop.js";
+import {refreshWorkshop, workshop} from "./cube-workshop.js";
 import { queuePrintCard } from "./proxy-transfer.js";
 import { initProxyStudioView, openProxyPickerForCard } from "./proxy-studio.js";
 
@@ -78,6 +78,11 @@ function initSoloDraft() {
     {
       onNavigateToRecords: () => navigateTo("records"),
       getCardLanguage: () => state.cardLanguage,
+      getCubeKey: () => state.activeCubeKey,
+      getPractice: () => {
+        const check=document.getElementById("solo-use-workshop");
+        return check.checked ? {workshopBase:check.dataset.base,workshopRevision:Number(check.dataset.revision)} : {};
+      },
     },
   );
 }
@@ -364,6 +369,8 @@ export function navigateTo(viewName, cubeKey = null) {
 
   if (viewName === "cubes") {
     renderCubesPage();
+  } else if (viewName === "draft") {
+    showSoloCube(state.activeCubeKey);
   } else if (viewName === "cards") {
     renderMatrix();
     void refreshWorkshop(state.activeCubeKey).then(()=>renderMatrix());
@@ -384,7 +391,51 @@ export function navigateTo(viewName, cubeKey = null) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function showSoloCube(cube) {
+  const select = document.getElementById("solo-cube");
+  select.value = cube;
+  document.querySelector(".cube-badge-name").textContent = CUBE_CONFIGS[cube].name;
+  const message = document.getElementById("solo-version");
+  const check=document.getElementById("solo-use-workshop");
+  const start=document.getElementById("start-solo-draft-btn");
+  check.checked=false;
+  document.getElementById("solo-practice").hidden=true;
+  const blocked=state.cubesMeta[cube]?.coachReadiness?.status==="blocked";
+  start.disabled=blocked;
+  if(blocked){
+    message.textContent="Draft solo indisponible pour ce cube · "+(state.cubesMeta[cube].coachReadiness.reason||"profil en préparation");
+    return;
+  }
+  message.textContent = "Version publiée";
+  void refreshWorkshop(cube).then(() => {
+    if (cube !== state.activeCubeKey) return;
+    const list = workshop(cube);
+    if (!list?.revision) return;
+    const missing=list.cards.filter(c=>!c.setCode||!c.scryfallId||!c.collectorNumber);
+    const reason=list.cards.length<360?"360 cartes minimum":missing.length?"édition à préciser pour "+missing[0].name:!list.analysis?"analyse indisponible":list.analysis.unknown.length?"hors catalogue · "+list.analysis.unknown.slice(0,3).join(", "):"";
+    if(reason){
+      message.textContent="Version publiée · entraînement sur la liste physique indisponible ("+reason+").";
+      return;
+    }
+    document.getElementById("solo-practice").hidden=false;
+    check.dataset.base=list.base;
+    check.dataset.revision=list.revision;
+    check.onchange=()=>{
+      message.textContent=check.checked?"Liste physique v"+list.revision+" · "+list.cards.length+" exemplaires · profils publiés · hors Mur des records":"Version publiée · les modifications de la liste physique v"+list.revision+" ne sont pas incluses.";
+    };
+    check.onchange();
+  });
+}
+
 function initRouter() {
+  const solo = document.getElementById("solo-cube");
+  for (const [key, config] of Object.entries(CUBE_CONFIGS)) solo.add(new Option(config.name,key));
+  solo.onchange = () => {
+    elements.cubeSelect.value = state.activeCubeKey = state.detailCubeKey = solo.value;
+    showSoloCube(solo.value);
+  };
+  document.getElementById("cards-draft").onclick = () => navigateTo("draft",state.activeCubeKey);
+  document.getElementById("solo-cards").onclick = () => navigateTo("cards",state.activeCubeKey);
   window.addEventListener("draftmaster-print-card", (event) => {
     queuePrintCard(event.detail);
     navigateTo("proxies");

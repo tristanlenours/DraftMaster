@@ -1,4 +1,6 @@
 import {currentCards,workshop,inWorkshop} from "./cube-workshop.js";
+import {physicalCopies} from "./workshop-print.js";
+import {renderWorkshopCards} from "./cards-workshop.js";
 import {libraryCards,myCards}  from "./proxy-library.js";
 // Card explorer: tier matrix, list views, filtering and the hover popover.
 import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
@@ -89,7 +91,8 @@ function getFilteredCards() {
     const combined=[...shared.map(card=>all.get(card.oracleId)||card),...suggestions.map((item) => getOrBuildCardObject(item.card, cubeKey))];
     baseCards=[...new Map(combined.filter(card=>!inWorkshop(card,cubeKey)).map(card=>[card.oracleId,card])).values()];
   } else {
-    baseCards = currentCards(cubeKey,libraryCards());
+    const list=workshop(cubeKey);
+    baseCards = list ? physicalCopies(list,libraryCards()) : currentCards(cubeKey,libraryCards());
   }
 
   return baseCards.filter((card) => {
@@ -140,7 +143,7 @@ export function renderMatrix() {
   const cubeKey = state.activeCubeKey;
   const cubeName = CUBE_CONFIGS[cubeKey]?.name || "Cube";
 
-  const totalInCube = currentCards(cubeKey,libraryCards()).length;
+  const totalInCube = workshop(cubeKey)?.cards.length ?? currentCards(cubeKey,libraryCards()).length;
 
   if (state.onlyUpgrades) {
     elements.resultsStats.innerHTML = `
@@ -190,13 +193,14 @@ export function renderMatrix() {
   const list=workshop(cubeKey);
   if(list?.revision){
     const info=document.createElement("span");
-    info.textContent=" · Liste partagée v"+list.revision+" · "+list.cards.length+" exemplaires · tiers recalculés · affinités publiées";
+    info.textContent="Liste partagée v"+list.revision+" · "+list.cards.length+" exemplaires";
     elements.resultsStats.append(info);
   }
   // Clear desktop table
   elements.matrixTbody.innerHTML = "";
   // Clear mobile list
   elements.mobileTierList.innerHTML = "";
+  if(renderWorkshopCards(filteredCards,renderMatrix,openCardModal))return;
 
   // Bucket cards by Tier -> Color
   const buckets = {};
@@ -530,7 +534,7 @@ function showCardPopover(card, anchorElement) {
   elements.cardHoverPopover.style.display = "block";
   positionCardPopover(anchorElement);
 
-  if (isFr && !card.frenchImageUrl) {
+  if (isFr && !card.frenchImageUrl && !card.workshopPrint) {
     fetchFrenchCardOnDemand(card, (updated) => {
       if (activePopoverCard?.name === updated.name) {
         const newSrc = updated.frenchLargeImageUrl || updated.frenchImageUrl;

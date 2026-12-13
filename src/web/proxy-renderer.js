@@ -877,6 +877,7 @@ export function approveImage(key, image) {
 }
 
 export function approvedImage(params) {
+  if(params.variant?.exactPrint)return undefined;
   return approved.get(enhancementKey(params));
 }
 

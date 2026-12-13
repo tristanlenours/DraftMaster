@@ -1,4 +1,5 @@
 import type { EnrichedCard, FinalDeckSummary } from "../simulation/detailed-simulation.ts";
+import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import type {
   DeckArchetype,
   DeckTier,
@@ -51,6 +52,7 @@ export interface SoloDraftSeatDto {
 }
 
 export interface SoloDraftStartInput {
+  readonly practice?: CubeSnapshot | undefined;
   readonly playerName: string;
   readonly cubeKey?: string | undefined;
   readonly seed?: number | undefined;
@@ -65,6 +67,8 @@ export interface SoloDraftStartInput {
 
 /** Minimal durable state of an in-progress Solo session; picks are replayed on restore. */
 export interface SoloDraftPersistenceSnapshot {
+  readonly practice?: CubeSnapshot;
+  readonly practiceProfile?: string;
   readonly sessionId: string;
   readonly seed: number;
   readonly playerName: string;
@@ -115,6 +119,7 @@ export interface SoloDeckBuildInput {
 }
 
 export interface SoloDraftStateDto {
+  readonly workshopRevision?: number;
   readonly sessionId: string;
   readonly seed: number;
   readonly cubeKey: string;

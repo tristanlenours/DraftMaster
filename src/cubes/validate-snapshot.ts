@@ -13,10 +13,12 @@ export interface CardInstance {
   readonly setCode: string;
   readonly collectorNumber: string;
   readonly finish?: string;
+  readonly lang?: string;
+  readonly doubleFaced?: boolean;
 }
 
 export interface CubeSnapshotSource {
-  readonly provider: "CubeCobra";
+  readonly provider: "CubeCobra" | "DraftMaster";
   readonly cubeId: string;
   readonly shortId: string;
   readonly cubeName: string;

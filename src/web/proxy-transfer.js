@@ -23,5 +23,9 @@ export function printDraft(cards, lands = {}) {
   const basicLands = Object.fromEntries(
     Object.entries(lands).filter(([name]) => !cards.some((c) => c.name === name)),
   );
-  printList(formatMtgaDeckText({ cards, basicLands }));
+  if (cards.length && cards.every(c=>c.workshopPrint)) {
+    queuePrintCard({copies:cards.map(c=>({...c,scryfallId:c.workshopPrint}))});
+    if(Object.values(basicLands).some(n=>n>0)) pending=formatMtgaDeckText({cards:[],basicLands});
+    window.dispatchEvent(new CustomEvent("draftmaster-print"));
+  } else printList(formatMtgaDeckText({ cards, basicLands }));
 }

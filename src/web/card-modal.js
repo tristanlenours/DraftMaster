@@ -260,7 +260,7 @@ export function openCardModal(card, comparisonOverride) {
     window.dispatchEvent(new CustomEvent("draftmaster-print-card", { detail: target }));
   }
   if (printLink) {
-    printLink.href = "/proxies?" + new URLSearchParams({cube:cubeKey,card:card.name,print:card.oracleId});
+    printLink.href = "/proxies?" + new URLSearchParams({cube:cubeKey,card:card.name,print:card.oracleId,...(card.workshopPrint?{edition:card.workshopPrint}:{})});
     printLink.onclick = (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();

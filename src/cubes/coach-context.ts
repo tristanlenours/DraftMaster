@@ -73,7 +73,7 @@ function sha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
-function computeBombThreshold(
+export function computeBombThreshold(
   snapshot: Readonly<CubeSnapshot>,
   catalog: Readonly<CardCatalog>,
 ): number {
