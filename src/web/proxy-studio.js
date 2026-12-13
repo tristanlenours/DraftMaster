@@ -1,9 +1,20 @@
 // Proxy & Scans Studio: dual-variant (Classic + Popular Original) high-res card browser,
 // Hybrid French proxy renderer, Scryfall print picker, A4 3x3 print sheet & ZIP exporter.
 import { elements, escapeHtml, state } from "./app-state.js";
+import {
+  createWorkshopUI,
+  refreshWorkshop,
+  inWorkshop,
+  currentCards,
+  workshop,
+} from "./cube-workshop.js";
+import { bindProof, compositeProof, shareTranslation } from "./proxy-proof.js";
 import { CUBE_CONFIGS } from "./cube-config.js";
 import { parseMtgaDeckText } from "./mtga-deck-text.js";
 import {
+  approvedImage,
+  approveImage,
+  enhancementKey,
   clearProxyRenderCache,
   canvasToPngBytes,
   renderProxyCardDataUrl,
@@ -12,7 +23,7 @@ import {
   shouldUseFrenchCanvasRender,
   toProxiedImageUrl,
 } from "./proxy-renderer.js";
-import { createBleedImageUrl } from "./proxy-bleed.js";
+import { createBleedImageUrl, clearBleedCache } from "./proxy-bleed.js";
 import {
   checkMpcThumbnailCompatibility,
   isMpcVariant,
@@ -25,10 +36,28 @@ import {
   renderCustomRecord,
 } from "./proxy-custom-editor.js";
 import { computeCutMarks, computeSheetLayout, paginatePrintSlots } from "./proxy-print-layout.js";
+import { night, deckRows } from "./proxy-night.js";
+import { takePrintList, takePrintCard } from "./proxy-transfer.js";
+import { projectsUI } from "./proxy-projects.js";
+import { createGallery } from "./proxy-gallery.js";
+import { qualityPicker } from "./proxy-quality.js";
+import { production, adjustSheets } from "./proxy-production.js";
 import { buildZipArchive } from "./proxy-zip.js";
 
+import {
+  libraryCards,
+  maybeCards,
+  myCards,
+  rememberCard,
+  togglePersonal,
+} from "./proxy-library.js";
+
+const normalize = (text) =>
+  (text || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 const OVERRIDES_STORAGE_KEY = "draftmaster_proxy_overrides_v1";
 const PAGE_SIZE = 24;
+let reportNight;
+let gallery;
 
 const proxyState = {
   initialized: false,
@@ -36,6 +65,7 @@ const proxyState = {
   catalogLoading: false,
   catalogEntries: {},
   localOverrides: {},
+  cube: null,
   sourceKey: "titou_tribal",
   customDeckOracleIds: null,
   searchQuery: "",
@@ -46,12 +76,17 @@ const proxyState = {
   frEngine: "retext", // "retext" (real scan, French text in place) | "frame" (DraftMaster frame)
   exportScale: 2, // 1 = 300 DPI, 2 = 600 DPI for PNG/ZIP/print exports
   perCardVariant: new Map(), // oracleId -> "classic" | "original"
-  basket: new Map(), // oracleId -> { quantity, variant }
+  basket: new Map(), // oracleId -> { quantity }
   visibleCount: PAGE_SIZE,
   cropMarks: true,
   gapMm: 0,
+  offsets: {},
+  projectEntries: new Map(),
   includeBackFaces: true,
-  pageFormat: "a4", // "a4" | "letter"
+  cardModes: new Map(),
+  paperWidthMm: 210,
+  paperHeightMm: 297,
+  pageFormat: "a4",
   bleedMm: 0, // 0 | 1 | 2 — generated print bleed around each card
   duplex: false, // backs on mirrored pages, aligned after a long-edge flip
   pickerCard: null,
@@ -142,7 +177,10 @@ function buildFallbackEntry(card) {
 }
 
 function getMergedEntry(card) {
-  const base = proxyState.catalogEntries[card.oracleId] || buildFallbackEntry(card);
+  if (proxyState.projectEntries.has(card.oracleId))
+    return proxyState.projectEntries.get(card.oracleId);
+  const base =
+    proxyState.catalogEntries[card.oracleId] || card.proxyEntry || buildFallbackEntry(card);
   const override = proxyState.localOverrides[card.oracleId];
   if (!override) return base;
   return {
@@ -170,8 +208,28 @@ function getActiveVariant(card, entry) {
   };
 }
 
+const workshopUI = createWorkshopUI({
+  redraw: renderProxyGrid,
+  notify: showToast,
+  addToBasket(card) {
+    rememberCard(card);
+    proxyState.basket.set(card.oracleId, {
+      quantity: proxyState.basket.get(card.oracleId)?.quantity || 1,
+    });
+  },
+  showCards(source) {
+    const select = document.getElementById("proxy-source-select");
+    select.value = source;
+    select.dispatchEvent(new Event("change"));
+  },
+});
+
 function getSourceCards() {
-  const cards = state.cards || [];
+  const cards = [...libraryCards().values()];
+  if (proxyState.searchQuery.trim()) return cards;
+  if (proxyState.sourceKey.startsWith("maybe:")) return maybeCards(proxyState.cube);
+  if (proxyState.sourceKey === "BASKET")
+    return cards.filter((card) => proxyState.basket.has(card.oracleId));
   if (proxyState.sourceKey === "ALL") {
     return cards;
   }
@@ -179,23 +237,19 @@ function getSourceCards() {
     const idSet = proxyState.customDeckOracleIds;
     return cards.filter((c) => idSet.has(c.oracleId));
   }
-  return cards.filter(
-    (card) =>
-      Array.isArray(card.presentInCubes) && card.presentInCubes.includes(proxyState.sourceKey),
-  );
+  return currentCards(proxyState.cube, libraryCards());
 }
 
 function getFilteredCards() {
   const base = getSourceCards();
-  const query = proxyState.searchQuery.trim().toLowerCase();
+  const query = normalize(proxyState.searchQuery);
 
   return base.filter((card) => {
     const entry = getMergedEntry(card);
     if (query) {
-      const matchEn = card.name?.toLowerCase().includes(query);
+      const matchEn = normalize(card.name).includes(query);
       const matchFr =
-        card.frenchName?.toLowerCase().includes(query) ||
-        entry.french?.name?.toLowerCase().includes(query);
+        normalize(card.frenchName).includes(query) || normalize(entry.french?.name).includes(query);
       if (!matchEn && !matchFr) return false;
     }
 
@@ -212,14 +266,17 @@ function getFilteredCards() {
 
     if (proxyState.statusFilter !== "ALL") {
       const { variant } = getActiveVariant(card, entry);
-      const usesRender = shouldUseFrenchCanvasRender(variant, entry.french, proxyState.renderMode);
+      const usesRender = shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card));
       if (proxyState.statusFilter === "selected" && !proxyState.basket.has(card.oracleId)) {
         return false;
       }
       if (proxyState.statusFilter === "has_original" && !entry.original) {
         return false;
       }
-      if (proxyState.statusFilter === "official_fr" && usesRender) {
+      if (
+        proxyState.statusFilter === "official_fr" &&
+        (!variant.isOfficialFrenchScan || usesRender)
+      ) {
         return false;
       }
       if (proxyState.statusFilter === "proxy_fr" && !usesRender) {
@@ -276,14 +333,13 @@ function updateStatsBar(filteredCards) {
 }
 
 function getOrderedBasketSelections() {
-  const cardsByOracleId = new Map((state.cards || []).map((c) => [c.oracleId, c]));
+  const cardsByOracleId = libraryCards();
   const items = [];
   for (const [oracleId, item] of proxyState.basket.entries()) {
     const card = cardsByOracleId.get(oracleId);
     if (!card) continue;
     const entry = getMergedEntry(card);
-    const variantKind = item.variant === "original" && entry.original ? "original" : "classic";
-    const variant = variantKind === "original" ? entry.original : entry.classic;
+    const { kind: variantKind, variant } = getActiveVariant(card, entry);
     items.push({
       card,
       entry,
@@ -309,10 +365,26 @@ function computeTotalPrintSlots(selections) {
 
 function updateBasketTray() {
   const selections = getOrderedBasketSelections();
-  const customCount = getCustomPrintRecords().reduce((sum, r) => sum + r.card.quantity, 0);
+  const customCount = proxyState.projectMode
+    ? 0
+    : getCustomPrintRecords().reduce((sum, r) => sum + r.card.quantity, 0);
   const totalCards = selections.reduce((sum, s) => sum + s.quantity, 0) + customCount;
   const totalSlots = computeTotalPrintSlots(selections) + customCount;
-  const totalPages = totalSlots > 0 ? Math.ceil(totalSlots / 9) : 0;
+  const layout = computeSheetLayout({ ...proxyState, autoFit: true });
+  const duplex = proxyState.duplex && proxyState.includeBackFaces;
+  const totalPages = duplex
+    ? paginatePrintSlots(
+        [
+          ...selections.flatMap((sel) =>
+            Array.from({ length: sel.quantity }, () =>
+              sel.hasBackFace ? [{ face: "front" }, { face: "back" }] : [{ face: "front" }],
+            ).flat(),
+          ),
+          ...Array.from({ length: customCount }, () => ({ face: "front" })),
+        ],
+        { ...layout, duplex },
+      ).length
+    : Math.ceil(totalSlots / layout.perPage);
 
   const countEl = document.getElementById("proxy-tray-count");
   const pagesEl = document.getElementById("proxy-tray-pages");
@@ -330,7 +402,7 @@ function updateBasketTray() {
     pagesEl.textContent =
       totalPages === 0
         ? "Sélectionnez des cartes ou importez un deck"
-        : `${totalSlots} face${totalSlots > 1 ? "s" : ""} • ${totalPages} page${totalPages > 1 ? "s" : ""} A4 (3×3, 63×88 mm)`;
+        : `${totalSlots} face${totalSlots > 1 ? "s" : ""} • ${totalPages} page${totalPages > 1 ? "s" : ""} ${layout.page.label} (${layout.columns}×${layout.rows}, 63×88 mm)`;
   }
   if (printBtn) printBtn.disabled = totalCards === 0 || proxyState.isExporting;
   if (zipBtn) zipBtn.disabled = totalCards === 0 || proxyState.isExporting;
@@ -339,12 +411,16 @@ function updateBasketTray() {
 
 function renderCardTilePreview(imgEl, card, entry, variant) {
   if (!imgEl || !variant) return;
-  const renderToken = `${card.oracleId}:${variant.scryfallId}:${proxyState.renderMode}:${proxyState.frEngine}:${entry.french?.name}:${entry.french?.rulesText}`;
+  const renderToken = `${card.oracleId}:${variant.scryfallId}:${modeFor(card)}:${proxyState.frEngine}:${entry.french?.name}:${entry.french?.rulesText}`;
   imgEl.dataset.renderToken = renderToken;
 
+  const enhanced = approvedImage(renderParams(card, entry, variant));
+  if (enhanced) {
+    imgEl.src = enhanced.dataUrl;
+    return Promise.resolve(enhanced);
+  }
   const needsCanvas =
-    isMpcVariant(variant) ||
-    shouldUseFrenchCanvasRender(variant, entry.french, proxyState.renderMode);
+    isMpcVariant(variant) || shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card));
   if (!needsCanvas) {
     imgEl.src = toProxiedImageUrl(variant.largeUrl || variant.pngUrl);
     return Promise.resolve(null);
@@ -356,7 +432,7 @@ function renderCardTilePreview(imgEl, card, entry, variant) {
     card,
     variant,
     french: entry.french,
-    renderMode: proxyState.renderMode,
+    renderMode: modeFor(card),
     engine: proxyState.frEngine,
     face: "front",
   })
@@ -378,7 +454,10 @@ function renderProxyGrid() {
   const loadMoreBtn = document.getElementById("proxy-btn-load-more");
   if (!grid) return;
 
+  workshopUI.render(proxyState.cube, libraryCards());
+  reportNight?.();
   const filtered = getFilteredCards();
+  gallery?.render(filtered);
   updateStatsBar(filtered);
   updateBasketTray();
 
@@ -395,6 +474,13 @@ function renderProxyGrid() {
   }
 
   const slice = filtered.slice(0, proxyState.visibleCount);
+  const cube = proxyState.cube;
+  const manual = new Set(
+    myCards(cube)
+      .filter((c) => !inWorkshop(c, cube))
+      .map((c) => c.oracleId),
+  );
+  const suggested = new Set(maybeCards(cube).map((c) => c.oracleId));
   const fragment = document.createDocumentFragment();
 
   for (const card of slice) {
@@ -402,7 +488,7 @@ function renderProxyGrid() {
     const { kind, variant } = getActiveVariant(card, entry);
     const basketEntry = proxyState.basket.get(card.oracleId);
     const isSelected = Boolean(basketEntry);
-    const usesFrRender = shouldUseFrenchCanvasRender(variant, entry.french, proxyState.renderMode);
+    const usesFrRender = shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card));
     const displayNameFr = entry.french?.name || card.frenchName || card.name;
     const hasOriginal = Boolean(entry.original);
 
@@ -410,16 +496,24 @@ function renderProxyGrid() {
     tile.className = `proxy-card-tile${isSelected ? " is-selected" : ""}`;
     tile.dataset.oracleId = card.oracleId;
 
-    const statusBadgeHtml = isMpcVariant(variant)
-      ? `<span class="proxy-badge badge-proxy-fr" title="Rendu communautaire MPC Autofill haute définition">MPC HD</span>`
-      : usesFrRender
-        ? `<span class="proxy-badge badge-proxy-fr" title="Texte français synthétisé en haute définition sur l'artwork">Proxy FR HD</span>`
-        : variant.isOfficialFrenchScan
-          ? `<span class="proxy-badge badge-official-fr" title="Scan officiel Wizards en français haute définition">Scan FR Officiel</span>`
-          : `<span class="proxy-badge badge-raw-en" title="Scan brut en anglais">Scan VO</span>`;
+    const statusBadgeHtml = card.isToken
+      ? '<span class="proxy-badge badge-treatment">Jeton</span>'
+      : variant.frozen
+        ? '<span class="proxy-badge badge-proxy-fr">Projet · image figée</span>'
+        : approvedImage(renderParams(card, entry, variant))
+          ? '<span class="proxy-badge badge-proxy-fr">IA validée</span>'
+          : usesFrRender && needsReview(card, entry)
+            ? '<span class="proxy-badge badge-raw-en">Traduction à vérifier</span>'
+            : isMpcVariant(variant)
+              ? `<span class="proxy-badge badge-proxy-fr" title="Rendu communautaire MPC Autofill haute définition">MPC HD</span>`
+              : usesFrRender
+                ? `<span class="proxy-badge badge-proxy-fr" title="Texte français synthétisé en haute définition sur l'artwork">Proxy FR HD</span>`
+                : variant.isOfficialFrenchScan
+                  ? `<span class="proxy-badge badge-official-fr" title="Scan officiel Wizards en français haute définition">Scan FR Officiel</span>`
+                  : `<span class="proxy-badge badge-raw-en" title="Scan brut en anglais">Scan VO</span>`;
 
     const treatmentBadge = variant?.treatmentLabel
-      ? `<span class="proxy-badge badge-treatment">${escapeHtml(variant.treatmentLabel)}</span>`
+      ? `<span class="proxy-badge badge-treatment">${escapeHtml(variant.treatmentLabel)} · ${escapeHtml(variant.setCode.toUpperCase())} #${escapeHtml(variant.collectorNumber)}</span>`
       : "";
 
     tile.innerHTML = `
@@ -449,10 +543,12 @@ function renderProxyGrid() {
           }
         </div>
 
+        ${workshop(cube)?.analysis?.tiers[card.oracleId] ? `<small>Tier du cube · ${escapeHtml(workshop(cube).analysis.tiers[card.oracleId])}</small>` : ""}
         <div class="proxy-variant-switch" role="group" aria-label="Choisir l'illustration">
           <button
             type="button"
             class="proxy-variant-btn${kind === "classic" ? " active" : ""}"
+            aria-pressed="${kind === "classic"}"
             data-action="variant"
             data-variant="classic"
           >
@@ -461,6 +557,7 @@ function renderProxyGrid() {
           <button
             type="button"
             class="proxy-variant-btn${kind === "original" ? " active" : ""}"
+            aria-pressed="${kind === "original"}"
             data-action="variant"
             data-variant="original"
             ${hasOriginal ? "" : 'title="Cliquez sur Prints pour choisir une illustration alternative"'}
@@ -469,6 +566,11 @@ function renderProxyGrid() {
           </button>
         </div>
 
+        ${workshopUI.controls(cube, card, suggested.has(card.oracleId))}
+        <button type="button" class="proxy-mini-btn" data-action="maybe"
+          ${!manual.has(card.oracleId) && (suggested.has(card.oracleId) || inWorkshop(card, cube)) ? "disabled" : ""}>
+          ${manual.has(card.oracleId) ? "− Retirer de ma maybeboard" : suggested.has(card.oracleId) ? (workshop(cube)?.maybes.some((c) => c.oracleId === card.oracleId) ? "Maybeboard commune" : "Maybeboard IA") : inWorkshop(card, cube) ? "Déjà dans le cube" : "+ Ma maybeboard"} · ${escapeHtml(CUBE_CONFIGS[cube].name)}
+        </button>
         <div class="proxy-card-actions">
           ${
             isSelected
@@ -512,31 +614,42 @@ function renderProxyGrid() {
       const btn = event.target.closest("button[data-action]");
       if (!btn) {
         if (event.target.closest(".proxy-card-visual")) {
-          void openProxyPickerForCard(card);
+          void openProxyPickerForCard(card, kind);
         }
         return;
       }
       const action = btn.dataset.action;
-      if (action === "variant") {
+      if (action === "swap") workshopUI.swap(cube, card);
+      else if (action === "share") workshopUI.share(cube, card);
+      else if (action === "maybe") {
+        try {
+          togglePersonal(cube, card, entry);
+          renderProxyGrid();
+          showToast("Maybeboard mise à jour dans ce navigateur.");
+        } catch {
+          showToast("Enregistrement local impossible.", "error");
+        }
+      } else if (action === "variant") {
         const targetVariant = btn.dataset.variant;
         if (targetVariant === "original" && !entry.original) {
           void openProxyPickerForCard(card, "original");
           return;
         }
         proxyState.perCardVariant.set(card.oracleId, targetVariant);
-        if (proxyState.basket.has(card.oracleId)) {
-          const prev = proxyState.basket.get(card.oracleId);
-          proxyState.basket.set(card.oracleId, { ...prev, variant: targetVariant });
+        if (!variant.frozen) {
+          (proxyState.localOverrides[card.oracleId] ??= {}).preferredSlot = targetVariant;
+          saveLocalOverrides();
         }
         renderProxyGrid();
       } else if (action === "select") {
-        proxyState.basket.set(card.oracleId, { quantity: 1, variant: kind });
+        rememberCard(card);
+        proxyState.basket.set(card.oracleId, { quantity: 1 });
         renderProxyGrid();
       } else if (action === "inc") {
-        const prev = proxyState.basket.get(card.oracleId) || { quantity: 0, variant: kind };
+        const prev = proxyState.basket.get(card.oracleId) || { quantity: 0 };
         proxyState.basket.set(card.oracleId, {
           ...prev,
-          quantity: Math.min(20, prev.quantity + 1),
+          quantity: Math.min(500, prev.quantity + 1),
         });
         renderProxyGrid();
       } else if (action === "dec") {
@@ -574,7 +687,7 @@ async function downloadSingleCardPng(card, entry, kind, variant) {
       card,
       variant,
       french: entry.french,
-      renderMode: proxyState.renderMode,
+      renderMode: modeFor(card),
       engine: proxyState.frEngine,
       outputScale: proxyState.exportScale,
       face: "front",
@@ -596,7 +709,7 @@ async function downloadSingleCardPng(card, entry, kind, variant) {
 
 async function downloadSelectedZip() {
   const selections = getOrderedBasketSelections();
-  const customRecords = getCustomPrintRecords();
+  const customRecords = proxyState.projectMode ? [] : getCustomPrintRecords();
   if ((selections.length === 0 && customRecords.length === 0) || proxyState.isExporting) return;
 
   proxyState.isExporting = true;
@@ -618,7 +731,7 @@ async function downloadSelectedZip() {
         card: sel.card,
         variant: sel.variant,
         french: sel.entry.french,
-        renderMode: proxyState.renderMode,
+        renderMode: modeFor(sel.card),
         engine: proxyState.frEngine,
         outputScale: proxyState.exportScale,
         face: "front",
@@ -629,7 +742,7 @@ async function downloadSelectedZip() {
               card: sel.card,
               variant: sel.variant,
               french: sel.entry.french,
-              renderMode: proxyState.renderMode,
+              renderMode: modeFor(sel.card),
               engine: proxyState.frEngine,
               outputScale: proxyState.exportScale,
               face: "back",
@@ -699,7 +812,7 @@ function applyPrintPageSize(page) {
     styleEl.id = "proxy-print-page-style";
     document.head.appendChild(styleEl);
   }
-  styleEl.textContent = `@page { size: ${page.cssSize} portrait; margin: 0; }`;
+  styleEl.textContent = `@page { size: ${page.cssSize}${page.id === "photo" || page.id === "custom" ? "" : " portrait"}; margin: 0; }`;
 }
 
 function buildCutMarksSvg(layout) {
@@ -715,7 +828,7 @@ function buildCutMarksSvg(layout) {
 
 async function openPrintSheetsPreview() {
   const selections = getOrderedBasketSelections();
-  const customRecords = getCustomPrintRecords();
+  const customRecords = proxyState.projectMode ? [] : getCustomPrintRecords();
   if ((selections.length === 0 && customRecords.length === 0) || proxyState.isExporting) return;
 
   const modal = document.getElementById("proxy-print-modal");
@@ -732,11 +845,18 @@ async function openPrintSheetsPreview() {
 
   try {
     const layout = computeSheetLayout({
+      autoFit: true,
+      marginMm: proxyState.marginMm,
       pageFormat: proxyState.pageFormat,
+      paperWidthMm: proxyState.paperWidthMm,
+      paperHeightMm: proxyState.paperHeightMm,
       gapMm: proxyState.gapMm,
       bleedMm: proxyState.bleedMm,
     });
     if (!layout.fits) {
+      throw new Error("Réduisez les marges ou le fond perdu pour ce format.");
+    }
+    if (layout.marginXMm < 3 || layout.marginYMm < 3) {
       showToast(
         `Marges de ${Math.min(layout.marginXMm, layout.marginYMm).toFixed(1)} mm : réduisez le fond perdu ou l'espacement pour une imprimante domestique.`,
         "warning",
@@ -754,7 +874,7 @@ async function openPrintSheetsPreview() {
         card: sel.card,
         variant: sel.variant,
         french: sel.entry.french,
-        renderMode: proxyState.renderMode,
+        renderMode: modeFor(sel.card),
         engine: proxyState.frEngine,
         outputScale: proxyState.exportScale,
         face: "front",
@@ -765,26 +885,23 @@ async function openPrintSheetsPreview() {
               card: sel.card,
               variant: sel.variant,
               french: sel.entry.french,
-              renderMode: proxyState.renderMode,
+              renderMode: modeFor(sel.card),
               engine: proxyState.frEngine,
               outputScale: proxyState.exportScale,
               face: "back",
             })
           : null;
 
-      const frontUrl = await createBleedImageUrl(frontRendered.dataUrl, layout.bleedMm).catch(
-        () => frontRendered.dataUrl,
-      );
+      const frontUrl = await createBleedImageUrl(frontRendered.dataUrl, layout.bleedMm, proxyState);
       const backUrl = backRendered
-        ? await createBleedImageUrl(backRendered.dataUrl, layout.bleedMm).catch(
-            () => backRendered.dataUrl,
-          )
+        ? await createBleedImageUrl(backRendered.dataUrl, layout.bleedMm, proxyState)
         : null;
 
       for (let copy = 1; copy <= sel.quantity; copy++) {
         done += 1;
         slots.push({
           face: "front",
+          id: sel.card.oracleId + "-" + copy + "-front",
           label: sel.entry.french?.name || sel.card.name,
           url: frontUrl,
         });
@@ -792,6 +909,7 @@ async function openPrintSheetsPreview() {
           done += 1;
           slots.push({
             face: "back",
+            id: sel.card.oracleId + "-" + copy + "-back",
             label: `${sel.entry.french?.name || sel.card.name} (Verso)`,
             url: backUrl,
           });
@@ -806,10 +924,16 @@ async function openPrintSheetsPreview() {
       const canvas = await renderCustomRecord(record, proxyState.exportScale);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       const sourceUrl = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png");
-      const url = await createBleedImageUrl(sourceUrl, layout.bleedMm).catch(() => sourceUrl);
+      const url = await createBleedImageUrl(sourceUrl, layout.bleedMm, proxyState);
+      if (blob) URL.revokeObjectURL(sourceUrl);
       for (let copy = 1; copy <= record.card.quantity; copy++) {
         done += 1;
-        slots.push({ face: "front", label: record.card.name, url });
+        slots.push({
+          id: "custom-" + record.card.id + "-" + copy + "-front",
+          face: "front",
+          label: record.card.name,
+          url,
+        });
       }
       if (progressText) {
         progressText.textContent = `Préparation des planches : ${done} / ${totalSlots}...`;
@@ -844,7 +968,7 @@ async function openPrintSheetsPreview() {
           const cell = layout.cells[index];
           if (!slot || !cell) return "";
           return `
-            <div class="proxy-a4-cell" style="left:${cell.xMm}mm;top:${cell.yMm}mm;width:${layout.cellWidthMm}mm;height:${layout.cellHeightMm}mm">
+            <div class="proxy-a4-cell" data-index="${index}" style="left:${cell.xMm}mm;top:${cell.yMm}mm;width:${layout.cellWidthMm}mm;height:${layout.cellHeightMm}mm">
               <img src="${slot.url}" alt="${escapeHtml(slot.label)}" />
             </div>`;
         })
@@ -852,13 +976,14 @@ async function openPrintSheetsPreview() {
       sheet.innerHTML = `
         ${cells}
         ${cutMarks}
-        <div class="proxy-a4-page-meta">
+        <div class="proxy-a4-page-meta" ${layout.marginYMm < 10 || layout.page.widthMm < 160 ? "hidden" : ""}>
           DraftMaster Proxies FR • Page ${pageIdx + 1} / ${pages.length}${sideLabel(page.side)} • ${pageLabel} • cartes 63×88 mm${layout.bleedMm ? ` + ${layout.bleedMm} mm de fond perdu` : ""} (imprimer à 100 %, sans mise à l'échelle)
         </div>
       `;
       sheetsContainer.appendChild(sheet);
     });
 
+    adjustSheets(sheetsContainer, layout, pages, proxyState, showToast);
     if (titleEl) titleEl.textContent = `Planches ${pageLabel} prêtes à imprimer`;
     if (summaryEl) {
       summaryEl.textContent = `${slots.length} carte${slots.length > 1 ? "s" : ""} sur ${pages.length} page${pages.length > 1 ? "s" : ""} ${pageLabel} (63×88 mm • Échelle 100 %${layout.bleedMm ? ` • fond perdu ${layout.bleedMm} mm` : ""}${proxyState.duplex && proxyState.includeBackFaces ? " • recto-verso" : ""})`;
@@ -876,9 +1001,160 @@ async function openPrintSheetsPreview() {
 }
 
 function closePrintSheetsPreview() {
+  clearBleedCache();
+  document.getElementById("proxy-print-sheets-container").replaceChildren();
   const modal = document.getElementById("proxy-print-modal");
   if (modal) modal.hidden = true;
   document.body.classList.remove("proxy-print-modal-open");
+}
+
+function needsReview(card, entry) {
+  return (
+    entry.french?.source !== "custom" &&
+    Boolean(card.oracleText) &&
+    (!entry.french?.rulesText || entry.french.rulesText.trim() === card.oracleText.trim())
+  );
+}
+
+function modeFor(card) {
+  return proxyState.cardModes.get(card.oracleId) ?? proxyState.renderMode;
+}
+
+function renderParams(card, entry, variant) {
+  return {
+    card,
+    variant,
+    french: entry.french,
+    engine: proxyState.frEngine,
+    renderMode: modeFor(card),
+    outputScale: 2,
+  };
+}
+
+let previewRevision = 0;
+function bindUpscale(params) {
+  const revision = ++previewRevision;
+  const key = enhancementKey(params);
+  const button = document.getElementById("proxy-upscale");
+  const status = document.getElementById("proxy-ai-status");
+  const current = approvedImage(params);
+  bindProof(
+    { ...params, outputScale: proxyState.exportScale },
+    () => revision === previewRevision,
+    () => {
+      renderPickerPreview();
+      renderProxyGrid();
+    },
+    (text) => {
+      switchPickerTab("french");
+      for (const [field, value] of Object.entries({
+        name: text.name,
+        type: text.typeLine,
+        rules: text.rulesText,
+        flavor: text.flavorText,
+      }))
+        document.getElementById("proxy-fr-" + field + "-input").value = value;
+      document.getElementById("proxy-translation-status").textContent =
+        "Traduction de la guilde chargée. Relisez puis enregistrez pour l’appliquer.";
+    },
+  );
+  status.textContent = current
+    ? `${current.shared ? "Rendu de la guilde" : "IA validée"} · ${current.width} × ${current.height} px · session actuelle`
+    : "";
+  button.disabled = false;
+  button.textContent = current ? "Revenir au rendu source" : "Améliorer avec Gemini 4K · payant";
+  button.onclick = async () => {
+    if (current) {
+      approveImage(key, null);
+      renderPickerPreview();
+      renderProxyGrid();
+      return;
+    }
+    if (
+      !window.confirm(
+        "Envoyer le recto à Google pour une génération 4K facturée sur votre compte API ? Vérifiez ensuite les textes et symboles.",
+      )
+    )
+      return;
+    button.disabled = true;
+    status.textContent = "Préparation du recto…";
+    try {
+      const source = await renderProxyCardDataUrl(params);
+      const img = new Image();
+      img.src = source.dataUrl;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.getContext("2d").drawImage(img, 0, 0);
+      if (revision !== previewRevision) return;
+      status.textContent = "Génération Gemini en cours…";
+      const response = await fetch("/api/proxy-scans/upscale", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: canvas.toDataURL("image/png").split(",")[1] }),
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || "Gemini indisponible.");
+      const proof = new Image();
+      proof.src = result.image;
+      await proof.decode();
+      if (revision !== previewRevision) return;
+      const width = proof.naturalWidth,
+        height = proof.naturalHeight;
+      if (
+        width <= canvas.width ||
+        height <= canvas.height ||
+        Math.abs(width / height - canvas.width / canvas.height) > 0.04
+      )
+        throw new Error("Dimensions incompatibles. Rendu source conservé.");
+      canvas.width = width;
+      canvas.height = height;
+      const protectedFrame = compositeProof(
+        canvas.getContext("2d"),
+        img,
+        proof,
+        params.variant,
+        source.engine,
+      );
+      const dataUrl = canvas.toDataURL("image/png");
+      status.textContent =
+        (protectedFrame
+          ? "Cadre et texte source conservés. "
+          : "Cadre spécial · l’IA a pu modifier toute la carte. ") +
+        `Vérifiez les textes et symboles (${width} × ${height}). Les exports utilisent la source jusqu’à validation.`;
+      const zoom = document.createElement("a");
+      zoom.href = dataUrl;
+      zoom.download = "epreuve-ia.png";
+      zoom.textContent = " Télécharger l’épreuve";
+      status.append(zoom);
+      const preview = document.getElementById("proxy-picker-preview-img");
+      preview.dataset.renderToken = "proof";
+      preview.src = dataUrl;
+      button.disabled = false;
+      button.textContent = "Valider pour les exports";
+      button.onclick = () => {
+        approveImage(key, {
+          dataUrl,
+          width,
+          height,
+          renderedAsFrenchProxy: source.renderedAsFrenchProxy,
+        });
+        renderPickerPreview();
+        renderProxyGrid();
+      };
+      const reject = document.createElement("button");
+      reject.className = "proxy-mini-btn";
+      reject.textContent = "Ignorer";
+      reject.onclick = renderPickerPreview;
+      status.append(reject);
+    } catch (error) {
+      if (revision === previewRevision) {
+        status.textContent = error.message;
+        button.disabled = false;
+      }
+    }
+  };
 }
 
 function renderPickerPreview() {
@@ -888,31 +1164,42 @@ function renderPickerPreview() {
   const variant =
     proxyState.pickerSlot === "original" && entry.original ? entry.original : entry.classic;
 
+  const params = renderParams(card, entry, variant);
+  document.getElementById("proxy-card-mode").value = proxyState.cardModes.get(card.oracleId) || "";
+  bindUpscale(params);
   const previewImg = document.getElementById("proxy-picker-preview-img");
   const metaEl = document.getElementById("proxy-picker-preview-meta");
   const slotClassicBtn = document.getElementById("proxy-picker-slot-classic");
   const slotOrigBtn = document.getElementById("proxy-picker-slot-original");
 
+  slotClassicBtn?.setAttribute("aria-pressed", String(proxyState.pickerSlot === "classic"));
+  slotOrigBtn?.setAttribute("aria-pressed", String(proxyState.pickerSlot === "original"));
   slotClassicBtn?.classList.toggle("active", proxyState.pickerSlot === "classic");
   slotOrigBtn?.classList.toggle("active", proxyState.pickerSlot === "original");
 
   if (metaEl && variant) {
-    const usesRender = shouldUseFrenchCanvasRender(variant, entry.french, proxyState.renderMode);
-    const engineLabel =
-      resolveFrenchEngine(variant, card, proxyState.frEngine) === "retext"
+    const usesRender = shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card));
+    const engineLabel = needsReview(card, entry)
+      ? "Texte VO possible · vérifiez l’onglet Texte FR"
+      : resolveFrenchEngine(variant, card, proxyState.frEngine) === "retext"
         ? "Texte FR incrusté sur le scan"
         : "Cadre DraftMaster FR";
     metaEl.innerHTML = `
       <span><strong>${escapeHtml(variant.treatmentLabel)}</strong> • ${escapeHtml(variant.setName)} (${escapeHtml(variant.setCode.toUpperCase())})</span>
-      <span>Illus. ${escapeHtml(variant.artist)} • ${usesRender ? engineLabel : "Scan officiel FR HD"}</span>
+      <span>Illus. ${escapeHtml(variant.artist)} • ${usesRender ? engineLabel : variant.isOfficialFrenchScan ? "Scan officiel FR HD" : "Scan VO"}</span>
     `;
   }
   const downloadBtn = document.getElementById("proxy-picker-download-btn");
   if (downloadBtn) {
-    downloadBtn.textContent =
-      proxyState.exportScale === 2
-        ? "⬇️ Télécharger ce PNG 600 DPI (1490×2080)"
-        : "⬇️ Télécharger ce PNG 300 DPI (745×1040)";
+    downloadBtn.textContent = approvedImage(params)
+      ? "Télécharger le PNG IA"
+      : !shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card))
+        ? "Télécharger le scan source"
+        : proxyState.exportScale === 4
+          ? "Télécharger ce PNG 1200 DPI (2980×4160)"
+          : proxyState.exportScale === 2
+            ? "⬇️ Télécharger ce PNG 600 DPI (1490×2080)"
+            : "⬇️ Télécharger ce PNG 300 DPI (745×1040)";
   }
 
   if (previewImg && variant) {
@@ -923,7 +1210,7 @@ function renderPickerPreview() {
           ? "Texte FR incrusté sur le rendu MPC"
           : variant.isOfficialFrenchScan
             ? "Rendu MPC déjà en français"
-            : proxyState.renderMode === "raw"
+            : modeFor(card) === "raw"
               ? "Rendu MPC brut (VO)"
               : "Gabarit MPC non standard : texte VO conservé";
       metaEl.innerHTML = `
@@ -952,7 +1239,14 @@ function renderPickerCandidates() {
     return;
   }
 
+  const term = normalize(document.getElementById("proxy-set-search").value).replaceAll("#", "");
   const filtered = proxyState.pickerCandidates.filter((cand) => {
+    if (
+      !normalize(`${cand.setName} ${cand.setCode} ${cand.collectorNumber} ${cand.artist}`).includes(
+        term,
+      )
+    )
+      return false;
     if (proxyState.pickerFilter === "fr") return cand.lang === "fr";
     if (proxyState.pickerFilter === "alt") {
       return (
@@ -973,7 +1267,23 @@ function renderPickerCandidates() {
   }
 
   listEl.innerHTML = "";
-  for (const cand of filtered) {
+  const advised =
+    filtered.find((c) => c.lang === "fr" && c.highresImage) ||
+    filtered.find((c) => c.highresImage) ||
+    filtered[0];
+  const recommendation = document.createElement("p");
+  recommendation.className = "proxy-print-artist";
+  recommendation.textContent =
+    "Sélection automatique · " +
+    advised.setCode.toUpperCase() +
+    " #" +
+    advised.collectorNumber +
+    " · " +
+    advised.lang.toUpperCase() +
+    (advised.highresImage ? " · HD déclarée" : " · définition inconnue") +
+    ". Comparez les fichiers pour vérifier la netteté.";
+  listEl.append(recommendation);
+  for (const cand of [advised, ...filtered.filter((c) => c !== advised)]) {
     const isClassic = entry.classic?.scryfallId === cand.scryfallId;
     const isOriginal = entry.original?.scryfallId === cand.scryfallId;
     const item = document.createElement("div");
@@ -982,6 +1292,7 @@ function renderPickerCandidates() {
       <img src="${toProxiedImageUrl(cand.largeUrl || cand.pngUrl)}" alt="${escapeHtml(cand.setName)}" loading="lazy" />
       <div class="proxy-print-option-meta">
         <strong>${escapeHtml(cand.treatmentLabel)}</strong>
+        <span>${cand.lang === "fr" ? "FR officielle" : "VO"} · ${cand.highresImage ? "scan HD déclaré" : "définition à vérifier"}</span>
         <span>${escapeHtml(cand.setName)} (${escapeHtml(cand.setCode.toUpperCase())} #${escapeHtml(cand.collectorNumber)})</span>
         <span class="proxy-print-artist">Illus. ${escapeHtml(cand.artist)}</span>
       </div>
@@ -1094,6 +1405,7 @@ async function persistOverrideToServer(oracleId, payload) {
       const data = await res.json();
       if (data?.ok && data.entry) {
         proxyState.catalogEntries[oracleId] = data.entry;
+        return true;
       }
     }
   } catch {
@@ -1106,6 +1418,7 @@ async function applyPrintOverride(card, slot, candidate) {
   const nextOverride = {
     ...currentOverride,
     [slot]: candidate,
+    preferredSlot: slot,
   };
   proxyState.localOverrides[card.oracleId] = nextOverride;
   saveLocalOverrides();
@@ -1121,9 +1434,13 @@ async function applyPrintOverride(card, slot, candidate) {
   await persistOverrideToServer(card.oracleId, {
     name: card.name,
     slug: card.slug,
-    classic: merged.classic,
-    original: merged.original,
-    french: merged.french,
+    classic:
+      slot === "classic"
+        ? candidate
+        : proxyState.catalogEntries[card.oracleId]?.classic || merged.classic,
+    original:
+      slot === "original" ? candidate : proxyState.catalogEntries[card.oracleId]?.original || null,
+    french: proxyState.catalogEntries[card.oracleId]?.french || buildFallbackEntry(card).french,
   });
   showToast(
     `${slot === "classic" ? "Scan classique" : "Illustration originale"} mis à jour pour ${merged.french?.name || card.name} !`,
@@ -1132,6 +1449,13 @@ async function applyPrintOverride(card, slot, candidate) {
 }
 
 function populateFrenchEditor(card) {
+  document.getElementById("proxy-original-text").querySelector("p").textContent = [
+    card.name,
+    card.typeLine,
+    card.oracleText,
+  ].join("\n");
+  document.getElementById("proxy-translation-status").textContent = "";
+  document.getElementById("proxy-share-french").checked = false;
   const entry = getMergedEntry(card);
   const nameInput = document.getElementById("proxy-fr-name-input");
   const typeInput = document.getElementById("proxy-fr-type-input");
@@ -1157,13 +1481,41 @@ function populateFrenchEditor(card) {
 
 export async function openProxyPickerForCard(card, initialSlot = "classic") {
   await ensureProxyCatalogLoaded();
+  if (proxyState.projectEntries.has(card.oracleId)) {
+    if (
+      !confirm(
+        "Ce visuel est figé. Revenir aux éditions du catalogue pour cette carte ? La copie partagée sera conservée.",
+      )
+    )
+      return;
+    proxyState.projectEntries.delete(card.oracleId);
+    renderProxyGrid();
+  }
   proxyState.pickerCard = card;
+  document.getElementById("proxy-set-search").value = "";
+  document.getElementById("proxy-picker-filter-select").value = "all";
   const entry = getMergedEntry(card);
   proxyState.pickerSlot = initialSlot === "original" && entry.original ? "original" : "classic";
   proxyState.pickerTab = "prints";
   proxyState.pickerFilter = "all";
   proxyState.pickerCandidates = [];
   proxyState.pickerLoading = true;
+  qualityPicker(
+    card,
+    () => {
+      const term = normalize(document.getElementById("proxy-set-search").value).replaceAll("#", "");
+      return (
+        proxyState.pickerCandidates.length
+          ? proxyState.pickerCandidates
+          : [entry.classic, entry.original]
+      ).filter(
+        (v) => v && normalize(v.setName + " " + v.setCode + " " + v.collectorNumber).includes(term),
+      );
+    },
+    (variant) => applyPrintOverride(card, proxyState.pickerSlot, variant),
+    toProxiedImageUrl,
+    mpcCandidateToVariant,
+  );
 
   const modal = document.getElementById("proxy-picker-modal");
   const titleEl = document.getElementById("proxy-picker-title");
@@ -1183,6 +1535,7 @@ export async function openProxyPickerForCard(card, initialSlot = "classic") {
     );
     if (res.ok) {
       const data = await res.json();
+      if (proxyState.pickerCard !== card) return;
       if (data?.ok) {
         proxyState.pickerCandidates = data.candidates || [];
         // Hydrate fallback entry automatically with live Scryfall curation if not yet in proxy-scans.json
@@ -1205,12 +1558,15 @@ export async function openProxyPickerForCard(card, initialSlot = "classic") {
   } catch {
     showToast("Impossible de charger les prints Scryfall (mode hors-ligne).", "error");
   } finally {
-    proxyState.pickerLoading = false;
-    renderPickerCandidates();
+    if (proxyState.pickerCard === card) {
+      proxyState.pickerLoading = false;
+      renderPickerCandidates();
+    }
   }
 }
 
 function closeProxyPickerModal() {
+  previewRevision++;
   const modal = document.getElementById("proxy-picker-modal");
   if (modal) modal.hidden = true;
   proxyState.pickerCard = null;
@@ -1230,7 +1586,7 @@ function switchPickerTab(tabName) {
   if (frenchPane) frenchPane.hidden = tabName !== "french";
 }
 
-function handleDeckImportSubmit() {
+async function handleDeckImportSubmit() {
   const textarea = document.getElementById("proxy-deck-import-textarea");
   const statusEl = document.getElementById("proxy-deck-import-status");
   if (!textarea) return;
@@ -1240,59 +1596,99 @@ function handleDeckImportSubmit() {
     return;
   }
 
-  const parsed = parseMtgaDeckText(raw);
-  const allDeckItems = [...parsed.cards, ...parsed.sideboardCards];
-  const byLowerName = new Map();
-  for (const card of state.cards || []) {
-    byLowerName.set(card.name.toLowerCase(), card);
-    if (card.frenchName) byLowerName.set(card.frenchName.toLowerCase(), card);
-    const front = card.name.split(" // ")[0]?.trim().toLowerCase();
-    if (front && !byLowerName.has(front)) byLowerName.set(front, card);
+  let parsed;
+  try {
+    parsed = parseMtgaDeckText(raw);
+  } catch (error) {
+    statusEl.textContent = error.message;
+    return;
   }
-
-  const matchedIds = new Set();
-  const missing = [];
-
-  for (const entry of allDeckItems) {
-    const clean = entry.name.trim().toLowerCase();
-    const card = byLowerName.get(clean);
-    if (card) {
-      matchedIds.add(card.oracleId);
-      const merged = getMergedEntry(card);
-      const { kind } = getActiveVariant(card, merged);
-      const existing = proxyState.basket.get(card.oracleId);
-      proxyState.basket.set(card.oracleId, {
-        quantity: Math.min(20, (existing?.quantity || 0) + entry.quantity),
-        variant: existing?.variant || kind,
-      });
-    } else {
-      missing.push(entry.name);
+  const allDeckItems = deckRows(parsed);
+  if (proxyState.importing) return;
+  proxyState.importing = true;
+  const submit = document.getElementById("proxy-btn-import-apply");
+  submit.disabled = true;
+  statusEl.textContent = "Vérification de la liste…";
+  try {
+    const byLowerName = new Map();
+    for (const card of libraryCards().values()) {
+      byLowerName.set(card.name.toLowerCase(), card);
+      if (card.frenchName) byLowerName.set(card.frenchName.toLowerCase(), card);
+      const front = card.name.split(" // ")[0]?.trim().toLowerCase();
+      if (front && !byLowerName.has(front)) byLowerName.set(front, card);
     }
-  }
 
-  if (matchedIds.size > 0) {
-    proxyState.customDeckOracleIds = matchedIds;
-    proxyState.sourceKey = "DECK";
-    const sourceSelect = document.getElementById("proxy-source-select");
-    if (sourceSelect) {
-      let deckOpt = sourceSelect.querySelector('option[value="DECK"]');
-      if (!deckOpt) {
-        deckOpt = document.createElement("option");
-        deckOpt.value = "DECK";
-        sourceSelect.appendChild(deckOpt);
+    const matchedIds = new Set();
+    const missing = [];
+
+    for (const entry of allDeckItems) {
+      const clean = entry.name.trim().toLowerCase();
+      let card = byLowerName.get(clean);
+      if (!card && Object.hasOwn(parsed.basicLands, entry.name)) {
+        try {
+          const data = await (
+            await fetch("/api/proxy-scans/lookup?name=" + encodeURIComponent(entry.name))
+          ).json();
+          if (data.ok && data.card.name === entry.name) {
+            card = data.card;
+            rememberCard(card);
+            proxyState.cardModes.set(card.oracleId, "raw");
+          }
+        } catch {
+          /* reported in missing names */
+        }
       }
-      deckOpt.textContent = `Liste importée (${matchedIds.size} cartes)`;
-      sourceSelect.value = "DECK";
+      if (card) {
+        matchedIds.add(card.oracleId);
+        const existing = proxyState.basket.get(card.oracleId);
+        proxyState.basket.set(card.oracleId, {
+          quantity: Math.min(500, (existing?.quantity || 0) + entry.count),
+        });
+      } else {
+        missing.push(entry.name);
+      }
     }
-    const importPanel = document.getElementById("proxy-deck-import-panel");
-    if (importPanel) importPanel.hidden = true;
-    renderProxyGrid();
-    showToast(
-      `${matchedIds.size} carte${matchedIds.size > 1 ? "s" : ""} ajoutée${matchedIds.size > 1 ? "s" : ""} au panier d'impression${missing.length > 0 ? ` (${missing.length} hors catalogue)` : ""} !`,
-      "success",
-    );
-  } else if (statusEl) {
-    statusEl.textContent = `Aucune carte reconnue dans le catalogue DraftMaster (${missing.slice(0, 3).join(", ")}).`;
+
+    if (matchedIds.size > 0) {
+      proxyState.customDeckOracleIds = matchedIds;
+      proxyState.sourceKey = "DECK";
+      document.getElementById("proxy-search-input").value = proxyState.searchQuery = "";
+      const sourceSelect = document.getElementById("proxy-source-select");
+      if (sourceSelect) {
+        let deckOpt = sourceSelect.querySelector('option[value="DECK"]');
+        if (!deckOpt) {
+          deckOpt = document.createElement("option");
+          deckOpt.value = "DECK";
+          sourceSelect.appendChild(deckOpt);
+        }
+        deckOpt.textContent = `Liste importée (${matchedIds.size} cartes)`;
+        sourceSelect.value = "DECK";
+      }
+      const importPanel = document.getElementById("proxy-deck-import-panel");
+      if (importPanel) importPanel.hidden = !missing.length;
+      textarea.value = missing
+        .map(
+          (name) =>
+            allDeckItems
+              .filter((row) => row.name === name)
+              .reduce((total, row) => total + row.count, 0) +
+            " " +
+            name,
+        )
+        .filter((row, i, rows) => rows.indexOf(row) === i)
+        .join("\n");
+      statusEl.textContent = missing.length ? "Non ajoutées · " + missing.join(", ") : "";
+      renderProxyGrid();
+      showToast(
+        `${matchedIds.size} carte${matchedIds.size > 1 ? "s" : ""} ajoutée${matchedIds.size > 1 ? "s" : ""} au panier d'impression${missing.length > 0 ? ` (${missing.length} hors catalogue)` : ""} !`,
+        "success",
+      );
+    } else if (statusEl) {
+      statusEl.textContent = `Aucune carte reconnue dans le catalogue DraftMaster (${missing.slice(0, 3).join(", ")}).`;
+    }
+  } finally {
+    proxyState.importing = false;
+    submit.disabled = false;
   }
 }
 
@@ -1301,6 +1697,10 @@ function populateSourceSelect() {
   if (!select) return;
   const current = proxyState.sourceKey;
   select.innerHTML = "";
+  for (const [key, cfg] of Object.entries(CUBE_CONFIGS)) {
+    select.add(new Option("Maybeboard · " + cfg.name, "maybe:" + key));
+  }
+  select.add(new Option("Panier d’impression", "BASKET"));
   for (const cubeKey of Object.keys(CUBE_CONFIGS)) {
     const cfg = CUBE_CONFIGS[cubeKey];
     if (!cfg) continue;
@@ -1317,16 +1717,74 @@ function populateSourceSelect() {
   select.value = current;
 }
 
+function showBasket() {
+  document.getElementById("proxy-color-filter").value = proxyState.colorFilter = "ALL";
+  document.getElementById("proxy-status-filter").value = proxyState.statusFilter = "ALL";
+  const select = document.getElementById("proxy-source-select");
+  select.value = "BASKET";
+  select.dispatchEvent(new Event("change"));
+}
 function bindProxyStudioEvents() {
+  document.getElementById("proxy-set-search").addEventListener("input", renderPickerCandidates);
+  document.getElementById("proxy-picker-add").onclick = () => {
+    const card = proxyState.pickerCard;
+    rememberCard(card);
+    proxyState.perCardVariant.set(card.oracleId, proxyState.pickerSlot);
+    proxyState.basket.set(card.oracleId, {
+      quantity: proxyState.basket.get(card.oracleId)?.quantity || 1,
+    });
+    closeProxyPickerModal();
+    renderProxyGrid();
+  };
+  const lookup = document.getElementById("proxy-lookup");
+  const status = document.getElementById("proxy-lookup-status");
+  lookup.onclick = async () => {
+    const name = searchInput.value.trim();
+    if (name.length < 2) {
+      status.textContent = "Saisissez au moins deux caractères.";
+      return;
+    }
+    lookup.disabled = true;
+    status.textContent = "Recherche sur Scryfall…";
+    try {
+      const data = await (
+        await fetch("/api/proxy-scans/lookup?name=" + encodeURIComponent(name))
+      ).json();
+      if (searchInput.value.trim() !== name) return;
+      if (!data.ok) {
+        status.textContent = data.error;
+        return;
+      }
+      const card = libraryCards().get(data.card.oracleId) || data.card;
+      rememberCard(card);
+      searchInput.value = proxyState.searchQuery = card.name;
+      status.textContent = "";
+      renderProxyGrid();
+      await openProxyPickerForCard(card);
+    } catch {
+      status.textContent = "Scryfall indisponible.";
+    } finally {
+      lookup.disabled = false;
+    }
+  };
   const sourceSelect = document.getElementById("proxy-source-select");
   sourceSelect?.addEventListener("change", (e) => {
     proxyState.sourceKey = e.target.value;
+    const key = e.target.value.replace(/^maybe:/u, "");
+    if (CUBE_CONFIGS[key]) {
+      proxyState.cube = key;
+      void refreshWorkshop(key).then(() => {
+        if (key === proxyState.cube) renderProxyGrid();
+      });
+    }
+    searchInput.value = proxyState.searchQuery = "";
     proxyState.visibleCount = PAGE_SIZE;
     renderProxyGrid();
   });
 
   const searchInput = document.getElementById("proxy-search-input");
   searchInput?.addEventListener("input", (e) => {
+    status.textContent = "";
     proxyState.searchQuery = e.target.value;
     proxyState.visibleCount = PAGE_SIZE;
     renderProxyGrid();
@@ -1347,22 +1805,26 @@ function bindProxyStudioEvents() {
   });
 
   // Global variant toggle (Classique vs Originale populaire)
-  document.getElementById("proxy-global-classic")?.addEventListener("click", () => {
-    proxyState.defaultVariant = "classic";
-    proxyState.perCardVariant.clear();
-    document.getElementById("proxy-global-classic")?.classList.add("active");
-    document.getElementById("proxy-global-original")?.classList.remove("active");
+  const kinds = ["classic", "original"];
+  for (const kind of kinds)
+    document.getElementById("proxy-global-" + kind)?.addEventListener("click", () => {
+      proxyState.defaultVariant = kind;
+      proxyState.perCardVariant.clear();
+      for (const option of kinds) {
+        const button = document.getElementById("proxy-global-" + option);
+        button?.classList.toggle("active", kind === option);
+        button?.setAttribute("aria-pressed", String(kind === option));
+      }
+      renderProxyGrid();
+    });
+  document.getElementById("proxy-card-mode").onchange = (e) => {
+    const card = proxyState.pickerCard;
+    if (!card) return;
+    if (e.target.value) proxyState.cardModes.set(card.oracleId, e.target.value);
+    else proxyState.cardModes.delete(card.oracleId);
+    renderPickerPreview();
     renderProxyGrid();
-  });
-
-  document.getElementById("proxy-global-original")?.addEventListener("click", () => {
-    proxyState.defaultVariant = "original";
-    proxyState.perCardVariant.clear();
-    document.getElementById("proxy-global-original")?.classList.add("active");
-    document.getElementById("proxy-global-classic")?.classList.remove("active");
-    renderProxyGrid();
-  });
-
+  };
   // Render mode selector (Hybride FR / Proxy FR uniforme / Scan brut)
   document.getElementById("proxy-render-mode-select")?.addEventListener("change", (e) => {
     proxyState.renderMode = e.target.value;
@@ -1379,7 +1841,7 @@ function bindProxyStudioEvents() {
 
   // Export resolution (PNG, ZIP and print sheets)
   document.getElementById("proxy-export-dpi-select")?.addEventListener("change", (e) => {
-    proxyState.exportScale = e.target.value === "1" ? 1 : 2;
+    proxyState.exportScale = Number(e.target.value);
     updateBasketTray();
   });
 
@@ -1407,9 +1869,7 @@ function bindProxyStudioEvents() {
     const filtered = getFilteredCards();
     for (const card of filtered) {
       if (!proxyState.basket.has(card.oracleId)) {
-        const entry = getMergedEntry(card);
-        const { kind } = getActiveVariant(card, entry);
-        proxyState.basket.set(card.oracleId, { quantity: 1, variant: kind });
+        proxyState.basket.set(card.oracleId, { quantity: 1 });
       }
     }
     renderProxyGrid();
@@ -1418,29 +1878,99 @@ function bindProxyStudioEvents() {
 
   document.getElementById("proxy-btn-clear-basket")?.addEventListener("click", () => {
     proxyState.basket.clear();
+    proxyState.projectEntries.clear();
+    proxyState.projectMode = false;
+    proxyState.offsets = {};
+    document.getElementById("project-status").textContent = "Panier réinitialisé.";
+    document.getElementById("proxy-custom-section").hidden =
+      !document.getElementById("proxy-custom-list").children.length;
     renderProxyGrid();
   });
 
+  for (const [id, field] of [
+    ["width", "paperWidthMm"],
+    ["height", "paperHeightMm"],
+  ]) {
+    const input = document.getElementById("proxy-paper-" + id);
+    input.onchange = () => {
+      if (!input.value || !input.checkValidity()) {
+        input.value = String(proxyState[field]);
+        showToast("Format invalide · largeur 80–600 mm et hauteur 100–900 mm.", "error");
+        return;
+      }
+      proxyState[field] = input.valueAsNumber;
+      updateBasketTray();
+    };
+  }
+  production(proxyState, renderProxyGrid, showToast);
+  gallery = createGallery({
+    state: proxyState,
+    entryFor: getMergedEntry,
+    activeFor: getActiveVariant,
+    normalize,
+    redraw: renderProxyGrid,
+    details: openProxyPickerForCard,
+    choose(card, variant) {
+      const id = card.oracleId,
+        entry = getMergedEntry(card);
+      const slot = variant.scryfallId === entry.classic.scryfallId ? "classic" : "original";
+      const local = (proxyState.localOverrides[id] ??= {});
+      if (slot === "original") local.original = variant;
+      else local.classic = variant;
+      local.preferredSlot = slot;
+      saveLocalOverrides();
+      proxyState.perCardVariant.set(id, slot);
+      renderProxyGrid();
+    },
+    add(card) {
+      rememberCard(card);
+      const id = card.oracleId;
+      if (proxyState.basket.has(id)) {
+        showBasket();
+        return;
+      }
+      proxyState.basket.set(id, {
+        quantity: 1,
+      });
+      renderProxyGrid();
+    },
+  });
+  reportNight = night(
+    proxyState,
+    getMergedEntry,
+    showBasket,
+    openPrintSheetsPreview,
+    needsReview,
+    () => gallery.printed(getOrderedBasketSelections()),
+  );
+  projectsUI(proxyState, getOrderedBasketSelections, modeFor, showBasket);
   // Print options
   document.getElementById("proxy-opt-crop-marks")?.addEventListener("change", (e) => {
     proxyState.cropMarks = Boolean(e.target.checked);
   });
   document.getElementById("proxy-opt-gap")?.addEventListener("change", (e) => {
     proxyState.gapMm = e.target.checked ? 2 : 0;
+    document.getElementById("print-gapMm").value = proxyState.gapMm;
+    updateBasketTray();
   });
   document.getElementById("proxy-opt-page-format")?.addEventListener("change", (e) => {
-    proxyState.pageFormat = e.target.value === "letter" ? "letter" : "a4";
+    proxyState.pageFormat = e.target.value;
+    document.getElementById("proxy-paper-dimensions").hidden = e.target.value !== "custom";
+    updateBasketTray();
     const printBtn = document.getElementById("proxy-btn-print-sheets");
     if (printBtn) {
-      printBtn.textContent = `🖨️ Planches ${proxyState.pageFormat === "letter" ? "Letter" : "A4"} (PDF)`;
+      printBtn.textContent = `🖨️ Planches ${e.target.selectedOptions[0].textContent} (PDF)`;
     }
   });
   document.getElementById("proxy-opt-bleed")?.addEventListener("change", (e) => {
     const value = Number(e.target.value);
     proxyState.bleedMm = value === 1 || value === 2 ? value : 0;
+    document.getElementById("print-bleedMm").value = proxyState.bleedMm;
+    updateBasketTray();
   });
   document.getElementById("proxy-opt-duplex")?.addEventListener("change", (e) => {
     proxyState.duplex = Boolean(e.target.checked);
+    updateBasketTray();
   });
   document.getElementById("proxy-opt-back-faces")?.addEventListener("change", (e) => {
     proxyState.includeBackFaces = Boolean(e.target.checked);
@@ -1507,10 +2037,53 @@ function bindProxyStudioEvents() {
     renderPickerCandidates();
   });
 
+  const translate = document.getElementById("proxy-translate");
+  translate.onclick = async () => {
+    const card = proxyState.pickerCard;
+    if (
+      !card ||
+      !window.confirm(
+        "Envoyer le nom, le type et les règles Oracle à Gemini pour proposer une traduction française ? L’appel API peut être facturé.",
+      )
+    )
+      return;
+    const status = document.getElementById("proxy-translation-status");
+    const fields = ["name", "type", "rules"].map((id) =>
+      document.getElementById("proxy-fr-" + id + "-input"),
+    );
+    const before = fields.map((field) => field.value);
+    const version = previewRevision;
+    translate.disabled = true;
+    status.textContent = "Traduction en cours…";
+    try {
+      const data = await (
+        await fetch("/api/proxy-scans/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ oracleId: card.oracleId, scryfallId: card.scryfallId }),
+        })
+      ).json();
+      if (proxyState.pickerCard !== card) return;
+      if (!data.ok) throw new Error(data.error);
+      if (version !== previewRevision || fields.some((field, i) => field.value !== before[i]))
+        throw new Error("Édition modifiée entre-temps. Vos saisies sont conservées.");
+      const { name, typeLine, rulesText } = data.french;
+      [fields[0].value, fields[1].value, fields[2].value] = [name, typeLine, rulesText];
+      document.getElementById("proxy-original-text").open = true;
+      status.textContent =
+        "Proposition Gemini non officielle. Relisez le texte, puis enregistrez pour l’appliquer.";
+    } catch (error) {
+      if (proxyState.pickerCard === card) status.textContent = error.message;
+    } finally {
+      translate.disabled = false;
+    }
+  };
+
   // French Text Editor live save
   document.getElementById("proxy-fr-save-btn")?.addEventListener("click", async () => {
     const card = proxyState.pickerCard;
     if (!card) return;
+    const share = document.getElementById("proxy-share-french").checked;
     const nameVal = document.getElementById("proxy-fr-name-input")?.value.trim() || card.name;
     const typeVal = document.getElementById("proxy-fr-type-input")?.value.trim() || "";
     const rulesVal = document.getElementById("proxy-fr-rules-input")?.value || "";
@@ -1518,6 +2091,7 @@ function bindProxyStudioEvents() {
 
     const currentOverride = proxyState.localOverrides[card.oracleId] || {};
     const entry = getMergedEntry(card);
+    proxyState.cardModes.set(card.oracleId, "hybrid");
     const nextFrench = {
       ...entry.french,
       name: nameVal,
@@ -1537,14 +2111,25 @@ function bindProxyStudioEvents() {
     renderProxyGrid();
     populateFrenchEditor(card);
 
-    await persistOverrideToServer(card.oracleId, {
-      name: card.name,
-      slug: card.slug,
-      classic: entry.classic,
-      original: entry.original,
-      french: nextFrench,
-    });
-    showToast(`Texte français enregistré pour ${nameVal} !`, "success");
+    if (!share) {
+      document.getElementById("proxy-translation-status").textContent =
+        "Texte enregistré dans ce navigateur.";
+      return;
+    }
+    const selected =
+      proxyState.pickerSlot === "original" && entry.original ? entry.original : entry.classic;
+    const shared = await shareTranslation(
+      renderParams(card, { ...entry, french: nextFrench }, selected),
+      nextFrench,
+    ).then(
+      () => true,
+      () => false,
+    );
+    if (proxyState.pickerCard !== card) return;
+    if (shared) renderPickerPreview();
+    document.getElementById("proxy-translation-status").textContent = shared
+      ? "Texte partagé avec la guilde."
+      : "Texte enregistré localement. Échec du partage.";
   });
 
   document.getElementById("proxy-fr-reset-btn")?.addEventListener("click", () => {
@@ -1563,21 +2148,64 @@ function bindProxyStudioEvents() {
 }
 
 export async function initProxyStudioView(preferredCubeKey = null) {
+  const list = takePrintList(),
+    queued = takePrintCard();
   if (!proxyState.initialized) {
     proxyState.localOverrides = loadLocalOverrides();
-    proxyState.sourceKey = preferredCubeKey || state.activeCubeKey || "titou_tribal";
+    for (const [id, pref] of Object.entries(proxyState.localOverrides)) {
+      if (["classic", "original"].includes(pref?.preferredSlot))
+        proxyState.perCardVariant.set(id, pref.preferredSlot);
+    }
+    const params = new URLSearchParams(location.search);
+    const requested = params.get("cube");
+    proxyState.cube = Object.hasOwn(CUBE_CONFIGS, requested)
+      ? requested
+      : preferredCubeKey || state.activeCubeKey || "titou_tribal";
+    proxyState.sourceKey = "maybe:" + proxyState.cube;
+    document.getElementById("proxy-search-input").value = proxyState.searchQuery =
+      params.get("card") || "";
     populateSourceSelect();
     bindProxyStudioEvents();
     proxyState.initialized = true;
     void initCustomCardsUi({ onLibraryChange: updateBasketTray, notify: showToast });
-  } else if (preferredCubeKey && proxyState.sourceKey !== "DECK") {
-    proxyState.sourceKey = preferredCubeKey;
+  } else if (preferredCubeKey && (list || queued || proxyState.sourceKey !== "DECK")) {
+    if (proxyState.cube !== preferredCubeKey)
+      document.getElementById("proxy-search-input").value = proxyState.searchQuery = "";
+    proxyState.cube = preferredCubeKey;
+    proxyState.sourceKey = "maybe:" + preferredCubeKey;
     const select = document.getElementById("proxy-source-select");
-    if (select) select.value = preferredCubeKey;
+    if (select) select.value = proxyState.sourceKey;
   }
 
-  await ensureProxyCatalogLoaded();
+  await Promise.all([ensureProxyCatalogLoaded(), refreshWorkshop(proxyState.cube)]);
   renderProxyGrid();
+  const url = new URL(location.href);
+  if (queued) rememberCard(queued);
+  if (list) {
+    document.getElementById("proxy-deck-import-panel").hidden = false;
+    document.getElementById("proxy-deck-import-textarea").value = list;
+    await handleDeckImportSubmit();
+  }
+  const printId = queued?.oracleId || url.searchParams.get("print");
+  if (printId) {
+    url.searchParams.delete("print");
+    history.replaceState(history.state, "", url);
+    const card = libraryCards().get(printId);
+    if (card) {
+      if (!proxyState.basket.has(printId))
+        proxyState.basket.set(printId, {
+          quantity: 1,
+        });
+      showBasket();
+    }
+  }
+  const swapId = url.searchParams.get("swap");
+  if (swapId) {
+    url.searchParams.delete("swap");
+    history.replaceState(history.state, "", url);
+    const card = libraryCards().get(swapId);
+    if (card && !inWorkshop(card, proxyState.cube)) workshopUI.swap(proxyState.cube, card);
+  }
 }
 
 // Keep elements import referenced cleanly for future hooks

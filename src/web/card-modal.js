@@ -1,3 +1,4 @@
+import {inWorkshop,workshop} from "./cube-workshop.js";
 // Card detail modal: texts, rankings, archetype fit, synergies and cross-cube view.
 import { elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, saveFrenchCache, state, toTierCssClass } from "./app-state.js";
 import { computeCubeRankings, getCardTier, renderMatrix } from "./card-explorer.js";
@@ -250,7 +251,27 @@ export function openCardModal(card, comparisonOverride) {
   const cardChanged = state.selectedCard?.name !== card.name;
   state.selectedCard = card;
   const cubeKey = state.activeCubeKey;
-  const inCube = Boolean(card.presentInCubes && card.presentInCubes.includes(cubeKey));
+  const inCube = inWorkshop(card,cubeKey);
+  const printLink = document.getElementById("modal-print-link");
+  const suggestionPrint = document.getElementById("modal-print-upgrade");
+  if (suggestionPrint) suggestionPrint.hidden = true;
+  function sendCard(target) {
+    closeModal();
+    window.dispatchEvent(new CustomEvent("draftmaster-print-card", { detail: target }));
+  }
+  if (printLink) {
+    printLink.href = "/proxies?" + new URLSearchParams({cube:cubeKey,card:card.name,print:card.oracleId});
+    printLink.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      sendCard(card);
+    };
+  }
+  const swapLink=document.getElementById("modal-swap-link");
+  if(swapLink){
+    swapLink.hidden=inCube||!workshop(cubeKey)?.editable;
+    swapLink.href="/proxies?"+new URLSearchParams({cube:cubeKey,card:card.name,swap:card.oracleId});
+  }
   const analysis = card.cubeAnalyses?.[cubeKey];
   const pedagogy = analysis?.pedagogy;
 
@@ -439,6 +460,10 @@ export function openCardModal(card, comparisonOverride) {
       state.selectedCardComparison = comparison;
       elements.modalUpgradeSection.hidden = false;
       const isViewingCube = card.name === comparison.cubeCard.name;
+      if (suggestionPrint) {
+        suggestionPrint.hidden = !isViewingCube;
+        suggestionPrint.onclick = () => sendCard(comparison.suggCard);
+      }
       const isViewingSugg = card.name === comparison.suggCard.name;
 
       if (elements.modalUpgradeSectionTitle) {

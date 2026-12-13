@@ -258,6 +258,10 @@ const KEYWORD_LINE_FR: readonly (readonly [RegExp, string])[] = [
 ];
 
 const EXACT_PHRASE_FR: readonly (readonly [RegExp, string])[] = [
+  [
+    /^\{T\}, Sacrifice this artifact: Add one mana of any color\.$/i,
+    "{T}, sacrifiez cet artefact : Ajoutez un mana de la couleur de votre choix.",
+  ],
   [/^Draw a card\.$/i, "Piochez une carte."],
   [/^Draw two cards\.$/i, "Piochez deux cartes."],
   [/^Draw three cards\.$/i, "Piochez trois cartes."],

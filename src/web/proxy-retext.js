@@ -99,7 +99,39 @@ function collectSymbolTokens(text) {
   return [...tokens];
 }
 
+const MANA_RIGHT_CENTER = 675;
+const MANA_PITCH = 39;
+
+// Only repaint conventional M15 costs with a matching row of printed shadows.
+// A different treatment, face, or unrecognised layout keeps the original scan.
+function standardManaCost(card, variant, ctx, width, height) {
+  const cost = card?.manaCost;
+  if (
+    !variant ||
+    variant.frame !== "2015" ||
+    variant.backFace ||
+    variant.setCode === "mps" ||
+    variant.borderless ||
+    variant.frameEffects?.some((effect) => effect !== "legendary") ||
+    !/^(?:\{(?:[0-9]{1,2}|[WUBRGCSXYZ])\}){1,12}$/u.test(cost || "")
+  )
+    return [];
+  const tokens = cost.match(/\{[^}]+\}/gu).map((s) => s.slice(1, -1));
+  for (let i = 0; i < tokens.length; i++) {
+    const x = MANA_RIGHT_CENTER - i * MANA_PITCH;
+    const shadow = scaleRect({ x: x - 9, y: 91, w: 15, h: 6 }, width, height);
+    const { data } = ctx.getImageData(shadow.x, shadow.y, shadow.w, shadow.h);
+    let dark = 0;
+    for (let p = 0; p < data.length; p += 4) if (data[p] + data[p + 1] + data[p + 2] < 270) dark++;
+    if (dark < shadow.w * shadow.h * 0.1 || dark > shadow.w * shadow.h * 0.85) return [];
+  }
+  return tokens;
+}
+
 function hasPowerToughness(card) {
+  // The compact catalogue can omit the values even when the scan has a P/T box.
+  const types = (card?.typeLine || "").split(" — ")[0];
+  if (/\bCreature\b/u.test(types) || /\bVehicle\b/u.test(card?.typeLine || "")) return true;
   return (
     card?.power !== undefined &&
     card?.power !== null &&
@@ -174,7 +206,7 @@ export function eraseScanText(ctx, width, height, { hasPt, hasFaceIcon, manaSymb
       manaSymbolCount === 0
         ? name.w - Math.round(8 * s)
         : clampClusterStart(nameCluster.start, name.w, {
-            minWidth: Math.round((manaSymbolCount * 33 + 6) * s),
+            minWidth: Math.round((manaSymbolCount * 40 + 10) * s),
             maxWidth: Math.round((manaSymbolCount * 44 + 22) * s),
           });
   }
@@ -196,7 +228,7 @@ export function eraseScanText(ctx, width, height, { hasPt, hasFaceIcon, manaSymb
   const typeCluster = detectRightCluster(typeData, type.w, type.h, s);
   const typeStart = Math.round((M15_GEOMETRY.typeTextX - 6 - M15_GEOMETRY.typeBar.x) * s);
   const setSymbolStart = clampClusterStart(typeCluster.start, type.w, {
-    minWidth: Math.round(30 * s),
+    minWidth: Math.round(68 * s),
     maxWidth: Math.round(92 * s),
   });
   const typeEnd = Math.max(typeStart, setSymbolStart - Math.round(5 * s));
@@ -446,6 +478,7 @@ function drawMdfcHint(ctx, hint, { polarity, symbolImages }) {
  */
 export async function renderRetextedCanvas({
   scanImage,
+  variant,
   card,
   french,
   hasFaceIcon = false,
@@ -462,12 +495,23 @@ export async function renderRetextedCanvas({
   nctx.drawImage(scanImage, 0, 0, width, height);
 
   const hasPt = hasPowerToughness(card);
-  const measured = eraseScanText(nctx, width, height, {
-    hasPt,
-    hasFaceIcon,
-    manaSymbolCount:
-      typeof card?.manaCost === "string" ? countManaSymbols(card.manaCost) : undefined,
-  });
+  // Inventions #15 has a lower title and a narrower printed area than M15.
+  const petal = variant?.setCode === "mps" && variant.collectorNumber === "15";
+  const measured = petal
+    ? {
+        nameTextX: 70,
+        nameMaxRight: 630,
+        typeMaxRight: 620,
+        namePolarity: eraseRect(nctx, scaleRect({ x: 65, y: 64, w: 210, h: 43 }, width, height)),
+        typePolarity: eraseRect(nctx, scaleRect({ x: 63, y: 596, w: 126, h: 39 }, width, height)),
+        rulesPolarity: eraseRect(nctx, scaleRect({ x: 63, y: 685, w: 619, h: 234 }, width, height)),
+      }
+    : eraseScanText(nctx, width, height, {
+        hasPt,
+        hasFaceIcon,
+        manaSymbolCount:
+          typeof card?.manaCost === "string" ? countManaSymbols(card.manaCost) : undefined,
+      });
 
   let rulesText = french?.rulesText ?? card?.oracleText ?? "";
   let hint = null;
@@ -476,11 +520,16 @@ export async function renderRetextedCanvas({
     rulesText = split.rulesText;
     hint = split.hint;
   }
-  const flavorText = french?.flavorText ?? "";
-  const tokens = collectSymbolTokens(`${rulesText}\n${hint?.text ?? ""}`);
+  const flavorText =
+    french?.flavorText ??
+    (petal && french?.source !== "custom"
+      ? "Chacun de ces délicats pétales mécaniques renferme assez d’énergie pour alimenter tout Ghirapur, ne serait-ce qu’un instant."
+      : "");
+  const cost = standardManaCost(card, variant, nctx, width, height);
+  const tokens = new Set([...cost, ...collectSymbolTokens(`${rulesText}\n${hint?.text ?? ""}`)]);
   const symbolImages = new Map();
   await Promise.all(
-    tokens.map(async (token) => symbolImages.set(token, await loadManaSymbolImage(token))),
+    [...tokens].map(async (token) => symbolImages.set(token, await loadManaSymbolImage(token))),
   );
 
   const outW = Math.round(M15_REFERENCE_WIDTH * outputScale);
@@ -495,10 +544,21 @@ export async function renderRetextedCanvas({
 
   ctx.save();
   ctx.scale(outW / M15_REFERENCE_WIDTH, outH / M15_REFERENCE_HEIGHT);
+  // Composite at output resolution. A partial replacement would mix two styles.
+  if (cost.length && cost.every((token) => symbolImages.get(token))) {
+    cost.forEach((token, index) => {
+      const x = MANA_RIGHT_CENTER - (cost.length - 1 - index) * MANA_PITCH;
+      ctx.fillStyle = "#151515";
+      ctx.beginPath();
+      ctx.arc(x - 1, 77.5, 18.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.drawImage(symbolImages.get(token), x - 18.5, 56.5, 37, 37);
+    });
+  }
   const nameBar = M15_GEOMETRY.nameBar;
   drawSingleLine(ctx, french?.name || card?.name || "", {
     x: measured.nameTextX,
-    baseline: nameBar.y + 37,
+    baseline: petal ? 98 : nameBar.y + 37,
     maxRight: measured.nameMaxRight,
     maxSize: 34,
     minSize: 22,
@@ -506,8 +566,8 @@ export async function renderRetextedCanvas({
   });
   const typeBar = M15_GEOMETRY.typeBar;
   drawSingleLine(ctx, french?.typeLine || card?.typeLine || "", {
-    x: M15_GEOMETRY.typeTextX,
-    baseline: typeBar.y + 35,
+    x: petal ? 68 : M15_GEOMETRY.typeTextX,
+    baseline: petal ? 627 : typeBar.y + 35,
     maxRight: measured.typeMaxRight,
     maxSize: 29,
     minSize: 18,
@@ -521,6 +581,11 @@ export async function renderRetextedCanvas({
     polarity: measured.rulesPolarity,
     symbolImages,
   });
+  if (petal) {
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText("PROXY FR", 347, 1010);
+  }
   if (hint) drawMdfcHint(ctx, hint, { polarity: measured.stripPolarity, symbolImages });
   ctx.restore();
   return out;

@@ -30,6 +30,7 @@ import { loadCoachContext } from "../src/cubes/coach-context.ts";
 import { CardCatalog } from "../src/cards/card-catalog.ts";
 import { toCardEvaluationInput } from "../src/cards/evaluation-input.ts";
 import { createDeckLabHttpHandler } from "../src/deck-lab/http-handler.ts";
+import { createWorkshopStore } from "../src/cube-workshop/store.ts";
 import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
 import { LlmRouter } from "../src/companion/llm-router.ts";
@@ -659,6 +660,10 @@ export function createRequestHandler(options = {}) {
       options.proxyScansImageCacheDir ?? resolve(rootDir, "data", "cards", "images", "proxy-cache"),
     fontsDir: options.proxyScansFontsDir ?? resolve(rootDir, "data", "fonts"),
     fetchImpl: options.proxyScansFetch,
+    workshop: createWorkshopStore(rootDir, resolve(options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"))),
+    allowChanges: authRequired,
+    translationKey: authRequired && process.env.PROXY_TRANSLATION_ENABLED !== "0" ? options.proxyTranslationKey ?? process.env.GEMINI_API_KEY : undefined,
+    upscaleKey: authRequired && process.env.PROXY_GEMINI_ENABLED === "1" ? process.env.GEMINI_API_KEY : undefined,
     resolveCardFallback: async (oracleId, name) => {
       try {
         const catalog = await loadMultiplayerCatalog();

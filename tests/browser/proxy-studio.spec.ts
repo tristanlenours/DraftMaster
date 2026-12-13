@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { readFile } from "node:fs/promises";
 const ONE_PIXEL_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
   "base64",
@@ -133,6 +134,9 @@ test("Studio Scans & Proxies renders dual variants, print picker, FR editor, and
     });
   });
 
+  await page.route("**/api/proxy-scans/mpc/search**", (r) =>
+    r.fulfill({ json: { ok: true, candidates: [] } }),
+  );
   await page.goto("/proxies");
   await expect(page.locator("#view-proxies")).toBeVisible();
 
@@ -143,18 +147,43 @@ test("Studio Scans & Proxies renders dual variants, print picker, FR editor, and
   await expect(boltTile).toContainText("Foudre");
   await expect(boltTile).toContainText("Scan FR Officiel");
 
-  // Switch tile to Popular Original -> automatically activates Hybrid Proxy FR HD
-  await boltTile.locator('button[data-variant="original"]').click();
+  await boltTile.locator('button[data-action="select"]').click();
+  // Switch the whole basket and check the actual PDF output.
+  await page.locator("#proxy-global-original").click();
+  await expect
+    .soft(page.locator("#proxy-global-original"))
+    .toHaveAttribute("aria-pressed", "true", { timeout: 500 });
   await expect(boltTile).toContainText("Secret Lair (EN)");
   await expect(boltTile).toContainText("Proxy FR HD");
 
   // Add to print tray and open A4 sheet preview
-  await boltTile.locator('button[data-action="select"]').click();
   await expect(page.locator("#proxy-tray-count")).toContainText("1 carte sélectionnée");
+  await page.locator("#production-tools summary").click({ timeout: 3000 });
+  await page.locator("#print-max").click();
+  await expect(page.locator("#proxy-export-dpi-select")).toHaveValue("4");
+  await page.locator("#print-marginMm").fill("12");
+  await page.locator("#print-save-profile").click();
+  await page.locator("#print-marginMm").fill("5");
+  await page.locator("#print-load-profile").click();
+  await expect(page.locator("#print-marginMm")).toHaveValue("12");
   await page.locator("#proxy-btn-print-sheets").click();
   await expect(page.locator("#proxy-print-modal")).toBeVisible();
   await expect(page.locator(".proxy-a4-sheet")).toHaveCount(1);
   await expect(page.locator(".proxy-a4-cell")).toHaveCount(1);
+  const cell = page.locator(".proxy-a4-cell");
+  await cell.press("Space");
+  await expect.soft(cell).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+  await cell.press("Enter");
+  await page.locator("#print-dx").fill("-60");
+  await expect(page.locator("#print-pdf")).toBeDisabled();
+  await page.locator("#print-dx").fill("1");
+  const download = page.waitForEvent("download");
+  await page.locator("#print-pdf").click();
+  const pdf = (await readFile(await (await download).path())).toString("latin1");
+  expect(pdf.startsWith("%PDF-")).toBe(true);
+  expect(pdf.includes("/Width 2980 /Height 4160")).toBe(true);
+  expect(pdf.includes("121.890 ")).toBe(true);
+  expect(pdf.includes("%%EOF")).toBe(true);
   await page.locator("#proxy-print-close-btn").click();
   await expect(page.locator("#proxy-print-modal")).toBeHidden();
 
@@ -162,6 +191,8 @@ test("Studio Scans & Proxies renders dual variants, print picker, FR editor, and
   await boltTile.locator('button[data-action="picker"]').click();
   await expect(page.locator("#proxy-picker-modal")).toBeVisible();
   await expect(page.locator(".proxy-print-option")).toHaveCount(1);
+  await page.locator("#print-compare").click();
+  await expect(page.locator("#quality-list")).toContainText("Conseillé");
   await page.locator("#proxy-picker-tab-french").click();
   await expect(page.locator("#proxy-fr-name-input")).toHaveValue("Foudre");
   await page.locator("#proxy-picker-close-btn").click();

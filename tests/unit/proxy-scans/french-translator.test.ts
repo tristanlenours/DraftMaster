@@ -7,6 +7,12 @@ import {
 import type { ScryfallPrint } from "../../../src/proxy-scans/types.ts";
 
 describe("proxy-scans French translator", () => {
+  it("translates the modern Lotus Petal Oracle wording", () => {
+    expect(
+      translateFallbackRulesText("{T}, Sacrifice this artifact: Add one mana of any color."),
+    ).toBe("{T}, sacrifiez cet artefact : Ajoutez un mana de la couleur de votre choix.");
+  });
+
   it("translates standard, compound, legendary, and split MTG type lines accurately", () => {
     expect(translateTypeLineToFrench("Instant")).toBe("Éphémère");
     expect(translateTypeLineToFrench("Sorcery")).toBe("Rituel");

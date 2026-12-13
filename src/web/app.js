@@ -11,6 +11,8 @@ import { deactivateMultiplayerDraftView, initMultiplayerDraftView } from "./mult
 import { loadAndRenderLeaderboard, openDeckReviewModal } from "./records-view.js";
 import { SoloDraftController, openDeckShowcaseModal } from "./solo-draft.js";
 import { initTournamentManagementView } from "./tournaments.js";
+import {refreshWorkshop} from "./cube-workshop.js";
+import { queuePrintCard } from "./proxy-transfer.js";
 import { initProxyStudioView, openProxyPickerForCard } from "./proxy-studio.js";
 
 // Solo Draft & Leaderboard State
@@ -364,6 +366,7 @@ export function navigateTo(viewName, cubeKey = null) {
     renderCubesPage();
   } else if (viewName === "cards") {
     renderMatrix();
+    void refreshWorkshop(state.activeCubeKey).then(()=>renderMatrix());
   } else if (viewName === "records") {
     loadAndRenderLeaderboard();
   } else if (viewName === "admin") {
@@ -382,6 +385,13 @@ export function navigateTo(viewName, cubeKey = null) {
 }
 
 function initRouter() {
+  window.addEventListener("draftmaster-print-card", (event) => {
+    queuePrintCard(event.detail);
+    navigateTo("proxies");
+  });
+  window.addEventListener("draftmaster-print", (event) =>
+    navigateTo("proxies", Object.hasOwn(CUBE_CONFIGS, event.detail) ? event.detail : null),
+  );
   const path = window.location.pathname;
   const hash = window.location.hash.toLowerCase();
 
@@ -664,6 +674,7 @@ function setupEventListeners() {
     state.activeCubeKey = e.target.value;
     state.detailCubeKey = e.target.value;
     renderMatrix();
+    void refreshWorkshop(state.activeCubeKey).then(()=>renderMatrix());
   });
 
   // Filter controls

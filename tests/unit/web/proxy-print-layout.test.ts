@@ -8,6 +8,42 @@ import {
 } from "../../../src/web/proxy-print-layout.js";
 
 describe("computeSheetLayout", () => {
+  it("fits A5 and A3 and reduces the grid when bleed would clip a Letter sheet", () => {
+    expect(computeSheetLayout({ pageFormat: "a5", autoFit: true })).toMatchObject({
+      columns: 2,
+      rows: 2,
+      perPage: 4,
+      fits: true,
+    });
+    expect(computeSheetLayout({ pageFormat: "a3", autoFit: true })).toMatchObject({
+      columns: 4,
+      rows: 4,
+      perPage: 16,
+      fits: true,
+    });
+    expect(
+      computeSheetLayout({ pageFormat: "letter", autoFit: true, bleedMm: 2, gapMm: 2 }),
+    ).toMatchObject({ rows: 2, fits: true });
+  });
+  it("fits custom landscape stock and rejects nonsensical sizes", () => {
+    expect(
+      computeSheetLayout({
+        autoFit: true,
+        pageFormat: "custom",
+        paperWidthMm: 297,
+        paperHeightMm: 210,
+      }),
+    ).toMatchObject({
+      columns: 4,
+      rows: 2,
+      perPage: 8,
+      fits: true,
+      page: { cssSize: "297mm 210mm" },
+    });
+    expect(() =>
+      computeSheetLayout({ autoFit: true, pageFormat: "custom", paperWidthMm: 0 }),
+    ).toThrow();
+  });
   it("centres a borderless 3x3 grid of 63x88 mm cards on A4", () => {
     const layout = computeSheetLayout({ pageFormat: "a4" });
     expect(layout.gridWidthMm).toBe(189);

@@ -12516,7 +12516,6 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   }
 }
 
-
 /* ==========================================================================
    VIEW 10: STUDIO SCANS & PROXIES FR
    ========================================================================== */
@@ -12532,7 +12531,10 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .modal-proxy-shortcut-btn:hover {
@@ -12641,7 +12643,10 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
 
 .proxy-controls-row {
   display: grid;
-  grid-template-columns: minmax(190px, 1.1fr) minmax(220px, 1.5fr) minmax(140px, 0.8fr) minmax(180px, 1fr);
+  grid-template-columns: minmax(190px, 1.1fr) minmax(220px, 1.5fr) minmax(140px, 0.8fr) minmax(
+      180px,
+      1fr
+    );
   gap: 12px;
   align-items: end;
 }
@@ -12706,7 +12711,9 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
 .proxy-seg-btn.active {
@@ -12729,7 +12736,10 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   font-size: 0.88rem;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease,
+    background 0.15s ease;
 }
 
 .proxy-btn-primary {
@@ -12857,6 +12867,143 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   font-weight: 700;
 }
 
+/* Illustration gallery */
+#art-gallery {
+  min-width: 0;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-medium);
+  border-radius: 14px;
+  background: #10141b;
+}
+#art-gallery[hidden],
+#proxy-cards-grid[hidden],
+#proxy-load-more-wrap.art-suppressed {
+  display: none;
+}
+.art-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+.art-toolbar strong {
+  font-family: Georgia, serif;
+  font-size: 1.12rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.art-toolbar .proxy-select {
+  width: auto;
+  max-width: 100%;
+  margin-left: auto;
+}
+.art-toolbar button[aria-pressed="true"] {
+  border-color: #eab308;
+  color: #f8cc52;
+}
+#art-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 14px;
+  margin: 15px 0;
+  align-items: start;
+}
+#art-gallery.expanded #art-strip {
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+}
+.art-item {
+  min-width: 0;
+  max-width: 235px;
+  width: 100%;
+  justify-self: center;
+}
+.expanded .art-item {
+  max-width: 365px;
+}
+.art-item button {
+  cursor: pointer;
+  font: inherit;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.art-item .art-choice {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  text-align: left;
+  font-size: 0.8rem;
+}
+.art-choice img {
+  width: 100%;
+  aspect-ratio: 745/1040;
+  object-fit: contain;
+  border-radius: 5%;
+  background: #090c10;
+}
+.art-choice[aria-pressed="true"] img {
+  outline: 2px solid #eab308;
+  outline-offset: 2px;
+}
+.art-choice:hover img {
+  filter: brightness(1.11);
+}
+.art-choice strong {
+  color: #ffd777;
+  margin-top: 4px;
+}
+.art-choice span,
+.art-item small {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+.art-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+.art-actions button {
+  min-height: 36px;
+  min-width: 34px;
+}
+.art-actions button:hover {
+  color: #ffd777;
+  background: #ffffff0b;
+  border-radius: 8px;
+}
+.art-actions .art-heart {
+  font-size: 1.2rem;
+}
+.art-actions button[aria-pressed="true"] {
+  color: #ffcb54;
+}
+.art-actions .art-heart[aria-pressed="true"] {
+  color: #ff809c;
+}
+@media (max-width: 600px) {
+  #art-gallery {
+    padding: 9px;
+  }
+  #art-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .art-toolbar .proxy-select {
+    margin-left: 0;
+  }
+  .art-toolbar strong {
+    font-size: 1rem;
+    flex: 1;
+  }
+}
 /* Cards Grid */
 .proxy-cards-grid {
   display: grid;
@@ -12871,7 +13018,10 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .proxy-card-tile:hover {
@@ -12882,7 +13032,9 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
 
 .proxy-card-tile.is-selected {
   border-color: #eab308;
-  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.45), 0 12px 26px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(234, 179, 8, 0.45),
+    0 12px 26px rgba(0, 0, 0, 0.35);
 }
 
 .proxy-card-visual {
@@ -13005,7 +13157,9 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   padding: 6px 4px;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
 .proxy-variant-btn.active {
@@ -13121,6 +13275,142 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   display: none;
 }
 
+#proxy-paper-dimensions input {
+  width: 4.8rem;
+  color: inherit;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  padding: 4px;
+}
+#proxy-community {
+  display: grid;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+#proxy-community:empty {
+  display: none;
+}
+#proxy-proof {
+  width: min(94vw, 1050px);
+  padding: 16px;
+  margin: auto;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-bright);
+  border-radius: 16px;
+}
+#proxy-proof::backdrop {
+  background: #08090bef;
+}
+.proof-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#proof-info {
+  font-size: 0.9rem;
+}
+#proof-scroll {
+  max-height: 68vh;
+  overflow: auto;
+  background: #090e14;
+}
+#proof-scroll img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 67vh;
+  max-width: 100%;
+  margin: auto;
+}
+#proof-scroll img.zoomed {
+  max-height: none;
+  max-width: none;
+}
+#proxy-workshop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-surface);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+}
+#proxy-workshop strong {
+  margin-right: auto;
+}
+#proxy-workshop details {
+  flex-basis: 100%;
+  color: var(--text-secondary);
+  max-height: 15rem;
+  overflow: auto;
+}
+#workshop-reviews .proxy-fr-form {
+  max-width: 36rem;
+  padding: 10px 0;
+}
+#workshop-reviews label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#proxy-workshop details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#proxy-workshop #workshop-reviews {
+  max-height: 32rem;
+}
+#proxy-workshop summary {
+  cursor: pointer;
+}
+#workshop-dialog {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 18px;
+  width: min(32rem, 94vw);
+  padding: 22px;
+  margin: auto;
+}
+#workshop-dialog::backdrop {
+  background: #08090bc9;
+}
+#workshop-dialog :is(input, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+}
+#workshop-dialog p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+#workshop-dialog p:empty {
+  display: none;
+}
+#workshop-dialog #workshop-message {
+  color: #ffac80;
+}
+#proxy-original-text p {
+  white-space: pre-wrap;
+}
+#proxy-translation-status {
+  font-size: 0.9rem;
+}
+.proxy-mini-btn.workshop-swap {
+  color: #ffe49e;
+  border-color: #997239;
+}
+#modal-swap-link[hidden] {
+  display: none;
+}
 .proxy-picker-dialog {
   width: min(1060px, 100%);
   max-height: 90vh;
@@ -13402,6 +13692,74 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   color: var(--text-secondary);
 }
 
+.production {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--border-medium);
+  border-radius: 12px;
+}
+.production summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.production p,
+#print-fields label,
+.production-row {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+.production-row,
+.proxy-print-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.production .production-row {
+  margin-top: 12px;
+}
+.production-row input,
+#print-fields input,
+.production-row select {
+  max-width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+  background: #10151c;
+  padding: 8px;
+  border: 1px solid var(--border-medium);
+  border-radius: 6px;
+}
+#print-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+#print-fields input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.production-row input[type="number"] {
+  width: 75px;
+}
+#print-warning {
+  color: #ffd27a;
+}
+@media screen {
+  .proxy-a4-cell.adjusting {
+    outline: 3px solid #e6ac21;
+    z-index: 1;
+  }
+  .proxy-a4-cell {
+    cursor: pointer;
+  }
+}
+@media screen and (max-width: 860px) {
+  .proxy-print-toolbar {
+    max-height: 42vh;
+    overflow: auto;
+  }
+}
 .proxy-print-toolbar-actions {
   display: flex;
   gap: 10px;
@@ -13413,6 +13771,11 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   align-items: center;
   gap: 28px;
   padding: 28px 16px;
+}
+@media screen and (max-width: 860px) {
+  .proxy-print-sheets-container {
+    align-items: flex-start;
+  }
 }
 
 .proxy-a4-sheet {
@@ -13772,4 +14135,9 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
 
 .proxy-mpc-fr-status[data-state="vo"] {
   color: #fca5a5;
+}
+
+.proxy-seg-btn[aria-pressed="true"]::before,
+.proxy-variant-btn[aria-pressed="true"]::before {
+  content: "✓ ";
 }

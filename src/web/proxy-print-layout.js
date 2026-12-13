@@ -10,6 +10,15 @@ export const CARD_TRIM_WIDTH_MM = 63;
 export const CARD_TRIM_HEIGHT_MM = 88;
 
 export const PAGE_FORMATS = Object.freeze({
+  a3: Object.freeze({ id: "a3", label: "A3", widthMm: 297, heightMm: 420, cssSize: "A3" }),
+  a5: Object.freeze({ id: "a5", label: "A5", widthMm: 148, heightMm: 210, cssSize: "A5" }),
+  photo: Object.freeze({
+    id: "photo",
+    label: "10 × 15 cm",
+    widthMm: 100,
+    heightMm: 150,
+    cssSize: "100mm 150mm",
+  }),
   a4: Object.freeze({ id: "a4", label: "A4", widthMm: 210, heightMm: 297, cssSize: "A4" }),
   letter: Object.freeze({
     id: "letter",
@@ -46,14 +55,45 @@ export function computeSheetLayout({
   pageFormat = "a4",
   gapMm = 0,
   bleedMm = 0,
+  paperWidthMm = 210,
+  paperHeightMm = 297,
+  marginMm = MIN_PRINTABLE_MARGIN_MM,
+  autoFit = false,
   columns = 3,
   rows = 3,
 } = {}) {
-  const page = PAGE_FORMATS[pageFormat] ?? PAGE_FORMATS.a4;
+  if (!Number.isFinite(marginMm) || marginMm < 0 || marginMm > 40)
+    throw new RangeError("Marge hors limites.");
+  const custom = pageFormat === "custom";
+  if (
+    custom &&
+    (!Number.isInteger(paperWidthMm) ||
+      !Number.isInteger(paperHeightMm) ||
+      paperWidthMm < 80 ||
+      paperWidthMm > 600 ||
+      paperHeightMm < 100 ||
+      paperHeightMm > 900)
+  )
+    throw new RangeError("Format papier hors limites.");
+  const page = custom
+    ? {
+        id: "custom",
+        label: `${paperWidthMm} × ${paperHeightMm} mm`,
+        widthMm: paperWidthMm,
+        heightMm: paperHeightMm,
+        cssSize: `${paperWidthMm}mm ${paperHeightMm}mm`,
+      }
+    : (PAGE_FORMATS[pageFormat] ?? PAGE_FORMATS.a4);
   const bleed = Math.max(0, Number(bleedMm) || 0);
   const gap = Math.max(0, Number(gapMm) || 0);
   const cellWidthMm = CARD_TRIM_WIDTH_MM + bleed * 2;
   const cellHeightMm = CARD_TRIM_HEIGHT_MM + bleed * 2;
+  if (autoFit) {
+    const capacity = (size, cell) =>
+      Math.max(1, Math.floor((size - 2 * marginMm + gap) / (cell + gap)));
+    columns = capacity(page.widthMm, cellWidthMm);
+    rows = capacity(page.heightMm, cellHeightMm);
+  }
   const gridWidthMm = columns * cellWidthMm + (columns - 1) * gap;
   const gridHeightMm = rows * cellHeightMm + (rows - 1) * gap;
   const marginXMm = (page.widthMm - gridWidthMm) / 2;
@@ -103,7 +143,7 @@ export function computeSheetLayout({
     cells,
     trimLinesXMm,
     trimLinesYMm,
-    fits: marginXMm >= MIN_PRINTABLE_MARGIN_MM && marginYMm >= MIN_PRINTABLE_MARGIN_MM,
+    fits: marginXMm >= marginMm && marginYMm >= marginMm,
   };
 }
 
@@ -178,10 +218,11 @@ export function paginatePrintSlots(slots, { perPage = 9, columns = 3, duplex = f
     pairs.push({ front: slot, back: next?.face === "back" ? next : null });
   }
 
+  const hasBacks = pairs.some((pair) => pair.back);
   for (let start = 0; start < pairs.length; start += perPage) {
     const chunk = pairs.slice(start, start + perPage);
     pages.push({ side: "front", cells: chunk.map((pair) => pair.front) });
-    if (chunk.some((pair) => pair.back)) {
+    if ((hasBacks && start + perPage < pairs.length) || chunk.some((pair) => pair.back)) {
       const backs = new Array(Math.min(perPage, Math.ceil(chunk.length / columns) * columns)).fill(
         null,
       );

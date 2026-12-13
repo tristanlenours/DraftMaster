@@ -5,7 +5,7 @@ export const CUT_MARK_LENGTH_MM: number;
 export const BLEED_OPTIONS_MM: readonly number[];
 export const GAP_OPTIONS_MM: readonly number[];
 
-export type PageFormatId = "a4" | "letter";
+export type PageFormatId = "a4" | "letter" | "a3" | "a5" | "photo";
 export interface PageFormat {
   readonly id: PageFormatId;
   readonly label: string;
@@ -45,7 +45,11 @@ export interface SheetLayout {
 }
 
 export function computeSheetLayout(options?: {
-  readonly pageFormat?: PageFormatId;
+  readonly marginMm?: number;
+  readonly autoFit?: boolean;
+  readonly pageFormat?: PageFormatId | "custom";
+  readonly paperWidthMm?: number;
+  readonly paperHeightMm?: number;
   readonly gapMm?: number;
   readonly bleedMm?: number;
   readonly columns?: number;

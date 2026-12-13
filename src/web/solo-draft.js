@@ -1,5 +1,6 @@
 // DraftMaster — Solo Draft Client Controller & State Machine
 
+import {printDraft} from "./proxy-transfer.js";
 import { formatDuration, getScoreGrade } from "./leaderboard.js";
 import {
   loadImageWithFallback,
@@ -289,6 +290,9 @@ export class SoloDraftController {
 
     // 9. Share Deck Showcase button
     const shareBtn = document.getElementById("btn-share-deck-showcase");
+    const print=document.createElement("button");print.className="btn-action-hero";print.textContent="Imprimer mon deck";
+    print.onclick=()=>printDraft(this.playerPool.filter(c=>this.maindeckSpellIds.has(c.instanceId)),this.basicLands);
+    shareBtn?.before(print);
     shareBtn?.addEventListener("click", () => {
       if (this.lastResult) {
         this.openDeckShowcaseModal(this.lastResult);
@@ -1811,6 +1815,7 @@ export class SoloDraftController {
         localStorage.removeItem("draftmaster_active_session_id");
       } catch {}
 
+      this.status = "completed";
       this.renderResult(data.result);
       this.showStage("result");
     } catch (err) {
@@ -2332,6 +2337,11 @@ export function openDeckShowcaseModal(resultOrDeck) {
   }
 
   const copyBtn = document.getElementById("btn-copy-deck-link");
+  if(maindeckCards.length){
+    const print=document.createElement("button");print.className="btn-share-social btn-share-copy";print.textContent="Imprimer ce deck";
+    print.onclick=()=>{printDraft(maindeckCards,evaluation.basicLands||resultOrDeck.basicLands);modal.hidden=true;};
+    copyBtn?.before(print);
+  }
   copyBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(shareUrl);
