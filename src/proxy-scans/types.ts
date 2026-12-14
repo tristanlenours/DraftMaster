@@ -9,6 +9,7 @@ export interface ScryfallImageUris {
 
 export interface ScryfallCardFace {
   readonly name: string;
+  readonly colors?: readonly string[];
   readonly printed_name?: string;
   readonly mana_cost?: string;
   readonly type_line?: string;
@@ -42,6 +43,7 @@ export interface ScryfallPrint {
   readonly layout?: string;
   readonly set: string;
   readonly set_name?: string;
+  readonly rarity?: string;
   readonly set_type?: string;
   readonly collector_number?: string;
   readonly released_at?: string;

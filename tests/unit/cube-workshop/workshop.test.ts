@@ -51,3 +51,38 @@ it("rejects duplicates, missing slots and invalid undo without mutation", () => 
   expect(() => changeList(base, { action: "undo" }, "")).toThrow();
   expect(base.cards).toEqual([a, a]);
 });
+it("changes a shared or recommended printing independently of the mainboard", () => {
+  const card = { ...b, scryfallId: "first" };
+  const edited = changeList(base, { action: "maybe-edition", card }, "1");
+  expect(edited.cards).toEqual(base.cards);
+  expect(edited.maybes).toEqual([card]);
+  const next = { ...card, scryfallId: "next" };
+  const updated = changeList(edited, { action: "maybe-edition", card: next }, "2");
+  expect(updated.maybes).toEqual([next]);
+  expect(edited.maybes).toEqual([card]);
+  expect(() => changeList(updated, { action: "maybe-edition", card: a }, "")).toThrow();
+  expect(() => changeList(updated, { action: "maybe-edition", card: b }, "")).toThrow();
+  const removed = changeList(updated, { action: "withdraw", card: b }, "3");
+  expect(() => changeList(updated, { action: "dismiss", card: b }, "")).toThrow();
+  expect(() => changeList(removed, { action: "withdraw", card: b }, "")).toThrow();
+  expect(updated.maybes).toEqual([next]);
+  expect(updated.history).toHaveLength(2);
+  expect(removed.maybes).toEqual([]);
+  expect(removed.cards).toEqual(base.cards);
+  const dismissed = changeList(base, { action: "dismiss", card: b }, "4");
+  expect(dismissed.cards).toEqual(base.cards);
+  expect(dismissed.maybes).toEqual([]);
+  expect(dismissed.history.at(-1)).toMatchObject({ action: "dismiss", card: b });
+});
+
+it("restores the original maybeboard print on undo unless another copy is in the cube", () => {
+  const saved = { ...b, scryfallId: "saved" };
+  const incoming = { ...b, scryfallId: "incoming" };
+  const shared = changeList(base, { action: "suggest", card: saved }, "1");
+  const swapped = changeList(shared, { action: "swap", card: incoming, slot: 1 }, "2");
+  const doubled = changeList(swapped, { action: "add", card: incoming }, "3");
+  expect.soft(changeList(swapped, { action: "undo" }, "4").maybes).toEqual([saved]);
+  const restored = changeList(doubled, { action: "undo" }, "5");
+  expect(restored.cards).toEqual([a, a, incoming]);
+  expect(restored.maybes).toEqual([]);
+});

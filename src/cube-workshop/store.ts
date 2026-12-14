@@ -2,7 +2,13 @@ import { loadWorkshopAnalysis } from "./analysis.ts";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, mkdir, link, unlink, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { changeList, type Workshop, type WorkshopCard, type Change } from "./workshop.ts";
+import {
+  changeList,
+  dismissedSuggestions,
+  type Workshop,
+  type WorkshopCard,
+  type Change,
+} from "./workshop.ts";
 
 export class Conflict extends Error {}
 type Version = Workshop & { base: string; revision: number };
@@ -135,15 +141,47 @@ export function createWorkshopStore(root: string, directory: string) {
     return data;
   }
   const models = new Map<string, ReturnType<typeof loadWorkshopAnalysis>>();
+  const candidates = new Map<string, Promise<WorkshopCard[]>>();
+  async function loadSuggestions(cube: string) {
+    const report = JSON.parse(
+      await readFile(join(root, "data", "cubes", cube, "cube-suggestions.json"), "utf8"),
+    ) as { maybeboard: { card: { name: string; oracleId: string; set?: string } }[] };
+    const metadata = JSON.parse(
+      await readFile(join(root, "data", "benchmarks", "card-release-metadata.json"), "utf8").catch(
+        () => "{}",
+      ),
+    ) as Record<string, { rarity?: string; set?: string }>;
+    return report.maybeboard.map(({ card }) => {
+      const release = metadata[card.name.toLowerCase()];
+      return {
+        oracleId: card.oracleId,
+        name: card.name,
+        ...(card.set ? { setCode: card.set } : {}),
+        metadata: { Rarity: release?.set === card.set ? (release?.rarity ?? "") : "" },
+      };
+    });
+  }
+  function suggestions(cube: string) {
+    const refs =
+      candidates.get(cube) ??
+      loadSuggestions(cube).catch(() => {
+        candidates.delete(cube);
+        return [];
+      });
+    candidates.set(cube, refs);
+    return refs;
+  }
   async function describe(cube: string, list: Version) {
+    const suggested = await suggestions(cube);
+    const dismissed = [...dismissedSuggestions(list)];
     try {
       const model = models.get(cube) ?? loadWorkshopAnalysis(root, cube);
       models.set(cube, model);
-      return { ...list, analysis: (await model)(list.cards) };
+      return { ...list, suggested, dismissed, analysis: (await model)(list.cards) };
     } catch {
       models.delete(cube);
-      return { ...list, analysis: null };
+      return { ...list, suggested, dismissed, analysis: null };
     }
   }
-  return { load, save, describe, directory };
+  return { load, save, describe, suggestions, directory };
 }
