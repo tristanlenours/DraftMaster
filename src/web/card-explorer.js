@@ -1,12 +1,11 @@
-import {currentCards,workshop,inWorkshop} from "./cube-workshop.js";
+import {currentCards,workshop} from "./cube-workshop.js";
 import {physicalCopies} from "./workshop-print.js";
-import {renderWorkshopCards} from "./cards-workshop.js";
-import {libraryCards,myCards}  from "./proxy-library.js";
+import {renderWorkshopCards, rarityOf} from "./cards-workshop.js";
+import {libraryCards,maybeCards} from "./proxy-library.js";
 // Card explorer: tier matrix, list views, filtering and the hover popover.
 import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
 import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl } from "./card-language.js";
 import { fetchFrenchCardOnDemand, getOrBuildCardObject, openCardModal, updateModalCardText } from "./card-modal.js";
-import { CUBE_CONFIGS } from "./cube-config.js";
 import { computeCubeTierThresholds, computePowerRankings, scoreToRelativeTierWithThresholds } from "./power-ranking.js";
 
 // Cache of cube tier thresholds: { [cubeKey]: CubeTierThreshold[] }
@@ -85,11 +84,9 @@ function getFilteredCards() {
 
   let baseCards = [];
   if (state.cardsViewMode === "maybeboard") {
-    const suggestions = state.cubesSuggestions[cubeKey]?.maybeboard || [];
-    const all=libraryCards();
-    const shared=workshop(cubeKey)?.maybes||[];
-    const combined=[...shared.map(card=>all.get(card.oracleId)||card),...suggestions.map((item) => getOrBuildCardObject(item.card, cubeKey))];
-    baseCards=[...new Map(combined.filter(card=>!inWorkshop(card,cubeKey)).map(card=>[card.oracleId,card])).values()];
+    baseCards = maybeCards(cubeKey, getOrBuildCardObject).map(card => ({
+      ...card, slot: card.oracleId, isLand: /\bLand\b/u.test(card.typeLine?.split(" // ")[0]),
+    }));
   } else {
     const list=workshop(cubeKey);
     baseCards = list ? physicalCopies(list,libraryCards()) : currentCards(cubeKey,libraryCards());
@@ -106,21 +103,16 @@ function getFilteredCards() {
 
     // 3. Type filter
     if (state.selectedType !== "ALL") {
-      const typeMatches =
-        card.types?.some((t) => t.toLowerCase() === state.selectedType.toLowerCase()) ||
-        card.typeLine?.toLowerCase().includes(state.selectedType.toLowerCase());
+      const typeMatches = card.typeLine
+        ? card.typeLine.split(" // ")[0].split(" — ")[0].split(/\s+/u).includes(state.selectedType)
+        : card.types?.includes(state.selectedType);
       if (!typeMatches) return false;
     }
 
     // 4. CMC filter
-    if (state.selectedCmc !== "ALL") {
-      const cmc = card.cmc ?? 0;
-      if (state.selectedCmc === "6+") {
-        if (cmc < 6) return false;
-      } else {
-        if (cmc !== parseInt(state.selectedCmc, 10)) return false;
-      }
-    }
+    if (state.selectedCosts.size &&
+        (card.isLand || !state.selectedCosts.has(card.cmc >= 6 ? "6+" : String(card.cmc)))) return false;
+    if (state.selectedRarities.size && !state.selectedRarities.has(rarityOf(card))) return false;
 
     // 5. Only shared cards across >= 2 cubes
     if (state.onlyShared) {
@@ -141,7 +133,6 @@ function getFilteredCards() {
 export function renderMatrix() {
   const filteredCards = getFilteredCards();
   const cubeKey = state.activeCubeKey;
-  const cubeName = CUBE_CONFIGS[cubeKey]?.name || "Cube";
 
   const totalInCube = workshop(cubeKey)?.cards.length ?? currentCards(cubeKey,libraryCards()).length;
 
@@ -164,10 +155,7 @@ export function renderMatrix() {
       });
     }
   } else if (state.cardsViewMode === "maybeboard") {
-    const manual = myCards(cubeKey).filter(card => !inWorkshop(card,cubeKey) && [card.name, card.frenchName].some(name => name?.toLowerCase().includes(state.searchQuery.toLowerCase())));
-    elements.resultsStats.innerHTML = `<span class="stats-count">${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} suggérée${filteredCards.length > 1 ? "s" : ""}</span>
-      <a class="proxy-mini-btn" href="/proxies?cube=${encodeURIComponent(cubeKey)}">+ Ajouter via Proxy</a>
-      ${manual.length ? `<span>Mes ajouts locaux · ${manual.map(card => `<a href="/proxies?cube=${encodeURIComponent(cubeKey)}&amp;card=${encodeURIComponent(card.name)}">${escapeHtml(card.frenchName || card.name)}</a>`).join(" · ")}</span>` : ""}`;
+    elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} suggérée${filteredCards.length > 1 ? "s" : ""}`;
   } else if (state.onlyShared) {
     elements.resultsStats.innerHTML = `
       <span class="stats-count">${filteredCards.length} cartes affichées</span>
@@ -187,20 +175,22 @@ export function renderMatrix() {
       });
     }
   } else {
-    elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} répertoriée${filteredCards.length > 1 ? "s" : ""} dans ${cubeName}`;
+    const total = filteredCards.length === totalInCube ? "" : ` sur ${totalInCube}`;
+    elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""}${total}`;
   }
 
   const list=workshop(cubeKey);
   if(list?.revision){
     const info=document.createElement("span");
-    info.textContent="Liste partagée v"+list.revision+" · "+list.cards.length+" exemplaires";
+    info.textContent="· v"+list.revision;
     elements.resultsStats.append(info);
   }
   // Clear desktop table
   elements.matrixTbody.innerHTML = "";
   // Clear mobile list
   elements.mobileTierList.innerHTML = "";
-  if(renderWorkshopCards(filteredCards,renderMatrix,openCardModal))return;
+  hideCardPopover();
+  if (renderWorkshopCards(filteredCards, renderMatrix, createCardMatrixItem)) return;
 
   // Bucket cards by Tier -> Color
   const buckets = {};
@@ -408,16 +398,16 @@ function renderSuggestionBadge(suggestionBadge) {
 }
 
 // Create Card Matrix Item (Interactive, with hover popover and click modal)
-function createCardMatrixItem(card, colClass) {
-  const item = document.createElement("div");
+function createCardMatrixItem(card, colClass, compact = false) {
+  const item = document.createElement(compact ? "button" : "div");
   item.className = `card-matrix-item ${colClass}`;
   const presentation = getCardListPresentation(card);
 
   item.innerHTML = `
     <span class="card-item-name">${escapeHtml(presentation.displayName)}</span>
-    <span class="card-item-score" title="Power score : ${presentation.score}">${presentation.score}</span>
+    ${compact ? "" : `<span class="card-item-score" title="Power score : ${presentation.score}">${presentation.score}</span>`}
     ${renderSuggestionBadge(presentation.suggestionBadge)}
-    ${presentation.isShared ? '<span class="card-shared-pip" title="Présente dans plusieurs cubes">🔄</span>' : ""}
+    ${!compact && presentation.isShared ? '<span class="card-shared-pip" title="Présente dans plusieurs cubes">🔄</span>' : ""}
   `;
   attachCardListInteractions(item, card, ".card-item-name", true);
 

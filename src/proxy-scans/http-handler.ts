@@ -562,7 +562,18 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
           change = { action: "import", cards: result.cards };
         } else if (body.action === "remove" && typeof body.slot === "number")
           change = { action: "remove", slot: body.slot };
-        else if (body.action === "add" || body.action === "edition") {
+        else if (body.action === "dismiss" || body.action === "withdraw") {
+          const current = await store.load(cube);
+          const source = body.action === "dismiss" ? await store.suggestions(cube) : current.maybes;
+          const card = source.find((item) => item.oracleId === id);
+          if (!card) throw new InvalidChange("Suggestion absente.");
+          change = { action: body.action, card };
+        } else if (
+          body.action === "add" ||
+          body.action === "edition" ||
+          body.action === "maybe-edition" ||
+          body.action === "maybe-add"
+        ) {
           if (!UUID_PATTERN.test(printId) || !UUID_PATTERN.test(id))
             throw new InvalidChange("Édition manquante.");
           const current = await store.load(cube);
@@ -570,7 +581,15 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
           card ??= await resolveWorkshopCard(id, printId, true);
           if (card.oracleId !== id || card.scryfallId !== printId)
             throw new InvalidChange("Édition incompatible.");
-          if (body.action === "add") change = { action: "add", card };
+          if (body.action === "maybe-edition") {
+            if (
+              !current.maybes.some((item) => item.oracleId === id) &&
+              !(await store.suggestions(cube)).some((item) => item.oracleId === id)
+            )
+              throw new InvalidChange("Suggestion absente.");
+            change = { action: "maybe-edition", card };
+          } else if (body.action === "maybe-add") change = { action: "suggest", card };
+          else if (body.action === "add") change = { action: "add", card };
           else if (typeof body.slot === "number")
             change = { action: "edition", card, slot: body.slot };
           else throw new InvalidChange("Exemplaire manquant.");
@@ -595,7 +614,7 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
             card: await resolveWorkshopCard(id, printId, true),
             slot: body.slot,
           };
-        else if (body.action === "suggest" || body.action === "withdraw")
+        else if (body.action === "suggest")
           change = { action: body.action, card: await resolveWorkshopCard(id, printId) };
         else throw new InvalidChange("Commande inconnue.");
         sendJson(response, 200, {
@@ -721,7 +740,7 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
             lang: print.lang,
             doubleFaced: !!print.card_faces?.[1]?.image_uris,
             imageUrl: face.image_uris?.png ?? face.image_uris?.large,
-            colors: print.colors ?? [],
+            colors: print.colors ?? print.card_faces?.[0]?.colors ?? [],
             cmc: print.cmc,
             typeLine: face.type_line,
             manaCost: face.mana_cost,
@@ -828,6 +847,8 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
                     lang: p.lang,
                     setCode: p.set,
                     collectorNumber: p.collector_number,
+                    rarity: p.rarity,
+                    doubleFaced: !!p.card_faces?.[1]?.image_uris,
                   })),
               }
             : {}),

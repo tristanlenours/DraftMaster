@@ -18,7 +18,7 @@ type Edit =
   | { action: "add"; card: WorkshopCard }
   | { action: "edition"; card: WorkshopCard; slot: number }
   | { action: "remove"; slot: number }
-  | { action: "suggest" | "withdraw"; card: WorkshopCard }
+  | { action: "suggest" | "withdraw" | "dismiss" | "maybe-edition"; card: WorkshopCard }
   | { action: "swap"; card: WorkshopCard; slot: number }
   | {
       action: "review";
@@ -33,6 +33,7 @@ type Event = (Edit | { action: "import"; count: number }) & {
   at: string;
   removed?: WorkshopCard;
   fromMaybes?: boolean;
+  previousMaybe?: WorkshopCard;
   reverses?: number;
 };
 export interface Workshop {
@@ -41,6 +42,17 @@ export interface Workshop {
   readonly history: readonly Event[];
 }
 export class InvalidChange extends Error {}
+
+export function dismissedSuggestions(list: Workshop): Set<string> {
+  const dismissed = new Set<string>();
+  for (const event of list.history) {
+    if (event.action === "dismiss" || event.action === "withdraw")
+      dismissed.add(event.card.oracleId);
+    if (event.action === "suggest" || event.action === "maybe-edition")
+      dismissed.delete(event.card.oracleId);
+  }
+  return dismissed;
+}
 
 export function changeList(current: Workshop, change: Change, at: string): Workshop {
   const cards = [...current.cards];
@@ -129,24 +141,44 @@ export function changeList(current: Workshop, change: Change, at: string): Works
       throw new InvalidChange("Aucun échange à annuler.");
     cards[last.slot] = last.removed;
     maybes = maybes.filter((c) => c.oracleId !== last.removed?.oracleId);
-    if (last.fromMaybes) maybes.unshift(last.card);
+    // Older revisions only recorded whether the card came from the maybeboard.
+    if (last.fromMaybes && !cards.some((card) => card.oracleId === last.card.oracleId))
+      maybes.unshift(last.previousMaybe ?? last.card);
     event = { ...event, reverses: index };
   } else {
     const matches = (card: WorkshopCard) => card.oracleId === change.card.oracleId;
-    const listed = maybes.some(matches);
+    const index = maybes.findIndex(matches);
+    const listed = index >= 0;
+    const previousMaybe = maybes[index];
     if (cards.some(matches)) throw new InvalidChange("Cette carte est déjà dans le cube.");
-    if (change.action === "suggest") {
+    if (
+      (change.action === "maybe-edition" || change.action === "dismiss") &&
+      dismissedSuggestions(current).has(change.card.oracleId)
+    )
+      throw new InvalidChange("Suggestion déjà retirée.");
+    if (change.action === "maybe-edition") {
+      if (!change.card.scryfallId) throw new InvalidChange("Édition manquante.");
+      if (listed) maybes[index] = change.card;
+      else maybes.unshift(change.card);
+    } else if (change.action === "suggest") {
       if (listed) throw new InvalidChange("Carte déjà proposée.");
       maybes.unshift(change.card);
     } else {
       if (change.action === "withdraw" && !listed) throw new InvalidChange("Suggestion absente.");
+      if (change.action === "dismiss" && listed)
+        throw new InvalidChange("Suggestion déjà partagée.");
       maybes = maybes.filter((card) => !matches(card));
       if (change.action === "swap") {
         const removed = cards[change.slot];
         if (!Number.isSafeInteger(change.slot) || !removed)
           throw new InvalidChange("Choisissez la carte à sortir.");
         cards[change.slot] = change.card;
-        event = { ...event, removed, fromMaybes: listed };
+        event = {
+          ...event,
+          removed,
+          fromMaybes: listed,
+          ...(previousMaybe ? { previousMaybe } : {}),
+        };
       }
     }
   }

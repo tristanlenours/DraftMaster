@@ -178,7 +178,7 @@ function buildFallbackEntry(card) {
 }
 
 function getMergedEntry(card) {
-  if (card.printKey) return {...buildFallbackEntry(card),classic:cubeVariant(card)};
+  if (card.printKey || card.workshopPrint) return {...buildFallbackEntry(card),classic:cubeVariant(card)};
   if (proxyState.projectEntries.has(card.oracleId))
     return proxyState.projectEntries.get(card.oracleId);
   const base =
@@ -210,15 +210,25 @@ function getActiveVariant(card, entry) {
   };
 }
 
+function basketId(card) {
+  return card.printKey || (card.workshopPrint ? "print-" + card.workshopPrint : card.oracleId);
+}
+
+function selectForPrint(card) {
+  const key = basketId(card);
+  if (proxyState.basket.has(key)) return;
+  if (card.workshopPrint) {
+    proxyState.basket.set(key, { card: { ...card, printKey: key }, quantity: 1 });
+  } else {
+    rememberCard(card);
+    proxyState.basket.set(key, { quantity: 1 });
+  }
+}
+
 const workshopUI = createWorkshopUI({
   redraw: renderProxyGrid,
   notify: showToast,
-  addToBasket(card) {
-    rememberCard(card);
-    proxyState.basket.set(card.oracleId, {
-      quantity: proxyState.basket.get(card.oracleId)?.quantity || 1,
-    });
-  },
+  addToBasket: selectForPrint,
   showCards(source) {
     const select = document.getElementById("proxy-source-select");
     select.value = source;
@@ -229,8 +239,13 @@ const workshopUI = createWorkshopUI({
 function getSourceCards() {
   const library=libraryCards();
   const cards = [...library.values()];
+  if (proxyState.sourceKey.startsWith("maybe:")) {
+    const maybes = maybeCards(proxyState.cube);
+    if (!proxyState.searchQuery.trim()) return maybes;
+    for (const card of maybes) if (card.workshopPrint) library.set(card.oracleId, card);
+    return [...library.values()];
+  }
   if (proxyState.searchQuery.trim()) return cards;
-  if (proxyState.sourceKey.startsWith("maybe:")) return maybeCards(proxyState.cube);
   if (proxyState.sourceKey === "BASKET")
     return [...proxyState.basket].map(([key,item])=>item.card||library.get(key)).filter(Boolean);
   if (proxyState.sourceKey === "ALL") {
@@ -270,7 +285,7 @@ function getFilteredCards() {
     if (proxyState.statusFilter !== "ALL") {
       const { variant } = getActiveVariant(card, entry);
       const usesRender = shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card));
-      if (proxyState.statusFilter === "selected" && !proxyState.basket.has(card.printKey || card.oracleId)) {
+      if (proxyState.statusFilter === "selected" && !proxyState.basket.has(basketId(card))) {
         return false;
       }
       if (proxyState.statusFilter === "has_original" && !entry.original) {
@@ -489,7 +504,7 @@ function renderProxyGrid() {
   for (const card of slice) {
     const entry = getMergedEntry(card);
     const { kind, variant } = getActiveVariant(card, entry);
-    const basketKey = card.printKey || card.oracleId;
+    const basketKey = basketId(card);
     const basketEntry = proxyState.basket.get(basketKey);
     const isSelected = Boolean(basketEntry);
     const usesFrRender = shouldUseFrenchCanvasRender(variant, entry.french, modeFor(card));
@@ -611,8 +626,11 @@ function renderProxyGrid() {
       </div>
     `;
 
-    if(card.printKey){
-      for (const control of tile.querySelectorAll('.proxy-variant-switch,[data-action="picker"],[data-action="maybe"],.workshop-swap,[data-action="share"]')) control.remove();
+    if (card.printKey || card.workshopPrint) {
+      for (const control of tile.querySelectorAll('.proxy-variant-switch,[data-action="picker"]')) control.remove();
+    }
+    if (card.printKey) {
+      for (const control of tile.querySelectorAll('[data-action="maybe"],.workshop-swap,[data-action="share"]')) control.remove();
     }
     const imgEl = tile.querySelector(".proxy-card-img");
     renderCardTilePreview(imgEl, card, entry, variant);
@@ -620,7 +638,7 @@ function renderProxyGrid() {
     tile.addEventListener("click", (event) => {
       const btn = event.target.closest("button[data-action]");
       if (!btn) {
-        if (!card.printKey && event.target.closest(".proxy-card-visual")) {
+        if (!card.printKey && !card.workshopPrint && event.target.closest(".proxy-card-visual")) {
           void openProxyPickerForCard(card, kind);
         }
         return;
@@ -649,8 +667,7 @@ function renderProxyGrid() {
         }
         renderProxyGrid();
       } else if (action === "select") {
-        rememberCard(card);
-        proxyState.basket.set(card.oracleId, { quantity: 1 });
+        selectForPrint(card);
         renderProxyGrid();
       } else if (action === "inc") {
         const prev = proxyState.basket.get(basketKey) || { quantity: 0 };
@@ -1024,7 +1041,7 @@ function needsReview(card, entry) {
 }
 
 function modeFor(card) {
-  if(card.printKey)return "raw";
+  if(card.printKey || card.workshopPrint)return "raw";
   return proxyState.cardModes.get(card.oracleId) ?? proxyState.renderMode;
 }
 
@@ -1877,9 +1894,7 @@ function bindProxyStudioEvents() {
   document.getElementById("proxy-btn-select-filtered")?.addEventListener("click", () => {
     const filtered = getFilteredCards();
     for (const card of filtered) {
-      if (!card.printKey && !proxyState.basket.has(card.oracleId)) {
-        proxyState.basket.set(card.oracleId, { quantity: 1 });
-      }
+      if (!card.printKey) selectForPrint(card);
     }
     renderProxyGrid();
     showToast(`${filtered.length} carte(s) sélectionnée(s) pour impression.`, "info");
@@ -2192,7 +2207,10 @@ export async function initProxyStudioView(preferredCubeKey = null) {
   const requestedEdition=url.searchParams.get("edition");
   let exact=queued;
   if(requestedEdition&&!queued){
-    const ref=workshop(proxyState.cube)?.cards.find(c=>c.scryfallId===requestedEdition&&c.oracleId===url.searchParams.get("print"));
+    const activeList = workshop(proxyState.cube);
+    const ref = [...(activeList?.cards || []), ...(activeList?.maybes || []), ...myCards(proxyState.cube)].find(
+      c => c.scryfallId === requestedEdition && c.oracleId === url.searchParams.get("print"),
+    );
     url.searchParams.delete("edition");
     url.searchParams.delete("print");
     history.replaceState(history.state,"",url);
@@ -2235,7 +2253,7 @@ export async function initProxyStudioView(preferredCubeKey = null) {
   if (swapId) {
     url.searchParams.delete("swap");
     history.replaceState(history.state, "", url);
-    const card = libraryCards().get(swapId);
+    const card = maybeCards(proxyState.cube).find(c => c.oracleId === swapId) || libraryCards().get(swapId);
     if (card && !inWorkshop(card, proxyState.cube)) workshopUI.swap(proxyState.cube, card);
   }
 }

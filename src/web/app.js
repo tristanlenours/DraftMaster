@@ -734,16 +734,17 @@ function setupEventListeners() {
     renderMatrix();
   });
 
-  elements.cmcChipsGroup.addEventListener("click", (e) => {
-    const btn = e.target.closest(".cmc-chip");
-    if (!btn) return;
-    elements.cmcChipsGroup
-      .querySelectorAll(".cmc-chip")
-      .forEach((c) => c.classList.remove("active"));
-    btn.classList.add("active");
-    state.selectedCmc = btn.dataset.cmc;
-    renderMatrix();
-  });
+  function bindChoices(group, field, selected) {
+    group.addEventListener("click", (event) => {
+      const value = event.target.closest("button")?.dataset[field];
+      if (!value) return;
+      if (value === "ALL") selected.clear();
+      else if (!selected.delete(value)) selected.add(value);
+      renderMatrix();
+    });
+  }
+  bindChoices(elements.cmcChipsGroup, "cmc", state.selectedCosts);
+  bindChoices(document.getElementById("rarity-chips"), "rarity", state.selectedRarities);
 
   elements.cardSearchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value.toLowerCase().trim();

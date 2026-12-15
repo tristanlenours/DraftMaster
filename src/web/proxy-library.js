@@ -34,36 +34,18 @@ export function myCards(cube) {
   return personal[cube] || [];
 }
 
-export function maybeCards(cube) {
-  const all = libraryCards();
-  const suggestions = (state.cubesSuggestions[cube]?.maybeboard || []).map((item) => item.card);
-  const rank = new Map(workshop(cube)?.analysis?.recommendations.map((item, i) => [item.id, i]));
-  if (workshop(cube)?.revision)
-    suggestions.sort(
-      (a, b) => (rank.get(a.oracleId) ?? Infinity) - (rank.get(b.oracleId) ?? Infinity),
-    );
-  const merged = new Map();
-  for (const ref of [...(workshop(cube)?.maybes || []), ...myCards(cube), ...suggestions]) {
-    const card = all.get(ref.oracleId) || ref;
-    if (!inWorkshop(card, cube)) merged.set(card.oracleId, card);
-  }
-  return [...merged.values()];
-}
-
-export function togglePersonal(cube, card, entry) {
+export function savePersonalPrinting(cube, card, variant) {
   const current = myCards(cube);
-  const remove = current.some((item) => item.oracleId === card.oracleId);
+  const existing = current.find((item) => item.oracleId === card.oracleId);
   if (
-    !remove &&
-    (inWorkshop(card, cube) || maybeCards(cube).some((c) => c.oracleId === card.oracleId))
+    !existing &&
+    (inWorkshop(card, cube) || maybeCards(cube).some((item) => item.oracleId === card.oracleId))
   )
-    return;
+    throw Error("Cette carte est déjà dans le cube ou la maybeboard.");
   const {
     oracleId,
     name,
     slug,
-    scryfallId,
-    imageUrl,
     frenchName,
     colors,
     cmc,
@@ -74,15 +56,12 @@ export function togglePersonal(cube, card, entry) {
     toughness,
     loyalty,
   } = card;
-  const external = !state.cards.some((c) => c.oracleId === oracleId);
   const saved = {
-    ...(external && !entry.isFallback ? { proxyEntry: entry } : {}),
+    ...existing,
     oracleId,
     name,
     slug,
-    scryfallId,
-    imageUrl,
-    frenchName: entry.french?.name || frenchName,
+    frenchName,
     colors,
     cmc,
     typeLine,
@@ -91,12 +70,74 @@ export function togglePersonal(cube, card, entry) {
     power,
     toughness,
     loyalty,
+    ...variant,
   };
-  const next = {
-    ...personal,
-    [cube]: remove ? current.filter((c) => c.oracleId !== oracleId) : [saved, ...current],
-  };
+  const rest = current.filter((item) => item.oracleId !== oracleId);
+  const next = { ...personal, [cube]: variant ? [saved, ...rest] : rest };
   localStorage.setItem(key, JSON.stringify(next));
   personal = next;
+}
+
+export function maybeCards(cube, resolveSuggestion) {
+  const all = libraryCards();
+  const list = workshop(cube);
+  const releases = new Map(list?.suggested?.map((ref) => [ref.oracleId, ref]));
+  const suggestions = (state.cubesSuggestions[cube]?.maybeboard || []).map((item) => item.card);
+  const rank = new Map(list?.analysis?.recommendations.map((item, i) => [item.id, i]));
+  if (list?.revision)
+    suggestions.sort(
+      (a, b) => (rank.get(a.oracleId) ?? Infinity) - (rank.get(b.oracleId) ?? Infinity),
+    );
+  const merged = new Map();
+  // An explicitly chosen print takes precedence over the generic catalog profile.
+  function include(ref, origin) {
+    if (merged.has(ref.oracleId) || inWorkshop(ref, cube)) return;
+    const catalog = all.get(ref.oracleId);
+    const card =
+      origin === "suggested"
+        ? {
+            ...(resolveSuggestion?.(ref, cube) || catalog || ref),
+            ...releases.get(ref.oracleId),
+            suggested: true,
+          }
+        : {
+            ...catalog,
+            ...ref,
+            personal: origin === "personal",
+            workshopPrint: origin === "shared" || ref.chosenPrinting ? ref.scryfallId : undefined,
+          };
+    merged.set(ref.oracleId, card);
+  }
+  for (const ref of list?.maybes || []) include(ref, "shared");
+  for (const ref of myCards(cube)) include(ref, "personal");
+  for (const ref of suggestions) include(ref, "suggested");
+  return [...merged.values()];
+}
+
+export function togglePersonal(cube, card, entry) {
+  const remove = myCards(cube).some((item) => item.oracleId === card.oracleId);
+  if (
+    !remove &&
+    (inWorkshop(card, cube) || maybeCards(cube).some((c) => c.oracleId === card.oracleId))
+  )
+    return;
+  const external = !state.cards.some((c) => c.oracleId === card.oracleId);
+  savePersonalPrinting(
+    cube,
+    card,
+    remove
+      ? null
+      : {
+          ...(external && !entry.isFallback ? { proxyEntry: entry } : {}),
+          scryfallId: card.scryfallId,
+          setCode: card.setCode,
+          collectorNumber: card.collectorNumber,
+          lang: card.lang,
+          doubleFaced: card.doubleFaced,
+          rarity: card.metadata?.Rarity || card.rarity,
+          imageUrl: card.imageUrl,
+          frenchName: entry.french?.name || card.frenchName,
+        },
+  );
   rememberCard(card);
 }

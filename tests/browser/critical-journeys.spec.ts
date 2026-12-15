@@ -185,6 +185,7 @@ test("Card Explorer filters cards and opens a loadable card image", async ({ pag
   await expect(page.locator("#global-lang-en")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#lang-chip-en")).toHaveClass(/active/);
   await page.locator("#card-search-input").fill("Ancient Tomb");
+  await page.locator("#cards-ranking").click();
 
   const result = page.locator(".card-matrix-item");
   await expect(result).toHaveCount(1);

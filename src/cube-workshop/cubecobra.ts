@@ -87,7 +87,7 @@ export function fromPrint(p: Print): WorkshopCard {
     collectorNumber: p.collector_number,
     lang: p.lang,
     cmc: p.cmc ?? 0,
-    colors: p.colors ?? [],
+    colors: p.colors ?? front?.colors ?? [],
     typeLine: p.type_line ?? front?.type_line ?? "",
     oracleText: p.oracle_text ?? front?.oracle_text ?? "",
     manaCost: p.mana_cost ?? front?.mana_cost ?? "",

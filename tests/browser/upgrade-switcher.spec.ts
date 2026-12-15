@@ -159,6 +159,7 @@ test.describe("Card Upgrade Advisor and Bidirectional Switcher", () => {
     await expect(page.locator("#results-stats")).toHaveText(/\d+ cartes suggérées/);
 
     // In the desktop table, find the A+ tier row
+    await page.locator("#cards-ranking").click();
     const aPlusRow = page.getByRole("row", { name: /A\+/ });
     await expect(aPlusRow).toBeVisible();
 
@@ -241,6 +242,7 @@ test.describe("AI Maybeboard on mobile", () => {
     await page.goto("/cards");
     await page.selectOption("#cube-select", "titou_tribal");
     await page.locator("#btn-view-maybeboard").tap();
+    await page.locator("#cards-ranking").tap();
     await page.locator("#card-search-input").fill("Fiery Confluence");
     await page.locator("#global-lang-fr").tap();
 

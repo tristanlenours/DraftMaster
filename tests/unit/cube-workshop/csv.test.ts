@@ -1,9 +1,25 @@
 import { test, expect } from "vitest";
 import { createWorkshopStore } from "../../../src/cube-workshop/store.ts";
-import { exportCsv, importCsv } from "../../../src/cube-workshop/cubecobra.ts";
+import { exportCsv, fromPrint, importCsv } from "../../../src/cube-workshop/cubecobra.ts";
 const noNetwork = () => {
   throw Error("offline");
 };
+test("keeps the front color for a double-faced printing without top-level colors", () => {
+  const print = {
+    id: "aaaaaaaa-2222-4444-8888-123456789abc",
+    oracle_id: "bbbbbbbb-2222-4444-8888-123456789abc",
+    lang: "en",
+    set: "tst",
+    collector_number: "54",
+    name: "Front // Back",
+    card_faces: [
+      { name: "Front", colors: ["W"] },
+      { name: "Back", colors: ["R"] },
+    ],
+  };
+  expect(fromPrint(print).colors).toEqual(["W"]);
+  expect(fromPrint({ ...print, colors: [] }).colors).toEqual([]);
+});
 test("the published CubeCobra lists round-trip offline by printing, including duplicates", async () => {
   const store = createWorkshopStore(process.cwd(), "tests/fixtures/empty-workshop");
   for (const cube of [
