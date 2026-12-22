@@ -5,6 +5,7 @@ import {
   canRetextVariant,
   clampClusterStart,
   countManaSymbols,
+  normalizeManaCost,
   detectInkPolarity,
   eraseInkInRegion,
   findInkColumnRuns,
@@ -352,6 +353,36 @@ describe("cluster helpers", () => {
   it("counts mana symbols in a cost", () => {
     expect(countManaSymbols("{2}{U}{U}")).toBe(3);
     expect(countManaSymbols("")).toBe(0);
+  });
+
+  it("restores the printed form of catalogue mana costs", () => {
+    // Arena export notation: the printed symbol used to be erased (Thraben Inspector).
+    expect(normalizeManaCost("oW")).toBe("{W}");
+    expect(normalizeManaCost("o3oGoWoUoB")).toBe("{3}{G}{W}{U}{B}");
+    expect(normalizeManaCost("o1o(B/P)o(B/P)")).toBe("{1}{B/P}{B/P}");
+    // CubeCobra lists symbols right to left.
+    expect(normalizeManaCost("{W}{1}")).toBe("{1}{W}");
+    expect(normalizeManaCost("{B}{W}{2}")).toBe("{2}{W}{B}");
+    expect(normalizeManaCost("{B-R}{B-R}{1}")).toBe("{1}{B/R}{B/R}");
+    expect(normalizeManaCost("{U}{W}")).toBe("{W}{U}");
+    // The creature half of an adventure owns the title bar.
+    expect(normalizeManaCost("{W}{1}{SPLIT}{W}{W}{1}")).toBe("{1}{W}{W}");
+    expect(normalizeManaCost("{1}{G} // {G}")).toBe("{1}{G}");
+  });
+
+  it("keeps valid costs and never reports an unreadable cost as free", () => {
+    for (const cost of [
+      "{2}{U}{U}",
+      "{X}{2}{R}",
+      "{R}{W}",
+      "{G}{U}",
+      "{1}{G}{G/W/P}{W}",
+      "{0}",
+      "",
+    ])
+      expect(normalizeManaCost(cost)).toBe(cost);
+    expect(normalizeManaCost("???")).toBeUndefined();
+    expect(normalizeManaCost(undefined)).toBeUndefined();
   });
 });
 
