@@ -44,6 +44,6 @@ T001 -> T002/T003 -> T004 -> T005/T006 -> T007/T008 -> T009/T010. Independent fi
 
 ## Phase 9: DeepSeek/OpenRouter priority (#127)
 
-- [ ] T015 [FR-008/SC-005] Add failing HTTP-boundary regressions for priority, multimodal payload, configurable model, fallback and absent credentials.
-- [ ] T016 [FR-008] Implement OpenRouter vision adapter and priority routing; reuse local enrichment and attach successful provider/model provenance.
+- [x] T015 [FR-008/SC-005] Add failing HTTP-boundary regressions for priority, multimodal payload, configurable model, fallback and absent credentials.
+- [x] T016 [FR-008] Implement OpenRouter vision adapter and priority routing; reuse local enrichment and attach successful provider/model provenance.
 - [ ] T017 [SC-005] Rerun targeted/quality checks and both actual Nico photos; record measured counts, limitations and Standards + Spec review.
