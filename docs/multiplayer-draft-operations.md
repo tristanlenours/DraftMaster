@@ -2,19 +2,24 @@
 
 ## Contrat d'execution
 
-Le serveur expose un Salon global unique sous `/api/multiplayer`. Un seul groupe peut etre en phase de draft ; le Salon redevient disponible des la fin du 45e choix, tandis que les anciens ateliers de deck restent accessibles par leur Acces de reprise.
+Le serveur expose sous `/api/multiplayer` un Salon commun et autant de Salons prives que necessaire (regles : `specs/021-soirees-completes/spec.md`). Chaque Salon joue un draft a la fois et redevient disponible des la fin du 45e choix, tandis que les anciens ateliers de deck restent accessibles par leur Acces de reprise.
+
+- `POST /salons` ouvre un Salon prive et y assied le premier joueur ; son identifiant est `state.lobbyId`.
+- `GET /lobby?salon=<id>` et `salonId` dans `POST /lobby/join` designent un Salon prive ; sans identifiant, c'est le Salon commun. Un identifiant inconnu rend 404 sans rien creer.
+- L'Acces de reprise d'un Salon prive commence par l'identifiant du Salon : les autres routes n'ont besoin que de lui.
+- `POST /seat/hand-over` confie le siege d'un absent au Bot remplacant, `POST /seat/reclaim` le rend a son joueur.
 
 Chaque mutation exige :
 
-- `Authorization: Bearer <resumeToken>` sauf pour rejoindre le Salon ;
+- `Authorization: Bearer <resumeToken>` sauf pour ouvrir ou rejoindre un Salon ;
 - `Idempotency-Key` pour identifier la commande ;
-- `expectedRevision` pour refuser une ecriture sur un etat stale.
+- `expectedRevision` pour refuser une ecriture sur un etat stale, sauf pour ouvrir un Salon.
 
 Le token est prive, stocke localement dans le navigateur et persiste uniquement sous forme de SHA-256 dans l'etat durable. Il ne doit jamais apparaitre dans une URL, un log ou une reponse publique. `MULTIPLAYER_RESUME_SECRET` doit etre une valeur aleatoire stable et secrete en production ; si elle change, les tokens derives ne sont plus reproductibles pour les nouvelles commandes de jointure.
 
 ## Stockage et reconstruction
 
-Le runtime web actuel utilise par defaut `data/multiplayer-draft/global.json`. L'adapter ecrit un fichier temporaire en mode `0600`, puis le renomme atomiquement. Le journal d'evenements et les Sessions permettent de reconstruire Salon, Tour, choix, pools et ateliers apres redemarrage sur une instance unique avec disque persistant.
+Le runtime web actuel utilise par defaut `data/multiplayer-draft/global.json` pour le Salon commun et `data/multiplayer-draft/salons/<id>.json` pour chaque Salon prive. Ces fichiers contiennent les choix des joueurs : ils sont ignores par Git. L'adapter ecrit un fichier temporaire en mode `0600`, puis le renomme atomiquement. Le journal d'evenements et les Sessions permettent de reconstruire Salon, Tour, choix, pools et ateliers apres redemarrage sur une instance unique avec disque persistant.
 
 Pour une production multi-instance, appliquer la section multijoueur de `supabase/schema.sql` et brancher `createSupabaseMultiplayerDraftStore` sur un gateway service-role qui appelle `commit_multiplayer_lobby`. Les tables sont protegees par RLS et leurs droits `anon`/`authenticated` sont revoques ; seul le backend service-role doit pouvoir executer la transaction.
 
@@ -26,13 +31,17 @@ Le schema prepare :
 - `multiplayer_resume_access` pour les hashes de tokens ;
 - `multiplayer_deck_workspaces` pour les listes individuelles.
 
-Le gateway Supabase n'est pas encore monte par `scripts/serve-web.mjs`. Tant que ce raccordement et sa recette distante ne sont pas faits, le deploiement doit rester mono-instance avec volume durable. Aucune politique de purge automatique n'est livree : conserver les Sessions au moins 24 heures, puis definir explicitement la retention avant production.
+Le gateway Supabase n'est pas encore monte par `scripts/serve-web.mjs`, et son schema ne connait que le Salon `global` : il faudra l'etendre aux Salons prives. Tant que ce raccordement et sa recette distante ne sont pas faits, le deploiement doit rester mono-instance avec volume durable. Aucune politique de purge automatique n'est livree : conserver les Sessions au moins 24 heures, puis definir explicitement la retention avant production.
 
 ## Reprise, absence et abandon
 
-Le pseudo n'autorise jamais une reprise. Le joueur colle son Acces de reprise sur un nouvel appareil, ou le navigateur reutilise sa copie locale. Un humain absent n'est ni remplace par un bot ni choisi automatiquement et aucun timeout ne confirme sa carte.
+Le pseudo n'autorise jamais une reprise. Le joueur colle son Acces de reprise sur un nouvel appareil, ou le navigateur reutilise sa copie locale. Sans Chrono, aucune carte n'est choisie a la place d'un joueur present.
 
-La presence reseau n'est actuellement pas detectee. Les joueurs se coordonnent sur Discord. Si l'un d'eux ne revient pas, un participant confirme l'abandon du draft pour tout le groupe ; l'ancienne Session devient terminale et un Salon neuf est ouvert sans reutiliser ses cartes.
+Un joueur est absent apres 60 secondes sans lecture authentifiee de son etat ; un onglet en arriere-plan ne lit plus. Ces signes de vie restent en memoire : apres un redemarrage, chacun dispose d'une nouvelle minute. Un autre joueur peut alors confier le siege attendu au Bot remplacant.
+
+Avec un Chrono, le Tour est clos a la premiere lecture qui suit l'echeance, plus 3 secondes de marge reseau. Aucun minuteur ne tourne sur le serveur : une table que tout le monde a quittee attend. Deux Tours manques de suite confient le siege au Bot remplacant, si quelqu'un d'autre a joue le Tour. Le journal le garde dans `SeatHandedToBot`, `SeatReclaimed` et `DraftRoundCommitted.automaticPicks`.
+
+Pour arreter la partie, un participant confirme l'abandon du draft pour tout le groupe ; l'ancienne Session devient terminale et un Salon neuf est ouvert sans reutiliser ses cartes.
 
 Sauvegarder le fichier durable avant toute maintenance. Ne pas modifier manuellement sa revision ni son journal.
 

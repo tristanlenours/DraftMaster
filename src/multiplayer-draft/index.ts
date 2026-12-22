@@ -1,4 +1,5 @@
 export { createMultiplayerDraftCoordinator } from "./coordinator.ts";
+export { createDraftSalons } from "./salons.ts";
 export { generateMtgaExport } from "./mtga-export.ts";
 export type {
   AbandonMultiplayerSessionCommand,
@@ -7,9 +8,13 @@ export type {
   DraftRoster,
   DraftRosterCard,
   DraftRosterPlayer,
+  DraftSalons,
+  DraftSalonsDependencies,
   FinalizeMultiplayerDeckCommand,
+  HandOverSeatCommand,
   JoinLobbyCommand,
   JoinLobbyResult,
+  JoinSalonCommand,
   LeaveLobbyCommand,
   MultiplayerDraftCoordinator,
   MultiplayerDraftCoordinatorDependencies,
@@ -20,6 +25,7 @@ export type {
   MultiplayerEventBase,
   MultiplayerResult,
   MultiplayerSeatId,
+  OpenSalonCommand,
   PendingRound,
   PersistedMultiplayerSession,
   PersistedMultiplayerState,
@@ -29,6 +35,7 @@ export type {
   PublicParticipantView,
   PublicSeatView,
   PlayerDraftView,
+  ReclaimSeatCommand,
   RecommendMultiplayerDeckCommand,
   RecommendedDeckWorkspace,
   SetReadyCommand,

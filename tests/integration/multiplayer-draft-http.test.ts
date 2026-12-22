@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { createRequestHandler } from "../../scripts/serve-web.mjs";
-import { createMultiplayerDraftCoordinator } from "../../src/multiplayer-draft/index.ts";
+import { createDraftSalons } from "../../src/multiplayer-draft/index.ts";
 import { createMultiplayerDraftHttpHandler } from "../../src/multiplayer-draft/adapters.ts";
 import {
   buildMultiplayerSnapshot,
@@ -14,6 +14,17 @@ import {
 } from "../helpers/multiplayer-draft-fixtures.ts";
 
 const servers: Server[] = [];
+
+function createSharedSalon(
+  options: Omit<Parameters<typeof createDraftSalons>[0], "createSalonId" | "openStore">,
+) {
+  const store = createMemoryMultiplayerDraftStore();
+  return createDraftSalons({
+    ...options,
+    openStore: () => store,
+    createSalonId: () => "0123456789abcdef",
+  });
+}
 
 afterEach(async () => {
   await Promise.all(
@@ -30,8 +41,7 @@ afterEach(async () => {
 });
 
 async function startHttpServer() {
-  const coordinator = createMultiplayerDraftCoordinator({
-    store: createMemoryMultiplayerDraftStore(),
+  const coordinator = createSharedSalon({
     now: createTestClock().now,
     createId: createSequenceFactory("participant"),
     createResumeToken: (requestId) => `private-${requestId}`,
@@ -75,8 +85,7 @@ describe("Draft multijoueur HTTP", () => {
   });
 
   it("monte l'API multijoueur dans le serveur web principal", async () => {
-    const coordinator = createMultiplayerDraftCoordinator({
-      store: createMemoryMultiplayerDraftStore(),
+    const coordinator = createSharedSalon({
       now: createTestClock().now,
       createId: createSequenceFactory("participant"),
       createResumeToken: (requestId) => `private-${requestId}`,

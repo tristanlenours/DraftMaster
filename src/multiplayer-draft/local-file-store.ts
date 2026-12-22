@@ -40,7 +40,12 @@ class LocalFileMultiplayerDraftStore implements MultiplayerDraftStore {
     this.filePath = options.filePath;
   }
 
-  public async load(): Promise<Readonly<PersistedMultiplayerState> | null> {
+  /** Reads wait for writes and the reverse: Windows cannot replace a file being read. */
+  public load(): Promise<Readonly<PersistedMultiplayerState> | null> {
+    return withFileLock(this.filePath, () => this.read());
+  }
+
+  private async read(): Promise<Readonly<PersistedMultiplayerState> | null> {
     try {
       const payload = await readFile(this.filePath, "utf8");
       return JSON.parse(payload) as PersistedMultiplayerState;
@@ -62,7 +67,7 @@ class LocalFileMultiplayerDraftStore implements MultiplayerDraftStore {
   ): Promise<MultiplayerResult<Readonly<PersistedMultiplayerState>>> {
     return withFileLock(this.filePath, async () => {
       try {
-        const current = await this.load();
+        const current = await this.read();
         const currentRevision = current?.lobby.revision ?? 0;
         if (currentRevision !== command.expectedRevision) {
           return {

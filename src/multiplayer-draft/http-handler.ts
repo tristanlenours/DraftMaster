@@ -1,10 +1,10 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import type { PlayableList } from "../cube-workshop/playable-cube.ts";
-import type { MultiplayerDraftCoordinator, MultiplayerResult } from "./types.ts";
+import type { DraftSalons, MultiplayerResult } from "./types.ts";
 
 export interface MultiplayerDraftHttpHandlerDependencies {
-  readonly coordinator: MultiplayerDraftCoordinator;
+  readonly coordinator: DraftSalons;
   /** Which list of the cube the next draft will play. */
   readonly describeCubeList?: (cubeKey: string) => Promise<PlayableList>;
 }
@@ -38,7 +38,9 @@ function sendResult<T>(
         ? 400
         : result.error.code === "INVALID_RESUME_TOKEN"
           ? 401
-          : 409;
+          : result.error.code === "SALON_NOT_FOUND"
+            ? 404
+            : 409;
   sendJson(response, status, {
     ok: false,
     error: result.error,
@@ -82,6 +84,10 @@ function sendInvalidInput(response: ServerResponse, message: string): void {
   });
 }
 
+function isOptionalNumber(value: unknown): value is number | undefined {
+  return value === undefined || typeof value === "number";
+}
+
 function isBasicLandCounts(value: unknown): value is {
   readonly Plains: number;
   readonly Island: number;
@@ -105,8 +111,80 @@ export function createMultiplayerDraftHttpHandler(
     }
 
     if (url.pathname === "/api/multiplayer/lobby" && request.method === "GET") {
-      const result = await dependencies.coordinator.getLobby();
+      const result = await dependencies.coordinator.getLobby(
+        url.searchParams.get("salon") ?? undefined,
+      );
       sendResult(response, result, (state) => ({ state }));
+      return true;
+    }
+
+    if (url.pathname === "/api/multiplayer/salons" && request.method === "POST") {
+      const requestId = getHeader(request, "idempotency-key")?.trim();
+      if (!requestId) {
+        sendInvalidInput(response, "L'en-tete Idempotency-Key est obligatoire.");
+        return true;
+      }
+      try {
+        const body = await readJsonBody(request);
+        if (
+          !isRecord(body) ||
+          typeof body.playerName !== "string" ||
+          typeof body.cubeKey !== "string" ||
+          !isOptionalNumber(body.pickSeconds)
+        ) {
+          sendInvalidInput(response, "Le contenu de la commande salon est invalide.");
+          return true;
+        }
+        const result = await dependencies.coordinator.openSalon({
+          requestId,
+          playerName: body.playerName,
+          cubeKey: body.cubeKey,
+          ...(body.pickSeconds === undefined ? {} : { pickSeconds: body.pickSeconds }),
+        });
+        sendResult(response, result, (value) => ({ ...value }));
+      } catch {
+        sendInvalidInput(response, "Le corps JSON est invalide.");
+      }
+      return true;
+    }
+
+    if (
+      (url.pathname === "/api/multiplayer/seat/hand-over" ||
+        url.pathname === "/api/multiplayer/seat/reclaim") &&
+      request.method === "POST"
+    ) {
+      const requestId = getHeader(request, "idempotency-key")?.trim();
+      const resumeToken = getBearerToken(request);
+      if (!requestId || !resumeToken) {
+        sendInvalidInput(response, "Idempotency-Key et l'Acces de reprise sont obligatoires.");
+        return true;
+      }
+      const handsOver = url.pathname.endsWith("/hand-over");
+      try {
+        const body = await readJsonBody(request);
+        if (
+          !isRecord(body) ||
+          !Number.isInteger(body.expectedRevision) ||
+          (handsOver && typeof body.participantId !== "string")
+        ) {
+          sendInvalidInput(response, "Le contenu de la commande de siege est invalide.");
+          return true;
+        }
+        const command = {
+          requestId,
+          resumeToken,
+          expectedRevision: Number(body.expectedRevision),
+        };
+        const result = handsOver
+          ? await dependencies.coordinator.handOverSeat({
+              ...command,
+              participantId: String(body.participantId),
+            })
+          : await dependencies.coordinator.reclaimSeat(command);
+        sendResult(response, result, (state) => ({ state }));
+      } catch {
+        sendInvalidInput(response, "Le corps JSON est invalide.");
+      }
       return true;
     }
 
@@ -138,7 +216,9 @@ export function createMultiplayerDraftHttpHandler(
           typeof body.playerName !== "string" ||
           !Number.isInteger(body.expectedRevision) ||
           Number(body.expectedRevision) < 0 ||
-          (body.cubeKey !== undefined && typeof body.cubeKey !== "string")
+          (body.cubeKey !== undefined && typeof body.cubeKey !== "string") ||
+          (body.salonId !== undefined && typeof body.salonId !== "string") ||
+          !isOptionalNumber(body.pickSeconds)
         ) {
           sendInvalidInput(response, "Le contenu de la commande join est invalide.");
           return true;
@@ -148,6 +228,8 @@ export function createMultiplayerDraftHttpHandler(
           expectedRevision: Number(body.expectedRevision),
           playerName: body.playerName,
           ...(typeof body.cubeKey === "string" ? { cubeKey: body.cubeKey } : {}),
+          ...(typeof body.salonId === "string" ? { salonId: body.salonId } : {}),
+          ...(body.pickSeconds === undefined ? {} : { pickSeconds: body.pickSeconds }),
         });
         sendResult(response, result, ({ participantId, resumeToken, state }) => ({
           participantId,
@@ -173,7 +255,8 @@ export function createMultiplayerDraftHttpHandler(
           !isRecord(body) ||
           typeof body.cubeKey !== "string" ||
           !Number.isInteger(body.expectedRevision) ||
-          Number(body.expectedRevision) < 0
+          Number(body.expectedRevision) < 0 ||
+          (body.pickSeconds !== null && !isOptionalNumber(body.pickSeconds))
         ) {
           sendInvalidInput(response, "Le contenu de la commande cube est invalide.");
           return true;
@@ -183,6 +266,7 @@ export function createMultiplayerDraftHttpHandler(
           resumeToken,
           cubeKey: body.cubeKey,
           expectedRevision: Number(body.expectedRevision),
+          ...(body.pickSeconds === undefined ? {} : { pickSeconds: body.pickSeconds }),
         });
         sendResult(response, result, (state) => ({ state }));
       } catch {
