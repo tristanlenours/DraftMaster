@@ -242,6 +242,36 @@ describe("Tribal Compatibility Rules & AI Coach Input", () => {
     expect(user).toContain("Gobelin");
   });
 
+  it("rejects the explanation along with a forbidden tribal pick", async () => {
+    let prompt = "";
+    const advice = await getUnifiedDraftAdvice({
+      packCards: [immerwolf, spikefieldHazard],
+      priorPool: [goblinGuide, goblinChieftain, muxus],
+      packNumber: 2,
+      pickNumber: 2,
+      evaluationContext: { cubeKey: "titou_tribal" },
+      llmRouter: {
+        hasConfiguredKeys: () => true,
+        hasJevKey: () => false,
+        callJevDecision: () => Promise.reject(new Error("unexpected JEV call")),
+        generateJson: (_system, user) => {
+          prompt = user;
+          return Promise.resolve({
+            success: true,
+            provider: "Gemini Helium",
+            content: { topPick: "Immerwolf", reason: "Boost your Wolves" } as never,
+          });
+        },
+      },
+    });
+    expect(advice.topPickId).toBe(spikefieldHazard.id);
+    expect(advice.reason).not.toContain("Boost your Wolves");
+    expect(advice.provider).toBe("engine");
+    expect(prompt).toContain("- Spikefield Hazard (");
+    expect(prompt).not.toContain("- Immerwolf (");
+    expect(prompt).toContain("2 cartes avant filtrage");
+  });
+
   it("filters out Immerwolf in getUnifiedDraftAdvice when drafting Goblins on titou_tribal", async () => {
     const advice = await getUnifiedDraftAdvice({
       packCards: [immerwolf, spikefieldHazard, glorybringer],

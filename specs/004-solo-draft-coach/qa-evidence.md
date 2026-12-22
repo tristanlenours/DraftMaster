@@ -52,6 +52,72 @@ git diff --check
 - Le fallback hors-ligne Supabase est testé, mais aucun environnement Supabase distant n'est sollicité par cette QA locale.
 - L'installation initiale de Chromium reste nécessaire avec `npx playwright install chromium`; la CI l'installe automatiquement avec ses dépendances système.
 
+## Navigation entre cubes et cartes — 20 décembre 2026
+
+Archify 3.4 a identifié les cycles d'import `app.js` ↔ `cubes-view.js` et
+`card-explorer.js` ↔ `card-modal.js`. Après délégation de la navigation du
+panneau Cubes, seul le second subsistait. Après extraction de `card-ranking.js`
+et transfert des actions de la fiche vers `app.js`, le contrôle ne relève
+plus de cycle dans les 43 modules web. Une seconde vérification des imports
+et réexports statiques par l'API TypeScript confirme ce résultat.
+
+```powershell
+node "$HOME/.codex/skills/archify/bin/archify.mjs" code-analysis check src/web --language ts --fail-on error
+npm run test:browser -- tests/browser/cube-card-navigation.spec.ts --workers=1
+```
+
+Les deux parcours ajoutés passent avant et après la modification sous Edge.
+Le premier vérifie le passage de la fiche du cube Nico à son explorateur.
+Le second ouvre Mother of Runes, change de cube puis revient au premier
+et lance une recherche en cliquant sur le nom d'une carte partenaire.
+
+Sur 67 tests Playwright, 63 ont réussi au premier passage avec trois workers
+et deux ont été ignorés. Les deux tests restants, galerie et atelier de proxies,
+ont réussi en série sans changement de délai.
+
+Vitest avec couverture et quatre workers a validé 1 038 tests et en a ignoré
+trois. Les deux échecs concernaient `draft-facts.test.ts`, en cours de
+modification pendant la vérification. Les 19 tests de ce fichier ont ensuite
+réussi isolément. TypeScript, les contrôles de données et les rapports passent.
+Le contrôle global reste incomplet sur un état unique du dépôt, avec des
+signalements ESLint et Prettier dans les fichiers de coaching `draft-facts`.
+
+## Vérification des explications du coach du 20 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-facts-2026-12-20.md) documente deux drafts complets en direct, les rejeux à choix constants et les erreurs restantes. Les 203 tests ciblés de coaching, Companion et régression du premier booster passent, dont 20 tests de contrôle des faits. TypeScript, ESLint et Prettier vérifiés sur le périmètre concerné. La revue humaine reste ouverte.
+
+## Coûts simultanés et signaux de roue du 20 décembre 2026
+
+Le [rapport de séquençage](../../docs/research/coach-sequences-2026-12-20.md) détaille un draft complet en direct et deux rejeux de 45 picks sans changement de carte. Les 209 tests ciblés de coaching, Companion et régression du premier booster passent, ainsi que TypeScript et ESLint sur le périmètre concerné. La revue humaine reste ouverte.
+
+## Validation structurée des interactions du 21 décembre 2026
+
+Le [rapport de validation](../../docs/research/coach-interactions-2026-12-21.md) documente 45 picks en direct, neuf comparaisons à pool constant et le rejeu complet après correction du faux positif sur Bayou. Les 223 tests ciblés de coaching, Companion et régression du premier booster passent. La revue humaine reste ouverte.
+
+## Mana et synergies tribales du 21 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-mana-tribes-2026-12-21.md) documente deux drafts complets, trois comparaisons à pool constant et deux rejeux sans changement de pick. Les 231 tests ciblés passent, ainsi que TypeScript et ESLint sur les fichiers concernés. La revue humaine reste ouverte.
+
+## Coûts et zones du 21 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-costs-zones-2026-12-21.md) documente trois comparaisons à pool constant, un draft complet et deux rejeux de 45 picks. Les 241 tests ciblés passent, ainsi que TypeScript et ESLint sur les fichiers concernés. La revue humaine reste ouverte.
+
+## Terrains engagés et routage du 21 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-land-entry-2026-12-21.md) documente le diagnostic sur six picks, un draft complet, quatre cas appariés et deux rejeux sans changement de pick. Les 247 tests ciblés passent, ainsi que TypeScript et ESLint sur les fichiers concernés. La revue humaine reste ouverte.
+
+## Sorts à coût X du 21 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-free-x-2026-12-21.md) documente deux appels à pool constant, un draft complet et deux rejeux de 45 picks. Les 253 tests ciblés passent, ainsi que TypeScript et ESLint sur les fichiers concernés. La revue humaine reste ouverte.
+
+## Choix imposés et fetchlands du 21 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-forced-fetch-2026-12-21.md) documente un draft complet, deux appels à pool identique et deux rejeux de 45 picks. Les trois derniers picks sont traités sans requête. Les 262 tests ciblés passent, ainsi que TypeScript et ESLint sur les fichiers concernés. La revue humaine reste ouverte.
+
+## Valeur de mana des cartes citées du 22 décembre 2026
+
+Le [rapport de contrôle](../../docs/research/coach-mana-value-2026-12-22.md) détaille les comparaisons à pool constant, un draft complet et deux rejeux de 45 picks. Les 269 tests ciblés passent, ainsi que TypeScript et ESLint sur les fichiers concernés. La revue humaine reste ouverte.
+
 ## Correctifs d'audit — 2026-12-22
 
 Chaque correctif a d'abord un test rouge, puis vert.

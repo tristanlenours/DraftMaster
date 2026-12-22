@@ -38,6 +38,23 @@ describe("Companion Advice Quality and Resolution (Diagnosing Bugs Loop)", () =>
     expect(card.oracleText?.toLowerCase()).toContain("surveil");
   });
 
+  it.each([7, 8, 9])("requires evidence for wheel claims at pick %i", (pick) => {
+    const card = { ...resolver.resolve(90887), colors: [], powerScore: 45 };
+    const { user, system } = buildDraftAdvicePrompt([card], [], 1, pick);
+    expect(system).not.toContain("SIGNAL INDISCUTABLE");
+    expect(user).not.toMatch(/fait le tour|couleurs sont ouvertes/i);
+    expect(user).toContain("retour non confirmé");
+  });
+
+  it("keeps the complete rules of top candidates, including final mana abilities", () => {
+    const card = {
+      ...resolver.resolve(90887),
+      oracleText: "Long text. ".repeat(11) + "{T}: Add {C}{C}{C}.",
+    };
+    const { user } = buildDraftAdvicePrompt([card], [], 1, 1);
+    expect(user).toContain("{T}: Add {C}{C}{C}.");
+  });
+
   it("includes card text and ratings in the draft advice prompt", () => {
     const ocelot = resolver.resolve(90887);
     const karn = resolver.resolve(67106);
@@ -46,6 +63,23 @@ describe("Companion Advice Quality and Resolution (Diagnosing Bugs Loop)", () =>
     expect(user).toContain("Ocelot Pride");
     expect(user.toLowerCase()).toContain("lifelink");
     expect(user).toContain("Score");
+  });
+
+  it("grounds synergies in drafted card types and trigger conditions", () => {
+    const engine = {
+      ...resolver.resolve(90887),
+      typeLine: "Enchantment",
+      oracleText: "Whenever you cast a spell with mana value 5 or greater, draw a card.",
+    };
+    const { user } = buildDraftAdvicePrompt([], [engine], 1, 4);
+    expect(user).toContain(engine.oracleText);
+    expect(user).toContain(engine.typeLine);
+  });
+
+  it("includes restrictions on lands in the pool when advising on fixing", () => {
+    const land = { ...resolver.resolve(89182), oracleText: "Search for a basic land card." };
+    const { user } = buildDraftAdvicePrompt([resolver.resolve(90887)], [land], 3, 1);
+    expect(user).toContain(land.oracleText);
   });
 
   it("correctly identifies land mana colors in engaged deck colors", () => {
@@ -336,6 +370,7 @@ describe("Companion Advice Quality and Resolution (Diagnosing Bugs Loop)", () =>
     expect(user).toContain("Cartes revenues dans ce booster (1) : Ocelot Pride (W)");
     expect(user).toContain("Couleurs ouvertes = [W]");
     expect(user).toContain("Couleurs contestées = [R]");
-    expect(user).toContain("Couleur ouverte : W.");
+    expect(user).toContain("Hypothèses à vérifier sur plusieurs boosters");
+    expect(user).not.toContain("Couleur ouverte : W.");
   });
 });

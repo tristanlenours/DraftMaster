@@ -20,7 +20,7 @@ import { MAX_POWER_SCORE } from "../../cards/power-harmonizer.ts";
 import { detectArchetype } from "./deck-archetypes.ts";
 import { memoizeByCard } from "./card-memo.ts";
 import { INTERACTION_COVERAGE_ORDER, classifyInteraction } from "./interaction-classifier.ts";
-import { ALL_COLORS, getEffectiveProducingColors } from "./dynamic-score.ts";
+import { ALL_COLORS, getEffectiveProducingColors } from "./color-profile.ts";
 import {
   assertCubeLeagueMembership,
   classifyLeagueTier,

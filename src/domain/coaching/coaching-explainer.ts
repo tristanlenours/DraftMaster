@@ -8,7 +8,7 @@ import {
   buildColorProfile,
   getEffectiveProducingColors,
   parseManaCostPips,
-} from "./dynamic-score.ts";
+} from "./color-profile.ts";
 
 /**
  * Generates a concise, pedagogical coaching explanation in French

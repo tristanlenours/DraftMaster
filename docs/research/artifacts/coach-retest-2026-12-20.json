@@ -1,0 +1,603 @@
+{
+  "cube": "titou_tribal",
+  "seed": 42,
+  "temperature": 0.1,
+  "cases": [
+    {
+      "id": "P1P1",
+      "pool": [],
+      "pack": [
+        "Three Steps Ahead",
+        "Errant and Giada",
+        "Dauntless Bodyguard",
+        "Vampire of the Dire Moon",
+        "Gix's Command",
+        "General Ferrous Rokiric",
+        "Consider",
+        "Tragic Slip",
+        "Urborg, Tomb of Yawgmoth",
+        "Elvish Warmaster",
+        "Ob Nixilis, the Adversary",
+        "Fading Hope",
+        "Ancient Tomb",
+        "Up the Beanstalk",
+        "Cyclonic Rift"
+      ],
+      "engine": "Up the Beanstalk",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ]\n}",
+      "user": "Pack 1, Pick 1.\nDeck actuel (0 cartes) : Aucune (P1P1)\nCouleurs engagées (sorts et terrains fixeurs) : W:0, U:0, B:0, R:0, G:0\nCourbe actuelle : 0 drops 1, 0 drops 2, 0 drops 3, 0 CMC 4+\n\nBooster proposé (15 cartes) :\n- Up the Beanstalk ({1}{G}, CMC: 2) [Enchantment] [Rang déterministe: 1, Score dynamique: 32.5] : When this enchantment enters and whenever you cast a spell with mana value 5 or greater, draw a card. Analyse locale: Meilleure carte du booster pour ce cube (25 pts + 8 pts bonus d'environnement). Un excellent point de départ pour orienter votre draft.\n- Cyclonic Rift ({1}{U}, CMC: 2) [Instant] [Rang déterministe: 2, Score dynamique: 31.1] : Return target nonland permanent you don't control to its owner's hand. Overload {6}{U} (You may cast this spell for its overload cost. If you do, change its text by replacing all instances of \"target\" with \"each.\") Analyse locale: Carte décente (31 pts), mais surclassée par les meilleures options du premier paquet.\n- Ancient Tomb ({0}, CMC: 0) [Land] [Rang déterministe: 3, Score dynamique: 29] : {oT}: Add {oCoC}. CARDNAME deals 2 damage to you. Analyse locale: Carte décente (29 pts), mais surclassée par les meilleures options du premier paquet.\n- General Ferrous Rokiric ({1}{R}{W}, CMC: 3) [Legendary Creature — Human Soldier] [Rang déterministe: 4, Score dynamique: 27.9] Analyse locale: Carte décente (24 pts), mais surclassée par les meilleures options du premier paquet.\n- Errant and Giada ({1}{W}{U}, CMC: 3) [Legendary Creature — Human Angel] [Rang déterministe: 5, Score dynamique: 27.8] Analyse locale: Carte décente (20 pts), mais surclassée par les meilleures options du premier paquet.\n- Elvish Warmaster ({1}{G}, CMC: 2) [Creature — Elf Warrior] [Rang déterministe: 6, Score dynamique: 27.4] Analyse locale: Carte décente (19 pts), mais surclassée par les meilleures options du premier paquet.\n- Dauntless Bodyguard ({W}, CMC: 1) [Creature — Human Knight] [Rang déterministe: 7, Score dynamique: 22.6]\n- Three Steps Ahead (oU, CMC: 1) [Instant] [Rang déterministe: 8, Score dynamique: 21]\n- Tragic Slip ({B}, CMC: 1) [Instant] [Rang déterministe: 9, Score dynamique: 19.7]\n- Gix's Command ({3}{B}{B}, CMC: 5) [Sorcery] [Rang déterministe: 10, Score dynamique: 18.3]\n- Urborg, Tomb of Yawgmoth (Terrain, CMC: 0) [Legendary Land] [Rang déterministe: 11, Score dynamique: 18.1]\n- Fading Hope ({U}, CMC: 1) [Instant] [Rang déterministe: 12, Score dynamique: 18.1]\n- Consider (oU, CMC: 1) [Instant] [Rang déterministe: 13, Score dynamique: 16]\n- Vampire of the Dire Moon ({B}, CMC: 1) [Creature — Vampire] [Rang déterministe: 14, Score dynamique: 15]\n- Ob Nixilis, the Adversary (o1oBoR, CMC: 3) [Legendary Planeswalker — Nixilis] [Rang déterministe: 15, Score dynamique: 11]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    },
+    {
+      "id": "P1P5",
+      "pool": [
+        "Up the Beanstalk",
+        "Verdant Catacombs",
+        "Black Market Connections",
+        "Collected Company"
+      ],
+      "pack": [
+        "Fabled Passage",
+        "Sever the Bloodline",
+        "Terror of the Peaks",
+        "Tovolar, Dire Overlord",
+        "Burn Down the House",
+        "Callous Bloodmage",
+        "Rootbound Crag",
+        "Spell Pierce",
+        "Linvala, Keeper of Silence",
+        "Kolaghan, the Storm's Fury",
+        "Cultivator's Caravan"
+      ],
+      "engine": "Tovolar, Dire Overlord",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ]\n}",
+      "user": "Pack 1, Pick 5.\nDeck actuel (4 cartes) : Up the Beanstalk ({1}{G}), Verdant Catacombs ({0}), Black Market Connections ({2}{B}), Collected Company ({3}{G})\nCouleurs engagées (sorts et terrains fixeurs) : W:0, U:0, B:1, R:0, G:2\nCourbe actuelle : 0 drops 1, 1 drops 2, 1 drops 3, 1 CMC 4+\nCartes clés / accélérations dans le deck : Verdant Catacombs\nTerrains/Fixeurs en pool : Verdant Catacombs (Fixer)\n\nBooster proposé (11 cartes) :\n- Tovolar, Dire Overlord ({1}{R}{G}, CMC: 3) [Legendary Creature — Human Werewolf // Legendary Creature — Werewolf] [Rang déterministe: 1, Score dynamique: 30.9] : Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card. At the beginning of your upkeep, if you control three or more Wolves and/or Werewolves, it becomes night. Then transform any number of Human Werewolves you control. Daybound Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card. {X}{R}{G}: Target Wolf or Werewolf you control gets +X/+0 and gains trample until end of turn. Nightbound Analyse locale: Choix prioritaire pour Gruul Loups & Garous Midrange : carte clé (+5 pts de synergie d'archétype). Il manque encore : density.\n- Kolaghan, the Storm's Fury ({3}{B}{R}, CMC: 5) [Legendary Creature — Dragon] [Rang déterministe: 2, Score dynamique: 29.9] : Flying Whenever a Dragon you control attacks, creatures you control get +1/+0 until end of turn. Dash {3}{B}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.) Analyse locale: carte clé pour Temur/5-Color Dragons Ramp & Bombes (+5 pts). Familles encore manquantes : density.\n- Terror of the Peaks ({3}{R}{R}, CMC: 5) [Creature — Dragon] [Rang déterministe: 3, Score dynamique: 28.6] : Flying Spells your opponents cast that target this creature cost an additional 3 life to cast. Whenever another creature you control enters, this creature deals damage equal to that creature's power to any target. Analyse locale: carte clé pour Temur/5-Color Dragons Ramp & Bombes (+5 pts). Familles encore manquantes : density.\n- Callous Bloodmage ({2}{B}, CMC: 3) [Creature — Vampire Warlock] [Rang déterministe: 4, Score dynamique: 24.4] Analyse locale: support pour Mardu Vampires Aristocrates & Drain (+1 pts). Familles encore manquantes : payoff, density.\n- Cultivator's Caravan ({3}, CMC: 3) [Artifact — Vehicle] [Rang déterministe: 5, Score dynamique: 22.3] Analyse locale: support pour 5-Color Chromatic Legends & Domain (+2 pts). Familles encore manquantes : payoff, fixing.\n- Fabled Passage ({0}, CMC: 0) [Land] [Rang déterministe: 6, Score dynamique: 22] Analyse locale: support pour 5-Color Chromatic Legends & Domain (+1 pts). Familles encore manquantes : payoff, fixing.\n- Rootbound Crag (Terrain, CMC: 0) [Land] [Rang déterministe: 7, Score dynamique: 22]\n- Linvala, Keeper of Silence ({2}{W}{W}, CMC: 4) [Legendary Creature — Angel] [Rang déterministe: 8, Score dynamique: 19.2]\n- Sever the Bloodline ({3}{B}, CMC: 4) [Sorcery] [Rang déterministe: 9, Score dynamique: 16.8]\n- Burn Down the House ({3}{R}{R}, CMC: 5) [Sorcery] [Rang déterministe: 10, Score dynamique: 12.2]\n- Spell Pierce (oU, CMC: 1) [Instant] [Rang déterministe: 11, Score dynamique: 10.4]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    },
+    {
+      "id": "P1P9",
+      "pool": [
+        "Up the Beanstalk",
+        "Verdant Catacombs",
+        "Black Market Connections",
+        "Collected Company",
+        "Tovolar, Dire Overlord",
+        "Crux of Fate",
+        "Edric, Spymaster of Trest",
+        "Chevill, Bane of Monsters"
+      ],
+      "pack": [
+        "Vampire of the Dire Moon",
+        "Gix's Command",
+        "Consider",
+        "Tragic Slip",
+        "Urborg, Tomb of Yawgmoth",
+        "Ob Nixilis, the Adversary",
+        "Fading Hope"
+      ],
+      "engine": "Tragic Slip",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ]\n}",
+      "user": "Pack 1, Pick 9.\nDeck actuel (8 cartes) : Up the Beanstalk ({1}{G}), Verdant Catacombs ({0}), Black Market Connections ({2}{B}), Collected Company ({3}{G}), Tovolar, Dire Overlord ({1}{R}{G}), Crux of Fate ({3}{B}{B}), Edric, Spymaster of Trest ({1}{G}{U}), Chevill, Bane of Monsters ({B}{G})\nCouleurs engagées (sorts et terrains fixeurs) : W:0, U:1, B:3, R:1, G:5\nCourbe actuelle : 0 drops 1, 2 drops 2, 3 drops 3, 2 CMC 4+\nCartes clés / accélérations dans le deck : Verdant Catacombs\nTerrains/Fixeurs en pool : Verdant Catacombs (Fixer)\n\n🔄 ANALYSE DE LA ROUE (Booster P1P1 revenu au P1P9) :\n- Tu avais choisi Up the Beanstalk (G) au Pick 1. Ce booster a fait le tour complet de la table (7 joueurs sont passés dessus).\n- Cartes prises par les 7 autres joueurs (7) : Three Steps Ahead (U), Errant and Giada (U/W), Dauntless Bodyguard (W), General Ferrous Rokiric (R/W), Elvish Warmaster (G), Ancient Tomb (Incolore), Cyclonic Rift (U)\n- Cartes revenues dans ce booster (7) : Vampire of the Dire Moon (B), Gix's Command (B), Consider (U), Tragic Slip (B), Urborg, Tomb of Yawgmoth (Incolore), Ob Nixilis, the Adversary (B/R), Fading Hope (U)\n- Lecture des signaux de table : Couleurs ouvertes = [B] | Couleurs contestées = [W]\n-> Couleur(s) ouverte(s) : B. Couleur(s) contestée(s) : W. 7 carte(s) prise(s) par la table, 7 revenue(s).\nCONSIGNES STRICTES DE COMPATIBILITÉ TRIBALE (CUBE TRIBAL \"titou_tribal\") :\n- Le joueur a commencé à drafter une synergie TRIBALE : Human (3 cartes dans le pool).\n- TRIBUS COMPATIBLES AUTORISÉES : Human, Angel, Wizard.\n  * Alliances tribales viables sur ce cube : Gobelins + Dragons, Humains + Anges, Humains + Sorciers (Wizards).\n- TRIBUS INTERDITES / INCOMPATIBLES : Goblin, Dragon, Elf, Zombie, Vampire, Merfolk, Wolf, Werewolf, Spirit, Faerie, Knight, Sliver, Eldrazi.\n- RÈGLE DU COACH : ÉVITE STRICTEMENT de recommander (en Choix Principal ou en Alternatives) des cartes ou créatures d'une tribu rivale incompatible (ex: proscrire totalement Immerwolf/Loups, Elfes, Zombies, Vampires pour un deck Gobelins ou Humains).\n- Cartes recommandables : uniquement des cartes de sa tribu (Human), des tribus compatibles (Human/Angel/Wizard), ou des sorts génériques (burn, anti-bête, pioche, terrains fixeurs) sans affiliation tribale adverse.\n\nBooster proposé (7 cartes) :\n- Tragic Slip ({B}, CMC: 1) [Instant] [Rang déterministe: 1, Score dynamique: 19.8] : Target creature gets -1/-1 until end of turn. Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn. Analyse locale: Choix prioritaire recommandé : carte maîtresse dans vos couleurs (G/B), qui renforce directement votre plan de jeu.\n- Fading Hope ({U}, CMC: 1) [Instant] [Rang déterministe: 2, Score dynamique: 17.2] : Return target creature to its owner's hand. If its mana value was 3 or less, scry 1. (Look at the top card of your library. You may put that card on the bottom.) Analyse locale: Très bonne alternative (U), soutenue par vos terrains (U/B/R/G) comme couleur secondaire.\n- Gix's Command ({3}{B}{B}, CMC: 5) [Sorcery] [Rang déterministe: 3, Score dynamique: 16.8] : Choose two — • Put two +1/+1 counters on up to one creature. It gains lifelink until end of turn. • Destroy each creature with power 2 or less. • Return up to two creature cards from your graveyard to your hand. • Each opponent sacrifices a creature with the greatest power among creatures they control. Analyse locale: Très bonne alternative dans vos couleurs (G/B). Renforce la consistance de votre deck.\n- Vampire of the Dire Moon ({B}, CMC: 1) [Creature — Vampire] [Rang déterministe: 4, Score dynamique: 16.5] Analyse locale: support pour Mardu Vampires Aristocrates & Drain (+1 pts). Familles encore manquantes : payoff, density.\n- Consider (oU, CMC: 1) [Instant] [Rang déterministe: 5, Score dynamique: 15.4] Analyse locale: Très bonne alternative (U), soutenue par vos terrains (U/B/R/G) comme couleur secondaire.\n- Urborg, Tomb of Yawgmoth (Terrain, CMC: 0) [Legendary Land] [Rang déterministe: 6, Score dynamique: 14] Analyse locale: Faible impact dans votre stratégie actuelle. Priorité basse pour ce tour.\n- Ob Nixilis, the Adversary (o1oBoR, CMC: 3) [Legendary Planeswalker — Nixilis] [Rang déterministe: 7, Score dynamique: 8.5]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    },
+    {
+      "id": "P2P1",
+      "pool": [
+        "Up the Beanstalk",
+        "Verdant Catacombs",
+        "Black Market Connections",
+        "Collected Company",
+        "Tovolar, Dire Overlord",
+        "Crux of Fate",
+        "Edric, Spymaster of Trest",
+        "Chevill, Bane of Monsters",
+        "Tragic Slip",
+        "Vanishing Verse",
+        "Cairn Wanderer",
+        "Ajani, Sleeper Agent",
+        "Fabled Passage",
+        "Ophiomancer",
+        "Bonfire of the Damned"
+      ],
+      "pack": [
+        "Essence Scatter",
+        "Library of Alexandria",
+        "Go Blank",
+        "Archangel Avacyn",
+        "Karrthus, Tyrant of Jund",
+        "Werewolf Pack Leader",
+        "Intrepid Adversary",
+        "Archmage Emeritus",
+        "Craterhoof Behemoth",
+        "Mana Vault",
+        "Maelstrom Pulse",
+        "Far // Away",
+        "Ertai Resurrected",
+        "Deathpact Angel",
+        "Aragorn, the Uniter"
+      ],
+      "engine": "Mana Vault",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- BILAN STRATÉGIQUE DU DÉBUT DE TOUR (Pack 2 Pick 1) :\n  * Analyse le pool actuel : couleurs engagées, archétype initié.\n  * Analyse de la courbe de mana : indique s'il faut impérativement baisser la courbe avec des drops 1 et 2 ou chercher des finisseurs.\n  * Fixeurs de mana : indique si la proportion de fixeurs/bilands est solide ou s'il y a un déficit urgent à combler.\n  * Recommande de chercher une carte clé de l'archétype, en ajoutant : 'si on choppe une carte recherchée, c'est bingo !'.\n  * Lecture du draft : rappelle d'observer les signaux et couleurs ouvertes au 2e passage des cartes (picks 9+ / roue).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ],\n  \"packReview\": {\n    \"summary\": \"Bilan synthétique du pool et archétype\",\n    \"curveAdvice\": \"Conseil courbe (ex: baisser la courbe avec des drops 1 et 2 proactifs)\",\n    \"fixingAdvice\": \"Conseil fixeurs (ex: proportion solide ou déficit urgent de bilands)\",\n    \"priorities\": [\"Priorité 1\", \"Priorité 2\", \"Et si on choppe une carte recherchée, c'est bingo !\"],\n    \"signalsTip\": \"Conseil lecture du draft au 2e passage (roue)\"\n  }\n}",
+      "user": "Pack 2, Pick 1.\nDeck actuel (15 cartes) : Up the Beanstalk ({1}{G}), Verdant Catacombs ({0}), Black Market Connections ({2}{B}), Collected Company ({3}{G}), Tovolar, Dire Overlord ({1}{R}{G}), Crux of Fate ({3}{B}{B}), Edric, Spymaster of Trest ({1}{G}{U}), Chevill, Bane of Monsters ({B}{G}), Tragic Slip ({B}), Vanishing Verse ({W}{B}), Cairn Wanderer ({4}{B}), Ajani, Sleeper Agent ({1}{G}{G/W/P}{W}), Fabled Passage ({0}), Ophiomancer ({2}{B}), Bonfire of the Damned ({X}{X}{R})\nCouleurs engagées (sorts et terrains fixeurs) : W:2, U:1, B:7, R:2, G:6\nCourbe actuelle : 2 drops 1, 3 drops 2, 4 drops 3, 4 CMC 4+\nCartes clés / accélérations dans le deck : Verdant Catacombs, Fabled Passage\nTerrains/Fixeurs en pool : Verdant Catacombs (Fixer), Fabled Passage (Fixer)\n\n📊 BILAN STRATÉGIQUE DÉBUT DE PACK 2 :\n- Archétype profilé : Golgari Splash R Midrange (Human)\n- Résumé du pool : Pool actuel : 15 cartes (13 sorts, 2 terrains). Archétype profilé : Golgari Splash R Midrange (Human).\n- Diagnostic courbe : ⚖️ Courbe harmonieuse (5 drops 1-2, 4 drops 3, 4 CMC 4+). Conserve cette cadence sans encombrer le haut de courbe. (2 drops 1, 3 drops 2, 4 drops 3, 4 CMC 4+, CMC moyen: 2.9)\n- Diagnostic fixeurs : ✨ Manabase solide (2 fixeurs pour 3 couleurs) ! Ta base est suffisante pour alimenter tes couleurs sans encombre. (2 fixeur(s), cible: 2 à 3 fixeurs (3 couleurs))\n- Priorités à combler :\n  * Combler les derniers manques de la courbe tout en maximisant la qualité individuelle des cartes.\n  * ⚔️ Synergie tribale (Human) : Renforcer la tribu ou ses alliés compatibles (Human, Angel, Wizard). Éviter les créatures d'autres tribus non compatibles.\n  * 🌟 Et si on choppe une carte recherchée (bombe mythique ou staple majeur de tes couleurs), c'est bingo !\n- Conseil lecture de table : 🔄 Lecture du draft : À partir du deuxième passage des cartes (picks 9+ / roue), observe bien ce qui revient. Les cartes fortes qui tournent signalent les couleurs et archétypes laissés ouverts par tes voisins !\n\nCONSIGNES STRICTES DE COMPATIBILITÉ TRIBALE (CUBE TRIBAL \"titou_tribal\") :\n- Le joueur a commencé à drafter une synergie TRIBALE : Human (5 cartes dans le pool).\n- TRIBUS COMPATIBLES AUTORISÉES : Human, Angel, Wizard.\n  * Alliances tribales viables sur ce cube : Gobelins + Dragons, Humains + Anges, Humains + Sorciers (Wizards).\n- TRIBUS INTERDITES / INCOMPATIBLES : Goblin, Dragon, Elf, Zombie, Vampire, Merfolk, Wolf, Werewolf, Spirit, Faerie, Knight, Sliver, Eldrazi.\n- RÈGLE DU COACH : ÉVITE STRICTEMENT de recommander (en Choix Principal ou en Alternatives) des cartes ou créatures d'une tribu rivale incompatible (ex: proscrire totalement Immerwolf/Loups, Elfes, Zombies, Vampires pour un deck Gobelins ou Humains).\n- Cartes recommandables : uniquement des cartes de sa tribu (Human), des tribus compatibles (Human/Angel/Wizard), ou des sorts génériques (burn, anti-bête, pioche, terrains fixeurs) sans affiliation tribale adverse.\n\nBooster proposé (15 cartes) :\n- Mana Vault (o1, CMC: 1) [Artifact] [Rang déterministe: 1, Score dynamique: 38.9] : CARDNAME doesn't untap during your untap step. At the beginning of your upkeep, you may pay {o4}. If you do, untap CARDNAME. At the beginning of your draw step, if CARDNAME is tapped, it deals 1 damage to you. {oT}: Add {oCoCoC}. Analyse locale: Choix prioritaire recommandé : excellente option incolore (39 pts), flexible et jouable dans n'importe quel deck.\n- Archmage Emeritus ({2}{U}{U}, CMC: 4) [Creature — Human Wizard] [Rang déterministe: 2, Score dynamique: 33.5] : Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card. Analyse locale: Très bonne alternative (U), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Aragorn, the Uniter ({R}{G}{W}{U}, CMC: 4) [Legendary Creature — Human Noble] [Rang déterministe: 3, Score dynamique: 30.8] : Whenever you cast a white spell, create a 1/1 white Human Soldier creature token. Whenever you cast a blue spell, scry 2. Whenever you cast a red spell, Aragorn deals 3 damage to target opponent. Whenever you cast a green spell, target creature gets +4/+4 until end of turn. Analyse locale: Très bonne alternative (G/R/U/W), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Werewolf Pack Leader ({G}{G}, CMC: 2) [Creature — Human Werewolf] [Rang déterministe: 4, Score dynamique: 29.3] Analyse locale: support pour Gruul Loups & Garous Midrange (+3 pts). Familles encore manquantes : density.\n- Library of Alexandria ({0}, CMC: 0) [Land] [Rang déterministe: 5, Score dynamique: 27.6] Analyse locale: Terrain utilitaire incolore. S'intègre sans contrainte dans votre base de mana.\n- Archangel Avacyn ({3}{W}{W}, CMC: 5) [Legendary Creature — Angel // Legendary Creature — Angel] [Rang déterministe: 6, Score dynamique: 24.8] Analyse locale: carte clé pour Orzhov/Mono-W Anges & Clercs (+6 pts). Familles encore manquantes : density.\n- Intrepid Adversary (o1oW, CMC: 2) [Creature — Human Scout] [Rang déterministe: 7, Score dynamique: 23.8]\n- Ertai Resurrected ({2}{U}{B}, CMC: 4) [Legendary Creature — Phyrexian Human Wizard] [Rang déterministe: 8, Score dynamique: 22.5]\n- Maelstrom Pulse ({1}{B}{G}, CMC: 3) [Sorcery] [Rang déterministe: 9, Score dynamique: 22.4]\n- Craterhoof Behemoth (o5oGoGoG, CMC: 8) [Creature — Beast] [Rang déterministe: 10, Score dynamique: 21.8]\n- Essence Scatter ({1}{U}, CMC: 2) [Instant] [Rang déterministe: 11, Score dynamique: 21.7]\n- Deathpact Angel ({3}{W}{B}{B}, CMC: 6) [Creature — Angel] [Rang déterministe: 12, Score dynamique: 18]\n- Go Blank ({2}{B}, CMC: 3) [Sorcery] [Rang déterministe: 13, Score dynamique: 17.9]\n- Karrthus, Tyrant of Jund ({4}{B}{R}{G}, CMC: 7) [Legendary Creature — Dragon] [Rang déterministe: 14, Score dynamique: 17.7]\n- Far // Away ({1}{U} // {2}{B}, CMC: 5) [Instant // Instant] [Rang déterministe: 15, Score dynamique: 14.1]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    },
+    {
+      "id": "P2P7",
+      "pool": [
+        "Up the Beanstalk",
+        "Verdant Catacombs",
+        "Black Market Connections",
+        "Collected Company",
+        "Tovolar, Dire Overlord",
+        "Crux of Fate",
+        "Edric, Spymaster of Trest",
+        "Chevill, Bane of Monsters",
+        "Tragic Slip",
+        "Vanishing Verse",
+        "Cairn Wanderer",
+        "Ajani, Sleeper Agent",
+        "Fabled Passage",
+        "Ophiomancer",
+        "Bonfire of the Damned",
+        "Mana Vault",
+        "Jadar, Ghoulcaller of Nephalia",
+        "Kolaghan's Command",
+        "Plaza of Heroes",
+        "Thraben Inspector",
+        "Masked Vandal"
+      ],
+      "pack": [
+        "Phyrexian Metamorph",
+        "Krenko, Tin Street Kingpin",
+        "Savai Triome",
+        "Karmic Guide",
+        "Trelasarra, Moon Dancer",
+        "Zagoth Triome",
+        "Vivid Creek",
+        "Utter End",
+        "Glen Elendra Archmage"
+      ],
+      "engine": "Glen Elendra Archmage",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ]\n}",
+      "user": "Pack 2, Pick 7.\nDeck actuel (21 cartes) : Up the Beanstalk ({1}{G}), Verdant Catacombs ({0}), Black Market Connections ({2}{B}), Collected Company ({3}{G}), Tovolar, Dire Overlord ({1}{R}{G}), Crux of Fate ({3}{B}{B}), Edric, Spymaster of Trest ({1}{G}{U}), Chevill, Bane of Monsters ({B}{G}), Tragic Slip ({B}), Vanishing Verse ({W}{B}), Cairn Wanderer ({4}{B}), Ajani, Sleeper Agent ({1}{G}{G/W/P}{W}), Fabled Passage ({0}), Ophiomancer ({2}{B}), Bonfire of the Damned ({X}{X}{R}), Mana Vault (o1), Jadar, Ghoulcaller of Nephalia ({1}{B}), Kolaghan's Command (o1oBoR), Plaza of Heroes (Land), Thraben Inspector (oW), Masked Vandal ({1}{G})\nCouleurs engagées (sorts et terrains fixeurs) : W:4, U:2, B:10, R:4, G:8\nCourbe actuelle : 4 drops 1, 5 drops 2, 5 drops 3, 4 CMC 4+\nCartes clés / accélérations dans le deck : Verdant Catacombs, Fabled Passage, Mana Vault, Kolaghan's Command\nTerrains/Fixeurs en pool : Verdant Catacombs (Fixer), Fabled Passage (Fixer), Plaza of Heroes (B/G/R/U/W)\n\nCarte tardive, retour non confirmé. Cherche un second indice avant de proposer un pivot.\n\nCONSIGNES STRICTES DE COMPATIBILITÉ TRIBALE (CUBE TRIBAL \"titou_tribal\") :\n- Le joueur a commencé à drafter une synergie TRIBALE : Human (8 cartes dans le pool).\n- TRIBUS COMPATIBLES AUTORISÉES : Human, Angel, Wizard.\n  * Alliances tribales viables sur ce cube : Gobelins + Dragons, Humains + Anges, Humains + Sorciers (Wizards).\n- TRIBUS INTERDITES / INCOMPATIBLES : Goblin, Dragon, Elf, Zombie, Vampire, Merfolk, Wolf, Werewolf, Spirit, Faerie, Knight, Sliver, Eldrazi.\n- RÈGLE DU COACH : ÉVITE STRICTEMENT de recommander (en Choix Principal ou en Alternatives) des cartes ou créatures d'une tribu rivale incompatible (ex: proscrire totalement Immerwolf/Loups, Elfes, Zombies, Vampires pour un deck Gobelins ou Humains).\n- Cartes recommandables : uniquement des cartes de sa tribu (Human), des tribus compatibles (Human/Angel/Wizard), ou des sorts génériques (burn, anti-bête, pioche, terrains fixeurs) sans affiliation tribale adverse.\n\nBooster proposé (9 cartes) :\n- Glen Elendra Archmage ({3}{U}, CMC: 4) [Creature — Faerie Wizard] [Rang déterministe: 1, Score dynamique: 36.7] : Flying {U}, Sacrifice this creature: Counter target noncreature spell. Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) Analyse locale: Choix prioritaire pour Izzet Sorciers Spells & Tempo : carte clé (+8 pts de synergie d'archétype). Il manque encore : density.\n- Krenko, Tin Street Kingpin ({2}{R}, CMC: 3) [Legendary Creature — Goblin] [Rang déterministe: 2, Score dynamique: 34.6] : Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power. Analyse locale: Très bonne alternative (R), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Phyrexian Metamorph ({3}{U/P}, CMC: 4) [Artifact Creature — Phyrexian Shapeshifter] [Rang déterministe: 3, Score dynamique: 31.3] : ({U/P} can be paid with either {U} or 2 life.) You may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types. Analyse locale: Très bonne alternative (U), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Zagoth Triome ({0}, CMC: 0) [Land — Swamp Forest Island] [Rang déterministe: 4, Score dynamique: 26.9] Analyse locale: Très bonne alternative (B/G/U), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Karmic Guide ({3}{W}{W}, CMC: 5) [Creature — Angel Spirit] [Rang déterministe: 5, Score dynamique: 22.8] Analyse locale: Très bonne alternative (W), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Vivid Creek (Terrain, CMC: 0) [Land] [Rang déterministe: 6, Score dynamique: 22.2] Analyse locale: Très bonne alternative (B/G/R/U/W), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Utter End ({2}{W}{B}, CMC: 4) [Instant] [Rang déterministe: 7, Score dynamique: 21.9]\n- Savai Triome ({0}, CMC: 0) [Land — Mountain Plains Swamp] [Rang déterministe: 8, Score dynamique: 19.4]\n- Trelasarra, Moon Dancer ({G}{W}, CMC: 2) [Legendary Creature — Elf Cleric] [Rang déterministe: 9, Score dynamique: 19.1]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    },
+    {
+      "id": "P3P1",
+      "pool": [
+        "Up the Beanstalk",
+        "Verdant Catacombs",
+        "Black Market Connections",
+        "Collected Company",
+        "Tovolar, Dire Overlord",
+        "Crux of Fate",
+        "Edric, Spymaster of Trest",
+        "Chevill, Bane of Monsters",
+        "Tragic Slip",
+        "Vanishing Verse",
+        "Cairn Wanderer",
+        "Ajani, Sleeper Agent",
+        "Fabled Passage",
+        "Ophiomancer",
+        "Bonfire of the Damned",
+        "Mana Vault",
+        "Jadar, Ghoulcaller of Nephalia",
+        "Kolaghan's Command",
+        "Plaza of Heroes",
+        "Thraben Inspector",
+        "Masked Vandal",
+        "Glen Elendra Archmage",
+        "Heirloom Blade",
+        "Aragorn, the Uniter",
+        "Temple of Silence",
+        "Nekrataal",
+        "Repulse",
+        "Lazav, the Multifarious",
+        "Rakdos Guildgate",
+        "Savai Triome"
+      ],
+      "pack": [
+        "Nullpriest of Oblivion",
+        "Fastbond",
+        "Mana Drain",
+        "Pelt Collector",
+        "Rona, Herald of Invasion",
+        "Bayou",
+        "Zimone, Paradox Sculptor",
+        "Abrade",
+        "Goblin Guide",
+        "Impostor of the Sixth Pride",
+        "Dragonlord's Servant",
+        "Otawara, Soaring City",
+        "Battle Cry Goblin",
+        "Marsh Flats",
+        "Arc Trail"
+      ],
+      "engine": "Bayou",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- BILAN STRATÉGIQUE DU DÉBUT DE TOUR (Pack 3 Pick 1) :\n  * Analyse le pool actuel : couleurs engagées, archétype initié.\n  * Analyse de la courbe de mana : indique s'il faut impérativement baisser la courbe avec des drops 1 et 2 ou chercher des finisseurs.\n  * Fixeurs de mana : indique si la proportion de fixeurs/bilands est solide ou s'il y a un déficit urgent à combler.\n  * Recommande de chercher une carte clé de l'archétype, en ajoutant : 'si on choppe une carte recherchée, c'est bingo !'.\n  * Lecture du draft : rappelle d'observer les signaux et couleurs ouvertes au 2e passage des cartes (picks 9+ / roue).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ],\n  \"packReview\": {\n    \"summary\": \"Bilan synthétique du pool et archétype\",\n    \"curveAdvice\": \"Conseil courbe (ex: baisser la courbe avec des drops 1 et 2 proactifs)\",\n    \"fixingAdvice\": \"Conseil fixeurs (ex: proportion solide ou déficit urgent de bilands)\",\n    \"priorities\": [\"Priorité 1\", \"Priorité 2\", \"Et si on choppe une carte recherchée, c'est bingo !\"],\n    \"signalsTip\": \"Conseil lecture du draft au 2e passage (roue)\"\n  }\n}",
+      "user": "Pack 3, Pick 1.\nDeck actuel (30 cartes) : Up the Beanstalk ({1}{G}), Verdant Catacombs ({0}), Black Market Connections ({2}{B}), Collected Company ({3}{G}), Tovolar, Dire Overlord ({1}{R}{G}), Crux of Fate ({3}{B}{B}), Edric, Spymaster of Trest ({1}{G}{U}), Chevill, Bane of Monsters ({B}{G}), Tragic Slip ({B}), Vanishing Verse ({W}{B}), Cairn Wanderer ({4}{B}), Ajani, Sleeper Agent ({1}{G}{G/W/P}{W}), Fabled Passage ({0}), Ophiomancer ({2}{B}), Bonfire of the Damned ({X}{X}{R}), Mana Vault (o1), Jadar, Ghoulcaller of Nephalia ({1}{B}), Kolaghan's Command (o1oBoR), Plaza of Heroes (Land), Thraben Inspector (oW), Masked Vandal ({1}{G}), Glen Elendra Archmage ({3}{U}), Heirloom Blade ({3}), Aragorn, the Uniter ({R}{G}{W}{U}), Temple of Silence (Land), Nekrataal ({2}{B}{B}), Repulse ({2}{U}), Lazav, the Multifarious ({U}{B}), Rakdos Guildgate (Land), Savai Triome ({0})\nCouleurs engagées (sorts et terrains fixeurs) : W:7, U:6, B:15, R:7, G:9\nCourbe actuelle : 4 drops 1, 6 drops 2, 7 drops 3, 7 CMC 4+\nCartes clés / accélérations dans le deck : Verdant Catacombs, Fabled Passage, Mana Vault, Kolaghan's Command\nTerrains/Fixeurs en pool : Verdant Catacombs (Fixer), Fabled Passage (Fixer), Plaza of Heroes (B/G/R/U/W), Temple of Silence (B/W), Rakdos Guildgate (B/R), Savai Triome (B/R/W)\n\n📊 BILAN STRATÉGIQUE DÉBUT DE PACK 3 :\n- Archétype profilé : Golgari Splash U/W Control (Human & Wizard)\n- Résumé du pool : Pool actuel : 30 cartes (24 sorts, 6 terrains). Archétype profilé : Golgari Splash U/W Control (Human & Wizard).\n- Diagnostic courbe : ⚖️ Courbe harmonieuse (10 drops 1-2, 7 drops 3, 7 CMC 4+). Conserve cette cadence sans encombrer le haut de courbe. (4 drops 1, 6 drops 2, 7 drops 3, 7 CMC 4+, CMC moyen: 2.8)\n- Diagnostic fixeurs : ✨ Manabase solide (6 fixeurs pour 4 couleurs) ! Ta base est suffisante pour alimenter tes couleurs sans encombre. (6 fixeur(s), cible: 4 à 6 fixeurs (4 couleurs))\n- Priorités à combler :\n  * Combler les derniers manques de la courbe tout en maximisant la qualité individuelle des cartes.\n  * ⚔️ Synergie tribale (Human & Wizard) : Renforcer la tribu ou ses alliés compatibles (Human, Angel, Wizard). Éviter les créatures d'autres tribus non compatibles.\n  * 🌟 Et si on choppe une carte recherchée (bombe mythique ou staple majeur de tes couleurs), c'est bingo !\n- Conseil lecture de table : 🔄 Lecture du draft : À partir du deuxième passage des cartes (picks 9+ / roue), observe bien ce qui revient. Les cartes fortes qui tournent signalent les couleurs et archétypes laissés ouverts par tes voisins !\n\nCONSIGNES STRICTES DE COMPATIBILITÉ TRIBALE (CUBE TRIBAL \"titou_tribal\") :\n- Le joueur a commencé à drafter une synergie TRIBALE : Human & Wizard (12 cartes dans le pool).\n- TRIBUS COMPATIBLES AUTORISÉES : Human, Angel, Wizard.\n  * Alliances tribales viables sur ce cube : Gobelins + Dragons, Humains + Anges, Humains + Sorciers (Wizards).\n- TRIBUS INTERDITES / INCOMPATIBLES : Goblin, Dragon, Elf, Zombie, Vampire, Merfolk, Wolf, Werewolf, Spirit, Faerie, Knight, Sliver, Eldrazi.\n- RÈGLE DU COACH : ÉVITE STRICTEMENT de recommander (en Choix Principal ou en Alternatives) des cartes ou créatures d'une tribu rivale incompatible (ex: proscrire totalement Immerwolf/Loups, Elfes, Zombies, Vampires pour un deck Gobelins ou Humains).\n- Cartes recommandables : uniquement des cartes de sa tribu (Human/Wizard), des tribus compatibles (Human/Angel/Wizard), ou des sorts génériques (burn, anti-bête, pioche, terrains fixeurs) sans affiliation tribale adverse.\n\nBooster proposé (15 cartes) :\n- Bayou ({0}, CMC: 0) [Land — Swamp Forest] [Rang déterministe: 1, Score dynamique: 45.9] : {oT}: Add {oB}. {oT}: Add {oG}. Analyse locale: Choix prioritaire recommandé : terrain clé (+5 pts) qui stabilise parfaitement votre base de mana B/G.\n- Mana Drain (oUoU, CMC: 2) [Instant] [Rang déterministe: 2, Score dynamique: 35.5] : Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value. Analyse locale: Attention piège : carte individuellement très forte (45 pts), mais pénalisée de -12 pts car vos terrains (W/U/B/R/G) n'offrent pas encore assez de sources pour la lancer à temps.\n- Fastbond (oG, CMC: 1) [Enchantment] [Rang déterministe: 3, Score dynamique: 29.5] : You may play any number of lands on each of your turns. Whenever you play a land, if it wasn't the first land you played this turn, CARDNAME deals 1 damage to you. Analyse locale: Très bonne alternative dans vos couleurs (B/G). Renforce la consistance de votre deck.\n- Nullpriest of Oblivion ({1}{B}, CMC: 2) [Creature — Vampire Cleric] [Rang déterministe: 4, Score dynamique: 29] Analyse locale: support pour Mardu Vampires Aristocrates & Drain (+3 pts). Familles encore manquantes : payoff, density.\n- Rona, Herald of Invasion ({1}{U}, CMC: 2) [Legendary Creature — Human Wizard // Legendary Creature — Phyrexian Wizard] [Rang déterministe: 5, Score dynamique: 27] Analyse locale: Très bonne alternative (B/U), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Zimone, Paradox Sculptor ({2}{G}{U}, CMC: 4) [Legendary Creature — Human Wizard] [Rang déterministe: 6, Score dynamique: 24.8] Analyse locale: Très bonne alternative (G/U), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Marsh Flats ({0}, CMC: 0) [Land] [Rang déterministe: 7, Score dynamique: 24.7]\n- Abrade (o1oR, CMC: 2) [Instant] [Rang déterministe: 8, Score dynamique: 24.6]\n- Battle Cry Goblin ({1}{R}, CMC: 2) [Creature — Goblin] [Rang déterministe: 9, Score dynamique: 23.8]\n- Dragonlord's Servant ({1}{R}, CMC: 2) [Creature — Goblin Shaman] [Rang déterministe: 10, Score dynamique: 23.1]\n- Impostor of the Sixth Pride ({1}{W}, CMC: 2) [Creature — Shapeshifter] [Rang déterministe: 11, Score dynamique: 22.3]\n- Goblin Guide ({R}, CMC: 1) [Creature — Goblin Scout] [Rang déterministe: 12, Score dynamique: 21.9]\n- Pelt Collector ({G}, CMC: 1) [Creature — Elf Warrior] [Rang déterministe: 13, Score dynamique: 21.4]\n- Arc Trail ({1}{R}, CMC: 2) [Sorcery] [Rang déterministe: 14, Score dynamique: 17.9]\n- Otawara, Soaring City ({0}, CMC: 0) [Legendary Land] [Rang déterministe: 15, Score dynamique: 11.8]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    },
+    {
+      "id": "P3P8",
+      "pool": [
+        "Up the Beanstalk",
+        "Verdant Catacombs",
+        "Black Market Connections",
+        "Collected Company",
+        "Tovolar, Dire Overlord",
+        "Crux of Fate",
+        "Edric, Spymaster of Trest",
+        "Chevill, Bane of Monsters",
+        "Tragic Slip",
+        "Vanishing Verse",
+        "Cairn Wanderer",
+        "Ajani, Sleeper Agent",
+        "Fabled Passage",
+        "Ophiomancer",
+        "Bonfire of the Damned",
+        "Mana Vault",
+        "Jadar, Ghoulcaller of Nephalia",
+        "Kolaghan's Command",
+        "Plaza of Heroes",
+        "Thraben Inspector",
+        "Masked Vandal",
+        "Glen Elendra Archmage",
+        "Heirloom Blade",
+        "Aragorn, the Uniter",
+        "Temple of Silence",
+        "Nekrataal",
+        "Repulse",
+        "Lazav, the Multifarious",
+        "Rakdos Guildgate",
+        "Savai Triome",
+        "Bayou",
+        "Evolving Wilds",
+        "Voldaren Bloodcaster",
+        "Chromatic Lantern",
+        "Force of Will",
+        "Multiversal Passage",
+        "Coldsteel Heart"
+      ],
+      "pack": [
+        "Hymn to Tourach",
+        "Shatterskull Smashing",
+        "Sigarda, Heron's Grace",
+        "Badlands",
+        "Watchwolf",
+        "Witchstalker",
+        "Indatha Triome",
+        "Orvar, the All-Form"
+      ],
+      "engine": "Sigarda, Heron's Grace",
+      "system": "Tu es un Coach de Draft Cube Magic de niveau Pro Tour.\nContexte autorisé : Cube \"Titou's Tribal and Chromatic Cube\" (synergy_unpowered, rythme midrange_attrition). Format synergique articulé sur les types de créatures et les seigneurs. Les parties basculent quand un joueur atteint la masse critique tribale ou verrouille les airs au tour 4. \nRègles strictes :\n- Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.\n- PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (T3-T5) :\n  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.\n  Montre précisément comment la carte fluidifie T3-T5, comble un creux dans la courbe ou protège le plan de jeu.\n- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.\n- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.\n- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.\n- Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.\n- Archétypes du cube : Rakdos Gobelins Aggro & Burn (R), Mardu Vampires Aristocrates & Drain (B), Golgari Elfes Ramp & Swarm (G), Gruul Loups & Garous Midrange (R/G), Orzhov/Mono-W Anges & Clercs (W), Temur/5-Color Dragons Ramp & Bombes (R/G/U), Mono-W / Selesnya Humains Aggro (W), Izzet Sorciers Spells & Tempo (U/R), 5-Color Chromatic Legends & Domain (W/U/B/R/G), Changelins & Liant Universel (The Glue) (W/U/B/R/G)\n- Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.\n- ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.\n- RÈGLES STRICTES DE COMPATIBILITÉ TRIBALE (Cube Tribal \"titou_tribal\") :\n  * Si le joueur a commencé à drafter un axe tribal, il faut STRICTEMENT ÉVITER de lui recommander des cartes ou créatures d'une autre tribu non compatible.\n  * Tribus COMPATIBLES autorisées sur ce cube :\n    1. Gobelins & Dragons (les gobelins proactifs/sacrifices préparent le terrain pour les dragons en bombes et finisseurs).\n    2. Humains & Anges (base humaine au sol + anges en menaces aériennes d'impact).\n    3. Humains & Sorciers / Wizards (souvent les deux types cumulés, synergie créatures/sorts/tempo).\n  * Tribus INCOMPATIBLES : Si le joueur est sur les Gobelins (ou Gobelins/Dragons), INTERDICTION FORMELLE de proposer des Loups/Loups-garous (comme Immerwolf), des Elfes, des Zombies, des Vampires ou des Humains !\n  * Si le joueur est sur les Humains (ou Humains/Anges ou Humains/Wizards), INTERDICTION FORMELLE de proposer des Gobelins, des Elfes ou des Zombies !\n  * Toute créature ou seigneur d'une tribu rivale incompatible est STRICTEMENT PROSCRITE (ni en Choix Principal, ni en Alternatives).\n  * Seules options valides : cartes de la tribu active, cartes d'une tribu compatible autorisée, ou sorts/terrains neutres 'goodstuff' (removal, burn, pioche, fixeurs).\n- ANTIDRAFT / HATEPICK (Booster sans carte jouable dans vos couleurs ou picks de fin de booster) :\n  * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !\n  * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: \"Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !\").\n- Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.\n- Sois percutant, direct et tactique (1-2 phrases par carte).\n- Réponds STRICTEMENT en format JSON valide respectant cette structure :\n{\n  \"topPick\": \"Nom exact de la carte recommandée en choix 1\",\n  \"reason\": \"Explication tactique du choix principal avec une séquence concrète dans la fenêtre critique du cube\",\n  \"alternatives\": [\n    {\n      \"name\": \"Nom exact de la 2e option\",\n      \"reason\": \"Pourquoi c'est une alternative valide cohérente avec les couleurs et la courbe\"\n    }\n  ]\n}",
+      "user": "Pack 3, Pick 8.\nDeck actuel (37 cartes) : Up the Beanstalk ({1}{G}), Verdant Catacombs ({0}), Black Market Connections ({2}{B}), Collected Company ({3}{G}), Tovolar, Dire Overlord ({1}{R}{G}), Crux of Fate ({3}{B}{B}), Edric, Spymaster of Trest ({1}{G}{U}), Chevill, Bane of Monsters ({B}{G}), Tragic Slip ({B}), Vanishing Verse ({W}{B}), Cairn Wanderer ({4}{B}), Ajani, Sleeper Agent ({1}{G}{G/W/P}{W}), Fabled Passage ({0}), Ophiomancer ({2}{B}), Bonfire of the Damned ({X}{X}{R}), Mana Vault (o1), Jadar, Ghoulcaller of Nephalia ({1}{B}), Kolaghan's Command (o1oBoR), Plaza of Heroes (Land), Thraben Inspector (oW), Masked Vandal ({1}{G}), Glen Elendra Archmage ({3}{U}), Heirloom Blade ({3}), Aragorn, the Uniter ({R}{G}{W}{U}), Temple of Silence (Land), Nekrataal ({2}{B}{B}), Repulse ({2}{U}), Lazav, the Multifarious ({U}{B}), Rakdos Guildgate (Land), Savai Triome ({0}), Bayou ({0}), Evolving Wilds (Land), Voldaren Bloodcaster ({1}{B}), Chromatic Lantern ({3}), Force of Will (o3oUoU), Multiversal Passage (Land), Coldsteel Heart ({2})\nCouleurs engagées (sorts et terrains fixeurs) : W:9, U:9, B:19, R:9, G:12\nCourbe actuelle : 4 drops 1, 8 drops 2, 8 drops 3, 8 CMC 4+\nCartes clés / accélérations dans le deck : Verdant Catacombs, Fabled Passage, Mana Vault, Kolaghan's Command, Bayou, Force of Will\nTerrains/Fixeurs en pool : Verdant Catacombs (Fixer), Fabled Passage (Fixer), Plaza of Heroes (B/G/R/U/W), Temple of Silence (B/W), Rakdos Guildgate (B/R), Savai Triome (B/R/W), Bayou (B/G), Evolving Wilds (Fixer), Multiversal Passage (Fixer)\n\nCarte tardive, retour non confirmé. Cherche un second indice avant de proposer un pivot.\n\nCONSIGNES STRICTES DE COMPATIBILITÉ TRIBALE (CUBE TRIBAL \"titou_tribal\") :\n- Le joueur a commencé à drafter une synergie TRIBALE : Human & Wizard (13 cartes dans le pool).\n- TRIBUS COMPATIBLES AUTORISÉES : Human, Angel, Wizard.\n  * Alliances tribales viables sur ce cube : Gobelins + Dragons, Humains + Anges, Humains + Sorciers (Wizards).\n- TRIBUS INTERDITES / INCOMPATIBLES : Goblin, Dragon, Elf, Zombie, Vampire, Merfolk, Wolf, Werewolf, Spirit, Faerie, Knight, Sliver, Eldrazi.\n- RÈGLE DU COACH : ÉVITE STRICTEMENT de recommander (en Choix Principal ou en Alternatives) des cartes ou créatures d'une tribu rivale incompatible (ex: proscrire totalement Immerwolf/Loups, Elfes, Zombies, Vampires pour un deck Gobelins ou Humains).\n- Cartes recommandables : uniquement des cartes de sa tribu (Human/Wizard), des tribus compatibles (Human/Angel/Wizard), ou des sorts génériques (burn, anti-bête, pioche, terrains fixeurs) sans affiliation tribale adverse.\n\nBooster proposé (8 cartes) :\n- Sigarda, Heron's Grace ({3}{G}{W}, CMC: 5) [Legendary Creature — Angel] [Rang déterministe: 1, Score dynamique: 27.3] : Flying You and Humans you control have hexproof. {2}, Exile a card from your graveyard: Create a 1/1 white Human Soldier creature token. Analyse locale: Choix prioritaire pour Mono-W / Selesnya Humains Aggro : carte clé (+8 pts de synergie d'archétype). Il manque encore : density.\n- Orvar, the All-Form ({3}{U}, CMC: 4) [Legendary Creature — Shapeshifter] [Rang déterministe: 2, Score dynamique: 26.3] : Changeling Whenever you cast an instant or sorcery spell, if it targets one or more other permanents you control, create a token that's a copy of one of those permanents. When a spell or ability an opponent controls causes you to discard this card, create a token that's a copy of target permanent. Analyse locale: support pour Mono-W / Selesnya Humains Aggro (+3 pts). Familles encore manquantes : payoff, density.\n- Hymn to Tourach (oBoB, CMC: 2) [Sorcery] [Rang déterministe: 3, Score dynamique: 24.1] : Target player discards two cards at random. Analyse locale: Très bonne alternative dans vos couleurs (B/U). Renforce la consistance de votre deck.\n- Badlands ({0}, CMC: 0) [Land — Swamp Mountain] [Rang déterministe: 4, Score dynamique: 22.5] Analyse locale: Attention piège : carte individuellement très forte (43 pts), mais pénalisée de -21 pts car vos terrains (W/U/B/R/G) n'offrent pas encore assez de sources pour la lancer à temps.\n- Indatha Triome ({0}, CMC: 0) [Land — Plains Swamp Forest] [Rang déterministe: 5, Score dynamique: 16.2] Analyse locale: Très bonne alternative (B/G/W), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Witchstalker ({1}{G}{G}, CMC: 3) [Creature — Wolf] [Rang déterministe: 6, Score dynamique: 13.3] Analyse locale: Très bonne alternative (G), soutenue par vos terrains (W/U/B/R/G) comme couleur secondaire.\n- Watchwolf ({G}{W}, CMC: 2) [Creature — Wolf] [Rang déterministe: 7, Score dynamique: 11.7]\n- Shatterskull Smashing (Terrain, CMC: 2) [Sorcery // Land] [Rang déterministe: 8, Score dynamique: 1]\n\nDonne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans T3-T5, puis les choix secondaires valides."
+    }
+  ],
+  "responses": [
+    {
+      "series": "helium0",
+      "id": "P1P1",
+      "k": "G",
+      "ms": 2623,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 2474,
+        "candidatesTokenCount": 365,
+        "totalTokenCount": 2839,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2474
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 365
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Up the Beanstalk",
+        "reason": "C'est un moteur de card advantage absurdement fort dans ce cube midrange/attrition où les parties s'éternisent. Dès le T2, il se remplace en piochant, et il transforme chaque sort à CMC 5+ (comme des Dragons en Temur/5C ou des sorts à coût réduit) en pur carburant pour écraser l'adversaire entre le T4 et le T5. Limite : il faut impérativement drafter une masse critique de sorts à 5+ mana (et du ramp) pour le rentabiliser, mais en P1P1 c'est le pilier parfait pour s'orienter vers Temur Dragons ou 5-Color Chromatic.",
+        "alternatives": [
+          {
+            "name": "Ancient Tomb",
+            "reason": "La carte la plus flexible et explosive du booster : un terrain incolore qui vous propulse directement dans la fenêtre critique (T3-T5) avec un tour d'avance pour déployer un seigneur ou une bombe aérienne avant l'adversaire, tout en vous laissant totalement ouvert sur vos couleurs."
+          },
+          {
+            "name": "Cyclonic Rift",
+            "reason": "Une assurance vie exceptionnelle en P1P1 pour un deck Bleu (Izzet Sorciers ou 5-Color). Il gère un permanent gênant au T2 pour tenir le tempo, et sa surcharge (Overload) déverrouille instantanément les airs ou brise un board tribal adverse en milieu/fin de partie."
+          }
+        ]
+      },
+      "engine": "Up the Beanstalk",
+      "accepted": true,
+      "alternativesKept": ["Ancient Tomb", "Cyclonic Rift"]
+    },
+    {
+      "series": "helium0",
+      "id": "P1P5",
+      "k": "G",
+      "ms": 2112,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 2555,
+        "candidatesTokenCount": 356,
+        "totalTokenCount": 2911,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2555
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 356
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Tovolar, Dire Overlord",
+        "reason": "Ton pool Golgari (Up the Beanstalk, Black Market Connections, Collected Company) n'est pas encore figé et Tovolar est la meilleure carte du pack (Rang 1 déterministe) : c'est un moteur de pioche dévastateur sur un corps de 3-drop. En jeu au T3 via Verdant Catacombs (il faudra drafter du fixing Rouge), il s'enchaîne parfaitement avec Collected Company au T4 pour inonder le board et déclencher la nuit. Limite principale : tu n'as encore ni Rouge ni masse critique de Loups/Garous, donc il faudra prioriser le fixing et la densité de bêtes.",
+        "alternatives": [
+          {
+            "name": "Kolaghan, the Storm's Fury",
+            "reason": "Excellente option Rakdos/Jund (Rang 2) qui utilise déjà ton Noir et se combine très bien avec Black Market Connections (les Changelins créés au T4 comptent comme des Dragons et déclenchent son boost +1/+0 global à l'attaque). Demande toutefois un splash Rouge à sécuriser."
+          },
+          {
+            "name": "Fabled Passage",
+            "reason": "Choix discipliné pour rester ouvert en 5-Color Chromatic ou Golgari sans s'engager dans le Rouge dès le P1P5, tout en sécurisant le mana coloré de Black Market Connections et Up the Beanstalk entre T2 et T4."
+          }
+        ]
+      },
+      "engine": "Tovolar, Dire Overlord",
+      "accepted": true,
+      "alternativesKept": ["Kolaghan, the Storm's Fury"]
+    },
+    {
+      "series": "helium0",
+      "id": "P1P9",
+      "k": "G",
+      "ms": 1840,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 2871,
+        "candidatesTokenCount": 325,
+        "totalTokenCount": 3196,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2871
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 325
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Tragic Slip",
+        "reason": "Le retour de la roue confirme que le Noir est grand ouvert à la table (3 cartes noires revenues dont Tragic Slip et Gix's Command), ce qui valide pleinement ton pivot G/B. Avec un pool dépourvu de tour 1 et d'interaction précoce, Tragic Slip comble un trou béant dans ta courbe : au T3-T4, tu peux poser Black Market Connections ou Chevill, Bane of Monsters et utiliser Tragic Slip pour gérer un bloqueur ou activer Morbid après un échange afin de raser la menace adverse. Attention toutefois à sa limite : sans créature morte ce tour-là, il ne gère que les petits gabarits.",
+        "alternatives": [
+          {
+            "name": "Gix's Command",
+            "reason": "C'est une excellente carte de fin de partie dans tes couleurs principales (G/B) qui fait le café avec Up the Beanstalk en piochant une carte au lancer tout en gérant le board ou en récupérant tes menaces du cimetière."
+          },
+          {
+            "name": "Fading Hope",
+            "reason": "Une interaction tempo à 1 mana dans ta couleur secondaire (U) qui protège Edric, Spymaster of Trest ou ralentit une sortie adverse tout en filtrant ta pioche avec le Scry 1."
+          }
+        ]
+      },
+      "engine": "Tragic Slip",
+      "accepted": true,
+      "alternativesKept": ["Gix's Command", "Fading Hope"]
+    },
+    {
+      "series": "helium0",
+      "id": "P2P1",
+      "k": "G",
+      "ms": 2712,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 3749,
+        "candidatesTokenCount": 614,
+        "totalTokenCount": 4363,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3749
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 614
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Mana Vault",
+        "reason": "C'est une opportunité en or absolue en Pack 2 Pick 1 : Mana Vault est le choix prioritaire incolore (Rang 1, 38.9 pts) et s'intègre sans aucune contrainte de couleur dans ton Golgari Splash R. Dans la fenêtre critique T2-T4, il te permet de propulser tes moteurs comme Black Market Connections ou Collected Company dès le tour 2, ou de lancer une Crux of Fate / Ajani, Sleeper Agent avec deux tours d'avance. Attention toutefois à sa principale limite : il ne se dégage pas naturellement et inflige 1 point de dégât par tour tant qu'il est engagé, il faudra donc bien rentabiliser le tempo explosif généré.",
+        "alternatives": [
+          {
+            "name": "Library of Alexandria",
+            "reason": "Un terrain utilitaire incolore exceptionnel qui génère un avantage en cartes monumental dans un format midrange/attrition sans alourdir ta courbe ni nuire à ta manabase tricolore."
+          },
+          {
+            "name": "Maelstrom Pulse",
+            "reason": "Une alternative de removal polyvalente et parfaitement alignée sur tes couleurs principales (Golgari), idéale pour gérer n'importe quelle menace ou nuée de jetons adverses."
+          }
+        ],
+        "packReview": {
+          "summary": "Pool actuel : 15 cartes (13 sorts, 2 terrains). Archétype profilé : Golgari Splash R Midrange avec un léger noyau Human.",
+          "curveAdvice": "Courbe harmonieuse (5 drops 1-2, 4 drops 3, 4 CMC 4+, CMC moyen 2.9). Conserve cette cadence sans encombrer le haut de courbe, en privilégiant l'accélération et les interactions efficaces.",
+          "fixingAdvice": "Manabase solide (2 fixeurs : Verdant Catacombs et Fabled Passage pour 3 couleurs). Ta base est suffisante, mais un biland supplémentaire sécurisera tes splashes.",
+          "priorities": [
+            "Maximiser la qualité individuelle des cartes tout en comblant les derniers creux de la courbe.",
+            "Renforcer la synergie Human ou ses alliés compatibles (Angel, Wizard) en évitant les créatures des tribus incompatibles.",
+            "Et si on choppe une carte recherchée (bombe mythique ou staple majeur de tes couleurs), c'est bingo !"
+          ],
+          "signalsTip": "À partir du deuxième passage des cartes (picks 9+ / roue), observe bien ce qui revient. Les cartes fortes qui tournent signalent les couleurs et archétypes laissés ouverts par tes voisins !"
+        }
+      },
+      "engine": "Mana Vault",
+      "accepted": true,
+      "alternativesKept": ["Archmage Emeritus", "Aragorn, the Uniter"]
+    },
+    {
+      "series": "helium0",
+      "id": "P2P7",
+      "k": "G",
+      "ms": 2575,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 2924,
+        "candidatesTokenCount": 332,
+        "totalTokenCount": 3256,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2924
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 332
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Glen Elendra Archmage",
+        "reason": "C'est une carte de premier plan en Wizard (tribu compatible avec tes Humains) qui verrouille les airs au T4 grâce au Vol et offre deux contres non-créatures via Persist. En séquence concrète, tu peux développer Ophiomancer ou Black Market Connections au T3, puis poser l'Archmage au T4 (ou dès le T3 grâce à Mana Vault) pour protéger ton board contre les sweepers adverses. Attention toutefois à sa principale limite : ton engagement en Bleu est encore très faible (seulement 2 sources/cartes), il faudra donc absolument drafter davantage de terrains bleus pour sécuriser son lancement.",
+        "alternatives": [
+          {
+            "name": "Phyrexian Metamorph",
+            "reason": "Alternative extrêmement flexible et neutre qui évite l'engagement strict en Bleu grâce au mana phyrexian. Elle te permet au T4 (ou T3 avec Mana Vault) de copier ta meilleure menace (comme Cairn Wanderer ou une bête adverse) sans perturber ta base de mana."
+          },
+          {
+            "name": "Zagoth Triome",
+            "reason": "Bien que hors du top 3 brut, ce fixeur est une option utilitaire très solide qui stabilise parfaitement tes couleurs dominantes (Noir/Vert) tout en ouvrant proprement le splash Bleu nécessaire pour Edric ou d'éventuels Wizards."
+          }
+        ]
+      },
+      "engine": "Glen Elendra Archmage",
+      "accepted": true,
+      "alternativesKept": ["Phyrexian Metamorph", "Zagoth Triome"]
+    },
+    {
+      "series": "helium0",
+      "id": "P3P1",
+      "k": "G",
+      "ms": 2757,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 3858,
+        "candidatesTokenCount": 588,
+        "totalTokenCount": 4446,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3858
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 588
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Bayou",
+        "reason": "Le choix le plus solide et pragmatique de ce pack : Bayou est un terrain double clé qui stabilise parfaitement ta base B/G tout en étant fetchable par Verdant Catacombs et Fabled Passage. Dans la fenêtre critique T3-T5, il t'assure le mana pour enchaîner Black Market Connections (T3), Collected Company ou Glen Elendra Archmage (T4) sans jamais souffrir de color screw. Sa principale limite est qu'il n'apporte pas de menace directe, mais il rend tout ton deck beaucoup plus fluide.",
+        "alternatives": [
+          {
+            "name": "Mana Drain",
+            "reason": "Une bombe absolue en Cube qui protège ton board et te propulse en mana dès le tour 3 ou 4. Attention toutefois : le double bleu (UU) reste exigeant avec ta manabase actuelle, il faudra surveiller des bilands bleus supplémentaires."
+          },
+          {
+            "name": "Rona, Herald of Invasion",
+            "reason": "Excellente créature dans tes couleurs secondaires qui rentre parfaitement dans ton axe tribal Human & Wizard tout en fluidifiant ta pioche et ton cimetière."
+          }
+        ],
+        "packReview": {
+          "summary": "Pool de 30 cartes (24 sorts, 6 terrains) orienté Golgari Splash U/W Control autour de l'axe tribal Human & Wizard.",
+          "curveAdvice": "Courbe harmonieuse (10 drops 1-2, 7 drops 3, 7 CMC 4+, CMC moyen 2.8). Conserve cette cadence sans encombrer le haut de courbe.",
+          "fixingAdvice": "Manabase solide avec 6 fixeurs pour 4 couleurs (Verdant Catacombs, Fabled Passage, Plaza of Heroes, Temple of Silence, Rakdos Guildgate, Savai Triome). Bayou la rendra encore plus fiable.",
+          "priorities": [
+            "Combler les derniers manques de la courbe tout en maximisant la qualité individuelle des cartes.",
+            "Renforcer la synergie tribale Human & Wizard (alliés compatibles : Human, Angel, Wizard) en évitant les tribus rivales.",
+            "Et si on choppe une carte recherchée (bombe mythique ou staple majeur de tes couleurs), c'est bingo !"
+          ],
+          "signalsTip": "À partir du deuxième passage des cartes (picks 9+ / roue), observe bien ce qui revient : les cartes fortes qui tournent signalent les couleurs et archétypes laissés ouverts par tes voisins."
+        }
+      },
+      "engine": "Bayou",
+      "accepted": true,
+      "alternativesKept": ["Mana Drain"]
+    },
+    {
+      "series": "helium0",
+      "id": "P3P8",
+      "k": "G",
+      "ms": 2275,
+      "status": 200,
+      "model": "gemini-helium",
+      "usage": {
+        "promptTokenCount": 3040,
+        "candidatesTokenCount": 447,
+        "totalTokenCount": 3487,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3040
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 447
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "stop": "STOP",
+      "content": {
+        "topPick": "Sigarda, Heron's Grace",
+        "reason": "C'est une superbe prise de valeur en fin de booster : Ange compatible avec ta base Humains/Wizards, elle protège ton plan de jeu en donnant la Défense talismanique à toi et à tes Humains tout en créant des jetons 1/1 Humain pour rentabiliser ton cimetière. En séquence concrète T3-T5, tu peux stabiliser avec Chevill, Bane of Monsters ou Ophiomancer au T3, accélérer via Mana Vault ou Chromatic Lantern au T4, puis poser Sigarda au T5 pour verrouiller les airs et protéger des menaces clés comme Aragorn, the Uniter ou Lazav, the Multifarious. La principale limite est son double coût {G}{W} dans une manabase très axée sur le Noir : il faudra s'appuyer sur Chromatic Lantern, Fabled Passage ou Verdant Catacombs (et prioriser encore un fixeur ou deux) pour la lancer de façon fiable.",
+        "alternatives": [
+          {
+            "name": "Orvar, the All-Form",
+            "reason": "En tant que Changelin, Orvar est à la fois Humain, Ange et Sorcier, ce qui renforce naturellement ta masse critique tribale. À 4 de mana en Bleu, il reste facile à intégrer et peut déclencher des synergies amusantes sur tes sorts ciblant tes propres permanents ou punir la défausse adverse."
+          },
+          {
+            "name": "Hymn to Tourach",
+            "reason": "Un sort générique d'attrition brutal dans ta couleur principale (Noir) qui s'intègre parfaitement dans un format midrange. Son double coût {B}{B} au T2 est exigeant dans un deck pentacolore, mais tes nombreux fixeurs noirs (Bayou, Savai Triome, Temple of Silence, Rakdos Guildgate) le rendent jouable."
+          }
+        ]
+      },
+      "engine": "Sigarda, Heron's Grace",
+      "accepted": true,
+      "alternativesKept": ["Orvar, the All-Form", "Hymn to Tourach"]
+    }
+  ]
+}

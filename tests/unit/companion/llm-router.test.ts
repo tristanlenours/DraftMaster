@@ -1,10 +1,10 @@
-import { EventEmitter } from "node:events";
+import fs from "node:fs";
 import type { ClientRequest } from "node:http";
 import https from "node:https";
-import fs from "node:fs";
+import { EventEmitter } from "node:events";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { LlmRouter } from "../../../src/companion/llm-router.ts";
 import { loadLocalEnvFiles } from "../../../src/config/env-files.ts";
 
@@ -16,28 +16,30 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     delete process.env.GEMINI_API_KEYS;
     delete process.env.GEMINI_API_KEY_1;
     delete process.env.GEMINI_API_KEY_2;
+    delete process.env.GEMINI_MODEL;
     delete process.env.OPENROUTER_API_KEY;
     delete process.env.OPENROUTER_PREMIUM_API_KEY;
     delete process.env.JEV_API_KEY;
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
     // Restore in place: replacing process.env would detach it from the real
     // environment that process.loadEnvFile writes to.
+    vi.restoreAllMocks();
     for (const key of Object.keys(process.env)) {
       if (!(key in originalEnv)) Reflect.deleteProperty(process.env, key);
     }
     Object.assign(process.env, originalEnv);
   });
 
-  it("loads and deduplicates multiple Gemini keys from GEMINI_API_KEYS and GEMINI_API_KEY_*", () => {
-    process.env.GEMINI_API_KEYS = "keyA, keyB, keyC";
+  it("loads and deduplicates multiple Gemini keys with GEMINI_API_KEY prioritized first", () => {
+    process.env.GEMINI_API_KEYS = "keyB, keyA, keyC";
     process.env.GEMINI_API_KEY = "keyA, keyD";
     process.env.GEMINI_API_KEY_EXTRA = "keyE";
 
     const router = new LlmRouter();
     expect(router.getGeminiKeyCount()).toBe(5);
+    expect(router.getGeminiKeys()).toEqual(["keyA", "keyD", "keyB", "keyC", "keyE"]);
     expect(router.hasConfiguredKeys()).toBe(true);
     expect(router.hasAvailableGeminiKey()).toBe(true);
   });
@@ -114,6 +116,222 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     expect(res.error).toContain("Aucune clé JEV ou OpenRouter");
   });
 
+  it("always prioritizes the primary Gemini key across consecutive coaching calls instead of round-robin", async () => {
+    process.env.GEMINI_API_KEY = "premium-key-1";
+    process.env.GEMINI_API_KEYS = "premium-key-1, free-key-2, free-key-3";
+    process.env.OPENROUTER_API_KEY = "openrouter-fallback";
+
+    const sentRequests: { hostname: string; apiKey: string | undefined }[] = [];
+    vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
+      const opts = options as https.RequestOptions;
+      const headers = (opts.headers ?? {}) as Record<string, string | undefined>;
+      sentRequests.push({
+        hostname: opts.hostname ?? "",
+        apiKey: headers["x-goog-api-key"],
+      });
+
+      const req = Object.assign(new EventEmitter(), {
+        write: vi.fn().mockReturnValue(true),
+        setTimeout: vi.fn(),
+        destroy: vi.fn(),
+        end: vi.fn(() => {
+          const res = Object.assign(new EventEmitter(), { statusCode: 200 });
+          if (typeof callback === "function") {
+            (callback as (r: unknown) => void)(res);
+          }
+          const pathStr = opts.path ?? "";
+          const body = pathStr.includes("streamGenerateContent")
+            ? `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: "Conseil coach" }] } }] })}\n\n`
+            : JSON.stringify({
+                candidates: [{ content: { parts: [{ text: '{"topPick":"Sol Ring"}' }] } }],
+              });
+          res.emit("data", Buffer.from(body));
+          res.emit("end");
+        }),
+      }) as unknown as ClientRequest;
+      return req;
+    });
+
+    const router = new LlmRouter();
+
+    const json1 = await router.generateJson<{ topPick: string }>("sys", "usr");
+    const json2 = await router.generateJson<{ topPick: string }>("sys", "usr");
+    const text1 = await router.generateText("sys", "usr");
+    const streamTokens: string[] = [];
+    const stream1 = await router.streamChat([{ role: "user", content: "Bonjour" }], (t) =>
+      streamTokens.push(t),
+    );
+
+    expect(json1.success).toBe(true);
+    expect(json2.success).toBe(true);
+    expect(text1.success).toBe(true);
+    expect(stream1.success).toBe(true);
+    expect(streamTokens.join("")).toBe("Conseil coach");
+
+    expect(sentRequests).toEqual([
+      { hostname: "generativelanguage.googleapis.com", apiKey: "premium-key-1" },
+      { hostname: "generativelanguage.googleapis.com", apiKey: "premium-key-1" },
+      { hostname: "generativelanguage.googleapis.com", apiKey: "premium-key-1" },
+      { hostname: "generativelanguage.googleapis.com", apiKey: "premium-key-1" },
+    ]);
+  });
+
+  it("falls back to secondary Gemini keys on 429 and to OpenRouter if all Gemini keys fail", async () => {
+    process.env.GEMINI_API_KEY = "premium-key-1";
+    process.env.GEMINI_API_KEYS = "premium-key-1, free-key-2";
+    process.env.OPENROUTER_API_KEY = "openrouter-fallback";
+
+    const sentRequests: { hostname: string; apiKey: string | undefined }[] = [];
+    vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
+      const opts = options as https.RequestOptions;
+      const headers = (opts.headers ?? {}) as Record<string, string | undefined>;
+      const apiKey = headers["x-goog-api-key"];
+      sentRequests.push({ hostname: opts.hostname ?? "", apiKey });
+
+      const req = Object.assign(new EventEmitter(), {
+        write: vi.fn().mockReturnValue(true),
+        setTimeout: vi.fn(),
+        destroy: vi.fn(),
+        end: vi.fn(() => {
+          const res = Object.assign(new EventEmitter(), {
+            statusCode: apiKey === "premium-key-1" ? 429 : 200,
+          });
+          if (typeof callback === "function") (callback as (r: unknown) => void)(res);
+          if (apiKey === "premium-key-1") {
+            res.emit("data", Buffer.from('{"error":{"code":429}}'));
+            res.emit("end");
+          } else if (apiKey === "free-key-2") {
+            res.emit(
+              "data",
+              Buffer.from(
+                JSON.stringify({
+                  candidates: [{ content: { parts: [{ text: '{"topPick":"Lightning Bolt"}' }] } }],
+                }),
+              ),
+            );
+            res.emit("end");
+          }
+        }),
+      }) as unknown as ClientRequest;
+      return req;
+    });
+
+    const router = new LlmRouter();
+    const res = await router.generateJson<{ topPick: string }>("sys", "usr", {
+      preferBaseTier: true,
+    });
+
+    expect(res.success).toBe(true);
+    expect(res.content?.topPick).toBe("Lightning Bolt");
+    expect(sentRequests).toEqual([
+      { hostname: "generativelanguage.googleapis.com", apiKey: "premium-key-1" },
+      { hostname: "generativelanguage.googleapis.com", apiKey: "free-key-2" },
+    ]);
+  });
+
+  it("routes draft picks from Helium to DeepSeek Flash without reasoning on outage", async () => {
+    process.env.GEMINI_API_KEY = "primary";
+    process.env.OPENROUTER_API_KEY = "fallback";
+    process.env.OPENROUTER_MODEL = "openrouter/auto";
+    const calls: { path: string; body: unknown }[] = [];
+    vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
+      const opts = options as https.RequestOptions;
+      const google = opts.hostname === "generativelanguage.googleapis.com";
+      return Object.assign(new EventEmitter(), {
+        write: (body: string) => calls.push({ path: opts.path ?? "", body: JSON.parse(body) }),
+        end: () => {
+          const res = Object.assign(new EventEmitter(), {
+            statusCode: google ? 503 : 200,
+            headers: { "retry-after": "30" },
+          });
+          if (typeof callback === "function") (callback as (r: unknown) => void)(res);
+          res.emit(
+            "data",
+            JSON.stringify({
+              choices: [{ message: { content: '{"topPick":"Bayou","reason":"Fixing"}' } }],
+            }),
+          );
+          res.emit("end");
+        },
+      }) as unknown as ClientRequest;
+    });
+    const router = new LlmRouter();
+    const result = await router.generateJson("sys", "usr", { profile: "draft-pick@1" });
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now + 15000);
+    expect(router.hasAvailableGeminiKey()).toBe(false);
+    clock.mockReturnValue(now + 31000);
+    expect(router.hasAvailableGeminiKey()).toBe(true);
+    clock.mockRestore();
+    expect(calls).toHaveLength(2);
+    expect(calls[0]?.path).toContain("gemini-4-helium");
+    expect(calls[1]?.body).toMatchObject({
+      model: "deepseek/deepseek-v4.1-flash-1214",
+      reasoning: { enabled: false },
+    });
+    expect(result.model).toBe("deepseek/deepseek-v4.1-flash-1214");
+    expect(result.content).toMatchObject({ topPick: "Bayou" });
+  });
+
+  it("defaults to gemini-4-helium with thinkingBudget=0 and respects runtime GEMINI_MODEL changes", async () => {
+    process.env.GEMINI_API_KEY = "premium-key-1";
+
+    const capturedCalls: { path: string; body: Record<string, unknown> }[] = [];
+    vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
+      const opts = options as https.RequestOptions;
+      let rawPayload = "";
+      const req = Object.assign(new EventEmitter(), {
+        write: vi.fn((chunk: string | Buffer) => {
+          rawPayload += typeof chunk === "string" ? chunk : chunk.toString("utf8");
+          return true;
+        }),
+        setTimeout: vi.fn(),
+        destroy: vi.fn(),
+        end: vi.fn(() => {
+          capturedCalls.push({
+            path: opts.path ?? "",
+            body: JSON.parse(rawPayload) as Record<string, unknown>,
+          });
+          const res = Object.assign(new EventEmitter(), { statusCode: 200 });
+          if (typeof callback === "function") (callback as (r: unknown) => void)(res);
+          res.emit(
+            "data",
+            Buffer.from(
+              JSON.stringify({
+                candidates: [{ content: { parts: [{ text: '{"topPick":"Sol Ring"}' }] } }],
+              }),
+            ),
+          );
+          res.emit("end");
+        }),
+      }) as unknown as ClientRequest;
+      return req;
+    });
+
+    const defaultRouter = new LlmRouter();
+    expect(defaultRouter.getGeminiModel()).toBe("gemini-4-helium");
+    const defaultRes = await defaultRouter.generateJson<{ topPick: string }>("sys", "usr");
+    expect(defaultRes.success).toBe(true);
+    expect(defaultRes.model).toBe("gemini-4-helium");
+
+    process.env.GEMINI_MODEL = "gemini-3.5-flash-lite";
+    const liteRouter = new LlmRouter();
+    expect(liteRouter.getGeminiModel()).toBe("gemini-3.5-flash-lite");
+    const liteRes = await liteRouter.generateJson<{ topPick: string }>("sys", "usr");
+    expect(liteRes.success).toBe(true);
+    expect(liteRes.model).toBe("gemini-3.5-flash-lite");
+
+    expect(capturedCalls[0]?.path).toBe("/v1beta/models/gemini-4-helium:generateContent");
+    expect(
+      (capturedCalls[0]?.body.generationConfig as Record<string, unknown>).thinkingConfig,
+    ).toEqual({ thinkingBudget: 0 });
+
+    expect(capturedCalls[1]?.path).toBe("/v1beta/models/gemini-3.5-flash-lite:generateContent");
+    expect(
+      (capturedCalls[1]?.body.generationConfig as Record<string, unknown>).thinkingConfig,
+    ).toBeUndefined();
+  });
+
   it("keeps accents intact when a character is split between two network chunks", async () => {
     process.env.GEMINI_API_KEY = "gemini-key";
     process.env.OPENROUTER_API_KEY = "openrouter-key";
@@ -174,4 +392,90 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     });
     expect(JSON.stringify(decision.content)).toContain(reply);
   });
+});
+
+describe("Draft Helium backoff", () => {
+  it("probes after transient outages, backs off on repeats and preserves quota cooldowns", async () => {
+    vi.useFakeTimers();
+    try {
+      const r = new LlmRouter();
+      r.clearKeysForTesting();
+      const internals = r as unknown as {
+        geminiKeys: string[];
+        openrouterKey: string;
+        executeGeminiJsonRequest: () => Promise<unknown>;
+        callOpenRouterJson: () => Promise<unknown>;
+      };
+      internals.geminiKeys = ["limited", "primary"];
+      internals.openrouterKey = "fallback";
+      r.markKeyCooldownForTesting("limited", 600000);
+      const request = vi
+        .fn()
+        .mockResolvedValueOnce({ status: "service_unavailable" })
+        .mockResolvedValueOnce({ status: "service_unavailable" })
+        .mockResolvedValueOnce({ status: "success", data: { ok: true } })
+        .mockResolvedValueOnce({ status: "service_unavailable", retryAfterMs: 35000 });
+      internals.executeGeminiJsonRequest = request;
+      internals.callOpenRouterJson = () => Promise.resolve({ ok: true });
+      const pick = () => r.generateJson("s", "u", { profile: "draft-pick@1" });
+      await pick();
+      await pick();
+      expect(request).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(10000);
+      await pick();
+      expect(request).toHaveBeenCalledTimes(2);
+      vi.advanceTimersByTime(10000);
+      expect(r.hasAvailableGeminiKey()).toBe(false);
+      vi.advanceTimersByTime(10000);
+      await pick();
+      await pick();
+      vi.advanceTimersByTime(34000);
+      expect(r.hasAvailableGeminiKey()).toBe(false);
+      vi.advanceTimersByTime(1000);
+      expect(r.getAvailableGeminiKeyCount()).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+it("preserves French characters across split UTF-8 chunks from either draft provider", async () => {
+  const router = new LlmRouter();
+  router.clearKeysForTesting();
+  const state = router as unknown as { geminiKeys: string[]; openrouterKey: string };
+  state.geminiKeys = ["test"];
+  state.openrouterKey = "test";
+  try {
+    vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
+      const google =
+        (options as https.RequestOptions).hostname === "generativelanguage.googleapis.com";
+      return Object.assign(new EventEmitter(), {
+        write: vi.fn(),
+        end: () => {
+          const res = Object.assign(new EventEmitter(), { statusCode: 200 });
+          if (typeof callback === "function") (callback as (r: unknown) => void)(res);
+          const message = JSON.stringify({ reason: "à un joueur" });
+          const bytes = Buffer.from(
+            JSON.stringify(
+              google
+                ? { candidates: [{ content: { parts: [{ text: message }] } }] }
+                : { choices: [{ message: { content: message } }] },
+            ),
+          );
+          const i = bytes.indexOf("à") + 1;
+          res.emit("data", bytes.subarray(0, i));
+          res.emit("data", bytes.subarray(i));
+          res.emit("end");
+        },
+      }) as unknown as ClientRequest;
+    });
+    for (const keys of [["test"], []]) {
+      state.geminiKeys = keys;
+      expect((await router.generateJson("s", "u", { profile: "draft-pick@1" })).content).toEqual({
+        reason: "à un joueur",
+      });
+    }
+  } finally {
+    vi.restoreAllMocks();
+  }
 });

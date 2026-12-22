@@ -103,11 +103,11 @@ export function computeWheelSignals(options: ComputeWheelSignalsOptions): WheelS
   }
 
   if (openColors.length > 0) {
-    summaryParts.push(`Couleur(s) ouverte(s) : ${openColors.join(", ")}.`);
+    summaryParts.push(`Couleurs potentiellement ouvertes à surveiller : ${openColors.join(", ")}.`);
   }
 
   if (contestedColors.length > 0) {
-    summaryParts.push(`Couleur(s) contestée(s) : ${contestedColors.join(", ")}.`);
+    summaryParts.push(`Couleurs possiblement contestées : ${contestedColors.join(", ")}.`);
   }
 
   summaryParts.push(

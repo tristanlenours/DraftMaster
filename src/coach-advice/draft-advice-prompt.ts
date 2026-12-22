@@ -1,4 +1,6 @@
 import type { CompanionCard } from "../companion/card-resolver.ts";
+import { getDraftManaSources } from "./draft-facts.ts";
+import type { DraftInteraction } from "./draft-interactions.ts";
 import {
   detectDraftedTribalContext,
   type TribalDraftContext,
@@ -8,6 +10,11 @@ import type { CubeMetaDefinition } from "../cubes/cube-meta-types.ts";
 import type { WheelSignalAnalysis } from "../domain/coaching/wheel-signals.ts";
 
 export interface DraftAdvicePromptOptions {
+  readonly interactions?: readonly {
+    readonly card: string;
+    readonly facts: readonly DraftInteraction[];
+  }[];
+  readonly remainingCards?: number;
   readonly cubeKey?: string | undefined;
   readonly cubeMeta?: Readonly<CubeMetaDefinition> | undefined;
   readonly tribalContext?: TribalDraftContext | undefined;
@@ -43,16 +50,18 @@ export function buildDraftAdvicePrompt(
   const system = `Tu es un Coach de Draft Cube Magic de niveau Pro Tour.
 Contexte autorisé : ${cubeDescription}
 Règles strictes :
+${options?.interactions ? "- INTERACTIONS VALIDÉES : seuls les candidats listés sont autorisés. Pour une interaction entre cartes, cite uniquement une relation validée pour ce candidat. Respecte ses conditions, y compris dans les alternatives. Si compatible=false, explique la limite. Sans relation validée, explique le rôle, la courbe ou le mana sans inventer de combinaison. Pour les jetons, précise le moment et la condition d’absence. Ne cite aucun champ technique." : ""}
 - Ton et style : Varié, naturel, passionné, expert et tactique. Adapte ton accroche à la réalité du booster : sois sobre et pragmatique sur les picks utilitaires, mais ultra-enthousiaste dès qu'une opportunité en or ou une bombe se présente ! INTERDICTION des répétitions mécaniques d'un pack à l'autre.
 - PROJECTION CONCRÈTE DANS LA FENÊTRE CRITIQUE (${criticalWindow}) :
-  Utilise uniquement les cartes réellement présentes dans le pool pour décrire une séquence de jeu plausible.
+  Appuie-toi uniquement sur les cartes du pool et la carte conseillée. Si une séquence est incertaine, explique simplement le rôle de la carte et sa limite.
+  Ne confonds pas tribus compatibles et types réellement imprimés. Ne compte pas les terrains comme des sorts. Un terrain de base peut être ajouté au deck même sans avoir été drafté.
+  Vérifie séparément chaque tribu et chaque terrain cité. Une alliance ne se transmet pas à une troisième tribu. Pour un splash, cite la cible du fetch qui donne la couleur ou précise la base à ajouter. Si le coût est exigeant, dis si la carte risque de rester en réserve.
   Montre précisément comment la carte fluidifie ${criticalWindow}, comble un creux dans la courbe ou protège le plan de jeu.
-- ENTHOUSIASME POUR LES BOMBES QUI FONT LE TOUR & SIGNAUX MASSIFS (ROUE / PICKS 7+) :
-  Quand une bombe de ton archétype, une carte clé ou un terrain double dans tes couleurs est encore présent tardivement (picks 7-8 et surtout picks 9+ lors du 2e passage / roue) :
-  C'est une véritable AUBE et une DINGUERIE ! Réagis avec un enthousiasme communicatif d'expert ("Dinguerie absolue !", "Incroyable : [Nom de la carte] fait tout le tour de table !", "Cadeau de la table !").
-  Souligne immédiatement et sans équivoque que c'est le SIGNAL INDISCUTABLE que tes couleurs ou ton archétype sont TOTALEMENT OUVERTS à la table (personne d'autre ne drafte ces couleurs).
-- LECTURE DU DRAFT ET COULEURS OUVERTES :
-  Observe activement les couleurs qui coulent à flot. Si le joueur doit solidifier un archétype ouvert ou pivoter, guide-le clairement vers la voie la plus prolifique.
+- Ne parle de retour de booster que si une ANALYSE DE LA ROUE le confirme. Une carte tardive est un indice à recouper, jamais une preuve qu'une couleur est libre.
+- Vérifie le texte des cartes, le mana disponible (couleurs, activation, dégagement) et les conditions de déclenchement. Distingue lancer un sort et mettre une carte en jeu.
+  Si un sort à X est lancé sans payer son coût de mana, précise que X vaut zéro sauf si le texte le définit. Distingue ce cas du miracle avec X payé et d’une réduction de coût. Ne recommande pas un lancement gratuit sans effet utile.
+- Donne une séquence réalisable avec le pool. Si une pièce manque, précise ce qu'il faudrait drafter. Signale la principale limite du choix au lieu de garantir un résultat.
+- Pour chaque terrain, vérifie les restrictions de recherche et de production de mana. Un terrain avec des types de terrain de base n'est pas forcément un terrain de base. Ne cite une interaction que si les textes fournis la justifient.
 - Identifie la MEILLEURE carte selon le classement déterministe fourni, les synergies attestées, la courbe et les couleurs déjà engagées. Le choix principal doit appartenir au TOP 3 déterministe ; tu enrichis l'explication, tu ne remplaces pas le classement par une intuition non sourcée.${archetypeGuidance}
 - Terrains-Sorts (MDFC) : Les cartes modales sort/terrain (ex: Spikefield Hazard) sont d'une immense valeur en Cube. Elles combinent interaction précoce (ping anti-1-drop, exil) et terrain sans pénaliser la curve.
 - ALTERNATIVES VALIDES & RÈGLE DES COULEURS : Ne propose JAMAIS une carte multicolore qui exige une couleur hors des couleurs du joueur (ex: si le joueur est Blanc/Rouge sans vert, INTERDICTION de proposer une carte Verte/Rouge comme Immerwolf !). Ne propose JAMAIS de fixeur ou terrain hors des couleurs du joueur.${
@@ -107,32 +116,30 @@ Règles strictes :
 }`;
 
   const colorCounts: Record<string, number> = { W: 0, U: 0, B: 0, R: 0, G: 0 };
-  for (const c of pool) {
+  for (const c of pool.filter((card) => !card.isLand)) {
     for (const col of c.colors) {
       if (colorCounts[col] !== undefined) colorCounts[col]++;
     }
-    if (c.producesColors) {
-      for (const col of c.producesColors) {
-        if (colorCounts[col] !== undefined) colorCounts[col]++;
-      }
-    }
   }
 
-  // Active colors in player's pool (colors with at least 2 picks or highest counts)
-  const activeColors = new Set<string>();
-  for (const [col, count] of Object.entries(colorCounts)) {
-    if (count >= 2) activeColors.add(col);
-  }
-  if (activeColors.size === 0) {
-    for (const [col, count] of Object.entries(colorCounts)) {
-      if (count >= 1) activeColors.add(col);
-    }
-  }
-
-  const lands = pool
-    .filter((c) => c.isLand)
-    .map((c) => `${c.name} (${c.producesColors?.length ? c.producesColors.join("/") : "Fixer"})`);
-  const poolSummary = pool.map((c) => `${c.name} (${c.manaCost || "Land"})`).join(", ");
+  const { sources, counts } = getDraftManaSources(pool);
+  const lands = sources.map(({ land: c, available, restricted }) => {
+    const colors = restricted ? "usage restreint, hors total" : available.join("/") || "Terrain";
+    const rules = c.oracleText ? ` : ${c.oracleText.replace(/\r?\n/g, " ")}` : "";
+    return `${c.name} (${colors})${rules}`;
+  });
+  const poolSummary = pool
+    .map((c) => {
+      const rules = !c.isLand && c.oracleText ? ` : ${c.oracleText.replace(/\r?\n/g, " ")}` : "";
+      const value =
+        c.isLand || !Number.isFinite(c.cmc)
+          ? ""
+          : ", valeur de mana " +
+            String(c.cmc) +
+            ((c.manaCost || "").includes("X") ? " pour X=0" : "");
+      return `${c.name} (${c.manaCost || (c.isLand ? "Land" : "?")}${value}) [${c.typeLine ?? "?"}]${rules}`;
+    })
+    .join("\n");
 
   // Highlight key enablers / bombs for early turn projection (T1-T3)
   const poolEnablers = pool
@@ -159,16 +166,6 @@ Règles strictes :
     ]),
   );
 
-  // Wheel and late pick detection
-  const isWheel = pick >= 9;
-  const isLatePick = pick >= 7 && pick < 9;
-  const wheeledBombs = sortedPack.filter((c) => {
-    const isBomb = (c.powerScore ?? 0) >= 32 || (c.tier && ["S", "A", "A+"].includes(c.tier));
-    if (!isBomb) return false;
-    if (c.colors.length === 0) return true; // Colorless bomb
-    return c.colors.some((col) => activeColors.has(col));
-  });
-
   let wheelAlert = "";
   if (options?.wheelSignals) {
     const ws = options.wheelSignals;
@@ -189,15 +186,11 @@ Règles strictes :
 - ${initialPickDesc}Ce booster a fait le tour complet de la table (7 joueurs sont passés dessus).
 - Cartes prises par les 7 autres joueurs (${String(ws.cardsTakenByTable.length)}) : ${takenNames.slice(0, 8).join(", ")}
 - Cartes revenues dans ce booster (${String(ws.cardsWheeled.length)}) : ${wheeledNames.join(", ")}
-- Lecture des signaux de table : Couleurs ouvertes = [${openColorsStr}] | Couleurs contestées = [${contestedColorsStr}]
--> ${ws.signalSummary}`;
-  } else if (isWheel) {
-    wheelAlert = `\n🔄 INFO ROUE (Pick ${String(pick)}) : Toutes ces cartes ont fait le tour complet de la table (8 joueurs sont passés dessus).`;
-    if (wheeledBombs.length > 0) {
-      wheelAlert += `\n🔥 DINGUERIE / CARTE AYANT FAIT LE TOUR : ${wheeledBombs.map((c) => c.name).join(", ")} est encore dans ce pack ! Signal massif que tes couleurs sont grandes ouvertes. Relie ce signal à une séquence plausible dans ${criticalWindow}.`;
-    }
-  } else if (isLatePick && wheeledBombs.length > 0) {
-    wheelAlert = `\n🔥 SIGNAL DE TABLE (Pick ${String(pick)}) : ${wheeledBombs.map((c) => c.name).join(", ")} arrive anormalement tard dans le booster ! Signal très fort que tes couleurs sont ouvertes.`;
+- Hypothèses à vérifier sur plusieurs boosters : Couleurs ouvertes = [${openColorsStr}] | Couleurs contestées = [${contestedColorsStr}]
+Décris uniquement ce qui est revenu. Une carte tardive ne suffit pas pour conclure qu'une couleur est libre ou contestée.`;
+  } else if (pick >= 7) {
+    wheelAlert =
+      "\nCarte tardive, retour non confirmé. Cherche un second indice avant de proposer un pivot.\n";
   }
 
   let midDraftReviewSection = "";
@@ -230,22 +223,38 @@ ${pr.priorities.map((p) => `  * ${p}`).join("\n")}
 
       // Only include full Oracle text for top 3 cards to keep prompt compact and fast
       const abilities =
-        idx < 3 && c.oracleText ? ` : ${c.oracleText.replace(/\r?\n/g, " ").slice(0, 100)}` : "";
+        (evidence ? evidence.rank <= 3 : idx < 3) && c.oracleText
+          ? ` : ${c.oracleText.replace(/\r?\n/g, " ")}`
+          : "";
       return `- ${c.name} (${c.manaCost || "Terrain"}, CMC: ${String(c.cmc)}) [${c.typeLine?.length ? c.typeLine : c.isLand ? "Terrain" : "Sort"}]${tag}${abilities}${analysis}`;
     })
     .join("\n");
 
   const user = `Pack ${String(pack)}, Pick ${String(pick)}.
 Deck actuel (${String(pool.length)} cartes) : ${poolSummary || "Aucune (P1P1)"}
-Couleurs engagées (sorts et terrains fixeurs) : W:${String(colorCounts.W)}, U:${String(colorCounts.U)}, B:${String(colorCounts.B)}, R:${String(colorCounts.R)}, G:${String(colorCounts.G)}
+${
+  pool.some((c) => c.name === "Up the Beanstalk")
+    ? "Up the Beanstalk vaut 2 et fait piocher à son arrivée. Sa seconde capacité exige de lancer un sort de valeur de mana 5 ou plus. Exemples déjà pris hors sorts à X : " +
+      (spells
+        .filter((c) => c.cmc >= 5 && !/X|\/\//.test(c.manaCost || ""))
+        .map((c) => c.name)
+        .join(", ") || "aucun") +
+      "."
+    : ""
+}
+Sorts par couleur (pas des sources de mana) : W:${String(colorCounts.W)}, U:${String(colorCounts.U)}, B:${String(colorCounts.B)}, R:${String(colorCounts.R)}, G:${String(colorCounts.G)}
+Terrains disponibles par couleur (accès potentiel avant le pick, bases à ajouter pour les fetchs, hors mana à usage restreint) : W:${String(counts.W)}, U:${String(counts.U)}, B:${String(counts.B)}, R:${String(counts.R)}, G:${String(counts.G)}
+Ces chiffres ne garantissent pas un lancement à temps. Ne les additionne pas. Vérifie les conditions et le moment exact de chaque capacité avant de citer une synergie. Une créature exilée ne meurt pas. Un jeton et sa source sont deux objets distincts.
 Courbe actuelle : ${String(oneDrops)} drops 1, ${String(twoDrops)} drops 2, ${String(threeDrops)} drops 3, ${String(fourPlusDrops)} CMC 4+
 ${poolEnablers.length > 0 ? `Cartes clés / accélérations dans le deck : ${poolEnablers.join(", ")}\n` : ""}${lands.length > 0 ? `Terrains/Fixeurs en pool : ${lands.join(", ")}\n` : ""}${wheelAlert}${midDraftReviewSection}${
     tribalCtx.isTribalCube && tribalCtx.isTribalEngaged ? `\n${tribalCtx.promptGuideline}\n` : ""
   }
+${options?.remainingCards && options.remainingCards > packCards.length ? `Booster réel de ${String(options.remainingCards)} cartes avant filtrage. Seules les options compatibles sont affichées. Le choix reste libre.` : ""}
 Booster proposé (${String(packCards.length)} cartes) :
 ${packCardsDetails}
+${options?.interactions ? "INTERACTIONS VALIDÉES " + JSON.stringify(options.interactions) : ""}
 
-Donne ta recommandation principale parmi le top 3 déterministe, avec une projection concrète dans ${criticalWindow}, puis les choix secondaires valides.`;
+Donne ta recommandation principale parmi le top 3 déterministe, puis les choix secondaires valides. Une ou deux phrases par carte. Privilégie une interaction vérifiable dans ${criticalWindow}. Même avec un seul candidat éligible, ne dis pas que le choix est imposé si plusieurs cartes restent. Pour un fetch, nomme séparément le fetch et le terrain cherché quand tu précises lequel arrive engagé.`;
 
   return { system, user };
 }
