@@ -2,7 +2,7 @@ import { initAdminView } from "./admin.js";
 import { elements, hydrateCardFromFrenchCache, state } from "./app-state.js";
 import { hideCardPopover, renderMatrix } from "./card-explorer.js";
 import { writeCardLanguage } from "./card-language.js";
-import { closeModal, updateModalCardText, updateModalComparisonCardNames } from "./card-modal.js";
+import { closeModal, openCardModal, updateModalCardText, updateModalComparisonCardNames } from "./card-modal.js";
 import { CUBE_CONFIGS } from "./cube-config.js";
 import { renderCubesPage, selectCube } from "./cubes-view.js";
 import { initDeckLabView } from "./deck-lab.js";
@@ -11,7 +11,7 @@ import { deactivateMultiplayerDraftView, initMultiplayerDraftView } from "./mult
 import { loadAndRenderLeaderboard, openDeckReviewModal } from "./records-view.js";
 import { SoloDraftController, openDeckShowcaseModal } from "./solo-draft.js";
 import { initTournamentManagementView } from "./tournaments.js";
-import {refreshWorkshop} from "./cube-workshop.js";
+import {refreshWorkshop, workshop} from "./cube-workshop.js";
 import { queuePrintCard } from "./proxy-transfer.js";
 import { initProxyStudioView, openProxyPickerForCard } from "./proxy-studio.js";
 
@@ -78,6 +78,11 @@ function initSoloDraft() {
     {
       onNavigateToRecords: () => navigateTo("records"),
       getCardLanguage: () => state.cardLanguage,
+      getCubeKey: () => state.activeCubeKey,
+      getPractice: () => {
+        const check=document.getElementById("solo-use-workshop");
+        return check.checked ? {workshopBase:check.dataset.base,workshopRevision:Number(check.dataset.revision)} : {};
+      },
     },
   );
 }
@@ -364,6 +369,8 @@ export function navigateTo(viewName, cubeKey = null) {
 
   if (viewName === "cubes") {
     renderCubesPage();
+  } else if (viewName === "draft") {
+    showSoloCube(state.activeCubeKey);
   } else if (viewName === "cards") {
     renderMatrix();
     void refreshWorkshop(state.activeCubeKey).then(()=>renderMatrix());
@@ -384,7 +391,51 @@ export function navigateTo(viewName, cubeKey = null) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function showSoloCube(cube) {
+  const select = document.getElementById("solo-cube");
+  select.value = cube;
+  document.querySelector(".cube-badge-name").textContent = CUBE_CONFIGS[cube].name;
+  const message = document.getElementById("solo-version");
+  const check=document.getElementById("solo-use-workshop");
+  const start=document.getElementById("start-solo-draft-btn");
+  check.checked=false;
+  document.getElementById("solo-practice").hidden=true;
+  const blocked=state.cubesMeta[cube]?.coachReadiness?.status==="blocked";
+  start.disabled=blocked;
+  if(blocked){
+    message.textContent="Draft solo indisponible pour ce cube · "+(state.cubesMeta[cube].coachReadiness.reason||"profil en préparation");
+    return;
+  }
+  message.textContent = "Version publiée";
+  void refreshWorkshop(cube).then(() => {
+    if (cube !== state.activeCubeKey) return;
+    const list = workshop(cube);
+    if (!list?.revision) return;
+    const missing=list.cards.filter(c=>!c.setCode||!c.scryfallId||!c.collectorNumber);
+    const reason=list.cards.length<360?"360 cartes minimum":missing.length?"édition à préciser pour "+missing[0].name:!list.analysis?"analyse indisponible":list.analysis.unknown.length?"hors catalogue · "+list.analysis.unknown.slice(0,3).join(", "):"";
+    if(reason){
+      message.textContent="Version publiée · entraînement sur la liste physique indisponible ("+reason+").";
+      return;
+    }
+    document.getElementById("solo-practice").hidden=false;
+    check.dataset.base=list.base;
+    check.dataset.revision=list.revision;
+    check.onchange=()=>{
+      message.textContent=check.checked?"Liste physique v"+list.revision+" · "+list.cards.length+" exemplaires · profils publiés · hors Mur des records":"Version publiée · les modifications de la liste physique v"+list.revision+" ne sont pas incluses.";
+    };
+    check.onchange();
+  });
+}
+
 function initRouter() {
+  const solo = document.getElementById("solo-cube");
+  for (const [key, config] of Object.entries(CUBE_CONFIGS)) solo.add(new Option(config.name,key));
+  solo.onchange = () => {
+    elements.cubeSelect.value = state.activeCubeKey = state.detailCubeKey = solo.value;
+    showSoloCube(solo.value);
+  };
+  document.getElementById("cards-draft").onclick = () => navigateTo("draft",state.activeCubeKey);
+  document.getElementById("solo-cards").onclick = () => navigateTo("cards",state.activeCubeKey);
   window.addEventListener("draftmaster-print-card", (event) => {
     queuePrintCard(event.detail);
     navigateTo("proxies");
@@ -634,6 +685,12 @@ function setupEventListeners() {
     });
   });
 
+  // The detail panel replaces its button whenever the selected cube changes.
+  elements.cubeDetailPanel?.addEventListener("click", (event) => {
+    const button = event.target.closest("#btn-open-cube-matrix");
+    if (button) navigateTo("cards", button.dataset.cubeTarget);
+  });
+
   // Comparison table tab clicks & mobile card deep-dive triggers
   document.querySelectorAll(".btn-select-cube-tab").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -673,6 +730,8 @@ function setupEventListeners() {
   elements.cubeSelect.addEventListener("change", (e) => {
     state.activeCubeKey = e.target.value;
     state.detailCubeKey = e.target.value;
+    state.maybeboardSectionFilter = "ALL";
+    state.selectedTribe = "ALL";
     renderMatrix();
     void refreshWorkshop(state.activeCubeKey).then(()=>renderMatrix());
   });
@@ -683,16 +742,17 @@ function setupEventListeners() {
     renderMatrix();
   });
 
-  elements.cmcChipsGroup.addEventListener("click", (e) => {
-    const btn = e.target.closest(".cmc-chip");
-    if (!btn) return;
-    elements.cmcChipsGroup
-      .querySelectorAll(".cmc-chip")
-      .forEach((c) => c.classList.remove("active"));
-    btn.classList.add("active");
-    state.selectedCmc = btn.dataset.cmc;
-    renderMatrix();
-  });
+  function bindChoices(group, field, selected) {
+    group.addEventListener("click", (event) => {
+      const value = event.target.closest("button")?.dataset[field];
+      if (!value) return;
+      if (value === "ALL") selected.clear();
+      else if (!selected.delete(value)) selected.add(value);
+      renderMatrix();
+    });
+  }
+  bindChoices(elements.cmcChipsGroup, "cmc", state.selectedCosts);
+  bindChoices(document.getElementById("rarity-chips"), "rarity", state.selectedRarities);
 
   elements.cardSearchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value.toLowerCase().trim();
@@ -732,6 +792,25 @@ function setupEventListeners() {
     elements.btnViewMaybeboard.classList.add("active");
     elements.btnViewCubeCards?.classList.remove("active");
     renderMatrix();
+  });
+
+  elements.modalSynergiesGrid.addEventListener("click", (event) => {
+    const partner = event.target.closest(".synergy-card")?.dataset.partnerName;
+    if (!partner) return;
+    closeModal();
+    elements.cardSearchInput.value = partner;
+    state.searchQuery = partner.toLowerCase();
+    renderMatrix();
+  });
+
+  elements.modalCrossCubeCards.addEventListener("click", (event) => {
+    const cubeKey = event.target.closest(".cross-cube-card")?.dataset.cubeTarget;
+    const card = state.selectedCard;
+    if (!cubeKey || !card) return;
+    elements.cubeSelect.value = cubeKey;
+    state.activeCubeKey = cubeKey;
+    renderMatrix();
+    openCardModal(card);
   });
 
   // Modal close handlers

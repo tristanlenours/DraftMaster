@@ -11,6 +11,7 @@
     <meta name="theme-color" content="#0e1115" />
     <title>LMCDEU — Les Magiciens : Cube Digital Extended Universe</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./cards-workshop.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -920,12 +921,56 @@
          VIEW 3: CARDS & RANKING MATRIX
          ========================================================================== -->
     <section class="app-view view-cards" id="view-cards" hidden style="display: none">
+      <div class="cards-tools">
+        <div class="cards-switch" role="group" aria-label="Affichage des cartes">
+          <button id="cards-list" aria-pressed="true">Liste</button>
+          <button id="cards-ranking" aria-pressed="false">Classement</button>
+        </div>
+        <button id="cards-add" class="cards-primary" hidden>＋ Ajouter<span> une carte</span></button>
+        <button id="cards-select" aria-pressed="false" title="Sélectionner des tirages à imprimer">Sélection</button>
+        <div class="cards-switch" id="cards-csv" role="group" aria-label="CubeCobra">
+          <button id="cards-import" title="Importer le CSV CubeCobra" aria-label="Importer CSV" hidden>Importer<span> CSV</span></button>
+          <button id="cards-export" title="Exporter le cube complet vers CubeCobra" aria-label="Exporter CSV" disabled>Exporter<span> CSV</span></button>
+        </div>
+        <div id="cards-selection" hidden>
+          <button id="cards-print">Imprimer la sélection</button>
+          <button id="cards-clear" aria-label="Effacer la sélection">×</button>
+        </div>
+        <button id="cards-draft">Draft<span> solo</span> →</button>
+        <button id="cards-filters" aria-expanded="false">Filtres</button>
+        <span id="cards-status" role="status"></span>
+      </div>
+      <dialog id="edition-dialog" class="cards-dialog" aria-labelledby="edition-title">
+        <button class="cards-close" aria-label="Fermer">×</button>
+        <h2 id="edition-title">Ajouter une carte</h2>
+        <p id="edition-cube"></p>
+        <label id="edition-private" hidden>
+          <input type="checkbox" id="edition-local" /> Garder dans ce navigateur uniquement
+        </label>
+        <form id="edition-form">
+          <input type="search" id="edition-name" aria-label="Nom de carte" placeholder="Nom anglais ou français" required minlength="2" maxlength="160" autocomplete="off">
+          <button class="cards-primary">Rechercher</button>
+        </form>
+        <div id="edition-names"></div>
+        <div id="edition-current"></div>
+        <p role="status" id="edition-message"></p>
+        <div id="edition-choices"></div>
+      </dialog>
+      <dialog id="import-dialog" class="cards-dialog" aria-labelledby="import-title">
+        <button class="cards-close" aria-label="Fermer">×</button>
+        <h2 id="import-title">Importer depuis CubeCobra</h2>
+        <p id="import-cube"></p>
+        <p>Choisissez le CSV de CubeCobra. Seule la liste principale sera remplacée. Les échanges précédents resteront dans l’historique, sans possibilité d’annulation.</p>
+        <input type="file" id="cards-file" accept=".csv,text/csv" aria-label="CSV CubeCobra">
+        <p role="status" id="import-message"></p>
+        <button id="import-confirm" class="cards-primary" disabled>Remplacer la liste partagée</button>
+      </dialog>
       <!-- Main Limited Grades Matrix Controls Bar -->
-      <nav class="controls-bar" aria-label="Filtres du tableau de classement">
+      <nav class="controls-bar" aria-label="Filtres des cartes">
         <div class="controls-bar-inner">
           <!-- Set Filter Dropdown -->
           <div class="control-group">
-            <span class="control-group-label">Set</span>
+            <span class="control-group-label">Cube</span>
             <div class="select-wrapper">
               <select id="cube-select" aria-label="Sélectionner le Cube de la communauté">
                 <option value="titou_tribal" selected>👑 Titou — Tribal & Chromatique</option>
@@ -942,28 +987,29 @@
             <span class="control-group-label">Type</span>
             <div class="select-wrapper">
               <select id="type-select" aria-label="Filtrer par type de carte">
-                <option value="ALL">All types</option>
-                <option value="Creature">Creature</option>
-                <option value="Instant">Instant</option>
-                <option value="Sorcery">Sorcery</option>
-                <option value="Artifact">Artifact</option>
-                <option value="Enchantment">Enchantment</option>
+                <option value="ALL">Tous les types</option>
+                <option value="Creature">Créature</option>
+                <option value="Instant">Éphémère</option>
+                <option value="Sorcery">Rituel</option>
+                <option value="Artifact">Artefact</option>
+                <option value="Enchantment">Enchantement</option>
                 <option value="Planeswalker">Planeswalker</option>
-                <option value="Land">Land</option>
+                <option value="Battle">Bataille</option>
+                <option value="Land">Terrain</option>
               </select>
             </div>
           </div>
 
           <!-- Mana Value (CMC) Filter Chips -->
           <div class="control-group">
-            <span class="control-group-label">Mana Value</span>
+            <span class="control-group-label">Valeur de mana</span>
             <div
               class="cmc-chips-group"
               id="cmc-chips-group"
               role="group"
               aria-label="Filtrer par valeur de mana"
             >
-              <button class="cmc-chip active" data-cmc="ALL">All</button>
+              <button class="cmc-chip active" data-cmc="ALL">Tous</button>
               <button class="cmc-chip" data-cmc="0">0</button>
               <button class="cmc-chip" data-cmc="1">1</button>
               <button class="cmc-chip" data-cmc="2">2</button>
@@ -974,46 +1020,32 @@
             </div>
           </div>
 
+          <div class="control-group rarity-group">
+            <span class="control-group-label">Rareté</span>
+            <div class="cmc-chips-group" id="rarity-chips" role="group" aria-label="Filtrer par rareté">
+              <button class="cmc-chip" data-rarity="common" title="Commune" aria-label="Commune">C</button>
+              <button class="cmc-chip" data-rarity="uncommon" title="Peu commune" aria-label="Peu commune">U</button>
+              <button class="cmc-chip" data-rarity="rare" title="Rare" aria-label="Rare">R</button>
+              <button class="cmc-chip" data-rarity="mythic" title="Rare mythique" aria-label="Rare mythique">M</button>
+              <button class="cmc-chip" data-rarity="special" title="Spéciale" aria-label="Spéciale">S</button>
+              <button class="cmc-chip" data-rarity="unknown" title="Autre ou non renseignée" aria-label="Autre ou non renseignée">?</button>
+            </div>
+          </div>
           <!-- Search Input -->
           <div class="control-group search-group">
-            <span class="control-group-label">Search</span>
+            <span class="control-group-label">Recherche</span>
             <div class="search-input-wrapper">
               <span class="search-icon">🔍</span>
               <input
                 type="search"
                 id="card-search-input"
-                placeholder="Search card..."
+                placeholder="Rechercher une carte…"
                 aria-label="Rechercher une carte par son nom"
               />
             </div>
           </div>
 
-          <!-- Shared Across Cubes Filter -->
-          <div class="control-group shared-filter-group">
-            <span class="control-group-label">Cross-Cube</span>
-            <button
-              id="shared-filter-btn"
-              class="action-btn pill-btn"
-              title="Filtrer les cartes communes à au moins 2 cubes"
-            >
-              <span class="btn-icon">🔄</span>
-              <span class="btn-text">Communes aux Cubes</span>
-            </button>
-          </div>
-
-          <!-- Upgrade Advisor Filter -->
-          <div class="control-group upgrade-filter-group">
-            <span class="control-group-label">Conseiller</span>
-            <button
-              id="upgrade-filter-btn"
-              class="action-btn pill-btn"
-              title="Filtrer les cartes ayant une proposition de mise à niveau poste pour poste"
-            >
-              <span class="btn-icon">⚡</span>
-              <span class="btn-text">Mises à niveau</span>
-            </button>
-          </div>
-
+          <button id="cards-reset" title="Réinitialiser les filtres" aria-label="Réinitialiser les filtres">↺</button>
           <!-- Global card language selector (mirrors the persistent header switch) -->
           <div class="control-group lang-filter-group">
             <span class="control-group-label">Langue</span>
@@ -1061,25 +1093,55 @@
                 id="btn-view-cube-cards"
                 data-mode="cube"
               >
-                🎴 Cube Actuel
+                Cube
               </button>
               <button
                 type="button"
                 class="view-mode-btn"
                 id="btn-view-maybeboard"
+                title="Maybeboard IA & Tendances"
                 data-mode="maybeboard"
               >
-                💡 Maybeboard IA & Tendances
+                Maybeboard<span> IA & Tendances</span>
               </button>
             </div>
           </div>
+          <!-- Shared Across Cubes Filter -->
+          <div class="control-group shared-filter-group">
+            <span class="control-group-label">Comparaison</span>
+            <button
+              id="shared-filter-btn"
+              class="action-btn pill-btn"
+              title="Filtrer les cartes communes à au moins 2 cubes"
+            >
+              <span class="btn-text">Communes aux cubes</span>
+            </button>
+          </div>
+
+          <!-- Upgrade Advisor Filter -->
+          <div class="control-group upgrade-filter-group">
+            <span class="control-group-label">Conseiller</span>
+            <button
+              id="upgrade-filter-btn"
+              class="action-btn pill-btn"
+              title="Filtrer les cartes ayant une proposition de mise à niveau poste pour poste"
+            >
+              <span class="btn-icon">⚡</span>
+              <span class="btn-text">Mises à niveau</span>
+            </button>
+          </div>
+
           <span class="matrix-tip"
             >💡 Survolez pour afficher la carte, cliquez pour l'analyse fine et ses synergies.</span
           >
         </div>
       </div>
 
+      <!-- Tribal Maybeboard Bar (shown only on tribal cubes in Maybeboard mode) -->
+      <div id="tribal-maybeboard-bar" class="tribal-maybeboard-bar" hidden></div>
+
       <!-- The Limited Grades Tier Matrix Table (Desktop & Tablet) -->
+      <section id="mana-board" aria-label="Liste par couleur" hidden></section>
       <main class="matrix-container" id="matrix-container">
         <div class="matrix-table-wrapper">
           <table class="tier-matrix" id="tier-matrix">
@@ -1972,9 +2034,11 @@
 
           <div class="lobby-cube-info-banner">
             <span class="cube-badge-tag">🎲 CUBE SÉLECTIONNÉ</span>
-            <span class="cube-badge-name"
-              >Titou's Tribal & Chromatic Cube (545 cartes uniques)</span
-            >
+            <label for="solo-cube" class="cube-badge-name">Cube</label>
+            <select id="solo-cube" class="proxy-select" aria-label="Cube du Draft solo"></select>
+            <label id="solo-practice" hidden><input type="checkbox" id="solo-use-workshop"> Tester la liste physique en entraînement</label>
+            <span id="solo-version" role="status"></span>
+            <button type="button" class="proxy-mini-btn" id="solo-cards">Voir les cartes</button>
             <span class="cube-badge-meta">45 picks • 3 packs de 15 cartes • 8 sièges</span>
           </div>
 

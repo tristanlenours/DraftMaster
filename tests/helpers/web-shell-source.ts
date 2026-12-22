@@ -8,6 +8,7 @@ export const WEB_SHELL_MODULES = [
   "cube-config.js",
   "cubes-view.js",
   "card-explorer.js",
+  "card-ranking.js",
   "card-modal.js",
   "records-view.js",
 ] as const;

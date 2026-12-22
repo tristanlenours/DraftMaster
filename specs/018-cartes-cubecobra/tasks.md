@@ -1,0 +1,11 @@
+# Travaux
+- [x] 1–2. Exercices sur exemplaires, historique, révisions et interface Cartes.
+- [x] 3. CSV, résolution des éditions et refus atomiques.
+- [x] 4. Commande de cache, panier et planches.
+- [x] 5. Parcours vers le Draft solo et vérification de la sélection du cube.
+- [x] 6–7. Entraînement sur la révision partagée, reprise, garde-fous et lisibilité des commandes.
+- [x] 8. Liste par couleur, filtres combinés, modification des tirages et retrait sur les deux listes. Vérifier la séparation des cartes personnelles et partagées.
+- [x] Parcours navigateur et contrôles du dépôt consignés dans qa-evidence.md.
+- [x] Audit Standards et Spec de la liste compacte et de la maybeboard, corrections et tests de régression consignés dans [audit.md](audit.md).
+- [ ] Valider le réimport sur CubeCobra, le stockage et le tirage papier en conditions réelles.
+- [ ] Revue humaine et livraison.

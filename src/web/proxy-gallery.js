@@ -321,7 +321,7 @@ export function createGallery({
     }
     items =
       expanded || term.length >= 2
-        ? filtered.filter((c) => !c.isToken && !state.projectEntries.has(c.oracleId))
+          ? filtered.filter((c) => !c.printKey && !c.isToken && !state.projectEntries.has(c.oracleId))
         : [];
     if (term && items.length > 1) {
       const exact = items.findIndex(
