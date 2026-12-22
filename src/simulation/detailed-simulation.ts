@@ -65,6 +65,11 @@ import type {
 import { createSessionIdentityGenerator } from "../random/session-identity.ts";
 
 export interface EnrichedCard {
+  readonly workshopPrint?: string;
+  readonly setCode?: string;
+  readonly collectorNumber?: string;
+  readonly lang?: string;
+  readonly doubleFaced?: boolean;
   readonly instanceId: string;
   readonly oracleId: string;
   readonly name: string;

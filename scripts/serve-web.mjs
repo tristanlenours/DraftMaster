@@ -550,7 +550,14 @@ export function createRequestHandler(options = {}) {
       : isTestEnv
         ? undefined
         : multiplayerLlm;
+  const workshop = createWorkshopStore(
+    rootDir,
+    resolve(
+      options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"),
+    ),
+  );
   const soloDraftHandler = createSoloDraftHttpHandler({
+    workshop,
     store:
       options.soloDraftStore ??
       createFileSoloDraftStore(options.soloSessionsDirectory ?? draftSessionsDir),
@@ -705,7 +712,7 @@ export function createRequestHandler(options = {}) {
       options.proxyScansImageCacheDir ?? resolve(rootDir, "data", "cards", "images", "proxy-cache"),
     fontsDir: options.proxyScansFontsDir ?? resolve(rootDir, "data", "fonts"),
     fetchImpl: options.proxyScansFetch,
-    workshop: createWorkshopStore(rootDir, resolve(options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"))),
+    workshop,
     allowChanges: authRequired,
     translationKey:
       authRequired && process.env.PROXY_TRANSLATION_ENABLED !== "0"

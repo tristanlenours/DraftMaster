@@ -52,20 +52,37 @@
         "attribution"
       ],
       "properties": {
-        "provider": { "const": "CubeCobra" },
+        "provider": { "enum": ["CubeCobra", "DraftMaster"] },
         "cubeId": { "type": "string", "minLength": 1 },
         "shortId": { "type": "string", "minLength": 1 },
         "cubeName": { "type": "string", "minLength": 1 },
         "owner": { "type": "string", "minLength": 1 },
         "board": { "const": "mainboard" },
-        "url": { "type": "string", "format": "uri", "pattern": "^https://cubecobra\\.com/" },
+        "url": { "type": "string", "format": "uri" },
         "cubeRevision": { "type": "integer", "minimum": 1 },
         "cubeUpdatedAt": { "type": "string", "format": "date-time" },
         "retrievedAt": { "type": "string", "format": "date-time" },
         "importerVersion": { "type": "string", "minLength": 1 },
         "rawSha256": { "$ref": "#/$defs/sha256" },
         "attribution": { "type": "string", "minLength": 1 }
-      }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "provider": { "const": "CubeCobra" },
+            "url": { "pattern": "^https://cubecobra\\.com/", "type": "string" }
+          }
+        },
+        {
+          "properties": {
+            "provider": { "const": "DraftMaster" },
+            "url": {
+              "pattern": "^urn:draftmaster:workshop:[a-z0-9_]+:[a-f0-9]{64}$",
+              "type": "string"
+            }
+          }
+        }
+      ]
     },
     "cardInstance": {
       "type": "object",
@@ -90,6 +107,8 @@
         "name": { "type": "string", "minLength": 1 },
         "setCode": { "type": "string", "pattern": "^[a-z0-9]+$" },
         "collectorNumber": { "type": "string", "minLength": 1 },
+        "lang": { "type": "string" },
+        "doubleFaced": { "type": "boolean" },
         "finish": { "type": "string", "minLength": 1 }
       }
     },
