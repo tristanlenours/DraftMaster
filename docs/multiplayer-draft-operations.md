@@ -36,13 +36,13 @@ La presence reseau n'est actuellement pas detectee. Les joueurs se coordonnent s
 
 Sauvegarder le fichier durable avant toute maintenance. Ne pas modifier manuellement sa revision ni son journal.
 
-## Coach final Gemini/DeepSeek
+## Coach final DeepSeek, Gemini en secours
 
-Le profil `final-deck-coach@1` envoie uniquement le Snapshot et les metadonnees des 45 cartes du joueur. Pseudo, token, identite de Session et cartes adverses sont exclus. Le routeur essaie Gemini, puis DeepSeek via OpenRouter ; les cles reconnues sont `GEMINI_API_KEY`, `OPENROUTER_PREMIUM_API_KEY` et `OPENROUTER_API_KEY`.
+Le profil `final-deck-coach@2` envoie uniquement le Snapshot et les metadonnees des 45 cartes du joueur. Pseudo, token, identite de Session et cartes adverses sont exclus. Le routeur essaie DeepSeek via OpenRouter, puis Gemini ; les cles reconnues sont `OPENROUTER_PREMIUM_API_KEY` (prioritaire), `OPENROUTER_API_KEY` et `GEMINI_API_KEY*`. Le modele OpenRouter se change avec `AI_MODEL` ; `OPENROUTER_MODEL` n'est plus lu.
 
-Les delais du profil final sont de 8 secondes pour Gemini et 12 secondes pour DeepSeek, avec 2 400 tokens maximum. Sans cle, sur timeout ou sur JSON invalide, le recommandateur local deterministe prend le relais.
+Les delais du profil final sont de 8 secondes par fournisseur, avec 2 400 tokens maximum. Sans cle, sur timeout ou sur JSON invalide, le recommandateur local deterministe prend le relais.
 
-Toute proposition externe est revalidee localement : 40 cartes exactes, IDs et multiplicites du pool, basiques non negatifs, raisons coherentes et evaluation cinq axes. Le modele ne decide ni de la legalite ni du Score final.
+Le modele choisit les cartes, le moteur local complete a 40 (sorts restants des couleurs du deck, puis terrains de base). Toute proposition externe est revalidee localement : 40 cartes exactes, IDs et multiplicites du pool, basiques non negatifs, raisons coherentes et evaluation cinq axes. Le modele ne decide ni de la legalite ni du Score final.
 
 Dans le Solo, le clic d'assistance est annonce et retire irreversiblement l'Homologation avant l'appel externe. Le Multi n'est jamais homologue. Les politiques de picks et de bots n'utilisent pas ce profil.
 

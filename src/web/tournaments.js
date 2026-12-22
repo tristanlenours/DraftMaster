@@ -329,7 +329,7 @@ async function triggerDeckPhotoRecognition(file, row, photoBtn, fileInput) {
   const prevText = photoBtn.textContent;
   photoBtn.disabled = true;
   photoBtn.textContent = "⏳ Analyse IA…";
-  showFeedback("Analyse du deck en cours avec Gemini (15 à 30s)…", "info");
+  showFeedback("Analyse du deck en cours avec l’IA (15 à 30s)…", "info");
 
   try {
     const dataUrl = await optimizeImageForUpload(file);
@@ -1005,7 +1005,7 @@ function createPlayerRow(participant = null) {
   photoBtn.type = "button";
   photoBtn.className = "tournament-deck-photo-btn";
   photoBtn.textContent = "📷 Photo";
-  photoBtn.title = "Scanner une photo du deck avec reconnaissance Gemini";
+  photoBtn.title = "Scanner une photo du deck avec reconnaissance par IA";
   photoBtn.setAttribute("aria-label", "Scanner la photo du deck avec l'IA");
   photoBtn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -1275,7 +1275,7 @@ function renderKeyCardEditors(tournament) {
     photoBtn.type = "button";
     photoBtn.className = "tournament-secondary-button tournament-panel-photo-btn";
     photoBtn.textContent = "📷 Scanner photo";
-    photoBtn.title = "Scanner une photo du deck avec reconnaissance Gemini";
+    photoBtn.title = "Scanner une photo du deck avec reconnaissance par IA";
     photoBtn.hidden = tournament.status === "completed";
     photoBtn.addEventListener("click", () => photoInput.click());
 

@@ -17,8 +17,8 @@ async function runLiveCoachSmokeTest(): Promise<void> {
   const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_PREMIUM_API_KEY);
 
   console.log(`🔑 Clés détectées :`);
-  console.log(`   - OpenRouter (DeepSeek V3) : ${hasOpenRouter ? "✅ Configuré" : "❌ Non configuré"}`);
-  console.log(`   - Gemini Flash (Free Tier) : ${geminiCount > 0 ? `✅ ${String(geminiCount)} clé(s) configurée(s)` : "❌ Aucune clé"}`);
+  console.log(`   - OpenRouter (DeepSeek V4.1 Flash) : ${hasOpenRouter ? "✅ Configuré" : "❌ Non configuré"}`);
+  console.log(`   - Gemini (secours) : ${geminiCount > 0 ? `✅ ${String(geminiCount)} clé(s) configurée(s)` : "❌ Aucune clé"}`);
 
   if (!hasKeys) {
     console.warn("\n⚠️ Aucune clé API configurée. Ce test nécessite une clé OpenRouter ou Gemini dans .env ou .env.local.");

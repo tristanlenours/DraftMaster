@@ -1237,7 +1237,7 @@ export class SoloDraftController {
     if (
       !silent &&
       !window.confirm(
-        "Le Coach peut consulter Gemini ou DeepSeek. Continuer retirera irréversiblement l'homologation de ce draft avant l'analyse.",
+        "Le Coach peut consulter DeepSeek, ou Gemini en secours. Continuer retirera irréversiblement l'homologation de ce draft avant l'analyse.",
       )
     ) {
       return;

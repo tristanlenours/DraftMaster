@@ -1,6 +1,6 @@
 # Interface Contract: FinalDeckCoach
 
-## Mission versionnee `final-deck-coach@1`
+## Mission versionnee `final-deck-coach@2`
 
 Le Coach recoit un pool complet et doit proposer le meilleur deck jouable de 40 cartes, sans regle fixe 23/17.
 
@@ -12,7 +12,7 @@ Il doit :
 4. compter terrains non basiques, MDFC, fixeurs, cailloux et accelerateurs selon leur fonctionnement reel ;
 5. viser normalement 16 a 18 terrains totaux et justifier tout ecart ;
 6. expliquer au moins deux inclusions et deux exclusions structurantes lorsque le pool le permet ;
-7. referencer uniquement des `cardInstanceId` recus et des terrains basiques autorises ;
+7. referencer uniquement des `cardInstanceId` recus (identifiants courts `c1`, `c2`… retraduits localement) et des terrains basiques autorises ;
 8. produire du JSON conforme, sans Markdown libre.
 
 ## Input minimal
@@ -34,7 +34,7 @@ Interdits : pseudo, Acces de reprise, identite de session publique, cartes ou ch
 
 ## Validation locale obligatoire
 
-- total exact de 40 ;
+- total exact de 40, complete localement quand le modele a bien choisi mais mal compte ; plus de 26 sorts ou moins de 22 apres complement : repli ;
 - aucune carte draftee absente et aucune multiplicite superieure au pool ;
 - comptes basiques entiers et non negatifs ;
 - terrains totaux calcules depuis types de cartes + basiques ;

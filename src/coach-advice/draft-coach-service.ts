@@ -262,7 +262,7 @@ export function buildMidDraftReview(
  *
  * Combines:
  * 1. The deterministic MTG mathematical dynamic score engine (`evaluatePack`).
- * 2. The Pro Tour AI persona prompt (Gemini Flash / DeepSeek) via `LlmRouter`.
+ * 2. The Pro Tour AI persona prompt (DeepSeek, Gemini as backup) via `LlmRouter`.
  * 3. Graceful fallback to `evaluatePack` rankings and tactical explanations when offline or in tests.
  */
 export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise<DraftCoachAdvice> {
@@ -468,7 +468,6 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
         }>(system, user, {
           profile: "draft-pick@1",
           maxTokens: 1024,
-          preferBaseTier: true,
           timeoutMs: coachTimeoutMs,
         }),
         llmTimeoutPromise,

@@ -34,6 +34,7 @@ import { createDeckLabHttpHandler } from "../src/deck-lab/http-handler.ts";
 import { createPlayableCubes } from "../src/cube-workshop/playable-cube.ts";
 import { createWorkshopStore } from "../src/cube-workshop/store.ts";
 import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts";
+import { readTranslationProviders } from "../src/proxy-scans/translate.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
 import { LlmRouter } from "../src/companion/llm-router.ts";
 import { createMultiplayerDraftCoordinator } from "../src/multiplayer-draft/index.ts";
@@ -731,9 +732,9 @@ export function createRequestHandler(options = {}) {
     fetchImpl: options.proxyScansFetch,
     workshop,
     allowChanges: authRequired,
-    translationKey:
+    translation:
       authRequired && process.env.PROXY_TRANSLATION_ENABLED !== "0"
-        ? (options.proxyTranslationKey ?? process.env.GEMINI_API_KEY)
+        ? (options.proxyTranslation ?? readTranslationProviders())
         : undefined,
     upscaleKey:
       authRequired && process.env.PROXY_GEMINI_ENABLED === "1"

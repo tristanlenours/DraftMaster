@@ -3,6 +3,7 @@ import type { MultiplayerDraftCoordinator } from "../src/multiplayer-draft/index
 import type { FinalDeckCoach } from "../src/coach-advice/final-deck-coach.ts";
 import type { TournamentCoordinator, TournamentObservability } from "../src/tournaments/index.ts";
 import type { CoachLanguageModel } from "../src/coach-advice/coach-language-model.ts";
+import type { TranslationProviders } from "../src/proxy-scans/translate.ts";
 import type { SoloDraftStore } from "../src/solo-draft/solo-draft-store.ts";
 
 export interface CreateRequestHandlerOptions {
@@ -28,7 +29,7 @@ export interface CreateRequestHandlerOptions {
   /** Origins allowed to call the API cross-origin (defaults to CORS_ALLOWED_ORIGINS). */
   readonly corsAllowedOrigins?: string;
   readonly workshopDirectory?: string;
-  readonly proxyTranslationKey?: string;
+  readonly proxyTranslation?: TranslationProviders;
   readonly proxyScansCatalogPath?: string;
   readonly proxyScansImageCacheDir?: string;
   readonly proxyScansFetch?: typeof fetch;

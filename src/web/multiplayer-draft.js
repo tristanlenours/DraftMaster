@@ -712,7 +712,7 @@ async function recommendDeck() {
     await refreshPlayerState();
     showFeedback(
       payload.workspace.recommendation.source === "external"
-        ? "Recommandation Gemini/DeepSeek validée localement."
+        ? "Recommandation de l’IA validée localement."
         : "Recommandation locale prête : le Coach externe était indisponible ou invalide.",
     );
   } catch (error) {

@@ -72,13 +72,104 @@ describe("FinalDeckCoach", () => {
     });
 
     expect(recommendation.source).toBe("external");
-    expect(recommendation.promptVersion).toBe("final-deck-coach@1");
+    expect(recommendation.promptVersion).toBe("final-deck-coach@2");
     expect(recommendation.provider).toBe("Gemini Flash");
     expect(recommendation.maindeckCardInstanceIds).toHaveLength(24);
     expect(recommendation.sideboardCardInstanceIds).toHaveLength(21);
     expect(recommendation.totalCardCount).toBe(40);
     expect(recommendation.landCount).toBe(16);
     expect(Object.values(recommendation.evaluation.radar).every(Number.isFinite)).toBe(true);
+  });
+
+  it("montre des identifiants courts au modele et retrouve les instances du pool", async () => {
+    const proposal = validExternalProposal();
+    const pool = makePool().map((card) => ({ ...card, id: `titou_tribal:uuid:${card.id}` }));
+    const short = (id: string) =>
+      `c${String(pool.findIndex((card) => card.id.endsWith(`:${id}`)) + 1)}`;
+    const shorten = (reasons: ExternalFinalDeckProposal["includedReasons"]) =>
+      reasons.map((item) => ({ ...item, cardInstanceIds: item.cardInstanceIds.map(short) }));
+    const generateJson = vi.fn().mockResolvedValue({
+      success: true,
+      content: {
+        ...proposal,
+        maindeckCardInstanceIds: proposal.maindeckCardInstanceIds.map(short),
+        includedReasons: shorten(proposal.includedReasons),
+        excludedReasons: shorten(proposal.excludedReasons),
+      },
+      provider: "DeepSeek",
+    });
+
+    const recommendation = await createFinalDeckCoach({ generateJson }).recommend({
+      cubeKey: "titou_tribal",
+      snapshotId: "titou_tribal@test",
+      pool,
+    });
+
+    expect(generateJson.mock.calls[0]?.[1]).not.toContain("titou_tribal:uuid:");
+    expect(recommendation.source).toBe("external");
+    expect(recommendation.maindeckCardInstanceIds[0]).toBe("titou_tribal:uuid:red-0");
+    expect(recommendation.excludedReasons[0]?.cardInstanceIds).toEqual([
+      "titou_tribal:uuid:green-0",
+    ]);
+  });
+
+  async function recommendFrom(change: Partial<ExternalFinalDeckProposal>) {
+    const generateJson = vi.fn().mockResolvedValue({
+      success: true,
+      content: { ...validExternalProposal(), ...change },
+      provider: "DeepSeek",
+    });
+    return createFinalDeckCoach({ generateJson }).recommend({
+      cubeKey: "titou_tribal",
+      snapshotId: "titou_tribal@test",
+      pool: makePool(),
+    });
+  }
+  const reds = (count: number) =>
+    Array.from({ length: count }, (_, index) => `red-${String(index)}`);
+
+  it("complete localement une liste bien choisie mais mal comptee", async () => {
+    const result = await recommendFrom({
+      maindeckCardInstanceIds: reds(19),
+      excludedReasons: [{ cardInstanceIds: ["red-20"], reason: "Trop lente." }],
+    });
+
+    expect(result.source).toBe("external");
+    // Best remaining cards in the deck colours, never one the Coach set aside.
+    expect(result.maindeckCardInstanceIds).toEqual([...reds(20), "red-21", "red-22", "red-23"]);
+    expect(result.basicLands).toEqual({ Plains: 0, Island: 0, Swamp: 0, Mountain: 17, Forest: 0 });
+    expect(result.landCountRationale).toContain("17 terrains");
+  });
+
+  it("repartit les terrains de base selon les proportions du Coach", async () => {
+    const result = await recommendFrom({
+      primaryColors: ["R", "G"],
+      basicLands: { Plains: 0, Island: 0, Swamp: 0, Mountain: 9, Forest: 3 },
+    });
+
+    expect(result.source).toBe("external");
+    expect(result.basicLands).toEqual({ Plains: 0, Island: 0, Swamp: 0, Mountain: 12, Forest: 4 });
+  });
+
+  it("remplace une explication qui annonce un autre nombre de terrains", async () => {
+    const wrong = await recommendFrom({ landCountRationale: "24 terrains au total." });
+    expect(wrong.landCount).toBe(16);
+    expect(wrong.landCountRationale).toBe("Le Coach retient 16 terrains pour cette courbe.");
+    const right = await recommendFrom({ landCountRationale: "16 terrains, courbe basse." });
+    expect(right.landCountRationale).toBe("16 terrains, courbe basse.");
+  });
+
+  it("refuse une liste qui recopie le pool au lieu de choisir", async () => {
+    const result = await recommendFrom({
+      maindeckCardInstanceIds: makePool()
+        .slice(0, 40)
+        .map((card) => card.id),
+      basicLands: { Plains: 0, Island: 0, Swamp: 0, Mountain: 0, Forest: 0 },
+      excludedReasons: [],
+    });
+
+    expect(result.source).toBe("fallback");
+    expect(result.fallbackReason).toBe("INVALID_EXTERNAL_RECOMMENDATION");
   });
 
   it("rejette une carte fabriquee et rend le meme repli local legal", async () => {

@@ -20,6 +20,8 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     delete process.env.OPENROUTER_API_KEY;
     delete process.env.OPENROUTER_PREMIUM_API_KEY;
     delete process.env.JEV_API_KEY;
+    delete process.env.AI_MODEL;
+    delete process.env.OPENROUTER_MODEL;
   });
 
   afterEach(() => {
@@ -119,7 +121,6 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
   it("always prioritizes the primary Gemini key across consecutive coaching calls instead of round-robin", async () => {
     process.env.GEMINI_API_KEY = "premium-key-1";
     process.env.GEMINI_API_KEYS = "premium-key-1, free-key-2, free-key-3";
-    process.env.OPENROUTER_API_KEY = "openrouter-fallback";
 
     const sentRequests: { hostname: string; apiKey: string | undefined }[] = [];
     vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
@@ -176,10 +177,9 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     ]);
   });
 
-  it("falls back to secondary Gemini keys on 429 and to OpenRouter if all Gemini keys fail", async () => {
+  it("falls back to secondary Gemini keys on 429", async () => {
     process.env.GEMINI_API_KEY = "premium-key-1";
     process.env.GEMINI_API_KEYS = "premium-key-1, free-key-2";
-    process.env.OPENROUTER_API_KEY = "openrouter-fallback";
 
     const sentRequests: { hostname: string; apiKey: string | undefined }[] = [];
     vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
@@ -217,9 +217,7 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     });
 
     const router = new LlmRouter();
-    const res = await router.generateJson<{ topPick: string }>("sys", "usr", {
-      preferBaseTier: true,
-    });
+    const res = await router.generateJson<{ topPick: string }>("sys", "usr");
 
     expect(res.success).toBe(true);
     expect(res.content?.topPick).toBe("Lightning Bolt");
@@ -229,48 +227,137 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     ]);
   });
 
-  it("routes draft picks from Helium to DeepSeek Flash without reasoning on outage", async () => {
-    process.env.GEMINI_API_KEY = "primary";
-    process.env.OPENROUTER_API_KEY = "fallback";
-    process.env.OPENROUTER_MODEL = "openrouter/auto";
-    const calls: { path: string; body: unknown }[] = [];
+  /** Answers both providers; `openrouterStatus` simulates an OpenRouter failure. */
+  function mockProviders(openrouterStatus: () => number) {
+    const calls: { host: string; auth: string | undefined; body: Record<string, unknown> }[] = [];
     vi.spyOn(https, "request").mockImplementation((options: unknown, callback?: unknown) => {
       const opts = options as https.RequestOptions;
+      const headers = (opts.headers ?? {}) as Record<string, string | undefined>;
       const google = opts.hostname === "generativelanguage.googleapis.com";
+      let payload = "";
       return Object.assign(new EventEmitter(), {
-        write: (body: string) => calls.push({ path: opts.path ?? "", body: JSON.parse(body) }),
+        write: (body: string) => (payload += body),
+        setTimeout: vi.fn(),
+        destroy: vi.fn(),
         end: () => {
+          const body = JSON.parse(payload) as Record<string, unknown>;
+          calls.push({ host: opts.hostname ?? "", auth: headers.Authorization, body });
           const res = Object.assign(new EventEmitter(), {
-            statusCode: google ? 503 : 200,
-            headers: { "retry-after": "30" },
+            statusCode: google ? 200 : openrouterStatus(),
+            headers: {},
           });
           if (typeof callback === "function") (callback as (r: unknown) => void)(res);
-          res.emit(
-            "data",
-            JSON.stringify({
-              choices: [{ message: { content: '{"topPick":"Bayou","reason":"Fixing"}' } }],
-            }),
-          );
+          const text = '{"topPick":"Bayou"}';
+          const event = google
+            ? { candidates: [{ content: { parts: [{ text }] } }] }
+            : { choices: [{ message: { content: text }, delta: { content: text } }] };
+          const streamed = body.stream === true || (opts.path ?? "").includes("stream");
+          res.emit("data", Buffer.from((streamed ? "data: " : "") + JSON.stringify(event) + "\n"));
           res.emit("end");
         },
       }) as unknown as ClientRequest;
     });
+    return calls;
+  }
+  const google = "generativelanguage.googleapis.com";
+
+  it("asks DeepSeek first for every kind of answer, with the premium key and no reasoning", async () => {
+    process.env.GEMINI_API_KEY = "gemini";
+    process.env.OPENROUTER_API_KEY = "plain";
+    process.env.OPENROUTER_PREMIUM_API_KEY = "premium";
+    process.env.OPENROUTER_MODEL = "openrouter/auto";
+    const calls = mockProviders(() => 200);
     const router = new LlmRouter();
-    const result = await router.generateJson("sys", "usr", { profile: "draft-pick@1" });
+    const results = [
+      await router.generateJson("sys", "usr", { profile: "draft-pick@1" }),
+      await router.generateJson("sys", "usr", { profile: "final-deck-coach@2" }),
+      await router.generateText("sys", "usr"),
+      await router.streamChat([{ role: "user", content: "Bonjour" }], () => undefined),
+    ];
+    expect(calls).toHaveLength(4);
+    for (const [index, call] of calls.entries()) {
+      expect(call).toMatchObject({
+        host: "openrouter.ai",
+        auth: "Bearer premium",
+        body: {
+          model: "deepseek/deepseek-v4.1-flash-1214",
+          reasoning: { enabled: false },
+          provider: { sort: "throughput", max_price: { prompt: 0.3, completion: 1.2 } },
+        },
+      });
+      expect(results[index]).toMatchObject({
+        success: true,
+        provider: "DeepSeek V4.1 Flash (OpenRouter)",
+      });
+    }
+  });
+
+  it("uses the model named by AI_MODEL and shows it as the source", async () => {
+    process.env.OPENROUTER_API_KEY = "plain";
+    process.env.AI_MODEL = "vendor/other";
+    const calls = mockProviders(() => 200);
+    const router = new LlmRouter();
+    const result = await router.generateJson("sys", "usr");
+    expect(calls[0]?.body.model).toBe("vendor/other");
+    expect(calls[0]?.body.provider).toEqual({ sort: "throughput" });
+    expect(result).toMatchObject({ model: "vendor/other", provider: "vendor/other (OpenRouter)" });
+    expect(router.getPrimaryProvider()).toBe("vendor/other (OpenRouter)");
+  });
+
+  it("falls back to Gemini, then leaves a failing OpenRouter aside for a minute", async () => {
+    process.env.GEMINI_API_KEY = "gemini";
+    process.env.OPENROUTER_API_KEY = "plain";
+    let status = 402;
+    const calls = mockProviders(() => status);
+    const router = new LlmRouter();
+    const pick = () => router.generateJson("sys", "usr", { profile: "draft-pick@1" });
+    expect(await pick()).toMatchObject({ success: true, provider: "Gemini Helium" });
+    expect(calls.map((call) => call.host)).toEqual(["openrouter.ai", google]);
+    await pick();
+    expect(calls.map((call) => call.host)).toEqual(["openrouter.ai", google, google]);
+    status = 200;
     const now = Date.now();
-    const clock = vi.spyOn(Date, "now").mockReturnValue(now + 15000);
-    expect(router.hasAvailableGeminiKey()).toBe(false);
-    clock.mockReturnValue(now + 31000);
-    expect(router.hasAvailableGeminiKey()).toBe(true);
-    clock.mockRestore();
+    vi.spyOn(Date, "now").mockReturnValue(now + 61_000);
+    expect(await pick()).toMatchObject({ provider: "DeepSeek V4.1 Flash (OpenRouter)" });
+  });
+
+  it("keeps trying OpenRouter when no Gemini key can take over", async () => {
+    process.env.OPENROUTER_API_KEY = "plain";
+    let status = 503;
+    const calls = mockProviders(() => status);
+    const router = new LlmRouter();
+    expect((await router.generateJson("sys", "usr")).success).toBe(false);
+    status = 200;
+    expect((await router.generateJson("sys", "usr")).success).toBe(true);
     expect(calls).toHaveLength(2);
-    expect(calls[0]?.path).toContain("gemini-4-helium");
-    expect(calls[1]?.body).toMatchObject({
-      model: "deepseek/deepseek-v4.1-flash-1214",
-      reasoning: { enabled: false },
-    });
-    expect(result.model).toBe("deepseek/deepseek-v4.1-flash-1214");
-    expect(result.content).toMatchObject({ topPick: "Bayou" });
+  });
+
+  it("leaves Gemini enough time within a draft pick when DeepSeek hangs", async () => {
+    vi.useFakeTimers();
+    try {
+      process.env.GEMINI_API_KEY = "gemini";
+      process.env.OPENROUTER_API_KEY = "plain";
+      const router = new LlmRouter();
+      const internals = router as unknown as {
+        executeGeminiJsonRequest: (...args: unknown[]) => Promise<unknown>;
+      };
+      const backup = vi.fn().mockResolvedValue({ status: "success", data: { topPick: "Bayou" } });
+      internals.executeGeminiJsonRequest = backup;
+      vi.spyOn(https, "request").mockImplementation(
+        () =>
+          Object.assign(new EventEmitter(), {
+            write: vi.fn(),
+            end: vi.fn(),
+            destroy: vi.fn(),
+          }) as unknown as ClientRequest,
+      );
+      const pending = router.generateJson("s", "u", { profile: "draft-pick@1", timeoutMs: 5000 });
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(await pending).toMatchObject({ success: true, content: { topPick: "Bayou" } });
+      expect(backup.mock.calls[0]?.[4]).toBe(2000);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("defaults to gemini-4-helium with thinkingBudget=0 and respects runtime GEMINI_MODEL changes", async () => {
@@ -337,7 +424,7 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     process.env.OPENROUTER_API_KEY = "openrouter-key";
     process.env.JEV_API_KEY = "jev-key";
     const reply = "Créature piégée à l’épée";
-    let geminiDown = false;
+    let openrouterDown = false;
     vi.spyOn(https, "request").mockImplementation((...args: unknown[]) => {
       const [options, callback] = args as [
         { hostname?: string; path?: string },
@@ -360,7 +447,7 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
         destroy: vi.fn(),
         end: vi.fn(() => {
           const response = Object.assign(new EventEmitter(), {
-            statusCode: gemini && geminiDown ? 500 : 200,
+            statusCode: !gemini && openrouterDown ? 500 : 200,
           });
           callback(response);
           const streamed =
@@ -379,7 +466,7 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
     const router = new LlmRouter();
     const messages = [{ role: "user" as const, content: "Bonjour" }];
     for (const down of [false, true]) {
-      geminiDown = down;
+      openrouterDown = down;
       let streamed = "";
       await router.streamChat(messages, (token) => {
         streamed += token;
@@ -387,6 +474,7 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
       expect(streamed).toBe(reply);
       expect((await router.generateText("sys", "usr")).content).toBe(reply);
     }
+    openrouterDown = false;
     const decision = await router.callJevDecision("State", {
       choice: { type: "choice", instructions: "Pick one", criteria: { a: "A", b: "B" } },
     });
@@ -416,7 +504,7 @@ describe("Draft Helium backoff", () => {
         .mockResolvedValueOnce({ status: "success", data: { ok: true } })
         .mockResolvedValueOnce({ status: "service_unavailable", retryAfterMs: 35000 });
       internals.executeGeminiJsonRequest = request;
-      internals.callOpenRouterJson = () => Promise.resolve({ ok: true });
+      internals.callOpenRouterJson = () => Promise.resolve(null);
       const pick = () => r.generateJson("s", "u", { profile: "draft-pick@1" });
       await pick();
       await pick();
@@ -469,8 +557,8 @@ it("preserves French characters across split UTF-8 chunks from either draft prov
         },
       }) as unknown as ClientRequest;
     });
-    for (const keys of [["test"], []]) {
-      state.geminiKeys = keys;
+    for (const key of ["test", ""]) {
+      state.openrouterKey = key;
       expect((await router.generateJson("s", "u", { profile: "draft-pick@1" })).content).toEqual({
         reason: "à un joueur",
       });
