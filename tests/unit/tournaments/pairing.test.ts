@@ -522,4 +522,52 @@ describe("Three-player round robin", () => {
       },
     });
   });
+
+  it.each([7, 8, 32])("plays a full round-robin with %i participants", async (count) => {
+    const coordinator = createTournamentCoordinator({
+      store: createInMemoryTournamentStore(),
+      cubeCatalog: createCubeCatalog(),
+      now: createTournamentTestClock().now,
+      createId: createTournamentSequence("round-robin-large"),
+      createSeed: () => 42,
+    });
+    const created = await coordinator.createTournament({ requestId: "create", name: "Ligue" });
+    if (!created.ok) throw new Error(created.error.message);
+    const roundCount = count % 2 === 0 ? count - 1 : count;
+    const setup = (format: "swiss" | "round-robin", requestId: string) =>
+      coordinator.execute({
+        type: "replace-setup",
+        requestId,
+        tournamentId: created.value.tournamentId,
+        expectedRevision: created.value.revision,
+        name: created.value.name,
+        cubeKey: "titou_tribal",
+        format,
+        plannedRoundCount: roundCount,
+        participants: Array.from({ length: count }, (_, index) => ({
+          participantId: null,
+          displayName: `P${String(index)}`,
+          deckName: `D${String(index)}`,
+        })),
+      });
+    await expect(setup("swiss", "setup-swiss")).resolves.toMatchObject({
+      ok: false,
+      error: { code: "INVALID_INPUT" },
+    });
+    const configured = await setup("round-robin", "setup");
+    if (!configured.ok) throw new Error(configured.error.message);
+    const started = await coordinator.execute({
+      type: "start",
+      requestId: "start",
+      tournamentId: created.value.tournamentId,
+      expectedRevision: configured.value.revision,
+    });
+    if (!started.ok) throw new Error(started.error.message);
+    expect(started.value.rounds).toHaveLength(roundCount);
+    const pairs = started.value.rounds.flatMap(({ matches }) =>
+      matches.map((match) => [match.participantAId, match.participantBId].sort().join(":")),
+    );
+    expect(pairs).toHaveLength((count * (count - 1)) / 2);
+    expect(new Set(pairs).size).toBe(pairs.length);
+  });
 });

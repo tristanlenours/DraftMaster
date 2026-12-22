@@ -178,4 +178,52 @@ describe("MultiplayerDraftCoordinator ready", () => {
       true,
     );
   });
+
+  it("refuse tout changement d'accord une fois le draft commence, sans toucher a la session", async () => {
+    const store = createMemoryMultiplayerDraftStore();
+    let sessions = 0;
+    const coordinator = createMultiplayerDraftCoordinator({
+      store,
+      now: createTestClock().now,
+      createId: createSequenceFactory("participant"),
+      createResumeToken: (requestId) => `resume-${requestId}`,
+      createSessionId: () => `abcdef12345${String(++sessions)}`,
+      createSeed: () => 42 + sessions,
+      loadSnapshot: () => Promise.resolve(buildMultiplayerSnapshot()),
+    });
+    const alice = await coordinator.join({
+      requestId: "join-alice",
+      expectedRevision: 0,
+      playerName: "Alice",
+      cubeKey: "titou_tribal",
+    });
+    const bob = await coordinator.join({
+      requestId: "join-bob",
+      expectedRevision: 1,
+      playerName: "Bob",
+    });
+    if (!alice.ok || !bob.ok) throw new Error("Le Salon de test doit etre rejoint.");
+    for (const [index, player] of [alice, bob].entries()) {
+      await coordinator.setReady({
+        requestId: `ready-${String(index)}`,
+        expectedRevision: 2 + index,
+        resumeToken: player.value.resumeToken,
+        ready: true,
+      });
+    }
+    const drafting = await store.load();
+    expect(drafting?.lobby.status).toBe("drafting");
+
+    for (const ready of [true, false]) {
+      await expect(
+        coordinator.setReady({
+          requestId: `late-ready-${String(ready)}`,
+          expectedRevision: 4,
+          resumeToken: alice.value.resumeToken,
+          ready,
+        }),
+      ).resolves.toMatchObject({ ok: false, error: { code: "LOBBY_BUSY" } });
+    }
+    expect(await store.load()).toEqual(drafting);
+  });
 });

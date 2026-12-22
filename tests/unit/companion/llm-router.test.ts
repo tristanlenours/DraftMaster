@@ -1,7 +1,10 @@
+import { EventEmitter } from "node:events";
+import type { ClientRequest } from "node:http";
+import https from "node:https";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, expect, it, beforeEach, afterEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LlmRouter } from "../../../src/companion/llm-router.ts";
 import { loadLocalEnvFiles } from "../../../src/config/env-files.ts";
 
@@ -19,6 +22,7 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     // Restore in place: replacing process.env would detach it from the real
     // environment that process.loadEnvFile writes to.
     for (const key of Object.keys(process.env)) {
@@ -108,5 +112,66 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
 
     expect(res.success).toBe(false);
     expect(res.error).toContain("Aucune clé JEV ou OpenRouter");
+  });
+
+  it("keeps accents intact when a character is split between two network chunks", async () => {
+    process.env.GEMINI_API_KEY = "gemini-key";
+    process.env.OPENROUTER_API_KEY = "openrouter-key";
+    process.env.JEV_API_KEY = "jev-key";
+    const reply = "Créature piégée à l’épée";
+    let geminiDown = false;
+    vi.spyOn(https, "request").mockImplementation((...args: unknown[]) => {
+      const [options, callback] = args as [
+        { hostname?: string; path?: string },
+        (response: unknown) => void,
+      ];
+      const gemini = options.hostname?.includes("googleapis") ?? false;
+      const event = gemini
+        ? { candidates: [{ content: { parts: [{ text: reply }] } }] }
+        : {
+            decisions: { choice: { reason: reply } },
+            choices: [{ delta: { content: reply }, message: { content: reply } }],
+          };
+      let body = "";
+      return Object.assign(new EventEmitter(), {
+        write: vi.fn((payload: string) => {
+          body += payload;
+          return true;
+        }),
+        setTimeout: vi.fn(),
+        destroy: vi.fn(),
+        end: vi.fn(() => {
+          const response = Object.assign(new EventEmitter(), {
+            statusCode: gemini && geminiDown ? 500 : 200,
+          });
+          callback(response);
+          const streamed =
+            (options.path?.includes("streamGenerateContent") ?? false) ||
+            body.includes('"stream":true');
+          const json = JSON.stringify(event);
+          // One byte per chunk splits every accented character.
+          for (const byte of Buffer.from(streamed ? `data: ${json}\n\n` : json)) {
+            response.emit("data", Buffer.from([byte]));
+          }
+          response.emit("end");
+        }),
+      }) as unknown as ClientRequest;
+    });
+
+    const router = new LlmRouter();
+    const messages = [{ role: "user" as const, content: "Bonjour" }];
+    for (const down of [false, true]) {
+      geminiDown = down;
+      let streamed = "";
+      await router.streamChat(messages, (token) => {
+        streamed += token;
+      });
+      expect(streamed).toBe(reply);
+      expect((await router.generateText("sys", "usr")).content).toBe(reply);
+    }
+    const decision = await router.callJevDecision("State", {
+      choice: { type: "choice", instructions: "Pick one", criteria: { a: "A", b: "B" } },
+    });
+    expect(JSON.stringify(decision.content)).toContain(reply);
   });
 });

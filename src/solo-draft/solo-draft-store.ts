@@ -1,5 +1,6 @@
-import { mkdir, readdir, readFile, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, stat, unlink } from "node:fs/promises";
 import { join } from "node:path";
+import { replaceFile, withFileLock } from "../storage/atomic-file.ts";
 import type { SoloDraftPersistenceSnapshot } from "./solo-draft-types.ts";
 
 const SESSION_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/u;
@@ -81,12 +82,12 @@ export function createFileSoloDraftStore(directory: string): SoloDraftStore {
 
     async save(snapshot) {
       assertValidId(snapshot.sessionId);
-      await mkdir(directory, { recursive: true });
       const target = pathFor(snapshot.sessionId);
-      // Write then rename so a crash never leaves a half-written snapshot behind.
-      const temporary = `${target}.${String(process.pid)}.tmp`;
-      await writeFile(temporary, JSON.stringify(snapshot, null, 2), "utf8");
-      await rename(temporary, target);
+      const content = JSON.stringify(snapshot, null, 2);
+      await withFileLock(target, async () => {
+        await mkdir(directory, { recursive: true });
+        await replaceFile(target, content);
+      });
     },
 
     async remove(sessionId) {

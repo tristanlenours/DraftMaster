@@ -39,3 +39,7 @@ The Standards review identified MIME override, in-flight button unlocking, and a
 The quantity follow-up review identified missing desktop photo-review evidence, duplicated test fixtures, an unchecked gate task, and no targeted evidence for the two truncated titles named by the player. The desktop and partial-title regressions, shared fixture, artifact alignment, and CI evidence above close these findings.
 
 The JPEG check is structural, not a full image decode. Corrupt pixel data can still reach Gemini; a provider error leaves the editable list unchanged.
+
+## Correctif d'audit — 2026-12-22
+
+- Les titres accentués coupés entre deux paquets réseau sont lus correctement, pour Gemini (`deck-photo-service-fallback.test.ts`).

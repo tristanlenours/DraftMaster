@@ -109,3 +109,7 @@ git diff --check
 | Import Arena | Import sans correction d'un export compatible, Deck 40 et Sideboard identiques | A faire |
 | Soiree amicale | Au moins quatre participants, appareils et Snapshot consignes | A faire |
 | Livraison | CI Node 24, revue Standards + Spec et approbation humaine | A faire |
+
+## Correctif d'audit — 2026-12-22
+
+- `setReady` est refusé avec `LOBBY_BUSY` dès que le draft a commencé, sans modifier le Salon ni la session. Test rouge puis vert dans `coordinator-ready.test.ts` ; le rejeu d'une même requête reste accepté.

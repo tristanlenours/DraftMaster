@@ -140,4 +140,23 @@ describe("expiry of abandoned sessions", () => {
     expect(await store.load("abc123def456")).toEqual({ ok: false, code: "NOT_FOUND" });
     expect((await store.load("freshsession1")).ok).toBe(true);
   });
+
+  it("survives simultaneous saves of one session and keeps the latest snapshot", async () => {
+    const dir = await makeTempDir();
+    const store = createFileSoloDraftStore(dir);
+    for (let round = 0; round < 5; round++) {
+      const saves = Array.from({ length: 8 }, (_, index) =>
+        store.save({
+          ...snapshot,
+          humanPicks: [`round-${String(round)}`, `pick-${String(index)}`],
+        }),
+      );
+      await expect(Promise.all(saves)).resolves.toHaveLength(8);
+      expect(await store.load(snapshot.sessionId)).toMatchObject({
+        ok: true,
+        value: { humanPicks: [`round-${String(round)}`, "pick-7"] },
+      });
+    }
+    expect(await readdir(dir)).toEqual([`${snapshot.sessionId}.json`]);
+  });
 });

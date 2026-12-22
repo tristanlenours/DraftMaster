@@ -181,4 +181,62 @@ describe("Solo locked result", () => {
     expect(session.isHomologated).toBe(true);
     expect(session.humanPicks).toEqual([]);
   });
+
+  it("rejects a deck that repeats a drafted card, without locking anything", async () => {
+    const session = await draftToDeckbuilding("Duplicate Tester");
+    const fake = createFakeOutputs();
+    const [first] = maindeckOf(session);
+    if (!first) throw new Error("Pool card missing");
+    await expect(
+      session.buildDeckAndFinalize(
+        {
+          sessionId: session.sessionId,
+          maindeckCardInstanceIds: Array.from({ length: 23 }, () => first),
+          landCountRationale: LAND_RATIONALE,
+        },
+        { outputs: fake.outputs },
+      ),
+    ).rejects.toThrow(/more than once/u);
+    expect(session.status).toBe("deckbuilding");
+    expect(session.getPersistenceSnapshot().lockedResult).toBeUndefined();
+    expect(fake.calls).toEqual({ reports: 0, admin: 0, leaderboard: 0 });
+  }, 30_000);
+
+  it("locks a single result when two decks are submitted at the same time", async () => {
+    const session = await draftToDeckbuilding("Race Tester");
+    const fake = createFakeOutputs();
+    const pool = session.getStateDto().playerPool.map((card) => card.instanceId);
+    const submit = (maindeckCardInstanceIds: string[]) =>
+      session.buildDeckAndFinalize(
+        {
+          sessionId: session.sessionId,
+          maindeckCardInstanceIds,
+          landCountRationale: LAND_RATIONALE,
+        },
+        { outputs: fake.outputs },
+      );
+    const [first, second] = await Promise.all([submit(pool.slice(0, 23)), submit(pool.slice(22))]);
+    expect(second).toEqual(first);
+    expect(session.getPersistenceSnapshot().lockedResult?.result).toEqual(first);
+    expect(fake.calls).toEqual({ reports: 1, admin: 1, leaderboard: 0 });
+  }, 30_000);
+
+  it("still accepts a valid deck submitted right after an invalid one", async () => {
+    const session = await draftToDeckbuilding("Recovery Tester");
+    const fake = createFakeOutputs();
+    const valid = {
+      sessionId: session.sessionId,
+      maindeckCardInstanceIds: maindeckOf(session),
+      landCountRationale: LAND_RATIONALE,
+    };
+    const [invalid, accepted] = await Promise.allSettled([
+      session.buildDeckAndFinalize(
+        { ...valid, maindeckCardInstanceIds: ["unknown-card"] },
+        { outputs: fake.outputs },
+      ),
+      session.buildDeckAndFinalize(valid, { outputs: fake.outputs }),
+    ]);
+    expect(invalid.status).toBe("rejected");
+    expect(accepted.status).toBe("fulfilled");
+  }, 30_000);
 });

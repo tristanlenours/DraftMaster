@@ -10,6 +10,7 @@ const fakeGemini = vi.hoisted(() => ({
   defaultStatus: 503,
   responseData: undefined as Record<string, unknown> | undefined,
   payloads: [] as string[],
+  splitBytes: false,
 }));
 
 vi.mock("node:https", () => ({
@@ -30,8 +31,7 @@ vi.mock("node:https", () => ({
           queueMicrotask(() => {
             const response = Object.assign(new EventEmitter(), { statusCode });
             onResponse(response as IncomingMessage);
-            response.emit(
-              "data",
+            const body = Buffer.from(
               statusCode === 200
                 ? JSON.stringify({
                     candidates: [
@@ -54,6 +54,11 @@ vi.mock("node:https", () => ({
                   })
                 : JSON.stringify({ error: { status: "UNAVAILABLE" } }),
             );
+            // One byte per chunk, as a slow network could deliver it.
+            const chunks = fakeGemini.splitBytes
+              ? [...body].map((byte) => Buffer.from([byte]))
+              : [body];
+            for (const chunk of chunks) response.emit("data", chunk);
             response.emit("end");
           });
         },
@@ -76,6 +81,7 @@ describe("Gemini deck photo service fallback", () => {
     fakeGemini.payloads.length = 0;
     fakeGemini.responseData = undefined;
     fakeGemini.defaultStatus = 503;
+    fakeGemini.splitBytes = false;
   });
 
   it("uses the configured model first and changes model after a 503", async () => {
@@ -277,4 +283,16 @@ describe("Gemini deck photo service fallback", () => {
       );
     },
   );
+
+  it("reads accented titles split between two network chunks", async () => {
+    const unknown = "Zéphyrîn çà où ëxquïs";
+    fakeGemini.splitBytes = true;
+    fakeGemini.defaultStatus = 200;
+    fakeGemini.responseData = { tiles: [{ tile: 1, titles: ["Reanimate", unknown] }] };
+    const result = await new GeminiDeckPhotoRecognizer({
+      geminiKeys: ["test-gemini"],
+    }).recognizeDeck([Buffer.from("photo")], "image/jpeg");
+    if (!result.ok) throw new Error("La photo doit être lue.");
+    expect(result.value.unverifiedTitles).toEqual([unknown]);
+  });
 });

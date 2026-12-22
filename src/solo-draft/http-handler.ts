@@ -107,9 +107,20 @@ export function createSoloDraftHttpHandler(dependencies: Readonly<SoloDraftHttpD
       }
       return null;
     }
-    const session = await SoloDraftSession.restore(loaded.value, {
-      languageModel: dependencies.languageModel,
-    });
+    let session: SoloDraftSession;
+    try {
+      session = await SoloDraftSession.restore(loaded.value, {
+        languageModel: dependencies.languageModel,
+      });
+    } catch (error: unknown) {
+      // The save stays on disk: the draft may be restorable again with other published data.
+      log(`[Persistence] Session ${sessionId} non restaurable : ${errorMessage(error)}`);
+      throw new SoloRequestError(
+        409,
+        "Cette partie ne peut pas être reprise avec les données actuelles du cube.",
+        "SESSION_NOT_RESTORABLE",
+      );
+    }
     activeSessions.set(session.sessionId, session);
     log(
       `[Persistence] Session ${sessionId} restaurée (${String(loaded.value.humanPicks.length)} picks)`,

@@ -1,4 +1,5 @@
 import https from "node:https";
+import { StringDecoder } from "node:string_decoder";
 
 const httpsKeepAliveAgent = new https.Agent({
   keepAlive: true,
@@ -536,7 +537,8 @@ export class LlmRouter {
         },
         (res) => {
           let body = "";
-          res.on("data", (c) => (body += c));
+          const decoder = new StringDecoder("utf8");
+          res.on("data", (c) => (body += decoder.write(c)));
           res.on("end", () => {
             if (res.statusCode === 200) {
               try {
@@ -630,9 +632,11 @@ export class LlmRouter {
 
           let fullText = "";
           let sseBuffer = "";
+          // A character may be split between two network chunks.
+          const decoder = new StringDecoder("utf8");
 
           res.on("data", (chunk) => {
-            sseBuffer += chunk.toString("utf8");
+            sseBuffer += decoder.write(chunk);
             const lines = sseBuffer.split("\n");
             sseBuffer = lines.pop() || "";
 
@@ -778,7 +782,8 @@ export class LlmRouter {
         },
         (res) => {
           let body = "";
-          res.on("data", (c) => (body += c));
+          const decoder = new StringDecoder("utf8");
+          res.on("data", (c) => (body += decoder.write(c)));
           res.on("end", () => {
             if (res.statusCode === 200) {
               try {
@@ -841,9 +846,11 @@ export class LlmRouter {
 
           let fullText = "";
           let sseBuffer = "";
+          // A character may be split between two network chunks.
+          const decoder = new StringDecoder("utf8");
 
           res.on("data", (chunk) => {
-            sseBuffer += chunk.toString("utf8");
+            sseBuffer += decoder.write(chunk);
             const lines = sseBuffer.split("\n");
             sseBuffer = lines.pop() || "";
 
@@ -923,7 +930,8 @@ export class LlmRouter {
         },
         (res) => {
           let body = "";
-          res.on("data", (c) => (body += c));
+          const decoder = new StringDecoder("utf8");
+          res.on("data", (c) => (body += decoder.write(c)));
           res.on("end", () => {
             if (timer) clearTimeout(timer);
             if (res.statusCode === 200) {

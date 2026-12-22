@@ -1,4 +1,5 @@
 import * as https from "node:https";
+import { StringDecoder } from "node:string_decoder";
 import { type CatalogDeckCard, MasterCardsIndex } from "../cards/master-cards-index.ts";
 import { BASIC_LAND_IDENTITIES } from "../cards/import-printed-names.ts";
 
@@ -300,8 +301,9 @@ Consignes :
         },
         (res) => {
           let body = "";
+          const decoder = new StringDecoder("utf8");
           res.on("data", (chunk: Buffer | string) => {
-            body += chunk.toString();
+            body += decoder.write(chunk);
           });
           res.on("end", () => {
             if (res.statusCode === 200) {

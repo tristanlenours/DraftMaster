@@ -118,7 +118,7 @@ Le serveur résout `cubeKey` vers le Snapshot courant, calcule son empreinte can
 Valide et verrouille la configuration ainsi que la référence de Snapshot déjà archivée, puis publie :
 
 - la première ronde en `swiss` ;
-- les trois rondes et Pauses toutes-rondes en `round-robin-three`.
+- toutes les rondes et Pauses toutes-rondes en `round-robin` et `round-robin-three`.
 
 Deux commandes concurrentes avec des request ids différents produisent un succès et un `409 REVISION_CONFLICT`. Un retry identique rejoue la première réponse.
 

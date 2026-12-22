@@ -1,4 +1,5 @@
 import type { EnrichedCard, FinalDeckSummary } from "../simulation/detailed-simulation.ts";
+import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import type {
   DeckArchetype,
   DeckTier,
@@ -65,6 +66,10 @@ export interface SoloDraftStartInput {
 
 /** Minimal durable state of an in-progress Solo session; picks are replayed on restore. */
 export interface SoloDraftPersistenceSnapshot {
+  /** The list as dealt: a cube published since then would deal other boosters. */
+  readonly cubeSnapshot?: CubeSnapshot | undefined;
+  /** Cards picked by seats 1 to 7, per round: card scores may have changed since. */
+  readonly botPicks?: readonly (readonly string[])[] | undefined;
   readonly sessionId: string;
   readonly seed: number;
   readonly playerName: string;

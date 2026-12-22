@@ -51,3 +51,17 @@ git diff --check
 - Les fichiers JavaScript client sont exercés par Playwright mais ne contribuent pas au pourcentage V8, qui mesure actuellement `src/**/*.ts`.
 - Le fallback hors-ligne Supabase est testé, mais aucun environnement Supabase distant n'est sollicité par cette QA locale.
 - L'installation initiale de Chromium reste nécessaire avec `npx playwright install chromium`; la CI l'installe automatiquement avec ses dépendances système.
+
+## Correctifs d'audit — 2026-12-22
+
+Chaque correctif a d'abord un test rouge, puis vert.
+
+- Deck : un même exemplaire drafté ne peut plus être soumis plusieurs fois (`solo-draft-result.test.ts`).
+- Résultat : deux soumissions simultanées donnent un seul résultat verrouillé et un seul jeu de rapports (`solo-draft-result.test.ts`).
+- Sauvegarde : 8 écritures simultanées de la même session réussissent et gardent la dernière (`solo-draft-store.test.ts`).
+- Mur des Records : 10 ajouts simultanés sont tous conservés ; un fichier illisible est mis de côté en `.corrupt-<date>` au lieu d'être écrasé (`leaderboard.test.ts`).
+- Serveur : un cookie, une URL ou un en-tête `Host` invalide n'arrête plus le processus (`server-malformed-requests.test.ts`).
+- Reprise : la sauvegarde contient la liste du cube distribuée et les picks des bots. Une partie en cours reprend donc à l'identique après la publication d'une autre liste ou d'autres scores (`solo-draft-restore.test.ts`). Une sauvegarde qui ne peut pas être rejouée répond 409 `SESSION_NOT_RESTORABLE` et reste sur disque (`solo-draft-http.test.ts`).
+- Archive admin : ajouts simultanés conservés, fichier illisible mis de côté en `.corrupt-<date>` (`admin-drafts.test.ts`).
+- Connexion : corps limité à 16 Kio, 10 échecs par client sur 15 minutes puis 429, cookie `Secure` en HTTPS (`login-protection.test.ts`).
+- Coach : les accents coupés entre deux paquets réseau sont conservés, pour Gemini, OpenRouter et JEV (`llm-router.test.ts`).

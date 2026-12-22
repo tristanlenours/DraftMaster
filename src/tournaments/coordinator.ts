@@ -770,7 +770,8 @@ class DefaultTournamentCoordinator implements TournamentCoordinator {
       command.cubeKey.trim() === "" ||
       !Number.isInteger(command.plannedRoundCount) ||
       command.plannedRoundCount < 1 ||
-      command.plannedRoundCount > 5
+      // A round robin needs one round per opponent; its exact count is checked below.
+      command.plannedRoundCount > (command.format === "round-robin" ? 31 : 5)
     ) {
       return failure({
         code: "INVALID_INPUT",

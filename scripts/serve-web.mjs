@@ -173,7 +173,11 @@ function parseCookies(header) {
     const key = pair.slice(0, idx).trim();
     const val = pair.slice(idx + 1).trim();
     if (key) {
-      cookies[key] = decodeURIComponent(val);
+      try {
+        cookies[key] = decodeURIComponent(val);
+      } catch {
+        // Cookies are client input: an undecodable one is ignored, never fatal.
+      }
     }
   }
   return cookies;
@@ -371,31 +375,67 @@ function getGatekeeperHtml() {
 </html>`;
 }
 
-async function readJsonBody(req) {
-  return new Promise((resolveBody, reject) => {
-    let body = "";
-    req.on("data", (chunk) => {
-      body += chunk;
-    });
-    req.on("end", () => {
-      if (!body) {
-        resolveBody({});
+const MAX_LOGIN_BODY_BYTES = 16 * 1024;
+const MAX_LOGIN_FAILURES = 10;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_TRACKED_LOGIN_CLIENTS = 10_000;
+
+class BodyTooLargeError extends Error {}
+
+async function readJsonBody(req, maxBytes) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) throw new BodyTooLargeError();
+    chunks.push(chunk);
+  }
+  if (size === 0) return {};
+  const body = Buffer.concat(chunks).toString("utf8");
+  const ctype = req.headers["content-type"] || "";
+  if (ctype.includes("application/x-www-form-urlencoded")) {
+    return Object.fromEntries(new URLSearchParams(body).entries());
+  }
+  return JSON.parse(body);
+}
+
+/** Counts failed logins per client over a fixed window that starts at the first failure. */
+function createLoginLimiter() {
+  const failures = new Map();
+  const current = (client) => {
+    const entry = failures.get(client);
+    if (entry && entry.expiresAt <= Date.now()) {
+      failures.delete(client);
+      return undefined;
+    }
+    return entry;
+  };
+  return {
+    /** Seconds to wait before the next attempt; 0 when the client may try now. */
+    retryAfterSeconds(client) {
+      const entry = current(client);
+      if (!entry || entry.count < MAX_LOGIN_FAILURES) return 0;
+      return Math.max(1, Math.ceil((entry.expiresAt - Date.now()) / 1000));
+    },
+    recordFailure(client) {
+      const entry = current(client);
+      if (entry) {
+        entry.count++;
         return;
       }
-      const ctype = req.headers["content-type"] || "";
-      if (ctype.includes("application/x-www-form-urlencoded")) {
-        const params = new URLSearchParams(body);
-        resolveBody(Object.fromEntries(params.entries()));
-        return;
-      }
-      try {
-        resolveBody(JSON.parse(body));
-      } catch (err) {
-        reject(err);
-      }
-    });
-    req.on("error", reject);
-  });
+      // Oldest first: the map stays bounded whatever the number of addresses.
+      if (failures.size >= MAX_TRACKED_LOGIN_CLIENTS) failures.delete(failures.keys().next().value);
+      failures.set(client, { count: 1, expiresAt: Date.now() + LOGIN_WINDOW_MS });
+    },
+    clear(client) {
+      failures.delete(client);
+    },
+  };
+}
+
+function authCookie(req, value, maxAge) {
+  const isHttps = req.socket.encrypted || req.headers["x-forwarded-proto"] === "https";
+  return `dm_auth=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${isHttps ? "; Secure" : ""}`;
 }
 
 function sendJson(res, statusCode, data) {
@@ -435,6 +475,10 @@ export function createRequestHandler(options = {}) {
     options.authEnabled !== undefined
       ? Boolean(options.authEnabled && sitePassword)
       : Boolean(sitePassword && !isTestEnv);
+  // Railway's edge sets X-Real-IP; anywhere else the header is client input.
+  const trustProxyHeaders =
+    options.trustProxyHeaders ?? Boolean(process.env.RAILWAY_ENVIRONMENT_NAME);
+  const loginLimiter = createLoginLimiter();
   const handlerReportsDir = resolve(options.reportsDirectory ?? reportsDir);
   const staticRoots = { dataDir: resolve(rootDir, "data"), reportsDir: handlerReportsDir, webDir };
   const allowedOrigins = parseAllowedOrigins(
@@ -655,15 +699,22 @@ export function createRequestHandler(options = {}) {
     },
   });
   const proxyScansHandler = createProxyScansHttpHandler({
-    catalogPath: options.proxyScansCatalogPath ?? resolve(rootDir, "data", "cards", "proxy-scans.json"),
+    catalogPath:
+      options.proxyScansCatalogPath ?? resolve(rootDir, "data", "cards", "proxy-scans.json"),
     imageCacheDir:
       options.proxyScansImageCacheDir ?? resolve(rootDir, "data", "cards", "images", "proxy-cache"),
     fontsDir: options.proxyScansFontsDir ?? resolve(rootDir, "data", "fonts"),
     fetchImpl: options.proxyScansFetch,
     workshop: createWorkshopStore(rootDir, resolve(options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"))),
     allowChanges: authRequired,
-    translationKey: authRequired && process.env.PROXY_TRANSLATION_ENABLED !== "0" ? options.proxyTranslationKey ?? process.env.GEMINI_API_KEY : undefined,
-    upscaleKey: authRequired && process.env.PROXY_GEMINI_ENABLED === "1" ? process.env.GEMINI_API_KEY : undefined,
+    translationKey:
+      authRequired && process.env.PROXY_TRANSLATION_ENABLED !== "0"
+        ? (options.proxyTranslationKey ?? process.env.GEMINI_API_KEY)
+        : undefined,
+    upscaleKey:
+      authRequired && process.env.PROXY_GEMINI_ENABLED === "1"
+        ? process.env.GEMINI_API_KEY
+        : undefined,
     resolveCardFallback: async (oracleId, name) => {
       try {
         const catalog = await loadMultiplayerCatalog();
@@ -687,9 +738,11 @@ export function createRequestHandler(options = {}) {
   });
 
   return async (req, res) => {
-    const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+    let url;
     let pathname;
     try {
+      // The Host header is client input and never needed for routing.
+      url = new URL(req.url, "http://localhost");
       pathname = decodeURIComponent(url.pathname);
     } catch {
       res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
@@ -766,17 +819,30 @@ export function createRequestHandler(options = {}) {
     // Auth login
     if (pathname === "/api/auth/login" && req.method === "POST") {
       try {
-        const body = await readJsonBody(req);
+        const client =
+          (trustProxyHeaders && req.headers["x-real-ip"]) || req.socket.remoteAddress || "unknown";
+        const body = await readJsonBody(req, MAX_LOGIN_BODY_BYTES);
         const submitted = typeof body.password === "string" ? body.password.trim() : "";
         if (!authRequired) {
           sendJson(res, 200, { ok: true, message: "Protection inactive." });
           return;
         }
 
-        if (submitted && submitted === sitePassword) {
+        const retryAfter = loginLimiter.retryAfterSeconds(client);
+        if (retryAfter > 0) {
+          res.setHeader("Retry-After", String(retryAfter));
+          sendJson(res, 429, {
+            ok: false,
+            error: `Trop de tentatives. Réessaie dans ${Math.ceil(retryAfter / 60)} min.`,
+          });
+          return;
+        }
+
+        if (submitted && verifyAuthToken(computeAuthToken(submitted), sitePassword)) {
+          loginLimiter.clear(client);
           const token = computeAuthToken(sitePassword);
           const maxAge = 30 * 24 * 60 * 60; // 30 jours
-          const cookieHeader = `dm_auth=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax`;
+          const cookieHeader = authCookie(req, token, maxAge);
 
           if (req.headers.accept?.includes("text/html") && !req.headers["x-requested-with"]) {
             res.writeHead(302, {
@@ -794,10 +860,16 @@ export function createRequestHandler(options = {}) {
           res.end(JSON.stringify({ ok: true, message: "Accès déverrouillé avec succès." }));
           return;
         } else {
+          loginLimiter.recordFailure(client);
           sendJson(res, 401, { ok: false, error: "Mot de passe de guilde incorrect." });
           return;
         }
-      } catch {
+      } catch (error) {
+        if (error instanceof BodyTooLargeError) {
+          res.setHeader("Connection", "close");
+          sendJson(res, 413, { ok: false, error: "Requête trop volumineuse." });
+          return;
+        }
         sendJson(res, 400, { ok: false, error: "Requête invalide." });
         return;
       }
@@ -805,7 +877,7 @@ export function createRequestHandler(options = {}) {
 
     // Auth logout
     if (pathname === "/api/auth/logout" && (req.method === "POST" || req.method === "GET")) {
-      const clearCookie = "dm_auth=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax";
+      const clearCookie = authCookie(req, "", 0);
       if (req.method === "GET") {
         res.writeHead(302, {
           Location: "/",

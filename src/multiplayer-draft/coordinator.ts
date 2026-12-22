@@ -766,6 +766,16 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
           },
         };
       }
+      if (lobby.status !== "open") {
+        return {
+          ok: false,
+          error: {
+            code: "LOBBY_BUSY",
+            message: "Le draft a deja commence ; les accords ne changent plus.",
+            details: {},
+          },
+        };
+      }
       if (command.ready && lobby.participants.length < 2) {
         return {
           ok: false,

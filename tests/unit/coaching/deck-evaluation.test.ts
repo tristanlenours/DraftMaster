@@ -540,7 +540,7 @@ describe("Deck Evaluation & 5-Axis Kiviat Radar", () => {
     });
 
     expect(evaluation.radar.power).toBeGreaterThanOrEqual(82);
-    expect(evaluation.audit.formulaVersion).toBe("deck-evaluation@7");
+    expect(evaluation.audit.formulaVersion).toBe("deck-evaluation@8");
     expect(evaluation.audit.scoreMeaning).toContain("ni une probabilité de victoire");
     expect(evaluation.audit.power.meanStaticScore).toBeCloseTo(34.74, 2);
     expect(evaluation.audit.power.topFiveMean).toBeCloseTo(51.8, 2);
@@ -1812,9 +1812,9 @@ describe("Deck Evaluation & 5-Axis Kiviat Radar", () => {
       leagueId: "powered_vintage",
     };
 
-    it("evaluates legacy decks with deck-evaluation@7 formula and default thresholds", () => {
+    it("evaluates legacy decks with deck-evaluation@8 formula and default thresholds", () => {
       const evaluation = evaluateDeck(borosAggroDeck);
-      expect(evaluation.audit.formulaVersion).toBe("deck-evaluation@7");
+      expect(evaluation.audit.formulaVersion).toBe("deck-evaluation@8");
       expect(evaluation.overallTier).toBeDefined();
       expect(evaluation.audit.leagueId).toBeUndefined();
     });
@@ -1836,7 +1836,7 @@ describe("Deck Evaluation & 5-Axis Kiviat Radar", () => {
       }
 
       // Check audit metadata
-      expect(leagueEval.audit.formulaVersion).toBe("deck-evaluation@7");
+      expect(leagueEval.audit.formulaVersion).toBe("deck-evaluation@8");
       expect(leagueEval.audit.leagueId).toBe("powered_vintage");
       expect(leagueEval.audit.calibrationVersion).toBe("1.0.0");
       expect(leagueEval.audit.calibrationStatus).toBe("provisional");
@@ -1857,6 +1857,33 @@ describe("Deck Evaluation & 5-Axis Kiviat Radar", () => {
           cubeContext: invalidContext,
         }),
       ).toThrow(/mismatched league/i);
+    });
+  });
+
+  describe("deck-evaluation@8 fast mana", () => {
+    it.each([
+      ["{T}: Add {G}, {W}, or {U}.", 1],
+      ["{T}: Add {G} or {W}.", 1],
+      ["{T}: Add {G}.", 1],
+      ["{T}: Add oG or oW.", 1],
+      ["{T}: Add one mana of any color.", 1],
+      ["{T}: Add {C}{C}.", 2],
+      ["Add {B}{B}{B}.", 3],
+      ["{T}, Sacrifice this artifact: Add three mana of any one color.", 3],
+    ])("counts the mana one activation gives: %s", (oracleText, manaGain) => {
+      const card: CardEvaluationInput = {
+        id: "source",
+        name: "Source",
+        staticScore: 30,
+        colors: [],
+        cmc: 1,
+        typeLine: "Artifact",
+        types: ["Artifact"],
+        oracleText,
+      };
+      expect(evaluateDeck([card]).audit.power.fastManaCards).toEqual([
+        { name: "Source", manaGain },
+      ]);
     });
   });
 });
