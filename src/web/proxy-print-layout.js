@@ -190,18 +190,75 @@ export function computeCutMarks(layout, lengthMm = CUT_MARK_LENGTH_MM) {
   return marks;
 }
 
+const GUIDE_CORNER_LENGTH_MM = 5;
+/** Radius of a printed Magic card corner. */
+const CARD_CORNER_RADIUS_MM = 3;
+
+/**
+ * Cutting guide drawn on a card, in millimetres from its cell's top-left corner:
+ * `corners` marks the four trim corners, `outline` follows the rounded trim box.
+ * Segments are `["M"|"L", x, y]`, `["C", x1, y1, x2, y2, x, y]` or `["Z"]`.
+ */
+export function computeCardGuide(layout, style) {
+  const left = layout.bleedMm;
+  const top = layout.bleedMm;
+  const right = left + CARD_TRIM_WIDTH_MM;
+  const bottom = top + CARD_TRIM_HEIGHT_MM;
+  if (style === "corners") {
+    const length = GUIDE_CORNER_LENGTH_MM;
+    return [
+      [left, 1],
+      [right, -1],
+    ].flatMap(([x, dx]) =>
+      [
+        [top, 1],
+        [bottom, -1],
+      ].flatMap(([y, dy]) => [
+        ["M", x + dx * length, y],
+        ["L", x, y],
+        ["L", x, y + dy * length],
+      ]),
+    );
+  }
+  if (style === "outline") {
+    const r = CARD_CORNER_RADIUS_MM;
+    const k = r * (1 - 0.5522847); // cubic Bézier approximation of a quarter circle
+    return [
+      ["M", left + r, top],
+      ["L", right - r, top],
+      ["C", right - k, top, right, top + k, right, top + r],
+      ["L", right, bottom - r],
+      ["C", right, bottom - k, right - k, bottom, right - r, bottom],
+      ["L", left + r, bottom],
+      ["C", left + k, bottom, left, bottom - k, left, bottom - r],
+      ["L", left, top + r],
+      ["C", left, top + k, left + k, top, left + r, top],
+      ["Z"],
+    ];
+  }
+  return [];
+}
+
+/** SVG path data of a card guide. */
+export function cardGuidePath(segments) {
+  return segments.map(([op, ...points]) => op + points.map(round).join(" ")).join("");
+}
+
 /**
  * Splits print slots into sheets.
  *
  * Without duplex, front and back faces simply follow each other. With duplex,
  * every page of fronts is followed by a page of backs whose columns are
  * mirrored, so after a long-edge flip each back lands behind its front; cards
- * without a back face leave their back cell empty.
+ * without a back face get `defaultBack(front)`, or an empty back cell without it.
  *
  * @param {Array<{ face: "front"|"back" }>} slots ordered slots, a back always right after its front
  * @returns {Array<{ side: "front"|"back"|"mixed", cells: Array<object|null> }>}
  */
-export function paginatePrintSlots(slots, { perPage = 9, columns = 3, duplex = false } = {}) {
+export function paginatePrintSlots(
+  slots,
+  { perPage = 9, columns = 3, duplex = false, defaultBack } = {},
+) {
   const pages = [];
   if (!duplex) {
     for (let start = 0; start < slots.length; start += perPage) {
@@ -215,7 +272,7 @@ export function paginatePrintSlots(slots, { perPage = 9, columns = 3, duplex = f
     const slot = slots[i];
     if (slot.face === "back") continue;
     const next = slots[i + 1];
-    pairs.push({ front: slot, back: next?.face === "back" ? next : null });
+    pairs.push({ front: slot, back: next?.face === "back" ? next : (defaultBack?.(slot) ?? null) });
   }
 
   const hasBacks = pairs.some((pair) => pair.back);

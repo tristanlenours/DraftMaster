@@ -87,6 +87,22 @@ export async function deleteCustomCard(id) {
   await runTransaction("readwrite", (store) => store.delete(id));
 }
 
+const CARD_BACK_ID = "print-card-back";
+
+/** The member's own card back image, kept beside the cards (a record without `card`). */
+export async function loadCardBack() {
+  const record = (await openDatabase())
+    ? await runTransaction("readonly", (store) => store.get(CARD_BACK_ID))
+    : memoryStore.get(CARD_BACK_ID);
+  return record?.image ?? null;
+}
+
+export async function saveCardBack(image) {
+  const record = { id: CARD_BACK_ID, image };
+  if (await openDatabase()) await runTransaction("readwrite", (store) => store.put(record));
+  else memoryStore.set(CARD_BACK_ID, record);
+}
+
 /** True when cards persist across reloads (IndexedDB available). */
 export async function isCustomLibraryPersistent() {
   return Boolean(await openDatabase());

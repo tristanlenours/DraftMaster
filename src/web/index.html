@@ -3547,6 +3547,16 @@
           </p>
           <div id="print-fields"></div>
           <div class="production-row">
+            <label class="proxy-inline-select">
+              <span>Couleur des repères de carte</span>
+              <input type="color" id="proxy-opt-guide-color" value="#00c853" />
+            </label>
+            <label class="proxy-checkbox-label">
+              <input type="checkbox" id="proxy-opt-lossless-pdf" />
+              <span>PDF sans perte (environ six fois plus lourd)</span>
+            </label>
+          </div>
+          <div class="production-row">
             <input aria-label="Nom du profil" id="printer-name" value="Maison" maxlength="60" />
             <button class="proxy-mini-btn" id="print-save-profile">Enregistrer le profil</button>
             <button class="proxy-mini-btn" id="print-load-profile">Charger le profil</button>
@@ -3771,6 +3781,32 @@
             <label class="proxy-checkbox-label">
               <input type="checkbox" id="proxy-opt-duplex" />
               <span>Recto-verso aligné</span>
+            </label>
+            <span class="proxy-inline-select" id="proxy-card-back-group" hidden>
+              <label for="proxy-opt-card-back">Dos</label>
+              <select id="proxy-opt-card-back" class="proxy-select proxy-select-compact">
+                <option value="draftmaster">DraftMaster</option>
+                <option value="custom">Mon image</option>
+                <option value="none">Aucun</option>
+              </select>
+              <button type="button" class="proxy-mini-btn" id="proxy-card-back-choose" hidden>
+                Choisir l’image
+              </button>
+              <input
+                type="file"
+                id="proxy-card-back-file"
+                accept="image/png,image/jpeg,image/webp,image/avif"
+                aria-label="Image du dos de carte"
+                hidden
+              />
+            </span>
+            <label class="proxy-inline-select">
+              <span>Repères de carte</span>
+              <select id="proxy-opt-card-guides" class="proxy-select proxy-select-compact">
+                <option value="none">Aucun</option>
+                <option value="corners">Coins</option>
+                <option value="outline">Contour arrondi</option>
+              </select>
             </label>
             <label class="proxy-inline-select">
               <span>Papier</span>

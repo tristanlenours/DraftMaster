@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   CARD_TRIM_HEIGHT_MM,
   CARD_TRIM_WIDTH_MM,
+  cardGuidePath,
+  computeCardGuide,
   computeCutMarks,
   computeSheetLayout,
   paginatePrintSlots,
@@ -105,8 +107,12 @@ describe("computeCutMarks", () => {
 });
 
 describe("paginatePrintSlots", () => {
-  const front = (id: string) => ({ id, face: "front" as const });
-  const back = (id: string) => ({ id, face: "back" as const });
+  interface Slot {
+    readonly id: string;
+    readonly face: "front" | "back";
+  }
+  const front = (id: string): Slot => ({ id, face: "front" });
+  const back = (id: string): Slot => ({ id, face: "back" });
 
   it("chains fronts and backs page by page without duplex", () => {
     const slots = [
@@ -138,5 +144,54 @@ describe("paginatePrintSlots", () => {
   it("skips the back page when no card on the sheet has a back face", () => {
     const pages = paginatePrintSlots([front("a"), front("b")], { duplex: true });
     expect(pages.map((page) => page.side)).toEqual(["front"]);
+  });
+
+  it("fills every other back with the shared card back and mirrors partial rows", () => {
+    const pages = paginatePrintSlots([front("a"), back("a"), front("b"), front("c"), front("d")], {
+      duplex: true,
+      defaultBack: (slot) => back(slot.id + "-cardback"),
+    });
+    expect(pages.map((page) => page.side)).toEqual(["front", "back"]);
+    expect(pages[1]?.cells.map((cell) => cell?.id ?? null)).toEqual([
+      "c-cardback",
+      "b-cardback",
+      "a",
+      null,
+      null,
+      "d-cardback",
+    ]);
+  });
+
+  it("ignores the shared card back without duplex", () => {
+    const pages = paginatePrintSlots([front("a")], { defaultBack: () => back("x") });
+    expect(pages).toEqual([{ side: "mixed", cells: [front("a")] }]);
+  });
+});
+
+describe("computeCardGuide", () => {
+  it("draws two strokes at each trim corner, inside the bleed", () => {
+    const guide = computeCardGuide(computeSheetLayout({ bleedMm: 2 }), "corners");
+    expect(guide.filter(([op]) => op === "M")).toHaveLength(4);
+    const corners = guide.filter((_, index) => index % 3 === 1).map(([, x, y]) => [x, y]);
+    expect(corners).toEqual([
+      [2, 2],
+      [2, 90],
+      [65, 2],
+      [65, 90],
+    ]);
+  });
+
+  it("closes a rounded outline on the 63x88 mm trim box", () => {
+    const guide = computeCardGuide(computeSheetLayout({ bleedMm: 1 }), "outline");
+    const ends = guide.filter(([op]) => op !== "Z").map((segment) => segment.slice(-2) as number[]);
+    expect(Math.min(...ends.map((p) => p[0] ?? NaN))).toBe(1);
+    expect(Math.max(...ends.map((p) => p[0] ?? NaN))).toBe(1 + CARD_TRIM_WIDTH_MM);
+    expect(Math.max(...ends.map((p) => p[1] ?? NaN))).toBe(1 + CARD_TRIM_HEIGHT_MM);
+    expect(guide.filter(([op]) => op === "C")).toHaveLength(4);
+    expect(cardGuidePath(guide)).toMatch(/^M.*Z$/u);
+  });
+
+  it("draws nothing by default", () => {
+    expect(computeCardGuide(computeSheetLayout(), "none")).toEqual([]);
   });
 });

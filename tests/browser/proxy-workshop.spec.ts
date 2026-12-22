@@ -218,6 +218,8 @@ test("two guild members share swaps, print one copy, reject stale writes and und
       (await other.request.post(projects, { data: { name: "incomplet", items: [] } })).status(),
     ).toBe(400);
     await page.locator("#proxy-picker-close-btn").click();
+    // Cards chosen before the reloads above are still in the basket.
+    await page.locator("#proxy-btn-clear-basket").click();
     await page.locator(".proxy-card-tile").first().locator('[data-action="select"]').click();
     await page.selectOption("#proxy-opt-page-format", "a5");
     await page.locator("#production-tools summary").click();
@@ -227,6 +229,8 @@ test("two guild members share swaps, print one copy, reject stale writes and und
     await expect(page.locator("#project-status")).toContainText("partagé");
     await other.reload();
     await expect(other.locator("#project-list")).toContainText("Soirée Lotus");
+    // The basket survives reloads, so opening a project asks before replacing it.
+    other.once("dialog", (d) => void d.accept());
     await other.locator("#project-open").click();
     await expect(other.locator("#proxy-tray-pages")).toContainText("A5");
     await expect(other.locator(".proxy-card-tile").first()).toContainText("Lotus noir");
@@ -262,6 +266,14 @@ test("two guild members share swaps, print one copy, reject stale writes and und
     await expect(page.locator("#project-list")).toContainText("Décalage");
     await other.reload();
     await expect(other.locator("#project-list")).toContainText("Décalage");
+    // The shared project itself comes back with its frozen image.
+    await expect(other.locator("#proxy-tray-count")).toContainText("1 carte");
+    await other.selectOption("#proxy-source-select", "BASKET");
+    await expect(other.locator(".proxy-card-tile img").first()).toHaveAttribute(
+      "src",
+      /projects\?asset/u,
+    );
+    other.once("dialog", (d) => void d.accept());
     await other.locator("#project-open").click();
     await other.locator("#proxy-btn-print-sheets").click();
     await other.locator(".proxy-a4-cell").click();

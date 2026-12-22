@@ -33,16 +33,26 @@ import {
 import {
   getCustomPrintRecords,
   initCustomCardsUi,
+  loadBlobImage,
   renderCustomRecord,
 } from "./proxy-custom-editor.js";
-import { computeCutMarks, computeSheetLayout, paginatePrintSlots } from "./proxy-print-layout.js";
+import {
+  cardGuidePath,
+  computeCardGuide,
+  computeCutMarks,
+  computeSheetLayout,
+  paginatePrintSlots,
+} from "./proxy-print-layout.js";
+import { createCardBackUrl } from "./proxy-card-back.js";
+import { saveCardBack } from "./proxy-custom-store.js";
+import { readBasket, writeBasket } from "./proxy-basket.js";
 import { night, deckRows } from "./proxy-night.js";
 import { takePrintList, takePrintCard } from "./proxy-transfer.js";
 import {cubeVariant} from "./workshop-print.js";
 import { projectsUI } from "./proxy-projects.js";
 import { createGallery } from "./proxy-gallery.js";
 import { qualityPicker } from "./proxy-quality.js";
-import { production, adjustSheets } from "./proxy-production.js";
+import { production, adjustSheets, syncCardBack } from "./proxy-production.js";
 import { buildZipArchive } from "./proxy-zip.js";
 
 import {
@@ -90,6 +100,11 @@ const proxyState = {
   pageFormat: "a4",
   bleedMm: 0, // 0 | 1 | 2 — generated print bleed around each card
   duplex: false, // backs on mirrored pages, aligned after a long-edge flip
+  cardBack: "draftmaster", // "draftmaster" | "custom" | "none", behind single-faced cards
+  cardGuides: "none", // "none" | "corners" | "outline"
+  guideColor: "#00c853",
+  losslessPdf: false,
+  basketRestored: false,
   pickerCard: null,
   pickerSlot: "classic",
   pickerTab: "prints",
@@ -381,7 +396,57 @@ function computeTotalPrintSlots(selections) {
   return total;
 }
 
+/** Backs of the duplex sheets: any front without its own back face gets the shared one. */
+function duplexOptions(cardBackUrl) {
+  return {
+    duplex: proxyState.duplex,
+    defaultBack: cardBackUrl
+      ? (front) => ({
+          face: "back",
+          id: `${String(front.id).replace(/-front$/u, "")}-cardback`,
+          label: `Dos de ${front.label}`,
+          url: cardBackUrl,
+        })
+      : undefined,
+  };
+}
+
+function loadSavedBasket() {
+  const saved = readBasket();
+  if (saved?.basket.length) {
+    for (const card of saved.cards) rememberCard(card);
+    for (const [id, item] of saved.basket) proxyState.basket.set(id, item);
+    for (const [id, kind] of saved.variants) proxyState.perCardVariant.set(id, kind);
+    for (const [id, mode] of saved.modes) proxyState.cardModes.set(id, mode);
+    for (const [id, entry] of saved.entries) proxyState.projectEntries.set(id, entry);
+    proxyState.offsets = saved.offsets;
+    proxyState.projectMode = saved.projectMode;
+    setDefaultVariant(saved.defaultVariant);
+  }
+  proxyState.basketRestored = true;
+  return saved;
+}
+
+let basketStorageWarned = false;
+function saveBasket() {
+  if (!proxyState.basketRestored) return;
+  const catalogIds = new Set(state.cards.map((card) => card.oracleId));
+  if (writeBasket(proxyState, libraryCards(), catalogIds) || basketStorageWarned) return;
+  basketStorageWarned = true;
+  showToast("Panier non conservé : le stockage de ce navigateur est plein ou bloqué.", "warning");
+}
+
+function setDefaultVariant(kind) {
+  proxyState.defaultVariant = kind;
+  for (const option of ["classic", "original"]) {
+    const button = document.getElementById("proxy-global-" + option);
+    button?.classList.toggle("active", kind === option);
+    button?.setAttribute("aria-pressed", String(kind === option));
+  }
+}
+
 function updateBasketTray() {
+  saveBasket();
   const selections = getOrderedBasketSelections();
   const customCount = proxyState.projectMode
     ? 0
@@ -389,18 +454,17 @@ function updateBasketTray() {
   const totalCards = selections.reduce((sum, s) => sum + s.quantity, 0) + customCount;
   const totalSlots = computeTotalPrintSlots(selections) + customCount;
   const layout = computeSheetLayout({ ...proxyState, autoFit: true });
-  const duplex = proxyState.duplex && proxyState.includeBackFaces;
-  const totalPages = duplex
+  const totalPages = proxyState.duplex
     ? paginatePrintSlots(
         [
           ...selections.flatMap((sel) =>
             Array.from({ length: sel.quantity }, () =>
-              sel.hasBackFace ? [{ face: "front" }, { face: "back" }] : [{ face: "front" }],
+              sel.hasBackFace && proxyState.includeBackFaces ? [{ face: "front" }, { face: "back" }] : [{ face: "front" }],
             ).flat(),
           ),
           ...Array.from({ length: customCount }, () => ({ face: "front" })),
         ],
-        { ...layout, duplex },
+        { ...layout, ...duplexOptions(proxyState.cardBack !== "none") },
       ).length
     : Math.ceil(totalSlots / layout.perPage);
 
@@ -887,6 +951,15 @@ async function openPrintSheetsPreview() {
       );
     }
 
+    let cardBackUrl = null;
+    if (proxyState.duplex) {
+      const sourceUrl = await createCardBackUrl(proxyState.cardBack);
+      if (sourceUrl) {
+        cardBackUrl = await createBleedImageUrl(sourceUrl, layout.bleedMm, proxyState);
+        URL.revokeObjectURL(sourceUrl);
+      }
+    }
+
     const slots = [];
     const totalSlots =
       computeTotalPrintSlots(selections) +
@@ -967,11 +1040,19 @@ async function openPrintSheetsPreview() {
     const pages = paginatePrintSlots(slots, {
       perPage: layout.perPage,
       columns: layout.columns,
-      duplex: proxyState.duplex && proxyState.includeBackFaces,
+      ...duplexOptions(cardBackUrl),
     });
     applyPrintPageSize(layout.page);
 
     const cutMarks = proxyState.cropMarks ? buildCutMarksSvg(layout) : "";
+    const guide = {
+      segments: computeCardGuide(layout, proxyState.cardGuides),
+      color: proxyState.guideColor,
+      widthMm: proxyState.guideWidthMm,
+    };
+    const guideSvg = guide.segments.length
+      ? `<svg class="proxy-card-guide" viewBox="0 0 ${layout.cellWidthMm} ${layout.cellHeightMm}" aria-hidden="true"><path d="${cardGuidePath(guide.segments)}" fill="none" stroke="${guide.color}" stroke-width="${guide.widthMm}" /></svg>`
+      : "";
     const pageLabel = layout.page.label;
     const sideLabel = (side) =>
       side === "front"
@@ -994,6 +1075,7 @@ async function openPrintSheetsPreview() {
           return `
             <div class="proxy-a4-cell" data-index="${index}" style="left:${cell.xMm}mm;top:${cell.yMm}mm;width:${layout.cellWidthMm}mm;height:${layout.cellHeightMm}mm">
               <img src="${slot.url}" alt="${escapeHtml(slot.label)}" />
+              ${page.side === "back" ? "" : guideSvg}
             </div>`;
         })
         .join("");
@@ -1007,10 +1089,10 @@ async function openPrintSheetsPreview() {
       sheetsContainer.appendChild(sheet);
     });
 
-    adjustSheets(sheetsContainer, layout, pages, proxyState, showToast);
+    adjustSheets(sheetsContainer, layout, pages, proxyState, showToast, guide);
     if (titleEl) titleEl.textContent = `Planches ${pageLabel} prêtes à imprimer`;
     if (summaryEl) {
-      summaryEl.textContent = `${slots.length} carte${slots.length > 1 ? "s" : ""} sur ${pages.length} page${pages.length > 1 ? "s" : ""} ${pageLabel} (63×88 mm • Échelle 100 %${layout.bleedMm ? ` • fond perdu ${layout.bleedMm} mm` : ""}${proxyState.duplex && proxyState.includeBackFaces ? " • recto-verso" : ""})`;
+      summaryEl.textContent = `${slots.length} carte${slots.length > 1 ? "s" : ""} sur ${pages.length} page${pages.length > 1 ? "s" : ""} ${pageLabel} (63×88 mm • Échelle 100 %${layout.bleedMm ? ` • fond perdu ${layout.bleedMm} mm` : ""}${proxyState.duplex ? " • recto-verso" : ""})`;
     }
 
     modal.hidden = false;
@@ -1025,6 +1107,7 @@ async function openPrintSheetsPreview() {
 }
 
 function closePrintSheetsPreview() {
+  saveBasket(); // per-card offsets are edited in the preview
   clearBleedCache();
   document.getElementById("proxy-print-sheets-container").replaceChildren();
   const modal = document.getElementById("proxy-print-modal");
@@ -1831,16 +1914,10 @@ function bindProxyStudioEvents() {
   });
 
   // Global variant toggle (Classique vs Originale populaire)
-  const kinds = ["classic", "original"];
-  for (const kind of kinds)
+  for (const kind of ["classic", "original"])
     document.getElementById("proxy-global-" + kind)?.addEventListener("click", () => {
-      proxyState.defaultVariant = kind;
       proxyState.perCardVariant.clear();
-      for (const option of kinds) {
-        const button = document.getElementById("proxy-global-" + option);
-        button?.classList.toggle("active", kind === option);
-        button?.setAttribute("aria-pressed", String(kind === option));
-      }
+      setDefaultVariant(kind);
       renderProxyGrid();
     });
   document.getElementById("proxy-card-mode").onchange = (e) => {
@@ -1994,7 +2071,36 @@ function bindProxyStudioEvents() {
   });
   document.getElementById("proxy-opt-duplex")?.addEventListener("change", (e) => {
     proxyState.duplex = Boolean(e.target.checked);
+    syncCardBack(proxyState);
     updateBasketTray();
+  });
+  const backFile = document.getElementById("proxy-card-back-file");
+  document.getElementById("proxy-card-back-choose").onclick = () => backFile.click();
+  document.getElementById("proxy-opt-card-back").addEventListener("change", (e) => {
+    proxyState.cardBack = e.target.value;
+    syncCardBack(proxyState);
+    updateBasketTray();
+  });
+  backFile.addEventListener("change", async () => {
+    const file = backFile.files?.[0];
+    backFile.value = "";
+    if (!file) return;
+    try {
+      await loadBlobImage(file);
+      await saveCardBack(file);
+      showToast("Dos enregistré dans ce navigateur.", "success");
+    } catch {
+      showToast("Image du dos illisible : utilisez PNG, JPEG, WebP ou AVIF.", "error");
+    }
+  });
+  document.getElementById("proxy-opt-card-guides").addEventListener("change", (e) => {
+    proxyState.cardGuides = e.target.value;
+  });
+  document.getElementById("proxy-opt-guide-color").addEventListener("input", (e) => {
+    proxyState.guideColor = e.target.value;
+  });
+  document.getElementById("proxy-opt-lossless-pdf").addEventListener("change", (e) => {
+    proxyState.losslessPdf = e.target.checked;
   });
   document.getElementById("proxy-opt-back-faces")?.addEventListener("change", (e) => {
     proxyState.includeBackFaces = Boolean(e.target.checked);
@@ -2180,18 +2286,25 @@ export async function initProxyStudioView(preferredCubeKey = null) {
       if (["classic", "original"].includes(pref?.preferredSlot))
         proxyState.perCardVariant.set(id, pref.preferredSlot);
     }
+    const saved = loadSavedBasket();
     const params = new URLSearchParams(location.search);
     const requested = params.get("cube");
     proxyState.cube = Object.hasOwn(CUBE_CONFIGS, requested)
       ? requested
-      : preferredCubeKey || state.activeCubeKey || "titou_tribal";
+      : (proxyState.projectMode && Object.hasOwn(CUBE_CONFIGS, saved.cube) && saved.cube) ||
+        preferredCubeKey ||
+        state.activeCubeKey ||
+        "titou_tribal";
     proxyState.sourceKey = "maybe:" + proxyState.cube;
     document.getElementById("proxy-search-input").value = proxyState.searchQuery =
       params.get("card") || "";
     populateSourceSelect();
     bindProxyStudioEvents();
     proxyState.initialized = true;
-    void initCustomCardsUi({ onLibraryChange: updateBasketTray, notify: showToast });
+    void initCustomCardsUi({ onLibraryChange: updateBasketTray, notify: showToast }).then(() => {
+      // A shared project prints its frozen images only.
+      if (proxyState.projectMode) document.getElementById("proxy-custom-section").hidden = true;
+    });
   } else if (preferredCubeKey && (list || queued || proxyState.sourceKey !== "DECK")) {
     if (proxyState.cube !== preferredCubeKey)
       document.getElementById("proxy-search-input").value = proxyState.searchQuery = "";

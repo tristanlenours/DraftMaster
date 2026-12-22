@@ -64,6 +64,11 @@ export interface CutMark {
 }
 export function computeCutMarks(layout: SheetLayout, lengthMm?: number): CutMark[];
 
+export type CardGuideStyle = "none" | "corners" | "outline";
+export type GuideSegment = readonly [op: "M" | "L" | "C" | "Z", ...points: number[]];
+export function computeCardGuide(layout: SheetLayout, style: CardGuideStyle): GuideSegment[];
+export function cardGuidePath(segments: readonly GuideSegment[]): string;
+
 export interface PrintSlotLike {
   readonly face: "front" | "back";
 }
@@ -73,5 +78,10 @@ export interface PrintPage<T extends PrintSlotLike> {
 }
 export function paginatePrintSlots<T extends PrintSlotLike>(
   slots: readonly T[],
-  options?: { readonly perPage?: number; readonly columns?: number; readonly duplex?: boolean },
+  options?: {
+    readonly perPage?: number;
+    readonly columns?: number;
+    readonly duplex?: boolean;
+    readonly defaultBack?: (front: T) => T | null;
+  },
 ): PrintPage<T>[];
