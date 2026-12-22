@@ -2,6 +2,8 @@ import { loadWorkshopAnalysis } from "./analysis.ts";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, mkdir, link, unlink, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
+import { createCubeDirectory, type CubeDirectory } from "../cubes/cube-directory.ts";
+import { workshopCardFromRaw, type RawCubeRow } from "./raw-card.ts";
 import {
   changeList,
   dismissedSuggestions,
@@ -12,71 +14,17 @@ import {
 
 export class Conflict extends Error {}
 type Version = Workshop & { base: string; revision: number };
-export function createWorkshopStore(root: string, directory: string) {
+export function createWorkshopStore(
+  root: string,
+  directory: string,
+  cubeDirectory: CubeDirectory = createCubeDirectory(root, directory),
+) {
   const seeds = new Map<string, Promise<Version>>();
   async function seed(cube: string): Promise<Version> {
     const raw = JSON.parse(
-      await readFile(join(root, "data", "cubes", cube, "cubecobra-raw.json"), "utf8"),
-    ) as {
-      cards: {
-        mainboard: {
-          cmc?: number;
-          tags?: string[];
-          finish?: string;
-          status?: string;
-          notes?: string;
-          colors?: string[];
-          colorCategory?: string;
-          type_line?: string;
-          details: {
-            cmc: number;
-            colors: string[];
-            set: string;
-            collector_number: string;
-            layout: string;
-            language: string;
-            rarity: string;
-            artist: string;
-            mtgo_id?: number;
-            oracle_id: string;
-            name: string;
-            scryfall_id: string;
-            image_normal: string;
-            oracle_text?: string;
-            type?: string;
-          };
-        }[];
-      };
-    };
-    const cards = raw.cards.mainboard.map(({ details: d, ...row }): WorkshopCard => {
-      if (!d.oracle_id || !d.name) throw new Error("Missing identity");
-      return {
-        oracleId: d.oracle_id,
-        name: d.name,
-        scryfallId: d.scryfall_id,
-        setCode: d.set,
-        collectorNumber: d.collector_number,
-        lang: d.language,
-        doubleFaced: ["transform", "modal_dfc", "double_faced_token", "reversible_card"].includes(
-          d.layout,
-        ),
-        cmc: row.cmc ?? d.cmc,
-        colors: row.colors ?? d.colors,
-        metadata: {
-          tags: row.tags?.join(", ") ?? "",
-          status: row.status ?? "Not Owned",
-          Finish: row.finish ?? "Non-foil",
-          Notes: row.notes ?? "",
-          Rarity: d.rarity,
-          Artist: d.artist,
-          "MTGO ID": String(d.mtgo_id ?? ""),
-          "Color Category": row.colorCategory ?? "",
-        },
-        imageUrl: d.image_normal,
-        typeLine: row.type_line ?? d.type ?? "",
-        oracleText: d.oracle_text ?? "",
-      };
-    });
+      await readFile(join(cubeDirectory(cube), "cubecobra-raw.json"), "utf8"),
+    ) as { readonly cards: { readonly mainboard: readonly RawCubeRow[] } };
+    const cards = raw.cards.mainboard.map(workshopCardFromRaw);
     const base = createHash("sha256")
       .update(JSON.stringify(cards.map((c) => [c.oracleId, c.scryfallId])))
       .digest("hex");
@@ -86,7 +34,10 @@ export function createWorkshopStore(root: string, directory: string) {
     if (!/^[a-z0-9_]+$/u.test(cube)) throw new Error("Invalid cube");
     const initial = seeds.get(cube) ?? seed(cube);
     seeds.set(cube, initial);
-    const start = await initial;
+    const start = await initial.catch((error: unknown) => {
+      seeds.delete(cube);
+      throw error;
+    });
     const dir = join(directory, cube);
     let files: string[];
     try {
@@ -144,7 +95,7 @@ export function createWorkshopStore(root: string, directory: string) {
   const candidates = new Map<string, Promise<WorkshopCard[]>>();
   async function loadSuggestions(cube: string) {
     const report = JSON.parse(
-      await readFile(join(root, "data", "cubes", cube, "cube-suggestions.json"), "utf8"),
+      await readFile(join(cubeDirectory(cube), "cube-suggestions.json"), "utf8"),
     ) as { maybeboard: { card: { name: string; oracleId: string; set?: string } }[] };
     const metadata = JSON.parse(
       await readFile(join(root, "data", "benchmarks", "card-release-metadata.json"), "utf8").catch(
@@ -175,7 +126,7 @@ export function createWorkshopStore(root: string, directory: string) {
     const suggested = await suggestions(cube);
     const dismissed = [...dismissedSuggestions(list)];
     try {
-      const model = models.get(cube) ?? loadWorkshopAnalysis(root, cube);
+      const model = models.get(cube) ?? loadWorkshopAnalysis(root, cube, cubeDirectory(cube));
       models.set(cube, model);
       return { ...list, suggested, dismissed, analysis: (await model)(list.cards) };
     } catch {

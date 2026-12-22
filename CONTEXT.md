@@ -93,6 +93,14 @@ _Avoid_: Live cube, current cube list
 The versioned list of exact printings the guild actually owns for a cube, edited in Cartes. A Draft multijoueur plays it when it is complete enough, through a Snapshot de cube frozen when the draft starts.
 _Avoid_: Shared cube, workshop list
 
+**Proposition de cube**:
+A complete cube drawn up from a member's idea: name, one archetype per color pair, card list, figures and reserves. It is not saved, and becomes a Cube de guilde only when a member confirms it.
+_Avoid_: Draft cube, generated cube
+
+**Cube de guilde**:
+A cube created in the app from a Proposition de cube. It follows the same path as a published cube, but its archetypes were written by the AI and never reviewed, so its solo drafts do not count for the records.
+_Avoid_: Custom cube, AI cube, published cube
+
 **Session de draft**:
 One identified execution of a draft using a fixed Snapshot de cube, seed, rules version, and participant configuration.
 _Avoid_: Game, run

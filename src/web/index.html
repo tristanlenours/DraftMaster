@@ -476,6 +476,103 @@
           </div>
         </div>
 
+        <section class="guild-cubes" id="guild-cubes" aria-labelledby="guild-cubes-title" hidden>
+          <div class="guild-cubes-head">
+            <div>
+              <h2 id="guild-cubes-title">Cubes de la guilde</h2>
+              <p>Décrivez un cube : l’IA le conçoit avec les cartes de la bibliothèque.</p>
+            </div>
+            <button
+              type="button"
+              class="btn-primary-action"
+              id="guild-cube-new"
+              aria-expanded="false"
+              aria-controls="guild-creator"
+              hidden
+            >
+              Créer un cube
+            </button>
+          </div>
+          <div class="guild-creator" id="guild-creator" hidden>
+            <form id="guild-cube-form">
+              <label class="guild-field" for="guild-cube-idea">
+                <span>Votre idée</span>
+                <textarea
+                  id="guild-cube-idea"
+                  name="idea"
+                  rows="3"
+                  minlength="10"
+                  maxlength="600"
+                  required
+                  placeholder="Ex. Elfes contre gobelins contre dragons, des parties rapides et faciles à suivre"
+                ></textarea>
+              </label>
+              <div class="guild-field-row">
+                <label class="guild-field" for="guild-cube-size">
+                  <span>Taille</span>
+                  <select id="guild-cube-size" name="size">
+                    <option value="360">360 cartes, pour 8 joueurs</option>
+                    <option value="450">450 cartes, plus de variété</option>
+                    <option value="540">540 cartes, encore plus</option>
+                  </select>
+                </label>
+                <label class="guild-field" for="guild-cube-power">
+                  <span>Puissance</span>
+                  <select id="guild-cube-power" name="power">
+                    <option value="pauper">Pauper : communes</option>
+                    <option value="peasant">Peasant : communes et inco</option>
+                    <option value="synergy" selected>Synergies : toutes raretés, sans excès</option>
+                    <option value="vintage">Vintage : tout, Power compris</option>
+                  </select>
+                </label>
+              </div>
+              <div class="guild-creator-buttons">
+                <button type="submit" class="btn-primary-action" id="guild-cube-submit">
+                  Proposer un cube
+                </button>
+                <button type="button" class="guild-btn guild-btn-quiet" id="guild-creator-close">
+                  Fermer
+                </button>
+              </div>
+            </form>
+            <p id="guild-creator-status" class="guild-creator-status" role="status"></p>
+            <div class="guild-proposal" id="guild-proposal" hidden>
+              <form id="guild-proposal-form">
+                <label class="guild-field" for="guild-cube-name">
+                  <span>Nom du cube</span>
+                  <input id="guild-cube-name" type="text" maxlength="50" required />
+                </label>
+                <label class="guild-field" for="guild-cube-owner">
+                  <span>Votre pseudo</span>
+                  <input
+                    id="guild-cube-owner"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="nickname"
+                    required
+                  />
+                </label>
+                <button type="submit" class="btn-primary-action" id="guild-cube-save">
+                  Enregistrer le cube
+                </button>
+              </form>
+              <p id="guild-proposal-text"></p>
+              <ul class="guild-figures" id="guild-proposal-figures"></ul>
+              <div class="guild-warnings" id="guild-proposal-warnings" hidden>
+                <h3>À savoir avant d’enregistrer</h3>
+                <ul id="guild-proposal-warnings-list"></ul>
+              </div>
+              <h3>Dix archétypes</h3>
+              <div class="guild-archetypes" id="guild-proposal-archetypes"></div>
+              <details class="guild-card-list">
+                <summary>Voir toutes les cartes</summary>
+                <div id="guild-proposal-cards"></div>
+              </details>
+            </div>
+          </div>
+          <div class="guild-cubes-list" id="guild-cubes-list"></div>
+        </section>
+
         <!-- Mobile View Controls (Mode Switcher + Cube Selector Pills) -->
         <div class="cubes-mobile-controls" id="cubes-mobile-controls">
           <!-- Mode Toggle: Cards vs Table -->
@@ -911,6 +1008,7 @@
         </div>
 
         <!-- Detailed Cube Deep-Dive Section (Dynamic Content) -->
+        <div class="guild-cube-actions" id="guild-cube-actions" hidden></div>
         <div class="cube-detail-panel" id="cube-detail-panel">
           <!-- Populated dynamically by app.js: renderCubeDetail(cubeKey) -->
         </div>

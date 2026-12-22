@@ -30,6 +30,7 @@ export function selectCube(cubeKey) {
   });
 
   renderCubeDetail(cubeKey);
+  window.dispatchEvent(new CustomEvent("draftmaster-cube-selected", { detail: cubeKey }));
 }
 
 // Render Cubes Synthetic Page & Detailed Deep Dive
@@ -328,16 +329,16 @@ function renderCubeDetail(cubeKey) {
           <div class="arch-card-header">
             <div>
               <div class="arch-color-row">${colorBadges} ${splashBadges}</div>
-              <h3 class="arch-card-title">${arch.name}</h3>
+              <h3 class="arch-card-title">${escapeHtml(arch.name)}</h3>
             </div>
             <span class="arch-cat-badge badge-${arch.category}">${arch.category}</span>
           </div>
 
-          <p class="arch-description">${arch.description}</p>
+          <p class="arch-description">${escapeHtml(arch.description)}</p>
 
           <div class="arch-gameplan-box">
             <strong>🎯 Plan de jeu :</strong>
-            <p>${arch.gameplan}</p>
+            <p>${escapeHtml(arch.gameplan)}</p>
           </div>
 
           <div class="arch-cards-section">
@@ -381,7 +382,7 @@ function renderCubeDetail(cubeKey) {
     <div class="cube-detail-hero">
       ${
         meta.coverImage
-          ? `<div class="cube-detail-cover"><img src="/${meta.coverImage}" alt="${meta.name}" class="cube-detail-img" /></div>`
+          ? `<div class="cube-detail-cover"><img src="/${meta.coverImage}" alt="${escapeHtml(meta.name)}" class="cube-detail-img" /></div>`
           : ""
       }
       <div class="cube-detail-hero-content">
@@ -389,9 +390,9 @@ function renderCubeDetail(cubeKey) {
           <span class="badge badge-accent">${formatPowerTier(meta.powerTier)}</span>
           <span class="badge badge-subtle">Tour Fondamental T${ft.targetTurn}</span>
         </div>
-        <h2 class="cube-detail-name">${meta.name}</h2>
-        <span class="cube-detail-owner">Architecte : ${meta.owner} • ${cardCount} cartes répertoriées</span>
-        <p class="cube-detail-desc">${meta.description || meta.philosophy || ""}</p>
+        <h2 class="cube-detail-name">${escapeHtml(meta.name)}</h2>
+        <span class="cube-detail-owner">Architecte : ${escapeHtml(meta.owner)} • ${cardCount} cartes répertoriées</span>
+        <p class="cube-detail-desc">${escapeHtml(meta.description || meta.philosophy || "")}</p>
         <div class="cube-detail-actions">
           <button type="button" class="btn-primary-action" id="btn-open-cube-matrix" data-cube-target="${cubeKey}">
             🎴 Consulter les ${cardCount} cartes de ce Cube dans la Matrice ➔

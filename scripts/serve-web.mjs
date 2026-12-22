@@ -33,6 +33,14 @@ import { toCardEvaluationInput } from "../src/cards/evaluation-input.ts";
 import { createDeckLabHttpHandler } from "../src/deck-lab/http-handler.ts";
 import { createPlayableCubes } from "../src/cube-workshop/playable-cube.ts";
 import { createWorkshopStore } from "../src/cube-workshop/store.ts";
+import { createGuildCubes } from "../src/cube-creation/guild-cubes.ts";
+import { createGuildCubesHttpHandler } from "../src/cube-creation/http-handler.ts";
+import { loadCardLibrary } from "../src/cube-creation/library.ts";
+import {
+  createCubeDirectory,
+  guildCubesDirectory,
+  GUILD_CUBE_PREFIX,
+} from "../src/cubes/cube-directory.ts";
 import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts";
 import { readTranslationProviders } from "../src/proxy-scans/translate.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
@@ -106,6 +114,10 @@ function resolveStaticFile(pathname, roots) {
     relativePath = pathname.slice("/data/".length);
     if (!PUBLIC_DATA_PREFIXES.some((prefix) => relativePath.startsWith(prefix))) return null;
     root = roots.dataDir;
+    if (relativePath.startsWith(`cubes/${GUILD_CUBE_PREFIX}`)) {
+      relativePath = relativePath.slice("cubes/".length);
+      root = roots.guildCubesDir;
+    }
   } else if (pathname.startsWith("/reports/")) {
     relativePath = pathname.slice("/reports/".length);
     root = roots.reportsDir;
@@ -483,7 +495,17 @@ export function createRequestHandler(options = {}) {
     options.trustProxyHeaders ?? Boolean(process.env.RAILWAY_ENVIRONMENT_NAME);
   const loginLimiter = createLoginLimiter();
   const handlerReportsDir = resolve(options.reportsDirectory ?? reportsDir);
-  const staticRoots = { dataDir: resolve(rootDir, "data"), reportsDir: handlerReportsDir, webDir };
+  const workshopDirectory = resolve(
+    options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"),
+  );
+  const cubeDirectory = createCubeDirectory(rootDir, workshopDirectory);
+  const loadCubeContext = (cubeKey) => loadCoachContext(rootDir, cubeKey, cubeDirectory(cubeKey));
+  const staticRoots = {
+    dataDir: resolve(rootDir, "data"),
+    guildCubesDir: guildCubesDirectory(workshopDirectory),
+    reportsDir: handlerReportsDir,
+    webDir,
+  };
   const allowedOrigins = parseAllowedOrigins(
     options.corsAllowedOrigins ?? process.env.CORS_ALLOWED_ORIGINS,
   );
@@ -508,7 +530,7 @@ export function createRequestHandler(options = {}) {
     if (!multiplayerCoachContexts.has(cubeKey)) {
       multiplayerCoachContexts.set(
         cubeKey,
-        loadCoachContext(rootDir, cubeKey).then((result) => {
+        loadCubeContext(cubeKey).then((result) => {
           if (!result.ok) {
             multiplayerCoachContexts.delete(cubeKey);
             throw new Error(`${result.error.code}: ${result.error.message}`);
@@ -523,7 +545,7 @@ export function createRequestHandler(options = {}) {
     if (!multiplayerArenaMetadata.has(cubeKey)) {
       multiplayerArenaMetadata.set(
         cubeKey,
-        readFile(resolve(rootDir, "data", "cubes", cubeKey, "cubecobra-raw.json"), "utf8").then(
+        readFile(join(cubeDirectory(cubeKey), "cubecobra-raw.json"), "utf8").then(
           (text) => {
             const raw = JSON.parse(text);
             return new Map(
@@ -553,12 +575,22 @@ export function createRequestHandler(options = {}) {
       : isTestEnv
         ? undefined
         : multiplayerLlm;
-  const workshop = createWorkshopStore(
-    rootDir,
-    resolve(
-      options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"),
-    ),
-  );
+  const workshop = createWorkshopStore(rootDir, workshopDirectory, cubeDirectory);
+  const cubeCreationAi =
+    options.cubeCreationAi ??
+    (!isTestEnv && multiplayerLlm.hasConfiguredKeys()
+      ? (systemPrompt, userPrompt, limits) =>
+          multiplayerLlm.generateJson(systemPrompt, userPrompt, limits)
+      : undefined);
+  const guildCubes = createGuildCubes({
+    workshopDirectory,
+    loadLibrary: () => loadCardLibrary(rootDir),
+    askAi: cubeCreationAi,
+  });
+  const guildCubesHandler = createGuildCubesHttpHandler({
+    cubes: guildCubes,
+    allowChanges: authRequired,
+  });
   const playableCubes = createPlayableCubes({
     workshop,
     loadContext: loadMultiplayerCoachContext,
@@ -570,6 +602,7 @@ export function createRequestHandler(options = {}) {
       createFileSoloDraftStore(options.soloSessionsDirectory ?? draftSessionsDir),
     finalDeckCoach,
     languageModel: soloLanguageModel,
+    loadContext: loadCubeContext,
     reportsDirectory: handlerReportsDir,
     reportsUrlPrefix: "/reports",
     adminDraftsPath,
@@ -653,7 +686,10 @@ export function createRequestHandler(options = {}) {
               gateway: createTournamentSupabaseGateway(client),
             });
       })(),
-      cubeCatalog: createTournamentCubeCatalog({ projectRoot: rootDir }),
+      cubeCatalog: createTournamentCubeCatalog({
+        projectRoot: rootDir,
+        guildCubes: { list: guildCubes.documents, directory: cubeDirectory },
+      }),
       now: () => new Date().toISOString(),
       createId: randomUUID,
       createSeed: () => randomBytes(4).readInt32BE(0),
@@ -680,7 +716,7 @@ export function createRequestHandler(options = {}) {
     },
     loadCubeSnapshot: async (cubeKey) => {
       try {
-        const snap = await loadActiveCubeSnapshot(rootDir, cubeKey);
+        const snap = await loadActiveCubeSnapshot(rootDir, cubeKey, cubeDirectory(cubeKey));
         if (snap.ok) {
           return snap.value.cards.map((c) => c.name);
         }
@@ -693,7 +729,7 @@ export function createRequestHandler(options = {}) {
   const deckLabHandler = createDeckLabHttpHandler({
     projectRoot: rootDir,
     loadContext: async (cubeKey) => {
-      const context = await loadCoachContext(rootDir, cubeKey);
+      const context = await loadCubeContext(cubeKey);
       if (context.ok) {
         return {
           ...context.value,
@@ -708,7 +744,7 @@ export function createRequestHandler(options = {}) {
       if (context.error.code !== "CONTEXT_NOT_READY") {
         throw new Error(context.error.message);
       }
-      const snapshot = await loadActiveCubeSnapshot(rootDir, cubeKey);
+      const snapshot = await loadActiveCubeSnapshot(rootDir, cubeKey, cubeDirectory(cubeKey));
       if (!snapshot.ok && snapshot.error.code !== "INSUFFICIENT_CARDS") {
         throw new Error(snapshot.error.message);
       }
@@ -981,6 +1017,9 @@ export function createRequestHandler(options = {}) {
       return;
     }
     if (await deckLabHandler(req, res)) {
+      return;
+    }
+    if (await guildCubesHandler(req, res)) {
       return;
     }
     if (await proxyScansHandler(req, res)) {

@@ -1838,6 +1838,10 @@ async function handleDeckImportSubmit() {
 function populateSourceSelect() {
   const select = document.getElementById("proxy-source-select");
   if (!select) return;
+  if (!Object.hasOwn(CUBE_CONFIGS, proxyState.cube)) {
+    // A guild cube withdrawn while the studio had it open.
+    proxyState.cube = proxyState.sourceKey = Object.keys(CUBE_CONFIGS)[0];
+  }
   const current = proxyState.sourceKey;
   select.innerHTML = "";
   for (const [key, cfg] of Object.entries(CUBE_CONFIGS)) {
@@ -2335,6 +2339,7 @@ export async function initProxyStudioView(preferredCubeKey = null) {
       params.get("card") || "";
     populateSourceSelect();
     bindProxyStudioEvents();
+    window.addEventListener("draftmaster-cubes-change", populateSourceSelect);
     proxyState.initialized = true;
     void initCustomCardsUi({ onLibraryChange: updateBasketTray, notify: showToast }).then(() => {
       // A shared project prints its frozen images only.

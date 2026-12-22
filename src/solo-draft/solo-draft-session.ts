@@ -283,7 +283,9 @@ export class SoloDraftSession {
         ? input.seed
         : Math.floor(Math.random() * 2147483647);
     const cubeKey = input.cubeKey ?? "titou_tribal";
-    const coachContextResult = await loadCoachContext(process.cwd(), cubeKey);
+    const loadContext =
+      input.loadContext ?? ((key: string) => loadCoachContext(process.cwd(), key));
+    const coachContextResult = await loadContext(cubeKey);
     if (!coachContextResult.ok) {
       throw new Error(
         `Failed to load CoachContext: ${coachContextResult.error.code}: ${coachContextResult.error.message}`,
@@ -508,7 +510,9 @@ export class SoloDraftSession {
       languageModel: input.languageModel,
       startedAtTimestamp: restoring.startedAtTimestamp,
     });
-    if (input.practice) session.homologated = false;
+    // Records only compare drafts guided by a reviewed profile on a published list.
+    if (input.practice || coachContext.cubeMeta.meta.coachReadiness.status !== "ready")
+      session.homologated = false;
     session.prefetchPickAdvice();
     return session;
   }
@@ -1894,11 +1898,12 @@ export class SoloDraftSession {
 
   public static async restore(
     saved: SoloDraftPersistenceSnapshot,
-    dependencies: { readonly languageModel?: CoachLanguageModel | undefined } = {},
+    dependencies: Pick<SoloDraftStartInput, "languageModel" | "loadContext"> = {},
   ): Promise<SoloDraftSession> {
     const session = await SoloDraftSession.create(
       {
         languageModel: dependencies.languageModel,
+        loadContext: dependencies.loadContext,
         playerName: saved.playerName,
         magicienSlug: saved.magicienSlug,
         cubeKey: saved.cubeKey ?? "titou_tribal",
