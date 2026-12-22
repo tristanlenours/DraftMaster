@@ -1,9 +1,12 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import type { PlayableList } from "../cube-workshop/playable-cube.ts";
 import type { MultiplayerDraftCoordinator, MultiplayerResult } from "./types.ts";
 
 export interface MultiplayerDraftHttpHandlerDependencies {
   readonly coordinator: MultiplayerDraftCoordinator;
+  /** Which list of the cube the next draft will play. */
+  readonly describeCubeList?: (cubeKey: string) => Promise<PlayableList>;
 }
 
 export type MultiplayerDraftHttpHandler = (
@@ -104,6 +107,21 @@ export function createMultiplayerDraftHttpHandler(
     if (url.pathname === "/api/multiplayer/lobby" && request.method === "GET") {
       const result = await dependencies.coordinator.getLobby();
       sendResult(response, result, (state) => ({ state }));
+      return true;
+    }
+
+    if (url.pathname === "/api/multiplayer/cube-list" && request.method === "GET") {
+      const cubeKey = url.searchParams.get("cubeKey") ?? "";
+      if (!dependencies.describeCubeList || !/^[a-z0-9_]+$/u.test(cubeKey)) {
+        sendInvalidInput(response, "Le cube demande est inconnu.");
+        return true;
+      }
+      try {
+        const list = await dependencies.describeCubeList(cubeKey);
+        sendJson(response, 200, { ok: true, list });
+      } catch {
+        sendInvalidInput(response, "La liste de ce cube est indisponible.");
+      }
       return true;
     }
 

@@ -8,6 +8,7 @@ import type {
   TournamentCommand,
   TournamentCoordinator,
   TournamentCoordinatorDependencies,
+  TournamentCubeSnapshot,
   TournamentCubeSummary,
   TournamentError,
   TournamentListQuery,
@@ -123,7 +124,7 @@ class DefaultTournamentCoordinator implements TournamentCoordinator {
 
     const validation = this.validateSetup(command, current);
     if (!validation.ok) return validation;
-    const snapshot = await this.dependencies.cubeCatalog.loadSnapshot(command.cubeKey);
+    const snapshot = await this.resolveSetupCube(command, current);
     if (!snapshot.ok) return snapshot;
 
     const occurredAt = this.dependencies.now();
@@ -154,6 +155,21 @@ class DefaultTournamentCoordinator implements TournamentCoordinator {
       response: nextState,
     });
     return committed.ok ? { ok: true, value: committed.value.tournament } : committed;
+  }
+
+  /** A drafted physical list stays the tournament's cube; otherwise the published one is used. */
+  private async resolveSetupCube(
+    command: Extract<Readonly<TournamentCommand>, { readonly type: "replace-setup" }>,
+    current: Readonly<TournamentProjection>,
+  ): Promise<TournamentResult<TournamentCubeSnapshot>> {
+    if (command.playedCube?.cubeKey === command.cubeKey) {
+      return { ok: true, value: command.playedCube };
+    }
+    const { cube } = current;
+    if (cube?.cubeKey === command.cubeKey && cube.payload.source.provider === "DraftMaster") {
+      return { ok: true, value: cube };
+    }
+    return this.dependencies.cubeCatalog.loadSnapshot(command.cubeKey);
   }
 
   private async startTournament(

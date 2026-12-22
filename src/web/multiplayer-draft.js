@@ -1,4 +1,4 @@
-import {printList} from "./proxy-transfer.js";
+import { printDraft, printList } from "./proxy-transfer.js";
 import { loadImageWithFallback } from "./card-image.js";
 import {
   getCardDisplayName,
@@ -54,6 +54,7 @@ function getElements() {
     status: document.getElementById("multi-lobby-status"),
     cubeName: document.getElementById("multi-cube-name"),
     cubeLock: document.getElementById("multi-cube-lock"),
+    cubeList: document.getElementById("multi-cube-list"),
     participants: document.getElementById("multi-participants"),
     waiting: document.getElementById("multi-waiting-message"),
     resumePanel: document.getElementById("multi-resume-panel"),
@@ -90,6 +91,7 @@ function getElements() {
     copyExport: document.getElementById("multi-copy-export"),
     downloadExport: document.getElementById("multi-download-export"),
     copyTournamentExport: document.getElementById("multi-copy-tournament-export"),
+    createTournament: document.getElementById("multi-create-tournament"),
     downloadTournamentExport: document.getElementById("multi-download-tournament-export"),
   };
 }
@@ -126,8 +128,40 @@ function renderSeats(container, lobby) {
   });
 }
 
+let cubeListRequest = null;
+
+/** Says which list the table will play; asked again whenever the open Salon changes. */
+async function refreshCubeList(lobby) {
+  const { cubeList } = getElements();
+  if (!cubeList || lobby.status !== "open") return;
+  const request = lobby.cubeKey ? `${lobby.cubeKey}:${String(lobby.revision)}` : null;
+  if (request === cubeListRequest) return;
+  cubeListRequest = request;
+  if (!request) {
+    cubeList.hidden = true;
+    return;
+  }
+  try {
+    const response = await fetch(
+      `/api/multiplayer/cube-list?cubeKey=${encodeURIComponent(lobby.cubeKey)}`,
+      { cache: "no-store" },
+    );
+    const { list } = await response.json();
+    if (request !== cubeListRequest || currentLobby?.status !== "open") return;
+    cubeList.hidden = !list;
+    if (!list) return;
+    cubeList.textContent =
+      list.kind === "physical"
+        ? `Liste physique v${String(list.revision)} · ${String(list.cardCount)} cartes, dans leurs éditions exactes.`
+        : `Liste publiée · ${String(list.cardCount)} cartes.${list.reason ? ` Liste physique non jouable : ${list.reason}` : ""}`;
+  } catch {
+    if (request === cubeListRequest) cubeList.hidden = true;
+  }
+}
+
 function renderLobby(lobby) {
   currentLobby = lobby;
+  void refreshCubeList(lobby);
   const elements = getElements();
   const storedToken = localStorage.getItem(RESUME_TOKEN_KEY);
   const storedParticipantId = localStorage.getItem(PARTICIPANT_ID_KEY);
@@ -327,6 +361,10 @@ function renderPlayerState(playerState) {
     : null;
   if (roundKey !== previousRoundKey) selectedCardInstanceId = null;
   currentPlayerState = playerState;
+  if (elements.cubeList && playerState.workshopRevision && currentLobby?.status === "drafting") {
+    elements.cubeList.hidden = false;
+    elements.cubeList.textContent = `Liste physique v${String(playerState.workshopRevision)}, figée pour ce draft.`;
+  }
   if (elements.draftPanel) elements.draftPanel.hidden = false;
   if (elements.roundTitle) {
     elements.roundTitle.textContent =
@@ -814,6 +852,62 @@ async function downloadTournamentDeckExport() {
   }
 }
 
+/** A physical list prints its exact editions; Arena availability never matters on paper. */
+async function printDeck() {
+  try {
+    const { deckWorkspace, pool, workshopRevision } = currentPlayerState ?? {};
+    if (!workshopRevision) {
+      printList(await fetchTournamentDeckExport());
+      return;
+    }
+    const kept = new Set(deckWorkspace.maindeckCardInstanceIds);
+    printDraft(
+      pool
+        .filter((card) => kept.has(card.instanceId))
+        .map((card) => ({ ...card, workshopPrint: card.printingId })),
+      deckWorkspace.basicLands,
+    );
+  } catch (error) {
+    showFeedback(error instanceof Error ? error.message : "Impression impossible.", true);
+  }
+}
+
+async function createTournament() {
+  const { createTournament: button } = getElements();
+  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  if (!button || !resumeToken) return;
+  button.disabled = true;
+  showFeedback("");
+  try {
+    const response = await fetch("/api/tournaments/from-draft", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${resumeToken}` },
+    });
+    const payload = await response.json();
+    if (!response.ok || !payload.ok) {
+      throw new Error(payload.error?.message ?? "Impossible de créer le tournoi.");
+    }
+    const missing = payload.missingDecks.join(", ");
+    window.dispatchEvent(
+      new CustomEvent("draftmaster-tournament", {
+        detail: {
+          tournamentId: payload.tournament.tournamentId,
+          message: missing
+            ? `Tournoi prêt. Decks à compléter : ${missing}. Ces joueurs les ajoutent en finalisant leur liste, puis « Créer le tournoi ».`
+            : "Tournoi prêt : joueurs et decks du draft sont inscrits.",
+        },
+      }),
+    );
+  } catch (error) {
+    showFeedback(
+      error instanceof Error ? error.message : "Impossible de créer le tournoi.",
+      true,
+    );
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function resumeWithCode() {
   const elements = getElements();
   const resumeToken = elements.importCode?.value.trim();
@@ -892,9 +986,8 @@ export function initMultiplayerDraftView() {
     getElements().recommendDeck?.addEventListener("click", () => void recommendDeck());
     getElements().analyzeDeck?.addEventListener("click", () => void saveDeck(false));
     getElements().finalizeDeck?.addEventListener("click", () => void saveDeck(true));
-    document.getElementById("multi-print")?.addEventListener("click",async()=>{
-      try{printList(await fetchMtgaExport());}catch(e){showFeedback(e.message,true);}
-    });
+    document.getElementById("multi-print")?.addEventListener("click", () => void printDeck());
+    getElements().createTournament?.addEventListener("click", () => void createTournament());
     getElements().copyExport?.addEventListener("click", () => void copyMtgaExport());
     getElements().downloadExport?.addEventListener("click", () => void downloadMtgaExport());
     getElements().copyTournamentExport?.addEventListener(

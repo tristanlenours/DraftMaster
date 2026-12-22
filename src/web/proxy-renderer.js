@@ -9,7 +9,7 @@
 
 import { computeCardCrop, toFrenchText, toRenderCard } from "./proxy-custom-cards.js";
 import { cropMpcRender, isM15CompatibleRender, isMpcVariant } from "./proxy-mpc.js";
-import { canRetextVariant, normalizeManaCost } from "./proxy-retext-core.js";
+import { canRetextVariant, losesSecondPart, normalizeManaCost } from "./proxy-retext-core.js";
 import { renderRetextedCanvas } from "./proxy-retext.js";
 
 export const PROXY_CANVAS_WIDTH = 745;
@@ -132,8 +132,9 @@ export function toProxiedImageUrl(remoteOrLocalUrl) {
 export function shouldUseFrenchCanvasRender(variant, french, renderMode = "hybrid") {
   if (!variant || variant.frozen) return false;
   if (renderMode === "raw") return false;
-  if (renderMode === "force_fr") return true;
   if (french?.source === "custom") return true;
+  if (losesSecondPart(variant, french)) return false;
+  if (renderMode === "force_fr") return true;
   return !variant.isOfficialFrenchScan;
 }
 
@@ -931,6 +932,7 @@ export async function renderProxyCardDataUrl({
             variant.backFace.printedText ||
             variant.backFace.oracleText,
           flavorText: "",
+          backFaceName: undefined,
         }
       : french;
 

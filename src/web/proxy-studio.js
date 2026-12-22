@@ -48,7 +48,7 @@ import { saveCardBack } from "./proxy-custom-store.js";
 import { readBasket, writeBasket } from "./proxy-basket.js";
 import { night, deckRows } from "./proxy-night.js";
 import { takePrintList, takePrintCard } from "./proxy-transfer.js";
-import {cubeVariant} from "./workshop-print.js";
+import { canTranslateExact, createEditionBook, exactEntry } from "./proxy-editions.js";
 import { projectsUI } from "./proxy-projects.js";
 import { createGallery } from "./proxy-gallery.js";
 import { qualityPicker } from "./proxy-quality.js";
@@ -192,8 +192,35 @@ function buildFallbackEntry(card) {
   };
 }
 
+const editionBook = createEditionBook();
+
+/** Frame of a physical card's exact edition, once known. */
+function editionOf(card) {
+  return editionBook.find(card, proxyState.catalogEntries[card.oracleId]);
+}
+
+/** Learns the editions shown or about to print; true when some can now be drawn in French. */
+function loadEditions(cards) {
+  return editionBook.load(
+    cards.filter((card) => card.workshopPrint && !editionOf(card)).map((c) => c.workshopPrint),
+  );
+}
+
+const basketCards = () => [...proxyState.basket.values()].flatMap(({ card }) => card ?? []);
+
+function getExactEntry(card) {
+  const base =
+    proxyState.catalogEntries[card.oracleId] || card.proxyEntry || buildFallbackEntry(card);
+  const custom = proxyState.localOverrides[card.oracleId]?.french;
+  return exactEntry(
+    card,
+    { ...base, french: custom ? { ...base.french, ...custom } : base.french },
+    editionOf(card),
+  );
+}
+
 function getMergedEntry(card) {
-  if (card.printKey || card.workshopPrint) return {...buildFallbackEntry(card),classic:cubeVariant(card)};
+  if (card.printKey || card.workshopPrint) return getExactEntry(card);
   if (proxyState.projectEntries.has(card.oracleId))
     return proxyState.projectEntries.get(card.oracleId);
   const base =
@@ -556,6 +583,9 @@ function renderProxyGrid() {
   }
 
   const slice = filtered.slice(0, proxyState.visibleCount);
+  void loadEditions([...slice, ...basketCards()]).then((learned) => {
+    if (learned) renderProxyGrid();
+  });
   const cube = proxyState.cube;
   const manual = new Set(
     myCards(cube)
@@ -796,6 +826,7 @@ async function downloadSingleCardPng(card, entry, kind, variant) {
 }
 
 async function downloadSelectedZip() {
+  await loadEditions(basketCards());
   const selections = getOrderedBasketSelections();
   const customRecords = proxyState.projectMode ? [] : getCustomPrintRecords();
   if ((selections.length === 0 && customRecords.length === 0) || proxyState.isExporting) return;
@@ -915,6 +946,7 @@ function buildCutMarksSvg(layout) {
 }
 
 async function openPrintSheetsPreview() {
+  await loadEditions(basketCards());
   const selections = getOrderedBasketSelections();
   const customRecords = proxyState.projectMode ? [] : getCustomPrintRecords();
   if ((selections.length === 0 && customRecords.length === 0) || proxyState.isExporting) return;
@@ -1124,7 +1156,10 @@ function needsReview(card, entry) {
 }
 
 function modeFor(card) {
-  if(card.printKey || card.workshopPrint)return "raw";
+  if (card.printKey || card.workshopPrint) {
+    const translatable = canTranslateExact(card, getExactEntry(card), editionOf(card));
+    if (!card.workshopPrint || !translatable) return "raw";
+  }
   return proxyState.cardModes.get(card.oracleId) ?? proxyState.renderMode;
 }
 
@@ -2335,8 +2370,13 @@ export async function initProxyStudioView(preferredCubeKey = null) {
       document.getElementById("proxy-deck-import-textarea").value=list;
       await handleDeckImportSubmit();
     }
-    for (const card of exact.copies || [exact]){
-      const printKey="print-"+card.workshopPrint;
+    const library = libraryCards();
+    for (const copy of exact.copies || [exact]) {
+      // Drafted copies only carry their edition: the library knows the card's text and colours.
+      const given = Object.fromEntries(Object.entries(copy).filter(([, value]) => value != null));
+      const card = { ...library.get(copy.oracleId), ...given };
+      card.slug ??= card.oracleId;
+      const printKey = "print-" + card.workshopPrint;
       const quantity=(proxyState.basket.get(printKey)?.quantity||0)+1;
       proxyState.basket.set(printKey,{card:{...card,printKey},quantity:Math.min(500,quantity)});
     }

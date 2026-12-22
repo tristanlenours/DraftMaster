@@ -28,8 +28,10 @@ import { getAdminDrafts, getAdminDraftById } from "../src/solo-draft/admin-draft
 import { loadActiveCubeSnapshot } from "../src/cubes/load-active-snapshot.ts";
 import { loadCoachContext } from "../src/cubes/coach-context.ts";
 import { CardCatalog } from "../src/cards/card-catalog.ts";
+import { MasterCardsIndex } from "../src/cards/master-cards-index.ts";
 import { toCardEvaluationInput } from "../src/cards/evaluation-input.ts";
 import { createDeckLabHttpHandler } from "../src/deck-lab/http-handler.ts";
+import { createPlayableCubes } from "../src/cube-workshop/playable-cube.ts";
 import { createWorkshopStore } from "../src/cube-workshop/store.ts";
 import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
@@ -556,6 +558,10 @@ export function createRequestHandler(options = {}) {
       options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"),
     ),
   );
+  const playableCubes = createPlayableCubes({
+    workshop,
+    loadContext: loadMultiplayerCoachContext,
+  });
   const soloDraftHandler = createSoloDraftHttpHandler({
     workshop,
     store:
@@ -581,7 +587,7 @@ export function createRequestHandler(options = {}) {
       createResumeToken: (requestId) =>
         createHmac("sha256", multiplayerResumeSecret).update(requestId).digest("base64url"),
       finalDeckCoach,
-      loadCoachContext: loadMultiplayerCoachContext,
+      loadCoachContext: (cubeKey, played) => playableCubes.contextFor(cubeKey, played),
       loadCardPool: async (_cubeKey, cards) => {
         const catalog = await loadMultiplayerCatalog();
         return cards.map((card) => {
@@ -618,14 +624,11 @@ export function createRequestHandler(options = {}) {
           };
         });
       },
-      loadSnapshot: async (cubeKey) => {
-        const result = await loadActiveCubeSnapshot(rootDir, cubeKey);
-        if (!result.ok) throw new Error(result.error.message);
-        return result.value;
-      },
+      loadSnapshot: async (cubeKey) => (await playableCubes.resolve(cubeKey)).snapshot,
     });
   const multiplayerHandler = createMultiplayerDraftHttpHandler({
     coordinator: multiplayerCoordinator,
+    describeCubeList: async (cubeKey) => (await playableCubes.resolve(cubeKey)).list,
   });
   const tournamentCoordinator =
     options.tournamentCoordinator ??
@@ -649,6 +652,20 @@ export function createRequestHandler(options = {}) {
       options.tournamentObservability ??
       (isTestEnv ? undefined : createJsonLineTournamentObservability()),
     deckRecognizer: options.deckRecognizer,
+    loadFinishedDraft: async (resumeToken) => {
+      const roster = await multiplayerCoordinator.getDraftRoster(resumeToken);
+      if (!roster.ok) return roster;
+      const index = MasterCardsIndex.getInstance(rootDir);
+      const describe = (card) => {
+        const known = index.findExactCard(card.name);
+        return known?.oracleId === card.oracleId ? { ...known, count: card.count } : card;
+      };
+      const players = roster.value.players.map(({ displayName, deck }) => ({
+        displayName,
+        deck: deck && { ...deck, cards: deck.cards.map(describe) },
+      }));
+      return { ok: true, value: { ...roster.value, players } };
+    },
     loadCubeSnapshot: async (cubeKey) => {
       try {
         const snap = await loadActiveCubeSnapshot(rootDir, cubeKey);

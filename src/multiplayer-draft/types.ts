@@ -262,7 +262,11 @@ export interface MultiplayerDraftCoordinatorDependencies {
   readonly createSessionId?: () => string;
   readonly createSeed?: () => number;
   readonly loadSnapshot?: (cubeKey: string) => Promise<Readonly<CubeSnapshot>>;
-  readonly loadCoachContext?: (cubeKey: string) => Promise<Readonly<CoachContext>>;
+  /** Coaching data of the exact list a Session plays, which outlives later cube changes. */
+  readonly loadCoachContext?: (
+    cubeKey: string,
+    played: Readonly<CubeSnapshot>,
+  ) => Promise<Readonly<CoachContext>>;
   readonly loadCardPool?: (
     cubeKey: string,
     cards: readonly Readonly<CardInstance>[],
@@ -352,6 +356,32 @@ export interface PlayerDraftView {
   readonly pickSubmitted: boolean;
   readonly waitingFor: readonly string[];
   readonly deckWorkspace?: Readonly<DeckWorkspace> | undefined;
+  /** Revision of the physical list being drafted; absent for the published list. */
+  readonly workshopRevision?: number;
+}
+
+export interface DraftRosterCard {
+  readonly oracleId: string;
+  readonly name: string;
+  readonly count: number;
+}
+
+export interface DraftRosterPlayer {
+  readonly displayName: string;
+  /** Null until the player has finalized a deck; an unfinished list stays private. */
+  readonly deck: {
+    readonly name: string;
+    readonly cards: readonly DraftRosterCard[];
+    readonly basicLands: FinalDeckBasicLands;
+  } | null;
+}
+
+/** What a tournament needs from a finished draft. */
+export interface DraftRoster {
+  readonly sessionId: string;
+  readonly startedAt: string;
+  readonly snapshot: Readonly<CubeSnapshot>;
+  readonly players: readonly DraftRosterPlayer[];
 }
 
 export interface MultiplayerDraftCoordinator {
@@ -374,4 +404,5 @@ export interface MultiplayerDraftCoordinator {
     command: Readonly<FinalizeMultiplayerDeckCommand>,
   ): Promise<MultiplayerResult<DeckWorkspace>>;
   getDeckExport(resumeToken: string): Promise<MultiplayerResult<MtgaExportResult>>;
+  getDraftRoster(resumeToken: string): Promise<MultiplayerResult<DraftRoster>>;
 }

@@ -1,8 +1,8 @@
 import { linkedTokens } from "./tokens.ts";
 import { InvalidChange } from "../cube-workshop/workshop.ts";
 import { cardNameToSlug } from "../cards/types.ts";
-import type { ProxyCardFallbackInput, ScryfallPrint } from "./types.ts";
-import { selectBestProxyVariants } from "./print-selector.ts";
+import type { ProxyCardFallbackInput, ProxyScanVariant, ScryfallPrint } from "./types.ts";
+import { selectBestProxyVariants, toProxyScanVariant } from "./print-selector.ts";
 import {
   readJsonBody,
   sendJson,
@@ -63,6 +63,54 @@ export async function handleTokens({ request, response, fetchImpl }: ProxyReques
       error: error instanceof InvalidChange ? error.message : "Jetons Scryfall indisponibles.",
     });
   }
+}
+
+const MAX_EDITIONS_PER_REQUEST = 75;
+
+/** Frame, treatment and faces of exact printings, which never change once known. */
+export function createEditionsRoute(): ProxyRoute {
+  const known = new Map<string, ProxyScanVariant>();
+
+  return async function handleEditions({ request, response, fetchImpl }: ProxyRequest) {
+    if (request.method !== "POST" || request.headers["content-type"] !== "application/json") {
+      sendJson(response, 405, { ok: false, error: "Liste d'éditions attendue." });
+      return;
+    }
+    const body = await readJsonBody(request, 16 * 1024).catch(() => null);
+    const ids = (body as { ids?: unknown } | null)?.ids;
+    if (
+      !Array.isArray(ids) ||
+      ids.length === 0 ||
+      ids.length > MAX_EDITIONS_PER_REQUEST ||
+      !ids.every((id): id is string => typeof id === "string" && UUID_PATTERN.test(id))
+    ) {
+      sendJson(response, 400, { ok: false, error: "Entre 1 et 75 éditions attendues." });
+      return;
+    }
+    try {
+      const missing = [...new Set(ids)].filter((id) => !known.has(id));
+      if (missing.length > 0) {
+        const result = await fetchImpl("https://api.scryfall.com/cards/collection", {
+          method: "POST",
+          headers: { ...SCRYFALL_HEADERS, "Content-Type": "application/json" },
+          body: JSON.stringify({ identifiers: missing.map((id) => ({ id })) }),
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (!result.ok) throw new Error(`Scryfall a répondu ${String(result.status)}`);
+        const { data = [] } = (await result.json()) as ScryfallSearchResponse;
+        for (const print of data) {
+          const variant = toProxyScanVariant(print, 0, true);
+          if (missing.includes(print.id) && variant.pngUrl) known.set(print.id, variant);
+        }
+      }
+      sendJson(response, 200, {
+        ok: true,
+        editions: ids.flatMap((id) => known.get(id) ?? []),
+      });
+    } catch {
+      sendJson(response, 502, { ok: false, error: "Éditions Scryfall indisponibles." });
+    }
+  };
 }
 
 export async function handleLookup({

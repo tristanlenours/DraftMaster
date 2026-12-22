@@ -3,6 +3,7 @@ import {
   M15_GEOMETRY,
   applyFrenchNonBreakingSpaces,
   canRetextVariant,
+  losesSecondPart,
   clampClusterStart,
   countManaSymbols,
   normalizeManaCost,
@@ -50,6 +51,17 @@ const textStrokes = (x: number, y: number): boolean =>
 
 /** Monospace measure: every character is half the font size wide. */
 const monoMeasure = (text: string, { size }: { size: number }): number => text.length * size * 0.5;
+
+describe("losesSecondPart", () => {
+  it("spots an adventure or split card whose scan holds both halves", () => {
+    const adventure = { name: "Tueur de géant", backFaceName: "Petit bois" };
+    expect(losesSecondPart({}, adventure)).toBe(true);
+    expect(losesSecondPart({}, { name: "Life // Death" })).toBe(true);
+    expect(losesSecondPart({ backFace: { name: "Insectile Aberration" } }, adventure)).toBe(false);
+    expect(losesSecondPart({}, { name: "Foudre" })).toBe(false);
+    expect(losesSecondPart({}, undefined)).toBe(false);
+  });
+});
 
 describe("canRetextVariant", () => {
   const base = {

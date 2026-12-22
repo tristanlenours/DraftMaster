@@ -38,6 +38,10 @@ export interface RetextCardLike {
 
 export type InkPolarity = "dark" | "light";
 
+export function losesSecondPart(
+  variant: RetextVariantLike | null | undefined,
+  french: { readonly name?: string; readonly backFaceName?: string } | null | undefined,
+): boolean;
 export function canRetextVariant(
   variant: RetextVariantLike | null | undefined,
   card: RetextCardLike | null | undefined,

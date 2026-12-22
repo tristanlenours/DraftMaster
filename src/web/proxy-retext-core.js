@@ -43,6 +43,15 @@ const RETEXT_BLOCKED_TYPES = [
 ];
 
 /**
+ * Adventures, split cards and rooms hold two halves on one scan. Both French engines draw a
+ * single name and rules box, so the second half would vanish from the printed card.
+ */
+export function losesSecondPart(variant, french) {
+  if (variant?.backFace) return false;
+  return Boolean(french?.backFaceName || french?.name?.includes(" // "));
+}
+
+/**
  * Tells whether a scan can be retextured in place with the M15 geometry.
  * Other layouts (planeswalkers, sagas, adventures, showcase frames...) keep the
  * synthesized DraftMaster frame.

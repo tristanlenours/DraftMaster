@@ -129,7 +129,7 @@ describe("Web Navigation & Mobile Target QA", () => {
       expect(htmlContent).toContain('id="tournament-add-player"');
       expect(htmlContent).not.toContain('class="mystery-coming-soon-banner"');
       expect(jsContent).toContain(
-        'import { initTournamentManagementView } from "./tournaments.js";',
+        'import { initTournamentManagementView, queueTournament } from "./tournaments.js";',
       );
       expect(jsContent).toContain("void initTournamentManagementView()");
     });

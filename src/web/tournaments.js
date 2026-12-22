@@ -2,13 +2,21 @@ import { render17LandsDeckView } from "./deck-viewer-17lands.js";
 import { readCardLanguage } from "./card-language.js";
 import { formatMtgaDeckText, parseMtgaDeckText } from "./mtga-deck-text.js";
 import { optimizeImageForUpload } from "./deck-photo-upload.js";
+import { printDraft } from "./proxy-transfer.js";
+import { decksToPrint } from "./tournament-print.js";
 
 const tournamentUi = {
   initialized: false,
   cubes: [],
   tournaments: [],
   selectedTournament: null,
+  queued: null,
 };
+
+/** Shows this tournament the next time the view opens. */
+export function queueTournament(tournamentId, message) {
+  tournamentUi.queued = { tournamentId, message };
+}
 
 class TournamentRequestError extends Error {
   constructor(message, code) {
@@ -636,6 +644,32 @@ function downloadActiveMtgaText() {
   anchor.click();
   URL.revokeObjectURL(url);
   setMtgaDeckStatus("Liste MTGA téléchargée.", "success");
+}
+
+function printActiveDeck() {
+  if (activeDeckModal.mtgaTextDirty) {
+    setMtgaDeckStatus("Appliquez la liste avant d'imprimer ce deck.", "warning");
+    return;
+  }
+  const cube = tournamentUi.selectedTournament?.cube ?? null;
+  const { cards, basicLands } = decksToPrint(cube, [activeDeckModal]);
+  if (computeDeckTotalCards(cards, basicLands) === 0) {
+    setMtgaDeckStatus("Ce deck ne contient encore aucune carte.", "warning");
+    return;
+  }
+  closeActiveDeckModal();
+  printDraft(cards, basicLands, cube?.cubeKey);
+}
+
+/** Every declared deck at once; players bring their own basic lands. */
+function printTournamentDecks() {
+  const tournament = tournamentUi.selectedTournament;
+  if (!tournament) return;
+  const { cards } = decksToPrint(
+    tournament.cube,
+    tournament.participants.map(({ deck }) => deck),
+  );
+  printDraft(cards, {}, tournament.cube?.cubeKey);
 }
 
 function removeCardFromActiveDeck(cardTitleOrName) {
@@ -1597,6 +1631,10 @@ function renderTournament(tournament) {
       tournament.cube === null ||
       tournament.participants.length < 2;
   }
+  const printDecks = element("tournament-print-decks");
+  if (printDecks) {
+    printDecks.hidden = !tournament.participants.some(({ deck }) => deck?.cards?.length);
+  }
   const cancelBtn = element("tournament-cancel-btn");
   if (cancelBtn instanceof HTMLButtonElement) {
     cancelBtn.hidden = tournament.status === "completed";
@@ -2070,6 +2108,8 @@ function bindTournamentEvents() {
     void copyActiveMtgaText();
   });
   element("tournament-deck-mtga-download")?.addEventListener("click", downloadActiveMtgaText);
+  element("tournament-deck-print")?.addEventListener("click", printActiveDeck);
+  element("tournament-print-decks")?.addEventListener("click", printTournamentDecks);
   element("tournament-deck-archetype-input")?.addEventListener("input", syncMtgaTextFromDeck);
   element("tournament-deck-modal-backdrop")?.addEventListener("click", (e) => {
     if (e.target === element("tournament-deck-modal-backdrop")) {
@@ -2089,6 +2129,14 @@ export async function initTournamentManagementView() {
   setLoading(true);
   try {
     await Promise.all([loadCubes(), refreshHistory()]);
+    const queued = tournamentUi.queued;
+    tournamentUi.queued = null;
+    if (queued) {
+      await openTournament(queued.tournamentId);
+      if (tournamentUi.selectedTournament?.tournamentId === queued.tournamentId) {
+        showFeedback(queued.message);
+      }
+    }
   } catch (error) {
     showFeedback(
       error instanceof Error ? error.message : "Les tournois sont momentanément indisponibles.",

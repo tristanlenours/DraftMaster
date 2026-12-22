@@ -23,11 +23,15 @@ import {
   type MtGColor,
 } from "../domain/coaching/index.ts";
 import { createFinalDeckCoach } from "../coach-advice/final-deck-coach.ts";
+import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import { generateMtgaExport } from "./mtga-export.ts";
 import type {
   AbandonMultiplayerSessionCommand,
   ChangeCubeCommand,
   DeckWorkspace,
+  DraftRoster,
+  DraftRosterCard,
+  DraftRosterPlayer,
   FinalizeMultiplayerDeckCommand,
   JoinLobbyCommand,
   JoinLobbyResult,
@@ -97,6 +101,23 @@ function findParticipantSession(
       (seat) => seat.kind === "human" && seat.participantId === participantId,
     ),
   );
+}
+
+/** The cube list frozen in the draft journal when the Session started. */
+function getPlayedSnapshot(session: Readonly<PersistedMultiplayerSession>): Readonly<CubeSnapshot> {
+  const started = session.draftEvents[0];
+  if (started?.type !== "DraftStarted") throw new Error("MISSING_DRAFT_START");
+  return started.snapshot;
+}
+
+function countCards(
+  cards: readonly PlayerDraftView["pool"][number][],
+): readonly Readonly<DraftRosterCard>[] {
+  const counted = new Map<string, DraftRosterCard>();
+  for (const { oracleId, name } of cards) {
+    counted.set(oracleId, { oracleId, name, count: (counted.get(oracleId)?.count ?? 0) + 1 });
+  }
+  return [...counted.values()];
 }
 
 function getPoolSideboard(
@@ -204,6 +225,7 @@ function buildPlayerDraftView(
   }
   const draftView = getDraftView(replayed.value);
   const seat = draftView.seats[participant.seatId];
+  const { source } = getPlayedSnapshot(session);
   const pendingPicks = session.pendingRound?.humanPicks ?? {};
   const toCards = (ids: readonly string[]) =>
     ids.flatMap((instanceId) => {
@@ -232,6 +254,7 @@ function buildPlayerDraftView(
       ...(session.deckWorkspaces?.[participantId]
         ? { deckWorkspace: session.deckWorkspaces[participantId] }
         : {}),
+      ...(source.provider === "DraftMaster" ? { workshopRevision: source.cubeRevision } : {}),
     },
   };
 }
@@ -241,6 +264,17 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
 
   public constructor(dependencies: MultiplayerDraftCoordinatorDependencies) {
     this.dependencies = dependencies;
+  }
+
+  private async loadSessionCoachContext(session: Readonly<PersistedMultiplayerSession>) {
+    const context = await this.dependencies.loadCoachContext?.(
+      session.cubeKey,
+      getPlayedSnapshot(session),
+    );
+    if (context && context.snapshotId !== session.snapshotId) {
+      throw new Error("COACH_CONTEXT_SNAPSHOT_MISMATCH");
+    }
+    return context;
   }
 
   public async getLobby(): Promise<MultiplayerResult<PublicLobbyView>> {
@@ -1143,12 +1177,7 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
       let appendedEvents: readonly Readonly<MultiplayerEvent>[] = [event];
       let nextSession: Readonly<PersistedMultiplayerSession> = { ...session, pendingRound };
       if (lobby.participants.every((participant) => humanPicks[participant.participantId])) {
-        const coachContext = this.dependencies.loadCoachContext
-          ? await this.dependencies.loadCoachContext(session.cubeKey)
-          : undefined;
-        if (coachContext && coachContext.snapshotId !== session.snapshotId) {
-          throw new Error("COACH_CONTEXT_SNAPSHOT_MISMATCH");
-        }
+        const coachContext = await this.loadSessionCoachContext(session);
         const draftCards = Object.values(draftView.cardsByInstanceId);
         const resolvedCards = this.dependencies.loadCardPool
           ? await this.dependencies.loadCardPool(session.cubeKey, draftCards)
@@ -1388,12 +1417,7 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
           },
       );
       const coach = this.dependencies.finalDeckCoach ?? createFinalDeckCoach();
-      const coachContext = this.dependencies.loadCoachContext
-        ? await this.dependencies.loadCoachContext(session.cubeKey)
-        : undefined;
-      if (coachContext && coachContext.snapshotId !== session.snapshotId) {
-        throw new Error("COACH_CONTEXT_SNAPSHOT_MISMATCH");
-      }
+      const coachContext = await this.loadSessionCoachContext(session);
       const recommendation = await coach.recommend({
         cubeKey: session.cubeKey,
         snapshotId: session.snapshotId,
@@ -1587,12 +1611,7 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
           ),
         ),
       ];
-      const coachContext = this.dependencies.loadCoachContext
-        ? await this.dependencies.loadCoachContext(session.cubeKey)
-        : undefined;
-      if (coachContext && coachContext.snapshotId !== session.snapshotId) {
-        throw new Error("COACH_CONTEXT_SNAPSHOT_MISMATCH");
-      }
+      const coachContext = await this.loadSessionCoachContext(session);
       const evaluation = evaluateDeck(evaluationDeck, coachContext?.deckEvaluationOptions);
       const existing = session.deckWorkspaces?.[participantId];
       const workspace: Readonly<DeckWorkspace> = {
@@ -1725,6 +1744,79 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
         error: {
           code: "STORE_UNAVAILABLE",
           message: "L'export MTGA est momentanement indisponible.",
+          details: {},
+        },
+      };
+    }
+  }
+
+  public async getDraftRoster(resumeToken: string): Promise<MultiplayerResult<DraftRoster>> {
+    try {
+      const persisted = await this.dependencies.store.load();
+      const authenticated = findParticipantByToken(persisted, resumeToken);
+      if (!persisted || !authenticated) {
+        return {
+          ok: false,
+          error: {
+            code: "INVALID_RESUME_TOKEN",
+            message: "L'Acces de reprise est invalide.",
+            details: {},
+          },
+        };
+      }
+      const { participantId } = authenticated.participant;
+      const session = findParticipantSession(persisted, participantId);
+      const workspaces = session?.deckWorkspaces ?? {};
+      // Opponents' decks are only shown to a player whose own deck is final.
+      if (session?.status !== "deckbuilding" || workspaces[participantId]?.status !== "finalized") {
+        return {
+          ok: false,
+          error: {
+            code: "DECK_NOT_READY",
+            message: "Finalisez votre Liste de 40 cartes avant de creer le tournoi.",
+            details: {},
+          },
+        };
+      }
+      const replayed = replayDraft(session.draftEvents);
+      if (!replayed.ok) throw new Error(replayed.error.message);
+      const { cardsByInstanceId } = getDraftView(replayed.value);
+      const players = session.seatAssignments.flatMap((seat): DraftRosterPlayer[] => {
+        if (seat.kind !== "human") return [];
+        const workspace = workspaces[seat.participantId];
+        if (workspace?.status !== "finalized") {
+          return [{ displayName: seat.displayName, deck: null }];
+        }
+        const cards = workspace.maindeckCardInstanceIds.flatMap((id) => {
+          const card = cardsByInstanceId[id];
+          return card ? [card] : [];
+        });
+        return [
+          {
+            displayName: seat.displayName,
+            deck: {
+              name: workspace.recommendation?.strategy ?? `Deck de ${seat.displayName}`,
+              cards: countCards(cards),
+              basicLands: workspace.basicLands,
+            },
+          },
+        ];
+      });
+      return {
+        ok: true,
+        value: {
+          sessionId: session.sessionId,
+          startedAt: session.startedAt,
+          snapshot: getPlayedSnapshot(session),
+          players,
+        },
+      };
+    } catch {
+      return {
+        ok: false,
+        error: {
+          code: "STORE_UNAVAILABLE",
+          message: "Les decks du draft sont momentanement indisponibles.",
           details: {},
         },
       };
