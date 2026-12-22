@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import type { ClientRequest, IncomingMessage } from "node:http";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const fakeGemini = vi.hoisted(() => ({
   responses: [] as number[],
@@ -10,6 +10,11 @@ const fakeGemini = vi.hoisted(() => ({
   defaultStatus: 503,
   responseData: undefined as Record<string, unknown> | undefined,
   payloads: [] as string[],
+  hosts: [] as string[],
+  responseText: undefined as string | undefined,
+  failure: undefined as "socket" | "timeout" | "deadline" | "truncated" | undefined,
+  errorMarker: "UNAVAILABLE",
+  authorization: [] as (string | undefined)[],
   splitBytes: false,
 }));
 
@@ -18,41 +23,82 @@ vi.mock("node:https", () => ({
     readonly keepAlive = true;
   },
   request: vi.fn(
-    (options: { path: string }, onResponse: (response: IncomingMessage) => void): ClientRequest => {
+    (
+      options: { path: string; hostname: string; headers?: { Authorization?: string } },
+      onResponse: (response: IncomingMessage) => void,
+    ): ClientRequest => {
+      fakeGemini.hosts.push(options.hostname);
+      fakeGemini.authorization.push(options.headers?.Authorization);
       fakeGemini.paths.push(options.path.replace(/key=[^&]+/u, "key=<redacted>"));
       const statusCode = fakeGemini.responses.shift() ?? fakeGemini.defaultStatus;
+      let timeoutCallback: (() => void) | undefined;
       const request = Object.assign(new EventEmitter(), {
-        setTimeout: vi.fn(),
+        setTimeout: vi.fn((_delay: number, callback: () => void) => {
+          timeoutCallback = callback;
+        }),
         write: vi.fn((payload: string) => {
           fakeGemini.payloads.push(payload);
         }),
-        destroy: vi.fn(),
+        destroy: vi.fn(() => {
+          request.emit("close");
+        }),
         end: () => {
           queueMicrotask(() => {
+            if (options.hostname === "openrouter.ai") {
+              if (fakeGemini.failure === "socket") {
+                request.emit("error", new Error("secret-sensitive-error"));
+                return;
+              }
+              if (fakeGemini.failure === "timeout") {
+                timeoutCallback?.();
+                return;
+              }
+              if (fakeGemini.failure === "deadline") return;
+            }
             const response = Object.assign(new EventEmitter(), { statusCode });
             onResponse(response as IncomingMessage);
+            if (options.hostname === "openrouter.ai" && fakeGemini.failure === "truncated") {
+              response.emit("aborted");
+              return;
+            }
             const body = Buffer.from(
               statusCode === 200
-                ? JSON.stringify({
-                    candidates: [
-                      {
-                        content: {
-                          parts: [
-                            {
-                              text: JSON.stringify(
+                ? options.hostname === "openrouter.ai"
+                  ? JSON.stringify({
+                      choices: [
+                        {
+                          message: {
+                            content:
+                              fakeGemini.responseText ??
+                              JSON.stringify(
                                 fakeGemini.responseData ?? {
-                                  archetype: "Azorius Tempo",
                                   cards: [{ name: "Karakas", count: 1 }],
-                                  basicLands: {},
                                 },
                               ),
-                            },
-                          ],
+                          },
                         },
-                      },
-                    ],
-                  })
-                : JSON.stringify({ error: { status: "UNAVAILABLE" } }),
+                      ],
+                    })
+                  : JSON.stringify({
+                      candidates: [
+                        {
+                          content: {
+                            parts: [
+                              {
+                                text: JSON.stringify(
+                                  fakeGemini.responseData ?? {
+                                    archetype: "Azorius Tempo",
+                                    cards: [{ name: "Karakas", count: 1 }],
+                                    basicLands: {},
+                                  },
+                                ),
+                              },
+                            ],
+                          },
+                        },
+                      ],
+                    })
+                : JSON.stringify({ error: { status: fakeGemini.errorMarker } }),
             );
             // One byte per chunk, as a slow network could deliver it.
             const chunks = fakeGemini.splitBytes
@@ -76,12 +122,175 @@ import {
 
 describe("Gemini deck photo service fallback", () => {
   beforeEach(() => {
+    vi.stubEnv("OPENROUTER_API_KEY", "");
+    vi.stubEnv("OPENROUTER_PREMIUM_API_KEY", "");
+    vi.stubEnv("DECK_PHOTO_OPENROUTER_MODEL", "");
     fakeGemini.responses.length = 0;
     fakeGemini.paths.length = 0;
     fakeGemini.payloads.length = 0;
     fakeGemini.responseData = undefined;
     fakeGemini.defaultStatus = 503;
+    fakeGemini.hosts.length = 0;
+    fakeGemini.responseText = undefined;
+    fakeGemini.failure = undefined;
     fakeGemini.splitBytes = false;
+    fakeGemini.errorMarker = "UNAVAILABLE";
+    fakeGemini.authorization.length = 0;
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+  });
+
+  it("prioritizes DeepSeek/OpenRouter and sends every actual image with independent model selection", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+    vi.stubEnv("OPENROUTER_MODEL", "openrouter/auto");
+    fakeGemini.responses.push(200);
+    fakeGemini.responseData = {
+      tiles: [
+        { tile: 1, titles: ["Réanimation", "Island"] },
+        { tile: 2, titles: ["Reanimate", "Island", "Island"] },
+      ],
+    };
+    const result = await new GeminiDeckPhotoRecognizer({
+      geminiKeys: ["test-gemini"],
+    }).recognizeDeck([Buffer.from("one"), Buffer.from("two")], "image/jpeg");
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value).toMatchObject({
+      provider: "openrouter",
+      model: "deepseek/deepseek-v4.1-flash-1214",
+      totalCount: 3,
+      basicLands: { Island: 2 },
+    });
+    expect(result.value.cards).toEqual([expect.objectContaining({ name: "Reanimate", count: 1 })]);
+    expect(fakeGemini.hosts).toEqual(["openrouter.ai"]);
+    const payload = JSON.parse(fakeGemini.payloads[0] ?? "{}") as {
+      model: string;
+      messages: { content: unknown[] }[];
+      response_format: unknown;
+      reasoning: unknown;
+    };
+    expect(payload.model).toBe("deepseek/deepseek-v4.1-flash-1214");
+    expect(payload.messages[0]?.content).toEqual(
+      expect.arrayContaining([
+        { type: "image_url", image_url: { url: "data:image/jpeg;base64,b25l" } },
+        { type: "image_url", image_url: { url: "data:image/jpeg;base64,dHdv" } },
+      ]),
+    );
+    expect(payload.response_format).toEqual({ type: "json_object" });
+    expect(payload.reasoning).toEqual({ enabled: false });
+    expect(fakeGemini.authorization).toEqual(["Bearer test-openrouter"]);
+  });
+
+  it.each(["socket", "timeout", "deadline", "truncated"] as const)(
+    "falls back after an OpenRouter %s failure",
+    async (failure) => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+      fakeGemini.failure = failure;
+      fakeGemini.responses.push(200, 200);
+      const pending = new GeminiDeckPhotoRecognizer({ geminiKeys: ["test-gemini"] }).recognizeDeck(
+        Buffer.from("photo"),
+        "image/jpeg",
+      );
+      await vi.advanceTimersByTimeAsync(failure === "deadline" ? 65_000 : 0);
+      const result = await pending;
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(result.value.provider).toBe("gemini");
+      expect(fakeGemini.hosts).toEqual(["openrouter.ai", "generativelanguage.googleapis.com"]);
+      expect(vi.getTimerCount()).toBe(0);
+    },
+  );
+
+  it("keeps OpenRouter-only failures sanitized and structured", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+    fakeGemini.failure = "socket";
+    const result = await new GeminiDeckPhotoRecognizer({ geminiKeys: [] }).recognizeDeck(
+      Buffer.from("photo"),
+      "image/jpeg",
+    );
+    expect(result).toMatchObject({ ok: false, error: { code: "STORE_UNAVAILABLE" } });
+    expect(JSON.stringify(result)).not.toMatch(/secret-sensitive-error|test-openrouter/);
+  });
+
+  it("never exposes upstream error bodies after both providers fail", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+    fakeGemini.errorMarker = "UPSTREAM_PRIVATE_MARKER";
+    fakeGemini.responses.push(503);
+    fakeGemini.defaultStatus = 400;
+    const result = await new GeminiDeckPhotoRecognizer({
+      geminiKeys: ["test-gemini"],
+    }).recognizeDeck(Buffer.from("photo"), "image/jpeg");
+    expect(result.ok).toBe(false);
+    expect(JSON.stringify(result)).not.toContain("UPSTREAM_PRIVATE_MARKER");
+  });
+
+  it("works with only the premium OpenRouter key and an explicit photo model", async () => {
+    vi.stubEnv("OPENROUTER_PREMIUM_API_KEY", "test-premium");
+    vi.stubEnv("DECK_PHOTO_OPENROUTER_MODEL", "deepseek/photo-vision");
+    fakeGemini.responses.push(200);
+    const result = await new GeminiDeckPhotoRecognizer({ geminiKeys: [] }).recognizeDeck(
+      Buffer.from("photo"),
+      "image/png",
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value).toMatchObject({ provider: "openrouter", model: "deepseek/photo-vision" });
+    expect(fakeGemini.hosts).toEqual(["openrouter.ai"]);
+  });
+
+  it("preserves unknown-only OpenRouter titles for editable review", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+    fakeGemini.responses.push(200);
+    fakeGemini.responseData = { tiles: [{ tile: 1, titles: ["Malcolm, …"] }] };
+    const result = await new GeminiDeckPhotoRecognizer({ geminiKeys: [] }).recognizeDeck(
+      [Buffer.from("photo")],
+      "image/jpeg",
+    );
+    expect(result).toMatchObject({
+      ok: true,
+      value: { provider: "openrouter", totalCount: 0, unverifiedTitles: ["Malcolm, …"] },
+    });
+    expect(fakeGemini.hosts).toEqual(["openrouter.ai"]);
+  });
+
+  it.each([401, 402, 429, 503])("falls back to Gemini after OpenRouter HTTP %i", async (status) => {
+    vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+    fakeGemini.responses.push(status, 200);
+    const result = await new GeminiDeckPhotoRecognizer({
+      geminiKeys: ["test-gemini"],
+      model: "gemini-test",
+    }).recognizeDeck(Buffer.from("photo"), "image/jpeg");
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value).toMatchObject({ provider: "gemini", model: "gemini-test" });
+    expect(fakeGemini.hosts).toEqual(["openrouter.ai", "generativelanguage.googleapis.com"]);
+  });
+
+  it.each(["not json", "{}", '{"tiles":[{"tile":1,"titles":[]}]}'])(
+    "falls back after an unusable OpenRouter response %s",
+    async (text) => {
+      vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+      fakeGemini.responses.push(200, 200);
+      fakeGemini.responseText = text;
+      fakeGemini.responseData = { tiles: [{ tile: 1, titles: ["Réanimation"] }] };
+      const result = await new GeminiDeckPhotoRecognizer({
+        geminiKeys: ["test-gemini"],
+      }).recognizeDeck([Buffer.from("photo")], "image/jpeg");
+      expect(result.ok).toBe(true);
+      expect(fakeGemini.hosts).toEqual(["openrouter.ai", "generativelanguage.googleapis.com"]);
+    },
+  );
+
+  it("reports unavailable without credentials and does not send requests", async () => {
+    const result = await new GeminiDeckPhotoRecognizer({ geminiKeys: [] }).recognizeDeck(
+      Buffer.from("photo"),
+      "image/jpeg",
+    );
+    expect(result).toMatchObject({ ok: false, error: { code: "STORE_UNAVAILABLE" } });
+    expect(fakeGemini.hosts).toEqual([]);
   });
 
   it("uses the configured model first and changes model after a 503", async () => {
@@ -284,15 +493,22 @@ describe("Gemini deck photo service fallback", () => {
     },
   );
 
-  it("reads accented titles split between two network chunks", async () => {
-    const unknown = "Zéphyrîn çà où ëxquïs";
-    fakeGemini.splitBytes = true;
-    fakeGemini.defaultStatus = 200;
-    fakeGemini.responseData = { tiles: [{ tile: 1, titles: ["Reanimate", unknown] }] };
-    const result = await new GeminiDeckPhotoRecognizer({
-      geminiKeys: ["test-gemini"],
-    }).recognizeDeck([Buffer.from("photo")], "image/jpeg");
-    if (!result.ok) throw new Error("La photo doit être lue.");
-    expect(result.value.unverifiedTitles).toEqual([unknown]);
-  });
+  it.each(["openrouter", "gemini"] as const)(
+    "reads accented titles split between two %s network chunks",
+    async (provider) => {
+      if (provider === "openrouter") vi.stubEnv("OPENROUTER_API_KEY", "test-openrouter");
+      const unknown = "Zéphyrîn çà où ëxquïs";
+      fakeGemini.splitBytes = true;
+      fakeGemini.defaultStatus = 200;
+      fakeGemini.responseData = {
+        tiles: [{ tile: 1, titles: ["Reanimate", unknown] }],
+      };
+      const result = await new GeminiDeckPhotoRecognizer({
+        geminiKeys: ["test-gemini"],
+      }).recognizeDeck([Buffer.from("photo")], "image/jpeg");
+      if (!result.ok) throw new Error("La photo doit être lue.");
+      expect(result.value.provider).toBe(provider);
+      expect(result.value.unverifiedTitles).toEqual([unknown]);
+    },
+  );
 });

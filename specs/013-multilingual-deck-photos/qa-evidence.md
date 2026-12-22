@@ -1,5 +1,24 @@
 # QA evidence — 2026-10-11
 
+## DeepSeek/OpenRouter priority — #127
+
+[Issue #127](https://github.com/tristanlenours/DraftMaster/issues/127) tracks the user's explicit provider switch. Photo recognition now uses the existing OpenRouter key first and deepseek/deepseek-v4.1-flash-1214 by default; DECK_PHOTO_OPENROUTER_MODEL configures it separately from coaching. The live OpenRouter catalog advertises text+image inputs and response_format/reasoning support for this model ([catalog](https://openrouter.ai/api/v1/models), [model](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214/)). Gemini is the fallback on transport, upstream or unusable-response failure. Entry-point environment loading and the same catalog enrichment remain in place. Successful results carry provider/model metadata.
+
+Test-first evidence: the initial boundary run failed 9 new priority/provenance/fallback cases before implementation, with 9 prior/compatibility checks passing. After the adapter/routing change, timeout/socket/total-deadline/truncated-stream tests also pass. Unknown-only tiled results preserve editable unresolved titles. A double-failure regression initially exposed UPSTREAM_PRIVATE_MARKER in the Gemini HTTP error, then passes after sanitizing HTTP, parse, network and outer exception messages.
+
+Final focused Node 26.15.1 checks: 48 tests pass, one existing opt-in test skips, across the two deck-photo unit suites and photo/tournament HTTP integration suites. Type checking and focused ESLint pass. Node 26 executable was explicitly downloaded and SHA-256 verified against the Node distribution manifest because both preinstalled executables were Node 24; no runtime/dependency/package changes are included. Whole-repository check outcome follows below.
+
+Both retained photos were sent through the real browser six-crop preparation and the default production factory. Both successfully used provider=openrouter, model=deepseek/deepseek-v4.1-flash-1214; no Gemini fallback was used in those successful calls. Live run: 19.63 seconds of tests, 21.26 seconds including startup. Accuracy assertions still fail as expected for this accepted limitation:
+
+| Photo | Returned main-deck count | Matched reference subset | Islands / Swamps | Companion found |
+| --- | ---: | ---: | --- | --- |
+| 1000019031.jpg | 32/40 | 25/27 | 2 / 3 | No |
+| 1000019032.jpg | 31/40 | 26/28 | 2 / 3 | No |
+
+These are returned counts, not a claim that every returned identity is correct. Photo 1 misses Miscalculation/Lutri and additionally outputs Counterspell (unverified against the photo reference); photo 2 misses Undercity Sewers/Lutri. Other unresolved titles remain in the observations. Retained sanitized outputs: [OpenRouter photo 1](evidence/nico-live-openrouter-1000019031.jpg.json), [OpenRouter photo 2](evidence/nico-live-openrouter-1000019032.jpg.json). Earlier Gemini-era observations are preserved. Artifact observedAt values come from the execution host clock; they do not change the original fixture provenance.
+
+Standards: one P2 on losing unknown-only review results, fixed and independently rechecked; no remaining actionable findings. Spec: one P2 on raw Gemini fallback errors, reproduced red, fixed and independently rechecked; no remaining actionable findings. Convergence against FR-008/SC-005 finds provider priority, configuration, unchanged enrichment, sanitized fallback, provenance and live measurements implemented. The accepted full-deck accuracy gap remains; no 40-card success or model superiority is claimed. No scoring, coaching router, alias data or crop change is included.
+
 ## Release decision — 2026-10-25
 
 - Product owner accepts the 40-card gap (32/40 and 31/40, below) for this feature; the live 40-card check stays opt-in and red, by design, as a measurement rather than a gate.

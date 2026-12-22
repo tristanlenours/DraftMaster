@@ -64,3 +64,12 @@ No blocking product ambiguity: the user identifies Nico's cube, explicitly autho
 ## Assumptions
 
 The two photos show one physical deck from different angles. Expected titles form a readable subset, not a complete deck export or an assertion of all basic quantities. No scoring or draft engine change is needed.
+
+## Provider priority follow-up — Issue #127
+
+User decision: use the existing OpenRouter key with DeepSeek first for photo recognition. [Issue #127](https://github.com/tristanlenours/DraftMaster/issues/127).
+
+- **FR-008**: When an OpenRouter key is configured, send the actual uploaded image(s) to DeepSeek before any Gemini request. Use the same English/French local enrichment and conservative quantities. Gemini remains a fallback on network, quota, provider or invalid-response errors; absent OpenRouter credentials preserve Gemini-only compatibility. No credentials returns the existing structured unavailable error. Record the successful provider and requested model in recognition results/live observations; never expose keys or raw upstream error bodies.
+- **SC-005**: Automated HTTP-boundary tests establish priority, image transport, separate model configuration, malformed/error/timeout fallback and missing-key behavior. Rerun the retained photos with live credentials and report actual counts without claiming 40/40 from routing alone.
+
+Clarification: this changes photo recognition only. Coaching and deterministic deck evaluation retain their own routing. The default photo model is a vision-capable DeepSeek Flash model; OpenRouter's generic `auto` setting must not override this explicit selection. The accepted incomplete-photo limitation remains visible.

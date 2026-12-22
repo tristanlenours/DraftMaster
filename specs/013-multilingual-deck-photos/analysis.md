@@ -1,5 +1,9 @@
 # Pre-implementation analysis — 2026-10-11
 
+## Provider-priority pre-implementation analysis (#127)
+
+FR-008 -> T015/T016; SC-005 -> T015/T017. Spec, clarification, plan, requirements checklist and tasks agree before implementation. OpenRouter's live model catalog lists deepseek/deepseek-v4.1-flash-1214 with text+image inputs and response_format/reasoning support. Existing root request authorizes using the configured key; no secret is retained in artifacts. A successful response avoids Gemini entirely; failures preserve fallback. Runtime selection does not change Tier 1 cube theory or deterministic evaluation. No unresolved product ambiguity or critical artifact conflict. Whole-deck correctness remains a separately measured accepted limitation.
+
 Spec, plan, tasks and constitution inspected after prerequisite validation. No unresolved functional ambiguity, conflicting intent, unmapped task or critical design finding.
 
 | Requirement                       | Tasks               |

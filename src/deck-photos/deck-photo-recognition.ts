@@ -2,6 +2,7 @@ import * as https from "node:https";
 import { StringDecoder } from "node:string_decoder";
 import { type CatalogDeckCard, MasterCardsIndex } from "../cards/master-cards-index.ts";
 import { BASIC_LAND_IDENTITIES } from "../cards/import-printed-names.ts";
+import { callOpenRouterVision } from "./openrouter-vision.ts";
 
 /** Error codes match the tournament API so the recognize-deck route answers unchanged. */
 export type DeckPhotoErrorCode = "INVALID_INPUT" | "STORE_UNAVAILABLE";
@@ -17,6 +18,8 @@ export type DeckPhotoResult<T> =
   | { readonly ok: false; readonly error: DeckPhotoError };
 
 export interface RecognizedDeckResult {
+  readonly provider?: "openrouter" | "gemini";
+  readonly model?: string;
   readonly archetype: string;
   readonly cards: readonly CatalogDeckCard[];
   readonly basicLands: Record<string, number>;
@@ -30,6 +33,8 @@ export interface DeckPhotoRecognizerOptions {
   readonly geminiKeys?: readonly string[];
   readonly model?: string;
   readonly cardsIndex?: MasterCardsIndex;
+  readonly openrouterKey?: string;
+  readonly openrouterModel?: string;
 }
 
 export interface DeckPhotoRecognizer {
@@ -55,6 +60,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function nonEmpty(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed === "" ? undefined : trimmed;
+}
+
 interface GeminiApiResponse {
   readonly candidates?: readonly {
     readonly content?: {
@@ -72,16 +82,23 @@ export class GeminiDeckPhotoRecognizer implements DeckPhotoRecognizer {
   private currentKeyIndex = 0;
   private readonly configuredModel: string;
   private readonly cardsIndex: MasterCardsIndex;
+  private readonly openrouterKey: string;
+  private readonly openrouterModel: string;
 
-  constructor(options?: {
-    readonly projectRoot?: string;
-    readonly geminiKeys?: readonly string[];
-    readonly model?: string;
-    readonly cardsIndex?: MasterCardsIndex;
-  }) {
+  constructor(options?: DeckPhotoRecognizerOptions) {
     this.projectRoot = options?.projectRoot ?? process.cwd();
     this.cardsIndex = options?.cardsIndex ?? MasterCardsIndex.getInstance(this.projectRoot);
     this.configuredModel = options?.model ?? process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
+    this.openrouterKey = (
+      options?.openrouterKey ??
+      nonEmpty(process.env.OPENROUTER_API_KEY) ??
+      nonEmpty(process.env.OPENROUTER_PREMIUM_API_KEY) ??
+      ""
+    ).trim();
+    this.openrouterModel =
+      nonEmpty(options?.openrouterModel) ??
+      nonEmpty(process.env.DECK_PHOTO_OPENROUTER_MODEL) ??
+      "deepseek/deepseek-v4.1-flash-1214";
 
     if (options?.geminiKeys !== undefined) {
       this.geminiKeys = [...options.geminiKeys];
@@ -118,12 +135,12 @@ export class GeminiDeckPhotoRecognizer implements DeckPhotoRecognizer {
     },
   ): Promise<DeckPhotoResult<RecognizedDeckResult>> {
     const keys = this.getAvailableKeys();
-    if (keys.length === 0) {
+    if (keys.length === 0 && !this.openrouterKey) {
       return {
         ok: false,
         error: {
           code: "STORE_UNAVAILABLE",
-          message: "Aucune clé Gemini active ou disponible pour la reconnaissance visuelle.",
+          message: "Aucune clé OpenRouter ou Gemini disponible pour la reconnaissance visuelle.",
           details: {},
         },
       };
@@ -178,6 +195,33 @@ Consignes :
   "confidence": 0.95
 }`;
 
+    if (this.openrouterKey) {
+      try {
+        const outcome = await callOpenRouterVision({
+          key: this.openrouterKey,
+          model: this.openrouterModel,
+          images: base64Images,
+          mimeType,
+          prompt: systemPrompt,
+        });
+        if (outcome.ok) {
+          const value = tiled
+            ? this.enrichTiledResult(outcome.data, base64Images.length, options?.candidateCardNames)
+            : isRecord(outcome.data) && Array.isArray(outcome.data.cards)
+              ? this.enrichDeckResult(outcome.data)
+              : undefined;
+          if (value && (tiled || value.totalCount > 0)) {
+            return {
+              ok: true,
+              value: { ...value, provider: "openrouter", model: this.openrouterModel },
+            };
+          }
+        }
+      } catch {
+        // Continue through the established Gemini fallback; never expose upstream errors.
+      }
+    }
+
     const modelsToTry = [
       this.configuredModel,
       "gemini-3.5-flash-lite",
@@ -187,8 +231,8 @@ Consignes :
     ];
     const uniqueModels = Array.from(new Set(modelsToTry));
 
-    let lastError = "Aucun modèle Gemini n'a pu analyser la photo.";
-    let providerUnavailable = false;
+    let lastError = "OpenRouter est indisponible ou sa réponse photo est inexploitable.";
+    let providerUnavailable = Boolean(this.openrouterKey);
 
     for (const model of uniqueModels) {
       for (const key of keys) {
@@ -222,7 +266,7 @@ Consignes :
             }
             return {
               ok: true,
-              value,
+              value: { ...value, provider: "gemini", model },
             };
           }
           if (outcome.status === "quota_exceeded") {
@@ -239,8 +283,8 @@ Consignes :
           }
           lastError = outcome.error;
           providerUnavailable = false;
-        } catch (err: unknown) {
-          lastError = err instanceof Error ? err.message : String(err);
+        } catch {
+          lastError = "Erreur de communication avec le fournisseur visuel.";
           providerUnavailable = false;
         }
       }
@@ -320,9 +364,8 @@ Consignes :
                   const json: unknown = JSON.parse(cleaned);
                   resolve({ status: "success", data: json });
                 }
-              } catch (e: unknown) {
-                const msg = e instanceof Error ? e.message : String(e);
-                resolve({ status: "error", error: `Erreur parse JSON: ${msg}` });
+              } catch {
+                resolve({ status: "error", error: "Réponse JSON Gemini invalide." });
               }
             } else if (res.statusCode === 429) {
               resolve({ status: "quota_exceeded" });
@@ -336,15 +379,15 @@ Consignes :
             } else {
               resolve({
                 status: "error",
-                error: `HTTP ${String(res.statusCode)}: ${body.slice(0, 150)}`,
+                error: `Erreur Gemini HTTP ${String(res.statusCode)}`,
               });
             }
           });
         },
       );
 
-      req.on("error", (err) => {
-        resolve({ status: "error", error: err.message });
+      req.on("error", () => {
+        resolve({ status: "error", error: "Erreur réseau Gemini." });
       });
 
       req.setTimeout(65000, () => {
@@ -513,10 +556,8 @@ Consignes :
   }
 }
 
-export function createDeckPhotoRecognizer(options?: {
-  readonly projectRoot?: string;
-  readonly geminiKeys?: readonly string[];
-  readonly model?: string;
-}): DeckPhotoRecognizer {
+export function createDeckPhotoRecognizer(
+  options?: DeckPhotoRecognizerOptions,
+): DeckPhotoRecognizer {
   return new GeminiDeckPhotoRecognizer(options);
 }

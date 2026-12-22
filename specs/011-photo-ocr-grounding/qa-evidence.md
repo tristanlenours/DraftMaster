@@ -42,4 +42,4 @@ The JPEG check is structural, not a full image decode. Corrupt pixel data can st
 
 ## Correctif d'audit — 2026-12-22
 
-- Les titres accentués coupés entre deux paquets réseau sont lus correctement, pour Gemini (`deck-photo-service-fallback.test.ts`).
+- Les titres accentués coupés entre deux paquets réseau sont lus correctement, pour Gemini et OpenRouter (`deck-photo-service-fallback.test.ts`).
