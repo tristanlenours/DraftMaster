@@ -27,6 +27,9 @@ export type MultiplayerDraftErrorCode =
   | "NOT_ENOUGH_PLAYERS"
   | "PICK_ALREADY_COMMITTED"
   | "REVISION_CONFLICT"
+  | "SALON_NOT_FOUND"
+  | "SEAT_HELD_BY_BOT"
+  | "SEAT_NOT_ABSENT"
   | "SESSION_ABANDONED"
   | "STORE_UNAVAILABLE";
 
@@ -69,12 +72,15 @@ export interface PublicBotSeatView {
 export type PublicSeatView = PublicBotSeatView | PublicHumanSeatView;
 
 export interface PublicLobbyView {
-  readonly lobbyId: "global";
+  /** "global" for the shared Salon, a random identifier for a private one. */
+  readonly lobbyId: string;
   readonly generation: number;
   readonly revision: number;
   readonly status: "open" | "drafting";
   readonly cubeKey: string | null;
   readonly cubeLocked: boolean;
+  /** Seconds given for each pick; absent without a clock. */
+  readonly pickSeconds?: number;
   readonly activeSessionId: string | null;
   readonly participants: readonly Readonly<PublicParticipantView>[];
   readonly seats: readonly (Readonly<PublicSeatView> | null)[];
@@ -93,6 +99,7 @@ export interface LobbyOpenedEvent extends MultiplayerEventBase {
   readonly type: "LobbyOpened";
   readonly generation: number;
   readonly cubeKey: string;
+  readonly pickSeconds?: number;
 }
 
 export interface ParticipantJoinedEvent extends MultiplayerEventBase {
@@ -107,6 +114,8 @@ export interface ParticipantJoinedEvent extends MultiplayerEventBase {
 export interface CubeChangedEvent extends MultiplayerEventBase {
   readonly type: "CubeChanged";
   readonly cubeKey: string;
+  /** Absent when the clock is unchanged, null when it is removed. */
+  readonly pickSeconds?: number | null;
   readonly participantId: string;
 }
 
@@ -148,6 +157,21 @@ export interface MultiplayerDraftRoundCommittedEvent extends MultiplayerEventBas
   readonly packNumber: number;
   readonly pickNumber: number;
   readonly draftRevision: number;
+  /** Players whose card was picked for them this round. */
+  readonly automaticPicks?: readonly string[];
+}
+
+export interface SeatHandedToBotEvent extends MultiplayerEventBase {
+  readonly type: "SeatHandedToBot";
+  readonly sessionId: string;
+  readonly participantId: string;
+  readonly reason: "absence" | "timeout";
+}
+
+export interface SeatReclaimedEvent extends MultiplayerEventBase {
+  readonly type: "SeatReclaimed";
+  readonly sessionId: string;
+  readonly participantId: string;
 }
 
 export interface MultiplayerDraftCompletedEvent extends MultiplayerEventBase {
@@ -188,7 +212,9 @@ export type MultiplayerEvent =
   | MultiplayerSessionAbandonedEvent
   | ParticipantJoinedEvent
   | ParticipantLeftEvent
-  | ReadyChangedEvent;
+  | ReadyChangedEvent
+  | SeatHandedToBotEvent
+  | SeatReclaimedEvent;
 
 export interface PersistedMultiplayerState {
   readonly lobby: Readonly<PublicLobbyView>;
@@ -212,6 +238,12 @@ export interface PersistedMultiplayerSession {
   readonly pendingRound: Readonly<PendingRound> | null;
   readonly deckWorkspaces?: Readonly<Record<string, Readonly<DeckWorkspace>>>;
   readonly startedAt: string;
+  readonly pickSeconds?: number;
+  readonly roundStartedAt?: string;
+  /** Rounds missed in a row, by participant. */
+  readonly missedRounds?: Readonly<Record<string, number>>;
+  /** Participants whose seat the stand-in bot currently plays. */
+  readonly seatsHeldByBot?: readonly string[];
 }
 
 export interface DeckWorkspace {
@@ -256,6 +288,8 @@ export interface MultiplayerDraftStore {
 
 export interface MultiplayerDraftCoordinatorDependencies {
   readonly store: MultiplayerDraftStore;
+  /** Defaults to the shared Salon. */
+  readonly salonId?: string;
   readonly now: () => string;
   readonly createId: () => string;
   readonly createResumeToken: (requestId: string) => string;
@@ -283,6 +317,7 @@ export interface JoinLobbyCommand {
   readonly expectedRevision: number;
   readonly playerName: string;
   readonly cubeKey?: string;
+  readonly pickSeconds?: number;
 }
 
 export interface JoinLobbyResult {
@@ -296,6 +331,8 @@ export interface ChangeCubeCommand {
   readonly expectedRevision: number;
   readonly resumeToken: string;
   readonly cubeKey: string;
+  /** Leave out to keep the current clock; null removes it. */
+  readonly pickSeconds?: number | null;
 }
 
 export interface LeaveLobbyCommand {
@@ -318,6 +355,20 @@ export interface SubmitMultiplayerPickCommand {
   readonly packNumber: number;
   readonly pickNumber: number;
   readonly cardInstanceId: string;
+}
+
+export interface HandOverSeatCommand {
+  readonly requestId: string;
+  readonly expectedRevision: number;
+  readonly resumeToken: string;
+  /** The absent player whose seat goes to the stand-in bot. */
+  readonly participantId: string;
+}
+
+export interface ReclaimSeatCommand {
+  readonly requestId: string;
+  readonly expectedRevision: number;
+  readonly resumeToken: string;
 }
 
 export interface AbandonMultiplayerSessionCommand {
@@ -355,6 +406,13 @@ export interface PlayerDraftView {
   readonly pool: readonly Readonly<CardInstance>[];
   readonly pickSubmitted: boolean;
   readonly waitingFor: readonly string[];
+  readonly pickSeconds?: number;
+  readonly remainingMs?: number;
+  /** The stand-in bot plays this player's seat until they reclaim it. */
+  readonly heldByBot: boolean;
+  readonly seatsHeldByBot: readonly string[];
+  /** Players the table waits for and who can be replaced now. */
+  readonly absentees: readonly Readonly<{ participantId: string; displayName: string }>[];
   readonly deckWorkspace?: Readonly<DeckWorkspace> | undefined;
   /** Revision of the physical list being drafted; absent for the published list. */
   readonly workshopRevision?: number;
@@ -394,6 +452,8 @@ export interface MultiplayerDraftCoordinator {
   submitPick(
     command: Readonly<SubmitMultiplayerPickCommand>,
   ): Promise<MultiplayerResult<PlayerDraftView>>;
+  handOverSeat(command: Readonly<HandOverSeatCommand>): Promise<MultiplayerResult<PlayerDraftView>>;
+  reclaimSeat(command: Readonly<ReclaimSeatCommand>): Promise<MultiplayerResult<PlayerDraftView>>;
   abandon(
     command: Readonly<AbandonMultiplayerSessionCommand>,
   ): Promise<MultiplayerResult<PublicLobbyView>>;
@@ -405,4 +465,31 @@ export interface MultiplayerDraftCoordinator {
   ): Promise<MultiplayerResult<DeckWorkspace>>;
   getDeckExport(resumeToken: string): Promise<MultiplayerResult<MtgaExportResult>>;
   getDraftRoster(resumeToken: string): Promise<MultiplayerResult<DraftRoster>>;
+}
+
+export interface OpenSalonCommand {
+  readonly requestId: string;
+  readonly playerName: string;
+  readonly cubeKey: string;
+  readonly pickSeconds?: number;
+}
+
+export interface JoinSalonCommand extends JoinLobbyCommand {
+  readonly salonId?: string;
+}
+
+/** Every Salon behind one interface: a resume token alone leads back to its Salon. */
+export interface DraftSalons extends MultiplayerDraftCoordinator {
+  getLobby(salonId?: string): Promise<MultiplayerResult<PublicLobbyView>>;
+  join(command: Readonly<JoinSalonCommand>): Promise<MultiplayerResult<JoinLobbyResult>>;
+  openSalon(command: Readonly<OpenSalonCommand>): Promise<MultiplayerResult<JoinLobbyResult>>;
+}
+
+export interface DraftSalonsDependencies extends Omit<
+  MultiplayerDraftCoordinatorDependencies,
+  "salonId" | "store"
+> {
+  readonly openStore: (salonId: string) => MultiplayerDraftStore;
+  /** Must return the same 16 hexadecimal characters for the same request. */
+  readonly createSalonId: (requestId: string) => string;
 }

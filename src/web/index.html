@@ -926,11 +926,29 @@
           <button id="cards-list" aria-pressed="true">Liste</button>
           <button id="cards-ranking" aria-pressed="false">Classement</button>
         </div>
-        <button id="cards-add" class="cards-primary" hidden>＋ Ajouter<span> une carte</span></button>
-        <button id="cards-select" aria-pressed="false" title="Sélectionner des tirages à imprimer">Sélection</button>
+        <button id="cards-add" class="cards-primary" hidden>
+          ＋ Ajouter<span> une carte</span>
+        </button>
+        <button id="cards-select" aria-pressed="false" title="Sélectionner des tirages à imprimer">
+          Sélection
+        </button>
         <div class="cards-switch" id="cards-csv" role="group" aria-label="CubeCobra">
-          <button id="cards-import" title="Importer le CSV CubeCobra" aria-label="Importer CSV" hidden>Importer<span> CSV</span></button>
-          <button id="cards-export" title="Exporter le cube complet vers CubeCobra" aria-label="Exporter CSV" disabled>Exporter<span> CSV</span></button>
+          <button
+            id="cards-import"
+            title="Importer le CSV CubeCobra"
+            aria-label="Importer CSV"
+            hidden
+          >
+            Importer<span> CSV</span>
+          </button>
+          <button
+            id="cards-export"
+            title="Exporter le cube complet vers CubeCobra"
+            aria-label="Exporter CSV"
+            disabled
+          >
+            Exporter<span> CSV</span>
+          </button>
         </div>
         <div id="cards-selection" hidden>
           <button id="cards-print">Imprimer la sélection</button>
@@ -948,7 +966,16 @@
           <input type="checkbox" id="edition-local" /> Garder dans ce navigateur uniquement
         </label>
         <form id="edition-form">
-          <input type="search" id="edition-name" aria-label="Nom de carte" placeholder="Nom anglais ou français" required minlength="2" maxlength="160" autocomplete="off">
+          <input
+            type="search"
+            id="edition-name"
+            aria-label="Nom de carte"
+            placeholder="Nom anglais ou français"
+            required
+            minlength="2"
+            maxlength="160"
+            autocomplete="off"
+          />
           <button class="cards-primary">Rechercher</button>
         </form>
         <div id="edition-names"></div>
@@ -960,10 +987,15 @@
         <button class="cards-close" aria-label="Fermer">×</button>
         <h2 id="import-title">Importer depuis CubeCobra</h2>
         <p id="import-cube"></p>
-        <p>Choisissez le CSV de CubeCobra. Seule la liste principale sera remplacée. Les échanges précédents resteront dans l’historique, sans possibilité d’annulation.</p>
-        <input type="file" id="cards-file" accept=".csv,text/csv" aria-label="CSV CubeCobra">
+        <p>
+          Choisissez le CSV de CubeCobra. Seule la liste principale sera remplacée. Les échanges
+          précédents resteront dans l’historique, sans possibilité d’annulation.
+        </p>
+        <input type="file" id="cards-file" accept=".csv,text/csv" aria-label="CSV CubeCobra" />
         <p role="status" id="import-message"></p>
-        <button id="import-confirm" class="cards-primary" disabled>Remplacer la liste partagée</button>
+        <button id="import-confirm" class="cards-primary" disabled>
+          Remplacer la liste partagée
+        </button>
       </dialog>
       <!-- Main Limited Grades Matrix Controls Bar -->
       <nav class="controls-bar" aria-label="Filtres des cartes">
@@ -1022,13 +1054,43 @@
 
           <div class="control-group rarity-group">
             <span class="control-group-label">Rareté</span>
-            <div class="cmc-chips-group" id="rarity-chips" role="group" aria-label="Filtrer par rareté">
-              <button class="cmc-chip" data-rarity="common" title="Commune" aria-label="Commune">C</button>
-              <button class="cmc-chip" data-rarity="uncommon" title="Peu commune" aria-label="Peu commune">U</button>
+            <div
+              class="cmc-chips-group"
+              id="rarity-chips"
+              role="group"
+              aria-label="Filtrer par rareté"
+            >
+              <button class="cmc-chip" data-rarity="common" title="Commune" aria-label="Commune">
+                C
+              </button>
+              <button
+                class="cmc-chip"
+                data-rarity="uncommon"
+                title="Peu commune"
+                aria-label="Peu commune"
+              >
+                U
+              </button>
               <button class="cmc-chip" data-rarity="rare" title="Rare" aria-label="Rare">R</button>
-              <button class="cmc-chip" data-rarity="mythic" title="Rare mythique" aria-label="Rare mythique">M</button>
-              <button class="cmc-chip" data-rarity="special" title="Spéciale" aria-label="Spéciale">S</button>
-              <button class="cmc-chip" data-rarity="unknown" title="Autre ou non renseignée" aria-label="Autre ou non renseignée">?</button>
+              <button
+                class="cmc-chip"
+                data-rarity="mythic"
+                title="Rare mythique"
+                aria-label="Rare mythique"
+              >
+                M
+              </button>
+              <button class="cmc-chip" data-rarity="special" title="Spéciale" aria-label="Spéciale">
+                S
+              </button>
+              <button
+                class="cmc-chip"
+                data-rarity="unknown"
+                title="Autre ou non renseignée"
+                aria-label="Autre ou non renseignée"
+              >
+                ?
+              </button>
             </div>
           </div>
           <!-- Search Input -->
@@ -1045,7 +1107,13 @@
             </div>
           </div>
 
-          <button id="cards-reset" title="Réinitialiser les filtres" aria-label="Réinitialiser les filtres">↺</button>
+          <button
+            id="cards-reset"
+            title="Réinitialiser les filtres"
+            aria-label="Réinitialiser les filtres"
+          >
+            ↺
+          </button>
           <!-- Global card language selector (mirrors the persistent header switch) -->
           <div class="control-group lang-filter-group">
             <span class="control-group-label">Langue</span>
@@ -2036,7 +2104,10 @@
             <span class="cube-badge-tag">🎲 CUBE SÉLECTIONNÉ</span>
             <label for="solo-cube" class="cube-badge-name">Cube</label>
             <select id="solo-cube" class="proxy-select" aria-label="Cube du Draft solo"></select>
-            <label id="solo-practice" hidden><input type="checkbox" id="solo-use-workshop"> Tester la liste physique en entraînement</label>
+            <label id="solo-practice" hidden
+              ><input type="checkbox" id="solo-use-workshop" /> Tester la liste physique en
+              entraînement</label
+            >
             <span id="solo-version" role="status"></span>
             <button type="button" class="proxy-mini-btn" id="solo-cards">Voir les cartes</button>
             <span class="cube-badge-meta">45 picks • 3 packs de 15 cartes • 8 sièges</span>
@@ -2899,14 +2970,14 @@
          VIEW 7: DRAFT MULTI — SALON GLOBAL
          ========================================================================== -->
     <section class="app-view view-multi" id="view-multi" hidden style="display: none">
-      <div class="multi-page-container">
+      <div class="multi-page-container" id="multi-page">
         <header class="multi-hero">
           <div>
-            <span class="multi-kicker">DRAFT ENTRE AMIS • SANS CHRONO</span>
+            <span class="multi-kicker">DRAFT ENTRE AMIS</span>
             <h1>Salon de draft multijoueur</h1>
             <p>
-              Rejoignez la table, retrouvez-vous sur Discord et prenez tout le temps nécessaire pour
-              chaque choix. Les places libres seront confiées aux Friend-Bots au départ.
+              Invitez vos amis par un lien, choisissez un chrono ou prenez votre temps. Les places
+              libres vont aux Friend-Bots, et un bot peut remplacer un joueur qui s'absente.
             </p>
           </div>
           <span class="multi-status-pill" id="multi-lobby-status" aria-live="polite"
@@ -2914,95 +2985,8 @@
           >
         </header>
 
-        <div class="multi-lobby-grid">
-          <article class="multi-panel" id="multi-join-panel">
-            <span class="multi-panel-step">01 • REJOINDRE</span>
-            <h2>Entrez dans le Salon</h2>
-            <label class="multi-field" for="multi-player-name">
-              <span>Votre nom</span>
-              <input
-                id="multi-player-name"
-                type="text"
-                maxlength="40"
-                autocomplete="nickname"
-                placeholder="Ex. Alice"
-              />
-            </label>
-            <label class="multi-field" for="multi-cube-select">
-              <span>Cube du prochain draft</span>
-              <select id="multi-cube-select">
-                <option value="titou_tribal">Titou — Tribal & Chromatic</option>
-                <option value="nico_candyshop">Nico — Vintage Candyshop</option>
-                <option value="hugues_pauper" disabled>Hugues — Pauper (354/360 cartes)</option>
-                <option value="cedric_cube">Cédric — High Power</option>
-                <option value="titou_arena_peasant_plus">Titou — Arena Peasant+</option>
-              </select>
-            </label>
-            <button class="multi-primary-btn" id="multi-join-btn" type="button">
-              Rejoindre le draft
-            </button>
-            <details class="multi-resume-import">
-              <summary>J'ai déjà un code de reprise</summary>
-              <div class="multi-resume-row">
-                <input
-                  id="multi-import-code"
-                  type="text"
-                  autocomplete="off"
-                  placeholder="Collez votre code privé"
-                />
-                <button id="multi-import-resume" class="multi-secondary-btn" type="button">
-                  Reprendre
-                </button>
-              </div>
-            </details>
-            <p class="multi-feedback" id="multi-feedback" role="status" hidden></p>
-          </article>
-
-          <article class="multi-panel multi-table-panel">
-            <div class="multi-panel-heading">
-              <div>
-                <span class="multi-panel-step">02 • LA TABLE</span>
-                <h2 id="multi-cube-name">Chargement du cube…</h2>
-              </div>
-              <span class="multi-lock-label" id="multi-cube-lock">Synchronisation…</span>
-            </div>
-            <p class="multi-waiting" id="multi-cube-list" hidden></p>
-            <ol class="multi-seats" id="multi-participants" aria-label="Les huit sièges"></ol>
-            <p class="multi-waiting" id="multi-waiting-message" aria-live="polite">
-              Chargement du Salon…
-            </p>
-          </article>
-        </div>
-
-        <article class="multi-panel multi-resume-panel" id="multi-resume-panel" hidden>
-          <div>
-            <span class="multi-panel-step">VOTRE ACCÈS PRIVÉ</span>
-            <h2>Gardez ce code pour retrouver votre siège</h2>
-            <p>
-              Ne le partagez qu'avec vous-même : le pseudo seul ne permet jamais de reprendre un
-              siège.
-            </p>
-          </div>
-          <div class="multi-resume-actions">
-            <button id="multi-ready-btn" class="multi-primary-btn" type="button">
-              Je suis prêt
-            </button>
-            <button id="multi-leave-btn" class="multi-secondary-btn" type="button">
-              Quitter le Salon
-            </button>
-            <div class="multi-resume-row">
-              <input
-                id="multi-resume-code"
-                type="text"
-                readonly
-                aria-label="Accès de reprise privé"
-              />
-              <button id="multi-copy-resume" class="multi-secondary-btn" type="button">
-                Copier le code
-              </button>
-            </div>
-          </div>
-        </article>
+        <nav class="multi-salons" id="multi-salons" aria-label="Vos Salons" hidden></nav>
+        <p class="multi-feedback" id="multi-feedback" role="status" hidden></p>
 
         <article class="multi-panel multi-draft-panel" id="multi-draft-panel" hidden>
           <div class="multi-panel-heading">
@@ -3010,9 +2994,19 @@
               <span class="multi-panel-step">VOTRE BOOSTER PRIVÉ</span>
               <h2 id="multi-round-title">Pack 1 • Choix 1</h2>
             </div>
-            <span class="multi-status-pill" id="multi-pool-count">0 carte</span>
+            <div class="multi-round-status">
+              <span class="multi-clock" id="multi-clock" role="timer" hidden></span>
+              <span class="multi-status-pill" id="multi-pool-count">0 carte</span>
+            </div>
+          </div>
+          <div class="multi-held" id="multi-held" role="status" hidden>
+            <p>Le bot remplaçant joue à votre place. Votre pool et votre siège vous attendent.</p>
+            <button class="multi-primary-btn" id="multi-reclaim-seat" type="button">
+              Reprendre la main
+            </button>
           </div>
           <p class="multi-waiting" id="multi-round-waiting" aria-live="polite"></p>
+          <div class="multi-absentees" id="multi-absentees"></div>
           <div class="multi-booster-grid" id="multi-current-booster"></div>
           <button class="multi-primary-btn" id="multi-confirm-pick" type="button" disabled>
             Confirmer ce choix
@@ -3122,6 +3116,146 @@
               </button>
             </div>
           </section>
+        </article>
+
+        <div class="multi-lobby-grid" id="multi-lobby-grid">
+          <article class="multi-panel" id="multi-join-panel">
+            <span class="multi-panel-step">01 • REJOINDRE</span>
+            <h2>Entrez dans le Salon</h2>
+            <label class="multi-field" for="multi-player-name">
+              <span>Votre nom</span>
+              <input
+                id="multi-player-name"
+                type="text"
+                maxlength="40"
+                autocomplete="nickname"
+                placeholder="Ex. Alice"
+              />
+            </label>
+            <label class="multi-field" for="multi-cube-select">
+              <span>Cube du prochain draft</span>
+              <select id="multi-cube-select">
+                <option value="titou_tribal">Titou — Tribal & Chromatic</option>
+                <option value="nico_candyshop">Nico — Vintage Candyshop</option>
+                <option value="hugues_pauper" disabled>Hugues — Pauper (354/360 cartes)</option>
+                <option value="cedric_cube">Cédric — High Power</option>
+                <option value="titou_arena_peasant_plus">Titou — Arena Peasant+</option>
+              </select>
+            </label>
+            <label class="multi-field" for="multi-clock-select">
+              <span>Temps par choix</span>
+              <select id="multi-clock-select">
+                <option value="">Sans chrono</option>
+                <option value="45">45 secondes</option>
+                <option value="60">1 minute</option>
+                <option value="90">1 minute 30</option>
+                <option value="120">2 minutes</option>
+              </select>
+            </label>
+            <button class="multi-primary-btn" id="multi-join-btn" type="button">
+              Rejoindre le draft
+            </button>
+            <details class="multi-resume-import">
+              <summary>J'ai déjà un code de reprise</summary>
+              <div class="multi-resume-row">
+                <input
+                  id="multi-import-code"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Collez votre code privé"
+                />
+                <button id="multi-import-resume" class="multi-secondary-btn" type="button">
+                  Reprendre
+                </button>
+              </div>
+            </details>
+          </article>
+
+          <article class="multi-panel multi-table-panel">
+            <div class="multi-panel-heading">
+              <div>
+                <span class="multi-panel-step">02 • LA TABLE</span>
+                <h2 id="multi-cube-name">Chargement du cube…</h2>
+              </div>
+              <span class="multi-lock-label" id="multi-cube-lock">Synchronisation…</span>
+            </div>
+            <p class="multi-salon-clock" id="multi-salon-clock"></p>
+            <p class="multi-waiting" id="multi-cube-list" hidden></p>
+            <ol class="multi-seats" id="multi-participants" aria-label="Les huit sièges"></ol>
+            <p class="multi-waiting" id="multi-waiting-message" aria-live="polite">
+              Chargement du Salon…
+            </p>
+            <div class="multi-invite" id="multi-invite" hidden>
+              <label for="multi-invite-link">Lien d'invitation</label>
+              <div class="multi-resume-row">
+                <input id="multi-invite-link" type="text" readonly />
+                <button id="multi-copy-invite" class="multi-secondary-btn" type="button">
+                  Copier le lien
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <details class="multi-panel multi-open-salon" id="multi-open-salon">
+          <summary>Ouvrir un Salon privé</summary>
+          <p>
+            Une table à part, avec son cube et son lien d'invitation. Plusieurs drafts peuvent se
+            jouer en même temps.
+          </p>
+          <form id="multi-open-salon-form">
+            <label class="multi-field" for="multi-salon-name">
+              <span>Votre nom</span>
+              <input
+                id="multi-salon-name"
+                type="text"
+                maxlength="40"
+                autocomplete="nickname"
+                required
+              />
+            </label>
+            <label class="multi-field" for="multi-salon-cube">
+              <span>Cube</span>
+              <select id="multi-salon-cube"></select>
+            </label>
+            <label class="multi-field" for="multi-salon-seconds">
+              <span>Temps par choix</span>
+              <select id="multi-salon-seconds"></select>
+            </label>
+            <button class="multi-primary-btn" id="multi-open-salon-btn" type="submit">
+              Ouvrir le Salon
+            </button>
+          </form>
+        </details>
+
+        <article class="multi-panel multi-resume-panel" id="multi-resume-panel" hidden>
+          <div>
+            <span class="multi-panel-step">VOTRE ACCÈS PRIVÉ</span>
+            <h2>Gardez ce code pour retrouver votre siège</h2>
+            <p>
+              Ne le partagez qu'avec vous-même : le pseudo seul ne permet jamais de reprendre un
+              siège.
+            </p>
+          </div>
+          <div class="multi-resume-actions">
+            <button id="multi-ready-btn" class="multi-primary-btn" type="button">
+              Je suis prêt
+            </button>
+            <button id="multi-leave-btn" class="multi-secondary-btn" type="button">
+              Quitter le Salon
+            </button>
+            <div class="multi-resume-row">
+              <input
+                id="multi-resume-code"
+                type="text"
+                readonly
+                aria-label="Accès de reprise privé"
+              />
+              <button id="multi-copy-resume" class="multi-secondary-btn" type="button">
+                Copier le code
+              </button>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -4376,11 +4510,7 @@
               >
                 Télécharger .txt
               </button>
-              <button
-                type="button"
-                class="tournament-secondary-button"
-                id="tournament-deck-print"
-              >
+              <button type="button" class="tournament-secondary-button" id="tournament-deck-print">
                 Imprimer ce deck
               </button>
             </div>

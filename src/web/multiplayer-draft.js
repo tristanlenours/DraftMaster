@@ -9,7 +9,12 @@ import {
 
 const RESUME_TOKEN_KEY = "draftmaster_multiplayer_resume_token";
 const PARTICIPANT_ID_KEY = "draftmaster_multiplayer_participant_id";
+const SALONS_KEY = "draftmaster_multiplayer_salons";
 const POLL_INTERVAL_MS = 1_000;
+const CLOCK_INTERVAL_MS = 250;
+const URGENT_SECONDS = 10;
+/** Eight players may confirm at once: each conflict means somebody else went first. */
+const MAX_COMMAND_ATTEMPTS = 8;
 
 const cubeLabels = {
   titou_tribal: "Titou — Tribal & Chromatic",
@@ -43,6 +48,96 @@ let lobbyPollInFlight = false;
 let editingDeckIds = new Set();
 let editingBasicLands = { Plains: 0, Island: 0, Swamp: 0, Mountain: 0, Forest: 0 };
 let editingWorkspaceRevision = null;
+/** Private Salon on screen; null for the shared one. */
+let activeSalonId = null;
+let salonMissing = false;
+let clockTimer = null;
+let clockDeadline = null;
+let commandInFlight = false;
+/** Last round this screen confirmed itself, and last one the clock already tried to confirm. */
+let confirmedRoundKey = null;
+let expiredRoundKey = null;
+
+const seatKey = (key) => (activeSalonId ? `${key}:${activeSalonId}` : key);
+const readResumeToken = () => localStorage.getItem(seatKey(RESUME_TOKEN_KEY));
+const readParticipantId = () => localStorage.getItem(seatKey(PARTICIPANT_ID_KEY));
+const getRoundKey = ({ sessionId, packNumber, pickNumber }) =>
+  `${String(sessionId)}:${String(packNumber)}:${String(pickNumber)}`;
+
+function readSalons() {
+  try {
+    const salons = JSON.parse(localStorage.getItem(SALONS_KEY) ?? "[]");
+    return Array.isArray(salons) ? salons : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSeat(resumeToken, participantId, cubeKey) {
+  localStorage.setItem(seatKey(RESUME_TOKEN_KEY), resumeToken);
+  localStorage.setItem(seatKey(PARTICIPANT_ID_KEY), participantId);
+  if (!activeSalonId) return;
+  const day = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  const label = [cubeLabels[cubeKey] ?? "Salon privé", day].join(" · ");
+  const others = readSalons().filter(({ salonId }) => salonId !== activeSalonId);
+  localStorage.setItem(SALONS_KEY, JSON.stringify([{ salonId: activeSalonId, label }, ...others]));
+}
+
+function clearSeat() {
+  localStorage.removeItem(seatKey(RESUME_TOKEN_KEY));
+  localStorage.removeItem(seatKey(PARTICIPANT_ID_KEY));
+  currentPlayerState = null;
+  selectedCardInstanceId = null;
+  clockDeadline = null;
+  if (!activeSalonId) return;
+  const others = readSalons().filter(({ salonId }) => salonId !== activeSalonId);
+  localStorage.setItem(SALONS_KEY, JSON.stringify(others));
+}
+
+const getSalonPath = (salonId) =>
+  salonId ? `/multi?salon=${encodeURIComponent(salonId)}` : "/multi";
+
+/** Shows another Salon; whatever the previous one still answers is dropped. */
+function showSalon(salonId) {
+  if (salonId !== activeSalonId) {
+    activeSalonId = salonId;
+    salonMissing = false;
+    currentLobby = null;
+    currentPlayerState = null;
+    selectedCardInstanceId = null;
+    editingWorkspaceRevision = null;
+    clockDeadline = null;
+    confirmedRoundKey = null;
+    expiredRoundKey = null;
+    viewGeneration++;
+  }
+  const path = getSalonPath(salonId);
+  if (window.location.pathname + window.location.search !== path) {
+    window.history.replaceState(window.history.state, "", path);
+  }
+}
+
+function renderSalons() {
+  const { salons: container } = getElements();
+  if (!container) return;
+  const known = readSalons();
+  if (activeSalonId && !known.some(({ salonId }) => salonId === activeSalonId)) {
+    known.unshift({ salonId: activeSalonId, label: "Salon privé" });
+  }
+  const signature = JSON.stringify([activeSalonId, known]);
+  if (container.dataset.signature === signature) return;
+  container.dataset.signature = signature;
+  container.hidden = known.length === 0;
+  container.replaceChildren(
+    ...[{ salonId: null, label: "Salon commun" }, ...known].map(({ salonId, label }) => {
+      const link = document.createElement("a");
+      link.href = getSalonPath(salonId);
+      link.textContent = label;
+      if (salonId === activeSalonId) link.setAttribute("aria-current", "page");
+      return link;
+    }),
+  );
+}
 
 function getElements() {
   return {
@@ -50,6 +145,24 @@ function getElements() {
     playerName: document.getElementById("multi-player-name"),
     cubeSelect: document.getElementById("multi-cube-select"),
     joinButton: document.getElementById("multi-join-btn"),
+    page: document.getElementById("multi-page"),
+    salons: document.getElementById("multi-salons"),
+    lobbyGrid: document.getElementById("multi-lobby-grid"),
+    clockSelect: document.getElementById("multi-clock-select"),
+    salonClock: document.getElementById("multi-salon-clock"),
+    invite: document.getElementById("multi-invite"),
+    inviteLink: document.getElementById("multi-invite-link"),
+    copyInvite: document.getElementById("multi-copy-invite"),
+    openSalon: document.getElementById("multi-open-salon"),
+    openSalonForm: document.getElementById("multi-open-salon-form"),
+    openSalonButton: document.getElementById("multi-open-salon-btn"),
+    salonName: document.getElementById("multi-salon-name"),
+    salonCube: document.getElementById("multi-salon-cube"),
+    salonSeconds: document.getElementById("multi-salon-seconds"),
+    clock: document.getElementById("multi-clock"),
+    held: document.getElementById("multi-held"),
+    reclaimSeat: document.getElementById("multi-reclaim-seat"),
+    absentees: document.getElementById("multi-absentees"),
     feedback: document.getElementById("multi-feedback"),
     status: document.getElementById("multi-lobby-status"),
     cubeName: document.getElementById("multi-cube-name"),
@@ -162,9 +275,11 @@ async function refreshCubeList(lobby) {
 function renderLobby(lobby) {
   currentLobby = lobby;
   void refreshCubeList(lobby);
+  renderSalons();
   const elements = getElements();
-  const storedToken = localStorage.getItem(RESUME_TOKEN_KEY);
-  const storedParticipantId = localStorage.getItem(PARTICIPANT_ID_KEY);
+  if (elements.lobbyGrid) elements.lobbyGrid.hidden = false;
+  const storedToken = readResumeToken();
+  const storedParticipantId = readParticipantId();
   const isParticipant = lobby.participants.some(
     (participant) => participant.participantId === storedParticipantId,
   );
@@ -197,20 +312,35 @@ function renderLobby(lobby) {
   if (elements.waiting) {
     elements.waiting.textContent =
       lobby.status === "drafting"
-        ? "Une partie est en cours. Le prochain Salon ouvrira après les 45 choix."
+        ? isParticipant
+          ? "Le draft est lancé."
+          : "Une partie est en cours ici. Vous pouvez ouvrir un Salon privé sans attendre."
         : lobby.participants.length < 2
-          ? "En attente d'au moins un autre ami. Aucun chrono : retrouvez-vous sur Discord."
-          : "Le groupe est formé. La confirmation Prêt arrive à l'étape suivante.";
+          ? "En attente d'au moins un autre ami : envoyez-lui le lien d'invitation."
+          : "Le draft part quand chaque joueur a confirmé qu'il est prêt.";
+  }
+  if (elements.salonClock) {
+    elements.salonClock.textContent = lobby.cubeKey
+      ? lobby.pickSeconds
+        ? `${String(lobby.pickSeconds)} secondes par choix`
+        : "Sans chrono"
+      : "";
+  }
+  if (elements.invite && elements.inviteLink) {
+    elements.invite.hidden = lobby.status !== "open" || isEmpty;
+    elements.inviteLink.value = new URL(getSalonPath(activeSalonId), window.location.origin).href;
   }
   if (elements.cubeSelect) {
     if (!canChangeCube) delete elements.cubeSelect.dataset.userSelected;
     if (lobby.cubeKey && elements.cubeSelect.dataset.userSelected !== "true") {
       elements.cubeSelect.value = lobby.cubeKey;
+      if (elements.clockSelect) elements.clockSelect.value = String(lobby.pickSeconds ?? "");
     }
     elements.cubeSelect.disabled = (!isEmpty && !canChangeCube) || lobby.status !== "open";
+    if (elements.clockSelect) elements.clockSelect.disabled = elements.cubeSelect.disabled;
   }
   if (elements.joinButton) {
-    elements.joinButton.textContent = canChangeCube ? "Changer le cube" : "Rejoindre le draft";
+    elements.joinButton.textContent = canChangeCube ? "Enregistrer les réglages" : "Rejoindre le draft";
     elements.joinButton.disabled =
       lobby.status !== "open" || (!canChangeCube && lobby.participants.length >= 8);
   }
@@ -235,7 +365,9 @@ function renderLobby(lobby) {
   if (elements.leaveButton) {
     elements.leaveButton.hidden = !isParticipant || lobby.status !== "open";
   }
-  if (isParticipant && lobby.status === "drafting") {
+  const isDrafting = isParticipant && lobby.status === "drafting";
+  elements.page?.classList.toggle("is-drafting", isDrafting);
+  if (isDrafting) {
     void refreshPlayerState();
   } else if (currentPlayerState?.status === "deckbuilding") {
     void refreshPlayerState();
@@ -355,12 +487,18 @@ function renderDeckWorkshop(playerState) {
 
 function renderPlayerState(playerState) {
   const elements = getElements();
-  const roundKey = `${String(playerState.packNumber)}:${String(playerState.pickNumber)}`;
-  const previousRoundKey = currentPlayerState
-    ? `${String(currentPlayerState.packNumber)}:${String(currentPlayerState.pickNumber)}`
-    : null;
-  if (roundKey !== previousRoundKey) selectedCardInstanceId = null;
+  const previous = currentPlayerState;
+  const previousRoundKey = previous ? getRoundKey(previous) : null;
+  if (previous && playerState.pool.length > previous.pool.length && !previous.heldByBot) {
+    announceAutomaticPick(previous, playerState);
+  }
+  if (getRoundKey(playerState) !== previousRoundKey) selectedCardInstanceId = null;
   currentPlayerState = playerState;
+  clockDeadline =
+    playerState.remainingMs === undefined ? null : performance.now() + playerState.remainingMs;
+  renderClock();
+  if (elements.held) elements.held.hidden = !playerState.heldByBot;
+  renderAbsentees(elements.absentees, playerState.absentees ?? []);
   if (elements.cubeList && playerState.workshopRevision && currentLobby?.status === "drafting") {
     elements.cubeList.hidden = false;
     elements.cubeList.textContent = `Liste physique v${String(playerState.workshopRevision)}, figée pour ce draft.`;
@@ -379,13 +517,19 @@ function renderPlayerState(playerState) {
     elements.roundWaiting.textContent =
       playerState.status === "deckbuilding"
         ? "Vos 45 cartes sont prêtes pour la construction du deck."
-        : playerState.pickSubmitted
-          ? `Choix confirmé. En attente de : ${playerState.waitingFor.join(", ") || "personne"}.`
-          : "Prenez votre temps : aucun chrono et aucun choix automatique.";
+        : playerState.pickSubmitted || playerState.heldByBot
+          ? `${playerState.pickSubmitted ? "Choix confirmé. " : ""}En attente de : ${playerState.waitingFor.join(", ") || "personne"}.`
+          : playerState.pickSeconds
+            ? "À zéro, la carte sélectionnée est confirmée. Sans sélection, le bot choisit pour vous."
+            : "Prenez votre temps : aucun chrono et aucun choix automatique.";
+    if (playerState.seatsHeldByBot?.length > 0) {
+      elements.roundWaiting.textContent += ` Bot remplaçant : ${playerState.seatsHeldByBot.join(", ")}.`;
+    }
   }
   if (elements.booster) {
     const language = readCardLanguage();
-    const boosterSignature = `${language}:${String(playerState.pickSubmitted)}:${selectedCardInstanceId ?? ""}:${playerState.currentBooster.map(({ instanceId }) => instanceId).join(",")}`;
+    const locked = playerState.pickSubmitted || Boolean(playerState.heldByBot);
+    const boosterSignature = `${language}:${String(locked)}:${selectedCardInstanceId ?? ""}:${playerState.currentBooster.map(({ instanceId }) => instanceId).join(",")}`;
     if (elements.booster.dataset.signature !== boosterSignature) {
       elements.booster.dataset.signature = boosterSignature;
       elements.booster.replaceChildren();
@@ -397,7 +541,7 @@ function renderPlayerState(playerState) {
         button.dataset.instanceId = card.instanceId;
         button.title = displayName;
         button.setAttribute("aria-label", `Choisir ${displayName}`);
-        button.disabled = playerState.pickSubmitted;
+        button.disabled = locked;
         button.classList.toggle("is-selected", card.instanceId === selectedCardInstanceId);
         const image = document.createElement("img");
         image.alt = displayName;
@@ -444,7 +588,11 @@ function renderPlayerState(playerState) {
   }
   if (elements.confirmPick) {
     elements.confirmPick.hidden = playerState.status !== "drafting";
-    elements.confirmPick.disabled = playerState.pickSubmitted || !selectedCardInstanceId;
+    elements.confirmPick.disabled =
+      commandInFlight ||
+      playerState.pickSubmitted ||
+      Boolean(playerState.heldByBot) ||
+      !selectedCardInstanceId;
   }
   if (elements.abandonDraft) {
     elements.abandonDraft.hidden = playerState.status !== "drafting";
@@ -452,8 +600,116 @@ function renderPlayerState(playerState) {
   renderDeckWorkshop(playerState);
 }
 
+function announceAutomaticPick(previous, next) {
+  if (previous.pickSubmitted || confirmedRoundKey === getRoundKey(previous)) return;
+  const known = new Set(previous.pool.map(({ instanceId }) => instanceId));
+  const card = next.pool.find(({ instanceId }) => !known.has(instanceId));
+  if (!card) return;
+  showFeedback(
+    `Temps écoulé : le bot a choisi ${getCardDisplayName(card, readCardLanguage())} pour vous.`,
+  );
+}
+
+function renderAbsentees(container, absentees) {
+  if (!container) return;
+  const signature = JSON.stringify(absentees);
+  if (container.dataset.signature === signature) return;
+  container.dataset.signature = signature;
+  container.replaceChildren(
+    ...absentees.map(({ participantId, displayName }) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "multi-secondary-btn";
+      button.textContent = `${displayName} est absent : confier son siège au bot`;
+      button.addEventListener("click", () => void handOverSeat(participantId, displayName));
+      return button;
+    }),
+  );
+}
+
+/** Counts down between two polls and confirms the selected card when the time is over. */
+function renderClock() {
+  const { clock } = getElements();
+  if (!clock) return;
+  clock.hidden = clockDeadline === null;
+  if (clockDeadline === null) return;
+  const seconds = Math.max(0, Math.ceil((clockDeadline - performance.now()) / 1_000));
+  const text = `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, "0")}`;
+  if (clock.textContent !== text) clock.textContent = text;
+  clock.classList.toggle("is-urgent", seconds <= URGENT_SECONDS);
+  if (seconds > 0 || !currentPlayerState || !selectedCardInstanceId) return;
+  const roundKey = getRoundKey(currentPlayerState);
+  if (currentPlayerState.pickSubmitted || commandInFlight || expiredRoundKey === roundKey) return;
+  expiredRoundKey = roundKey;
+  void confirmPick();
+}
+
+/**
+ * Sends a command about the current round. A conflict only means that another player acted first:
+ * the state is read again and the command retried while it still makes sense.
+ */
+async function sendRoundCommand(path, body, stillApplies, failure) {
+  const resumeToken = readResumeToken();
+  if (!resumeToken || !currentPlayerState || commandInFlight) return false;
+  commandInFlight = true;
+  const generation = viewGeneration;
+  try {
+    for (let attempt = 1; ; attempt += 1) {
+      const response = await fetch(`/api/multiplayer/${path}`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resumeToken}`,
+          "Content-Type": "application/json",
+          "Idempotency-Key": crypto.randomUUID(),
+        },
+        body: JSON.stringify({ ...body, expectedRevision: currentPlayerState.revision }),
+      });
+      const payload = await response.json();
+      if (generation !== viewGeneration) return false;
+      if (response.ok && payload.ok) {
+        commandInFlight = false;
+        if (path === "pick") confirmedRoundKey = getRoundKey(currentPlayerState);
+        renderPlayerState(payload.state);
+        return true;
+      }
+      if (payload.error?.code !== "REVISION_CONFLICT" || attempt === MAX_COMMAND_ATTEMPTS) {
+        throw new Error(payload.error?.message ?? failure);
+      }
+      await refreshPlayerState(true);
+      if (generation !== viewGeneration || !stillApplies(currentPlayerState)) return false;
+    }
+  } catch (error) {
+    commandInFlight = false;
+    showFeedback(error instanceof Error ? error.message : failure, true);
+    await refreshPlayerState(true);
+    return false;
+  } finally {
+    commandInFlight = false;
+  }
+}
+
+async function handOverSeat(participantId, displayName) {
+  const done = await sendRoundCommand(
+    "seat/hand-over",
+    { participantId },
+    ({ absentees }) => absentees.some((absentee) => absentee.participantId === participantId),
+    "Impossible de confier ce siège.",
+  );
+  if (done) showFeedback(`Le bot joue pour ${displayName}, qui peut reprendre la main.`);
+}
+
+async function reclaimSeat() {
+  const done = await sendRoundCommand(
+    "seat/reclaim",
+    {},
+    ({ heldByBot }) => heldByBot,
+    "Impossible de reprendre la main.",
+  );
+  if (done) showFeedback("Vous avez repris votre siège.");
+}
+
 async function refreshPlayerState(silent = false) {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   if (!resumeToken) return;
   const generation = viewGeneration;
   try {
@@ -466,6 +722,11 @@ async function refreshPlayerState(silent = false) {
       throw new Error(payload.error?.message ?? "Session indisponible.");
     }
     if (generation !== viewGeneration) return;
+    // An answer sent before the last command must not bring the previous round back.
+    const { sessionId, revision } = payload.state;
+    if (currentPlayerState?.sessionId === sessionId && revision < currentPlayerState.revision) {
+      return;
+    }
     renderPlayerState(payload.state);
   } catch (error) {
     if (!silent) {
@@ -474,11 +735,78 @@ async function refreshPlayerState(silent = false) {
   }
 }
 
+function renderMissingSalon() {
+  const elements = getElements();
+  salonMissing = true;
+  clearSeat();
+  renderSalons();
+  for (const panel of [elements.lobbyGrid, elements.resumePanel, elements.draftPanel]) {
+    if (panel) panel.hidden = true;
+  }
+  if (elements.status) elements.status.textContent = "Salon introuvable";
+  showFeedback("Ce Salon n'existe pas. Vérifiez le lien d'invitation avec votre ami.", true);
+}
+
+const readSeconds = (select) => (select?.value ? { pickSeconds: Number(select.value) } : {});
+
+async function openSalon() {
+  const elements = getElements();
+  const playerName = elements.salonName.value.trim();
+  if (!playerName) {
+    showFeedback("Choisissez un nom avant d'ouvrir un Salon.", true);
+    return;
+  }
+  elements.openSalonButton.disabled = true;
+  showFeedback("");
+  try {
+    const response = await fetch("/api/multiplayer/salons", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+      body: JSON.stringify({
+        playerName,
+        cubeKey: elements.salonCube.value,
+        ...readSeconds(elements.salonSeconds),
+      }),
+    });
+    const payload = await response.json();
+    if (!response.ok || !payload.ok) {
+      throw new Error(payload.error?.message ?? "Impossible d'ouvrir ce Salon.");
+    }
+    showSalon(payload.state.lobbyId);
+    saveSeat(payload.resumeToken, payload.participantId, payload.state.cubeKey);
+    elements.openSalon.open = false;
+    renderLobby(payload.state);
+    showFeedback("Salon ouvert. Envoyez le lien d'invitation à vos amis.");
+  } catch (error) {
+    showFeedback(error instanceof Error ? error.message : "Impossible d'ouvrir ce Salon.", true);
+  } finally {
+    elements.openSalonButton.disabled = false;
+  }
+}
+
+async function copyInvite() {
+  const { inviteLink } = getElements();
+  if (!inviteLink?.value) return;
+  try {
+    await navigator.clipboard.writeText(inviteLink.value);
+    showFeedback("Lien d'invitation copié.");
+  } catch {
+    inviteLink.select();
+    showFeedback("Copie bloquée par le navigateur : le lien est sélectionné.", true);
+  }
+}
+
 async function refreshLobby() {
   const generation = viewGeneration;
   try {
-    const response = await fetch("/api/multiplayer/lobby", { cache: "no-store" });
+    const query = activeSalonId ? `?salon=${encodeURIComponent(activeSalonId)}` : "";
+    const response = await fetch(`/api/multiplayer/lobby${query}`, { cache: "no-store" });
     const payload = await response.json();
+    if (generation !== viewGeneration) return;
+    if (payload.error?.code === "SALON_NOT_FOUND") {
+      renderMissingSalon();
+      return;
+    }
     if (!response.ok || !payload.ok) {
       throw new Error(payload.error?.message ?? "Salon indisponible");
     }
@@ -491,7 +819,7 @@ async function refreshLobby() {
 
 async function joinLobby() {
   const elements = getElements();
-  const participantId = localStorage.getItem(PARTICIPANT_ID_KEY);
+  const participantId = readParticipantId();
   const isParticipant = currentLobby?.participants.some(
     (participant) => participant.participantId === participantId,
   );
@@ -516,15 +844,17 @@ async function joinLobby() {
       body: JSON.stringify({
         playerName,
         expectedRevision: currentLobby.revision,
-        ...(currentLobby.participants.length === 0 ? { cubeKey: elements.cubeSelect?.value } : {}),
+        ...(activeSalonId ? { salonId: activeSalonId } : {}),
+        ...(currentLobby.participants.length === 0
+          ? { cubeKey: elements.cubeSelect?.value, ...readSeconds(elements.clockSelect) }
+          : {}),
       }),
     });
     const payload = await response.json();
     if (!response.ok || !payload.ok) {
       throw new Error(payload.error?.message ?? "Impossible de rejoindre le Salon.");
     }
-    localStorage.setItem(RESUME_TOKEN_KEY, payload.resumeToken);
-    localStorage.setItem(PARTICIPANT_ID_KEY, payload.participantId);
+    saveSeat(payload.resumeToken, payload.participantId, payload.state.cubeKey);
     renderLobby(payload.state);
     showFeedback("Vous avez rejoint le Salon.");
   } catch (error) {
@@ -540,7 +870,7 @@ async function joinLobby() {
 
 async function changeCube() {
   const elements = getElements();
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   const cubeKey = elements.cubeSelect?.value;
   if (!resumeToken || !cubeKey || !currentLobby) return;
   elements.joinButton.disabled = true;
@@ -553,7 +883,11 @@ async function changeCube() {
         "Content-Type": "application/json",
         "Idempotency-Key": crypto.randomUUID(),
       },
-      body: JSON.stringify({ cubeKey, expectedRevision: currentLobby.revision }),
+      body: JSON.stringify({
+        cubeKey,
+        pickSeconds: readSeconds(elements.clockSelect).pickSeconds ?? null,
+        expectedRevision: currentLobby.revision,
+      }),
     });
     const payload = await response.json();
     if (!response.ok || !payload.ok) {
@@ -561,7 +895,7 @@ async function changeCube() {
     }
     renderLobby(payload.state);
     delete elements.cubeSelect.dataset.userSelected;
-    showFeedback("Le cube du Salon a été mis à jour.");
+    showFeedback("Les réglages du Salon sont enregistrés.");
   } catch (error) {
     showFeedback(error instanceof Error ? error.message : "Impossible de changer le cube.", true);
     await refreshLobby();
@@ -584,8 +918,8 @@ async function copyResumeCode() {
 
 async function setReady() {
   const elements = getElements();
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
-  const participantId = localStorage.getItem(PARTICIPANT_ID_KEY);
+  const resumeToken = readResumeToken();
+  const participantId = readParticipantId();
   const participant = currentLobby?.participants.find(
     (candidate) => candidate.participantId === participantId,
   );
@@ -621,7 +955,7 @@ async function setReady() {
 
 async function leaveLobby() {
   const elements = getElements();
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   if (!resumeToken || !currentLobby) return;
   elements.leaveButton.disabled = true;
   showFeedback("");
@@ -639,10 +973,7 @@ async function leaveLobby() {
     if (!response.ok || !payload.ok) {
       throw new Error(payload.error?.message ?? "Impossible de quitter le Salon.");
     }
-    localStorage.removeItem(RESUME_TOKEN_KEY);
-    localStorage.removeItem(PARTICIPANT_ID_KEY);
-    currentPlayerState = null;
-    selectedCardInstanceId = null;
+    clearSeat();
     renderLobby(payload.state);
     showFeedback("Vous avez quitté le Salon.");
   } catch (error) {
@@ -654,42 +985,22 @@ async function leaveLobby() {
 }
 
 async function confirmPick() {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
-  if (!resumeToken || !currentPlayerState || !selectedCardInstanceId) return;
-  const elements = getElements();
-  elements.confirmPick.disabled = true;
-  try {
-    const response = await fetch("/api/multiplayer/pick", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resumeToken}`,
-        "Content-Type": "application/json",
-        "Idempotency-Key": crypto.randomUUID(),
-      },
-      body: JSON.stringify({
-        cardInstanceId: selectedCardInstanceId,
-        expectedRevision: currentPlayerState.revision,
-        packNumber: currentPlayerState.packNumber,
-        pickNumber: currentPlayerState.pickNumber,
-      }),
-    });
-    const payload = await response.json();
-    if (!response.ok || !payload.ok) {
-      throw new Error(payload.error?.message ?? "Impossible de confirmer ce choix.");
-    }
-    renderPlayerState(payload.state);
-    await refreshLobby();
-  } catch (error) {
-    showFeedback(
-      error instanceof Error ? error.message : "Impossible de confirmer ce choix.",
-      true,
-    );
-    await refreshPlayerState();
-  }
+  if (!currentPlayerState || !selectedCardInstanceId || commandInFlight) return;
+  const { packNumber, pickNumber } = currentPlayerState;
+  const { confirmPick: button } = getElements();
+  if (button) button.disabled = true;
+  await sendRoundCommand(
+    "pick",
+    { cardInstanceId: selectedCardInstanceId, packNumber, pickNumber },
+    (state) =>
+      !state.pickSubmitted && state.packNumber === packNumber && state.pickNumber === pickNumber,
+    "Impossible de confirmer ce choix.",
+  );
+  await refreshLobby();
 }
 
 async function recommendDeck() {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   const elements = getElements();
   if (!resumeToken || !currentPlayerState) return;
   elements.recommendDeck.disabled = true;
@@ -732,7 +1043,7 @@ function updateBasicLand(name, value) {
 }
 
 async function saveDeck(finalize) {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   const elements = getElements();
   if (!resumeToken || !currentPlayerState) return;
   const button = finalize ? elements.finalizeDeck : elements.analyzeDeck;
@@ -769,7 +1080,7 @@ async function saveDeck(finalize) {
 }
 
 async function fetchMtgaExport() {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   if (!resumeToken) throw new Error("Code de reprise manquant.");
   const response = await fetch("/api/multiplayer/deck/export.mtga", {
     cache: "no-store",
@@ -815,7 +1126,7 @@ async function downloadMtgaExport() {
 }
 
 async function fetchTournamentDeckExport() {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   if (!resumeToken) throw new Error("Code de reprise manquant.");
   const response = await fetch("/api/multiplayer/deck/export.tournament.txt", {
     cache: "no-store",
@@ -874,7 +1185,7 @@ async function printDeck() {
 
 async function createTournament() {
   const { createTournament: button } = getElements();
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   if (!button || !resumeToken) return;
   button.disabled = true;
   showFeedback("");
@@ -924,8 +1235,9 @@ async function resumeWithCode() {
     if (!response.ok || !payload.ok) {
       throw new Error(payload.error?.message ?? "Ce code de reprise est invalide.");
     }
-    localStorage.setItem(RESUME_TOKEN_KEY, resumeToken);
-    localStorage.setItem(PARTICIPANT_ID_KEY, payload.state.participantId);
+    // The code of a private Salon starts with the identifier of that Salon.
+    showSalon(resumeToken.includes(".") ? resumeToken.split(".", 1)[0] : null);
+    saveSeat(resumeToken, payload.state.participantId);
     renderPlayerState(payload.state);
     await refreshLobby();
     showFeedback("Siège repris sur cet appareil.");
@@ -935,7 +1247,7 @@ async function resumeWithCode() {
 }
 
 async function abandonDraft() {
-  const resumeToken = localStorage.getItem(RESUME_TOKEN_KEY);
+  const resumeToken = readResumeToken();
   if (
     !resumeToken ||
     !currentPlayerState ||
@@ -959,10 +1271,7 @@ async function abandonDraft() {
     if (!response.ok || !payload.ok) {
       throw new Error(payload.error?.message ?? "Impossible d'abandonner cette Session.");
     }
-    localStorage.removeItem(RESUME_TOKEN_KEY);
-    localStorage.removeItem(PARTICIPANT_ID_KEY);
-    currentPlayerState = null;
-    selectedCardInstanceId = null;
+    clearSeat();
     renderLobby(payload.state);
     showFeedback("Draft abandonné. Le Salon est prêt pour un nouveau groupe.");
   } catch (error) {
@@ -974,9 +1283,20 @@ export function initMultiplayerDraftView() {
   if (!initialized) {
     initialized = true;
     getElements().joinButton?.addEventListener("click", () => void joinLobby());
-    getElements().cubeSelect?.addEventListener("change", (event) => {
-      event.currentTarget.dataset.userSelected = "true";
+    const { cubeSelect, clockSelect, salonCube, salonSeconds } = getElements();
+    for (const select of [cubeSelect, clockSelect]) {
+      select?.addEventListener("change", () => {
+        cubeSelect.dataset.userSelected = "true";
+      });
+    }
+    if (cubeSelect && salonCube) salonCube.innerHTML = cubeSelect.innerHTML;
+    if (clockSelect && salonSeconds) salonSeconds.innerHTML = clockSelect.innerHTML;
+    getElements().openSalonForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void openSalon();
     });
+    getElements().copyInvite?.addEventListener("click", () => void copyInvite());
+    getElements().reclaimSeat?.addEventListener("click", () => void reclaimSeat());
     getElements().copyResume?.addEventListener("click", () => void copyResumeCode());
     getElements().readyButton?.addEventListener("click", () => void setReady());
     getElements().leaveButton?.addEventListener("click", () => void leaveLobby());
@@ -1004,10 +1324,13 @@ export function initMultiplayerDraftView() {
   }
   viewActive = true;
   viewGeneration++;
+  // An invitation names its Salon; coming back through the menu returns to the one on screen.
+  showSalon(new URLSearchParams(window.location.search).get("salon") ?? activeSalonId);
   void pollLobby();
-  if (localStorage.getItem(RESUME_TOKEN_KEY)) void refreshPlayerState(true);
+  if (readResumeToken()) void refreshPlayerState(true);
   if (pollTimer === null) {
     pollTimer = window.setInterval(() => void pollLobby(), POLL_INTERVAL_MS);
+    clockTimer = window.setInterval(renderClock, CLOCK_INTERVAL_MS);
   }
 }
 
@@ -1017,13 +1340,15 @@ export function deactivateMultiplayerDraftView() {
   viewGeneration++;
   if (pollTimer !== null) {
     window.clearInterval(pollTimer);
+    window.clearInterval(clockTimer);
     pollTimer = null;
+    clockTimer = null;
   }
 }
 
 /** One poll at a time, only while the view is shown and the tab is visible. */
 async function pollLobby() {
-  if (!viewActive || lobbyPollInFlight || document.hidden) return;
+  if (!viewActive || salonMissing || lobbyPollInFlight || document.hidden) return;
   lobbyPollInFlight = true;
   try {
     await refreshLobby();

@@ -1,5 +1,5 @@
 import type { RequestListener, Server } from "node:http";
-import type { MultiplayerDraftCoordinator } from "../src/multiplayer-draft/index.ts";
+import type { DraftSalons } from "../src/multiplayer-draft/index.ts";
 import type { FinalDeckCoach } from "../src/coach-advice/final-deck-coach.ts";
 import type { TournamentCoordinator, TournamentObservability } from "../src/tournaments/index.ts";
 import type { CoachLanguageModel } from "../src/coach-advice/coach-language-model.ts";
@@ -15,12 +15,13 @@ export interface CreateRequestHandlerOptions {
   readonly reportsDirectory?: string;
   readonly adminDraftsPath?: string;
   readonly leaderboardPath?: string;
-  readonly multiplayerCoordinator?: MultiplayerDraftCoordinator;
+  readonly multiplayerCoordinator?: DraftSalons;
   readonly tournamentCoordinator?: TournamentCoordinator;
   readonly tournamentObservability?: TournamentObservability;
   readonly finalDeckCoach?: FinalDeckCoach;
   readonly multiplayerDraftPath?: string;
   readonly multiplayerResumeSecret?: string;
+  readonly multiplayerNow?: () => string;
   /** Durable store for in-progress Solo sessions (defaults to data/draft-sessions/). */
   readonly soloDraftStore?: SoloDraftStore;
   readonly soloSessionsDirectory?: string;

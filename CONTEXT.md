@@ -12,12 +12,20 @@ The first product milestone: one player completes a 45-pick cube draft against b
 _Avoid_: Solo Challenge, solo mode, draft mode
 
 **Draft multijoueur**:
-Une Session de draft amicale a huit sieges dans laquelle deux a huit joueurs humains choisissent leurs cartes sans limite de temps, les sieges restants etant occupes par des bots, puis construisent chacun leur deck.
+Une Session de draft amicale a huit sieges dans laquelle deux a huit joueurs humains choisissent leurs cartes, avec ou sans Chrono, les sieges restants etant occupes par des bots, puis construisent chacun leur deck.
 _Avoid_: Draft multi, Multiplayer Draft, Draft entre amis
 
 **Salon de draft**:
-L'espace d'attente global unique d'un Draft multijoueur dans lequel les participants se rassemblent et confirment qu'ils sont prets avant le demarrage commun.
+L'espace d'attente d'un Draft multijoueur dans lequel les participants se rassemblent et confirment qu'ils sont prets avant le demarrage commun. Le Salon commun est ouvert a tous depuis le menu ; un Salon prive se rejoint par son lien d'invitation.
 _Avoid_: Lobby, file d'attente, salle
+
+**Chrono**:
+Le temps donne a chaque joueur pour un Tour de draft, choisi avec le cube a l'ouverture du Salon. Sans Chrono, la table attend chaque joueur.
+_Avoid_: Timer, timeout
+
+**Bot remplacant**:
+Le bot qui choisit les cartes d'un joueur humain absent ou en retard, sans lui retirer son siege, son pool ni son Acces de reprise. Le joueur peut reprendre la main.
+_Avoid_: Friend-Bot, qui occupe un siege libre des le depart
 
 **Coaching**:
 Pick-time assistance for players who know Magic and drafting but need guidance about unfamiliar cards, relative power, and the cube metagame. A session that uses Coaching is ineligible for the Wall of Records and trophies.

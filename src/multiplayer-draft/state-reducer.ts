@@ -14,12 +14,13 @@ export function replayLobbyEvents(
   for (const event of [...events].sort((left, right) => left.sequence - right.sequence)) {
     if (event.type === "LobbyOpened") {
       lobby = {
-        lobbyId: "global",
+        lobbyId: lobby.lobbyId,
         generation: event.generation,
         revision: event.revision,
         status: "open",
         cubeKey: event.cubeKey,
         cubeLocked: false,
+        ...(event.pickSeconds ? { pickSeconds: event.pickSeconds } : {}),
         activeSessionId: null,
         participants: [],
         seats: [null, null, null, null, null, null, null, null],
@@ -33,7 +34,14 @@ export function replayLobbyEvents(
     }
 
     if (event.type === "CubeChanged") {
-      lobby = { ...lobby, revision: event.revision, cubeKey: event.cubeKey };
+      const { pickSeconds: previous, ...rest } = lobby;
+      const pickSeconds = event.pickSeconds === undefined ? previous : event.pickSeconds;
+      lobby = {
+        ...rest,
+        revision: event.revision,
+        cubeKey: event.cubeKey,
+        ...(pickSeconds ? { pickSeconds } : {}),
+      };
       continue;
     }
 
@@ -53,7 +61,8 @@ export function replayLobbyEvents(
 
     if (event.type === "LobbyEmptied") {
       lobby = {
-        ...lobby,
+        lobbyId: lobby.lobbyId,
+        generation: lobby.generation,
         revision: event.revision,
         status: "open",
         cubeKey: null,
@@ -99,7 +108,9 @@ export function replayLobbyEvents(
       event.type === "DraftCompleted" ||
       event.type === "SessionAbandoned" ||
       event.type === "DeckRecommendationUpdated" ||
-      event.type === "DeckSelectionUpdated"
+      event.type === "DeckSelectionUpdated" ||
+      event.type === "SeatHandedToBot" ||
+      event.type === "SeatReclaimed"
     ) {
       lobby = { ...lobby, revision: event.revision };
       continue;

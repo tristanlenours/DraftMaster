@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
-import { join, extname, resolve, relative, isAbsolute } from "node:path";
+import { dirname, join, extname, resolve, relative, isAbsolute } from "node:path";
 import { promisify } from "node:util";
 import {
   brotliCompress as brotliCompressCallback,
@@ -37,7 +37,7 @@ import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts"
 import { readTranslationProviders } from "../src/proxy-scans/translate.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
 import { LlmRouter } from "../src/companion/llm-router.ts";
-import { createMultiplayerDraftCoordinator } from "../src/multiplayer-draft/index.ts";
+import { createDraftSalons } from "../src/multiplayer-draft/index.ts";
 import {
   createLocalFileMultiplayerDraftStore,
   createMultiplayerDraftHttpHandler,
@@ -577,11 +577,22 @@ export function createRequestHandler(options = {}) {
   });
   const multiplayerCoordinator =
     options.multiplayerCoordinator ??
-    createMultiplayerDraftCoordinator({
-      store: createLocalFileMultiplayerDraftStore({
-        filePath: resolve(options.multiplayerDraftPath ?? multiplayerDraftPath),
-      }),
-      now: () => new Date().toISOString(),
+    createDraftSalons({
+      openStore: (salonId) => {
+        const sharedPath = resolve(options.multiplayerDraftPath ?? multiplayerDraftPath);
+        return createLocalFileMultiplayerDraftStore({
+          filePath:
+            salonId === "global"
+              ? sharedPath
+              : join(dirname(sharedPath), "salons", `${salonId}.json`),
+        });
+      },
+      createSalonId: (requestId) =>
+        createHmac("sha256", multiplayerResumeSecret)
+          .update(`salon:${requestId}`)
+          .digest("hex")
+          .slice(0, 16),
+      now: options.multiplayerNow ?? (() => new Date().toISOString()),
       createId: randomUUID,
       createSessionId: () => randomBytes(6).toString("hex"),
       createSeed: () => randomBytes(4).readInt32BE(0),

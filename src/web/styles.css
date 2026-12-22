@@ -10290,7 +10290,13 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   }
 }
 
-/* Draft multijoueur — Salon global */
+/* Draft multijoueur */
+.view-multi {
+  --accent-gold: #d4af37;
+  --border-color: var(--border-medium);
+  --text-main: #f8fafc;
+}
+
 .multi-page-container {
   width: min(1180px, calc(100% - 2rem));
   margin: 0 auto;
@@ -10399,7 +10405,40 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
 }
 
 .multi-draft-panel {
-  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* While drafting, the booster comes first and the time stays in sight. */
+.multi-page-container.is-drafting .multi-hero,
+.multi-page-container.is-drafting .multi-open-salon {
+  display: none;
+}
+
+.multi-page-container.is-drafting .multi-draft-panel > .multi-panel-heading {
+  position: sticky;
+  top: 60px;
+  z-index: 5;
+  margin: 0 -1.5rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--bg-card);
+}
+
+.multi-page-container.is-drafting .multi-draft-panel > .multi-panel-heading h2 {
+  margin: 0;
+}
+
+.multi-page-container.is-drafting #multi-confirm-pick {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 5;
+}
+
+.multi-page-container.is-drafting #multi-confirm-pick:disabled {
+  position: static;
+}
+
+#multi-join-panel[hidden] + .multi-table-panel {
+  grid-column: 1 / -1;
 }
 
 .multi-booster-grid {
@@ -10622,6 +10661,120 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   line-height: 1.5;
 }
 
+.multi-salon-clock {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.multi-salons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.multi-salons[hidden],
+.multi-invite[hidden],
+.multi-held[hidden],
+.multi-clock[hidden],
+.multi-lobby-grid[hidden] {
+  display: none;
+}
+
+.multi-salons a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.multi-salons a[aria-current] {
+  color: var(--accent-gold);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.multi-invite {
+  margin-top: 1rem;
+}
+
+.multi-invite label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.multi-open-salon {
+  margin-top: 1.25rem;
+}
+
+.multi-open-salon summary {
+  min-height: 24px;
+  color: var(--accent-gold);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.multi-open-salon p {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.multi-open-salon form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 1rem;
+  align-items: end;
+}
+
+.multi-round-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.multi-clock {
+  min-width: 4.2ch;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.multi-clock.is-urgent {
+  color: #fca5a5;
+}
+
+.multi-held {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 12px;
+}
+
+.multi-held p {
+  margin: 0;
+}
+
+.multi-absentees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.multi-absentees:empty {
+  display: none;
+}
+
 .multi-resume-panel {
   margin-top: 1.25rem;
 }
@@ -10810,6 +10963,21 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
   .multi-resume-row {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .multi-page-container.is-drafting .multi-draft-panel > .multi-panel-heading {
+    top: 50px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .multi-page-container.is-drafting .multi-panel-heading .multi-panel-step {
+    display: none;
+  }
+
+  .multi-booster-grid {
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 0.4rem;
   }
 
   .multi-lobby-grid {

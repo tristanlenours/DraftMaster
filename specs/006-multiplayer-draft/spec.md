@@ -1,5 +1,7 @@
 # Feature Specification: Draft multijoueur amical et Coach de deck
 
+> FR-002, FR-013, FR-031, FR-032 et SC-005 sont remplacees par `specs/021-soirees-completes/spec.md` : plusieurs Salons, Chrono et Bot remplacant.
+
 **Feature Branch**: `006-multiplayer-draft`
 
 **Created**: 2026-09-13
