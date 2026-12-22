@@ -11,8 +11,8 @@ Agrégat d'autorité d'un Tournoi de cube.
 | `revision` | non-negative integer | Incrémentée une fois par commande acceptée |
 | `name` | string | Trim, non vide |
 | `status` | `preparation`, `active`, `completed` | Transition uniquement vers la droite |
-| `format` | `swiss`, `round-robin-three` | Verrouillé au démarrage |
-| `plannedRoundCount` | positive integer | 1..5 pour suisse, exactement 3 pour toutes-rondes |
+| `format` | `swiss`, `round-robin`, `round-robin-three` | Verrouillé au démarrage |
+| `plannedRoundCount` | positive integer | 1..5 pour suisse ; pour toutes-rondes, N-1 si N est pair, N sinon (31 au plus) |
 | `pairingSeed` | signed 32-bit integer | Créé une fois, jamais changé |
 | `pairingEngineVersion` | literal `tournament-pairing@1` | Conservé dans l'historique |
 | `cube` | `TournamentCubeSnapshot` | Obligatoire avant démarrage, verrouillé ensuite |
@@ -68,7 +68,7 @@ Un participant retiré en préparation disparaît avant le verrouillage. Après 
 | `pairingEvidence` | `PairingEvidence` | Obligatoire et immutable |
 | `matches` | ordered `TournamentMatch[]` | Chaque participant apparaît exactement une fois ou est en Pause toutes-rondes |
 
-En `round-robin-three`, les trois rondes sont calculées et publiées ensemble au démarrage. En `swiss`, seule la première ronde est publiée au démarrage ; chaque suivante exige la précédente complète.
+En `round-robin` et `round-robin-three`, toutes les rondes sont calculées et publiées ensemble au démarrage. En `swiss`, seule la première ronde est publiée au démarrage ; chaque suivante exige la précédente complète.
 
 ## PairingEvidence
 

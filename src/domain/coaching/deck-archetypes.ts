@@ -1,5 +1,5 @@
 import type { ArchetypeCategory, CardEvaluationInput, DeckArchetype, MtGColor } from "./types.ts";
-import { ALL_COLORS, getEffectiveProducingColors } from "./dynamic-score.ts";
+import { ALL_COLORS, getEffectiveProducingColors } from "./color-profile.ts";
 import { isInteractionCard } from "./interaction-classifier.ts";
 
 const COLOR_PAIR_NAMES: Record<string, string> = {

@@ -184,7 +184,8 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     const beforeMaybes = await (await page.request.get(api + "&format=csv")).text();
     await page.locator("#btn-view-maybeboard").click();
     await expect(page.locator("#cards-csv")).toBeHidden();
-    await expect(copies).toHaveCount(50);
+    await expect(copies).toHaveCount(80);
+    await expect(page.locator("#tribal-maybeboard-bar")).toBeVisible();
     await expect(page.locator(".color-jumps")).toBeVisible();
     await page.screenshot({ path: "test-results/maybe-list-mobile.png" });
     await page.locator("#cards-filters").click();
@@ -208,7 +209,7 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     await expect(copies).toHaveCount(0);
     await page.reload();
     await page.locator("#btn-view-maybeboard").click();
-    await expect(copies).toHaveCount(49);
+    await expect(copies).toHaveCount(79);
     const sharedBefore = await (await page.request.get(api)).text();
     const {
       list: { base: fingerprint, revision },
@@ -231,7 +232,7 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     await page.locator("#edition-name").fill(maybe.name);
     await page.locator("#edition-name").press("Enter");
     await page.locator("#edition-choices button").first().click();
-    await expect(copies).toHaveCount(50);
+    await expect(copies).toHaveCount(80);
     await page.reload();
     await page.locator("#btn-view-maybeboard").click();
     await page.locator("#card-search-input").fill(maybe.name);
@@ -247,7 +248,7 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     await page.locator("#edition-name").fill(maybe.name);
     await page.locator("#edition-name").press("Enter");
     await page.locator("#edition-choices button").first().click();
-    await expect(copies).toHaveCount(50);
+    await expect(copies).toHaveCount(80);
     await expect(page.locator("#btn-view-maybeboard")).toHaveClass(/active/);
     await page.goto(base + "/proxies?cube=titou_tribal");
     const tile = page.locator('[data-oracle-id="' + maybe.oracle_id + '"]');

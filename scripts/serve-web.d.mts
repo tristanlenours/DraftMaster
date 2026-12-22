@@ -9,6 +9,8 @@ export interface CreateRequestHandlerOptions {
   readonly sitePassword?: string;
   readonly authEnabled?: boolean;
   readonly isTestEnv?: boolean;
+  /** Read the client address from X-Real-IP (defaults to true on Railway only). */
+  readonly trustProxyHeaders?: boolean;
   readonly reportsDirectory?: string;
   readonly adminDraftsPath?: string;
   readonly leaderboardPath?: string;

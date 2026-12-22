@@ -11,6 +11,25 @@ export interface TribalDraftContext {
   readonly promptGuideline: string;
 }
 
+export const TRIBE_PLURAL_LABELS: Record<string, string> = {
+  Elf: "Elfes",
+  Wolf: "Loups",
+  Werewolf: "Garous",
+  Goblin: "Gobelins",
+  Dragon: "Dragons",
+  Human: "Humains",
+  Angel: "Anges",
+  Wizard: "Sorciers",
+  Zombie: "Zombies",
+  Vampire: "Vampires",
+  Merfolk: "Ondins",
+  Spirit: "Esprits",
+  Faerie: "Fées",
+  Knight: "Chevaliers",
+  Sliver: "Slivoïdes",
+  Eldrazi: "Eldrazi",
+};
+
 export const KNOWN_TRIBAL_SUBTYPES: readonly string[] = [
   "Goblin",
   "Dragon",

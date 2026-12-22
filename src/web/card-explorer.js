@@ -6,66 +6,9 @@ import {libraryCards,maybeCards} from "./proxy-library.js";
 import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
 import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl } from "./card-language.js";
 import { fetchFrenchCardOnDemand, getOrBuildCardObject, openCardModal, updateModalCardText } from "./card-modal.js";
-import { computeCubeTierThresholds, computePowerRankings, scoreToRelativeTierWithThresholds } from "./power-ranking.js";
+import { getCardTier } from "./card-ranking.js";
 
-// Cache of cube tier thresholds: { [cubeKey]: CubeTierThreshold[] }
-const cubeTierThresholdsCache = {};
-
-function getCubeTierThresholds(cubeKey) {
-  if (!cubeKey) return null;
-  if (cubeTierThresholdsCache[cubeKey]) {
-    return cubeTierThresholdsCache[cubeKey];
-  }
-  const cubeCards = state.cards.filter(
-    (c) => c.presentInCubes && c.presentInCubes.includes(cubeKey),
-  );
-  if (cubeCards.length === 0) return null;
-  const thresholds = computeCubeTierThresholds(cubeCards);
-  cubeTierThresholdsCache[cubeKey] = thresholds;
-  return thresholds;
-}
-
-// Determine Tier from active Cube analysis or ranking if available, otherwise from Power Ranking score
-export function getCardTier(card, cubeKey = state.activeCubeKey) {
-  if (cubeKey) {
-    const live=workshop(cubeKey);
-    if(live?.revision&&live.analysis?.tiers[card.oracleId])return live.analysis.tiers[card.oracleId];
-    const rankings = computeCubeRankings(cubeKey);
-    const cardKey = card.oracleId || card.slug || card.name;
-    if (rankings && rankings[cardKey]?.relativeTier) {
-      return rankings[cardKey].relativeTier;
-    }
-    const cubeTier = card.cubeAnalyses && card.cubeAnalyses[cubeKey]?.tier;
-    if (cubeTier && TIERS.includes(cubeTier)) {
-      return cubeTier;
-    }
-    // For cards not in the cube (e.g. Maybeboard IA or upgrade candidates),
-    // compute the tier using the exact same score thresholds (paliers) as this cube
-    const thresholds = getCubeTierThresholds(cubeKey);
-    if (thresholds && thresholds.length > 0) {
-      const score = Number.isFinite(card.powerScore?.score) ? card.powerScore.score : 1;
-      return scoreToRelativeTierWithThresholds(score, thresholds);
-    }
-  }
-  const score = Number.isFinite(card.powerScore?.score) ? card.powerScore.score : 1;
-  return scoreToCardTier(score);
-}
-
-function scoreToCardTier(score) {
-  if (score >= 50) return "A+";
-  if (score >= 45) return "A";
-  if (score >= 40) return "A-";
-  if (score >= 35) return "B+";
-  if (score >= 30) return "B";
-  if (score >= 25) return "B-";
-  if (score >= 20) return "C+";
-  if (score >= 15) return "C";
-  if (score >= 11) return "C-";
-  if (score >= 8) return "D+";
-  if (score >= 5) return "D";
-  if (score >= 3) return "D-";
-  return "F";
-}
+export { computeCubeRankings, getCardTier } from "./card-ranking.js";
 
 // Determine Column for a card
 function getCardColumn(card) {
@@ -84,15 +27,42 @@ function getFilteredCards() {
 
   let baseCards = [];
   if (state.cardsViewMode === "maybeboard") {
-    baseCards = maybeCards(cubeKey, getOrBuildCardObject).map(card => ({
-      ...card, slot: card.oracleId, isLand: /\bLand\b/u.test(card.typeLine?.split(" // ")[0]),
-    }));
+    const suggestionsById = new Map(
+      (state.cubesSuggestions[cubeKey]?.maybeboard || []).map((item) => [item.card.oracleId, item]),
+    );
+    baseCards = maybeCards(cubeKey, getOrBuildCardObject).map((card) => {
+      const suggestion = suggestionsById.get(card.oracleId);
+      return {
+        ...card,
+        slot: card.oracleId,
+        isLand: /\bLand\b/u.test(card.typeLine?.split(" // ")[0]),
+        suggestionSection: suggestion?.section,
+        suggestionTribes: suggestion?.tribes,
+        suggestionRankingScore: suggestion?.rankingScore,
+        suggestionEdhrecSynergy: suggestion?.edhrecSynergy,
+      };
+    });
   } else {
     const list=workshop(cubeKey);
     baseCards = list ? physicalCopies(list,libraryCards()) : currentCards(cubeKey,libraryCards());
   }
 
   return baseCards.filter((card) => {
+    if (state.cardsViewMode === "maybeboard") {
+      if (state.maybeboardSectionFilter === "tribal" && card.suggestionSection !== "tribal") {
+        return false;
+      }
+      if (state.maybeboardSectionFilter === "universal" && card.suggestionSection === "tribal") {
+        return false;
+      }
+      if (
+        state.selectedTribe !== "ALL" &&
+        !(card.suggestionTribes || []).includes(state.selectedTribe)
+      ) {
+        return false;
+      }
+    }
+
     // 2. Search query filter (matches English or French names)
     if (state.searchQuery) {
       const q = state.searchQuery.toLowerCase();
@@ -155,7 +125,15 @@ export function renderMatrix() {
       });
     }
   } else if (state.cardsViewMode === "maybeboard") {
-    elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} suggérée${filteredCards.length > 1 ? "s" : ""}`;
+    const tribalCount = filteredCards.filter((c) => c.suggestionSection === "tribal").length;
+    const universalCount = filteredCards.length - tribalCount;
+    const breakdown =
+      tribalCount > 0 && universalCount > 0
+        ? ` (${tribalCount} tribales · ${universalCount} universelles)`
+        : tribalCount > 0
+          ? " (tribales)"
+          : "";
+    elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} suggérée${filteredCards.length > 1 ? "s" : ""}${breakdown}`;
   } else if (state.onlyShared) {
     elements.resultsStats.innerHTML = `
       <span class="stats-count">${filteredCards.length} cartes affichées</span>
@@ -310,9 +288,14 @@ function getCardListPresentation(card) {
     const isRecent = Boolean(
       maybeItem.isRecent || (maybeItem.releaseYear && maybeItem.releaseYear >= 2023),
     );
+    const isTribal = maybeItem.section === "tribal";
+    const synNote =
+      typeof maybeItem.edhrecSynergy === "number"
+        ? ` · EDHREC +${Math.round(maybeItem.edhrecSynergy * 100)} %`
+        : "";
     suggestionBadge = {
-      icon: isRecent ? "✨" : "💡",
-      title: `Suggestion Maybeboard${isRecent ? ` (Nouveauté ${maybeItem.releaseYear || "Veille"})` : ""}`,
+      icon: isRecent ? "✨" : isTribal ? "🧬" : "💡",
+      title: `Suggestion Maybeboard${isTribal ? " tribale" : ""}${synNote}${isRecent ? ` (Nouveauté ${maybeItem.releaseYear || "Veille"})` : ""}`,
     };
   }
 
@@ -565,21 +548,4 @@ export function hideCardPopover() {
   elements.cardHoverPopover.classList.remove("is-hover-preview");
   elements.cardHoverPopover.hidden = true;
   elements.cardHoverPopover.style.display = "none";
-}
-
-// Compute Ranking & Power Scores for the active cube
-export function computeCubeRankings(cubeKey) {
-  if (state.cubeRankings && state.cubeRankings[cubeKey]) {
-    return state.cubeRankings[cubeKey];
-  }
-  if (!state.cubeRankings) state.cubeRankings = {};
-
-  const cubeCards = state.cards.filter(
-    (c) => c.presentInCubes && c.presentInCubes.includes(cubeKey),
-  );
-
-  const rankings = computePowerRankings(cubeCards);
-
-  state.cubeRankings[cubeKey] = rankings;
-  return rankings;
 }

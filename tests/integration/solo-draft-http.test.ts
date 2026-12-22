@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createFinalDeckCoach } from "../../src/coach-advice/final-deck-coach.ts";
+import { SoloDraftSession } from "../../src/solo-draft/solo-draft-session.ts";
 import { createSoloDraftHttpHandler } from "../../src/solo-draft/http-handler.ts";
 import {
   createInMemorySoloDraftStore,
@@ -286,4 +287,16 @@ describe("Solo draft HTTP handler", () => {
     expect((retried.data.result as { isPublished: boolean }).isPublished).toBe(true);
     expect(await store.load(sessionId)).toEqual({ ok: false, code: "NOT_FOUND" });
   }, 60_000);
+
+  it("explains a save that cannot be replayed, and keeps it", async () => {
+    const store = createInMemorySoloDraftStore();
+    const session = await SoloDraftSession.create({ playerName: "Stuck Tester", seed: 42 });
+    const saved = { ...session.getPersistenceSnapshot(), humanPicks: ["card-from-another-cube"] };
+    await store.save(saved);
+    const { getSession } = await startApi(store);
+    const { status, data } = await getSession(session.sessionId);
+    expect(status).toBe(409);
+    expect(data).toMatchObject({ ok: false, code: "SESSION_NOT_RESTORABLE" });
+    expect(await store.load(session.sessionId)).toMatchObject({ ok: true });
+  });
 });

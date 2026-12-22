@@ -41,3 +41,9 @@ T001 -> T002/T003 -> T004 -> T005/T006 -> T007/T008 -> T009/T010. Independent fi
 ## Phase 8: User-requested whole-deck verification
 
 - [x] T014 Run actual vision on both retained photos; record returned identities/counts, exclude confirmed companion Lutri, retain tentative 5 Island/4 Swamp report and strengthen the live test beyond four anchors. Record the failed 40-card audit in qa-evidence.md with sanitized observations. Verification is complete; complete 40-card recognition remains an unresolved acceptance gap.
+
+## Phase 9: DeepSeek/OpenRouter priority (#127)
+
+- [ ] T015 [FR-008/SC-005] Add failing HTTP-boundary regressions for priority, multimodal payload, configurable model, fallback and absent credentials.
+- [ ] T016 [FR-008] Implement OpenRouter vision adapter and priority routing; reuse local enrichment and attach successful provider/model provenance.
+- [ ] T017 [SC-005] Rerun targeted/quality checks and both actual Nico photos; record measured counts, limitations and Standards + Spec review.

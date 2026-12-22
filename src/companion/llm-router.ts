@@ -1,4 +1,5 @@
 import https from "node:https";
+import { StringDecoder } from "node:string_decoder";
 
 const httpsKeepAliveAgent = new https.Agent({
   keepAlive: true,
@@ -16,7 +17,7 @@ export interface LlmResponse<T> {
   error?: string;
 }
 
-export type LlmJsonProfile = "default" | "final-deck-coach@1";
+export type LlmJsonProfile = "default" | "final-deck-coach@1" | "draft-pick@1";
 
 export interface JevQuestionChoice {
   type: "choice";
@@ -76,7 +77,8 @@ export interface JevDecisionResponse {
 }
 
 const DEFAULT_OPENROUTER_MODEL = "openrouter/auto";
-const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+const DRAFT_FALLBACK_MODEL = "deepseek/deepseek-v4.1-flash-1214";
+const DEFAULT_GEMINI_MODEL = "gemini-4-helium";
 const DEFAULT_JEV_MODEL = "~typesafe/jev-latest";
 
 function supportsThinkingBudget(model: string): boolean {
@@ -86,6 +88,7 @@ function supportsThinkingBudget(model: string): boolean {
 export class LlmRouter {
   private geminiKeys: string[] = [];
   private geminiKeyCooldowns: Map<string, number> = new Map();
+  private draftOutageDelayMs = 10_000;
   private geminiModel = DEFAULT_GEMINI_MODEL;
   private openrouterModel = DEFAULT_OPENROUTER_MODEL;
   private jevModel = DEFAULT_JEV_MODEL;
@@ -192,8 +195,15 @@ export class LlmRouter {
   ): Promise<LlmResponse<T>> {
     const isFinalDeckCoach = options?.profile === "final-deck-coach@1";
     const maxTokens = options?.maxTokens ?? (isFinalDeckCoach ? 2400 : 1024);
-    const preferGemini = options?.preferBaseTier !== false;
+    const draftPick = options?.profile === "draft-pick@1";
+    const preferGemini = draftPick || options?.preferBaseTier !== false;
     const jsonTimeoutMs = options?.timeoutMs ?? (isFinalDeckCoach ? 8000 : 5000);
+    const deadline = Date.now() + jsonTimeoutMs;
+    // Reserve time for a second provider within the coach's overall deadline.
+    const primaryMs =
+      draftPick && this.openrouterKey
+        ? Math.min(5000, Math.ceil(jsonTimeoutMs * 0.6))
+        : jsonTimeoutMs;
 
     // Prioritize Gemini (starting with the primary key) by default, with OpenRouter as fallback.
     if (preferGemini && this.hasAvailableGeminiKey()) {
@@ -202,13 +212,17 @@ export class LlmRouter {
           systemPrompt,
           userPrompt,
           maxTokens,
-          jsonTimeoutMs,
+          primaryMs,
+          draftPick && Boolean(this.openrouterKey),
         );
         if (gemRes) {
           return {
             success: true,
             content: gemRes,
-            provider: "Gemini Flash",
+            provider:
+              draftPick && this.geminiModel === DEFAULT_GEMINI_MODEL
+                ? "Gemini Helium"
+                : "Gemini Flash",
             model: this.geminiModel,
           };
         }
@@ -218,20 +232,22 @@ export class LlmRouter {
     }
 
     // Fallback (or explicit primary when preferBaseTier === false): OpenRouter
-    if (this.openrouterKey) {
+    const remainingMs = draftPick ? deadline - Date.now() : jsonTimeoutMs;
+    if (this.openrouterKey && remainingMs > 0) {
       try {
         const deepRes = await this.callOpenRouterJson<T>(
           systemPrompt,
           userPrompt,
           maxTokens,
-          jsonTimeoutMs,
+          remainingMs,
+          draftPick,
         );
         if (deepRes) {
           return {
             success: true,
             content: deepRes,
-            provider: "OpenRouter (Auto)",
-            model: this.openrouterModel,
+            provider: draftPick ? "DeepSeek V4.1 Flash (OpenRouter)" : "OpenRouter (Auto)",
+            model: draftPick ? DRAFT_FALLBACK_MODEL : this.openrouterModel,
           };
         }
       } catch (err: any) {
@@ -367,10 +383,11 @@ export class LlmRouter {
     userPrompt: string,
     maxTokens = 2400,
     timeoutMs = 5000,
+    singleAttempt = false,
   ): Promise<T | null> {
     const keys = this.getAvailableGeminiKeys();
     const perKeyTimeout = keys.length > 1 ? Math.min(timeoutMs, 5000) : timeoutMs;
-    for (const key of keys) {
+    for (const key of singleAttempt ? keys.slice(0, 1) : keys) {
       const outcome = await this.executeGeminiJsonRequest(
         key,
         systemPrompt,
@@ -379,6 +396,7 @@ export class LlmRouter {
         perKeyTimeout,
       );
       if (outcome.status === "success") {
+        if (singleAttempt) this.draftOutageDelayMs = 10_000;
         return outcome.data as T;
       }
       if (outcome.status === "quota_exceeded") {
@@ -389,13 +407,21 @@ export class LlmRouter {
         continue;
       }
       if (outcome.status === "service_unavailable") {
-        // High demand / server outage on Gemini model. Cooldown all keys for 2 minutes and don't retry other keys.
-        const cooldownUntil = Date.now() + 120_000;
+        // A transient model outage is shared by all keys. Only probe on a later pick.
+        const delay = Math.max(
+          singleAttempt ? this.draftOutageDelayMs : 120_000,
+          outcome.retryAfterMs ?? 0,
+        );
+        if (singleAttempt) this.draftOutageDelayMs = Math.min(120_000, this.draftOutageDelayMs * 2);
+        const cooldownUntil = Date.now() + delay;
         for (const k of this.geminiKeys) {
-          this.geminiKeyCooldowns.set(k, cooldownUntil);
+          this.geminiKeyCooldowns.set(
+            k,
+            Math.max(cooldownUntil, this.geminiKeyCooldowns.get(k) ?? 0),
+          );
         }
         console.warn(
-          `[LlmRouter] Gemini model unavailable (503), placing all keys on cooldown for 2m and skipping retries.`,
+          `[LlmRouter] Gemini model unavailable, delaying next attempt by ${String(delay)}ms.`,
         );
         break;
       }
@@ -415,7 +441,8 @@ export class LlmRouter {
     maxTokens: number,
     timeoutMs: number,
   ): Promise<{
-    status: "success" | "quota_exceeded" | "service_unavailable" | "error";
+    status: "success" | "quota_exceeded" | "service_unavailable" | "error" | "timeout";
+    retryAfterMs?: number;
     data: unknown;
   }> {
     return new Promise((resolve) => {
@@ -447,9 +474,12 @@ export class LlmRouter {
           },
         },
         (res) => {
-          let body = "";
-          res.on("data", (c) => (body += c));
+          const chunks: Buffer[] = [];
+          res.on("data", (chunk: Buffer | string) =>
+            chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk),
+          );
           res.on("end", () => {
+            const body = Buffer.concat(chunks).toString("utf8");
             if (timer) clearTimeout(timer);
             if (res.statusCode === 200) {
               try {
@@ -467,12 +497,16 @@ export class LlmRouter {
             } else if (res.statusCode === 429) {
               resolve({ status: "quota_exceeded", data: null });
             } else if (res.statusCode === 503 || res.statusCode === 502 || res.statusCode === 504) {
-              console.warn(
-                "[LlmRouter] Gemini service unavailable:",
-                res.statusCode,
-                body.slice(0, 200),
-              );
-              resolve({ status: "service_unavailable", data: null });
+              console.warn("[LlmRouter] Gemini service unavailable:", res.statusCode);
+              const retry = res.headers["retry-after"] ?? "";
+              const wait = /^\d+$/.test(retry)
+                ? Number(retry) * 1000
+                : Date.parse(retry) - Date.now();
+              resolve({
+                status: "service_unavailable",
+                data: null,
+                retryAfterMs: Number.isFinite(wait) ? Math.max(0, wait) : 0,
+              });
             } else {
               console.warn("[LlmRouter] Gemini HTTP error:", res.statusCode, body.slice(0, 200));
               resolve({ status: "error", data: null });
@@ -483,10 +517,8 @@ export class LlmRouter {
 
       timer = setTimeout(() => {
         req.destroy();
-        console.warn(
-          `[LlmRouter] Gemini request timed out after ${String(timeoutMs)}ms for key ...${key.slice(-6)}`,
-        );
-        resolve({ status: "error", data: null });
+        console.warn(`[LlmRouter] Gemini request timed out after ${String(timeoutMs)}ms`);
+        resolve({ status: "timeout", data: null });
       }, timeoutMs);
 
       req.on("error", (err) => {
@@ -554,7 +586,8 @@ export class LlmRouter {
         },
         (res) => {
           let body = "";
-          res.on("data", (c) => (body += c));
+          const decoder = new StringDecoder("utf8");
+          res.on("data", (c) => (body += decoder.write(c)));
           res.on("end", () => {
             if (res.statusCode === 200) {
               try {
@@ -653,9 +686,11 @@ export class LlmRouter {
 
           let fullText = "";
           let sseBuffer = "";
+          // A character may be split between two network chunks.
+          const decoder = new StringDecoder("utf8");
 
           res.on("data", (chunk) => {
-            sseBuffer += chunk.toString("utf8");
+            sseBuffer += decoder.write(chunk);
             const lines = sseBuffer.split("\n");
             sseBuffer = lines.pop() || "";
 
@@ -697,10 +732,12 @@ export class LlmRouter {
     userPrompt: string,
     maxTokens = 2000,
     timeoutMs = 10000,
+    draftPick = false,
   ): Promise<T | null> {
     return new Promise((resolve) => {
       const payload = JSON.stringify({
-        model: this.openrouterModel,
+        model: draftPick ? DRAFT_FALLBACK_MODEL : this.openrouterModel,
+        ...(draftPick ? { reasoning: { enabled: false } } : {}),
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: systemPrompt },
@@ -726,9 +763,12 @@ export class LlmRouter {
           },
         },
         (res) => {
-          let body = "";
-          res.on("data", (c) => (body += c));
+          const chunks: Buffer[] = [];
+          res.on("data", (chunk: Buffer | string) =>
+            chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk),
+          );
           res.on("end", () => {
+            const body = Buffer.concat(chunks).toString("utf8");
             if (timer) clearTimeout(timer);
             if (res.statusCode === 200) {
               try {
@@ -801,7 +841,8 @@ export class LlmRouter {
         },
         (res) => {
           let body = "";
-          res.on("data", (c) => (body += c));
+          const decoder = new StringDecoder("utf8");
+          res.on("data", (c) => (body += decoder.write(c)));
           res.on("end", () => {
             if (res.statusCode === 200) {
               try {
@@ -864,9 +905,11 @@ export class LlmRouter {
 
           let fullText = "";
           let sseBuffer = "";
+          // A character may be split between two network chunks.
+          const decoder = new StringDecoder("utf8");
 
           res.on("data", (chunk) => {
-            sseBuffer += chunk.toString("utf8");
+            sseBuffer += decoder.write(chunk);
             const lines = sseBuffer.split("\n");
             sseBuffer = lines.pop() || "";
 
@@ -946,7 +989,8 @@ export class LlmRouter {
         },
         (res) => {
           let body = "";
-          res.on("data", (c) => (body += c));
+          const decoder = new StringDecoder("utf8");
+          res.on("data", (c) => (body += decoder.write(c)));
           res.on("end", () => {
             if (timer) clearTimeout(timer);
             if (res.statusCode === 200) {

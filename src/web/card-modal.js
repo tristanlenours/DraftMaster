@@ -1,7 +1,7 @@
 import {inWorkshop,workshop} from "./cube-workshop.js";
 // Card detail modal: texts, rankings, archetype fit, synergies and cross-cube view.
 import { elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, saveFrenchCache, state, toTierCssClass } from "./app-state.js";
-import { computeCubeRankings, getCardTier, renderMatrix } from "./card-explorer.js";
+import { computeCubeRankings, getCardTier } from "./card-ranking.js";
 import { isMatchingScryfallPrint } from "./card-image.js";
 import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl } from "./card-language.js";
 import { CUBE_CONFIGS } from "./cube-config.js";
@@ -702,6 +702,10 @@ export function openCardModal(card, comparisonOverride) {
         if (benchmarks.length > 0) {
           elements.modalUpgradeBenchmarkPill.hidden = false;
           elements.modalUpgradeBenchmarkPill.textContent = `⚡ Vu dans : ${benchmarks.join(", ")}`;
+        } else if (typeof mb.edhrecSynergy === "number") {
+          elements.modalUpgradeBenchmarkPill.hidden = false;
+          const tribeNames = (mb.tribes || []).join(" · ");
+          elements.modalUpgradeBenchmarkPill.textContent = `🧬 ${tribeNames ? `${tribeNames} · ` : ""}EDHREC +${Math.round(mb.edhrecSynergy * 100)} %`;
         } else {
           elements.modalUpgradeBenchmarkPill.hidden = true;
         }
@@ -856,14 +860,7 @@ function renderModalSynergies(card, analysis) {
         <p class="synergy-card-desc">${syn.description}</p>
       `;
 
-      // Click on synergy searches for partner card
-      cardEl.addEventListener("click", () => {
-        closeModal();
-        elements.cardSearchInput.value = syn.cardName;
-        state.searchQuery = syn.cardName.toLowerCase();
-        renderMatrix();
-      });
-
+      cardEl.dataset.partnerName = syn.cardName;
       elements.modalSynergiesGrid.appendChild(cardEl);
     });
   } else if (analysis?.keyPairs && analysis.keyPairs.length > 0) {
@@ -878,13 +875,7 @@ function renderModalSynergies(card, analysis) {
         <p class="synergy-card-desc">Carte clé synergisant naturellement avec ${card.name} dans les parties de ce format.</p>
       `;
 
-      cardEl.addEventListener("click", () => {
-        closeModal();
-        elements.cardSearchInput.value = pairName;
-        state.searchQuery = pairName.toLowerCase();
-        renderMatrix();
-      });
-
+      cardEl.dataset.partnerName = pairName;
       elements.modalSynergiesGrid.appendChild(cardEl);
     });
   } else {
@@ -926,12 +917,7 @@ function renderModalCrossCube(card) {
     if (!isCurrent) {
       cardEl.style.cursor = "pointer";
       cardEl.title = `Basculer sur ${CUBE_CONFIGS[k]?.name}`;
-      cardEl.addEventListener("click", () => {
-        elements.cubeSelect.value = k;
-        state.activeCubeKey = k;
-        renderMatrix();
-        openCardModal(card);
-      });
+      cardEl.dataset.cubeTarget = k;
     }
 
     elements.modalCrossCubeCards.appendChild(cardEl);

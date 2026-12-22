@@ -656,6 +656,43 @@ export function clampClusterStart(detected, width, { minWidth, maxWidth }) {
   return Math.round(Math.min(latest, Math.max(earliest, detected)));
 }
 
+const COLOR_WHEEL = "WUBRG";
+
+/**
+ * Returns a catalogue cost as printed on the card (`{1}{W}`), or undefined when
+ * it cannot be read, so callers never mistake an unknown cost for a free card.
+ *
+ * The catalogue mixes three notations: Scryfall (`{1}{W}`), Arena exports
+ * (`o1oW`) and CubeCobra lists written right to left (`{W}{1}`, `{B-R}`). For
+ * two-part cards only the half printed in the title bar is kept.
+ */
+export function normalizeManaCost(manaCost) {
+  if (typeof manaCost !== "string") return undefined;
+  let cost = manaCost.trim();
+  if (cost === "") return "";
+  if (/^(?:o(?:\([^()]+\)|[0-9]+|[A-Z]))+$/u.test(cost))
+    cost = cost.replace(
+      /o(?:\(([^()]+)\)|([0-9]+|[A-Z]))/gu,
+      (_, group, one) => `{${group ?? one}}`,
+    );
+  cost = cost.split(" // ")[0].split("{SPLIT}").at(-1).replaceAll("-", "/");
+  if (!/^(?:\{[0-9A-Z/]+\})+$/u.test(cost)) return undefined;
+  const symbols = cost.match(/\{[^}]+\}/gu);
+  const isGeneric = (symbol) => /^\{(?:[0-9]+|X)\}$/u.test(symbol);
+  const firstColored = symbols.findIndex((symbol) => !isGeneric(symbol));
+  let reversed = firstColored >= 0 && symbols.slice(firstColored).some(isGeneric);
+  const pair = [...new Set(symbols.map((symbol) => symbol.slice(1, -1)))];
+  if (
+    pair.length === 2 &&
+    pair.every((color) => color.length === 1 && COLOR_WHEEL.includes(color))
+  ) {
+    // Two-colour costs follow the shorter way round the colour wheel.
+    const [first, second] = pair.map((color) => COLOR_WHEEL.indexOf(color));
+    reversed = (second - first + 5) % 5 > 2;
+  }
+  return (reversed ? symbols.reverse() : symbols).join("");
+}
+
 /** Counts the mana symbols of a cost such as `{2}{U}{U}`. */
 export function countManaSymbols(manaCost) {
   return (String(manaCost || "").match(/\{[^}]+\}/g) || []).length;

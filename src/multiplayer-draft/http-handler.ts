@@ -96,7 +96,7 @@ export function createMultiplayerDraftHttpHandler(
   dependencies: Readonly<MultiplayerDraftHttpHandlerDependencies>,
 ): MultiplayerDraftHttpHandler {
   return async (request, response) => {
-    const url = new URL(request.url ?? "/", `http://${request.headers.host ?? "localhost"}`);
+    const url = new URL(request.url ?? "/", "http://localhost");
     if (!url.pathname.startsWith("/api/multiplayer/")) {
       return false;
     }

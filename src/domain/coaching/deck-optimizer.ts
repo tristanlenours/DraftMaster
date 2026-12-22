@@ -6,7 +6,7 @@ import type {
   MtGColor,
 } from "./types.ts";
 import { evaluateDeck } from "./deck-evaluation.ts";
-import { getEffectiveProducingColors } from "./dynamic-score.ts";
+import { getEffectiveProducingColors } from "./color-profile.ts";
 
 export interface DeckSwap {
   readonly removed: CardEvaluationInput;

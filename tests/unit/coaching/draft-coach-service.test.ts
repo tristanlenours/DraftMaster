@@ -105,10 +105,12 @@ describe("Unified DraftCoachService", () => {
   });
 
   it("matches LLM json responses to card ids when llmRouter returns a recommendation", async () => {
+    let profile: string | undefined;
     const mockRouter = {
       hasConfiguredKeys: () => true,
-      generateJson: () =>
-        Promise.resolve({
+      generateJson: (_system: string, _user: string, options: { profile?: string }) => {
+        profile = options.profile;
+        return Promise.resolve({
           success: true as const,
           provider: "Gemini Flash Mock",
           content: {
@@ -116,7 +118,8 @@ describe("Unified DraftCoachService", () => {
             reason: "Une véritable bombe tempo T1 de Modern Horizons 3 !",
             alternatives: [{ name: "Sol Ring", reason: "Accélération colossale incolore" }],
           },
-        }),
+        });
+      },
     } as unknown as LlmRouter;
 
     const advice = await getUnifiedDraftAdvice({
@@ -132,6 +135,7 @@ describe("Unified DraftCoachService", () => {
     expect(advice.reason).toBe("Une véritable bombe tempo T1 de Modern Horizons 3 !");
     expect(advice.alternatives[0]?.id).toBe("sol-ring");
     expect(advice.provider).toBe("Gemini Flash Mock");
+    expect(profile).toBe("draft-pick@1");
   });
 
   it("refuses an LLM pick outside the deterministic top three", async () => {

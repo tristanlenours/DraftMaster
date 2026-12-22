@@ -2,7 +2,7 @@ import type { CardCatalog } from "../cards/card-catalog.ts";
 import { toCardEvaluationInput } from "../cards/evaluation-input.ts";
 import { loadCoachContext, type CoachContext } from "../cubes/coach-context.ts";
 import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
-import { practiceContext } from "../cube-workshop/training.ts";
+import { contextWithSnapshot, practiceContext } from "../cube-workshop/training.ts";
 import {
   getDraftView,
   buildDraftReport,
@@ -163,9 +163,11 @@ export class SoloDraftSession {
   private readonly initialBoosters: InitialDealtBooster[] = [];
   private readonly seatStepsMap = new Map<SeatId, PickWalkthroughStep[]>();
   private lockedResult: SoloLockedResult | null = null;
+  private finalization: Promise<void> = Promise.resolve();
   private resultOutputs: SoloResultOutputs | null = null;
 
   private readonly recordedPicks: string[] = [];
+  private readonly recordedBotPicks: (readonly string[])[] = [];
   private readonly humanSeenBoosters = new Map<
     string,
     {
@@ -270,7 +272,10 @@ export class SoloDraftSession {
 
   public static async create(
     input: SoloDraftStartInput,
-    restoring: { readonly startedAtTimestamp?: number | undefined } = {},
+    restoring: {
+      readonly startedAtTimestamp?: number | undefined;
+      readonly cubeSnapshot?: CubeSnapshot | undefined;
+    } = {},
   ): Promise<SoloDraftSession> {
     const playerName = input.playerName.trim() || "Joueur";
     const seed =
@@ -286,7 +291,9 @@ export class SoloDraftSession {
     }
     const coachContext = input.practice
       ? practiceContext(coachContextResult.value, input.practice)
-      : coachContextResult.value;
+      : restoring.cubeSnapshot
+        ? contextWithSnapshot(coachContextResult.value, restoring.cubeSnapshot)
+        : coachContextResult.value;
     const snapshot: CubeSnapshot = coachContext.snapshot;
     const catalog: Readonly<CardCatalog> = coachContext.catalog;
 
@@ -576,7 +583,11 @@ export class SoloDraftSession {
 
   public makePick(
     cardInstanceId: string,
-    options: { prefetchAdvice?: boolean } = {},
+    options: {
+      prefetchAdvice?: boolean;
+      /** Restoring only: what seats 1 to 7 picked when this round was played. */
+      recordedBotPicks?: readonly string[] | undefined;
+    } = {},
   ): SoloDraftStateDto {
     if (this.lifecycleStatus !== "drafting") {
       throw new Error(`Cannot make pick: draft status is '${this.lifecycleStatus}'`);
@@ -761,11 +772,22 @@ export class SoloDraftSession {
         throw new Error(`Policy failed for seat ${String(sId)}: ${choiceResult.error.message}`);
       }
 
-      const chosenInstanceId = choiceResult.value.cardInstanceId;
-      const decisionTrace = choiceResult.value.trace;
-      if (!decisionTrace) {
+      const chosenInstanceId =
+        options.recordedBotPicks?.[seatIdx - 1] ?? choiceResult.value.cardInstanceId;
+      const policyTrace = choiceResult.value.trace;
+      if (!policyTrace) {
         throw new Error(`Policy for seat ${String(sId)} returned no decision trace`);
       }
+      const decisionTrace =
+        chosenInstanceId === choiceResult.value.cardInstanceId
+          ? policyTrace
+          : {
+              ...policyTrace,
+              selectedProbability:
+                policyTrace.candidates.find(
+                  (candidate: PickCandidateTrace) => candidate.cardInstanceId === chosenInstanceId,
+                )?.selectionProbability ?? 0,
+            };
 
       decisions.push({
         seatId: sId,
@@ -890,6 +912,7 @@ export class SoloDraftSession {
     }
 
     this.currentDraft = roundResult.value.draft;
+    this.recordedBotPicks.push(decisions.slice(1).map((decision) => decision.cardInstanceId));
     this.completedRounds++;
     this.cachedAdvicePromise = null;
 
@@ -1225,6 +1248,7 @@ export class SoloDraftSession {
     }
 
     this.currentDraft = roundResult.value.draft;
+    this.recordedBotPicks.push(decisions.slice(1).map((decision) => decision.cardInstanceId));
     this.completedRounds++;
     this.cachedAdvicePromise = null;
 
@@ -1303,7 +1327,7 @@ export class SoloDraftSession {
     };
   }
 
-  public async buildDeckAndFinalize(
+  public buildDeckAndFinalize(
     input: SoloDeckBuildInput,
     options: {
       /** Where derived outputs go; defaults to files built from the paths below. */
@@ -1313,6 +1337,19 @@ export class SoloDraftSession {
       customLeaderboardPath?: string;
       customAdminDraftsPath?: string;
     } = {},
+  ): Promise<SoloDraftFinalResult> {
+    // One submission at a time: a concurrent one sees the locked result, never a second lock.
+    const run = this.finalization.then(() => this.finalizeDeck(input, options));
+    this.finalization = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+
+  private async finalizeDeck(
+    input: SoloDeckBuildInput,
+    options: NonNullable<Parameters<SoloDraftSession["buildDeckAndFinalize"]>[1]>,
   ): Promise<SoloDraftFinalResult> {
     const outputs =
       options.outputs ??
@@ -1340,6 +1377,10 @@ export class SoloDraftSession {
       if (!humanPool.includes(id)) {
         throw new Error(`Card '${id}' is not in player pool`);
       }
+    }
+    // Pool ids are physical copies: each one fits in the deck once.
+    if (new Set(input.maindeckCardInstanceIds).size !== input.maindeckCardInstanceIds.length) {
+      throw new Error("Main deck contains the same drafted card more than once");
     }
 
     this.totalSeconds = Math.round((Date.now() - this.startedAt) / 1000);
@@ -1840,7 +1881,8 @@ export class SoloDraftSession {
             practice: this.snapshot,
             practiceProfile: this.coachContext.cubeMeta.meta.activeSnapshotId,
           }
-        : {}),
+        : { cubeSnapshot: this.snapshot }),
+      botPicks: [...this.recordedBotPicks],
       isHomologated: this.homologated,
       startedAtTimestamp: this.startedAt,
       draftDurationSeconds: this.draftSeconds,
@@ -1865,17 +1907,21 @@ export class SoloDraftSession {
         explicitSessionId: saved.sessionId,
         seatAssignments: saved.seatAssignments,
       },
-      { startedAtTimestamp: saved.startedAtTimestamp },
+      { startedAtTimestamp: saved.startedAtTimestamp, cubeSnapshot: saved.cubeSnapshot },
     );
 
     if (
       saved.practice &&
+      !saved.botPicks &&
       saved.practiceProfile !== session.coachContext.cubeMeta.meta.activeSnapshotId
     )
       throw new Error("Le profil de l’atelier a changé.");
-    for (const pickId of saved.humanPicks) {
+    for (const [round, pickId] of saved.humanPicks.entries()) {
       if (session.status === "drafting") {
-        session.makePick(pickId, { prefetchAdvice: false });
+        session.makePick(pickId, {
+          prefetchAdvice: false,
+          recordedBotPicks: saved.botPicks?.[round],
+        });
       }
     }
 

@@ -1,5 +1,7 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { rm, writeFile } from "node:fs/promises";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   rankLeaderboardEntries,
   getLeaderboard,
@@ -224,5 +226,64 @@ describe("Mur des Records / Leaderboard", () => {
     expect(second.entry.id).toBe("rec-session-1");
     const reloaded = await getLeaderboard(TEST_LEADERBOARD_FILE);
     expect(reloaded.filter((entry) => entry.id === "rec-session-1")).toHaveLength(1);
+  });
+
+  describe("durability", () => {
+    let directory: string;
+    let file: string;
+    const payload = (playerName: string) => ({
+      playerName,
+      overallScore: 70,
+      macroAxes: { power: 70, synergy: 70, consistency: 70 },
+      radar: { power: 70, synergy: 70, curve: 70, mana: 70, interaction: 70 },
+      archetype: {
+        category: "aggro" as const,
+        primaryColors: ["R" as const],
+        splashColors: [],
+        label: "Mono-Red",
+        description: "",
+      },
+      draftDurationSeconds: 200,
+      totalDurationSeconds: 400,
+      seed: 1,
+      cubeKey: "titou_tribal",
+      occurredAt: "2026-09-14T16:50:00.000Z",
+      isHomologated: true,
+      reports: { walkthroughUrl: "", boostersUrl: "" },
+      maindeckCards: [],
+      basicLands: { Plains: 0, Island: 0, Swamp: 0, Mountain: 17, Forest: 0 },
+    });
+
+    beforeEach(async () => {
+      directory = await mkdtemp(join(tmpdir(), "leaderboard-"));
+      file = join(directory, "leaderboard.json");
+    });
+    afterEach(async () => {
+      vi.restoreAllMocks();
+      await rm(directory, { recursive: true, force: true });
+    });
+
+    it("keeps every record published at the same time", async () => {
+      await Promise.all(
+        Array.from({ length: 10 }, (_, index) =>
+          addLeaderboardEntry(payload(`Player ${String(index)}`), file, `rec-${String(index)}`),
+        ),
+      );
+      expect(new Set((await getLeaderboard(file)).map(({ id }) => id)).size).toBe(10);
+      expect(await readdir(directory)).toEqual(["leaderboard.json"]);
+    });
+
+    it("sets an unreadable file aside instead of overwriting it", async () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+      const damaged = '[{"id":"rec-precious","playerName":"Champion"';
+      await writeFile(file, damaged, "utf8");
+
+      expect(await getLeaderboard(file)).toEqual([]);
+
+      const kept = (await readdir(directory)).filter((name) => name.includes(".corrupt-"));
+      expect(kept).toHaveLength(1);
+      expect(await readFile(join(directory, kept[0] ?? ""), "utf8")).toBe(damaged);
+      expect(warn).toHaveBeenCalledOnce();
+    });
   });
 });

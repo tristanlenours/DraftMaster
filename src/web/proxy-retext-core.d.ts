@@ -150,6 +150,7 @@ export function clampClusterStart(
   band: { readonly minWidth: number; readonly maxWidth: number },
 ): number;
 export function countManaSymbols(manaCost: string): number;
+export function normalizeManaCost(manaCost: unknown): string | undefined;
 export const M15_LAYOUT_EDGES: readonly number[];
 export function scoreM15Layout(
   data: Uint8ClampedArray,

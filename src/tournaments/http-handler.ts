@@ -143,7 +143,7 @@ export function createTournamentHttpHandler(
         result,
       );
     };
-    const url = new URL(request.url ?? "/", `http://${request.headers.host ?? "localhost"}`);
+    const url = new URL(request.url ?? "/", "http://localhost");
     if (!url.pathname.startsWith("/api/tournaments")) return false;
 
     if (url.pathname === "/api/tournaments/cubes" && request.method === "GET") {

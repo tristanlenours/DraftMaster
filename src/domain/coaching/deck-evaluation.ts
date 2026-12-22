@@ -20,7 +20,7 @@ import { MAX_POWER_SCORE } from "../../cards/power-harmonizer.ts";
 import { detectArchetype } from "./deck-archetypes.ts";
 import { memoizeByCard } from "./card-memo.ts";
 import { INTERACTION_COVERAGE_ORDER, classifyInteraction } from "./interaction-classifier.ts";
-import { ALL_COLORS, getEffectiveProducingColors } from "./dynamic-score.ts";
+import { ALL_COLORS, getEffectiveProducingColors } from "./color-profile.ts";
 import {
   assertCubeLeagueMembership,
   classifyLeagueTier,
@@ -84,7 +84,12 @@ const estimateFastManaGain = memoizeByCard((card: CardEvaluationInput): number =
   if (wordAmount) return amounts[wordAmount] ?? 1;
 
   const addClause = /\badd\b(?<mana>[^.\n]*)/i.exec(text)?.groups?.mana ?? "";
-  const symbolCount = addClause.match(/\{(?:[WUBRGC]|\d+)\}|o[WUBRGC]/gi)?.length ?? 0;
+  // "Add {G}, {W}, or {U}" gives one mana: alternatives are compared, never summed.
+  const symbolCount = Math.max(
+    ...addClause
+      .split(/,|\bor\b/)
+      .map((choice) => choice.match(/\{(?:[WUBRGC]|\d+)\}|o[WUBRGC]/g)?.length ?? 0),
+  );
   if (symbolCount > 0) return symbolCount;
   return (card.producesColors?.length ?? 0) > 0 ? 1 : 0;
 });
@@ -1262,7 +1267,7 @@ export function evaluateDeck(
     overallTier,
     radarTiers,
     audit: {
-      formulaVersion: "deck-evaluation@7",
+      formulaVersion: "deck-evaluation@8",
       scoreMeaning:
         "Heuristique explicable sur 100 : ni une probabilité de victoire, ni un percentile statistique.",
       power: powerAnalysis.audit,

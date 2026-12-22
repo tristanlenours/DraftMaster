@@ -275,6 +275,18 @@ describe("Proxy Scans HTTP API integration", () => {
     await rm(tempDir, { recursive: true, force: true });
   });
 
+  it.each(["catalog/extra", "prints/", "fonts-extra", "mpc/search/extra", "constructor"])(
+    "rejects an unknown proxy path without matching a nearby route: %s",
+    async (path) => {
+      const response = await fetch(`${baseUrl}/api/proxy-scans/${path}`);
+      expect(response.status).toBe(404);
+      expect(await response.json()).toEqual({
+        ok: false,
+        error: "Endpoint proxy-scans introuvable.",
+      });
+    },
+  );
+
   it("returns an empty valid catalog before any curation or override is written", async () => {
     const res = await fetch(`${baseUrl}/api/proxy-scans/catalog`);
     expect(res.status).toBe(200);
@@ -413,6 +425,23 @@ describe("Proxy Scans HTTP API integration", () => {
       "Éclair Foudroyant",
     );
     expect(catalogBody.catalog.entries[LIGHTNING_BOLT_ORACLE_ID]?.french.source).toBe("custom");
+
+    const catalogPath = join(tempDir, "proxy-scans.json");
+    const saved = await readFile(catalogPath, "utf8");
+    for (const [patch, error] of [
+      [{ classic: null }, "Variante classique invalide."],
+      [{ original: {} }, "Variante originale invalide."],
+      [{ french: { name: 42 } }, "Données de texte français invalides."],
+    ] as const) {
+      const rejected = await override({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ oracleId: LIGHTNING_BOLT_ORACLE_ID, ...patch }),
+      });
+      expect(rejected.status).toBe(400);
+      expect(await rejected.json()).toEqual({ ok: false, error });
+      expect(await readFile(catalogPath, "utf8")).toBe(saved);
+    }
   });
 
   it("serves Scryfall mana symbols as sandboxed SVG and caches them on disk", async () => {

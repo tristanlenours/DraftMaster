@@ -202,3 +202,10 @@
 - La disposition en une colonne s'applique désormais dès 768 px, comme le reste de la page tournoi.
 - Le test navigateur vérifie une largeur supérieure à 250 px et la saisie du nom à 412 px ; le contrôle de débordement à 360 px reste vert.
 - `npm run check` : format, ESLint, TypeScript, vérifications de données, 692 tests Vitest (1 ignoré), couverture, rapports et 38 parcours navigateur réussis. `git diff --check` réussit.
+
+## Correctifs d'audit — 2026-12-22
+
+- Appariement suisse : la recherche exhaustive ne terminait pas la ronde 3 à 32 joueurs en 30 s. Elle est remplacée par un couplage parfait de poids minimal en temps polynomial : rondes 2 à 5 entre 27 et 47 ms à 32 joueurs (`pairing-scale.test.ts`).
+- Équivalence : 236 803 rondes tirées au hasard, de 2 à 16 joueurs, avec rematchs, écarts de points et abandons, donnent un résultat identique à l'ancien algorithme. `tournament-pairing@1` est donc conservé.
+- Fin de tournoi : une ronde sans match à jouer (un seul joueur actif, ou aucun) est terminée dès sa publication, donc le tournoi peut être clôturé (`coordinator.test.ts`).
+- Toutes-rondes : le plafond suisse de 5 rondes bloquait le format général dès 7 participants. Il accepte maintenant de 2 à 32 participants, chaque paire une seule fois (`pairing.test.ts`). FR-009 est aligné sur cette généralisation.

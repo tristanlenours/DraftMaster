@@ -148,7 +148,7 @@ Une victoire de match automatique attribuée à un Participant de tournoi sans a
 _Avoid_: Pause toutes-rondes, match fantôme
 
 **Pause toutes-rondes**:
-La ronde sans match d'un Participant de tournoi dans le format toutes-rondes à trois ; elle n'accorde aucun point et ne crée aucune partie fictive.
+La ronde sans match d'un Participant de tournoi dans un format toutes-rondes à effectif impair ; elle n'accorde aucun point et ne crée aucune partie fictive.
 _Avoid_: Exemption suisse, bye
 
 **Résultat de match**:

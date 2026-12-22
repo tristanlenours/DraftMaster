@@ -77,6 +77,8 @@ Pour chaque Match de tournoi, l'organisateur saisit les parties gagnées par cha
 
 Avec exactement trois participants, l'organisateur peut choisir le format toutes-rondes à trois. Trois matchs sont alors répartis sur trois rondes : chaque paire se rencontre une fois et chaque participant bénéficie d'une Pause toutes-rondes sans point.
 
+**Extension (commit `a37a9899`)** : le format `round-robin` généralise ce calendrier de 2 à 32 participants. Le format `round-robin-three` reste réservé à trois.
+
 **Why this priority**: Ce format évite un classement suisse artificiel pour le cas amical très courant de trois joueurs.
 
 **Independent Test**: Pour Alice, Bob et Chloé, le tournoi produit exactement Alice-Bob, Alice-Chloé et Bob-Chloé, sans doublon, avec une rencontre par ronde.
@@ -84,7 +86,7 @@ Avec exactement trois participants, l'organisateur peut choisir le format toutes
 **Acceptance Scenarios**:
 
 1. **Given** exactement trois participants et le format toutes-rondes à trois, **When** le tournoi commence, **Then** les trois rencontres uniques sont planifiées sur trois rondes et chacun est en pause une fois sans recevoir de point.
-2. **Given** un nombre de participants différent de trois, **When** l'organisateur sélectionne ce format, **Then** le démarrage est refusé avec une explication et aucune ronde n'est créée.
+2. **Given** un nombre de participants différent de trois, **When** l'organisateur sélectionne `round-robin-three`, **Then** le démarrage est refusé avec une explication et aucune ronde n'est créée.
 3. **Given** les trois résultats confirmés, **When** le tournoi est finalisé, **Then** le classement utilise les mêmes points et départages que le format suisse en ne comptant que les matchs réellement joués.
 
 ---
@@ -127,7 +129,7 @@ L'organisateur peut enrichir le Deck déclaré d'un participant en recherchant p
 - **FR-006**: La première version du format suisse MUST accepter de deux à trente-deux participants et créer pour chaque ronde un match ou une exemption par participant.
 - **FR-007**: Les Appariements suisses après la première ronde MUST privilégier des scores proches, éviter les rencontres déjà jouées lorsque possible et attribuer équitablement les exemptions.
 - **FR-008**: Un Appariement MUST être déterministe et explicable à partir de la configuration verrouillée et des Résultats de match confirmés avant la publication de sa ronde.
-- **FR-009**: Le format toutes-rondes à trois MUST être disponible uniquement pour exactement trois participants, MUST produire chaque paire exactement une fois sur trois rondes et MUST donner à chacun une Pause toutes-rondes sans point ni partie fictive.
+- **FR-009**: Le format toutes-rondes MUST accepter de 2 à 32 participants, MUST produire chaque paire exactement une fois sur N-1 rondes (N pair) ou N rondes (N impair) et, si N est impair, MUST donner à chacun une Pause toutes-rondes sans point ni partie fictive. Le format historique `round-robin-three` MUST rester réservé à exactement trois participants.
 - **FR-010**: La ronde suivante MUST NOT être publiée tant que chaque match non exempt de la ronde courante ne possède pas un Résultat de match confirmé.
 - **FR-011**: Un Résultat de match joué MUST enregistrer trois entiers compris entre 0 et 9 pour les victoires A, victoires B et parties nulles, avec un total supérieur à zéro ; le participant ayant le plus de victoires gagne et une égalité de victoires produit un match nul. Un forfait MUST être exactement 2-0 ou 0-2 sans partie nulle. L'issue et les points MUST être dérivés sans saisie redondante.
 - **FR-012**: Le classement MUST attribuer trois points pour une victoire de match ou une Exemption suisse, un point pour un match nul et zéro point pour une défaite ; une Exemption suisse MUST compter comme une victoire 2-0 mais MUST être exclue des moyennes calculées à partir des adversaires.

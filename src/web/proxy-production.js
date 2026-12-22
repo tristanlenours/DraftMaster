@@ -10,6 +10,7 @@ const fields = {
   contrast: ["Contraste (%)", 50, 160, 100],
   saturation: ["Saturation (%)", 0, 200, 100],
   sharpness: ["Netteté (%)", 0, 100, 0],
+  guideWidthMm: ["Épaisseur des repères de carte (mm)", 0.1, 1, 0.2],
 };
 const controls = {
   pageFormat: "opt-page-format",
@@ -19,6 +20,10 @@ const controls = {
   duplex: "opt-duplex",
   includeBackFaces: "opt-back-faces",
   cropMarks: "opt-crop-marks",
+  cardBack: "opt-card-back",
+  cardGuides: "opt-card-guides",
+  guideColor: "opt-guide-color",
+  losslessPdf: "opt-lossless-pdf",
   frEngine: "fr-engine-select",
   renderMode: "render-mode-select",
 };
@@ -38,6 +43,8 @@ export function restore(s, profile) {
         node.value = String(v);
         s[k] = k === "exportScale" ? Number(v) : String(v);
       }
+    } else if (node.type === "color") {
+      if (/^#[0-9a-f]{6}$/iu.test(v)) s[k] = node.value = v;
     } else if (Number.isInteger(v) && v >= Number(node.min) && v <= Number(node.max)) {
       s[k] = v;
       node.value = v;
@@ -61,6 +68,12 @@ export function restore(s, profile) {
     "Planches " + el("proxy-opt-page-format").selectedOptions[0].textContent + " (PDF)";
   el("proxy-opt-bleed").value = String(s.bleedMm);
   el("proxy-paper-dimensions").hidden = s.pageFormat !== "custom";
+  syncCardBack(s);
+}
+/** The back only matters on duplex sheets, and the file only for the member's own back. */
+export function syncCardBack(s) {
+  el("proxy-card-back-group").hidden = !s.duplex;
+  el("proxy-card-back-choose").hidden = s.cardBack !== "custom";
 }
 export function production(s, redraw, notify) {
   for (const [key, [title, min, max, defaultValue]] of Object.entries(fields)) {
@@ -117,7 +130,7 @@ export function production(s, redraw, notify) {
     }
   };
 }
-export function adjustSheets(container, layout, pages, s, notify) {
+export function adjustSheets(container, layout, pages, s, notify, guide) {
   const sheets = [...container.children],
     dx = el("print-dx"),
     dy = el("print-dy");
@@ -214,7 +227,7 @@ export function adjustSheets(container, layout, pages, s, notify) {
     button.disabled = true;
     button.textContent = "Création du PDF…";
     try {
-      const blob = await sheetPdf(sheets, layout);
+      const blob = await sheetPdf(sheets, layout, { lossless: s.losslessPdf, guide });
       const link = document.createElement("a");
       link.download = "DraftMaster-" + layout.page.id + ".pdf";
       link.href = URL.createObjectURL(blob);

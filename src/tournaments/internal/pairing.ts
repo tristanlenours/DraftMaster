@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { minimumPerfectMatchingWeight } from "./perfect-matching.ts";
 import { buildTournamentSeededDisplayOrder } from "./seeded-order.ts";
 import { calculateTournamentStandings } from "./standings.ts";
 import type {
@@ -344,39 +345,26 @@ function createPairCandidate(
   };
 }
 
-function optimisticCost(
-  current: Readonly<PairingCost>,
-  remaining: readonly string[],
-  candidateByPair: ReadonlyMap<string, Readonly<PairCandidate>>,
-): PairingCost {
-  if (remaining.length === 0) return current;
-  const minimums = remaining.map((participantId) => {
-    const candidates = remaining
-      .filter((otherId) => otherId !== participantId)
-      .map((otherId) => candidateByPair.get(pairKey(participantId, otherId)))
-      .filter((candidate): candidate is Readonly<PairCandidate> => candidate !== undefined);
-    if (candidates.length === 0) return ZERO_COST;
-    return {
-      rematches: Math.min(...candidates.map(({ cost }) => cost.rematches)),
-      repeatedRematches: Math.min(...candidates.map(({ cost }) => cost.repeatedRematches)),
-      maximumMatchPointGap: Math.min(...candidates.map(({ cost }) => cost.maximumMatchPointGap)),
-      totalMatchPointGap: Math.min(...candidates.map(({ cost }) => cost.totalMatchPointGap)),
-      totalRankGap: Math.min(...candidates.map(({ cost }) => cost.totalRankGap)),
-      seededOrderCost: Math.min(...candidates.map(({ cost }) => cost.seededOrderCost)),
-    };
-  });
-  const halfSum = (key: keyof PairingCost): number =>
-    Math.ceil(minimums.reduce((sum, cost) => sum + cost[key], 0) / 2);
+/**
+ * Packs the summed criteria of a cost into one integer that sorts like `compareCost`.
+ * Each criterion gets a range wide enough for a whole round, so sums never carry over.
+ */
+function createCostEncoder(edges: readonly Readonly<PairCandidate>[], pairCount: number) {
+  const range = (key: keyof PairingCost): number =>
+    edges.reduce((largest, { cost }) => Math.max(largest, cost[key]), 0) * pairCount + 1;
+  const seeds = range("seededOrderCost");
+  const ranks = range("totalRankGap") * seeds;
+  const gaps = range("totalMatchPointGap") * ranks;
+  const repeats = range("repeatedRematches") * gaps;
   return {
-    rematches: current.rematches + halfSum("rematches"),
-    repeatedRematches: current.repeatedRematches + halfSum("repeatedRematches"),
-    maximumMatchPointGap: Math.max(
-      current.maximumMatchPointGap,
-      ...minimums.map(({ maximumMatchPointGap }) => maximumMatchPointGap),
-    ),
-    totalMatchPointGap: current.totalMatchPointGap + halfSum("totalMatchPointGap"),
-    totalRankGap: current.totalRankGap + halfSum("totalRankGap"),
-    seededOrderCost: current.seededOrderCost + halfSum("seededOrderCost"),
+    total: (cost: Readonly<PairingCost>): number =>
+      cost.rematches * repeats +
+      cost.repeatedRematches * gaps +
+      cost.totalMatchPointGap * ranks +
+      cost.totalRankGap * seeds +
+      cost.seededOrderCost,
+    /** The criteria that rank before the widest match-point gap. */
+    rematches: (total: number): number => Math.floor(total / gaps),
   };
 }
 
@@ -399,66 +387,84 @@ function solvePairing(
     }
   }
 
-  const result: { best: PairingSolution | null } = { best: null };
-  const search = (
-    remaining: readonly string[],
-    pairs: readonly Readonly<PairCandidate>[],
-    cost: Readonly<PairingCost>,
-  ): void => {
-    if (
-      result.best !== null &&
-      compareCost(optimisticCost(cost, remaining, candidateByPair), result.best.cost) >= 0
-    ) {
-      return;
-    }
-    if (remaining.length === 0) {
-      if (result.best === null || compareCost(cost, result.best.cost) < 0) {
-        result.best = { pairs, cost };
-      }
-      return;
-    }
+  if (participantIds.length === 0) return { pairs: [], cost: ZERO_COST };
 
-    const participantAId = [...remaining].sort((left, right) => {
-      const availableWithoutRematch = (participantId: string): number =>
-        remaining.filter((otherId) => {
-          if (otherId === participantId) return false;
-          return candidateByPair.get(pairKey(participantId, otherId))?.cost.rematches === 0;
-        }).length;
-      const difference = availableWithoutRematch(left) - availableWithoutRematch(right);
-      if (difference !== 0) return difference;
-      return (
-        (standingsById.get(left)?.displayOrder ?? 0) - (standingsById.get(right)?.displayOrder ?? 0)
-      );
-    })[0];
-    if (participantAId === undefined) return;
+  const edges = [...candidateByPair.values()];
+  const encode = createCostEncoder(edges, participantIds.length / 2);
+  const cheapest = (ids: readonly string[], gapLimit: number): number | null =>
+    minimumPerfectMatchingWeight(ids.length, (left, right) => {
+      const edge = candidateByPair.get(pairKey(ids[left] ?? "", ids[right] ?? ""));
+      return edge === undefined || edge.cost.maximumMatchPointGap > gapLimit
+        ? null
+        : encode.total(edge.cost);
+    });
+
+  // The widest gap ranks after rematches but before every sum that follows it: find the
+  // fewest rematches, then the smallest gap limit that still allows them.
+  const gapLimits = [...new Set(edges.map(({ cost }) => cost.maximumMatchPointGap))].sort(
+    (left, right) => left - right,
+  );
+  const unrestricted = cheapest(participantIds, Number.POSITIVE_INFINITY);
+  if (unrestricted === null) throw new Error("No complete Swiss pairing exists.");
+  let gapLimit = Number.POSITIVE_INFINITY;
+  let target = unrestricted;
+  for (const limit of gapLimits) {
+    const weight = cheapest(participantIds, limit);
+    if (weight === null || encode.rematches(weight) !== encode.rematches(unrestricted)) continue;
+    gapLimit = limit;
+    target = weight;
+    break;
+  }
+
+  // Several pairings can share the best cost. Keep the first one in seating order: the
+  // most constrained player first, then the closest opponent that still allows the optimum.
+  const pairs: PairCandidate[] = [];
+  let cost: PairingCost = ZERO_COST;
+  let remaining = participantIds;
+  while (remaining.length > 0) {
+    const freshOpponents = new Map(
+      remaining.map((participantId) => [
+        participantId,
+        remaining.filter(
+          (otherId) =>
+            otherId !== participantId &&
+            candidateByPair.get(pairKey(participantId, otherId))?.cost.rematches === 0,
+        ).length,
+      ]),
+    );
+    const displayOrder = (participantId: string): number =>
+      standingsById.get(participantId)?.displayOrder ?? 0;
+    const participantAId = [...remaining].sort(
+      (left, right) =>
+        (freshOpponents.get(left) ?? 0) - (freshOpponents.get(right) ?? 0) ||
+        displayOrder(left) - displayOrder(right),
+    )[0];
     const candidates = remaining
       .filter((participantId) => participantId !== participantAId)
-      .map((participantBId) => candidateByPair.get(pairKey(participantAId, participantBId)))
+      .map((participantBId) => candidateByPair.get(pairKey(participantAId ?? "", participantBId)))
       .filter((candidate): candidate is Readonly<PairCandidate> => candidate !== undefined)
-      .sort((left, right) => {
-        const difference = compareCost(left.cost, right.cost);
-        if (difference !== 0) return difference;
-        return (
-          (standingsById.get(left.participantBId)?.displayOrder ?? 0) -
-          (standingsById.get(right.participantBId)?.displayOrder ?? 0)
-        );
-      });
-    for (const candidate of candidates) {
-      search(
-        remaining.filter(
-          (participantId) =>
-            participantId !== candidate.participantAId &&
-            participantId !== candidate.participantBId,
-        ),
-        [...pairs, candidate],
-        addCost(cost, candidate.cost),
+      .filter((candidate) => candidate.cost.maximumMatchPointGap <= gapLimit)
+      .sort(
+        (left, right) =>
+          compareCost(left.cost, right.cost) ||
+          displayOrder(left.participantBId) - displayOrder(right.participantBId),
       );
-    }
-  };
-
-  search(participantIds, [], ZERO_COST);
-  if (result.best === null) throw new Error("No complete Swiss pairing exists.");
-  return result.best;
+    const withoutPair = (candidate: Readonly<PairCandidate>): readonly string[] =>
+      remaining.filter(
+        (participantId) =>
+          participantId !== candidate.participantAId && participantId !== candidate.participantBId,
+      );
+    const chosen = candidates.find(
+      (candidate) =>
+        cheapest(withoutPair(candidate), gapLimit) === target - encode.total(candidate.cost),
+    );
+    if (chosen === undefined) throw new Error("No complete Swiss pairing exists.");
+    pairs.push(chosen);
+    cost = addCost(cost, chosen.cost);
+    target -= encode.total(chosen.cost);
+    remaining = withoutPair(chosen);
+  }
+  return { pairs, cost };
 }
 
 function pendingMatch(

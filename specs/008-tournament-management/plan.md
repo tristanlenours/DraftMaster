@@ -57,7 +57,7 @@ Le coordinateur dépend uniquement de `TournamentStore`, `TournamentCubeCatalog`
 
 ### 2. Appariements et classement
 
-La première ronde suisse utilise un ordre pseudo-aléatoire reproductible produit depuis le `pairingSeed` persisté. Les rondes suivantes cherchent un matching parfait en minimisant lexicographiquement : rematches, multiplicité des rematches forcés, écart maximal de points, somme des écarts de points, écart de rang, puis ordre seedé. La recherche déterministe emploie des coûts entiers et une stratégie branch-and-bound adaptée à la limite de 32 participants.
+La première ronde suisse utilise un ordre pseudo-aléatoire reproductible produit depuis le `pairingSeed` persisté. Les rondes suivantes cherchent un matching parfait en minimisant lexicographiquement : rematches, multiplicité des rematches forcés, écart maximal de points, somme des écarts de points, écart de rang, puis ordre seedé. La recherche déterministe emploie des coûts entiers et un couplage parfait de poids minimal en temps polynomial (algorithme des blossoms).
 
 Pour un effectif impair, l'Exemption suisse va d'abord à un participant ayant reçu le moins d'exemptions, puis au moins bien classé, puis à l'ordre seedé. Elle vaut 2-0 et trois points. Le toutes-rondes à trois publie les trois paires uniques sur trois rondes ; le troisième participant est en Pause toutes-rondes sans point.
 

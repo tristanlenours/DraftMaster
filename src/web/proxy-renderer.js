@@ -9,7 +9,7 @@
 
 import { computeCardCrop, toFrenchText, toRenderCard } from "./proxy-custom-cards.js";
 import { cropMpcRender, isM15CompatibleRender, isMpcVariant } from "./proxy-mpc.js";
-import { canRetextVariant } from "./proxy-retext-core.js";
+import { canRetextVariant, normalizeManaCost } from "./proxy-retext-core.js";
 import { renderRetextedCanvas } from "./proxy-retext.js";
 
 export const PROXY_CANVAS_WIDTH = 745;
@@ -907,7 +907,7 @@ export async function renderProxyCardDataUrl({
       ? {
           ...card,
           name: variant.backFace.name,
-          manaCost: variant.backFace.manaCost || "",
+          manaCost: normalizeManaCost(variant.backFace.manaCost || ""),
           colors: card?.colors,
           typeLine: variant.backFace.typeLine,
           oracleText: variant.backFace.oracleText,
@@ -915,7 +915,7 @@ export async function renderProxyCardDataUrl({
           toughness: variant.backFace.toughness,
           loyalty: variant.backFace.loyalty,
         }
-      : card;
+      : card && { ...card, manaCost: normalizeManaCost(card.manaCost) };
 
   const effectiveFrench =
     face === "back" && variant?.backFace

@@ -303,7 +303,11 @@ export interface DeckScoreContribution {
 
 export interface DeckEvaluationAudit {
   readonly formulaVersion:
-    "deck-evaluation@4" | "deck-evaluation@5" | "deck-evaluation@6" | "deck-evaluation@7";
+    | "deck-evaluation@4"
+    | "deck-evaluation@5"
+    | "deck-evaluation@6"
+    | "deck-evaluation@7"
+    | "deck-evaluation@8";
   readonly scoreMeaning: string;
   readonly power: PowerAxisAudit;
   readonly synergy: SynergyAxisAudit;

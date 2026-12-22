@@ -1645,7 +1645,7 @@ describe("Cube Upgrade Advisor", () => {
       );
 
       expect(report.schemaVersion).toBe(2);
-      expect(report.engineVersion).toBe("cube-upgrade-advisor@8");
+      expect(report.engineVersion).toBe("cube-upgrade-advisor@9");
       expect(report.snapshotId).toBe("titou_tribal@test");
       expect(report.generatedAt).toBe(mockRunContext.generatedAt);
       expect(report.sourceProvenance).toEqual({
@@ -2493,6 +2493,133 @@ describe("Cube Upgrade Advisor", () => {
       expect(
         Object.fromEntries(maybeboard.map((suggestion) => [suggestion.card.name, suggestion.role])),
       ).toEqual({ "Generic Draw": "staple", "Synergy Draw": "archetype_payoff" });
+    });
+
+    describe("EDHREC tribal separation and cross-color tribal freedom (v9)", () => {
+      const chromaticMeta = {
+        ...mockMeta,
+        archetypes: [
+          archetype("titou:tribal_werewolves", ["R", "G"], ["Wolf", "Werewolf"]),
+          archetype("titou:tribal_vampires", ["B", "W", "R"], ["Vampire"]),
+          archetype("titou:tribal_elves", ["G", "B"], ["Elf"]),
+          archetype("titou:tribal_humans", ["W", "G"], ["Human"]),
+        ],
+      };
+
+      it("admits off-color tribal cards with EDHREC synergy even below the generic Elo floor", () => {
+        const chiefOfTheWilds: MasterCatalogCard = {
+          ...mockCandidateUpgrade,
+          oracleId: "chief-of-the-wilds",
+          name: "Chief of the Wilds",
+          cmc: 4,
+          colors: ["B", "G"],
+          colorIdentity: ["B", "G"],
+          typeLine: "Legendary Creature — Wolf",
+          types: ["Creature"],
+          subtypes: ["Wolf"],
+          oracleText:
+            "Menace\nWhenever another Wolf you control enters, put two +1/+1 counters on Chief of the Wilds.",
+          presentInCubes: [],
+          powerScore: { ...mockCandidateUpgrade.powerScore, score: 18.6 },
+        };
+        const whiteVampire: MasterCatalogCard = {
+          ...mockCandidateUpgrade,
+          oracleId: "charismatic-conqueror",
+          name: "Charismatic Conqueror",
+          cmc: 2,
+          colors: ["W"],
+          colorIdentity: ["W"],
+          typeLine: "Creature — Vampire Soldier",
+          types: ["Creature"],
+          subtypes: ["Vampire", "Soldier"],
+          oracleText:
+            "Vigilance\nWhenever an artifact or creature enters under an opponent's control untapped, they may tap it. If they don't, you create a 1/1 white Vampire creature token with lifelink.",
+          presentInCubes: [],
+          powerScore: { ...mockCandidateUpgrade.powerScore, score: 26 },
+        };
+        const edhrecMap = new Map([
+          [
+            "chief of the wilds",
+            { tribes: ["Wolf", "Werewolf"], synergy: 0.78, isTopCommander: true },
+          ],
+          ["charismatic conqueror", { tribes: ["Vampire"], synergy: 0.52, isTopCommander: false }],
+        ]);
+
+        const maybeboard = generateCubeMaybeboard(
+          "titou_tribal",
+          [chiefOfTheWilds, whiteVampire],
+          chromaticMeta,
+          undefined,
+          undefined,
+          new Map(),
+          undefined,
+          {},
+          edhrecMap,
+        );
+
+        expect(maybeboard.map((s) => s.card.name)).toEqual([
+          "Chief of the Wilds",
+          "Charismatic Conqueror",
+        ]);
+        expect(maybeboard[0]?.section).toBe("tribal");
+        expect(maybeboard[0]?.tribes).toEqual(["Wolf"]);
+        expect(maybeboard[0]?.archetypes).toContain("titou:tribal_werewolves");
+        expect(maybeboard[0]?.edhrecSynergy).toBe(0.78);
+        expect(maybeboard[1]?.section).toBe("tribal");
+        expect(maybeboard[1]?.tribes).toEqual(["Vampire"]);
+        expect(maybeboard[1]?.archetypes).toContain("titou:tribal_vampires");
+      });
+
+      it("separates tribal suggestions ahead of universal staples and ignores anti-tribe protection", () => {
+        const katilda: MasterCatalogCard = {
+          ...mockCandidateUpgrade,
+          oracleId: "katilda",
+          name: "Katilda, Dawnhart Prime",
+          cmc: 2,
+          colors: ["G", "W"],
+          colorIdentity: ["G", "W"],
+          typeLine: "Legendary Creature — Human Warlock",
+          types: ["Creature"],
+          subtypes: ["Human", "Warlock"],
+          oracleText: "Protection from Werewolves. Human creatures you control have tap: add mana.",
+          presentInCubes: [],
+          powerScore: { ...mockCandidateUpgrade.powerScore, score: 20 },
+        };
+        const genericStaple: MasterCatalogCard = {
+          ...mockCandidateUpgrade,
+          oracleId: "generic-staple",
+          name: "Generic Staple",
+          cmc: 2,
+          colors: ["R"],
+          colorIdentity: ["R"],
+          typeLine: "Instant",
+          types: ["Instant"],
+          subtypes: [],
+          oracleText: "Deal 4 damage to any target.",
+          presentInCubes: ["nico_candyshop"],
+          powerScore: { ...mockCandidateUpgrade.powerScore, score: 45 },
+        };
+        const edhrecMap = new Map([
+          ["katilda, dawnhart prime", { tribes: ["Human"], synergy: 0.58, isTopCommander: true }],
+        ]);
+
+        const maybeboard = generateCubeMaybeboard(
+          "titou_tribal",
+          [katilda, genericStaple],
+          chromaticMeta,
+          undefined,
+          undefined,
+          new Map([["generic staple", ["Peer Cube"]]]),
+          undefined,
+          {},
+          edhrecMap,
+        );
+
+        expect(maybeboard.map((s) => [s.card.name, s.section, s.tribes])).toEqual([
+          ["Katilda, Dawnhart Prime", "tribal", ["Human"]],
+          ["Generic Staple", "universal", undefined],
+        ]);
+      });
     });
   });
 });

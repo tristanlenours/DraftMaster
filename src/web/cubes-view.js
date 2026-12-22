@@ -1,6 +1,5 @@
 // Cubes page: cube selector, comparison and cube detail panel.
 import { elements, escapeHtml, state } from "./app-state.js";
-import { navigateTo } from "./app.js";
 import { attachHoverCardPreview, formatCostPip, hideCardPopover } from "./card-explorer.js";
 import { formatFixing, formatPowerTier, openCardModal } from "./card-modal.js";
 import { CUBE_FORMAT_DETAILS, CUBE_KEYS, CUBE_STRATEGIC_ADVICE } from "./cube-config.js";
@@ -470,12 +469,4 @@ function renderCubeDetail(cubeKey) {
       openCardModal(card);
     });
   });
-
-  // Attach button to open matrix for this cube
-  const openMatrixBtn = elements.cubeDetailPanel.querySelector("#btn-open-cube-matrix");
-  if (openMatrixBtn) {
-    openMatrixBtn.addEventListener("click", () => {
-      navigateTo("cards", cubeKey);
-    });
-  }
 }

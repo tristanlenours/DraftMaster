@@ -68,7 +68,12 @@ export interface SoloDraftStartInput {
 /** Minimal durable state of an in-progress Solo session; picks are replayed on restore. */
 export interface SoloDraftPersistenceSnapshot {
   readonly practice?: CubeSnapshot;
+  /** Only checked for saves without `botPicks`, whose replay depends on current data. */
   readonly practiceProfile?: string;
+  /** The list as dealt: a cube published since then would deal other boosters. */
+  readonly cubeSnapshot?: CubeSnapshot | undefined;
+  /** Cards picked by seats 1 to 7, per round: card scores may have changed since. */
+  readonly botPicks?: readonly (readonly string[])[] | undefined;
   readonly sessionId: string;
   readonly seed: number;
   readonly playerName: string;

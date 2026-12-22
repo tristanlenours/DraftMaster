@@ -72,3 +72,7 @@ Exact-runtime comparison: `node node_modules/vitest/vitest.mjs run --coverage --
 For final implementation head **016721ad24eaaefdf4feafd188536655e08dd1d7**, [Quality run 36781038250](https://github.com/tristanlenours/DraftMaster/actions/runs/36781038250) and [Security run 36781038253](https://github.com/tristanlenours/DraftMaster/actions/runs/36781038253) are both **completed / success**. Quality includes all three OS matrix jobs with default runner settings, reference/replay/audit/domain/coach/E2E/coverage/report checks, browser journeys and isolated performance. Security includes dependency audit and secret detection. Later evidence-only commits do not change that validated implementation; their checks must also pass before merge.
 
 Convergence: FR-001–FR-005 and SC-001–SC-004 implemented/verified; no outstanding engine or browser defect found. The raw local parallel check remains reproducibly capacity-sensitive and is disclosed above; the same original budgets pass serially and on all three required CI platforms. No gate exception or human approval is asserted. T007 remains open for the final branch checks and reviewer-owned approval/checklist; actual Supabase and Lighthouse have not been independently exercised here.
+
+## Correctif d'audit — 2026-12-22
+
+- `deck-evaluation@8` : pour le mana rapide, « Add {G}, {W}, or {U} » compte 1 mana et non plus la somme des options. Tests rouges puis verts dans `deck-evaluation.test.ts`. Les scores déjà enregistrés gardent leur version de formule.

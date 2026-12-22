@@ -28,6 +28,8 @@ function resetFilters() {
   state.selectedType = elements.typeSelect.value = "ALL";
   state.selectedCosts.clear();
   state.selectedRarities.clear();
+  state.maybeboardSectionFilter = "ALL";
+  state.selectedTribe = "ALL";
   elements.cardSearchInput.value = state.searchQuery = "";
   state.onlyShared = state.onlyUpgrades = false;
   elements.upgradeFilterBtn.classList.remove("active");
@@ -477,6 +479,293 @@ function copyRow(card, edit, createItem, showPrinting) {
   return row;
 }
 
+const TRIBAL_GROUPS = [
+  { key: "Wolf", icon: "🐺", label: "Loups & Garous", accent: "#6ee7b7" },
+  { key: "Vampire", icon: "🩸", label: "Vampires", accent: "#f472b6" },
+  { key: "Goblin", icon: "🔥", label: "Gobelins", accent: "#fb923c" },
+  { key: "Elf", icon: "🌿", label: "Elfes", accent: "#4ade80" },
+  { key: "Angel", icon: "🪽", label: "Anges", accent: "#fde68a" },
+  { key: "Cleric", icon: "⛪", label: "Clercs", accent: "#e2e8f0" },
+  { key: "Dragon", icon: "🐉", label: "Dragons", accent: "#f87171" },
+  { key: "Human", icon: "🛡️", label: "Humains", accent: "#fcd34d" },
+  { key: "Wizard", icon: "🔮", label: "Sorciers", accent: "#60a5fa" },
+  { key: "Universal", icon: "🎭", label: "Changelins & Liant", accent: "#c084fc" },
+];
+const TRIBE_META = new Map(TRIBAL_GROUPS.map((group) => [group.key, group]));
+const SECONDARY_TRIBES = new Set(["Human", "Cleric"]);
+
+function primaryTribeOf(card) {
+  const tribes = card.suggestionTribes || [];
+  if (state.selectedTribe !== "ALL" && tribes.includes(state.selectedTribe)) {
+    return state.selectedTribe;
+  }
+  const specific = tribes.find((tribe) => !SECONDARY_TRIBES.has(tribe) && TRIBE_META.has(tribe));
+  return specific || tribes.find((tribe) => TRIBE_META.has(tribe)) || "Universal";
+}
+
+function tribalCaptionOf(card, columnTribe) {
+  const parts = [];
+  if (typeof card.suggestionEdhrecSynergy === "number") {
+    parts.push("EDHREC +" + Math.round(card.suggestionEdhrecSynergy * 100) + " %");
+  }
+  const otherTribes = (card.suggestionTribes || [])
+    .filter((tribe) => tribe !== columnTribe && TRIBE_META.has(tribe))
+    .map((tribe) => TRIBE_META.get(tribe).label);
+  if (otherTribes.length > 0) {
+    parts.push("Pont · " + otherTribes.join(", "));
+  }
+  return parts.join(" · ");
+}
+
+function colorPips(colors) {
+  const wrap = document.createElement("span");
+  wrap.className = "tribal-color-pips";
+  const list = colors && colors.length > 0 ? colors : ["COLORLESS"];
+  for (const c of list) {
+    const pip = document.createElement("span");
+    pip.className = "tribal-pip pip-" + c.toLowerCase();
+    pip.title = c;
+    wrap.append(pip);
+  }
+  return wrap;
+}
+
+function renderTribalBar(cube, maybe, redraw) {
+  const bar = el("tribal-maybeboard-bar");
+  if (!bar) return false;
+  const allSuggestions = state.cubesSuggestions[cube]?.maybeboard || [];
+  const tribalSuggestions = allSuggestions.filter((item) => item.section === "tribal");
+  const hasTribal = maybe && tribalSuggestions.length > 0;
+  bar.hidden = !hasTribal;
+  if (!hasTribal) {
+    bar.replaceChildren();
+    return false;
+  }
+
+  const universalCount = allSuggestions.length - tribalSuggestions.length;
+  const tribeCounts = new Map();
+  for (const item of tribalSuggestions) {
+    for (const tribe of item.tribes || []) {
+      tribeCounts.set(tribe, (tribeCounts.get(tribe) || 0) + 1);
+    }
+  }
+
+  const topRow = document.createElement("div");
+  topRow.className = "tribal-bar-row";
+
+  const sectionGroup = document.createElement("div");
+  sectionGroup.className = "tribal-chip-group";
+  sectionGroup.setAttribute("role", "group");
+  sectionGroup.setAttribute("aria-label", "Filtrer par catégorie de suggestion");
+  const sections = [
+    { key: "ALL", label: "Toutes", count: allSuggestions.length },
+    { key: "tribal", label: "🧬 Tribales", count: tribalSuggestions.length },
+    { key: "universal", label: "🌐 Universelles", count: universalCount },
+  ];
+  for (const sec of sections) {
+    const btn = button("", () => {
+      state.maybeboardSectionFilter = sec.key;
+      if (sec.key === "universal") state.selectedTribe = "ALL";
+      redraw();
+    });
+    btn.className = "tribal-chip";
+    btn.dataset.section = sec.key;
+    const active = state.maybeboardSectionFilter === sec.key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.innerHTML = sec.label + "<span>" + sec.count + "</span>";
+    sectionGroup.append(btn);
+  }
+  topRow.append(sectionGroup);
+
+  if (compact) {
+    const groupSwitch = document.createElement("div");
+    groupSwitch.className = "cards-switch tribal-group-switch";
+    groupSwitch.setAttribute("role", "group");
+    groupSwitch.setAttribute("aria-label", "Groupement de la maybeboard");
+    for (const mode of [
+      { key: "tribe", label: "Par tribu" },
+      { key: "color", label: "Par couleur" },
+    ]) {
+      const btn = button(mode.label, () => {
+        state.maybeboardGroupBy = mode.key;
+        redraw();
+      });
+      const active = state.maybeboardGroupBy === mode.key;
+      btn.setAttribute("aria-pressed", String(active));
+      groupSwitch.append(btn);
+    }
+    topRow.append(groupSwitch);
+  }
+
+  const tribeRow = document.createElement("div");
+  tribeRow.className = "tribal-chip-group tribal-tribes-row";
+  tribeRow.setAttribute("role", "group");
+  tribeRow.setAttribute("aria-label", "Filtrer par tribu");
+  const allTribesBtn = button("Toutes les tribus", () => {
+    state.selectedTribe = "ALL";
+    if (state.maybeboardSectionFilter === "universal") state.maybeboardSectionFilter = "ALL";
+    redraw();
+  });
+  allTribesBtn.className = "tribal-chip";
+  const allTribesActive = state.selectedTribe === "ALL" && state.maybeboardSectionFilter !== "universal";
+  allTribesBtn.classList.toggle("active", allTribesActive);
+  allTribesBtn.setAttribute("aria-pressed", String(allTribesActive));
+  tribeRow.append(allTribesBtn);
+
+  for (const group of TRIBAL_GROUPS) {
+    const count = tribeCounts.get(group.key) || 0;
+    if (!count) continue;
+    const btn = button("", () => {
+      state.selectedTribe = state.selectedTribe === group.key ? "ALL" : group.key;
+      if (state.selectedTribe !== "ALL") state.maybeboardSectionFilter = "tribal";
+      redraw();
+    });
+    btn.className = "tribal-chip";
+    btn.dataset.tribe = group.key;
+    btn.style.setProperty("--tribe-accent", group.accent);
+    const active = state.selectedTribe === group.key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.innerHTML = group.icon + " " + group.label + "<span>" + count + "</span>";
+    tribeRow.append(btn);
+  }
+
+  bar.replaceChildren(topRow, tribeRow);
+  return true;
+}
+
+function renderTribalBoard(board, cards, edit, createItem) {
+  const tribalCards = cards.filter((card) => card.suggestionSection === "tribal");
+  const universalCards = cards.filter((card) => card.suggestionSection !== "tribal");
+
+  const jumps = document.createElement("nav");
+  jumps.setAttribute("aria-label", "Aller à une tribu");
+  jumps.className = "color-jumps tribal-jumps";
+
+  const nodes = [jumps];
+  const sortName = new Intl.Collator(state.cardLanguage).compare;
+
+  if (tribalCards.length > 0) {
+    const section = document.createElement("section");
+    section.className = "maybeboard-section maybeboard-section-tribal";
+    section.setAttribute("aria-label", "Cartes tribales par tribu");
+
+    const header = document.createElement("div");
+    header.className = "maybeboard-section-header";
+    header.innerHTML =
+      "<h3>🧬 Cartes tribales <span>" +
+      tribalCards.length +
+      "</span></h3><p>Meilleures cartes classées par impact tribal, toutes couleurs confondues (splashes et ponts inter-tribus inclus).</p>";
+    section.append(header);
+
+    const byTribe = new Map();
+    for (const card of tribalCards) {
+      const tribeKey = primaryTribeOf(card);
+      if (!byTribe.has(tribeKey)) byTribe.set(tribeKey, []);
+      byTribe.get(tribeKey).push(card);
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "cube-columns tribal-columns";
+
+    for (const group of TRIBAL_GROUPS) {
+      const list = byTribe.get(group.key);
+      if (!list || !list.length) continue;
+
+      list.sort(
+        (a, b) =>
+          (b.suggestionRankingScore ?? 0) - (a.suggestionRankingScore ?? 0) ||
+          (a.cmc ?? Infinity) - (b.cmc ?? Infinity) ||
+          sortName(
+            getCardDisplayName(a, state.cardLanguage),
+            getCardDisplayName(b, state.cardLanguage),
+          ),
+      );
+
+      const column = document.createElement("section");
+      column.className = "cube-column tribal-column";
+      column.dataset.tribe = group.key;
+      column.style.setProperty("--accent", group.accent);
+
+      const heading = document.createElement("h3");
+      heading.tabIndex = -1;
+      heading.innerHTML =
+        '<span class="tribe-icon" aria-hidden="true">' +
+        group.icon +
+        "</span>" +
+        group.label +
+        "<span>" +
+        list.length +
+        "</span>";
+      column.append(heading);
+
+      const jump = button("", () => {
+        heading.focus({ preventScroll: true });
+        column.scrollIntoView({ block: "start" });
+      });
+      jump.setAttribute("aria-label", group.label + " · " + list.length);
+      jump.textContent = group.icon;
+      jumps.append(jump);
+
+      for (const card of list) {
+        const row = copyRow(card, edit, createItem, false);
+        const item = row.querySelector(".copy-name");
+        const captionText = tribalCaptionOf(card, group.key);
+        if (item) {
+          item.prepend(colorPips(card.colors));
+          if (captionText && !item.querySelector(".copy-caption")) {
+            const nameEl = item.querySelector(".card-item-name");
+            if (nameEl) {
+              const caption = document.createElement("small");
+              caption.textContent = captionText;
+              const wrap = document.createElement("span");
+              wrap.className = "copy-caption";
+              nameEl.replaceWith(wrap);
+              wrap.append(nameEl, caption);
+            }
+          }
+        }
+        column.append(row);
+      }
+      grid.append(column);
+    }
+
+    grid.style.setProperty("--columns", Math.min(5, Math.max(1, grid.childElementCount)));
+    section.append(grid);
+    nodes.push(section);
+  }
+
+  if (universalCards.length > 0) {
+    const section = document.createElement("section");
+    section.className = "maybeboard-section maybeboard-section-universal";
+    section.setAttribute("aria-label", "Cartes universelles et remplacements génériques");
+
+    const header = document.createElement("div");
+    header.className = "maybeboard-section-header";
+    header.innerHTML =
+      "<h3>🌐 Cartes universelles &amp; remplacements <span>" +
+      universalCards.length +
+      "</span></h3><p>Mises à part : interactions, moteurs et remplacements génériques hors-tribu.</p>";
+    section.append(header);
+
+    const jump = button("", () => {
+      header.scrollIntoView({ block: "start" });
+    });
+    jump.setAttribute("aria-label", "Cartes universelles · " + universalCards.length);
+    jump.textContent = "🌐";
+    jumps.append(jump);
+
+    const universalHost = document.createElement("div");
+    renderColumns(universalHost, universalCards, edit, createItem);
+    const universalGrid = universalHost.querySelector(".cube-columns");
+    if (universalGrid) section.append(universalGrid);
+    nodes.push(section);
+  }
+
+  board.replaceChildren(...nodes);
+}
+
 function renderColumns(board, cards, edit, createItem) {
   const groups = groupByColor(cards);
   const counts = new Map();
@@ -557,7 +846,9 @@ function syncFilters(view, redraw) {
     state.selectedRarities.size +
     Number(state.selectedType !== "ALL") +
     Number(state.onlyShared) +
-    Number(state.onlyUpgrades);
+    Number(state.onlyUpgrades) +
+    Number(state.maybeboardSectionFilter !== "ALL") +
+    Number(state.selectedTribe !== "ALL");
   const filters = el("cards-filters");
   filters.textContent = count ? "Filtres (" + count + ")" : "Filtres";
   filters.onclick = () =>
@@ -624,6 +915,7 @@ export function renderWorkshopCards(cards, redraw, createItem) {
   updateSelection();
   const edit = list && editor(cube, list, redraw);
   const focusedSlot = document.activeElement?.closest(".copy-edit")?.dataset.slot;
+  const hasTribalBar = renderTribalBar(cube, maybe, redraw);
   board.replaceChildren();
   if (focusedSlot !== undefined) elements.cardSearchInput.focus({ preventScroll: true });
   if (!compact) return false;
@@ -637,7 +929,11 @@ export function renderWorkshopCards(cards, redraw, createItem) {
       board.append(button("Effacer les filtres", () => el("cards-reset").click()));
     return true;
   }
-  renderColumns(board, cards, edit, createItem);
+  if (hasTribalBar && state.maybeboardGroupBy === "tribe") {
+    renderTribalBoard(board, cards, edit, createItem);
+  } else {
+    renderColumns(board, cards, edit, createItem);
+  }
   if (focusedSlot !== undefined)
     board
       .querySelector('.copy-edit[data-slot="' + CSS.escape(focusedSlot) + '"]')

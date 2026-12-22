@@ -60,7 +60,14 @@ export function reduceTournamentEvent(
     if (state?.status !== "active") {
       throw new Error("RoundPublished requires an active tournament.");
     }
-    const rounds = [...state.rounds, event.round];
+    // A round of byes only, or without any active player, has no result to wait for.
+    const settled = event.round.matches.every(({ status }) => status === "confirmed");
+    const rounds = [
+      ...state.rounds,
+      settled
+        ? { ...event.round, status: "completed" as const, completedAt: event.occurredAt }
+        : event.round,
+    ];
     return {
       ...state,
       revision: event.revision,

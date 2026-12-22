@@ -1,5 +1,11 @@
 # Implementation plan
 
+## Provider priority follow-up — #127
+
+Runtime target is now Node 26 (per current repository guidance). Current extracted module is src/deck-photos/deck-photo-recognition.ts. Extend its existing recognizer/factory options with openrouterKey and openrouterModel. Read OPENROUTER_API_KEY, then OPENROUTER_PREMIUM_API_KEY, and DECK_PHOTO_OPENROUTER_MODEL (default deepseek/deepseek-v4.1-flash-1214); do not change coaching's OPENROUTER_MODEL. Keep library environment loading at entry points.
+
+Send OpenRouter chat/completions multipart image_url data URLs, low temperature, JSON object output and disabled reasoning to the explicitly selected vision model. A small HTTPS adapter owns timeout/JSON parsing and returns typed outcomes with sanitized errors. Reuse the current image prompt and local enrichment without scoring changes. Only valid/enrichable responses succeed; otherwise try existing Gemini routing. Successful results carry provider/model metadata. No extra request on success, no per-card network access, no UI changes. HTTP-boundary tests are written before production changes; opt-in retained-photo live checks use the default factory and preserve model provenance. Required QA and human review still apply.
+
 ## Technical Context
 
 Node 24, strict TypeScript ESM, existing Vitest and Playwright. No new dependencies, scoring changes or runtime network requests. Runtime additions belong in src/cards/ and src/tournaments/deck-photo-recognition.ts; tests follow tests/unit/, tests/integration/ and tests/browser/.

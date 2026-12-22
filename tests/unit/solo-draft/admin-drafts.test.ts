@@ -1,5 +1,7 @@
-import { describe, it, expect, afterEach } from "vitest";
-import { rm } from "node:fs/promises";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   getAdminDrafts,
   getAdminDraftById,
@@ -104,5 +106,36 @@ describe("Admin Drafts Storage", () => {
 
     const missing = await getAdminDraftById("unknown", TEST_ADMIN_DRAFTS_PATH);
     expect(missing).toBeNull();
+  });
+
+  it("keeps every draft archived at the same time", async () => {
+    await Promise.all(
+      Array.from({ length: 10 }, (_, index) =>
+        saveAdminDraft(
+          { ...dummyDraft, id: `draft-${String(index)}`, sessionId: `sess-${String(index)}` },
+          TEST_ADMIN_DRAFTS_PATH,
+        ),
+      ),
+    );
+    expect(await getAdminDrafts(TEST_ADMIN_DRAFTS_PATH)).toHaveLength(10);
+  });
+
+  it("sets an unreadable archive aside instead of overwriting it", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "admin-drafts-"));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      const file = join(directory, "admin.json");
+      const damaged = '[{"id":"draft-precious"';
+      await writeFile(file, damaged, "utf8");
+      await saveAdminDraft(dummyDraft, file);
+
+      const kept = (await readdir(directory)).find((name) => name.includes(".corrupt-"));
+      expect(await readFile(join(directory, kept ?? "missing"), "utf8")).toBe(damaged);
+      expect(await getAdminDrafts(file)).toHaveLength(1);
+      expect(warn).toHaveBeenCalledOnce();
+    } finally {
+      warn.mockRestore();
+      await rm(directory, { recursive: true, force: true });
+    }
   });
 });

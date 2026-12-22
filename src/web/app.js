@@ -2,7 +2,7 @@ import { initAdminView } from "./admin.js";
 import { elements, hydrateCardFromFrenchCache, state } from "./app-state.js";
 import { hideCardPopover, renderMatrix } from "./card-explorer.js";
 import { writeCardLanguage } from "./card-language.js";
-import { closeModal, updateModalCardText, updateModalComparisonCardNames } from "./card-modal.js";
+import { closeModal, openCardModal, updateModalCardText, updateModalComparisonCardNames } from "./card-modal.js";
 import { CUBE_CONFIGS } from "./cube-config.js";
 import { renderCubesPage, selectCube } from "./cubes-view.js";
 import { initDeckLabView } from "./deck-lab.js";
@@ -685,6 +685,12 @@ function setupEventListeners() {
     });
   });
 
+  // The detail panel replaces its button whenever the selected cube changes.
+  elements.cubeDetailPanel?.addEventListener("click", (event) => {
+    const button = event.target.closest("#btn-open-cube-matrix");
+    if (button) navigateTo("cards", button.dataset.cubeTarget);
+  });
+
   // Comparison table tab clicks & mobile card deep-dive triggers
   document.querySelectorAll(".btn-select-cube-tab").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -724,6 +730,8 @@ function setupEventListeners() {
   elements.cubeSelect.addEventListener("change", (e) => {
     state.activeCubeKey = e.target.value;
     state.detailCubeKey = e.target.value;
+    state.maybeboardSectionFilter = "ALL";
+    state.selectedTribe = "ALL";
     renderMatrix();
     void refreshWorkshop(state.activeCubeKey).then(()=>renderMatrix());
   });
@@ -784,6 +792,25 @@ function setupEventListeners() {
     elements.btnViewMaybeboard.classList.add("active");
     elements.btnViewCubeCards?.classList.remove("active");
     renderMatrix();
+  });
+
+  elements.modalSynergiesGrid.addEventListener("click", (event) => {
+    const partner = event.target.closest(".synergy-card")?.dataset.partnerName;
+    if (!partner) return;
+    closeModal();
+    elements.cardSearchInput.value = partner;
+    state.searchQuery = partner.toLowerCase();
+    renderMatrix();
+  });
+
+  elements.modalCrossCubeCards.addEventListener("click", (event) => {
+    const cubeKey = event.target.closest(".cross-cube-card")?.dataset.cubeTarget;
+    const card = state.selectedCard;
+    if (!cubeKey || !card) return;
+    elements.cubeSelect.value = cubeKey;
+    state.activeCubeKey = cubeKey;
+    renderMatrix();
+    openCardModal(card);
   });
 
   // Modal close handlers

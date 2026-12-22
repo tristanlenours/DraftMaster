@@ -1022,4 +1022,63 @@ describe("TournamentCoordinator", () => {
       false,
     );
   });
+
+  it.each([1, 0])(
+    "finishes the tournament when only %i active player remains",
+    async (survivors) => {
+      const { coordinator, tournament } = await createStartedSwissTournament();
+      let current = tournament;
+      let step = 0;
+      const run = async (
+        command:
+          | { readonly type: "publish-next-round" }
+          | { readonly type: "complete" }
+          | {
+              readonly type: "drop-participant";
+              readonly participantId: string;
+              readonly reason: string;
+            }
+          | {
+              readonly type: "record-result";
+              readonly matchId: string;
+              readonly kind: "played";
+              readonly gamesWonA: number;
+              readonly gamesWonB: number;
+              readonly drawnGames: number;
+            },
+      ) => {
+        const result = await coordinator.execute({
+          ...command,
+          requestId: `survivor-${String(++step)}`,
+          tournamentId: current.tournamentId,
+          expectedRevision: current.revision,
+        });
+        if (!result.ok) throw new Error(`${command.type}: ${result.error.code}`);
+        current = result.value;
+      };
+      for (const match of current.rounds[0]?.matches ?? []) {
+        await run({
+          type: "record-result",
+          matchId: match.matchId,
+          kind: "played",
+          gamesWonA: 2,
+          gamesWonB: 0,
+          drawnGames: 0,
+        });
+      }
+      for (const { participantId } of current.participants.slice(survivors)) {
+        await run({ type: "drop-participant", participantId, reason: "Départ anticipé" });
+      }
+      await run({ type: "publish-next-round" });
+      expect(current.rounds.at(-1)).toMatchObject({
+        roundNumber: 2,
+        status: "completed",
+        completedAt: expect.any(String) as string,
+      });
+      expect(current.rounds.at(-1)?.matches).toHaveLength(survivors);
+      await run({ type: "publish-next-round" });
+      await run({ type: "complete" });
+      expect(current.status).toBe("completed");
+    },
+  );
 });

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GeminiDeckPhotoRecognizer } from "../../src/deck-photos/deck-photo-recognition.ts";
+import { createDeckPhotoRecognizer } from "../../src/deck-photos/deck-photo-recognition.ts";
 import {
   nicoPhotoCorpus,
   readableNicoTitles,
@@ -40,7 +40,7 @@ describe.skipIf(process.env.TEST_LIVE_NICO_OCR !== "true")("Nico photos — live
       } finally {
         await browser.close();
       }
-      const recognizer = new GeminiDeckPhotoRecognizer();
+      const recognizer = createDeckPhotoRecognizer();
       const result = await recognizer.recognizeDeck(
         images.map((image) => Buffer.from(image.split(",")[1] ?? "", "base64")),
         "image/jpeg",
@@ -57,6 +57,8 @@ describe.skipIf(process.env.TEST_LIVE_NICO_OCR !== "true")("Nico photos — live
       const mainDeckCount = result.value.totalCount - companionCount;
       const observation = {
         observedAt: new Date().toISOString(),
+        provider: result.value.provider,
+        model: result.value.model,
         photo: photo.file,
         sha256: photo.sha256,
         matched: matched.length,
@@ -79,7 +81,7 @@ describe.skipIf(process.env.TEST_LIVE_NICO_OCR !== "true")("Nico photos — live
       // This opt-in audit persists sanitized results even when the assertions fail.
       if (process.env.TEST_NICO_REQUIRE_40 === "true") {
         writeFileSync(
-          `specs/013-multilingual-deck-photos/evidence/nico-live-${photo.file}.json`,
+          `specs/013-multilingual-deck-photos/evidence/nico-live-${result.value.provider ?? "unknown"}-${photo.file}.json`,
           `${JSON.stringify(observation, null, 2)}\n`,
         );
         expect.soft(companionCount).toBe(1);

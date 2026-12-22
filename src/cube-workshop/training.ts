@@ -71,9 +71,16 @@ export function trainingSnapshot(
   return result.value;
 }
 export function practiceContext(base: CoachContext, input: CubeSnapshot): CoachContext {
-  const result = validateSnapshot(input);
-  if (!result.ok || input.source.provider !== "DraftMaster" || input.cubeKey !== base.cubeKey)
+  if (input.source.provider !== "DraftMaster")
     throw new InvalidChange("Révision de l’atelier invalide.");
+  return contextWithSnapshot(base, input);
+}
+
+/** The cube's coaching data applied to another list than the published one. */
+export function contextWithSnapshot(base: CoachContext, input: CubeSnapshot): CoachContext {
+  const result = validateSnapshot(input);
+  if (!result.ok || input.cubeKey !== base.cubeKey)
+    throw new InvalidChange("Révision du cube invalide.");
   const snapshot = result.value;
   for (const c of snapshot.cards) {
     const doc = base.catalog.getCardByOracleId(c.oracleId);

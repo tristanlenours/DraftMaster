@@ -1,3 +1,4 @@
+import { forcedPickReason } from "./forced-pick.ts";
 import type {
   CardEvaluation,
   CardEvaluationInput,
@@ -9,6 +10,8 @@ import { evaluatePack, getEffectiveProducingColors } from "../domain/coaching/dy
 import { detectArchetype } from "../domain/coaching/deck-archetypes.ts";
 import type { CoachLanguageModel } from "./coach-language-model.ts";
 import { buildDraftAdvicePrompt } from "./draft-advice-prompt.ts";
+import { validateDraftInteractions, correctInteractionConflict } from "./draft-interactions.ts";
+import { checkDraftClaim, qualifyDraftContext } from "./draft-facts.ts";
 import type { CompanionCard } from "../companion/card-resolver.ts";
 import type { CubeMetaDefinition } from "../cubes/cube-meta-types.ts";
 import {
@@ -263,6 +266,35 @@ export function buildMidDraftReview(
  * 3. Graceful fallback to `evaluatePack` rankings and tactical explanations when offline or in tests.
  */
 export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise<DraftCoachAdvice> {
+  const advice = await selectDraftAdvice(options);
+  if (advice.provider === "engine") return advice;
+  const check = (id: string, text: string) => {
+    const card = options.packCards.find((c) => ("grpId" in c ? String(c.grpId) : c.id) === id);
+    if (!card || typeof text !== "string" || !text.trim())
+      return "Vérifie le coût et le rôle de cette carte dans ta courbe.";
+    const correction = checkDraftClaim(text, card, options.priorPool);
+    return correction ?? qualifyDraftContext(text, options.packCards.length);
+  };
+  const review = advice.packReview;
+  const checkReview = (text: string) => check(advice.topPickId, text);
+  return {
+    ...advice,
+    reason: check(advice.topPickId, advice.reason),
+    alternatives: advice.alternatives.map((a) => ({ ...a, reason: check(a.id, a.reason) })),
+    packReview: review
+      ? {
+          ...review,
+          poolSummary: checkReview(review.poolSummary),
+          curveAnalysis: checkReview(review.curveAnalysis),
+          fixingAnalysis: checkReview(review.fixingAnalysis),
+          priorities: review.priorities.map(checkReview),
+          signalTip: checkReview(review.signalTip),
+        }
+      : undefined,
+  };
+}
+
+async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoachAdvice> {
   const { packCards, priorPool, packNumber, pickNumber, evaluationContext, skipLlm } = options;
 
   if (packCards.length === 0) {
@@ -350,8 +382,15 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
     wheelSignals: options.wheelSignals,
   };
 
+  if (offeredInputs.length === 1 && offeredInputs[0]) {
+    return {
+      ...deterministicAdvice,
+      reason: forcedPickReason(offeredInputs[0], priorInputs),
+      alternatives: [],
+    };
+  }
   const router = options.llmRouter;
-  if (skipLlm || !router) {
+  if (skipLlm || !router || compatibleEvaluated.length === 0) {
     return deterministicAdvice;
   }
 
@@ -363,18 +402,28 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
 
     // Map cards to CompanionCard enriched with the calculated dynamic scores
     const evalMap = new Map<string, CardEvaluation>();
-    for (const ev of evaluated) {
+    for (const ev of rankedForAdvice) {
       evalMap.set(ev.id, ev);
     }
 
-    const compPackCards = packCards.map((c) => {
+    const compPackCards = packCards.flatMap((c) => {
       const id = "grpId" in c ? String(c.grpId) : c.id;
       const ev = evalMap.get(id);
-      return toCompanionCard(c, ev?.dynamicScore);
+      return ev ? [toCompanionCard(c, ev.dynamicScore)] : [];
     });
 
     const compPoolCards = priorPool.map((c) => toCompanionCard(c));
+    const interactions = offeredInputs
+      .filter((c) => llmEligibleIds.has(c.id))
+      .map((c) => ({
+        card: c.name,
+        facts: validateDraftInteractions(c, priorInputs, tribalContext.dominantTribes),
+      }));
 
+    const checkedReason = (name: string, text: string) => {
+      const evidence = interactions.find((item) => item.card === name);
+      return evidence ? (correctInteractionConflict(text, evidence.facts) ?? text) : text;
+    };
     const { system, user } = buildDraftAdvicePrompt(
       compPackCards,
       compPoolCards,
@@ -385,7 +434,9 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
         cubeMeta: cubeMetaRegistry?.meta,
         tribalContext,
         packReview: deterministicReview,
-        candidateEvidence: evaluated,
+        candidateEvidence: rankedForAdvice,
+        interactions,
+        remainingCards: packCards.length,
         wheelSignals: options.wheelSignals,
       },
     );
@@ -414,7 +465,12 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
             priorities?: string[];
             signalsTip?: string;
           };
-        }>(system, user, { maxTokens: 1024, preferBaseTier: true, timeoutMs: coachTimeoutMs }),
+        }>(system, user, {
+          profile: "draft-pick@1",
+          maxTokens: 1024,
+          preferBaseTier: true,
+          timeoutMs: coachTimeoutMs,
+        }),
         llmTimeoutPromise,
       ]);
     } finally {
@@ -423,19 +479,8 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
 
     if (res.success && res.content?.topPick) {
       const topPickName = res.content.topPick.trim();
-      let matchedTop = findBestCardMatch(topPickName, packCards);
-
-      // Tribal safety guard: if matchedTop is incompatible with the player's active tribe, reject and fallback
-      if (
-        matchedTop &&
-        tribalContext.isTribalEngaged &&
-        isCardTriballyIncompatible(matchedTop, tribalContext)
-      ) {
-        const safeFallback = packCards.find((c) => !isCardTriballyIncompatible(c, tribalContext));
-        if (safeFallback) {
-          matchedTop = safeFallback;
-        }
-      }
+      // The eligibility check rejects the card and its explanation together.
+      const matchedTop = findBestCardMatch(topPickName, packCards);
 
       if (matchedTop) {
         const matchedTopId = "grpId" in matchedTop ? String(matchedTop.grpId) : matchedTop.id;
@@ -468,7 +513,7 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
                 alternatives.push({
                   id: matchedAltId,
                   name: matchedAlt.name,
-                  reason: alt.reason,
+                  reason: checkedReason(matchedAlt.name, alt.reason),
                 });
               }
             }
@@ -505,7 +550,7 @@ export async function getUnifiedDraftAdvice(options: DraftCoachOptions): Promise
         return {
           topPickId: matchedTopId,
           topPickName: matchedTop.name,
-          reason: res.content.reason,
+          reason: checkedReason(matchedTop.name, res.content.reason),
           alternatives: alternatives.length > 0 ? alternatives : fallbackAlternatives,
           provider: res.provider,
           packReview: finalReview,

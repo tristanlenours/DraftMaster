@@ -4,10 +4,11 @@ import type {
   DeckEvaluationOptions,
   MtGColor,
 } from "./types.ts";
-import { getEffectiveProducingColors } from "./dynamic-score.ts";
+import { getEffectiveProducingColors } from "./color-profile.ts";
 import { allocateBasicLands, evaluateDeck } from "./deck-evaluation.ts";
 import { optimizeDeck } from "./deck-optimizer.ts";
 import {
+  TRIBE_PLURAL_LABELS,
   COMPATIBLE_TRIBE_MAP,
   KNOWN_TRIBAL_SUBTYPES,
   getCardRelevantTribes,
@@ -153,25 +154,6 @@ interface ColorPathCandidate {
   readonly focusTribe?: string;
   readonly compatibleTribes?: readonly string[];
 }
-
-const TRIBE_PLURAL_LABELS: Record<string, string> = {
-  Elf: "Elfes",
-  Wolf: "Loups",
-  Werewolf: "Garous",
-  Goblin: "Gobelins",
-  Dragon: "Dragons",
-  Human: "Humains",
-  Angel: "Anges",
-  Wizard: "Sorciers",
-  Zombie: "Zombies",
-  Vampire: "Vampires",
-  Merfolk: "Ondins",
-  Spirit: "Esprits",
-  Faerie: "Fées",
-  Knight: "Chevaliers",
-  Sliver: "Slivoïdes",
-  Eldrazi: "Eldrazi",
-};
 
 interface TribeCluster {
   readonly primaryTribe: string;

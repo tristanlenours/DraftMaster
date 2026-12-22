@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "engineVersion": "cube-upgrade-advisor@8",
+  "engineVersion": "cube-upgrade-advisor@9",
   "cubeKey": "titou_tribal",
   "snapshotId": "titou_tribal@2026-02-24.1",
-  "generatedAt": "2026-11-21T21:38:39.517Z",
+  "generatedAt": "2026-12-15T18:12:39.413Z",
   "sourceProvenance": {
-    "generatedAt": "2026-11-21T21:38:39.517Z",
+    "generatedAt": "2026-12-15T18:12:39.413Z",
     "catalog": {
       "id": "data/cards/master-cards.json",
       "version": "master-catalog@1",
-      "sha256": "eb1934c0ebe648faf3bedbc24a9f96ea2c120a83606cdcd99ff11a7c4a8570a5",
+      "sha256": "6bd10e9f8f68e9287c2efdaac7ab86853c7c9c3b46b96d03a3b5bc5aae1f443b",
       "license": "Mixed upstream terms; see docs/research/card-data-audit-2026-09-06.md",
       "method": "Deterministic merge of versioned local card items and power scores"
     },
     "releaseMetadata": {
       "id": "data/benchmarks/card-release-metadata.json",
       "version": "card-release-metadata@1",
-      "sha256": "59def39285dd2cc97e98eac15480518653ebf3c3422cba7e1b97025275bf4c96",
+      "sha256": "d76ac601108758e1f95b89b1004c6765d62deb89a5876b26ac6efec8f1934795",
       "license": "Scryfall data usage terms; Magic: The Gathering © Wizards of the Coast",
       "method": "Versioned local extraction of first-print and rarity metadata"
     },
@@ -41,20 +41,22 @@
     }
   },
   "sourceCoverage": {
-    "catalogCards": 2247,
-    "availableCandidates": 1705,
+    "catalogCards": 2412,
+    "availableCandidates": 1870,
     "benchmarkCards": 540,
-    "benchmarkCardsInCatalog": 183,
-    "missingBenchmarkCards": 357,
-    "benchmarkCoveragePercentage": 34
+    "benchmarkCardsInCatalog": 193,
+    "missingBenchmarkCards": 347,
+    "benchmarkCoveragePercentage": 36
   },
   "stats": {
-    "totalUpgrades": 38,
-    "totalMaybeboard": 50,
-    "recentUpgradesCount": 19,
+    "totalUpgrades": 39,
+    "totalMaybeboard": 80,
+    "tribalMaybeboardCount": 65,
+    "universalMaybeboardCount": 15,
+    "recentUpgradesCount": 20,
     "benchmarkMatchesCount": 5,
-    "recentMaybeboardCount": 25,
-    "directReplacementMaybeboardCount": 35
+    "recentMaybeboardCount": 40,
+    "directReplacementMaybeboardCount": 26
   },
   "upgrades": {
     "Baleful Mastery": {
@@ -370,6 +372,80 @@
         {
           "key": "peer_benchmark",
           "points": 15
+        }
+      ]
+    },
+    "Cecil, Dark Knight": {
+      "targetCard": {
+        "oracleId": "e4719557-d94e-490f-8a56-c1867a01d2ef",
+        "name": "Cecil, Dark Knight",
+        "score": 15,
+        "tier": "F",
+        "cmc": 1,
+        "typeLine": "Legendary Creature — Human Knight",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/2/026e7167-d665-43d0-a51e-8df2d68cdb5e.jpg?1783906631",
+        "frenchName": "Cecil, Dark Knight // Cecil, Redeemed Paladin",
+        "frenchImageUrl": "https://cards.scryfall.io/normal/front/7/a/7a449322-5ec8-482d-9ab1-fb6edb53a111.jpg?1782772250",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2025,
+        "set": "FIN",
+        "isRecent": true
+      },
+      "suggestedCard": {
+        "oracleId": "726d9d2c-736a-4852-9938-a0f50d8fd89f",
+        "name": "Marionette Apprentice",
+        "score": 32.7,
+        "tier": "A",
+        "cmc": 2,
+        "typeLine": "Creature — Human Artificer",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/d16f8670-f038-400a-83e7-a53a7f8c47ac/normal.webp",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2024,
+        "set": "MH3",
+        "isRecent": true
+      },
+      "swapType": "archetype_booster",
+      "scoreDelta": 17.7,
+      "reason": "Un mana de plus (2 vs 1), compensé par un gain d'impact net (+17.7 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+17.7 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 78.7,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 32.7
+        },
+        {
+          "key": "role_alignment",
+          "points": 8
+        },
+        {
+          "key": "archetype_match",
+          "points": 6
+        },
+        {
+          "key": "mana_efficiency",
+          "points": -4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
         }
       ]
     },
@@ -1432,36 +1508,38 @@
         "isRecent": true
       },
       "suggestedCard": {
-        "oracleId": "726d9d2c-736a-4852-9938-a0f50d8fd89f",
-        "name": "Marionette Apprentice",
-        "score": 32.7,
-        "tier": "A",
+        "oracleId": "4601ed7b-716e-4c89-b733-1eeabe8bf5a2",
+        "name": "Joo Dee, One of Many",
+        "score": 27.3,
+        "tier": "A-",
         "cmc": 2,
-        "typeLine": "Creature — Human Artificer",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/d16f8670-f038-400a-83e7-a53a7f8c47ac/normal.webp",
+        "typeLine": "Creature — Human Advisor",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/7ae1439f-a0c4-42c2-a4f3-8851defa981e/normal.webp",
         "colors": [
           "B"
         ],
-        "releaseYear": 2024,
-        "set": "MH3",
+        "releaseYear": 2025,
+        "set": "TLA",
         "isRecent": true
       },
       "swapType": "strict_upgrade",
-      "scoreDelta": 23.7,
-      "reason": "Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+23.7 pts).",
+      "scoreDelta": 18.3,
+      "reason": "Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+18.3 pts).",
       "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser la méta du cube (+23.7 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+18.3 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [TLA]"
       },
-      "releaseYear": 2024,
+      "releaseYear": 2025,
       "isRecent": true,
-      "rankingScore": 77.7,
+      "rankingScore": 72.3,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 32.7
+          "points": 27.3
         },
         {
           "key": "role_alignment",
@@ -2215,8 +2293,10 @@
       "scoreDelta": 7.9,
       "reason": "Même coût de mana (0), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+7.9 pts).",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+7.9 pts).",
-        "affectedArchetypes": [],
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Golgari Elfes Ramp & Swarm (+7.9 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm"
+        ],
         "strategicRole": "Enabler Majeur de Synergies",
         "releaseContext": "✨ Nouveauté (2026) — Veille active [HOB]"
       },
@@ -2533,6 +2613,10 @@
         "titou:tribal_humans"
       ],
       "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
       "rationale": "Proposée en remplacement poste pour poste de Loran of the Third Path (+26 pts). Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+26 pts). Reste au service de Mono-W / Selesnya Humains Aggro.",
       "metaAddedValue": {
         "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+42 pts).",
@@ -2598,6 +2682,10 @@
         "titou:tribal_wizards"
       ],
       "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wizard"
+      ],
       "rationale": "Proposée en remplacement poste pour poste de Windrider Wizard (+15.2 pts). Maintient la synergie Wizard tout en offrant une présence sur table et un impact considérablement supérieurs (+15.2 pts). Reste au service de Izzet Sorciers Spells & Tempo.",
       "metaAddedValue": {
         "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+33.1 pts).",
@@ -2649,6 +2737,62 @@
     },
     {
       "card": {
+        "oracleId": "be97c400-c690-426d-a39e-4082080a3823",
+        "name": "Aragorn, King of Gondor",
+        "score": 45,
+        "tier": "A+",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Human Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/1/c/1c7ac04c-8510-468b-aa6f-f249bde9ff87.jpg?1783916037",
+        "colors": [
+          "R",
+          "U",
+          "W"
+        ],
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_humans"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Humains (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+45 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "Référence du format"
+      },
+      "isRecent": false,
+      "rankingScore": 98.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 45
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        }
+      ]
+    },
+    {
+      "card": {
         "oracleId": "60e7130a-d321-4e50-93a4-999013c76054",
         "name": "Gut, True Soul Zealot",
         "score": 44,
@@ -2667,6 +2811,10 @@
         "titou:tribal_goblins"
       ],
       "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
       "rationale": "Proposée en remplacement poste pour poste de Goro-Goro, Disciple of Ryusei (+26.1 pts). Un mana de plus (3 vs 2), compensé par un gain d'impact net (+26.1 pts) qui justifie le décalage de curve. Reste au service de Rakdos Gobelins Aggro & Burn.",
       "metaAddedValue": {
         "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+44 pts).",
@@ -2710,62 +2858,56 @@
     },
     {
       "card": {
-        "oracleId": "3c22e031-4804-4c31-bd3c-c3f29d456b34",
-        "name": "Fiery Confluence",
-        "score": 40,
-        "tier": "A",
-        "cmc": 4,
-        "typeLine": "Sorcery",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/7b61c9bc-16e8-417f-99e7-8bd83d4666c5/normal.webp",
+        "oracleId": "96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b",
+        "name": "Hexing Squelcher",
+        "score": 26,
+        "tier": "A-",
+        "cmc": 2,
+        "typeLine": "Creature — Goblin Sorcerer",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/7/674960ce-ff33-4d5e-a24a-a4582b2e9809.jpg?1783904442",
         "colors": [
           "R"
         ],
-        "releaseYear": 2015,
-        "set": "C15",
-        "isRecent": false
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
       },
       "archetypes": [
-        "titou:tribal_goblins",
-        "titou:tribal_vampires",
-        "titou:tribal_werewolves",
-        "titou:tribal_dragons",
-        "titou:tribal_wizards",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
+        "titou:tribal_goblins"
       ],
-      "role": "premium_interaction",
-      "rationale": "Proposée en remplacement poste pour poste de Burn Down the House (+22.1 pts). Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+22.1 pts).",
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
+      "edhrecSynergy": 0.255,
+      "rationale": "Proposée en remplacement poste pour poste de Goblin Wardriver (+11 pts). Maintient la synergie Goblin tout en offrant une présence sur table et un impact considérablement supérieurs (+11 pts). Reste au service de Rakdos Gobelins Aggro & Burn.",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+40 pts).",
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+26 pts).",
         "affectedArchetypes": [
-          "Rakdos Gobelins Aggro & Burn",
-          "Mardu Vampires Aristocrates & Drain",
-          "Gruul Loups & Garous Midrange"
+          "Rakdos Gobelins Aggro & Burn"
         ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
-        "releaseContext": "Référence confirmée (2015)"
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+26 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
       },
-      "releaseYear": 2015,
-      "isRecent": false,
-      "benchmarkCubes": [
-        "Tribal Synergy Cube"
-      ],
+      "releaseYear": 2026,
+      "isRecent": true,
       "replacesCards": [
         {
-          "name": "Burn Down the House",
-          "frenchName": "Incendier la maison",
-          "score": 17.9,
-          "tier": "D",
-          "scoreDelta": 22.1,
-          "reason": "Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+22.1 pts)."
+          "name": "Goblin Wardriver",
+          "frenchName": "Goblin Wardriver",
+          "score": 15,
+          "tier": "F",
+          "scoreDelta": 11,
+          "reason": "Maintient la synergie Goblin tout en offrant une présence sur table et un impact considérablement supérieurs (+11 pts). Reste au service de Rakdos Gobelins Aggro & Burn."
         }
       ],
-      "rankingScore": 96,
+      "rankingScore": 94.7,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 40
+          "points": 26
         },
         {
           "key": "direct_replacement",
@@ -2773,74 +2915,19 @@
         },
         {
           "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "peer_benchmark",
-          "points": 14
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
-        "name": "Containment Priest",
-        "score": 37,
-        "tier": "A",
-        "cmc": 2,
-        "typeLine": "Creature — Human Cleric",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/d51bacdd-040e-45f7-9256-85f93801a10e/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2014,
-        "set": "M21",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_angels",
-        "titou:tribal_humans"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Proposée en remplacement poste pour poste de Dauntless Bodyguard (+18.4 pts). Un mana de plus (2 vs 1), compensé par un gain d'impact net (+18.4 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+37 pts).",
-        "affectedArchetypes": [
-          "Orzhov/Mono-W Anges & Clercs",
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "Référence confirmée (2014)"
-      },
-      "releaseYear": 2014,
-      "isRecent": false,
-      "replacesCards": [
-        {
-          "name": "Dauntless Bodyguard",
-          "frenchName": "Garde du corps intrépide",
-          "score": 18.6,
-          "tier": "D+",
-          "scoreDelta": 18.4,
-          "reason": "Un mana de plus (2 vs 1), compensé par un gain d'impact net (+18.4 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro."
-        }
-      ],
-      "rankingScore": 95,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 37
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 8
+          "points": 4
         },
         {
           "key": "tribal_coherence",
           "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 8.7
+        },
+        {
+          "key": "recent_release",
+          "points": 6
         }
       ]
     },
@@ -2864,6 +2951,10 @@
         "titou:tribal_elves"
       ],
       "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Elf"
+      ],
       "rationale": "Proposée en remplacement poste pour poste de Nissa, Resurgent Animist (+17 pts). Maintient la synergie Elf tout en offrant une présence sur table et un impact considérablement supérieurs (+17 pts). Reste au service de Golgari Elfes Ramp & Swarm.",
       "metaAddedValue": {
         "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm (+34 pts).",
@@ -2911,52 +3002,54 @@
     },
     {
       "card": {
-        "oracleId": "31c7453e-33b8-4eb6-abac-28cdb35fb993",
-        "name": "Salt Vampire",
-        "score": 29.8,
-        "tier": "A-",
+        "oracleId": "726d9d2c-736a-4852-9938-a0f50d8fd89f",
+        "name": "Marionette Apprentice",
+        "score": 32.7,
+        "tier": "A",
         "cmc": 2,
-        "typeLine": "Creature — Vampire Shapeshifter",
-        "imageUrl": "https://cards.scryfall.io/normal/front/7/8/78faba81-01a3-489f-927e-1adaa8fe4436.jpg?1784036770",
+        "typeLine": "Creature — Human Artificer",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/d16f8670-f038-400a-83e7-a53a7f8c47ac/normal.webp",
         "colors": [
           "B"
         ],
-        "releaseYear": 2026,
-        "set": "TRK",
+        "releaseYear": 2024,
+        "set": "MH3",
         "isRecent": true
       },
       "archetypes": [
-        "titou:tribal_vampires",
-        "titou:tribal_glue"
+        "titou:tribal_humans"
       ],
       "role": "archetype_payoff",
-      "rationale": "Proposée en remplacement poste pour poste de Vampire Hexmage (+11.9 pts). Maintient la synergie Vampire tout en offrant une présence sur table et un impact considérablement supérieurs (+11.9 pts). Reste au service de Mardu Vampires Aristocrates & Drain.",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
+      "rationale": "Proposée en remplacement poste pour poste de Cecil, Dark Knight (+17.7 pts). Un mana de plus (2 vs 1), compensé par un gain d'impact net (+17.7 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro.",
       "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain & Changelins & Liant Universel (The Glue) (+29.8 pts).",
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+32.7 pts).",
         "affectedArchetypes": [
-          "Mardu Vampires Aristocrates & Drain",
-          "Changelins & Liant Universel (The Glue)"
+          "Mono-W / Selesnya Humains Aggro"
         ],
-        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [TRK]"
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
       },
-      "releaseYear": 2026,
+      "releaseYear": 2024,
       "isRecent": true,
       "replacesCards": [
         {
-          "name": "Vampire Hexmage",
-          "frenchName": "Sortimage vampire",
-          "score": 17.9,
-          "tier": "D-",
-          "scoreDelta": 11.9,
-          "reason": "Maintient la synergie Vampire tout en offrant une présence sur table et un impact considérablement supérieurs (+11.9 pts). Reste au service de Mardu Vampires Aristocrates & Drain."
+          "name": "Cecil, Dark Knight",
+          "frenchName": "Cecil, Dark Knight // Cecil, Redeemed Paladin",
+          "score": 15,
+          "tier": "F",
+          "scoreDelta": 17.7,
+          "reason": "Un mana de plus (2 vs 1), compensé par un gain d'impact net (+17.7 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro."
         }
       ],
-      "rankingScore": 93.8,
+      "rankingScore": 92.7,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 29.8
+          "points": 32.7
         },
         {
           "key": "direct_replacement",
@@ -2964,7 +3057,7 @@
         },
         {
           "key": "archetype_match",
-          "points": 8
+          "points": 4
         },
         {
           "key": "tribal_coherence",
@@ -2978,57 +3071,267 @@
     },
     {
       "card": {
-        "oracleId": "afaef788-34d1-460b-b884-9d7ae6ddeb18",
-        "name": "Toxic Deluge",
-        "score": 37,
-        "tier": "A",
-        "cmc": 3,
-        "typeLine": "Sorcery",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/dc988247-1072-4e47-a656-8c5b1391dfca/normal.webp",
+        "oracleId": "71ac4d8c-5b58-4ea8-996b-f0289717c4bb",
+        "name": "Shilgengar, Sire of Famine",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Elder Demon",
+        "imageUrl": "https://cards.scryfall.io/normal/front/9/e/9e6aba35-bee5-4058-a2df-d73506d225c2.jpg?1783911275",
         "colors": [
           "B"
         ],
-        "releaseYear": 2013,
-        "set": "LTC",
-        "isRecent": false
+        "releaseYear": 2024,
+        "set": "MH3",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_vampires",
+        "titou:tribal_angels"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Vampire",
+        "Angel"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Vampires · Anges — pont multi-tribus très polyvalent (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain",
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 91.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 8
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 8
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "021b91ea-18d8-4b50-97da-dd003380cd68",
+        "name": "Omo, Queen of Vesuva",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Shapeshifter Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/e/5/e5d1c814-4c22-4917-95ae-dffaf491db32.jpg?1783911439",
+        "colors": [
+          "G",
+          "U"
+        ],
+        "releaseYear": 2024,
+        "set": "M3C",
+        "isRecent": true
       },
       "archetypes": [
         "titou:tribal_goblins",
         "titou:tribal_vampires",
         "titou:tribal_elves",
+        "titou:tribal_werewolves",
         "titou:tribal_angels",
-        "titou:chromatic_legends",
+        "titou:tribal_dragons",
+        "titou:tribal_humans",
+        "titou:tribal_wizards",
         "titou:tribal_glue"
       ],
-      "role": "engine",
-      "rationale": "Proposée en remplacement poste pour poste de Consuming Vapors (+18.1 pts). Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+18.1 pts).",
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Universal"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Changelins & Liant — liant universel compatible avec toutes les tribus (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+37 pts).",
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+22.8 pts).",
         "affectedArchetypes": [
           "Rakdos Gobelins Aggro & Burn",
           "Mardu Vampires Aristocrates & Drain",
           "Golgari Elfes Ramp & Swarm"
         ],
-        "strategicRole": "Moteur de Synergie & Récurrence Continue",
-        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
-        "releaseContext": "Référence confirmée (2013)"
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [M3C]"
       },
-      "releaseYear": 2013,
-      "isRecent": false,
-      "benchmarkCubes": [
-        "Tribal Synergy Cube"
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 91.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 10
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "d94ff0b8-5499-4eeb-80f0-20c7fbf07499",
+        "name": "Voja, Jaws of the Conclave",
+        "score": 19.1,
+        "tier": "D+",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Wolf",
+        "imageUrl": "https://cards.scryfall.io/normal/front/b/f/bfa1bd2f-25bd-4fbd-877b-cef00ab7f92f.jpg?1783912763",
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "releaseYear": 2024,
+        "set": "MKM",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_elves",
+        "titou:tribal_werewolves"
       ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Elf",
+        "Wolf"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Elfes · Loups & Garous — pont multi-tribus très polyvalent (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm & Gruul Loups & Garous Midrange (+19.1 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm",
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [MKM]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 91.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.1
+        },
+        {
+          "key": "archetype_match",
+          "points": 8
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 8
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+        "name": "Containment Priest",
+        "score": 37,
+        "tier": "A",
+        "cmc": 2,
+        "typeLine": "Creature — Human Cleric",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/d51bacdd-040e-45f7-9256-85f93801a10e/normal.webp",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2014,
+        "set": "M21",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels",
+        "titou:tribal_humans"
+      ],
+      "role": "premium_interaction",
+      "section": "tribal",
+      "tribes": [
+        "Cleric",
+        "Human"
+      ],
+      "rationale": "Proposée en remplacement poste pour poste de Dauntless Bodyguard (+18.4 pts). Un mana de plus (2 vs 1), compensé par un gain d'impact net (+18.4 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+37 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
+        "releaseContext": "Référence confirmée (2014)"
+      },
+      "releaseYear": 2014,
+      "isRecent": false,
       "replacesCards": [
         {
-          "name": "Consuming Vapors",
-          "frenchName": "Vapeurs dévorantes",
-          "score": 18.9,
+          "name": "Dauntless Bodyguard",
+          "frenchName": "Garde du corps intrépide",
+          "score": 18.6,
           "tier": "D+",
-          "scoreDelta": 18.1,
-          "reason": "Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+18.1 pts)."
+          "scoreDelta": 18.4,
+          "reason": "Un mana de plus (2 vs 1), compensé par un gain d'impact net (+18.4 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro."
         }
       ],
-      "rankingScore": 93,
+      "rankingScore": 91,
       "rankingFactors": [
         {
           "key": "power",
@@ -3040,11 +3343,11 @@
         },
         {
           "key": "archetype_match",
-          "points": 12
+          "points": 4
         },
         {
-          "key": "peer_benchmark",
-          "points": 14
+          "key": "tribal_coherence",
+          "points": 20
         }
       ]
     },
@@ -3066,6 +3369,10 @@
         "titou:tribal_humans"
       ],
       "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
       "rationale": "Proposée en remplacement poste pour poste de Intrepid Adversary (+17 pts). Un mana de plus (3 vs 2), compensé par un gain d'impact net (+17 pts) qui justifie le décalage de curve. Reste au service de Mono-W / Selesnya Humains Aggro.",
       "metaAddedValue": {
         "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+36 pts).",
@@ -3126,6 +3433,10 @@
         "titou:tribal_goblins"
       ],
       "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
       "rationale": "Proposée en remplacement poste pour poste de Guttersnipe (+11.8 pts). Maintient la synergie Goblin tout en offrant une présence sur table et un impact considérablement supérieurs (+11.8 pts). Reste au service de Rakdos Gobelins Aggro & Burn.",
       "metaAddedValue": {
         "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+29.9 pts).",
@@ -3173,6 +3484,3454 @@
     },
     {
       "card": {
+        "oracleId": "31c7453e-33b8-4eb6-abac-28cdb35fb993",
+        "name": "Salt Vampire",
+        "score": 29.8,
+        "tier": "A-",
+        "cmc": 2,
+        "typeLine": "Creature — Vampire Shapeshifter",
+        "imageUrl": "https://cards.scryfall.io/normal/front/7/8/78faba81-01a3-489f-927e-1adaa8fe4436.jpg?1784036770",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2026,
+        "set": "TRK",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_vampires",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Vampire"
+      ],
+      "rationale": "Proposée en remplacement poste pour poste de Vampire Hexmage (+11.9 pts). Maintient la synergie Vampire tout en offrant une présence sur table et un impact considérablement supérieurs (+11.9 pts). Reste au service de Mardu Vampires Aristocrates & Drain.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain & Changelins & Liant Universel (The Glue) (+29.8 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain",
+          "Changelins & Liant Universel (The Glue)"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [TRK]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "replacesCards": [
+        {
+          "name": "Vampire Hexmage",
+          "frenchName": "Sortimage vampire",
+          "score": 17.9,
+          "tier": "D-",
+          "scoreDelta": 11.9,
+          "reason": "Maintient la synergie Vampire tout en offrant une présence sur table et un impact considérablement supérieurs (+11.9 pts). Reste au service de Mardu Vampires Aristocrates & Drain."
+        }
+      ],
+      "rankingScore": 89.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 29.8
+        },
+        {
+          "key": "direct_replacement",
+          "points": 30
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "0452be2a-e97a-4269-a9e3-b616265ecb2e",
+        "name": "Vivi Ornitier",
+        "score": 33,
+        "tier": "A",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Wizard",
+        "imageUrl": "https://cards.scryfall.io/normal/front/e/c/ecc1027a-8c07-44a0-bdde-fa2844cff694.jpg?1783906561",
+        "colors": [
+          "R",
+          "U"
+        ],
+        "releaseYear": 2025,
+        "set": "FIN",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_wizards"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wizard"
+      ],
+      "edhrecSynergy": 0.58,
+      "rationale": "Carte tribale Sorciers (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+33 pts).",
+        "affectedArchetypes": [
+          "Izzet Sorciers Spells & Tempo"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+58 % synergie)",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIN]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 88.7,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 33
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 25.7
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "9f7d5e1c-bf5b-4ab9-bd6e-2627b4d22b36",
+        "name": "Zada, Hedron Grinder",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Goblin Ally",
+        "imageUrl": "https://cards.scryfall.io/normal/front/d/5/d582b933-adbe-4706-a3c9-c19b6c52fd72.jpg?1783908847",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2015,
+        "set": "BFZ",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Gobelins (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+19.9 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2015)"
+      },
+      "releaseYear": 2015,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 87.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "4601ed7b-716e-4c89-b733-1eeabe8bf5a2",
+        "name": "Joo Dee, One of Many",
+        "score": 27.3,
+        "tier": "A-",
+        "cmc": 2,
+        "typeLine": "Creature — Human Advisor",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/7ae1439f-a0c4-42c2-a4f3-8851defa981e/normal.webp",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2025,
+        "set": "TLA",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_humans"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
+      "rationale": "Proposée en remplacement poste pour poste de Mai, Scornful Striker (+18.3 pts). Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+18.3 pts).",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+27.3 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [TLA]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "replacesCards": [
+        {
+          "name": "Mai, Scornful Striker",
+          "frenchName": "Mai, frappeuse dédaigneuse",
+          "score": 9,
+          "tier": "F",
+          "scoreDelta": 18.3,
+          "reason": "Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+18.3 pts)."
+        }
+      ],
+      "rankingScore": 87.3,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 27.3
+        },
+        {
+          "key": "direct_replacement",
+          "points": 30
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "15fef45d-f1a9-49b2-abaa-fe77bb9d1afd",
+        "name": "Lathliss, Dragon Queen",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 6,
+        "typeLine": "Legendary Creature — Dragon",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/c/0cb48015-627b-49cd-8dc3-d446e82b8172.jpg?1783907068",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2018,
+        "set": "M19",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_dragons"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Dragon"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Dragons (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+19.9 pts).",
+        "affectedArchetypes": [
+          "Temur/5-Color Dragons Ramp & Bombes"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2018)"
+      },
+      "releaseYear": 2018,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 87,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "da1c1c70-c2fa-4ba7-89fe-d9af3fb353b9",
+        "name": "General Kreat, the Boltbringer",
+        "score": 26,
+        "tier": "A-",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Goblin Soldier",
+        "imageUrl": "https://cards.scryfall.io/normal/front/2/2/226fc101-abcc-4ed4-8c0b-3677dc8d8f0a.jpg?1783908856",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2024,
+        "set": "J25",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Gobelins (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+26 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [J25]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 85.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 26
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "bd751b25-9ea7-4ce4-b532-48be281c6da9",
+        "name": "Varis, Silverymoon Ranger",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Human Elf Ranger",
+        "imageUrl": "https://cards.scryfall.io/normal/front/e/3/e3bd3ea9-f06d-4df7-8b8d-ac6a0e591b09.jpg?1783926453",
+        "colors": [
+          "G"
+        ],
+        "releaseYear": 2021,
+        "set": "AFR",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_elves",
+        "titou:tribal_werewolves",
+        "titou:tribal_humans"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Elf",
+        "Wolf",
+        "Human"
+      ],
+      "edhrecSynergy": 0.58,
+      "rationale": "Carte tribale Elfes · Loups & Garous · Humains — pont multi-tribus très polyvalent (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm & Gruul Loups & Garous Midrange & Mono-W / Selesnya Humains Aggro (+22.8 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm",
+          "Gruul Loups & Garous Midrange",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+58 % synergie)",
+        "releaseContext": "Référence confirmée (2021)"
+      },
+      "releaseYear": 2021,
+      "isRecent": false,
+      "rankingScore": 84.5,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 8
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 25.7
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 8
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "35807c14-4647-482f-9ba1-6d640fd5e8d8",
+        "name": "Forth Eorlingas!",
+        "score": 51,
+        "tier": "A+",
+        "cmc": 2,
+        "typeLine": "Sorcery",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/06c053d3-028e-4961-93a5-5b7bb5a8601c/normal.webp",
+        "colors": [
+          "R",
+          "W"
+        ],
+        "releaseYear": 2023,
+        "set": "LTC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires",
+        "titou:tribal_humans",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "premium_interaction",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
+      "edhrecSynergy": 0.27,
+      "rationale": "Carte tribale Humains (synergie EDHREC +27 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Mardu Vampires Aristocrates & Drain & Mono-W / Selesnya Humains Aggro & 5-Color Chromatic Legends & Domain (+51 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain",
+          "Mono-W / Selesnya Humains Aggro",
+          "5-Color Chromatic Legends & Domain"
+        ],
+        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
+        "benchmarkPresence": "EDHREC Tribal (+27 % synergie)",
+        "releaseContext": "Référence confirmée (2023)"
+      },
+      "releaseYear": 2023,
+      "isRecent": false,
+      "rankingScore": 84.2,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 51
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 9.2
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "bce7e45d-b2c5-43aa-91a6-3a3c24f30850",
+        "name": "Bruna, the Fading Light",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 7,
+        "typeLine": "Legendary Creature — Angel Horror",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/f/6fccdb60-5fce-4a6e-a709-b986f9a4b653.jpg?1783908189",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2016,
+        "set": "PEMN",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels",
+        "titou:tribal_humans"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Angel",
+        "Human"
+      ],
+      "edhrecSynergy": 0.58,
+      "rationale": "Carte tribale Anges · Humains — pont multi-tribus très polyvalent (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+19.9 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2016)"
+      },
+      "releaseYear": 2016,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 83.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 25.7
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "0523e271-5e0b-4e4b-9eac-86f915d18952",
+        "name": "Head of the Hunt",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 4,
+        "typeLine": "Creature — Wolf",
+        "imageUrl": "https://cards.scryfall.io/normal/front/3/f/3ffe34d4-72f4-4562-a948-8909b9321e59.jpg?1785152416",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2026,
+        "set": "HOB",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_werewolves"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wolf"
+      ],
+      "edhrecSynergy": 0.881,
+      "rationale": "Carte tribale Loups & Garous (synergie EDHREC +88 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Gruul Loups & Garous Midrange (+22.8 pts).",
+        "affectedArchetypes": [
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+88 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOB]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 82.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "3998a60d-9521-4100-8d41-3e612972a3de",
+        "name": "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Human Mutant Wizard // Legendary Creature — Avatar Wizard",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/0/008782d2-72b0-4554-b1ce-2db99969a4d8.jpg?1783906574",
+        "colors": [
+          "B",
+          "R"
+        ],
+        "releaseYear": 2025,
+        "set": "FIN",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_humans",
+        "titou:tribal_wizards"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Human",
+        "Wizard"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Humains · Sorciers — pont multi-tribus très polyvalent (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro & Izzet Sorciers Spells & Tempo (+22.8 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro",
+          "Izzet Sorciers Spells & Tempo"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIN]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 82.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "c8de43a3-ebd3-4000-b343-a6ffed11d34d",
+        "name": "Ignoble Hierarch",
+        "score": 42,
+        "tier": "A+",
+        "cmc": 1,
+        "typeLine": "Creature — Goblin Shaman",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/aba51852-af8f-49d8-8fb6-22d52a1742b8/normal.webp",
+        "colors": [
+          "G"
+        ],
+        "releaseYear": 2021,
+        "set": "MH2",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
+      "edhrecSynergy": 0.46,
+      "rationale": "Carte tribale Gobelins (synergie EDHREC +46 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+42 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+46 % synergie)",
+        "releaseContext": "Référence confirmée (2021)"
+      },
+      "releaseYear": 2021,
+      "isRecent": false,
+      "rankingScore": 81.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 42
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 15.6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "310f141c-7f37-4729-aed6-dd9c09db448d",
+        "name": "Blood Artist",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 2,
+        "typeLine": "Creature — Vampire",
+        "imageUrl": "https://cards.scryfall.io/normal/front/b/5/b5275d76-2947-4219-be21-614c7421614a.jpg?1783903786",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2012,
+        "set": "EMA",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Vampire"
+      ],
+      "edhrecSynergy": 0.583,
+      "rationale": "Carte tribale Vampires (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain (+22.8 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2012)"
+      },
+      "releaseYear": 2012,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 80.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 19.8
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "99c2d3ef-e5b4-48cd-b3f5-de9b02c7c36a",
+        "name": "Ureni of the Unwritten",
+        "score": 20.1,
+        "tier": "C",
+        "cmc": 7,
+        "typeLine": "Legendary Creature — Spirit Dragon",
+        "imageUrl": "https://cards.scryfall.io/normal/front/f/5/f54ecbf1-83df-4486-bd6a-7d1f173b6863.jpg?1783907187",
+        "colors": [
+          "G",
+          "R",
+          "U"
+        ],
+        "releaseYear": 2025,
+        "set": "TDC",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_dragons"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Dragon"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Dragons (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+20.1 pts).",
+        "affectedArchetypes": [
+          "Temur/5-Color Dragons Ramp & Bombes"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [TDC]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 80.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 20.1
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "83dcfac0-6efd-4e37-9402-15f9889e84e1",
+        "name": "The Great Goblin",
+        "score": 20.1,
+        "tier": "C",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Goblin Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/7/8/78d8f53e-537d-4eaa-99e3-cac57fa53d22.jpg?1784798171",
+        "colors": [
+          "B",
+          "R"
+        ],
+        "releaseYear": 2026,
+        "set": "HOB",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Gobelins (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+20.1 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOB]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 80.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 20.1
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "31ca9e12-8ad0-472e-8b2a-b7df26370d8c",
+        "name": "Minwu, White Mage",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Human Cleric",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/8/6822144f-f0eb-4e10-a217-52cad36d2973.jpg?1783906647",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2025,
+        "set": "FIN",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_angels",
+        "titou:tribal_humans"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Cleric",
+        "Human"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Clercs · Humains — pont multi-tribus très polyvalent (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+19.9 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIN]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 79.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "dd27c5fa-4355-4e5c-8219-b74cfe209da0",
+        "name": "High Perfect Morcant",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Elf Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/d/f/dfe7b8bf-c150-4be0-aef4-e8bb6f09787a.jpg?1783904407",
+        "colors": [
+          "B",
+          "G"
+        ],
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_elves"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Elf"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Elfes (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm (+19.9 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 79.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "372d7086-b7dc-4b6d-bdf6-e9ed9c995456",
+        "name": "Chief Warg's Company",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Creature — Wolf",
+        "imageUrl": "https://cards.scryfall.io/normal/front/b/b/bbc634af-63d2-444a-8123-85f16fe3e364.jpg?1784733927",
+        "colors": [
+          "B",
+          "G"
+        ],
+        "releaseYear": 2026,
+        "set": "HOB",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_werewolves"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wolf"
+      ],
+      "edhrecSynergy": 0.887,
+      "rationale": "Carte tribale Loups & Garous (synergie EDHREC +89 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Gruul Loups & Garous Midrange (+19.9 pts).",
+        "affectedArchetypes": [
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+89 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOB]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 79.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "6d3ca5cb-781d-4608-b7f1-38c020536376",
+        "name": "Kefka, Court Mage // Kefka, Ruler of Ruin",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Human Wizard // Legendary Creature — Avatar Wizard",
+        "imageUrl": "https://cards.scryfall.io/normal/front/8/f/8fcf3fbb-1ddd-437e-81c1-f5a3133f5ee8.jpg?1783906572",
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "releaseYear": 2025,
+        "set": "FIN",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_humans",
+        "titou:tribal_wizards"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Human",
+        "Wizard"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Humains · Sorciers — pont multi-tribus très polyvalent (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro & Izzet Sorciers Spells & Tempo (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro",
+          "Izzet Sorciers Spells & Tempo"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIN]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 79,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "180286e4-67fa-44d5-9e90-4a4e99c016a7",
+        "name": "Grub, Storied Matriarch // Grub, Notorious Auntie",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Goblin Warlock // Legendary Creature — Goblin Warrior",
+        "imageUrl": "https://cards.scryfall.io/normal/front/1/f/1f51adf8-8234-4dae-aedf-7633310d5111.jpg?1783904468",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Goblin"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Gobelins (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+19.9 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 79,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "0e9c7380-7584-43e6-8c31-5d1bb1685fe0",
+        "name": "Tolsimir, Midnight's Light",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Elf Scout",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/8/08d22402-c41d-43d7-be1f-42be1e300726.jpg?1783912835",
+        "colors": [
+          "G",
+          "W"
+        ],
+        "releaseYear": 2024,
+        "set": "MKM",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_elves",
+        "titou:tribal_werewolves"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Elf",
+        "Wolf"
+      ],
+      "edhrecSynergy": 0.577,
+      "rationale": "Carte tribale Elfes · Loups & Garous — pont multi-tribus très polyvalent (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm & Gruul Loups & Garous Midrange (+17 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm",
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "benchmarkPresence": "EDHREC Tribal (+58 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [MKM]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 78.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 8
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 19.6
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 8
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "bf06d873-08be-4a45-b8fb-fe1dfadc3a39",
+        "name": "Chief of the Wilds",
+        "score": 18.6,
+        "tier": "D+",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Wolf",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/7/67b99400-a53a-48c8-a4d0-21bf63274225.jpg?1785323587",
+        "colors": [
+          "B",
+          "G"
+        ],
+        "releaseYear": 2026,
+        "set": "HOC",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_werewolves"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wolf"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Loups & Garous (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Gruul Loups & Garous Midrange (+18.6 pts).",
+        "affectedArchetypes": [
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOC]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 78.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 18.6
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "909b3d90-5762-461b-b49a-004a9e72733d",
+        "name": "Black Mage's Rod",
+        "score": 32.6,
+        "tier": "A",
+        "cmc": 2,
+        "typeLine": "Artifact — Equipment",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/35e8f140-055f-4fc7-a765-fb030d828214/normal.webp",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2025,
+        "set": "FIN",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_angels",
+        "titou:tribal_wizards",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wizard"
+      ],
+      "edhrecSynergy": 0.464,
+      "rationale": "Carte tribale Sorciers (synergie EDHREC +46 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+32.6 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "benchmarkPresence": "EDHREC Tribal (+46 % synergie)",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIN]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 78.4,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 32.6
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 15.8
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+        "name": "Beast Whisperer",
+        "score": 23.1,
+        "tier": "B",
+        "cmc": 4,
+        "typeLine": "Creature — Elf Druid",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/9da6f595-41b2-4e52-b15a-6ad18e4232c7/normal.webp",
+        "colors": [
+          "G"
+        ],
+        "releaseYear": 2018,
+        "set": "GRN",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_elves"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Elf"
+      ],
+      "edhrecSynergy": 0.507,
+      "rationale": "Carte tribale Elfes (synergie EDHREC +51 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm (+23.1 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Générateur de Card Advantage Actif",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2018)"
+      },
+      "releaseYear": 2018,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 78.3,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 23.1
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 17.2
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "63d50d5e-56de-44c4-b906-b2a21a56e3f3",
+        "name": "Alania, Divergent Storm",
+        "score": 19,
+        "tier": "D+",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Otter Wizard",
+        "imageUrl": "https://cards.scryfall.io/normal/front/4/3/436d6a84-4cea-4ca7-94aa-9d08280652af.jpg?1783910801",
+        "colors": [
+          "R",
+          "U"
+        ],
+        "releaseYear": 2024,
+        "set": "BLB",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_wizards"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wizard"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Sorciers (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+19 pts).",
+        "affectedArchetypes": [
+          "Izzet Sorciers Spells & Tempo"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [BLB]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 78.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "ac8952c9-bd30-48cd-b964-7e6271f9cbc8",
+        "name": "Sephara, Sky's Blade",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 7,
+        "typeLine": "Legendary Creature — Angel",
+        "imageUrl": "https://cards.scryfall.io/normal/front/7/2/729ee848-6c27-4202-b2bc-605f45209468.jpg?1783915714",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2019,
+        "set": "M20",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Angel"
+      ],
+      "edhrecSynergy": 0.571,
+      "rationale": "Carte tribale Anges (synergie EDHREC +57 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+19.9 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2019)"
+      },
+      "releaseYear": 2019,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 77.3,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 19.4
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "e7604cd9-d00d-4957-82c9-46a7cdb88209",
+        "name": "Shalai and Hallar",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Angel Elf",
+        "imageUrl": "https://cards.scryfall.io/normal/front/8/0/80804f25-efc3-44a2-bbae-9a97fec98009.jpg?1783917291",
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "releaseYear": 2023,
+        "set": "MOC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_elves",
+        "titou:tribal_angels"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Elf",
+        "Angel"
+      ],
+      "edhrecSynergy": 0.71,
+      "rationale": "Carte tribale Elfes · Anges — pont multi-tribus très polyvalent (synergie EDHREC +71 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm & Orzhov/Mono-W Anges & Clercs (+17 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm",
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+71 % synergie)",
+        "releaseContext": "Référence confirmée (2023)"
+      },
+      "releaseYear": 2023,
+      "isRecent": false,
+      "rankingScore": 77.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 8
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 24.1
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 8
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "afb71560-0fc9-4ea5-9d52-d93c17d72519",
+        "name": "Sanctum Seeker",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 4,
+        "typeLine": "Creature — Vampire Knight",
+        "imageUrl": "https://cards.scryfall.io/normal/front/f/e/fef94159-c0ad-4731-bff8-dd33439db8c3.jpg?1783908712",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2017,
+        "set": "XLN",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Vampire"
+      ],
+      "edhrecSynergy": 0.563,
+      "rationale": "Carte tribale Vampires (synergie EDHREC +56 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2017)"
+      },
+      "releaseYear": 2017,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 77,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 19.1
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "8e62d05a-6efd-4764-bca8-97895e0cb613",
+        "name": "Caesar, Legion's Emperor",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Human Soldier",
+        "imageUrl": "https://cards.scryfall.io/normal/front/2/4/246a7176-98bc-4f54-aa61-38747420f178.jpg?1783912422",
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "releaseYear": 2024,
+        "set": "PIP",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_humans"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Human"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Humains (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+17 pts).",
+        "affectedArchetypes": [
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [PIP]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 77,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "0ff11a61-6fe3-4c70-aba8-417023a5e54e",
+        "name": "Nadu, Winged Wisdom",
+        "score": 47,
+        "tier": "A+",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Bird Wizard",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/8281df8a-2fde-454a-813c-d9f86bb35d36/normal.webp",
+        "colors": [
+          "G",
+          "U"
+        ],
+        "releaseYear": 2024,
+        "set": "MH3",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_wizards"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wizard"
+      ],
+      "rationale": "Carte tribale Sorciers, jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+47 pts).",
+        "affectedArchetypes": [
+          "Izzet Sorciers Spells & Tempo"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
+      },
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 77,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 47
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "34b93a66-de1e-4133-a479-e0d90ba94a3a",
+        "name": "Mutable Explorer",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 3,
+        "typeLine": "Creature — Shapeshifter",
+        "imageUrl": "https://cards.scryfall.io/normal/front/8/f/8f35d95a-caea-4d5e-b98e-55da1ba7c92d.jpg?1783904425",
+        "colors": [
+          "G"
+        ],
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_werewolves",
+        "titou:tribal_angels",
+        "titou:tribal_dragons",
+        "titou:tribal_humans",
+        "titou:tribal_wizards",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Universal"
+      ],
+      "edhrecSynergy": 0.413,
+      "rationale": "Carte tribale Changelins & Liant — liant universel compatible avec toutes les tribus (synergie EDHREC +41 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+22.8 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+41 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 76.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 14
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 10
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "48e6d3d8-2f27-4017-acdd-40bce8cdbc02",
+        "name": "Giada, Font of Hope",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 2,
+        "typeLine": "Legendary Creature — Angel",
+        "imageUrl": "https://cards.scryfall.io/normal/front/8/a/8ae6fc26-cfad-4da8-98d9-49c27c24d293.jpg?1783909085",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2022,
+        "set": "SNC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Angel"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Anges (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+22.8 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "Référence confirmée (2022)"
+      },
+      "releaseYear": 2022,
+      "isRecent": false,
+      "rankingScore": 76.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "78699161-fc14-4a44-8a15-0f7c08be0343",
+        "name": "Moritte of the Frost",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 5,
+        "typeLine": "Legendary Snow Creature — Shapeshifter",
+        "imageUrl": "https://cards.scryfall.io/normal/front/2/2/22fdbe71-abca-4e48-99b2-1cb6b35d930b.jpg?1783928193",
+        "colors": [
+          "G",
+          "U"
+        ],
+        "releaseYear": 2021,
+        "set": "KHM",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_werewolves",
+        "titou:tribal_angels",
+        "titou:tribal_dragons",
+        "titou:tribal_humans",
+        "titou:tribal_wizards",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Universal"
+      ],
+      "edhrecSynergy": 0.58,
+      "rationale": "Carte tribale Changelins & Liant — liant universel compatible avec toutes les tribus (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+17 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+58 % synergie)",
+        "releaseContext": "Référence confirmée (2021)"
+      },
+      "releaseYear": 2021,
+      "isRecent": false,
+      "rankingScore": 76.7,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 25.7
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "d740dbd9-8e90-4121-8d53-c6ddf5178d58",
+        "name": "Chomping Changeling",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Creature — Shapeshifter",
+        "imageUrl": "https://cards.scryfall.io/normal/front/e/1/e187dcc6-19ad-4cf6-94b4-daf07f5144e5.jpg?1783904431",
+        "colors": [
+          "G"
+        ],
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_werewolves",
+        "titou:tribal_angels",
+        "titou:tribal_dragons",
+        "titou:tribal_humans",
+        "titou:tribal_wizards",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Universal"
+      ],
+      "edhrecSynergy": 0.49,
+      "rationale": "Carte tribale Changelins & Liant — liant universel compatible avec toutes les tribus (synergie EDHREC +49 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+19.9 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "benchmarkPresence": "EDHREC Tribal (+49 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 76.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 16.7
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 10
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "114e1d2c-cefc-4e2a-922e-3b2ceed1871d",
+        "name": "Maralen, Fae Ascendant",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Elf Faerie Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/c/5/c50f5408-5b5c-41dc-807e-136233403a09.jpg?1783904406",
+        "colors": [
+          "B",
+          "G",
+          "U"
+        ],
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_elves"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Elf"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Elfes (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm (+17 pts).",
+        "affectedArchetypes": [
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 76.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "11e30c21-41a8-4f2f-b37a-db10656b7cad",
+        "name": "Gandalf, Party Guest",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Avatar Wizard",
+        "imageUrl": "https://cards.scryfall.io/normal/front/f/7/f742a14a-0c84-4225-a314-04d5c32fef08.jpg?1784377185",
+        "colors": [
+          "R",
+          "U",
+          "W"
+        ],
+        "releaseYear": 2026,
+        "set": "HOC",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_wizards"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wizard"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Sorciers (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+17 pts).",
+        "affectedArchetypes": [
+          "Izzet Sorciers Spells & Tempo"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOC]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 76.1,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "c7054a2d-2e7b-4487-8fc3-f6a47a716fd3",
+        "name": "Indulgent Aristocrat",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 1,
+        "typeLine": "Creature — Vampire Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/7/07015524-874f-4856-a5c1-3148bd126886.jpg?1783908141",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2016,
+        "set": "SOI",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Vampire"
+      ],
+      "edhrecSynergy": 0.499,
+      "rationale": "Carte tribale Vampires (synergie EDHREC +50 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain"
+        ],
+        "strategicRole": "Enabler Majeur de Synergies",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2016)"
+      },
+      "releaseYear": 2016,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 74.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 17
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "2b62a716-7831-4c76-8f2d-b99b04e33350",
+        "name": "Clavileño, First of the Blessed",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Vampire Cleric",
+        "imageUrl": "https://cards.scryfall.io/normal/front/9/f/9f55b648-b1ec-407a-a0c7-7647755793d1.jpg?1783913936",
+        "colors": [
+          "B",
+          "W"
+        ],
+        "releaseYear": 2023,
+        "set": "LCC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires",
+        "titou:tribal_angels"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Vampire",
+        "Cleric"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Vampires · Clercs — pont multi-tribus très polyvalent (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain",
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "Référence confirmée (2023)"
+      },
+      "releaseYear": 2023,
+      "isRecent": false,
+      "rankingScore": 73.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "3cc745d2-5021-43ff-ace8-35011011e62a",
+        "name": "Strefan, Maurer Progenitor",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Vampire Noble",
+        "imageUrl": "https://cards.scryfall.io/normal/front/8/f/8f54c6ce-fde4-47ef-a106-5c68b4397f99.jpg?1783925008",
+        "colors": [
+          "B",
+          "R"
+        ],
+        "releaseYear": 2021,
+        "set": "VOC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Vampire"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Vampires (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "Référence confirmée (2021)"
+      },
+      "releaseYear": 2021,
+      "isRecent": false,
+      "rankingScore": 73.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "0d397c05-a680-4274-972f-6a5f778b5133",
+        "name": "Ulrich of the Krallenhorde // Ulrich, Uncontested Alpha",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Human Werewolf // Legendary Creature — Werewolf",
+        "imageUrl": "https://cards.scryfall.io/normal/front/3/e/3e2011f0-a640-4579-bd67-1dfbc09b8c09.jpg?1783937433",
+        "colors": [
+          "G",
+          "R"
+        ],
+        "releaseYear": 2016,
+        "set": "EMN",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_werewolves",
+        "titou:tribal_humans"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Wolf",
+        "Human"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Loups & Garous · Humains — pont multi-tribus très polyvalent (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Gruul Loups & Garous Midrange & Mono-W / Selesnya Humains Aggro (+19.9 pts).",
+        "affectedArchetypes": [
+          "Gruul Loups & Garous Midrange",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "Référence confirmée (2016)"
+      },
+      "releaseYear": 2016,
+      "isRecent": false,
+      "rankingScore": 73.9,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "66f9f325-5e8e-4ebf-b5b3-c6410d80f2c5",
+        "name": "Gisela, Blade of Goldnight",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 7,
+        "typeLine": "Legendary Creature — Angel",
+        "imageUrl": "https://cards.scryfall.io/normal/front/9/0/900b8908-ba51-472e-ab7a-43bd07f90577.jpg?1783912978",
+        "colors": [
+          "R",
+          "W"
+        ],
+        "releaseYear": 2012,
+        "set": "AVR",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Angel"
+      ],
+      "edhrecSynergy": 0.702,
+      "rationale": "Carte tribale Anges (synergie EDHREC +70 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+19.9 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "benchmarkPresence": "EDHREC Tribal (+70 % synergie)",
+        "releaseContext": "Référence confirmée (2012)"
+      },
+      "releaseYear": 2012,
+      "isRecent": false,
+      "rankingScore": 73.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.9
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "726cd041-5d0b-436c-bced-9335f56c0b0d",
+        "name": "Kyler, Sigardian Emissary",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 5,
+        "typeLine": "Legendary Creature — Human Cleric",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/2/62a78aae-598e-4f2b-a7bc-c3afc1d0d191.jpg?1783925382",
+        "colors": [
+          "G",
+          "W"
+        ],
+        "releaseYear": 2021,
+        "set": "MIC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels",
+        "titou:tribal_humans"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Cleric",
+        "Human"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Clercs · Humains — pont multi-tribus très polyvalent (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+19.9 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "Référence confirmée (2021)"
+      },
+      "releaseYear": 2021,
+      "isRecent": false,
+      "rankingScore": 73,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "955abada-aba2-41c2-96ff-58e3679ad7e5",
+        "name": "Taborax, Hope's Demise",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Demon Cleric",
+        "imageUrl": "https://cards.scryfall.io/normal/front/5/0/505ffef6-511b-4eca-85e1-195a56004611.jpg?1783908849",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2020,
+        "set": "ZNR",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Cleric"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Clercs (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+19.9 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "Référence confirmée (2020)"
+      },
+      "releaseYear": 2020,
+      "isRecent": false,
+      "rankingScore": 73,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "b1305916-53cc-4021-897e-bbefc65dce78",
+        "name": "Springleaf Parade",
+        "score": 22.8,
+        "tier": "B",
+        "cmc": 2,
+        "typeLine": "Enchantment",
+        "imageUrl": "https://cards.scryfall.io/normal/front/4/4/44265489-645a-43b0-bc1f-726905b06876.jpg?1783904601",
+        "colors": [
+          "G"
+        ],
+        "releaseYear": 2026,
+        "set": "ECC",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_werewolves",
+        "titou:tribal_angels",
+        "titou:tribal_dragons",
+        "titou:tribal_humans",
+        "titou:tribal_wizards",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Universal"
+      ],
+      "edhrecSynergy": 0.299,
+      "rationale": "Carte tribale Changelins & Liant — liant universel compatible avec toutes les tribus (synergie EDHREC +30 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+22.8 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+30 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECC]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 73,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22.8
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 10.2
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 10
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "ce35f262-b93f-4409-8b33-26a7ed7abac8",
+        "name": "Elenda, the Dusk Rose",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Vampire Knight",
+        "imageUrl": "https://cards.scryfall.io/normal/front/e/1/e18feca3-1b1b-4456-8873-25a24849a917.jpg?1783913851",
+        "colors": [
+          "B",
+          "W"
+        ],
+        "releaseYear": 2018,
+        "set": "RIX",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_vampires"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Vampire"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Vampires (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mardu Vampires Aristocrates & Drain (+19.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "Référence confirmée (2018)"
+      },
+      "releaseYear": 2018,
+      "isRecent": false,
+      "rankingScore": 73,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "d8e6294d-51cc-44ff-8bc6-b0a168e4f423",
+        "name": "Faldorn, Dread Wolf Herald",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Human Druid",
+        "imageUrl": "https://cards.scryfall.io/normal/front/2/1/213e530e-33a9-4358-b43b-4a276a7e7190.jpg?1783922519",
+        "colors": [
+          "G",
+          "R"
+        ],
+        "releaseYear": 2022,
+        "set": "CLB",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_werewolves",
+        "titou:tribal_humans"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Wolf",
+        "Human"
+      ],
+      "edhrecSynergy": 0.68,
+      "rationale": "Carte tribale Loups & Garous · Humains — pont multi-tribus très polyvalent (synergie EDHREC +68 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Gruul Loups & Garous Midrange & Mono-W / Selesnya Humains Aggro (+19.9 pts).",
+        "affectedArchetypes": [
+          "Gruul Loups & Garous Midrange",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+68 % synergie)",
+        "releaseContext": "Référence confirmée (2022)"
+      },
+      "releaseYear": 2022,
+      "isRecent": false,
+      "rankingScore": 73,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 29.1
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "3d268e48-3004-4384-bf52-e63243fb5e02",
+        "name": "Magda, Brazen Outlaw",
+        "score": 22,
+        "tier": "B-",
+        "cmc": 2,
+        "typeLine": "Legendary Creature — Dwarf Berserker",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/079e6263-e54c-4899-a336-5315909b9322/normal.webp",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2021,
+        "set": "KHM",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_dragons"
+      ],
+      "role": "engine",
+      "section": "tribal",
+      "tribes": [
+        "Dragon"
+      ],
+      "edhrecSynergy": 0.58,
+      "rationale": "Carte tribale Dragons (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+22 pts).",
+        "affectedArchetypes": [
+          "Temur/5-Color Dragons Ramp & Bombes"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "EDHREC Tribal (+58 % synergie)",
+        "releaseContext": "Référence confirmée (2021)"
+      },
+      "releaseYear": 2021,
+      "isRecent": false,
+      "rankingScore": 71.7,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 22
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 25.7
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "c0b3bbce-977c-42a9-afcb-dabdfc717c97",
+        "name": "Atarka, World Render",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 7,
+        "typeLine": "Legendary Creature — Dragon",
+        "imageUrl": "https://cards.scryfall.io/normal/front/c/5/c569fab1-6901-40ab-b958-001698819585.jpg?1783907034",
+        "colors": [
+          "G",
+          "R"
+        ],
+        "releaseYear": 2015,
+        "set": "FRF",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_dragons"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Dragon"
+      ],
+      "edhrecSynergy": 0.627,
+      "rationale": "Carte tribale Dragons (synergie EDHREC +63 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+19.9 pts).",
+        "affectedArchetypes": [
+          "Temur/5-Color Dragons Ramp & Bombes"
+        ],
+        "strategicRole": "Menace Déterminante de Fin de Partie",
+        "benchmarkPresence": "EDHREC Tribal (+63 % synergie)",
+        "releaseContext": "Référence confirmée (2015)"
+      },
+      "releaseYear": 2015,
+      "isRecent": false,
+      "rankingScore": 71.2,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 27.3
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "6522070b-7002-44fd-8deb-832fe67ef9a9",
+        "name": "Flock Impostor",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Creature — Shapeshifter",
+        "imageUrl": "https://cards.scryfall.io/normal/front/d/3/d32d0336-5140-41f9-bc67-f3d743b9231d.jpg?1783904505",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2026,
+        "set": "ECL",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_werewolves",
+        "titou:tribal_angels",
+        "titou:tribal_dragons",
+        "titou:tribal_humans",
+        "titou:tribal_wizards",
+        "titou:tribal_glue"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Universal"
+      ],
+      "edhrecSynergy": 0.333,
+      "rationale": "Carte tribale Changelins & Liant — liant universel compatible avec toutes les tribus (synergie EDHREC +33 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+19.9 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "EDHREC Tribal (+33 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 71.2,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 11.3
+        },
+        {
+          "key": "tribal_versatility",
+          "points": 10
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "fe348f31-4530-4c59-9ee2-6839eab973da",
+        "name": "Orah, Skyclave Hierophant",
+        "score": 17,
+        "tier": "D-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Kor Cleric",
+        "imageUrl": "https://cards.scryfall.io/normal/front/2/3/2336c8bf-fcad-41f9-9041-80b8aa3cd79a.jpg?1783929321",
+        "colors": [
+          "B",
+          "W"
+        ],
+        "releaseYear": 2020,
+        "set": "ZNR",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Cleric"
+      ],
+      "edhrecSynergy": 0.78,
+      "rationale": "Carte tribale Clercs (synergie EDHREC +78 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+17 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Enabler Majeur de Synergies",
+        "benchmarkPresence": "EDHREC Tribal (+78 % synergie)",
+        "releaseContext": "Référence confirmée (2020)"
+      },
+      "releaseYear": 2020,
+      "isRecent": false,
+      "rankingScore": 71,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 17
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "c53b7602-5e36-4900-896c-844bf6eac22e",
+        "name": "Smaug the Magnificent",
+        "score": 18,
+        "tier": "D",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Dragon",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/a/6a5d8fad-2ffd-4645-8c49-907999b6cecf.jpg?1783902784",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2026,
+        "set": "HOB",
+        "isRecent": true
+      },
+      "archetypes": [
+        "titou:tribal_dragons"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Dragon"
+      ],
+      "edhrecSynergy": 0.48,
+      "rationale": "Carte tribale Dragons (synergie EDHREC +48 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+18 pts).",
+        "affectedArchetypes": [
+          "Temur/5-Color Dragons Ramp & Bombes"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+48 % synergie)",
+        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOB]"
+      },
+      "releaseYear": 2026,
+      "isRecent": true,
+      "rankingScore": 70.3,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 18
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 22.3
+        },
+        {
+          "key": "recent_release",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "ecff46b9-fcc9-4895-8b6f-c697fd15d01a",
+        "name": "Rivaz of the Claw",
+        "score": 19.9,
+        "tier": "C-",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Lizard Warlock",
+        "imageUrl": "https://cards.scryfall.io/normal/front/9/a/9a47573a-601e-4738-acef-16118289f939.jpg?1783921278",
+        "colors": [
+          "B",
+          "R"
+        ],
+        "releaseYear": 2022,
+        "set": "DMU",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_dragons"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Dragon"
+      ],
+      "edhrecSynergy": 0.58,
+      "rationale": "Carte tribale Dragons (synergie EDHREC +58 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+19.9 pts).",
+        "affectedArchetypes": [
+          "Temur/5-Color Dragons Ramp & Bombes"
+        ],
+        "strategicRole": "Accélération & Fixation de Mana",
+        "benchmarkPresence": "EDHREC Tribal (+58 % synergie)",
+        "releaseContext": "Référence confirmée (2022)"
+      },
+      "releaseYear": 2022,
+      "isRecent": false,
+      "rankingScore": 69.6,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 19.9
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 25.7
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "3c22e031-4804-4c31-bd3c-c3f29d456b34",
+        "name": "Fiery Confluence",
+        "score": 40,
+        "tier": "A",
+        "cmc": 4,
+        "typeLine": "Sorcery",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/7b61c9bc-16e8-417f-99e7-8bd83d4666c5/normal.webp",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2015,
+        "set": "C15",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_werewolves",
+        "titou:tribal_dragons",
+        "titou:tribal_wizards",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "premium_interaction",
+      "section": "universal",
+      "rationale": "Proposée en remplacement poste pour poste de Burn Down the House (+22.1 pts). Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+22.1 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+40 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2015)"
+      },
+      "releaseYear": 2015,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "replacesCards": [
+        {
+          "name": "Burn Down the House",
+          "frenchName": "Incendier la maison",
+          "score": 17.9,
+          "tier": "D",
+          "scoreDelta": 22.1,
+          "reason": "Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+22.1 pts)."
+        }
+      ],
+      "rankingScore": 96,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 40
+        },
+        {
+          "key": "direct_replacement",
+          "points": 30
+        },
+        {
+          "key": "archetype_match",
+          "points": 12
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "afaef788-34d1-460b-b884-9d7ae6ddeb18",
+        "name": "Toxic Deluge",
+        "score": 37,
+        "tier": "A",
+        "cmc": 3,
+        "typeLine": "Sorcery",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/dc988247-1072-4e47-a656-8c5b1391dfca/normal.webp",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2013,
+        "set": "LTC",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_angels",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "engine",
+      "section": "universal",
+      "rationale": "Proposée en remplacement poste pour poste de Consuming Vapors (+18.1 pts). Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+18.1 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+37 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Moteur de Synergie & Récurrence Continue",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2013)"
+      },
+      "releaseYear": 2013,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "replacesCards": [
+        {
+          "name": "Consuming Vapors",
+          "frenchName": "Vapeurs dévorantes",
+          "score": 18.9,
+          "tier": "D+",
+          "scoreDelta": 18.1,
+          "reason": "Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+18.1 pts)."
+        }
+      ],
+      "rankingScore": 93,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 37
+        },
+        {
+          "key": "direct_replacement",
+          "points": 30
+        },
+        {
+          "key": "archetype_match",
+          "points": 12
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
         "oracleId": "8f968470-ce00-43a3-95f5-2e3fe987be19",
         "name": "Fell",
         "score": 39.9,
@@ -3196,6 +6955,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Tragic Slip (+20.2 pts). Un mana de plus (2 vs 1), compensé par un gain d'impact net (+20.2 pts) qui justifie le décalage de curve.",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+39.9 pts).",
@@ -3264,6 +7024,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Inscription of Ruin (+12.6 pts). Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+12.6 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+31.5 pts).",
@@ -3337,6 +7098,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Brimstone Volley (+20.1 pts). Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+20.1 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+38 pts).",
@@ -3382,71 +7144,6 @@
     },
     {
       "card": {
-        "oracleId": "96c2d71e-0fc9-42aa-bc6b-6d0ae3f66f8b",
-        "name": "Hexing Squelcher",
-        "score": 26,
-        "tier": "A-",
-        "cmc": 2,
-        "typeLine": "Creature — Goblin Sorcerer",
-        "imageUrl": "https://cards.scryfall.io/normal/front/6/7/674960ce-ff33-4d5e-a24a-a4582b2e9809.jpg?1783904442",
-        "colors": [
-          "R"
-        ],
-        "releaseYear": 2026,
-        "set": "ECL",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_goblins"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Proposée en remplacement poste pour poste de Goblin Wardriver (+11 pts). Maintient la synergie Goblin tout en offrant une présence sur table et un impact considérablement supérieurs (+11 pts). Reste au service de Rakdos Gobelins Aggro & Burn.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Rakdos Gobelins Aggro & Burn (+26 pts).",
-        "affectedArchetypes": [
-          "Rakdos Gobelins Aggro & Burn"
-        ],
-        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [ECL]"
-      },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Goblin Wardriver",
-          "frenchName": "Goblin Wardriver",
-          "score": 15,
-          "tier": "F",
-          "scoreDelta": 11,
-          "reason": "Maintient la synergie Goblin tout en offrant une présence sur table et un impact considérablement supérieurs (+11 pts). Reste au service de Rakdos Gobelins Aggro & Burn."
-        }
-      ],
-      "rankingScore": 86,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 26
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
         "oracleId": "02090581-61aa-4348-ad57-451be8ee91c2",
         "name": "Ponder",
         "score": 29,
@@ -3469,6 +7166,7 @@
         "titou:tribal_glue"
       ],
       "role": "staple",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Consider (+13 pts). Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+13 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+29 pts).",
@@ -3543,6 +7241,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Devil's Play (+23.5 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+23.5 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+41.4 pts).",
@@ -3606,6 +7305,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Forbid (+23.1 pts). Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+23.1 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+41 pts).",
@@ -3669,6 +7369,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Valorous Stance (+15.3 pts). Coût de mana plus agressif (1 vs 2) permettant d'accélérer le tempo et d'optimiser la curve (+15.3 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+34 pts).",
@@ -3735,6 +7436,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Saw It Coming (+22.1 pts). Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+22.1 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+40 pts).",
@@ -3800,6 +7502,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Baleful Mastery (+26 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+26 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+40 pts).",
@@ -3864,6 +7567,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Sever the Bloodline (+15.5 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+15.5 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+33.8 pts).",
@@ -3933,6 +7637,7 @@
         "titou:tribal_glue"
       ],
       "role": "staple",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Play with Fire (+15.3 pts). Même coût de mana (1), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+15.3 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+33.4 pts).",
@@ -4003,6 +7708,7 @@
         "titou:tribal_glue"
       ],
       "role": "premium_interaction",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Bonfire of the Damned (+19.7 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+19.7 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+38 pts).",
@@ -4065,6 +7771,7 @@
         "titou:tribal_glue"
       ],
       "role": "staple",
+      "section": "universal",
       "rationale": "Proposée en remplacement poste pour poste de Fading Hope (+13.1 pts). Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+13.1 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+31.2 pts).",
@@ -4105,1364 +7812,6 @@
         {
           "key": "recent_release",
           "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "0db20037-35b3-4b1f-8dd6-3ee797c421ca",
-        "name": "Phantom Interference",
-        "score": 29.8,
-        "tier": "A-",
-        "cmc": 1,
-        "typeLine": "Instant",
-        "imageUrl": "https://cards.scryfall.io/normal/front/0/0/00bf4dd1-5468-4594-9c7b-0737610f19d4.jpg?1783911842",
-        "colors": [
-          "U"
-        ],
-        "releaseYear": 2024,
-        "set": "OTJ",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_dragons",
-        "titou:tribal_wizards",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Proposée en remplacement poste pour poste de Disdainful Stroke (+10.9 pts). Coût de mana plus agressif (1 vs 2) permettant d'accélérer le tempo et d'optimiser la curve (+10.9 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+29.8 pts).",
-        "affectedArchetypes": [
-          "Temur/5-Color Dragons Ramp & Bombes",
-          "Izzet Sorciers Spells & Tempo",
-          "5-Color Chromatic Legends & Domain"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [OTJ]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Disdainful Stroke",
-          "frenchName": "Botte dédaigneuse",
-          "score": 18.9,
-          "tier": "D+",
-          "scoreDelta": 10.9,
-          "reason": "Coût de mana plus agressif (1 vs 2) permettant d'accélérer le tempo et d'optimiser la curve (+10.9 pts)."
-        }
-      ],
-      "rankingScore": 77.8,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 29.8
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "3f6101a5-3038-45b0-8302-b2e4127b9510",
-        "name": "Rally the Monastery",
-        "score": 27.2,
-        "tier": "A-",
-        "cmc": 4,
-        "typeLine": "Instant",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/b56e0037-8143-4c13-83e1-0c3f44e685ea/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2025,
-        "set": "TDM",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_vampires",
-        "titou:tribal_angels",
-        "titou:tribal_humans",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Proposée en remplacement poste pour poste de Sunfall (+10.2 pts). Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+10.2 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+27.2 pts).",
-        "affectedArchetypes": [
-          "Mardu Vampires Aristocrates & Drain",
-          "Orzhov/Mono-W Anges & Clercs",
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2025) — Veille active [TDM]"
-      },
-      "releaseYear": 2025,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Sunfall",
-          "frenchName": "Fin du soleil",
-          "score": 17,
-          "tier": "F",
-          "scoreDelta": 10.2,
-          "reason": "Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+10.2 pts)."
-        }
-      ],
-      "rankingScore": 75.2,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 27.2
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
-        "name": "Tamiyo, Inquisitive Student",
-        "score": 45,
-        "tier": "A+",
-        "cmc": 1,
-        "typeLine": "Legendary Creature — Moonfolk Wizard",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/1b234fee-a2b6-4661-9f98-4da6fc26aebc/normal.webp",
-        "colors": [
-          "U"
-        ],
-        "releaseYear": 2024,
-        "set": "MH3",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_wizards"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Renforce directement les archétypes Izzet Sorciers Spells & Tempo grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+45 pts).",
-        "affectedArchetypes": [
-          "Izzet Sorciers Spells & Tempo"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "rankingScore": 75,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 45
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "3aa83ed2-f48b-4ce6-a614-2c54ddf50538",
-        "name": "The One Ring",
-        "score": 45,
-        "tier": "A+",
-        "cmc": 4,
-        "typeLine": "Legendary Artifact",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/126ea71a-9a64-4d1e-a8ca-1efce3b8346f/normal.webp",
-        "colors": [],
-        "releaseYear": 2023,
-        "set": "LTR",
-        "isRecent": false
-      },
-      "archetypes": [],
-      "role": "staple",
-      "rationale": "Proposée en remplacement poste pour poste de Lifecrafter's Bestiary (+27.1 pts). Un mana de plus (4 vs 3), compensé par un gain d'impact net (+27.1 pts) qui justifie le décalage de curve.",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+45 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Générateur de Card Advantage Actif",
-        "releaseContext": "Référence confirmée (2023)"
-      },
-      "releaseYear": 2023,
-      "isRecent": false,
-      "replacesCards": [
-        {
-          "name": "Lifecrafter's Bestiary",
-          "frenchName": "Bestiaire du façonneur de vie",
-          "score": 17.9,
-          "tier": "D-",
-          "scoreDelta": 27.1,
-          "reason": "Un mana de plus (4 vs 3), compensé par un gain d'impact net (+27.1 pts) qui justifie le décalage de curve."
-        }
-      ],
-      "rankingScore": 75,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 45
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "e8a9350a-07c1-47ed-8c4f-88e4b3b17545",
-        "name": "Hop to It",
-        "score": 26.5,
-        "tier": "A-",
-        "cmc": 3,
-        "typeLine": "Sorcery",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/ee7207f8-5daa-42af-aeea-7a489047110b/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2024,
-        "set": "BLB",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_vampires",
-        "titou:tribal_angels",
-        "titou:tribal_humans",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "staple",
-      "rationale": "Proposée en remplacement poste pour poste de Timely Reinforcements (+10.3 pts). Même coût de mana (3), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+10.3 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+26.5 pts).",
-        "affectedArchetypes": [
-          "Mardu Vampires Aristocrates & Drain",
-          "Orzhov/Mono-W Anges & Clercs",
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [BLB]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Timely Reinforcements",
-          "frenchName": "Renforts qui tombent à pic",
-          "score": 16.2,
-          "tier": "F",
-          "scoreDelta": 10.3,
-          "reason": "Même coût de mana (3), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+10.3 pts)."
-        }
-      ],
-      "rankingScore": 74.5,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 26.5
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "5ea675aa-88d6-4387-a14d-e606fa9c3aec",
-        "name": "Seasoned Dungeoneer",
-        "score": 44.5,
-        "tier": "A+",
-        "cmc": 4,
-        "typeLine": "Creature — Human Warrior",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/7fee3f76-20a8-4621-84fb-ddf79c955532/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2022,
-        "set": "CLB",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_angels",
-        "titou:tribal_humans"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Orzhov/Mono-W Anges & Clercs et Mono-W / Selesnya Humains Aggro grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+44.5 pts).",
-        "affectedArchetypes": [
-          "Orzhov/Mono-W Anges & Clercs",
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "Référence confirmée (2022)"
-      },
-      "releaseYear": 2022,
-      "isRecent": false,
-      "rankingScore": 72.5,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 44.5
-        },
-        {
-          "key": "archetype_match",
-          "points": 8
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "6df1c314-b97b-4bbc-8b7e-a07785347a49",
-        "name": "Occult Epiphany",
-        "score": 29.8,
-        "tier": "A-",
-        "cmc": 1,
-        "typeLine": "Instant",
-        "imageUrl": "https://cards.scryfall.io/normal/front/e/5/e5fcfaff-2fd0-46d8-b863-ad25558c9e95.jpg?1789599813",
-        "colors": [
-          "U"
-        ],
-        "releaseYear": 2021,
-        "set": "VOC",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_dragons",
-        "titou:tribal_wizards",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Proposée en remplacement poste pour poste de Blustersquall (+12.6 pts). Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+12.6 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+29.8 pts).",
-        "affectedArchetypes": [
-          "Temur/5-Color Dragons Ramp & Bombes",
-          "Izzet Sorciers Spells & Tempo",
-          "5-Color Chromatic Legends & Domain"
-        ],
-        "strategicRole": "Générateur de Card Advantage Actif",
-        "releaseContext": "Référence confirmée (2021)"
-      },
-      "releaseYear": 2021,
-      "isRecent": false,
-      "replacesCards": [
-        {
-          "name": "Blustersquall",
-          "frenchName": "Blustersquall",
-          "score": 17.2,
-          "tier": "D-",
-          "scoreDelta": 12.6,
-          "reason": "Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+12.6 pts)."
-        }
-      ],
-      "rankingScore": 71.8,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 29.8
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "229d6627-1292-4ae1-8849-b0f956fa6540",
-        "name": "Grim Monolith",
-        "score": 40.5,
-        "tier": "A",
-        "cmc": 2,
-        "typeLine": "Artifact",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/9ddc9fe1-17c8-4e1d-aeb8-c4214e881280/normal.webp",
-        "colors": [],
-        "releaseYear": 1999,
-        "set": "ULG",
-        "isRecent": false
-      },
-      "archetypes": [],
-      "role": "staple",
-      "rationale": "Proposée en remplacement poste pour poste de The Celestus (+22.6 pts). Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+22.6 pts). Reste au service de Gruul Loups & Garous Midrange & 5-Color Chromatic Legends & Domain.",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+40.5 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Accélération & Fixation de Mana",
-        "releaseContext": "Référence confirmée (1999)"
-      },
-      "releaseYear": 1999,
-      "isRecent": false,
-      "replacesCards": [
-        {
-          "name": "The Celestus",
-          "frenchName": "Le Celestus",
-          "score": 17.9,
-          "tier": "D-",
-          "scoreDelta": 22.6,
-          "reason": "Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+22.6 pts). Reste au service de Gruul Loups & Garous Midrange & 5-Color Chromatic Legends & Domain."
-        }
-      ],
-      "rankingScore": 70.5,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 40.5
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "51f091a7-9b0b-4362-8e9c-c174752f369b",
-        "name": "White Plume Adventurer",
-        "score": 46.2,
-        "tier": "A+",
-        "cmc": 3,
-        "typeLine": "Creature — Orc Cleric",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/b256ddc8-8b12-434c-a610-1a872e948f2f/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2022,
-        "set": "CLB",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_angels"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Orzhov/Mono-W Anges & Clercs grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+46.2 pts).",
-        "affectedArchetypes": [
-          "Orzhov/Mono-W Anges & Clercs"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "Référence confirmée (2022)"
-      },
-      "releaseYear": 2022,
-      "isRecent": false,
-      "rankingScore": 70.2,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 46.2
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "c0d8fef4-65f4-4769-982d-b397d2b7e977",
-        "name": "Animate Dead",
-        "score": 44,
-        "tier": "A+",
-        "cmc": 2,
-        "typeLine": "Enchantment — Aura",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/fcd068bf-2b7d-4290-a86a-12355382ced5/normal.webp",
-        "colors": [
-          "B"
-        ],
-        "releaseYear": 1993,
-        "set": "FBB",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_goblins",
-        "titou:tribal_vampires",
-        "titou:tribal_elves",
-        "titou:tribal_angels",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "staple",
-      "rationale": "Renforce directement les archétypes Rakdos Gobelins Aggro & Burn et Mardu Vampires Aristocrates & Drain grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+44 pts).",
-        "affectedArchetypes": [
-          "Rakdos Gobelins Aggro & Burn",
-          "Mardu Vampires Aristocrates & Drain",
-          "Golgari Elfes Ramp & Swarm"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
-        "releaseContext": "Référence confirmée (1993)"
-      },
-      "releaseYear": 1993,
-      "isRecent": false,
-      "benchmarkCubes": [
-        "Tribal Synergy Cube"
-      ],
-      "rankingScore": 70,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 44
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "peer_benchmark",
-          "points": 14
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "542831c6-6279-4977-9b29-0fb9c0ebf04d",
-        "name": "Mischievous Mystic",
-        "score": 39.1,
-        "tier": "A",
-        "cmc": 2,
-        "typeLine": "Creature — Human Wizard",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/20d89cec-528b-4b2a-87db-e11ce0000622/normal.webp",
-        "colors": [
-          "U"
-        ],
-        "releaseYear": 2024,
-        "set": "FDN",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_wizards"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Izzet Sorciers Spells & Tempo grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+39.1 pts).",
-        "affectedArchetypes": [
-          "Izzet Sorciers Spells & Tempo"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [FDN]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "rankingScore": 69.1,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 39.1
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "726d9d2c-736a-4852-9938-a0f50d8fd89f",
-        "name": "Marionette Apprentice",
-        "score": 32.7,
-        "tier": "A",
-        "cmc": 2,
-        "typeLine": "Creature — Human Artificer",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/d16f8670-f038-400a-83e7-a53a7f8c47ac/normal.webp",
-        "colors": [
-          "B"
-        ],
-        "releaseYear": 2024,
-        "set": "MH3",
-        "isRecent": true
-      },
-      "archetypes": [],
-      "role": "staple",
-      "rationale": "Proposée en remplacement poste pour poste de Mai, Scornful Striker (+23.7 pts). Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+23.7 pts).",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser la méta du cube (+32.7 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Mai, Scornful Striker",
-          "frenchName": "Mai, frappeuse dédaigneuse",
-          "score": 9,
-          "tier": "F",
-          "scoreDelta": 23.7,
-          "reason": "Maintient la synergie Human tout en offrant une présence sur table et un impact considérablement supérieurs (+23.7 pts)."
-        }
-      ],
-      "rankingScore": 68.7,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 32.7
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "180eda7c-fca2-403b-85cd-8ffebaf9f408",
-        "name": "Palace Jailer",
-        "score": 44,
-        "tier": "A+",
-        "cmc": 4,
-        "typeLine": "Creature — Human Soldier",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/78cef262-c753-4658-b3ec-fec8db47f944/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2016,
-        "set": "CN2",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_humans"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Renforce directement les archétypes Mono-W / Selesnya Humains Aggro grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+44 pts).",
-        "affectedArchetypes": [
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "Référence confirmée (2016)"
-      },
-      "releaseYear": 2016,
-      "isRecent": false,
-      "rankingScore": 68,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 44
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "8c4d7cbc-9cfc-4f0a-8844-e458ab806056",
-        "name": "Elite Spellbinder",
-        "score": 38,
-        "tier": "A",
-        "cmc": 3,
-        "typeLine": "Creature — Human Cleric",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/25608957-fe71-4ed7-9c55-fb7f2fcf103e/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2021,
-        "set": "STX",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_angels",
-        "titou:tribal_humans"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Renforce directement les archétypes Orzhov/Mono-W Anges & Clercs et Mono-W / Selesnya Humains Aggro grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+38 pts).",
-        "affectedArchetypes": [
-          "Orzhov/Mono-W Anges & Clercs",
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "Référence confirmée (2021)"
-      },
-      "releaseYear": 2021,
-      "isRecent": false,
-      "rankingScore": 66,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 38
-        },
-        {
-          "key": "archetype_match",
-          "points": 8
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "4ec85850-f274-4c0c-9a03-0488267caa14",
-        "name": "Giver of Runes",
-        "score": 41,
-        "tier": "A",
-        "cmc": 1,
-        "typeLine": "Creature — Kor Cleric",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/4e117771-5a8b-4812-b487-32ba34b7f724/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2019,
-        "set": "MH1",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_angels"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Orzhov/Mono-W Anges & Clercs grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+41 pts).",
-        "affectedArchetypes": [
-          "Orzhov/Mono-W Anges & Clercs"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "Référence confirmée (2019)"
-      },
-      "releaseYear": 2019,
-      "isRecent": false,
-      "rankingScore": 65,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 41
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "34994475-b914-44f6-8ca1-c2747b6d5956",
-        "name": "Mole Man, Moloid Master",
-        "score": 35,
-        "tier": "A",
-        "cmc": 3,
-        "typeLine": "Legendary Creature — Human Villain",
-        "imageUrl": "https://cards.scryfall.io/normal/front/1/b/1b406cc5-75c9-430a-83a2-de0f2a8aeae6.jpg?1783902919",
-        "colors": [
-          "G"
-        ],
-        "releaseYear": 2026,
-        "set": "MSH",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_humans"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Mono-W / Selesnya Humains Aggro grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+35 pts).",
-        "affectedArchetypes": [
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Enabler Majeur de Synergies",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [MSH]"
-      },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "rankingScore": 65,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 35
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "5def9f38-0a0b-4e8d-9f9d-29dcb46520b4",
-        "name": "Esper Sentinel",
-        "score": 40,
-        "tier": "A",
-        "cmc": 1,
-        "typeLine": "Artifact Creature — Human Soldier",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/676758ee-dac8-4c97-8a62-fff25bcbb6df/normal.webp",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2021,
-        "set": "MH2",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_humans"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Mono-W / Selesnya Humains Aggro grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+40 pts).",
-        "affectedArchetypes": [
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Générateur de Card Advantage Actif",
-        "releaseContext": "Référence confirmée (2021)"
-      },
-      "releaseYear": 2021,
-      "isRecent": false,
-      "rankingScore": 64,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 40
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "91f410c5-4313-462f-8d21-da63988d919f",
-        "name": "Sutina, Speaker of the Tajuru",
-        "score": 33.3,
-        "tier": "A",
-        "cmc": 3,
-        "typeLine": "Legendary Creature — Elf Scout",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/1b794170-4ffd-4628-ba5a-b9293bb364dc/normal.webp",
-        "colors": [
-          "G"
-        ],
-        "releaseYear": 2024,
-        "set": "J25",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_elves"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Golgari Elfes Ramp & Swarm grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm (+33.3 pts).",
-        "affectedArchetypes": [
-          "Golgari Elfes Ramp & Swarm"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [J25]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "rankingScore": 63.3,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 33.3
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "370c37f7-2484-40e8-8fd9-c10cf6f5d5f2",
-        "name": "Manifold Key",
-        "score": 33.1,
-        "tier": "A",
-        "cmc": 1,
-        "typeLine": "Artifact",
-        "imageUrl": "https://cards.scryfall.io/normal/front/0/f/0f5a15cd-a359-48c9-9280-ce139f1fb061.jpg?1783922673",
-        "colors": [],
-        "releaseYear": 2019,
-        "set": "TSR",
-        "isRecent": false
-      },
-      "archetypes": [],
-      "role": "staple",
-      "rationale": "Proposée en remplacement poste pour poste de Witch's Oven (+15.2 pts). Même coût de mana (1), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+15.2 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+33.1 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Payoff Clé d'Archétype",
-        "releaseContext": "Référence confirmée (2019)"
-      },
-      "releaseYear": 2019,
-      "isRecent": false,
-      "replacesCards": [
-        {
-          "name": "Witch's Oven",
-          "frenchName": "Four de l'envoûteuse",
-          "score": 17.9,
-          "tier": "D-",
-          "scoreDelta": 15.2,
-          "reason": "Même coût de mana (1), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+15.2 pts)."
-        }
-      ],
-      "rankingScore": 63.1,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 33.1
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "c867a778-97ef-4872-b890-b088b96a1281",
-        "name": "Jennifer Walters",
-        "score": 33,
-        "tier": "A",
-        "cmc": 2,
-        "typeLine": "Legendary Creature — Human Advisor Hero // Legendary Creature — Gamma Hero",
-        "imageUrl": "https://cards.scryfall.io/normal/front/6/1/61237530-ad49-469c-a952-67c92315708e.jpg?1783902978",
-        "colors": [
-          "W"
-        ],
-        "releaseYear": 2026,
-        "set": "MSH",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_humans"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Renforce directement les archétypes Mono-W / Selesnya Humains Aggro grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Mono-W / Selesnya Humains Aggro (+33 pts).",
-        "affectedArchetypes": [
-          "Mono-W / Selesnya Humains Aggro"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [MSH]"
-      },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "rankingScore": 63,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 33
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "0452be2a-e97a-4269-a9e3-b616265ecb2e",
-        "name": "Vivi Ornitier",
-        "score": 33,
-        "tier": "A",
-        "cmc": 3,
-        "typeLine": "Legendary Creature — Wizard",
-        "imageUrl": "https://cards.scryfall.io/normal/front/e/c/ecc1027a-8c07-44a0-bdde-fa2844cff694.jpg?1783906561",
-        "colors": [
-          "R",
-          "U"
-        ],
-        "releaseYear": 2025,
-        "set": "FIN",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_wizards"
-      ],
-      "role": "archetype_payoff",
-      "rationale": "Renforce directement les archétypes Izzet Sorciers Spells & Tempo grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Izzet Sorciers Spells & Tempo (+33 pts).",
-        "affectedArchetypes": [
-          "Izzet Sorciers Spells & Tempo"
-        ],
-        "strategicRole": "Accélération & Fixation de Mana",
-        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIN]"
-      },
-      "releaseYear": 2025,
-      "isRecent": true,
-      "rankingScore": 63,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 33
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "ec74ae5d-1284-443c-9842-18954f8cf5a8",
-        "name": "Disruptive Stormbrood",
-        "score": 32.8,
-        "tier": "A",
-        "cmc": 5,
-        "typeLine": "Creature — Dragon",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/bd78e8ae-e927-40e7-9580-966c5e81f53c/normal.webp",
-        "colors": [
-          "G"
-        ],
-        "releaseYear": 2025,
-        "set": "TDM",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_dragons"
-      ],
-      "role": "premium_interaction",
-      "rationale": "Renforce directement les archétypes Temur/5-Color Dragons Ramp & Bombes grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Temur/5-Color Dragons Ramp & Bombes (+32.8 pts).",
-        "affectedArchetypes": [
-          "Temur/5-Color Dragons Ramp & Bombes"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2025) — Veille active [TDM]"
-      },
-      "releaseYear": 2025,
-      "isRecent": true,
-      "rankingScore": 62.8,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 32.8
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "c04197ad-d2f3-499f-b863-bed0c869519c",
-        "name": "The Echoverse Fulcrum",
-        "score": 26,
-        "tier": "A-",
-        "cmc": 2,
-        "typeLine": "Legendary Artifact",
-        "imageUrl": "https://cards.scryfall.io/normal/front/d/7/d71d250f-c0e0-44b2-877c-76f3bcab4f34.jpg?1789385887",
-        "colors": [],
-        "releaseYear": 2026,
-        "set": "FRA",
-        "isRecent": true
-      },
-      "archetypes": [],
-      "role": "premium_interaction",
-      "rationale": "Proposée en remplacement poste pour poste de Crucible of Worlds (+20 pts). Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+20 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+26 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [FRA]"
-      },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Crucible of Worlds",
-          "frenchName": "Creuset des mondes",
-          "score": 6,
-          "tier": "F",
-          "scoreDelta": 20,
-          "reason": "Coût de mana plus agressif (2 vs 3) permettant d'accélérer le tempo et d'optimiser la curve (+20 pts)."
-        }
-      ],
-      "rankingScore": 62,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 26
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "e5152e8d-9f55-493d-a0fc-753cc72ee299",
-        "name": "Emeritus of Abundance",
-        "score": 32,
-        "tier": "A",
-        "cmc": 3,
-        "typeLine": "Creature — Elf Druid // Sorcery",
-        "imageUrl": "https://cards.scryfall.io/normal/front/a/c/ac095763-6f4e-4d4e-9c99-414646368f8d.jpg?1783903660",
-        "colors": [
-          "G"
-        ],
-        "releaseYear": 2026,
-        "set": "SOS",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_elves"
-      ],
-      "role": "engine",
-      "rationale": "Renforce directement les archétypes Golgari Elfes Ramp & Swarm grâce à une excellente cohérence de tempo et d'impact.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Golgari Elfes Ramp & Swarm (+32 pts).",
-        "affectedArchetypes": [
-          "Golgari Elfes Ramp & Swarm"
-        ],
-        "strategicRole": "Moteur de Synergie & Récurrence Continue",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [SOS]"
-      },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "rankingScore": 62,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 32
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "a82d855c-50c8-43f2-99ba-a84fe84539c5",
-        "name": "The Ten Rings",
-        "score": 25.6,
-        "tier": "A-",
-        "cmc": 8,
-        "typeLine": "Legendary Artifact",
-        "imageUrl": "https://cards.scryfall.io/normal/front/2/3/2332bc91-b0f2-4911-844d-d1cc915cd6c8.jpg?1783902890",
-        "colors": [],
-        "releaseYear": 2026,
-        "set": "MSH",
-        "isRecent": true
-      },
-      "archetypes": [],
-      "role": "engine",
-      "rationale": "Proposée en remplacement poste pour poste de Portal to Phyrexia (+15.6 pts). Coût de mana plus agressif (8 vs 9) permettant d'accélérer le tempo et d'optimiser la curve (+15.6 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+25.6 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Moteur de Synergie & Récurrence Continue",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [MSH]"
-      },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Portal to Phyrexia",
-          "frenchName": "Portail de Phyrexia",
-          "score": 10,
-          "tier": "F",
-          "scoreDelta": 15.6,
-          "reason": "Coût de mana plus agressif (8 vs 9) permettant d'accélérer le tempo et d'optimiser la curve (+15.6 pts)."
-        }
-      ],
-      "rankingScore": 61.6,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 25.6
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "recent_release",
-          "points": 6
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "1cea9b82-d2e9-4758-8ec8-729fcf4bb7d7",
-        "name": "Grand Coliseum",
-        "score": 27.8,
-        "tier": "A-",
-        "cmc": 0,
-        "typeLine": "Land",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/c2dc8061-a855-4a81-9eb7-350b355a9b3f/normal.webp",
-        "colors": [],
-        "releaseYear": 2002,
-        "set": "ONS",
-        "isRecent": false
-      },
-      "archetypes": [],
-      "role": "staple",
-      "rationale": "Proposée en remplacement poste pour poste de Fabled Passage (+10.8 pts). Même coût de mana (0), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+10.8 pts). Reste au service de 5-Color Chromatic Legends & Domain.",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant la méta du cube (+27.8 pts).",
-        "affectedArchetypes": [],
-        "strategicRole": "Accélération & Fixation de Mana",
-        "releaseContext": "Référence confirmée (2002)"
-      },
-      "releaseYear": 2002,
-      "isRecent": false,
-      "replacesCards": [
-        {
-          "name": "Fabled Passage",
-          "frenchName": "Passage merveilleux",
-          "score": 17,
-          "tier": "D-",
-          "scoreDelta": 10.8,
-          "reason": "Même coût de mana (0), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+10.8 pts). Reste au service de 5-Color Chromatic Legends & Domain."
-        }
-      ],
-      "rankingScore": 57.8,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 27.8
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
         }
       ]
     }
