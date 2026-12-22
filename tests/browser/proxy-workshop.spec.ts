@@ -19,9 +19,9 @@ test("two guild members share swaps, print one copy, reject stale writes and und
       sitePassword: password,
       workshopDirectory: directory,
       isTestEnv: true,
-      proxyTranslationKey: "test",
+      proxyTranslation: { openrouterKey: "test", model: "test" },
       proxyScansFetch: (url) => {
-        if (typeof url === "string" && url.includes("generativelanguage.googleapis.com")) {
+        if (typeof url === "string" && url.startsWith("https://openrouter.ai/")) {
           const french = {
             name: "Lotus noir",
             typeLine: "Artefact",
@@ -30,7 +30,7 @@ test("two guild members share swaps, print one copy, reject stale writes and und
           };
           return Promise.resolve(
             Response.json({
-              candidates: [{ content: { parts: [{ text: JSON.stringify(french) }] } }],
+              choices: [{ message: { content: JSON.stringify(french) } }],
             }),
           );
         }

@@ -298,7 +298,7 @@ test("atelier 40 cartes modifiable et export MTGA au clavier sur mobile", async 
     source: "fallback",
     provider: "DraftMaster local",
     model: null,
-    promptVersion: "final-deck-coach@1",
+    promptVersion: "final-deck-coach@2",
     engineVersion: "deck-evaluation@4",
   };
   let workspace: Record<string, unknown> | undefined;

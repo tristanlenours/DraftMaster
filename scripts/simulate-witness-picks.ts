@@ -188,7 +188,6 @@ export async function runWitnessPickSimulation(options: {
         const gemRes = await router.generateJson<{ pick: string; reason?: string }>(
           "You are an expert MTG drafter. Respond strictly with JSON.",
           geminiPrompt,
-          { preferBaseTier: true },
         );
         geminiLatency = Math.round(performance.now() - tGeminiStart);
         if (gemRes.success && gemRes.content?.pick) {

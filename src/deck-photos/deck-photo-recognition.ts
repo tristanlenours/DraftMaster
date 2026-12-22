@@ -2,6 +2,7 @@ import * as https from "node:https";
 import { StringDecoder } from "node:string_decoder";
 import { type CatalogDeckCard, MasterCardsIndex } from "../cards/master-cards-index.ts";
 import { BASIC_LAND_IDENTITIES } from "../cards/import-printed-names.ts";
+import { readAiProvider } from "../config/ai-provider.ts";
 import { callOpenRouterVision } from "./openrouter-vision.ts";
 
 /** Error codes match the tournament API so the recognize-deck route answers unchanged. */
@@ -89,16 +90,12 @@ export class GeminiDeckPhotoRecognizer implements DeckPhotoRecognizer {
     this.projectRoot = options?.projectRoot ?? process.cwd();
     this.cardsIndex = options?.cardsIndex ?? MasterCardsIndex.getInstance(this.projectRoot);
     this.configuredModel = options?.model ?? process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
-    this.openrouterKey = (
-      options?.openrouterKey ??
-      nonEmpty(process.env.OPENROUTER_API_KEY) ??
-      nonEmpty(process.env.OPENROUTER_PREMIUM_API_KEY) ??
-      ""
-    ).trim();
+    const primary = readAiProvider();
+    this.openrouterKey = (options?.openrouterKey ?? primary.openrouterKey).trim();
     this.openrouterModel =
       nonEmpty(options?.openrouterModel) ??
       nonEmpty(process.env.DECK_PHOTO_OPENROUTER_MODEL) ??
-      "deepseek/deepseek-v4.1-flash-1214";
+      primary.model;
 
     if (options?.geminiKeys !== undefined) {
       this.geminiKeys = [...options.geminiKeys];

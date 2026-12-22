@@ -1,4 +1,5 @@
-import { buildFinalDeckCoachPrompt } from "./final-deck-prompt.ts";
+import { completeToForty, isModalLand } from "./final-deck-completion.ts";
+import { buildFinalDeckCoachPrompt, shortCardIds } from "./final-deck-prompt.ts";
 import {
   DEFAULT_BASIC_LANDS,
   evaluateDeck,
@@ -9,7 +10,7 @@ import {
   type MtGColor,
 } from "../domain/coaching/index.ts";
 
-export const FINAL_DECK_COACH_PROMPT_VERSION = "final-deck-coach@1" as const;
+export const FINAL_DECK_COACH_PROMPT_VERSION = "final-deck-coach@2" as const;
 
 export interface FinalDeckBasicLands {
   readonly Plains: number;
@@ -70,7 +71,6 @@ export interface FinalDeckCoachDependencies {
         userPrompt: string,
         options: Readonly<{
           profile: typeof FINAL_DECK_COACH_PROMPT_VERSION;
-          preferBaseTier: true;
           maxTokens: number;
         }>,
       ) => Promise<FinalDeckJsonResult>)
@@ -96,14 +96,6 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 
 function isColor(value: unknown): value is MtGColor {
   return value === "W" || value === "U" || value === "B" || value === "R" || value === "G";
-}
-
-function isModalLand(card: CardEvaluationInput): boolean {
-  return (
-    !card.isLand &&
-    (/\/\/\s*(?:basic\s+)?land\b/i.test(card.typeLine ?? "") ||
-      /\b(?:as|when) (?:this|that) land enters\b/i.test(card.oracleText ?? ""))
-  );
 }
 
 function getSideboard(
@@ -148,7 +140,10 @@ function parseBasicLands(value: unknown): FinalDeckBasicLands | undefined {
     : undefined;
 }
 
-function parseReasons(value: unknown): readonly FinalDeckCardReason[] | undefined {
+function parseReasons(
+  value: unknown,
+  toInstanceId: (id: string) => string,
+): readonly FinalDeckCardReason[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const reasons: FinalDeckCardReason[] = [];
   for (const item of value) {
@@ -161,7 +156,10 @@ function parseReasons(value: unknown): readonly FinalDeckCardReason[] | undefine
     ) {
       return undefined;
     }
-    reasons.push({ cardInstanceIds: item.cardInstanceIds, reason: item.reason.trim() });
+    reasons.push({
+      cardInstanceIds: item.cardInstanceIds.map(toInstanceId),
+      reason: item.reason.trim(),
+    });
   }
   return reasons;
 }
@@ -171,13 +169,15 @@ function parseExternalProposal(
   pool: readonly CardEvaluationInput[],
 ): ExternalFinalDeckProposal | undefined {
   if (!isRecord(value)) return undefined;
-  const ids = value.maindeckCardInstanceIds;
+  const instanceIds = new Map([...shortCardIds(pool)].map(([id, short]) => [short, id]));
+  const toInstanceId = (id: string) => instanceIds.get(id) ?? id;
+  const proposedIds = value.maindeckCardInstanceIds;
   const basicLands = parseBasicLands(value.basicLands);
-  const includedReasons = parseReasons(value.includedReasons);
-  const excludedReasons = parseReasons(value.excludedReasons);
+  const includedReasons = parseReasons(value.includedReasons, toInstanceId);
+  const excludedReasons = parseReasons(value.excludedReasons, toInstanceId);
   if (
-    !Array.isArray(ids) ||
-    !ids.every((id) => typeof id === "string") ||
+    !Array.isArray(proposedIds) ||
+    !proposedIds.every((id) => typeof id === "string") ||
     !basicLands ||
     typeof value.strategy !== "string" ||
     value.strategy.trim() === "" ||
@@ -195,6 +195,7 @@ function parseExternalProposal(
     return undefined;
   }
 
+  const ids = proposedIds.map(toInstanceId);
   const available = new Map<string, number>();
   for (const card of pool) available.set(card.id, (available.get(card.id) ?? 0) + 1);
   for (const id of ids) {
@@ -202,8 +203,18 @@ function parseExternalProposal(
     if (count <= 0) return undefined;
     available.set(id, count - 1);
   }
-  const selected = new Set(ids);
-  const sideboard = new Set(getSideboard(pool, ids));
+  const completed = completeToForty(
+    {
+      cardIds: ids,
+      basicLands,
+      primaryColors: value.primaryColors,
+      excludedIds: new Set(excludedReasons.flatMap((item) => item.cardInstanceIds)),
+    },
+    pool,
+  );
+  if (!completed) return undefined;
+  const selected = new Set(completed.cardIds);
+  const sideboard = new Set(getSideboard(pool, completed.cardIds));
   if (
     includedReasons.some(({ cardInstanceIds }) =>
       cardInstanceIds.some((id) => !selected.has(id)),
@@ -212,20 +223,42 @@ function parseExternalProposal(
   ) {
     return undefined;
   }
-  const basicsCount = BASIC_NAMES.reduce((sum, name) => sum + basicLands[name], 0);
-  if (ids.length + basicsCount !== 40) return undefined;
+  const landCount = countLands(completed.cardIds, completed.basicLands, pool);
+  const statedCount = /(\d+)\s+terrains/iu.exec(value.landCountRationale)?.[1];
+  // Never show an explanation that contradicts the list next to it.
+  const landCountRationale = completed.adjusted
+    ? `Liste du Coach completee localement a 40 cartes, avec ${String(landCount)} terrains.`
+    : statedCount !== undefined && Number(statedCount) !== landCount
+      ? `Le Coach retient ${String(landCount)} terrains pour cette courbe.`
+      : value.landCountRationale.trim();
 
   return {
-    maindeckCardInstanceIds: ids,
-    basicLands,
+    maindeckCardInstanceIds: completed.cardIds,
+    basicLands: completed.basicLands,
     strategy: value.strategy.trim(),
     primaryColors: value.primaryColors,
     splashColors: value.splashColors,
     includedReasons,
     excludedReasons,
     manaRationale: value.manaRationale.trim(),
-    landCountRationale: value.landCountRationale.trim(),
+    landCountRationale,
   };
+}
+
+/** Basic lands, drafted lands and modal lands of a list. */
+function countLands(
+  ids: readonly string[],
+  basicLands: FinalDeckBasicLands,
+  pool: readonly CardEvaluationInput[],
+): number {
+  const byId = new Map(pool.map((card) => [card.id, card]));
+  return (
+    BASIC_NAMES.reduce((sum, name) => sum + basicLands[name], 0) +
+    ids.filter((id) => {
+      const card = byId.get(id);
+      return card !== undefined && ((card.isLand ?? false) || isModalLand(card));
+    }).length
+  );
 }
 
 function countBasicLands(ids: readonly string[]): FinalDeckBasicLands {
@@ -251,12 +284,7 @@ function finalizeRecommendation(
   const poolById = new Map(request.pool.map((card) => [card.id, card]));
   const deck = buildEvaluationDeck(poolById, proposal.maindeckCardInstanceIds, proposal.basicLands);
   const evaluation = evaluateDeck(deck, request.evaluationOptions);
-  const landCount =
-    BASIC_NAMES.reduce((sum, name) => sum + proposal.basicLands[name], 0) +
-    proposal.maindeckCardInstanceIds.filter((id) => {
-      const card = poolById.get(id);
-      return (card?.isLand ?? false) || (card ? isModalLand(card) : false);
-    }).length;
+  const landCount = countLands(proposal.maindeckCardInstanceIds, proposal.basicLands, request.pool);
   return {
     ...proposal,
     sideboardCardInstanceIds: getSideboard(request.pool, proposal.maindeckCardInstanceIds),
@@ -333,7 +361,6 @@ class DefaultFinalDeckCoach implements FinalDeckCoach {
     try {
       generated = await this.dependencies.generateJson(prompt.system, prompt.user, {
         profile: FINAL_DECK_COACH_PROMPT_VERSION,
-        preferBaseTier: true,
         maxTokens: 2400,
       });
     } catch {

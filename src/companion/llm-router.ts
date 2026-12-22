@@ -1,5 +1,11 @@
 import https from "node:https";
 import { StringDecoder } from "node:string_decoder";
+import {
+  aiModelLabel,
+  DEFAULT_AI_MODEL,
+  fastAnswerOptions,
+  readAiProvider,
+} from "../config/ai-provider.ts";
 
 const httpsKeepAliveAgent = new https.Agent({
   keepAlive: true,
@@ -17,7 +23,7 @@ export interface LlmResponse<T> {
   error?: string;
 }
 
-export type LlmJsonProfile = "default" | "final-deck-coach@1" | "draft-pick@1";
+export type LlmJsonProfile = "default" | "final-deck-coach@2" | "draft-pick@1";
 
 export interface JevQuestionChoice {
   type: "choice";
@@ -76,10 +82,15 @@ export interface JevDecisionResponse {
   provider: string;
 }
 
-const DEFAULT_OPENROUTER_MODEL = "openrouter/auto";
-const DRAFT_FALLBACK_MODEL = "deepseek/deepseek-v4.1-flash-1214";
+const OPENROUTER_COOLDOWN_MS = 60_000;
 const DEFAULT_GEMINI_MODEL = "gemini-4-helium";
 const DEFAULT_JEV_MODEL = "~typesafe/jev-latest";
+
+interface Attempt<T> {
+  readonly provider: string;
+  readonly model: string;
+  readonly run: () => Promise<T | null>;
+}
 
 function supportsThinkingBudget(model: string): boolean {
   return !/flash-lite/i.test(model);
@@ -90,7 +101,8 @@ export class LlmRouter {
   private geminiKeyCooldowns: Map<string, number> = new Map();
   private draftOutageDelayMs = 10_000;
   private geminiModel = DEFAULT_GEMINI_MODEL;
-  private openrouterModel = DEFAULT_OPENROUTER_MODEL;
+  private openrouterModel = DEFAULT_AI_MODEL;
+  private openrouterCooldownUntil = 0;
   private jevModel = DEFAULT_JEV_MODEL;
   private openrouterKey = "";
   private jevKey = "";
@@ -101,7 +113,6 @@ export class LlmRouter {
 
   private loadEnv() {
     this.geminiModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
-    this.openrouterModel = process.env.OPENROUTER_MODEL?.trim() || DEFAULT_OPENROUTER_MODEL;
     this.jevModel = process.env.JEV_MODEL?.trim() || DEFAULT_JEV_MODEL;
 
     const rawGeminiKeys: string[] = [];
@@ -118,8 +129,9 @@ export class LlmRouter {
       }
     }
 
-    this.openrouterKey =
-      process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_PREMIUM_API_KEY || "";
+    const primary = readAiProvider();
+    this.openrouterKey = primary.openrouterKey;
+    this.openrouterModel = primary.model;
     this.jevKey = process.env.JEV_API_KEY || "";
 
     if (!this.jevKey && this.openrouterKey) {
@@ -183,199 +195,120 @@ export class LlmRouter {
     return this.geminiKeys.filter((k) => (this.geminiKeyCooldowns.get(k) ?? 0) <= now);
   }
 
+  /** Name of the provider asked first, for display before an answer arrives. */
+  public getPrimaryProvider(): string {
+    return this.canUseOpenRouter() ? this.openrouterName() : "Gemini Flash";
+  }
+
+  private openrouterName(): string {
+    return `${aiModelLabel(this.openrouterModel)} (OpenRouter)`;
+  }
+
+  /** A failing OpenRouter is set aside for a while, unless nothing can replace it. */
+  private canUseOpenRouter(): boolean {
+    return Boolean(
+      this.openrouterKey &&
+      (this.openrouterCooldownUntil <= Date.now() || !this.hasAvailableGeminiKey()),
+    );
+  }
+
+  private noteOpenRouterFailure(status: number | undefined): void {
+    console.warn("[LlmRouter] OpenRouter HTTP error:", status);
+    // Credit, key, rate or outage problems will not fix themselves on the next call.
+    if (status !== undefined && ([401, 402, 403, 429].includes(status) || status >= 500)) {
+      this.openrouterCooldownUntil = Date.now() + OPENROUTER_COOLDOWN_MS;
+    }
+  }
+
+  /** OpenRouter first, Gemini as the backup. */
+  private async firstAnswer<T>(attempts: readonly Attempt<T>[]): Promise<LlmResponse<T>> {
+    for (const { provider, model, run } of attempts) {
+      try {
+        const content = await run();
+        if (content) return { success: true, content, provider, model };
+      } catch (err: any) {
+        console.warn(`[LlmRouter] ${provider} failed:`, err.message);
+      }
+    }
+    return { success: false, content: null, provider: "None", error: "All LLM providers failed" };
+  }
+
+  private attempts<T>(
+    askOpenRouter: () => Promise<T | null>,
+    askGemini: () => Promise<T | null>,
+    geminiName = "Gemini Flash",
+  ): Attempt<T>[] {
+    const list: Attempt<T>[] = [];
+    if (this.canUseOpenRouter()) {
+      list.push({
+        provider: this.openrouterName(),
+        model: this.openrouterModel,
+        run: askOpenRouter,
+      });
+    }
+    if (this.hasAvailableGeminiKey()) {
+      list.push({ provider: geminiName, model: this.geminiModel, run: askGemini });
+    }
+    return list;
+  }
+
   public async generateJson<T>(
     systemPrompt: string,
     userPrompt: string,
-    options?: {
-      preferBaseTier?: boolean;
-      maxTokens?: number;
-      profile?: LlmJsonProfile;
-      timeoutMs?: number;
-    },
+    options?: { maxTokens?: number; profile?: LlmJsonProfile; timeoutMs?: number },
   ): Promise<LlmResponse<T>> {
-    const isFinalDeckCoach = options?.profile === "final-deck-coach@1";
-    const maxTokens = options?.maxTokens ?? (isFinalDeckCoach ? 2400 : 1024);
+    const isFinalDeckCoach = options?.profile === "final-deck-coach@2";
     const draftPick = options?.profile === "draft-pick@1";
-    const preferGemini = draftPick || options?.preferBaseTier !== false;
-    const jsonTimeoutMs = options?.timeoutMs ?? (isFinalDeckCoach ? 8000 : 5000);
-    const deadline = Date.now() + jsonTimeoutMs;
-    // Reserve time for a second provider within the coach's overall deadline.
+    const maxTokens = options?.maxTokens ?? (isFinalDeckCoach ? 2400 : 1024);
+    const timeoutMs = options?.timeoutMs ?? (isFinalDeckCoach ? 8000 : 5000);
+    const deadline = Date.now() + timeoutMs;
+    // A live pick has one overall deadline: reserve time for the backup.
     const primaryMs =
-      draftPick && this.openrouterKey
-        ? Math.min(5000, Math.ceil(jsonTimeoutMs * 0.6))
-        : jsonTimeoutMs;
+      draftPick && this.hasAvailableGeminiKey()
+        ? Math.min(5000, Math.ceil(timeoutMs * 0.6))
+        : timeoutMs;
 
-    // Prioritize Gemini (starting with the primary key) by default, with OpenRouter as fallback.
-    if (preferGemini && this.hasAvailableGeminiKey()) {
-      try {
-        const gemRes = await this.callGeminiJson<T>(
-          systemPrompt,
-          userPrompt,
-          maxTokens,
-          primaryMs,
-          draftPick && Boolean(this.openrouterKey),
-        );
-        if (gemRes) {
-          return {
-            success: true,
-            content: gemRes,
-            provider:
-              draftPick && this.geminiModel === DEFAULT_GEMINI_MODEL
-                ? "Gemini Helium"
-                : "Gemini Flash",
-            model: this.geminiModel,
-          };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] Gemini JSON failed, falling back to OpenRouter:", err.message);
-      }
-    }
-
-    // Fallback (or explicit primary when preferBaseTier === false): OpenRouter
-    const remainingMs = draftPick ? deadline - Date.now() : jsonTimeoutMs;
-    if (this.openrouterKey && remainingMs > 0) {
-      try {
-        const deepRes = await this.callOpenRouterJson<T>(
-          systemPrompt,
-          userPrompt,
-          maxTokens,
-          remainingMs,
-          draftPick,
-        );
-        if (deepRes) {
-          return {
-            success: true,
-            content: deepRes,
-            provider: draftPick ? "DeepSeek V4.1 Flash (OpenRouter)" : "OpenRouter (Auto)",
-            model: draftPick ? DRAFT_FALLBACK_MODEL : this.openrouterModel,
-          };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] OpenRouter JSON failed, falling back to Gemini:", err.message);
-      }
-    }
-
-    // Fallback to Gemini Flash only if not already tried above
-    if (!preferGemini && this.hasAvailableGeminiKey()) {
-      try {
-        const gemRes = await this.callGeminiJson<T>(
-          systemPrompt,
-          userPrompt,
-          maxTokens,
-          jsonTimeoutMs,
-        );
-        if (gemRes) {
-          return {
-            success: true,
-            content: gemRes,
-            provider: "Gemini Flash",
-            model: this.geminiModel,
-          };
-        }
-      } catch (err: any) {
-        console.error("[LlmRouter] Gemini JSON failed:", err.message);
-      }
-    }
-
-    return { success: false, content: null, provider: "None", error: "All LLM providers failed" };
+    return this.firstAnswer(
+      this.attempts<T>(
+        () => this.callOpenRouterJson<T>(systemPrompt, userPrompt, maxTokens, primaryMs),
+        () =>
+          this.callGeminiJson<T>(
+            systemPrompt,
+            userPrompt,
+            maxTokens,
+            timeoutMs,
+            draftPick ? deadline : undefined,
+          ),
+        draftPick && this.geminiModel === DEFAULT_GEMINI_MODEL ? "Gemini Helium" : "Gemini Flash",
+      ),
+    );
   }
 
   public async generateText(
     systemPrompt: string,
     userPrompt: string,
-    options?: { preferBaseTier?: boolean; maxTokens?: number },
+    options?: { maxTokens?: number },
   ): Promise<LlmResponse<string>> {
-    const maxTokens = options?.maxTokens ?? (options?.preferBaseTier ? 3000 : 6000);
-    const preferGemini = options?.preferBaseTier !== false;
-
-    // Prioritize Gemini (starting with the primary key) by default, with OpenRouter as fallback.
-    if (preferGemini && this.hasAvailableGeminiKey()) {
-      try {
-        const gemRes = await this.callGeminiText(systemPrompt, userPrompt);
-        if (gemRes) {
-          return { success: true, content: gemRes, provider: "Gemini Flash" };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] Gemini text failed, falling back to OpenRouter:", err.message);
-      }
-    }
-
-    // Fallback (or explicit primary when preferBaseTier === false): OpenRouter
-    if (this.openrouterKey) {
-      try {
-        const deepRes = await this.callOpenRouterText(systemPrompt, userPrompt, maxTokens);
-        if (deepRes) {
-          return { success: true, content: deepRes, provider: "DeepSeek V4.1 Flash (OpenRouter)" };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] OpenRouter text failed, falling back to Gemini:", err.message);
-      }
-    }
-
-    // Fallback to Gemini Flash only if not already tried above
-    if (!preferGemini && this.hasAvailableGeminiKey()) {
-      try {
-        const gemRes = await this.callGeminiText(systemPrompt, userPrompt);
-        if (gemRes) {
-          return { success: true, content: gemRes, provider: "Gemini Flash" };
-        }
-      } catch (err: any) {
-        console.error("[LlmRouter] Gemini text failed:", err.message);
-      }
-    }
-
-    return { success: false, content: null, provider: "None", error: "All LLM providers failed" };
+    return this.firstAnswer(
+      this.attempts(
+        () => this.callOpenRouterText(systemPrompt, userPrompt, options?.maxTokens),
+        () => this.callGeminiText(systemPrompt, userPrompt),
+      ),
+    );
   }
 
   public async streamChat(
     messages: { role: "system" | "user" | "assistant"; content: string }[],
     onToken: (token: string) => void,
-    options?: { preferBaseTier?: boolean; maxTokens?: number },
-  ): Promise<{
-    success: boolean;
-    fullText: string;
-    provider: "DeepSeek V4.1 Flash (OpenRouter)" | "Gemini Flash" | "None";
-  }> {
-    const maxTokens = options?.maxTokens ?? (options?.preferBaseTier ? 3000 : 6000);
-    const preferGemini = options?.preferBaseTier !== false;
-
-    // 1. Prioritize Gemini Flash SSE (primary key first) by default
-    if (preferGemini && this.hasAvailableGeminiKey()) {
-      try {
-        const full = await this.streamGemini(messages, onToken);
-        if (full && full.length > 0) {
-          return { success: true, fullText: full, provider: "Gemini Flash" };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] Gemini stream failed, falling back to OpenRouter:", err.message);
-      }
-    }
-
-    // 2. Fallback (or explicit primary when preferBaseTier === false): OpenRouter SSE
-    if (this.openrouterKey) {
-      try {
-        const full = await this.streamOpenRouter(messages, onToken, maxTokens);
-        if (full && full.length > 0) {
-          return { success: true, fullText: full, provider: "DeepSeek V4.1 Flash (OpenRouter)" };
-        }
-      } catch (err: any) {
-        console.warn("[LlmRouter] OpenRouter stream failed:", err.message);
-      }
-    }
-
-    // 3. Fallback Gemini SSE only if not already tried above
-    if (!preferGemini && this.hasAvailableGeminiKey()) {
-      try {
-        const full = await this.streamGemini(messages, onToken);
-        if (full && full.length > 0) {
-          return { success: true, fullText: full, provider: "Gemini Flash" };
-        }
-      } catch (err: any) {
-        console.error("[LlmRouter] Gemini stream fallback failed:", err.message);
-      }
-    }
-
-    return { success: false, fullText: "", provider: "None" };
+    options?: { maxTokens?: number },
+  ): Promise<{ success: boolean; fullText: string; provider: string }> {
+    const { success, content, provider } = await this.firstAnswer(
+      this.attempts(
+        () => this.streamOpenRouter(messages, onToken, options?.maxTokens),
+        () => this.streamGemini(messages, onToken),
+      ),
+    );
+    return { success, fullText: content ?? "", provider };
   }
 
   private async callGeminiJson<T>(
@@ -383,11 +316,14 @@ export class LlmRouter {
     userPrompt: string,
     maxTokens = 2400,
     timeoutMs = 5000,
-    singleAttempt = false,
+    deadline?: number,
   ): Promise<T | null> {
+    const livePick = deadline !== undefined;
     const keys = this.getAvailableGeminiKeys();
-    const perKeyTimeout = keys.length > 1 ? Math.min(timeoutMs, 5000) : timeoutMs;
-    for (const key of singleAttempt ? keys.slice(0, 1) : keys) {
+    for (const key of keys) {
+      const allowedMs = livePick ? deadline - Date.now() : timeoutMs;
+      if (allowedMs <= 0) break;
+      const perKeyTimeout = keys.length > 1 ? Math.min(allowedMs, 5000) : allowedMs;
       const outcome = await this.executeGeminiJsonRequest(
         key,
         systemPrompt,
@@ -396,7 +332,7 @@ export class LlmRouter {
         perKeyTimeout,
       );
       if (outcome.status === "success") {
-        if (singleAttempt) this.draftOutageDelayMs = 10_000;
+        if (livePick) this.draftOutageDelayMs = 10_000;
         return outcome.data as T;
       }
       if (outcome.status === "quota_exceeded") {
@@ -409,10 +345,10 @@ export class LlmRouter {
       if (outcome.status === "service_unavailable") {
         // A transient model outage is shared by all keys. Only probe on a later pick.
         const delay = Math.max(
-          singleAttempt ? this.draftOutageDelayMs : 120_000,
+          livePick ? this.draftOutageDelayMs : 120_000,
           outcome.retryAfterMs ?? 0,
         );
-        if (singleAttempt) this.draftOutageDelayMs = Math.min(120_000, this.draftOutageDelayMs * 2);
+        if (livePick) this.draftOutageDelayMs = Math.min(120_000, this.draftOutageDelayMs * 2);
         const cooldownUntil = Date.now() + delay;
         for (const k of this.geminiKeys) {
           this.geminiKeyCooldowns.set(
@@ -732,12 +668,11 @@ export class LlmRouter {
     userPrompt: string,
     maxTokens = 2000,
     timeoutMs = 10000,
-    draftPick = false,
   ): Promise<T | null> {
     return new Promise((resolve) => {
       const payload = JSON.stringify({
-        model: draftPick ? DRAFT_FALLBACK_MODEL : this.openrouterModel,
-        ...(draftPick ? { reasoning: { enabled: false } } : {}),
+        model: this.openrouterModel,
+        ...fastAnswerOptions(this.openrouterModel),
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: systemPrompt },
@@ -783,11 +718,7 @@ export class LlmRouter {
                 resolve(null);
               }
             } else {
-              console.warn(
-                "[LlmRouter] OpenRouter HTTP error:",
-                res.statusCode,
-                body.slice(0, 300),
-              );
+              this.noteOpenRouterFailure(res.statusCode);
               resolve(null);
             }
           });
@@ -818,6 +749,7 @@ export class LlmRouter {
     return new Promise((resolve) => {
       const payload = JSON.stringify({
         model: this.openrouterModel,
+        ...fastAnswerOptions(this.openrouterModel),
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -852,6 +784,7 @@ export class LlmRouter {
                 resolve(null);
               }
             } else {
+              this.noteOpenRouterFailure(res.statusCode);
               resolve(null);
             }
           });
@@ -878,6 +811,7 @@ export class LlmRouter {
     return new Promise((resolve, reject) => {
       const payload = JSON.stringify({
         model: this.openrouterModel,
+        ...fastAnswerOptions(this.openrouterModel),
         stream: true,
         messages,
         temperature: 0.3,
@@ -899,6 +833,7 @@ export class LlmRouter {
         },
         (res) => {
           if (res.statusCode !== 200) {
+            this.noteOpenRouterFailure(res.statusCode);
             reject(new Error(`OpenRouter stream HTTP ${res.statusCode}`));
             return;
           }

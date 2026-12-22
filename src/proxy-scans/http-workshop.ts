@@ -129,11 +129,11 @@ export function createWorkshopRoute(
   }
 
   async function translatePrint(id: string, printId: string, response: ServerResponse) {
-    const key = dependencies.translationKey;
-    if (!key) {
+    const providers = dependencies.translation;
+    if (!providers) {
       sendJson(response, 503, {
         ok: false,
-        error: "Traduction Gemini désactivée sur le serveur.",
+        error: "Traduction par IA désactivée sur le serveur.",
       });
       return;
     }
@@ -152,7 +152,7 @@ export function createWorkshopRoute(
         typeLine: card.typeLine ?? "",
         oracleText: card.oracleText ?? "",
       };
-      const french = await translateCard(source, key, fetchImpl);
+      const french = await translateCard(source, providers, fetchImpl);
       sendJson(response, 200, { ok: true, french, source });
     } finally {
       translationBusy = false;

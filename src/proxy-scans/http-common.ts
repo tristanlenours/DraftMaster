@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { createWorkshopStore } from "../cube-workshop/store.ts";
+import type { TranslationProviders } from "./translate.ts";
 import type { ProxyCardFallbackInput } from "./types.ts";
 
 export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
@@ -12,7 +13,7 @@ export const SCRYFALL_HEADERS = {
 export interface ProxyScansHttpDependencies {
   readonly workshop?: ReturnType<typeof createWorkshopStore>;
   readonly allowChanges?: boolean;
-  readonly translationKey?: string | undefined;
+  readonly translation?: TranslationProviders | undefined;
   readonly upscaleKey?: string | undefined;
   readonly catalogPath: string;
   readonly imageCacheDir: string;

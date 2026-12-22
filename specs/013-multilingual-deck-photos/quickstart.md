@@ -6,7 +6,7 @@ Run npx playwright test tests/browser/deck-lab.spec.ts for fixture upload, real 
 
 Run npm run check and affected HTTP/reference/replay suites. Explicit source refresh: node scripts/import-printed-card-names.mjs --cube nico_candyshop.
 
-Photo routing: OPENROUTER_API_KEY takes priority, with OPENROUTER_PREMIUM_API_KEY as its alternative. The default photo model is deepseek/deepseek-v4.1-flash-1214; override it with DECK_PHOTO_OPENROUTER_MODEL. The generic coaching OPENROUTER_MODEL does not change photo selection. GEMINI_MODEL and GEMINI_API_KEY* remain the fallback. Load environment files only at entry points; restart the server to pick up source/environment changes.
+Photo routing: OPENROUTER_PREMIUM_API_KEY takes priority, with OPENROUTER_API_KEY as its alternative. Photos use the site-wide AI_MODEL (deepseek/deepseek-v4.1-flash-1214 by default); DECK_PHOTO_OPENROUTER_MODEL overrides it for photos only. OPENROUTER_MODEL is no longer read. GEMINI_MODEL and GEMINI_API_KEY* remain the fallback. Load environment files only at entry points; restart the server to pick up source/environment changes.
 
 PowerShell live audit of both retained photos (sends images to the configured provider and records sanitized results; full recognition can still fail):
 

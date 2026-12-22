@@ -562,7 +562,7 @@ Tu analyses en direct la partie du joueur et réponds de façon concise, tactiqu
           { role: "user" as const, content: userPrompt },
         ];
 
-        broadcastEvent("chat_stream_start", { provider: "Gemini Flash" });
+        broadcastEvent("chat_stream_start", { provider: llm.getPrimaryProvider() });
 
         const { success, fullText, provider } = await llm.streamChat(messages, (token) => {
           broadcastEvent("chat_stream_chunk", { chunk: token });

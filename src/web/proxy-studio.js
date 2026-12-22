@@ -2208,7 +2208,7 @@ function bindProxyStudioEvents() {
     if (
       !card ||
       !window.confirm(
-        "Envoyer le nom, le type et les règles Oracle à Gemini pour proposer une traduction française ? L’appel API peut être facturé.",
+        "Envoyer le nom, le type et les règles Oracle à l’IA (DeepSeek, ou Gemini en secours) pour proposer une traduction française ? L’appel API peut être facturé.",
       )
     )
       return;
@@ -2236,7 +2236,7 @@ function bindProxyStudioEvents() {
       [fields[0].value, fields[1].value, fields[2].value] = [name, typeLine, rulesText];
       document.getElementById("proxy-original-text").open = true;
       status.textContent =
-        "Proposition Gemini non officielle. Relisez le texte, puis enregistrez pour l’appliquer.";
+        "Proposition de l’IA, non officielle. Relisez le texte, puis enregistrez pour l’appliquer.";
     } catch (error) {
       if (proxyState.pickerCard === card) status.textContent = error.message;
     } finally {
