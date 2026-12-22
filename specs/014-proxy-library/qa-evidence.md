@@ -23,3 +23,44 @@ Avant correction, les symboles de mana du scan réel étaient agrandis sans reco
 Après correction, les deux cartouches sont conservés pixel pour pixel sur le scan réel. Le PNG 1490 × 2080 contient les aplats des deux SVG. En cas de symbole manquant, le coût entier est conservé. La recomposition vise les coûts simples et les cadres M15 alignés. Les mises en page spéciales conservent le coût imprimé.
 
 92 tests Vitest Proxy et 10 scénarios Playwright Proxy réussis, avec les deux scans réels locaux. TypeScript, ESLint ciblé et contrôle des espaces réussis. Vérification visuelle de l’aperçu et du coût à taille native. Pas de tirage papier.
+
+## Routage HTTP des proxies — 20 décembre 2026
+
+Archify 3.4 a mesuré la copie de travail, y compris les routes de l’atelier
+déjà présentes localement. La complexité cyclomatique de
+`createProxyScansHttpHandler` passe de 270 à 8 et sa taille de 1 068 à 34
+lignes. Le maximum dans les modules `http-*.ts` est de 22 pour
+`handlePrints` et `parseChange`. Le seuil d’avertissement est de 25.
+
+Le routeur distingue 14 chemins exacts et 3 préfixes. Les caches du catalogue,
+des impressions et de MPC, ainsi que les verrous de traduction et
+d’agrandissement, sont créés par instance du gestionnaire.
+
+### Vérifications reproductibles
+
+```powershell
+node "$HOME/.codex/skills/archify/bin/archify.mjs" code-analysis check src/proxy-scans --language ts --fail-on error --out "$env:TEMP/archify-proxy"
+npm run test -- tests/integration/proxy-scans-http.test.ts tests/unit/proxy-scans tests/unit/cube-workshop tests/unit/web/proxy --maxWorkers=4
+```
+
+- Les 109 tests ciblés initiaux passent avant extraction. Les cinq nouveaux
+  cas de chemins inconnus passent avant et après. Les 114 tests ciblés
+  passent après extraction.
+- Les 22 tests HTTP passent également après ajout des assertions sur les
+  rejets de variantes et de texte français invalides. Ces trois rejets
+  conservent le catalogue à l’octet près.
+- Une comparaison locale ponctuelle entre l’ancien et le nouveau gestionnaire
+  a donné les mêmes résultats sur 328 cas, avec et sans autorisation
+  d’écriture. Elle compare la prise en charge, le statut, les en-têtes, le
+  corps hors horodatages et les appels simulés au réseau et à la sauvegarde.
+- Sous Edge, 65 scénarios Playwright ont réussi au premier passage avec deux
+  workers. Deux scénarios optionnels ont été ignorés (galerie Scryfall en
+  direct et scan MPS réel).
+- TypeScript, les contrôles de données, les rapports de référence et les
+  contrôles ESLint et Prettier ciblés passent. Le dernier passage global
+  Vitest avec couverture a donné 1 058 réussites, 3 tests ignorés et un
+  échec dans `draft-interactions.test.ts`. Les 7 tests de ce fichier ont
+  ensuite réussi seuls. Le coaching évoluait pendant la vérification.
+  ESLint et Prettier ont signalé les fichiers `draft-interactions` lors de
+  leur dernier passage global. Le contrôle global reste donc non validé
+  sur une version unique du dépôt.
