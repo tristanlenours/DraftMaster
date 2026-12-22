@@ -16,6 +16,8 @@ const MPC_ID_FR = "1IS77TWnANnx6tViJ9BGb93gKa6ZjEwRz";
 const MPC_BROKEN_ID = "1brokenImageIdentifier0000000000";
 const LIGHTNING_BOLT_ORACLE_ID = "4457ed35-7c10-48c8-9776-456485fdf070";
 
+const EDITION_ID = "bbbbbbbb-1111-4222-8333-444444444444";
+
 describe("Proxy Scans HTTP API integration", () => {
   let tempDir: string;
   let server: Server;
@@ -29,6 +31,7 @@ describe("Proxy Scans HTTP API integration", () => {
       headers: { "Content-Type": "application/json", cookie },
     });
   }
+  let editionFetchCount = 0;
   let imageFetchCount = 0;
   let symbolFetchCount = 0;
   let mpcApiFetchCount = 0;
@@ -43,6 +46,25 @@ describe("Proxy Scans HTTP API integration", () => {
         typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
       if (url === "https://api.scryfall.com/cards/collection") {
         const token = "aaaaaaaa-1111-2222-3333-444444444444";
+        if (typeof init?.body === "string" && init.body.includes(EDITION_ID)) {
+          editionFetchCount += 1;
+          const png = `https://cards.scryfall.io/png/front/b/b/${EDITION_ID}.png`;
+          return Promise.resolve(
+            Response.json({
+              data: [
+                {
+                  id: EDITION_ID,
+                  name: "Lightning Bolt",
+                  lang: "en",
+                  set: "clu",
+                  frame: "2015",
+                  full_art: false,
+                  image_uris: { png, large: png },
+                },
+              ],
+            }),
+          );
+        }
         return Promise.resolve(
           Response.json({
             data:
@@ -623,5 +645,24 @@ describe("Proxy Scans HTTP API integration", () => {
 
     const edited = await post({ french: { ...officialFrench, rulesText: "Texte retouché." } });
     expect(edited.french.source).toBe("custom");
+  });
+
+  it("describes exact editions once, and refuses malformed lists", async () => {
+    const ask = (body: unknown) =>
+      fetch(baseUrl + "/api/proxy-scans/editions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    const expected = {
+      ok: true,
+      editions: [{ scryfallId: EDITION_ID, frame: "2015", fullArt: false }],
+    };
+    expect(await (await ask({ ids: [EDITION_ID] })).json()).toMatchObject(expected);
+    expect(await (await ask({ ids: [EDITION_ID] })).json()).toMatchObject(expected);
+    expect(editionFetchCount).toBe(1);
+    for (const ids of [[], ["../x"], Array(76).fill(EDITION_ID), "x"]) {
+      expect((await ask({ ids })).status).toBe(400);
+    }
   });
 });

@@ -19,13 +19,16 @@ export function takePrintList() {
   pending = null;
   return text;
 }
-export function printDraft(cards, lands = {}) {
+/** Cards of the physical list keep their exact edition; the others are matched by name. */
+export function printDraft(cards, lands = {}, cube) {
   const basicLands = Object.fromEntries(
     Object.entries(lands).filter(([name]) => !cards.some((c) => c.name === name)),
   );
-  if (cards.length && cards.every(c=>c.workshopPrint)) {
-    queuePrintCard({copies:cards.map(c=>({...c,scryfallId:c.workshopPrint}))});
-    if(Object.values(basicLands).some(n=>n>0)) pending=formatMtgaDeckText({cards:[],basicLands});
-    window.dispatchEvent(new CustomEvent("draftmaster-print"));
-  } else printList(formatMtgaDeckText({ cards, basicLands }));
+  const exact = cards.filter((c) => c.workshopPrint);
+  const named = cards.filter((c) => !c.workshopPrint);
+  if (!exact.length) return printList(formatMtgaDeckText({ cards: named, basicLands }), cube);
+  queuePrintCard({ copies: exact.map((c) => ({ ...c, scryfallId: c.workshopPrint })) });
+  if (named.length || Object.values(basicLands).some((n) => n > 0))
+    pending = formatMtgaDeckText({ cards: named, basicLands });
+  window.dispatchEvent(new CustomEvent("draftmaster-print", { detail: cube }));
 }

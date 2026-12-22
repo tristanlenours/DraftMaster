@@ -2966,6 +2966,7 @@
               </div>
               <span class="multi-lock-label" id="multi-cube-lock">Synchronisation…</span>
             </div>
+            <p class="multi-waiting" id="multi-cube-list" hidden></p>
             <ol class="multi-seats" id="multi-participants" aria-label="Les huit sièges"></ol>
             <p class="multi-waiting" id="multi-waiting-message" aria-live="polite">
               Chargement du Salon…
@@ -3115,6 +3116,9 @@
                 type="button"
               >
                 Télécharger pour tournoi
+              </button>
+              <button class="multi-primary-btn" id="multi-create-tournament" type="button">
+                Créer le tournoi
               </button>
             </div>
           </section>
@@ -3291,6 +3295,15 @@
                     id="tournament-current-status"
                     >Préparation</span
                   >
+                  <button
+                    class="tournament-secondary-button"
+                    id="tournament-print-decks"
+                    type="button"
+                    title="Envoyer tous les decks à l'impression, sans les terrains de base"
+                    hidden
+                  >
+                    Imprimer les decks
+                  </button>
                   <button
                     class="tournament-cancel-button"
                     id="tournament-cancel-btn"
@@ -4362,6 +4375,13 @@
                 id="tournament-deck-mtga-download"
               >
                 Télécharger .txt
+              </button>
+              <button
+                type="button"
+                class="tournament-secondary-button"
+                id="tournament-deck-print"
+              >
+                Imprimer ce deck
               </button>
             </div>
             <p

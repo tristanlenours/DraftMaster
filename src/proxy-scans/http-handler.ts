@@ -9,7 +9,12 @@ import {
   listFonts,
   serveFont,
 } from "./http-assets.ts";
-import { handleTokens, handleLookup, createPrintsRoute } from "./http-scryfall.ts";
+import {
+  createEditionsRoute,
+  createPrintsRoute,
+  handleLookup,
+  handleTokens,
+} from "./http-scryfall.ts";
 import { createCatalogRoutes } from "./http-catalog.ts";
 import { createMpcSearchRoute, handleMpcImage } from "./http-mpc.ts";
 
@@ -32,6 +37,7 @@ export function createProxyScansHttpHandler(dependencies: Readonly<ProxyScansHtt
     ["lookup", handleLookup],
     ["catalog", catalog],
     ["prints", createPrintsRoute()],
+    ["editions", createEditionsRoute()],
     ["image", handleImage],
     ["fonts", listFonts],
     ["mpc/search", createMpcSearchRoute(fetchImpl)],

@@ -10,7 +10,7 @@ import { initSupabaseRealtime } from "./leaderboard.js";
 import { deactivateMultiplayerDraftView, initMultiplayerDraftView } from "./multiplayer-draft.js";
 import { loadAndRenderLeaderboard, openDeckReviewModal } from "./records-view.js";
 import { SoloDraftController, openDeckShowcaseModal } from "./solo-draft.js";
-import { initTournamentManagementView } from "./tournaments.js";
+import { initTournamentManagementView, queueTournament } from "./tournaments.js";
 import {refreshWorkshop, workshop} from "./cube-workshop.js";
 import { queuePrintCard } from "./proxy-transfer.js";
 import { initProxyStudioView, openProxyPickerForCard } from "./proxy-studio.js";
@@ -439,6 +439,10 @@ function initRouter() {
   window.addEventListener("draftmaster-print-card", (event) => {
     queuePrintCard(event.detail);
     navigateTo("proxies");
+  });
+  window.addEventListener("draftmaster-tournament", ({ detail }) => {
+    queueTournament(detail.tournamentId, detail.message);
+    navigateTo("tournaments");
   });
   window.addEventListener("draftmaster-print", (event) =>
     navigateTo("proxies", Object.hasOwn(CUBE_CONFIGS, event.detail) ? event.detail : null),

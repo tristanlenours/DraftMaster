@@ -81,6 +81,10 @@ _Avoid_: Objective card role, tier, power role
 An immutable, versioned copy of a cube list. Every Session de draft is tied to exactly one snapshot so its card pool remains reproducible.
 _Avoid_: Live cube, current cube list
 
+**Liste physique**:
+The versioned list of exact printings the guild actually owns for a cube, edited in Cartes. A Draft multijoueur plays it when it is complete enough, through a Snapshot de cube frozen when the draft starts.
+_Avoid_: Shared cube, workshop list
+
 **Session de draft**:
 One identified execution of a draft using a fixed Snapshot de cube, seed, rules version, and participant configuration.
 _Avoid_: Game, run

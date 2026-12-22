@@ -4,6 +4,7 @@ import {
   createDeckPhotoRecognizer,
   type DeckPhotoRecognizer,
 } from "../deck-photos/deck-photo-recognition.ts";
+import { createTournamentFromDraft, type FinishedDraft } from "./from-draft.ts";
 import { previewTournamentMtgaDeck } from "./mtga-deck-import.ts";
 import { observeTournamentResult } from "./observability.ts";
 import type { TournamentObservability } from "./observability.ts";
@@ -20,6 +21,38 @@ export interface TournamentHttpHandlerDependencies {
   readonly nowMs?: () => number;
   readonly deckRecognizer?: DeckPhotoRecognizer;
   readonly loadCubeSnapshot?: (cubeKey: string) => Promise<readonly string[]>;
+  /** The finished draft of the player holding this resume token. */
+  readonly loadFinishedDraft?: (resumeToken: string) => Promise<FinishedDraftResult>;
+}
+
+type FinishedDraftResult =
+  | { readonly ok: true; readonly value: Readonly<FinishedDraft> }
+  | {
+      readonly ok: false;
+      readonly error: {
+        readonly code: string;
+        readonly message: string;
+        readonly details: Readonly<Record<string, unknown>>;
+      };
+    };
+
+/** The draft module has its own error codes; keep its message under a tournament code. */
+function toTournamentResult(result: FinishedDraftResult): TournamentResult<FinishedDraft> {
+  if (result.ok) return result;
+  const { code, message, details } = result.error;
+  return {
+    ok: false,
+    error: {
+      code:
+        code === "STORE_UNAVAILABLE"
+          ? "STORE_UNAVAILABLE"
+          : code === "DECK_NOT_READY"
+            ? "INVALID_STATE"
+            : "INVALID_INPUT",
+      message,
+      details,
+    },
+  };
 }
 
 export type TournamentHttpHandler = (
@@ -284,6 +317,21 @@ export function createTournamentHttpHandler(
       return true;
     }
 
+    if (url.pathname === "/api/tournaments/from-draft" && request.method === "POST") {
+      const token = /^Bearer (.+)$/u.exec(getHeader(request, "authorization") ?? "")?.[1]?.trim();
+      if (!token || !dependencies.loadFinishedDraft) {
+        sendInvalidInput(response, "L'Accès de reprise du draft est obligatoire.");
+        return true;
+      }
+      const draft = toTournamentResult(await dependencies.loadFinishedDraft(token));
+      const result = draft.ok
+        ? await createTournamentFromDraft(dependencies.coordinator, draft.value)
+        : draft;
+      observe("create-from-draft", result);
+      sendResult(response, result, (created) => ({ ...created }), 201);
+      return true;
+    }
+
     const setupMatch = /^\/api\/tournaments\/([^/]+)\/setup$/u.exec(url.pathname);
     if (setupMatch && request.method === "PUT") {
       const requestId = getHeader(request, "idempotency-key")?.trim();
@@ -292,7 +340,8 @@ export function createTournamentHttpHandler(
         return true;
       }
       try {
-        const body = await readJsonBody(request);
+        // Eight complete decks weigh more than the default limit.
+        const body = await readJsonBody(request, 512 * 1024);
         if (
           !isRecord(body) ||
           !Number.isInteger(body.expectedRevision) ||

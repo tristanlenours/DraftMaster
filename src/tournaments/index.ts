@@ -1,4 +1,6 @@
 export { createTournamentCoordinator } from "./coordinator.ts";
+export { createTournamentFromDraft } from "./from-draft.ts";
+export type { FinishedDraft, FinishedDraftPlayer, TournamentFromDraft } from "./from-draft.ts";
 export { observeTournamentResult } from "./observability.ts";
 export { isRoundRobinFormat } from "./types.ts";
 

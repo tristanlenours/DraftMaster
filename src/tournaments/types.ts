@@ -263,6 +263,8 @@ export interface ReplaceTournamentSetupCommand extends TournamentMutationCommand
   readonly type: "replace-setup";
   readonly name: string;
   readonly cubeKey: string;
+  /** The exact list the decks were drafted from, when it is known. */
+  readonly playedCube?: Readonly<TournamentCubeSnapshot>;
   readonly format: TournamentFormat;
   readonly plannedRoundCount: number;
   readonly participants: readonly Readonly<SetupParticipantInput>[];
