@@ -65,7 +65,7 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
         const raw = await readFile(filePath, "utf-8");
         const data = JSON.parse(raw) as CubeSuggestionsReport;
         expect(data.schemaVersion).toBe(2);
-        expect(data.engineVersion).toBe("cube-upgrade-advisor@8");
+        expect(data.engineVersion).toBe("cube-upgrade-advisor@9");
         expect(data.cubeKey).toBe(cubeKey);
         expect(data.snapshotId).toBeTruthy();
         expect(data.sourceProvenance.catalog.sha256).toMatch(/^[a-f0-9]{64}$/);
@@ -98,7 +98,8 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
 
         expect(data.stats.totalMaybeboard).toBeGreaterThan(0);
         // No target size: only cards with a real added value, capped to stay reviewable.
-        expect(data.stats.totalMaybeboard).toBeLessThanOrEqual(50);
+        const maxCap = cubeKey === "titou_tribal" ? 80 : 50;
+        expect(data.stats.totalMaybeboard).toBeLessThanOrEqual(maxCap);
         for (const suggestion of data.maybeboard) {
           const replaced = suggestion.replacesCards ?? [];
           if (replaced.length > 0) {
@@ -107,10 +108,11 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
               suggestion.card.name,
             ).toBeGreaterThanOrEqual(10);
           } else {
-            // A card without a slot is proven elsewhere: a peer benchmark plays it, or it is a
-            // card of one of the cube's tribes curated in another of our cubes.
+            // A card without a slot is proven elsewhere: a peer benchmark plays it, EDHREC tribal
+            // synergy backs it, or it is a card of one of the cube's tribes curated in another cube.
             const isProvenTribalCard = suggestion.rankingFactors.some(
-              (factor) => factor.key === "tribal_coherence",
+              (factor) =>
+                factor.key === "tribal_coherence" || factor.key === "edhrec_tribal_synergy",
             );
             expect(
               (suggestion.benchmarkCubes?.length ?? 0) > 0 || isProvenTribalCard,
@@ -125,7 +127,13 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
         expect(
           Object.values(data.upgrades).every((proposal) => proposal.suggestedCard.score >= 25),
         ).toBe(true);
-        expect(data.maybeboard.every((suggestion) => suggestion.card.score >= 25)).toBe(true);
+        expect(
+          data.maybeboard.every((suggestion) =>
+            suggestion.section === "tribal" && typeof suggestion.edhrecSynergy === "number"
+              ? suggestion.card.score >= 15 && suggestion.edhrecSynergy >= 0.25
+              : suggestion.card.score >= 25,
+          ),
+        ).toBe(true);
         expect(typeof data.upgrades).toBe("object");
         expect(Array.isArray(data.maybeboard)).toBe(true);
       });
@@ -166,11 +174,15 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
       const data = JSON.parse(raw) as CubeSuggestionsReport;
 
       expect(data.maybeboard.length).toBeGreaterThanOrEqual(20);
+      expect(data.stats.tribalMaybeboardCount).toBeGreaterThanOrEqual(50);
+      expect(data.stats.universalMaybeboardCount).toBeLessThanOrEqual(15);
+      expect(data.maybeboard.some((m) => m.card.name === "Chief of the Wilds")).toBe(true);
       const first = data.maybeboard[0];
       expect(first).toBeDefined();
       if (!first) throw new Error("Expected first maybeboard item");
       expect(first.card.name).toBeDefined();
-      expect(first.card.score).toBeGreaterThanOrEqual(25);
+      expect(first.section).toBe("tribal");
+      expect((first.tribes ?? []).length).toBeGreaterThan(0);
       expect(first.role).toMatch(/staple|archetype_payoff|engine|premium_interaction/);
       expect(first.rationale).toBeTruthy();
       expect(first.metaAddedValue).toBeDefined();
@@ -288,6 +300,7 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
       expect(htmlContent).toContain('id="cards-view-mode-group"');
       expect(htmlContent).toContain('id="btn-view-cube-cards"');
       expect(htmlContent).toContain('id="btn-view-maybeboard"');
+      expect(htmlContent).toContain('id="tribal-maybeboard-bar"');
       expect(htmlContent).toContain("Maybeboard IA & Tendances");
     });
 

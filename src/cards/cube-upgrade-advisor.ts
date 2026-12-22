@@ -69,10 +69,22 @@ export interface UpgradeTargetSummary {
   readonly reason: string;
 }
 
+export interface EdhrecTribalInfo {
+  readonly tribes: readonly string[];
+  readonly synergy: number;
+  readonly numDecks?: number | undefined;
+  readonly inclusionRate?: number | undefined;
+  readonly isTopCommander?: boolean | undefined;
+  readonly isUniversalTribal?: boolean | undefined;
+}
+
 export interface MaybeboardSuggestion {
   readonly card: UpgradeCardRef;
   readonly archetypes: readonly string[];
   readonly role: "staple" | "archetype_payoff" | "engine" | "premium_interaction";
+  readonly section?: "tribal" | "universal" | undefined;
+  readonly tribes?: readonly string[] | undefined;
+  readonly edhrecSynergy?: number | undefined;
   readonly rationale: string;
   readonly metaAddedValue: MetaAddedValueAnalysis;
   readonly releaseYear?: number | undefined;
@@ -90,6 +102,8 @@ export interface RankingFactor {
     | "role_alignment"
     | "mana_efficiency"
     | "tribal_coherence"
+    | "edhrec_tribal_synergy"
+    | "tribal_versatility"
     | "recent_release"
     | "peer_benchmark"
     | "popularity"
@@ -118,7 +132,7 @@ export interface AdvisorRunContext {
 
 export interface CubeSuggestionsReport {
   readonly schemaVersion: 2;
-  readonly engineVersion: "cube-upgrade-advisor@8";
+  readonly engineVersion: "cube-upgrade-advisor@9";
   readonly cubeKey: string;
   readonly snapshotId: string;
   readonly generatedAt: string;
@@ -140,6 +154,8 @@ export interface CubeSuggestionsReport {
   readonly stats: {
     readonly totalUpgrades: number;
     readonly totalMaybeboard: number;
+    readonly tribalMaybeboardCount?: number | undefined;
+    readonly universalMaybeboardCount?: number | undefined;
     readonly recentUpgradesCount: number;
     readonly benchmarkMatchesCount: number;
     readonly recentMaybeboardCount: number;
@@ -187,6 +203,13 @@ const MAX_DISCOVERY_SCORE_GAP = 6;
  * nothing else. This ceiling only keeps the largest cubes reviewable.
  */
 export const MAX_MAYBEBOARD_SUGGESTIONS = 50;
+/** Tribal cubes need room to showcase top cards across every tribe plus a separate universal slice. */
+export const MAX_TRIBAL_MAYBEBOARD_SUGGESTIONS = 80;
+/** EDHREC-proven tribal payoffs have lower generic CubeCobra Elo than Vintage staples. */
+const MIN_TRIBAL_DISCOVERY_SCORE = 15;
+const MIN_EDHREC_TRIBAL_SYNERGY = 0.25;
+const MAX_UNIVERSAL_IN_TRIBAL_MAYBEBOARD = 15;
+const MIN_PER_TRIBE_FAMILY_SLOTS = 6;
 /** A direct replacement is worth noting when it clearly outclasses the slot it takes. */
 const MIN_ADDED_VALUE_REPLACEMENT_DELTA = 10;
 /** A card without a slot must be played by a peer cube and rank in this cube's tier A or better. */
@@ -732,8 +755,12 @@ function getCardTribes(
     return ["*changeling*"];
   }
 
-  // Reminder text is not a tribal reference (the party reminder lists Clerics and Wizards).
-  const text = card.oracleText.toLowerCase().replace(/\([^)]*\)/g, "");
+  // Reminder text, generic party clauses, and anti-tribe protection are not tribal synergy.
+  const text = card.oracleText
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\bcleric,\s*rogue,\s*warrior,\s*(?:and|or)\s*wizard\b/gi, "")
+    .replace(/\bprotection from [a-z,\s]+/gi, "");
   const typeLine = card.typeLine.toLowerCase();
   const tribes = [...supportedCreatureTypes].filter(
     (tribe) =>
@@ -745,6 +772,51 @@ function getCardTribes(
     return [...new Set([...tribes, "Wolf", "Werewolf"])];
   }
   return tribes;
+}
+
+const TRIBE_FAMILY_MAP: Readonly<Record<string, string>> = {
+  Werewolf: "Wolf",
+};
+
+const TRIBE_FAMILY_LABELS_FR: Readonly<Record<string, string>> = {
+  Wolf: "Loups & Garous",
+  Goblin: "Gobelins",
+  Vampire: "Vampires",
+  Elf: "Elfes",
+  Angel: "Anges",
+  Cleric: "Clercs",
+  Dragon: "Dragons",
+  Human: "Humains",
+  Wizard: "Sorciers",
+  Shapeshifter: "Changelins & Liant",
+  Universal: "Changelins & Liant",
+};
+
+/**
+ * Canonical tribal families a card serves in a tribal cube. Wolves and Werewolves collapse to one
+ * family ("Wolf"), and Changelings / "choose a creature type" glue resolve to ["Universal"].
+ */
+function getCardTribalFamilies(
+  card: MasterCatalogCard,
+  supportedCreatureTypes: ReadonlySet<string>,
+): string[] {
+  if (isChangelingCard(card) || isUniversalTribalCard(card)) {
+    return ["Universal"];
+  }
+  const raw = getCardTribes(card, supportedCreatureTypes);
+  const families = [
+    ...new Set(
+      raw
+        .filter((tribe) => tribe !== "*changeling*")
+        .map((tribe) => TRIBE_FAMILY_MAP[tribe] ?? tribe),
+    ),
+  ];
+  // Non-changeling Shapeshifters with another specific tribe (e.g. Salt Vampire) belong to that
+  // tribe rather than universal changeling glue.
+  if (families.length > 1 && families.includes("Shapeshifter")) {
+    return families.filter((family) => family !== "Shapeshifter");
+  }
+  return families;
 }
 
 function areTribalCardsCompatible(
@@ -796,6 +868,20 @@ function cardFitsArchetype(
   supportedCreatureTypes: ReadonlySet<string>,
   allowColorless: boolean,
 ): boolean {
+  // In a chromatic tribal cube, a card's tribe qualifies it for that tribe's archetype regardless
+  // of color (e.g. a White Vampire or Golgari Wolf works with the cube's rainbow fixing).
+  const archetypeTypes = archetype.creatureTypes ?? [];
+  if (preserveCreatureTypes && archetypeTypes.length > 0) {
+    const universalTribal = isChangelingCard(card) || isUniversalTribalCard(card);
+    if (
+      universalTribal ||
+      getCardTribes(card, supportedCreatureTypes).some((tribe) => archetypeTypes.includes(tribe))
+    ) {
+      return true;
+    }
+    if (card.types.includes("Creature")) return false;
+  }
+
   const allowedColors = [...(archetype.primaryColors ?? []), ...(archetype.splashColors ?? [])];
   const colorMatch =
     card.colors.length === 0 || card.colors.every((color) => allowedColors.includes(color));
@@ -805,13 +891,7 @@ function cardFitsArchetype(
     return allowColorless || card.colors.length > 0;
   }
 
-  const archetypeTypes = archetype.creatureTypes ?? [];
-  const universalTribal = isChangelingCard(card) || isUniversalTribalCard(card);
-  return (
-    archetypeTypes.length > 0 &&
-    (universalTribal ||
-      getCardTribes(card, supportedCreatureTypes).some((tribe) => archetypeTypes.includes(tribe)))
-  );
+  return false;
 }
 
 function findMatchedArchetypeIds(
@@ -1284,6 +1364,7 @@ export function generateCubeMaybeboard(
   benchmarkCardsMap?: ReadonlyMap<string, readonly string[]>,
   maxSuggestions = MAX_MAYBEBOARD_SUGGESTIONS,
   upgrades?: Readonly<Record<string, UpgradeProposal>>,
+  edhrecTribalMap?: ReadonlyMap<string, EdhrecTribalInfo>,
 ): readonly MaybeboardSuggestion[] {
   const cubeCards = catalogCards.filter((c) => c.presentInCubes.includes(cubeKey));
   const thresholds = computeCubeTierThresholds(cubeCards);
@@ -1341,6 +1422,8 @@ export function generateCubeMaybeboard(
     benchmarks: readonly string[];
     rankingFactors: readonly RankingFactor[];
     isOnTribe: boolean;
+    tribalFamilies: readonly string[];
+    edhrecTribal?: EdhrecTribalInfo | undefined;
   }[] = [];
 
   for (const cand of candidatePool) {
@@ -1348,26 +1431,23 @@ export function generateCubeMaybeboard(
     const relInfo = releaseMetadataMap?.get(candLower);
     const benchmarks = benchmarkCardsMap?.get(candLower) ?? [];
     const hasBenchmark = benchmarks.length > 0;
+    const edhrecTribal = policy.preserveCreatureTypes ? edhrecTribalMap?.get(candLower) : undefined;
+    const hasEdhrecTribal = Boolean(
+      edhrecTribal && edhrecTribal.synergy >= MIN_EDHREC_TRIBAL_SYNERGY,
+    );
 
     if (!isCandidateAllowedByPolicy(cand, candidateContext, relInfo, hasBenchmark)) continue;
 
     const score = getCardScore(cand);
     const replacesList = replacesByCardName.get(cand.name);
     const isReplacement = Boolean(replacesList && replacesList.length > 0);
+    const tribalFamilies = policy.preserveCreatureTypes
+      ? getCardTribalFamilies(cand, supportedCreatureTypes)
+      : [];
 
     // For Titou's Tribal Cube: any creature in Maybeboard must belong to a recognized tribe, be universal tribal or changeling
     if (policy.preserveCreatureTypes && cand.types.includes("Creature") && !isReplacement) {
-      const candTribes = getCardTribes(cand, supportedCreatureTypes);
-      const isUniversal = isUniversalTribalCard(cand);
-      if (candTribes.length === 0 && !isUniversal) continue;
-    }
-
-    // Only consider solid cards (score >= 25) unless it's a dedicated upgrade replacement
-    if (score < MIN_INTERESTING_CARD_SCORE && !isReplacement) continue;
-
-    const rankingFactors: RankingFactor[] = [{ key: "power", points: score }];
-    if (isReplacement) {
-      rankingFactors.push({ key: "direct_replacement", points: 30 });
+      if (tribalFamilies.length === 0) continue;
     }
 
     const matchedArchetypes = findMatchedArchetypeIds(
@@ -1376,24 +1456,60 @@ export function generateCubeMaybeboard(
       policy.preserveCreatureTypes,
       supportedCreatureTypes,
     );
+    const isOnTribe =
+      policy.preserveCreatureTypes &&
+      (tribalFamilies.length > 0 ||
+        isOnTribeForArchetypes(cand, archetypes, matchedArchetypes, supportedCreatureTypes));
+
+    // Tribal cards backed by EDHREC synergy have lower generic CubeCobra Elo than Vintage staples,
+    // so they use a dedicated tribal floor instead of being censored by the universal score bar.
+    const minScore =
+      isOnTribe && hasEdhrecTribal ? MIN_TRIBAL_DISCOVERY_SCORE : MIN_INTERESTING_CARD_SCORE;
+    if (score < minScore && !isReplacement) continue;
+
+    const rankingFactors: RankingFactor[] = [{ key: "power", points: score }];
+    if (isReplacement) {
+      rankingFactors.push({ key: "direct_replacement", points: 30 });
+    }
+
+    const primaryTribalFamilies = tribalFamilies.filter(
+      (family) => !TITOU_TRIBAL_SECONDARY_TRIBES.has(family) && family !== "Universal",
+    );
+
     if (matchedArchetypes.length > 0) {
       // Capped like slot-for-slot swaps: a color shared by many archetypes must not outrank a
-      // stronger card of a color that fewer archetypes play.
+      // stronger card of a color that fewer archetypes play. For tribal cards, don't let incidental
+      // secondary subtypes (e.g. Human on every Werewolf/Wizard) inflate archetype points over pure
+      // tribal payoffs like Wolves or Vampires.
+      const effectiveMatches = isOnTribe
+        ? Math.max(1, primaryTribalFamilies.length)
+        : matchedArchetypes.length;
       rankingFactors.push({
         key: "archetype_match",
         points: Math.min(
           ARCHETYPE_MATCH_MAX_POINTS,
-          matchedArchetypes.length * MAYBEBOARD_ARCHETYPE_MATCH_POINTS_PER_ARCHETYPE,
+          effectiveMatches * MAYBEBOARD_ARCHETYPE_MATCH_POINTS_PER_ARCHETYPE,
         ),
       });
     }
 
     // In a tribal cube, a card that grows a tribe's density is worth more than a generic staple.
-    const isOnTribe =
-      policy.preserveCreatureTypes &&
-      isOnTribeForArchetypes(cand, archetypes, matchedArchetypes, supportedCreatureTypes);
     if (isOnTribe) {
       rankingFactors.push({ key: "tribal_coherence", points: MAYBEBOARD_TRIBAL_COHERENCE_POINTS });
+      if (edhrecTribal && hasEdhrecTribal) {
+        const synergyPoints =
+          Math.round(
+            Math.min(30, edhrecTribal.synergy * 34 + (edhrecTribal.isTopCommander ? 6 : 0)) * 10,
+          ) / 10;
+        if (synergyPoints > 0) {
+          rankingFactors.push({ key: "edhrec_tribal_synergy", points: synergyPoints });
+        }
+      }
+      if (tribalFamilies.includes("Universal")) {
+        rankingFactors.push({ key: "tribal_versatility", points: 10 });
+      } else if (primaryTribalFamilies.length >= 2) {
+        rankingFactors.push({ key: "tribal_versatility", points: 8 });
+      }
     }
 
     const isRecent = isRecentRelease(relInfo, recentReferenceYear);
@@ -1424,7 +1540,7 @@ export function generateCubeMaybeboard(
     else if (roles.includes("engine")) role = "engine";
     // Sharing an archetype's colors is not enough to be its payoff.
     else if (
-      matchedArchetypes.length > 0 &&
+      (matchedArchetypes.length > 0 || isOnTribe) &&
       (isOnTribe || roles.includes("synergy_payoff") || roles.includes("synergy_enabler"))
     ) {
       role = "archetype_payoff";
@@ -1439,19 +1555,22 @@ export function generateCubeMaybeboard(
       benchmarks,
       rankingFactors,
       isOnTribe,
+      tribalFamilies,
+      edhrecTribal: hasEdhrecTribal ? edhrecTribal : undefined,
     });
   }
 
-  // Real added value only: a clear gain on an identified slot, or a card without a slot that
-  // would rank among this cube's best and has proven itself elsewhere: a peer cube plays it, or,
-  // for a tribe of this cube, another of our curated cubes does. The list is as long as the cube
-  // deserves.
+  // Real added value only: a clear gain on an identified slot, a high-synergy EDHREC tribal card,
+  // or a card without a slot that ranks among this cube's best and has proven itself elsewhere.
   const discoveryMinScore = getDiscoveryMinScore(thresholds);
   const scoredCandidates = allCandidates
     .filter((item) => {
       const replaced = replacesByCardName.get(item.cand.name);
       if (replaced && replaced.length > 0) {
         return replaced.some((target) => target.scoreDelta >= MIN_ADDED_VALUE_REPLACEMENT_DELTA);
+      }
+      if (item.isOnTribe && item.edhrecTribal) {
+        return getCardScore(item.cand) >= MIN_TRIBAL_DISCOVERY_SCORE;
       }
       const isProven =
         item.benchmarks.length > 0 || (item.isOnTribe && item.cand.presentInCubes.length > 0);
@@ -1460,44 +1579,96 @@ export function generateCubeMaybeboard(
     .sort((a, b) => b.compositeScore - a.compositeScore);
 
   const targetCount = Math.min(Math.max(0, maxSuggestions), scoredCandidates.length);
-  const selectedCards = new Map<string, (typeof scoredCandidates)[0]>();
-  const discoverySlots = Math.ceil(targetCount / 3);
-  const bestNonReplacementScore = scoredCandidates.find(
-    (item) => !replacesByCardName.has(item.cand.name),
-  )?.compositeScore;
+  let selected: (typeof scoredCandidates)[0][];
 
-  // 1. Keep a stable share for recent cards that are not already direct replacements.
-  for (const item of scoredCandidates) {
-    if (selectedCards.size >= discoverySlots) break;
-    const isRecentDiscovery =
-      !replacesByCardName.has(item.cand.name) && isRecentRelease(item.relInfo, recentReferenceYear);
-    const isCompetitiveDiscovery =
-      bestNonReplacementScore === undefined ||
-      item.compositeScore >= bestNonReplacementScore - MAX_DISCOVERY_SCORE_GAP;
-    if (isRecentDiscovery && isCompetitiveDiscovery) {
-      selectedCards.set(item.cand.name, item);
+  if (policy.preserveCreatureTypes) {
+    // Separate tribal cards from universal staples: guarantee balanced representation across
+    // every tribe family first, and keep universal staples in a bounded separate slice.
+    const tribalPool = scoredCandidates.filter((item) => item.isOnTribe);
+    const universalPool = scoredCandidates.filter((item) => !item.isOnTribe);
+    const maxUniversal = Math.min(
+      universalPool.length,
+      MAX_UNIVERSAL_IN_TRIBAL_MAYBEBOARD,
+      Math.max(1, Math.floor(targetCount / 4)),
+    );
+    const tribalTarget = Math.min(tribalPool.length, targetCount - maxUniversal);
+    const universalTarget = Math.min(
+      universalPool.length,
+      MAX_UNIVERSAL_IN_TRIBAL_MAYBEBOARD,
+      targetCount - tribalTarget,
+    );
+
+    const selectedTribal = new Map<string, (typeof scoredCandidates)[0]>();
+    const byFamily = new Map<string, (typeof scoredCandidates)[0][]>();
+    for (const item of tribalPool) {
+      const families = item.tribalFamilies.length > 0 ? item.tribalFamilies : ["Universal"];
+      for (const family of families) {
+        const list = byFamily.get(family) ?? [];
+        list.push(item);
+        byFamily.set(family, list);
+      }
     }
-  }
-
-  // 2. Prioritize direct replacements without exceeding the curated list size.
-  for (const item of scoredCandidates) {
-    if (selectedCards.size >= targetCount) break;
-    if (replacesByCardName.has(item.cand.name)) {
-      selectedCards.set(item.cand.name, item);
+    const familyOrder = [...byFamily.keys()].sort((a, b) => a.localeCompare(b));
+    for (let round = 0; round < MIN_PER_TRIBE_FAMILY_SLOTS; round += 1) {
+      if (selectedTribal.size >= tribalTarget) break;
+      for (const family of familyOrder) {
+        if (selectedTribal.size >= tribalTarget) break;
+        const list = byFamily.get(family) ?? [];
+        const pick = list.find((item) => !selectedTribal.has(item.cand.name));
+        if (pick) selectedTribal.set(pick.cand.name, pick);
+      }
     }
-  }
-
-  // 3. Complete with highest compositeScore candidates up to targetCount.
-  for (const item of scoredCandidates) {
-    if (selectedCards.size >= targetCount) break;
-    if (!selectedCards.has(item.cand.name)) {
-      selectedCards.set(item.cand.name, item);
+    for (const item of tribalPool) {
+      if (selectedTribal.size >= tribalTarget) break;
+      if (!selectedTribal.has(item.cand.name)) selectedTribal.set(item.cand.name, item);
     }
-  }
 
-  const selected = Array.from(selectedCards.values()).sort(
-    (a, b) => b.compositeScore - a.compositeScore,
-  );
+    const selectedUniversal = universalPool.slice(0, universalTarget);
+    selected = [
+      ...Array.from(selectedTribal.values()).sort((a, b) => b.compositeScore - a.compositeScore),
+      ...selectedUniversal.sort((a, b) => b.compositeScore - a.compositeScore),
+    ];
+  } else {
+    const selectedCards = new Map<string, (typeof scoredCandidates)[0]>();
+    const discoverySlots = Math.ceil(targetCount / 3);
+    const bestNonReplacementScore = scoredCandidates.find(
+      (item) => !replacesByCardName.has(item.cand.name),
+    )?.compositeScore;
+
+    // 1. Keep a stable share for recent cards that are not already direct replacements.
+    for (const item of scoredCandidates) {
+      if (selectedCards.size >= discoverySlots) break;
+      const isRecentDiscovery =
+        !replacesByCardName.has(item.cand.name) &&
+        isRecentRelease(item.relInfo, recentReferenceYear);
+      const isCompetitiveDiscovery =
+        bestNonReplacementScore === undefined ||
+        item.compositeScore >= bestNonReplacementScore - MAX_DISCOVERY_SCORE_GAP;
+      if (isRecentDiscovery && isCompetitiveDiscovery) {
+        selectedCards.set(item.cand.name, item);
+      }
+    }
+
+    // 2. Prioritize direct replacements without exceeding the curated list size.
+    for (const item of scoredCandidates) {
+      if (selectedCards.size >= targetCount) break;
+      if (replacesByCardName.has(item.cand.name)) {
+        selectedCards.set(item.cand.name, item);
+      }
+    }
+
+    // 3. Complete with highest compositeScore candidates up to targetCount.
+    for (const item of scoredCandidates) {
+      if (selectedCards.size >= targetCount) break;
+      if (!selectedCards.has(item.cand.name)) {
+        selectedCards.set(item.cand.name, item);
+      }
+    }
+
+    selected = Array.from(selectedCards.values()).sort(
+      (a, b) => b.compositeScore - a.compositeScore,
+    );
+  }
 
   const results: MaybeboardSuggestion[] = [];
 
@@ -1511,6 +1682,19 @@ export function generateCubeMaybeboard(
     if (replacesCards && replacesCards.length > 0 && replacesCards[0]) {
       const topReplaced = replacesCards[0];
       rationale = `Proposée en remplacement poste pour poste de ${topReplaced.name} (+${String(topReplaced.scoreDelta)} pts). ${topReplaced.reason}`;
+    } else if (item.isOnTribe) {
+      const familyLabels = item.tribalFamilies
+        .map((family) => TRIBE_FAMILY_LABELS_FR[family] ?? family)
+        .join(" · ");
+      const bridgeNote = item.tribalFamilies.includes("Universal")
+        ? " — liant universel compatible avec toutes les tribus"
+        : item.tribalFamilies.length >= 2
+          ? " — pont multi-tribus très polyvalent"
+          : "";
+      const edhrecNote = item.edhrecTribal
+        ? ` (synergie EDHREC +${String(Math.round(item.edhrecTribal.synergy * 100))} % en Commander)`
+        : "";
+      rationale = `Carte tribale ${familyLabels || "synergique"}${bridgeNote}${edhrecNote}, jouable même en splash grâce au fixing multicolore du cube.`;
     } else if (item.matchedArchetypes.length > 0) {
       const archNames = item.matchedArchetypes
         .map((id) => archetypes.find((a) => a.id === id)?.name ?? id)
@@ -1519,7 +1703,7 @@ export function generateCubeMaybeboard(
       rationale = `Renforce directement les archétypes ${archNames} grâce à une excellente cohérence de tempo et d'impact.`;
     }
 
-    const metaAddedValue = generateMetaAddedValue(
+    const baseMeta = generateMetaAddedValue(
       cand,
       cand,
       score,
@@ -1528,6 +1712,13 @@ export function generateCubeMaybeboard(
       item.benchmarks,
       recentReferenceYear,
     );
+    const metaAddedValue: MetaAddedValueAnalysis =
+      !baseMeta.benchmarkPresence && item.edhrecTribal
+        ? {
+            ...baseMeta,
+            benchmarkPresence: `EDHREC Tribal (+${String(Math.round(item.edhrecTribal.synergy * 100))} % synergie)`,
+          }
+        : baseMeta;
 
     const yr = item.relInfo?.firstPrintYear;
     const isRecent = isRecentRelease(item.relInfo, recentReferenceYear);
@@ -1536,6 +1727,11 @@ export function generateCubeMaybeboard(
       card: toCardRef(cand, cubeKey, item.relInfo, thresholds, recentReferenceYear),
       archetypes: item.matchedArchetypes,
       role: item.role,
+      ...(policy.preserveCreatureTypes && {
+        section: item.isOnTribe ? ("tribal" as const) : ("universal" as const),
+      }),
+      ...(item.isOnTribe && item.tribalFamilies.length > 0 && { tribes: item.tribalFamilies }),
+      ...(item.edhrecTribal && { edhrecSynergy: item.edhrecTribal.synergy }),
       rationale,
       metaAddedValue,
       releaseYear: yr,
@@ -1560,6 +1756,7 @@ export function generateCubeSuggestionsReport(
   benchmarkCardsMap?: ReadonlyMap<string, readonly string[]>,
   runContext?: AdvisorRunContext,
   peerOracleTagsMap?: ReadonlyMap<string, readonly string[]>,
+  edhrecTribalMap?: ReadonlyMap<string, EdhrecTribalInfo>,
 ): CubeSuggestionsReport {
   if (!cubeMeta?.activeSnapshotId) {
     throw new Error(`Missing active snapshot ID for cube suggestion report ${cubeKey}`);
@@ -1567,6 +1764,7 @@ export function generateCubeSuggestionsReport(
   if (!runContext) {
     throw new Error(`Missing source provenance for cube suggestion report ${cubeKey}`);
   }
+  const policy = getAdvisorCubePolicy(cubeKey);
   const upgrades = generateCubeUpgradeProposals(
     cubeKey,
     catalogCards,
@@ -1583,8 +1781,9 @@ export function generateCubeSuggestionsReport(
     cubeCobraStatsMap,
     releaseMetadataMap,
     benchmarkCardsMap,
-    MAX_MAYBEBOARD_SUGGESTIONS,
+    policy.preserveCreatureTypes ? MAX_TRIBAL_MAYBEBOARD_SUGGESTIONS : MAX_MAYBEBOARD_SUGGESTIONS,
     upgrades,
+    edhrecTribalMap,
   );
 
   const upgradeValues = Object.values(upgrades);
@@ -1601,10 +1800,16 @@ export function generateCubeSuggestionsReport(
     : 0;
   const missingBenchmarkCards = benchmarkCards - benchmarkCardsInCatalog;
   const recentReferenceYear = getRecentReferenceYear(releaseMetadataMap);
+  const tribalMaybeboardCount = maybeboard.filter(
+    (suggestion) => suggestion.section === "tribal",
+  ).length;
+  const universalMaybeboardCount = maybeboard.filter(
+    (suggestion) => suggestion.section === "universal",
+  ).length;
 
   return {
     schemaVersion: 2,
-    engineVersion: "cube-upgrade-advisor@8",
+    engineVersion: "cube-upgrade-advisor@9",
     cubeKey,
     snapshotId: cubeMeta.activeSnapshotId,
     generatedAt: runContext.generatedAt,
@@ -1632,6 +1837,10 @@ export function generateCubeSuggestionsReport(
     stats: {
       totalUpgrades: upgradeValues.length,
       totalMaybeboard: maybeboard.length,
+      ...(policy.preserveCreatureTypes && {
+        tribalMaybeboardCount,
+        universalMaybeboardCount,
+      }),
       recentUpgradesCount,
       benchmarkMatchesCount,
       recentMaybeboardCount: maybeboard.filter((suggestion) => suggestion.isRecent).length,

@@ -129,6 +129,18 @@ const popularDetailsPath = resolve(rootDir, "data/benchmarks/popular-recent-card
 const popularDetailsRaw = existsSync(popularDetailsPath)
   ? readFileSync(popularDetailsPath, "utf8")
   : '{"cards":{}}';
+const edhrecTribalPath = resolve(rootDir, "data/benchmarks/edhrec-tribal-benchmarks.json");
+const edhrecTribalDoc = existsSync(edhrecTribalPath)
+  ? JSON.parse(readFileSync(edhrecTribalPath, "utf8"))
+  : { targetCubes: [], cards: {} };
+const edhrecTribalMapByCard = new Map(
+  Object.entries(edhrecTribalDoc.cards ?? {}).map(([key, value]) => [key.toLowerCase().trim(), value]),
+);
+if (edhrecTribalMapByCard.size > 0) {
+  console.log(
+    `🧬 Loaded EDHREC tribal benchmarks for ${edhrecTribalMapByCard.size} cards (${(edhrecTribalDoc.targetCubes ?? []).join(", ")}).`,
+  );
+}
 const peerOracleTagsMap = new Map();
 for (const card of [
   ...Object.values(JSON.parse(peerDetailsRaw).cards ?? {}),
@@ -396,6 +408,10 @@ for (const cfg of cubeConfigs) {
     }
   }
 
+  const edhrecTribalForCube = (edhrecTribalDoc.targetCubes ?? []).includes(cfg.key)
+    ? edhrecTribalMapByCard
+    : undefined;
+
   const suggestionsReport = generateCubeSuggestionsReport(
     cfg.key,
     Object.values(cardsByOracleId),
@@ -435,6 +451,7 @@ for (const cfg of cubeConfigs) {
       },
     },
     peerOracleTagsMap,
+    edhrecTribalForCube,
   );
   const suggestionsPath = resolve(rootDir, cfg.dir, "cube-suggestions.json");
   writeFileSync(suggestionsPath, JSON.stringify(suggestionsReport, null, 2) + "\n", "utf8");

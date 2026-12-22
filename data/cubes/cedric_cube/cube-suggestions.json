@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "engineVersion": "cube-upgrade-advisor@8",
+  "engineVersion": "cube-upgrade-advisor@9",
   "cubeKey": "cedric_cube",
   "snapshotId": "cedric_cube@2026-03-01.1",
-  "generatedAt": "2026-11-21T21:38:39.517Z",
+  "generatedAt": "2026-12-15T18:12:39.413Z",
   "sourceProvenance": {
-    "generatedAt": "2026-11-21T21:38:39.517Z",
+    "generatedAt": "2026-12-15T18:12:39.413Z",
     "catalog": {
       "id": "data/cards/master-cards.json",
       "version": "master-catalog@1",
-      "sha256": "eb1934c0ebe648faf3bedbc24a9f96ea2c120a83606cdcd99ff11a7c4a8570a5",
+      "sha256": "6bd10e9f8f68e9287c2efdaac7ab86853c7c9c3b46b96d03a3b5bc5aae1f443b",
       "license": "Mixed upstream terms; see docs/research/card-data-audit-2026-09-06.md",
       "method": "Deterministic merge of versioned local card items and power scores"
     },
     "releaseMetadata": {
       "id": "data/benchmarks/card-release-metadata.json",
       "version": "card-release-metadata@1",
-      "sha256": "59def39285dd2cc97e98eac15480518653ebf3c3422cba7e1b97025275bf4c96",
+      "sha256": "d76ac601108758e1f95b89b1004c6765d62deb89a5876b26ac6efec8f1934795",
       "license": "Scryfall data usage terms; Magic: The Gathering © Wizards of the Coast",
       "method": "Versioned local extraction of first-print and rarity metadata"
     },
@@ -41,17 +41,17 @@
     }
   },
   "sourceCoverage": {
-    "catalogCards": 2247,
-    "availableCandidates": 1527,
+    "catalogCards": 2412,
+    "availableCandidates": 1692,
     "benchmarkCards": 669,
     "benchmarkCardsInCatalog": 588,
     "missingBenchmarkCards": 81,
     "benchmarkCoveragePercentage": 88
   },
   "stats": {
-    "totalUpgrades": 120,
+    "totalUpgrades": 121,
     "totalMaybeboard": 50,
-    "recentUpgradesCount": 81,
+    "recentUpgradesCount": 83,
     "benchmarkMatchesCount": 61,
     "recentMaybeboardCount": 38,
     "directReplacementMaybeboardCount": 46
@@ -3148,40 +3148,44 @@
         "isRecent": false
       },
       "suggestedCard": {
-        "oracleId": "4f4ec0fa-fcaf-4dc2-9c67-ee7881f5f77d",
-        "name": "Emberwilde Captain",
-        "score": 36,
-        "tier": "A",
-        "cmc": 4,
-        "typeLine": "Creature — Djinn Pirate",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/db9b1282-01fd-48a0-929f-356f6d7e201e/normal.webp",
+        "oracleId": "da1c1c70-c2fa-4ba7-89fe-d9af3fb353b9",
+        "name": "General Kreat, the Boltbringer",
+        "score": 26,
+        "tier": "B+",
+        "cmc": 3,
+        "typeLine": "Legendary Creature — Goblin Soldier",
+        "imageUrl": "https://cards.scryfall.io/normal/front/2/2/226fc101-abcc-4ed4-8c0b-3677dc8d8f0a.jpg?1783908856",
         "colors": [
           "R"
         ],
-        "releaseYear": 2020,
-        "set": "CMR",
-        "isRecent": false
+        "releaseYear": 2024,
+        "set": "J25",
+        "isRecent": true
       },
       "swapType": "strict_upgrade",
-      "scoreDelta": 30,
-      "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+30 pts).",
+      "scoreDelta": 20,
+      "reason": "Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+20 pts).",
       "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Dimir Reanimator & Sneak Attack / Show and Tell & Rakdos Sacrifice & Recursive Threats (+30 pts).",
+        "summary": "Accélère le tempo de la curve (3 vs 4 mana) tout en renforçant les archétypes Dimir Reanimator & Sneak Attack / Show and Tell & Rakdos Sacrifice & Recursive Threats (+20 pts).",
         "affectedArchetypes": [
           "Dimir Reanimator",
           "Sneak Attack / Show and Tell",
           "Rakdos Sacrifice & Recursive Threats"
         ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "Référence confirmée (2020)"
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "releaseContext": "✨ Nouveauté (2024) — Veille active [J25]"
       },
-      "releaseYear": 2020,
-      "isRecent": false,
-      "rankingScore": 43,
+      "releaseYear": 2024,
+      "isRecent": true,
+      "rankingScore": 49,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 36
+          "points": 26
+        },
+        {
+          "key": "role_alignment",
+          "points": 8
         },
         {
           "key": "synergy_overlap",
@@ -3189,7 +3193,11 @@
         },
         {
           "key": "mana_efficiency",
-          "points": 1
+          "points": 3
+        },
+        {
+          "key": "recent_release",
+          "points": 6
         }
       ]
     },
@@ -5562,6 +5570,77 @@
         {
           "key": "peer_benchmark",
           "points": 15
+        }
+      ]
+    },
+    "Read the Bones": {
+      "targetCard": {
+        "oracleId": "5bf4d8d9-a2b2-4dba-ac05-9d4470a89db2",
+        "name": "Read the Bones",
+        "score": 17.9,
+        "tier": "D-",
+        "cmc": 3,
+        "typeLine": "Sorcery",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/dbbdbf1a-2d15-4291-aa19-614f854d8cb3/normal.webp",
+        "frenchName": "Lire dans les os",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2013,
+        "set": "THS",
+        "isRecent": false
+      },
+      "suggestedCard": {
+        "oracleId": "77d5f298-06b4-49d1-9b33-f1f176665ba2",
+        "name": "Transpose",
+        "score": 26,
+        "tier": "B+",
+        "cmc": 3,
+        "typeLine": "Instant",
+        "imageUrl": "https://cards.scryfall.io/normal/front/6/6/66392b0e-8691-42a4-bc84-03b017174a73.jpg?1783906356",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2025,
+        "set": "FIC",
+        "isRecent": true
+      },
+      "swapType": "archetype_booster",
+      "scoreDelta": 8.1,
+      "reason": "Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+8.1 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Dimir Reanimator & Dimir Tempo & Disruption & Rakdos Sacrifice & Recursive Threats (+8.1 pts).",
+        "affectedArchetypes": [
+          "Dimir Reanimator",
+          "Dimir Tempo & Disruption",
+          "Rakdos Sacrifice & Recursive Threats"
+        ],
+        "strategicRole": "Générateur de Card Advantage Actif",
+        "releaseContext": "✨ Nouveauté (2025) — Veille active [FIC]"
+      },
+      "releaseYear": 2025,
+      "isRecent": true,
+      "rankingScore": 47,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 26
+        },
+        {
+          "key": "role_alignment",
+          "points": 8
+        },
+        {
+          "key": "synergy_overlap",
+          "points": 6
+        },
+        {
+          "key": "mana_efficiency",
+          "points": 1
+        },
+        {
+          "key": "recent_release",
+          "points": 6
         }
       ]
     },
@@ -8497,48 +8576,44 @@
         "isRecent": false
       },
       "suggestedCard": {
-        "oracleId": "a34b7416-cfe3-4a1e-a8c1-a3056b747519",
-        "name": "Kiki-Jiki, Mirror Breaker",
-        "score": 27.8,
-        "tier": "A-",
-        "cmc": 5,
-        "typeLine": "Legendary Creature — Goblin Shaman",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/162018eb-5483-4fa2-9c5a-abb639eecf91/normal.webp",
+        "oracleId": "4f4ec0fa-fcaf-4dc2-9c67-ee7881f5f77d",
+        "name": "Emberwilde Captain",
+        "score": 36,
+        "tier": "A",
+        "cmc": 4,
+        "typeLine": "Creature — Djinn Pirate",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/db9b1282-01fd-48a0-929f-356f6d7e201e/normal.webp",
         "colors": [
           "R"
         ],
-        "releaseYear": 2004,
-        "set": "CHK",
+        "releaseYear": 2020,
+        "set": "CMR",
         "isRecent": false
       },
-      "swapType": "versatile_alternative",
-      "scoreDelta": 9.7,
-      "reason": "Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+9.7 pts).",
+      "swapType": "strict_upgrade",
+      "scoreDelta": 17.9,
+      "reason": "Coût de mana plus agressif (4 vs 5) permettant d'accélérer le tempo et d'optimiser la curve (+17.9 pts).",
       "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Dimir Reanimator & Sneak Attack / Show and Tell & Rakdos Sacrifice & Recursive Threats (+9.7 pts).",
+        "summary": "Accélère le tempo de la curve (4 vs 5 mana) tout en renforçant les archétypes Dimir Reanimator & Sneak Attack / Show and Tell & Rakdos Sacrifice & Recursive Threats (+17.9 pts).",
         "affectedArchetypes": [
           "Dimir Reanimator",
           "Sneak Attack / Show and Tell",
           "Rakdos Sacrifice & Recursive Threats"
         ],
-        "strategicRole": "Moteur de Synergie & Récurrence Continue",
-        "releaseContext": "Référence confirmée (2004)"
+        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
+        "releaseContext": "Référence confirmée (2020)"
       },
-      "releaseYear": 2004,
+      "releaseYear": 2020,
       "isRecent": false,
-      "rankingScore": 36.8,
+      "rankingScore": 39,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 27.8
-        },
-        {
-          "key": "role_alignment",
-          "points": 8
+          "points": 36
         },
         {
           "key": "mana_efficiency",
-          "points": 1
+          "points": 3
         }
       ]
     }
