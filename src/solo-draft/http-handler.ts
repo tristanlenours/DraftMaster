@@ -7,6 +7,7 @@ import type { FriendProfile } from "../bots/friends/profiles.ts";
 import type { FinalDeckCoach } from "../coach-advice/final-deck-coach.ts";
 import { SoloDraftSession } from "./solo-draft-session.ts";
 import { isValidSoloSessionId, type SoloDraftStore } from "./solo-draft-store.ts";
+import type { SoloDraftStartInput } from "./solo-draft-types.ts";
 import { createFileSoloResultOutputs, type SoloResultOutputs } from "./solo-result-outputs.ts";
 
 export interface SoloDraftHttpDependencies {
@@ -15,6 +16,8 @@ export interface SoloDraftHttpDependencies {
   readonly finalDeckCoach: FinalDeckCoach;
   /** External advice provider; absent means deterministic engine only. */
   readonly languageModel?: CoachLanguageModel | undefined;
+  /** Where cubes are read; absent means the published cubes of the project. */
+  readonly loadContext?: SoloDraftStartInput["loadContext"];
   readonly reportsDirectory: string;
   readonly reportsUrlPrefix: string;
   readonly adminDraftsPath?: string | undefined;
@@ -114,6 +117,7 @@ export function createSoloDraftHttpHandler(dependencies: Readonly<SoloDraftHttpD
     try {
       session = await SoloDraftSession.restore(loaded.value, {
         languageModel: dependencies.languageModel,
+        loadContext: dependencies.loadContext,
       });
     } catch (error: unknown) {
       // The save stays on disk: the draft may be restorable again with other published data.
@@ -229,6 +233,7 @@ export function createSoloDraftHttpHandler(dependencies: Readonly<SoloDraftHttpD
             ? body.botIds.filter((id): id is string => typeof id === "string")
             : undefined,
           languageModel: dependencies.languageModel,
+          loadContext: dependencies.loadContext,
         });
         activeSessions.set(session.sessionId, session);
         await persist(session);

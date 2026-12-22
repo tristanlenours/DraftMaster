@@ -1,4 +1,5 @@
 import { TIERS, state } from "./app-state.js";
+import { CUBE_CONFIGS } from "./cube-config.js";
 import { workshop } from "./cube-workshop.js";
 import {
   computeCubeTierThresholds,
@@ -27,7 +28,8 @@ function getCubeTierThresholds(cubeKey) {
 export function getCardTier(card, cubeKey = state.activeCubeKey) {
   if (cubeKey) {
     const live = workshop(cubeKey);
-    if (live?.revision && live.analysis?.tiers[card.oracleId])
+    // The catalog knows nothing of guild cubes: only their own list ranks their cards.
+    if ((live?.revision || CUBE_CONFIGS[cubeKey]?.guild) && live?.analysis?.tiers[card.oracleId])
       return live.analysis.tiers[card.oracleId];
     const rankings = computeCubeRankings(cubeKey);
     const cardKey = card.oracleId || card.slug || card.name;

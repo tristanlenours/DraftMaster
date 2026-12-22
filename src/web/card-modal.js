@@ -906,7 +906,7 @@ function renderModalCrossCube(card) {
     cardEl.className = `cross-cube-card ${isCurrent ? "is-active-cube" : ""}`;
     cardEl.innerHTML = `
       <div class="cross-card-header">
-        <span class="cross-cube-name">${CUBE_CONFIGS[k]?.name || k}</span>
+        <span class="cross-cube-name">${escapeHtml(CUBE_CONFIGS[k]?.name || k)}</span>
         <span class="cross-tier-pill tier-${tier.toLowerCase()}-row">${tier} Tier</span>
       </div>
       <p class="cross-card-text">${ana.analysis || formatFit(ana.fit)}</p>

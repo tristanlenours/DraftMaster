@@ -4,6 +4,7 @@ import { hideCardPopover, renderMatrix } from "./card-explorer.js";
 import { writeCardLanguage } from "./card-language.js";
 import { closeModal, openCardModal, updateModalCardText, updateModalComparisonCardNames } from "./card-modal.js";
 import { CUBE_CONFIGS } from "./cube-config.js";
+import { initGuildCubes, loadGuildCubes } from "./guild-cubes.js";
 import { renderCubesPage, selectCube } from "./cubes-view.js";
 import { initDeckLabView } from "./deck-lab.js";
 import { initSupabaseRealtime } from "./leaderboard.js";
@@ -126,7 +127,9 @@ async function initApp() {
   initAuthControls();
   initWhaouFeatures();
   initColibriPopin();
+  await loadGuildCubes();
   await loadData();
+  initGuildCubes(navigateTo);
   renderMatrix();
   renderCubesPage();
   initRouter();

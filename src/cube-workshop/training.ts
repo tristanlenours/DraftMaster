@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { calculateSnapshotDigest } from "../cubes/canonical-snapshot.ts";
 import { computeBombThreshold, type CoachContext } from "../cubes/coach-context.ts";
 import { validateSnapshot, type CubeSnapshot } from "../cubes/validate-snapshot.ts";
-import { InvalidChange, type Workshop } from "./workshop.ts";
+import { InvalidChange, type Workshop, type WorkshopCard } from "./workshop.ts";
 
 export function trainingSnapshot(
   cubeKey: string,
@@ -11,6 +11,20 @@ export function trainingSnapshot(
   const at = list.history.at(-1)?.at;
   if (!at || list.cards.length < 360)
     throw new InvalidChange("Une révision de 360 cartes minimum est nécessaire.");
+  const { cards, revision } = list;
+  const cubeName = cubeKey + " · atelier v" + String(revision);
+  return guildSnapshot({ cubeKey, cubeName, revision, at, cards });
+}
+
+/** Freezes a list of exact printings kept by DraftMaster itself, not by CubeCobra. */
+export function guildSnapshot(list: {
+  readonly cubeKey: string;
+  readonly cubeName: string;
+  readonly revision: number;
+  readonly at: string;
+  readonly cards: readonly WorkshopCard[];
+}): CubeSnapshot {
+  const { cubeKey, at } = list;
   const rawSha256 = createHash("sha256")
     .update(JSON.stringify({ cubeKey, revision: list.revision, at, cards: list.cards }))
     .digest("hex");
@@ -43,7 +57,7 @@ export function trainingSnapshot(
       provider: "DraftMaster",
       cubeId: cubeKey,
       shortId: cubeKey,
-      cubeName: cubeKey + " · atelier v" + String(list.revision),
+      cubeName: list.cubeName,
       owner: "Guilde",
       board: "mainboard",
       url: "urn:draftmaster:workshop:" + cubeKey + ":" + rawSha256,

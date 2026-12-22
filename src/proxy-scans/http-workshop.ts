@@ -1,5 +1,6 @@
 import { Conflict, type createWorkshopStore } from "../cube-workshop/store.ts";
 import { exportCsv, importCsv, fromPrint } from "../cube-workshop/cubecobra.ts";
+import { isGuildCubeKey } from "../cubes/cube-directory.ts";
 import { InvalidChange, type WorkshopCard, type Change } from "../cube-workshop/workshop.ts";
 import { translateCard } from "./translate.ts";
 import type { ScryfallPrint } from "./types.ts";
@@ -18,17 +19,16 @@ type Store = ReturnType<typeof createWorkshopStore>;
 
 type Command = Record<string, unknown>;
 
+const PUBLISHED_CUBES: readonly string[] = [
+  "titou_tribal",
+  "titou_arena_peasant_plus",
+  "cedric_cube",
+  "nico_candyshop",
+  "hugues_pauper",
+];
+
 function requireCube(store: Store | undefined, cube: string) {
-  if (
-    !store ||
-    ![
-      "titou_tribal",
-      "titou_arena_peasant_plus",
-      "cedric_cube",
-      "nico_candyshop",
-      "hugues_pauper",
-    ].includes(cube)
-  )
+  if (!store || !(PUBLISHED_CUBES.includes(cube) || isGuildCubeKey(cube)))
     throw new InvalidChange("Cube inconnu.");
   return store;
 }

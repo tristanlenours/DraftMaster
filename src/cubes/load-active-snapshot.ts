@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { calculateSnapshotDigest } from "./canonical-snapshot.ts";
+import { publishedCubeDirectory } from "./cube-directory.ts";
 import { loadSnapshot } from "./load-snapshot.ts";
 import {
   validateSnapshot,
@@ -140,9 +141,9 @@ function normalizeRawSnapshot(
 export async function loadActiveCubeSnapshot(
   projectRoot: string,
   cubeKey: string,
+  cubeDirectory = publishedCubeDirectory(projectRoot, cubeKey),
 ): Promise<SnapshotResult<CubeSnapshot>> {
   try {
-    const cubeDirectory = resolve(projectRoot, "data", "cubes", cubeKey);
     const manifest = JSON.parse(await readFile(resolve(cubeDirectory, "cube.json"), "utf8")) as {
       readonly activeSnapshotId?: unknown;
     };

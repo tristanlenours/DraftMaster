@@ -1,5 +1,6 @@
 import { printDraft, printList } from "./proxy-transfer.js";
 import { loadImageWithFallback } from "./card-image.js";
+import { CUBE_CONFIGS } from "./cube-config.js";
 import {
   getCardDisplayName,
   getCardImageFallbackUrl,
@@ -78,7 +79,7 @@ function saveSeat(resumeToken, participantId, cubeKey) {
   localStorage.setItem(seatKey(PARTICIPANT_ID_KEY), participantId);
   if (!activeSalonId) return;
   const day = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-  const label = [cubeLabels[cubeKey] ?? "Salon privé", day].join(" · ");
+  const label = [cubeLabels[cubeKey] ?? CUBE_CONFIGS[cubeKey]?.name ?? "Salon privé", day].join(" · ");
   const others = readSalons().filter(({ salonId }) => salonId !== activeSalonId);
   localStorage.setItem(SALONS_KEY, JSON.stringify([{ salonId: activeSalonId, label }, ...others]));
 }
@@ -298,7 +299,7 @@ function renderLobby(lobby) {
   }
   if (elements.cubeName) {
     elements.cubeName.textContent = lobby.cubeKey
-      ? (cubeLabels[lobby.cubeKey] ?? lobby.cubeKey)
+      ? (cubeLabels[lobby.cubeKey] ?? CUBE_CONFIGS[lobby.cubeKey]?.name ?? lobby.cubeKey)
       : "À choisir par le premier joueur";
   }
   if (elements.cubeLock) {

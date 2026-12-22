@@ -1,4 +1,5 @@
 import type { EnrichedCard, FinalDeckSummary } from "../simulation/detailed-simulation.ts";
+import type { CoachContext, CoachContextResult } from "../cubes/coach-context.ts";
 import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import type {
   DeckArchetype,
@@ -63,6 +64,9 @@ export interface SoloDraftStartInput {
   readonly botIds?: readonly string[] | undefined;
   /** External advice provider; absent means deterministic engine only. */
   readonly languageModel?: CoachLanguageModel | undefined;
+  /** Where cubes are read; absent means the published cubes of the project. */
+  readonly loadContext?:
+    ((cubeKey: string) => Promise<CoachContextResult<CoachContext>>) | undefined;
 }
 
 /** Minimal durable state of an in-progress Solo session; picks are replayed on restore. */

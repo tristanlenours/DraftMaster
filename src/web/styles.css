@@ -14317,3 +14317,262 @@ EFFET WHAOU : REALTIME LIVE TOAST NOTIFICATIONS
 .proxy-variant-btn[aria-pressed="true"]::before {
   content: "✓ ";
 }
+
+/* Guild cubes: made in the app, listed above the published ones */
+.guild-cubes {
+  margin-bottom: 28px;
+  padding: 24px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+.guild-cubes h2,
+.guild-cubes h3 {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+}
+.guild-cubes h3 {
+  margin-top: 22px;
+  font-size: 1rem;
+}
+.guild-cubes p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.guild-cubes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.guild-cubes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.guild-cube-card {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+.guild-cube-card strong {
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+.guild-cube-card:hover {
+  background: var(--bg-card-hover);
+}
+.guild-cube-card[aria-pressed="true"] {
+  border-color: var(--mana-multi);
+}
+.guild-creator {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.guild-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.guild-field textarea,
+.guild-field input,
+.guild-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.guild-field textarea {
+  resize: vertical;
+}
+.guild-field-row,
+#guild-proposal-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  align-items: end;
+  gap: 14px;
+}
+.guild-field-row {
+  margin: 14px 0;
+}
+.guild-creator-buttons,
+.guild-cube-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.guild-cubes .btn-primary-action,
+.guild-btn {
+  justify-content: center;
+  min-height: 44px;
+}
+.guild-cubes .btn-primary-action {
+  color: #1c1303;
+}
+.guild-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.guild-btn:hover {
+  background: var(--bg-card-hover);
+}
+.guild-btn-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.guild-cubes :disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.guild-cubes :focus-visible,
+.guild-cube-actions :focus-visible {
+  outline: 2px solid var(--mana-multi);
+  outline-offset: 2px;
+}
+.guild-creator-status {
+  min-height: 1.55em;
+  margin-top: 12px !important;
+}
+.guild-creator-status.is-error {
+  color: var(--mana-r);
+}
+.guild-proposal {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: 80px;
+}
+#guild-proposal-text {
+  max-width: 75ch;
+  margin-top: 18px;
+}
+.guild-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  list-style: none;
+}
+.guild-figures strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+.guild-warnings {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--mana-multi-border);
+  border-radius: var(--radius-sm);
+}
+.guild-warnings h3 {
+  margin-top: 0;
+}
+.guild-warnings ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.guild-archetypes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+}
+.guild-archetype {
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+}
+.guild-archetype h4,
+.guild-card-list h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--text-primary);
+}
+.guild-archetype p {
+  font-size: 0.9rem;
+}
+.guild-archetype .guild-archetype-facts {
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+.guild-archetype .arch-chips-wrap {
+  margin-top: 12px;
+}
+.guild-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+.guild-pips svg {
+  width: 18px;
+  height: 18px;
+}
+.guild-card-list {
+  margin-top: 20px;
+}
+.guild-card-list summary {
+  padding: 10px 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.guild-card-list section {
+  margin-top: 14px;
+}
+.guild-cube-actions {
+  margin: 24px 0 16px;
+  scroll-margin-top: 90px;
+}
+.guild-cube-actions p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-secondary);
+}
+.guild-cubes [hidden],
+.guild-cube-actions[hidden] {
+  display: none;
+}
+@media (max-width: 640px) {
+  .guild-cubes {
+    padding: 18px 14px;
+  }
+  .guild-cubes-head .btn-primary-action,
+  .guild-cube-actions .guild-btn {
+    width: 100%;
+  }
+}

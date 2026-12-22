@@ -10,6 +10,7 @@ import type {
   PackEvaluationContext,
 } from "../domain/coaching/types.ts";
 import { ArchetypeSynergyProfileRegistry } from "./archetype-synergy-profile.ts";
+import { publishedCubeDirectory } from "./cube-directory.ts";
 import { CubeMetaRegistry } from "./cube-meta.ts";
 import { loadActiveCubeSnapshot } from "./load-active-snapshot.ts";
 import type { CubeSnapshot } from "./validate-snapshot.ts";
@@ -120,14 +121,15 @@ function validatePowerRanking(
 export async function loadCoachContext(
   projectRoot: string,
   cubeKey: string,
+  cubeDirectory = publishedCubeDirectory(projectRoot, cubeKey),
 ): Promise<CoachContextResult<CoachContext>> {
   try {
     const [snapshotResult, catalogResult, cubeMetaResult, rawText, rankingText] = await Promise.all(
       [
-        loadActiveCubeSnapshot(projectRoot, cubeKey),
+        loadActiveCubeSnapshot(projectRoot, cubeKey, cubeDirectory),
         CardCatalog.fromFileCached(resolve(projectRoot, "data", "cards", "master-cards.json")),
-        CubeMetaRegistry.fromFile(resolve(projectRoot, "data", "cubes", cubeKey, "cube-meta.json")),
-        readFile(resolve(projectRoot, "data", "cubes", cubeKey, "cubecobra-raw.json"), "utf8"),
+        CubeMetaRegistry.fromFile(resolve(cubeDirectory, "cube-meta.json")),
+        readFile(resolve(cubeDirectory, "cubecobra-raw.json"), "utf8"),
         readFile(resolve(projectRoot, "data", "power-rankings", "power-ranking-v1.json"), "utf8"),
       ],
     );
@@ -213,7 +215,7 @@ export async function loadCoachContext(
     const rankingResult = validatePowerRanking(ranking, catalog);
     if (!rankingResult.ok) return rankingResult;
 
-    const profilePath = resolve(projectRoot, "data", "cubes", cubeKey, "archetype-synergy-v1.json");
+    const profilePath = resolve(cubeDirectory, "archetype-synergy-v1.json");
     const profileResult = await ArchetypeSynergyProfileRegistry.fromFile(profilePath);
     if (cubeMeta.meta.coachReadiness.status === "ready" && !profileResult.ok) {
       return failure("CONTEXT_NOT_READY", "Le profil d'archétypes requis est absent ou invalide.", {

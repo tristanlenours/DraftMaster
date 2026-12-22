@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { assignRelativeTiers, type CardWithScore } from "../cards/relative-tier-engine.ts";
+import { publishedCubeDirectory } from "../cubes/cube-directory.ts";
 import type { ArchetypeSynergyProfileDocument } from "../cubes/archetype-synergy-profile-types.ts";
 import type { WorkshopCard } from "./workshop.ts";
 
@@ -14,8 +15,11 @@ async function document<T>(path: string): Promise<T> {
   return JSON.parse(await readFile(path, "utf8")) as T;
 }
 
-export async function loadWorkshopAnalysis(root: string, cube: string) {
-  const dir = join(root, "data", "cubes", cube);
+export async function loadWorkshopAnalysis(
+  root: string,
+  cube: string,
+  dir = publishedCubeDirectory(root, cube),
+) {
   const [profile, report, catalog, manifest] = await Promise.all([
     document<ArchetypeSynergyProfileDocument>(join(dir, "archetype-synergy-v1.json")),
     document<{ snapshotId: string; cubeKey: string; maybeboard: Candidate[] }>(
