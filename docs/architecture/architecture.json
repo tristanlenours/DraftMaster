@@ -1,0 +1,554 @@
+{
+  "meta": {
+    "repository": {
+      "url": "https://github.com/tristanlenours/DraftMaster",
+      "revision": "ad785fb4b0f055b8708b378bc62a6870f7e08c14"
+    },
+    "locale": "fr",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "title": "DraftMaster · Architecture de l’application",
+    "translations": {
+      "page.title": "{title}",
+      "legend.title": "Légende",
+      "legend.architecture.frontend": "Interfaces",
+      "legend.architecture.backend": "Traitements",
+      "legend.architecture.database": "Données",
+      "legend.architecture.external": "Service externe",
+      "viewer.theme.dark": "Sombre",
+      "viewer.theme.light": "Clair",
+      "viewer.motion.live": "Animé",
+      "viewer.motion.still": "Fixe",
+      "viewer.export.button": "Exporter",
+      "viewer.export.menu": "Exporter",
+      "viewer.export.share": "Partager",
+      "viewer.common.close": "Fermer",
+      "viewer.nav.back": "Retour",
+      "node.focus": "Explorer {label}",
+      "node.context.architecture": "Composant",
+      "diagram.description.architecture": "Schéma d’architecture généré par Archify."
+    }
+  },
+  "components": [
+    {
+      "id": "web",
+      "label": "Application web",
+      "sublabel": "Interface de jeu",
+      "type": "frontend",
+      "sources": [
+        {
+          "path": "src/web/solo-draft.js",
+          "line": 561,
+          "end_line": 585
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "Serveur Node.js",
+      "sublabel": "Pages et API HTTP",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 867,
+          "end_line": 880
+        },
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 971,
+          "end_line": 997
+        },
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 1039,
+          "end_line": 1039
+        }
+      ]
+    },
+    {
+      "id": "solo",
+      "label": "Draft solo",
+      "sublabel": "Joueur et bots",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/solo-draft/solo-draft-session.ts",
+          "line": 365,
+          "end_line": 381
+        },
+        {
+          "path": "src/solo-draft/http-handler.ts",
+          "line": 220,
+          "end_line": 235
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "label": "Moteur de draft",
+      "sublabel": "Tours et événements",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/solo-draft/solo-draft-session.ts",
+          "line": 850,
+          "end_line": 869
+        },
+        {
+          "path": "src/simulation/simulate-draft.ts",
+          "line": 158,
+          "end_line": 170
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "label": "Simulation CLI",
+      "sublabel": "Graine et rapport JSON",
+      "type": "frontend",
+      "sources": [
+        {
+          "path": "src/cli/simulate-draft.ts",
+          "line": 76,
+          "end_line": 108
+        },
+        {
+          "path": "src/simulation/simulate-draft.ts",
+          "line": 45,
+          "end_line": 85
+        }
+      ]
+    },
+    {
+      "id": "multi",
+      "label": "Multijoueur",
+      "sublabel": "Sessions sur disque",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 520,
+          "end_line": 535
+        },
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 576,
+          "end_line": 578
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "label": "Tournois",
+      "sublabel": "Stockage Supabase",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 579,
+          "end_line": 602
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "label": "Deck Lab",
+      "sublabel": "Analyse de listes",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/deck-lab/http-handler.ts",
+          "line": 87,
+          "end_line": 105
+        }
+      ]
+    },
+    {
+      "id": "ctx",
+      "label": "Contexte du cube",
+      "sublabel": "Cartes et synergies",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/cubes/coach-context.ts",
+          "line": 120,
+          "end_line": 139
+        },
+        {
+          "path": "src/cubes/coach-context.ts",
+          "line": 215,
+          "end_line": 230
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Données JSON",
+      "sublabel": "Catalogue et profils",
+      "type": "database",
+      "sources": [
+        {
+          "path": "src/cubes/coach-context.ts",
+          "line": 125,
+          "end_line": 131
+        },
+        {
+          "path": "src/cubes/coach-context.ts",
+          "line": 216,
+          "end_line": 216
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Préparation",
+      "sublabel": "Fiches individuelles",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "scripts/build-master-catalog.ts",
+          "line": 1,
+          "end_line": 16
+        }
+      ]
+    },
+    {
+      "id": "coach",
+      "label": "Coach de draft",
+      "sublabel": "Classement local",
+      "type": "backend",
+      "sources": [
+        {
+          "path": "src/coach-advice/draft-coach-service.ts",
+          "line": 290,
+          "end_line": 305
+        },
+        {
+          "path": "src/coach-advice/draft-coach-service.ts",
+          "line": 340,
+          "end_line": 362
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "Modèle de langage",
+      "sublabel": "Conseil facultatif",
+      "type": "external",
+      "sources": [
+        {
+          "path": "src/coach-advice/draft-coach-service.ts",
+          "line": 358,
+          "end_line": 412
+        },
+        {
+          "path": "src/coach-advice/draft-coach-service.ts",
+          "line": 530,
+          "end_line": 547
+        }
+      ],
+      "detail": "Sans clé ou si les appels échouent, le coach renvoie son conseil local."
+    },
+    {
+      "id": "companion",
+      "type": "backend",
+      "label": "Companion",
+      "sublabel": "Serveur autonome",
+      "sources": [
+        {
+          "path": "src/companion/server.ts",
+          "line": 474,
+          "end_line": 480
+        },
+        {
+          "path": "src/companion/server.ts",
+          "line": 734,
+          "end_line": 736
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "type": "backend",
+      "label": "Atelier de cubes",
+      "sublabel": "Scans et proxies",
+      "sources": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 657,
+          "end_line": 665
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "web",
+      "to": "api",
+      "label": "Démarre la partie",
+      "citations": [
+        {
+          "path": "src/web/solo-draft.js",
+          "line": 565,
+          "end_line": 579
+        }
+      ],
+      "variant": "emphasis",
+      "id": "edge1"
+    },
+    {
+      "from": "api",
+      "to": "solo",
+      "label": "Transmet le choix",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 971,
+          "end_line": 973
+        },
+        {
+          "path": "src/solo-draft/http-handler.ts",
+          "line": 222,
+          "end_line": 233
+        }
+      ],
+      "variant": "emphasis",
+      "id": "edge2"
+    },
+    {
+      "from": "solo",
+      "to": "engine",
+      "label": "Soumet le tour",
+      "citations": [
+        {
+          "path": "src/solo-draft/solo-draft-session.ts",
+          "line": 850,
+          "end_line": 870
+        }
+      ],
+      "variant": "emphasis",
+      "id": "edge3"
+    },
+    {
+      "from": "cli",
+      "to": "engine",
+      "label": "Simule 45 tours",
+      "citations": [
+        {
+          "path": "src/cli/simulate-draft.ts",
+          "line": 85,
+          "end_line": 102
+        },
+        {
+          "path": "src/simulation/simulate-draft.ts",
+          "line": 77,
+          "end_line": 87
+        },
+        {
+          "path": "src/simulation/simulate-draft.ts",
+          "line": 160,
+          "end_line": 168
+        }
+      ],
+      "id": "edge4"
+    },
+    {
+      "from": "api",
+      "to": "multi",
+      "label": "Parties en ligne",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 867,
+          "end_line": 870
+        }
+      ],
+      "id": "edge5"
+    },
+    {
+      "from": "api",
+      "to": "tour",
+      "label": "Compétitions",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 871,
+          "end_line": 874
+        }
+      ],
+      "id": "edge6"
+    },
+    {
+      "from": "api",
+      "to": "lab",
+      "label": "Évalue une liste",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 875,
+          "end_line": 877
+        },
+        {
+          "path": "src/deck-lab/http-handler.ts",
+          "line": 90,
+          "end_line": 103
+        }
+      ],
+      "id": "edge7"
+    },
+    {
+      "from": "lab",
+      "to": "ctx",
+      "label": "Charge le cube",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 613,
+          "end_line": 625
+        }
+      ],
+      "id": "edge8"
+    },
+    {
+      "from": "multi",
+      "to": "ctx",
+      "label": "Charge le cube",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 460,
+          "end_line": 470
+        },
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 533,
+          "end_line": 533
+        }
+      ],
+      "id": "edge9"
+    },
+    {
+      "from": "solo",
+      "to": "ctx",
+      "label": "Charge le cube",
+      "citations": [
+        {
+          "path": "src/solo-draft/solo-draft-session.ts",
+          "line": 280,
+          "end_line": 287
+        }
+      ],
+      "id": "edge10"
+    },
+    {
+      "from": "ctx",
+      "to": "data",
+      "label": "Lit les fichiers",
+      "citations": [
+        {
+          "path": "src/cubes/coach-context.ts",
+          "line": 125,
+          "end_line": 131
+        },
+        {
+          "path": "src/cubes/coach-context.ts",
+          "line": 216,
+          "end_line": 223
+        }
+      ],
+      "id": "edge11"
+    },
+    {
+      "from": "build",
+      "to": "data",
+      "label": "Génère le catalogue",
+      "citations": [
+        {
+          "path": "scripts/build-master-catalog.ts",
+          "line": 1,
+          "end_line": 16
+        }
+      ],
+      "id": "edge12"
+    },
+    {
+      "from": "solo",
+      "to": "coach",
+      "label": "Demande un avis",
+      "citations": [
+        {
+          "path": "src/solo-draft/solo-draft-session.ts",
+          "line": 1746,
+          "end_line": 1778
+        }
+      ],
+      "id": "edge13"
+    },
+    {
+      "from": "coach",
+      "to": "ai",
+      "label": "Si clé configurée",
+      "citations": [
+        {
+          "path": "src/coach-advice/draft-coach-service.ts",
+          "line": 354,
+          "end_line": 409
+        }
+      ],
+      "id": "edge14"
+    },
+    {
+      "from": "companion",
+      "to": "coach",
+      "label": "Demande un avis",
+      "citations": [
+        {
+          "path": "src/companion/server.ts",
+          "line": 198,
+          "end_line": 211
+        }
+      ],
+      "id": "edge15"
+    },
+    {
+      "from": "api",
+      "to": "studio",
+      "label": "Gère les scans",
+      "citations": [
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 878,
+          "end_line": 880
+        },
+        {
+          "path": "scripts/serve-web.mjs",
+          "line": 657,
+          "end_line": 665
+        }
+      ],
+      "id": "edge16"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Sans accès au modèle",
+      "items": [
+        "Le coach conserve le classement calculé localement si le modèle est désactivé, sans clé ou indisponible."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Après chaque choix en solo",
+      "items": [
+        "Le serveur enregistre la session avant de renvoyer au navigateur le nouvel état de la partie."
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {
+    "mode": "auto"
+  }
+}
