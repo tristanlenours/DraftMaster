@@ -4,6 +4,7 @@ import {
   isAllowedScryfallImageUrl,
   isEligiblePaperPrint,
   isMatchingCardPrint,
+  rankPrintsByPopularity,
   selectBestProxyVariants,
 } from "../../../src/proxy-scans/print-selector.ts";
 import type { ScryfallPrint } from "../../../src/proxy-scans/types.ts";
@@ -34,6 +35,27 @@ function makePrint(overrides: Partial<ScryfallPrint>): ScryfallPrint {
 }
 
 describe("proxy-scans print selector", () => {
+  it("ranks borderless prints first, then popular treatments, and digital prints last", () => {
+    const prints = [
+      makePrint({ id: "digital", digital: true, released_at: "2025-01-01" }),
+      makePrint({ id: "plain-old", released_at: "2021-01-01" }),
+      makePrint({ id: "plain-new", released_at: "2024-01-01" }),
+      makePrint({ id: "secret-lair", set: "sld" }),
+      makePrint({ id: "borderless-lowres", border_color: "borderless", image_status: "lowres" }),
+      makePrint({ id: "borderless-showcase", frame_effects: ["borderless", "showcase"] }),
+    ];
+
+    expect(rankPrintsByPopularity(prints).map(({ id }) => id)).toEqual([
+      "borderless-showcase",
+      "borderless-lowres",
+      "secret-lair",
+      "plain-new",
+      "plain-old",
+      "digital",
+    ]);
+    expect(prints[0]?.id).toBe("digital");
+  });
+
   it("selects a high-res official French classic print and a distinct popular alt-art original", () => {
     const prints: ScryfallPrint[] = [
       makePrint({

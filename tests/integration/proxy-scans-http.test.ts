@@ -365,6 +365,18 @@ describe("Proxy Scans HTTP API integration", () => {
     expect(body.candidates).toHaveLength(2);
   });
 
+  it("lists a card's editions for the cube editor with borderless prints first", async () => {
+    const res = await fetch(
+      `${baseUrl}/api/proxy-scans/prints?oracleId=${LIGHTNING_BOLT_ORACLE_ID}&name=Lightning%20Bolt&editions=1`,
+    );
+    expect(await res.json()).toMatchObject({
+      editions: [
+        { scryfallId: "en-bolt-sld", borderless: true },
+        { scryfallId: "fr-bolt-hd", borderless: false },
+      ],
+    });
+  });
+
   it("proxies allowlisted Scryfall CDN images with disk caching and rejects non-Scryfall URLs", async () => {
     const badRes = await fetch(
       `${baseUrl}/api/proxy-scans/image?url=${encodeURIComponent("http://127.0.0.1:3000/secret.png")}`,

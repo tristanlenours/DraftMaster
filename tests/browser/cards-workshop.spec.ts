@@ -167,8 +167,27 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
       .soft(copies.first().locator(".copy-name"))
       .toHaveAccessibleDescription(/Rare.*1/, { timeout: 500 });
     await expect.soft(copies.first().locator(".copy-rarity")).toHaveText("R", { timeout: 500 });
+    const edition = { lang: "en", setCode: "tst", rarity: "uncommon" };
+    await page.route(
+      "**/api/proxy-scans/prints**",
+      (r) =>
+        r.fulfill({
+          json: {
+            ok: true,
+            editions: [
+              { ...edition, scryfallId: id, collectorNumber: "123", borderless: true },
+              { ...edition, scryfallId: maybe.id, collectorNumber: "124", borderless: false },
+            ],
+          },
+        }),
+      { times: 1 },
+    );
     await copies.first().locator(".copy-edit").press("Enter");
     await expect(page.locator("#edition-current")).toContainText("ISD");
+    await expect(page.locator("#edition-choices h3")).toHaveText([
+      "Sans bordure (1)",
+      "Autres visuels (1)",
+    ]);
     await page.locator("#edition-choices button").first().click();
     await expect(page.locator("#cards-status")).toContainText("édition mise à jour");
     await expect(copies.first().locator(".copy-edit")).toHaveAccessibleName(/TST/);

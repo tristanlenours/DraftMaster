@@ -338,6 +338,33 @@ export function scoreOriginalPopularPrint(
   return score;
 }
 
+/** Same test for the badge, the ranking and the edition picker. */
+export function isBorderlessPrint(print: ScryfallPrint): boolean {
+  return print.border_color === "borderless" || (print.frame_effects ?? []).includes("borderless");
+}
+
+/**
+ * Orders every printing of one card for the cube's edition picker: borderless first, then by
+ * how sought-after the treatment is. Digital or unscanned printings close the list.
+ */
+export function rankPrintsByPopularity(prints: readonly ScryfallPrint[]): readonly ScryfallPrint[] {
+  return prints
+    .map((print) => ({
+      print,
+      borderless: Number(isBorderlessPrint(print)),
+      eligible: Number(isEligiblePaperPrint(print)),
+      score: scoreOriginalPopularPrint(print, null),
+    }))
+    .sort(
+      (a, b) =>
+        b.borderless - a.borderless ||
+        b.eligible - a.eligible ||
+        b.score - a.score ||
+        (b.print.released_at ?? "").localeCompare(a.print.released_at ?? ""),
+    )
+    .map(({ print }) => print);
+}
+
 export function toProxyScanVariant(
   print: ScryfallPrint,
   score: number,
@@ -347,8 +374,7 @@ export function toProxyScanVariant(
   const pngUrl = uris?.png ?? uris?.large ?? uris?.normal ?? "";
   const largeUrl = uris?.large ?? uris?.normal ?? pngUrl;
   const illustrationId = getIllustrationId(print);
-  const borderless =
-    print.border_color === "borderless" || (print.frame_effects ?? []).includes("borderless");
+  const borderless = isBorderlessPrint(print);
   const isOfficialFrenchScan = print.lang === "fr";
 
   let backFace: ProxyScanBackFace | undefined;

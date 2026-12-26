@@ -23,7 +23,7 @@ import { SoloDraftController, openDeckShowcaseModal } from "./solo-draft.js";
 import { initTournamentManagementView, queueTournament } from "./tournaments.js";
 import { refreshWorkshop, workshop } from "./cube-workshop.js";
 import { queuePrintCard } from "./proxy-transfer.js";
-import { initProxyStudioView, openProxyPickerForCard } from "./proxy-studio.js";
+import { initProxyStudioView } from "./proxy-studio.js";
 
 // Solo Draft & Leaderboard State
 let soloDraftCtrl = null;
@@ -561,16 +561,6 @@ function setupEventListeners() {
   elements.mobileNavProxies?.addEventListener("click", () => {
     navigateTo("proxies");
     closeMobileNav();
-  });
-
-  // Card detail modal shortcut to Proxy Scans & Print Picker
-  document.getElementById("modal-open-proxy-btn")?.addEventListener("click", () => {
-    const activeCard = state.selectedCard;
-    if (!activeCard) return;
-    closeModal();
-    void initProxyStudioView(state.activeCubeKey).then(() => {
-      void openProxyPickerForCard(activeCard);
-    });
   });
 
   // Close mobile drawer on Escape key
