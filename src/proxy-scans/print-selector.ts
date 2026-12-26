@@ -483,19 +483,18 @@ export function selectBestProxyVariants(
     : null;
 
   // Build deduplicated candidate list for the interactive Print Picker UI
-  // (preferring FR over EN when two prints share the exact same set + collector_number)
-  const bySetCollector = new Map<string, ScryfallPrint>();
-  for (const print of pool) {
-    const key = `${print.set}#${print.collector_number ?? print.id}`;
-    const existing = bySetCollector.get(key);
-    if (!existing) {
-      bySetCollector.set(key, print);
-    } else if (existing.lang !== "fr" && print.lang === "fr") {
-      bySetCollector.set(key, print);
-    }
-  }
+  // (preferring FR over EN when two prints share the exact same set + collector_number).
+  // An HD English scan stays offered next to a French twin that is only low definition.
+  const editionKey = (print: ScryfallPrint) => `${print.set}#${print.collector_number ?? print.id}`;
+  const frenchTwins = new Map(
+    pool.filter((print) => print.lang === "fr").map((print) => [editionKey(print), print]),
+  );
+  const offered = pool.filter((print) => {
+    const twin = print.lang === "fr" ? undefined : frenchTwins.get(editionKey(print));
+    return !twin || (Boolean(print.highres_image) && !twin.highres_image);
+  });
 
-  const candidates = [...bySetCollector.values()]
+  const candidates = offered
     .map((print) =>
       toProxyScanVariant(
         print,
