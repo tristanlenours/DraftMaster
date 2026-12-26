@@ -108,6 +108,7 @@ export const state = {
   publishedPrints: {},
   cards: [],
   selectedType: "ALL",
+  selectedColor: "ALL",
   selectedCosts: new Set(),
   selectedRarities: new Set(),
   searchQuery: "",

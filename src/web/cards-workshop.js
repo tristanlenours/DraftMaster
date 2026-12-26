@@ -4,6 +4,7 @@ import { CUBE_CONFIGS } from "./cube-config.js";
 import { workshop, workshopError, refreshWorkshop, install } from "./cube-workshop.js";
 import { scanUrl, backupUrl } from "./workshop-print.js";
 import { savePersonalPrinting } from "./proxy-library.js";
+import { typeColumns } from "./type-columns.js";
 
 const el = (id) => document.getElementById(id);
 let compact = true,
@@ -26,6 +27,7 @@ export function rarityOf(card) {
 
 function resetFilters() {
   state.selectedType = elements.typeSelect.value = "ALL";
+  state.selectedColor = "ALL";
   state.selectedCosts.clear();
   state.selectedRarities.clear();
   state.maybeboardSectionFilter = "ALL";
@@ -400,30 +402,67 @@ const terrainIcon =
 const pencil =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 5-1 13-13-4-4L4 16zM14 6l4 4"/></svg>';
 
-function groupByColor(cards) {
-  const groups = new Map(columns.map(({ key }) => [key, new Map()]));
-  for (const card of cards) {
-    const colors = [...(card.colors || [])].sort().join("");
-    const key = card.isLand ? "LAND" : colors.length > 1 ? "MULTI" : colors || "COLORLESS";
-    const byType = groups.get(key) || groups.get("COLORLESS");
-    const front = (card.typeLine || "").split(" // ")[0].split(" — ")[0].split(/\s+/u);
-    const type = Object.keys(types).find((t) => front.includes(t));
-    const section =
-      key === "MULTI"
-        ? guilds[colors] || "3 couleurs et +"
-        : card.isLand
-          ? guilds[colors] || "Autres terrains"
-          : types[type] || "Autres";
-    if (!byType.has(section)) byType.set(section, []);
-    byType.get(section).push(card);
+function groupBy(items, keyOf) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = keyOf(item);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
   }
   return groups;
 }
 
-function copyRow(card, edit, createItem, showPrinting) {
+export function colorKeyOf(card) {
+  if (card.isLand) return "LAND";
+  const colors = card.colors || [];
+  if (colors.length > 1) return "MULTI";
+  return columns.some(({ key }) => key === colors[0]) ? colors[0] : "COLORLESS";
+}
+
+function sectionOf(card, byGuild) {
+  const guild = guilds[[...(card.colors || [])].sort().join("")];
+  if (card.isLand) return guild || "Autres terrains";
+  if (byGuild) return guild || "3 couleurs et +";
+  const front = (card.typeLine || "").split(" // ")[0].split(" — ")[0].split(/\s+/u);
+  return types[Object.keys(types).find((type) => front.includes(type))] || "Autres";
+}
+
+const sectionOrder = [
+  ...Object.values(types),
+  "Autres terrains",
+  ...Object.values(guilds),
+  "3 couleurs et +",
+  "Autres",
+];
+
+/** Cards of one colour, by section, in reading order. */
+function sectionsOf(cards, byGuild) {
+  const sections = groupBy(cards, (card) => sectionOf(card, byGuild));
+  return sectionOrder
+    .filter((title) => sections.has(title))
+    .map((title) => ({ title, cards: sections.get(title) }));
+}
+
+function groupedByTribe() {
+  return (
+    state.cardsViewMode === "maybeboard" &&
+    state.maybeboardGroupBy === "tribe" &&
+    (state.cubesSuggestions[state.activeCubeKey]?.maybeboard || []).some(
+      (item) => item.section === "tribal",
+    )
+  );
+}
+
+/** The colour the list is narrowed to; the ranking and the tribal board always show them all. */
+export function colorFilter() {
+  return compact && !groupedByTribe() ? state.selectedColor : "ALL";
+}
+
+function copyRow(card, edit, createItem, { showPrinting, showCost }) {
   const row = document.createElement("div");
   row.className = "mana-copy";
   row.dataset.rarity = rarityOf(card);
+  row.dataset.color = colorKeyOf(card);
   row.dataset.cost = card.isLand ? "land" : (card.cmc ?? "?");
   const name = getCardDisplayName(card, state.cardLanguage);
   const title = [name, label(card), rarities[row.dataset.rarity]].filter(Boolean).join(" · ");
@@ -460,7 +499,7 @@ function copyRow(card, edit, createItem, showPrinting) {
     text.append(item.querySelector(".card-item-name"), caption);
     item.prepend(text);
   }
-  if (!card.isLand) {
+  if (showCost && !card.isLand) {
     const cost = document.createElement("span");
     cost.className = "copy-cost";
     cost.textContent = row.dataset.cost;
@@ -709,7 +748,7 @@ function renderTribalBoard(board, cards, edit, createItem) {
       jumps.append(jump);
 
       for (const card of list) {
-        const row = copyRow(card, edit, createItem, false);
+        const row = copyRow(card, edit, createItem, { showPrinting: false, showCost: true });
         const item = row.querySelector(".copy-name");
         const captionText = tribalCaptionOf(card, group.key);
         if (item) {
@@ -756,78 +795,185 @@ function renderTribalBoard(board, cards, edit, createItem) {
     jump.textContent = "🌐";
     jumps.append(jump);
 
-    const universalHost = document.createElement("div");
-    renderColumns(universalHost, universalCards, edit, createItem);
-    const universalGrid = universalHost.querySelector(".cube-columns");
-    if (universalGrid) section.append(universalGrid);
+    section.append(colorColumns(universalCards, edit, createItem));
     nodes.push(section);
   }
 
   board.replaceChildren(...nodes);
 }
 
-function renderColumns(board, cards, edit, createItem) {
-  const groups = groupByColor(cards);
-  const counts = new Map();
-  for (const card of cards) counts.set(card.oracleId, (counts.get(card.oracleId) || 0) + 1);
-  const order = [
-    ...Object.values(types),
-    "Autres terrains",
-    ...Object.values(guilds),
-    "3 couleurs et +",
-    "Autres",
-  ];
-  const jumps = document.createElement("nav");
-  jumps.setAttribute("aria-label", "Aller à une couleur");
-  jumps.className = "color-jumps";
+/** Cards of a section in one block per mana value, its cost standing on the left. */
+function costGroups(cards, makeRow) {
+  const sortName = new Intl.Collator(state.cardLanguage).compare;
+  const nameOf = (card) => getCardDisplayName(card, state.cardLanguage);
+  const costOf = (card) => (card.isLand ? "land" : (card.cmc ?? "?"));
+  const sorted = [...cards].sort(
+    (a, b) => (a.cmc ?? Infinity) - (b.cmc ?? Infinity) || sortName(nameOf(a), nameOf(b)),
+  );
+  return [...groupBy(sorted, costOf)].map(([cost, group]) => {
+    const block = document.createElement("div");
+    block.className = "cost-group";
+    const rows = document.createElement("div");
+    rows.className = "cost-cards";
+    rows.append(...group.map(makeRow));
+    if (cost !== "land") {
+      block.setAttribute("role", "group");
+      block.setAttribute(
+        "aria-label",
+        "Valeur de mana " + cost + " · " + group.length + (group.length > 1 ? " cartes" : " carte"),
+      );
+      const rail = document.createElement("div");
+      rail.className = "cost-rail";
+      rail.setAttribute("aria-hidden", "true");
+      const value = document.createElement("span");
+      value.textContent = cost;
+      rail.append(value);
+      block.append(rail);
+    }
+    block.append(rows);
+    return block;
+  });
+}
+
+function heading(tag, content, count) {
+  const title = document.createElement(tag);
+  title.innerHTML = content + "<span>" + count + "</span>";
+  return title;
+}
+
+function colorBar(board, cards, redraw) {
+  const counts = groupBy(cards, colorKeyOf);
+  const bar = document.createElement("div");
+  bar.className = "color-filter";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Filtrer par couleur");
+  const current = colorFilter();
+  for (const { key, label } of [{ key: "ALL", label: "Toutes" }, ...columns]) {
+    const count = key === "ALL" ? cards.length : (counts.get(key)?.length ?? 0);
+    const active = key === current;
+    const choice = button("", () => {
+      state.selectedColor = active ? "ALL" : key;
+      redraw();
+      board.querySelector('.color-filter [data-color="' + key + '"]').focus({ preventScroll: true });
+      if (board.getBoundingClientRect().top < 0) board.scrollIntoView({ block: "start" });
+    });
+    choice.dataset.color = key;
+    choice.disabled = !count && !active;
+    choice.setAttribute("aria-pressed", String(active));
+    choice.setAttribute("aria-label", label + " · " + count);
+    choice.title = label;
+    choice.innerHTML =
+      (key === "ALL" ? "" : MANA_SVGS[key] || terrainIcon) +
+      '<span class="color-name">' +
+      label +
+      '</span><span class="color-count">' +
+      count +
+      "</span>";
+    bar.append(choice);
+  }
+  return bar;
+}
+
+function rowMaker(cards, edit, createItem) {
+  const copies = groupBy(cards, (card) => card.oracleId);
+  return (card) =>
+    copyRow(card, edit, createItem, {
+      showPrinting: copies.get(card.oracleId).length > 1 || cards.length < 10,
+      showCost: false,
+    });
+}
+
+function colorColumns(cards, edit, createItem) {
+  const makeRow = rowMaker(cards, edit, createItem);
+  const byColor = groupBy(cards, colorKeyOf);
   const grid = document.createElement("div");
   grid.className = "cube-columns";
-  const sortName = new Intl.Collator(state.cardLanguage).compare;
   for (const { key, label } of columns) {
-    const sections = groups.get(key);
-    if (!sections.size) continue;
+    const own = byColor.get(key);
+    if (!own) continue;
     const column = document.createElement("section");
     column.className = "cube-column";
     column.dataset.color = key;
-    const heading = document.createElement("h3");
-    heading.tabIndex = -1;
-    const count = [...sections.values()].reduce((sum, group) => sum + group.length, 0);
-    const symbol = MANA_SVGS[key] || terrainIcon;
-    heading.innerHTML = symbol + label + "<span>" + count + "</span>";
-    column.append(heading);
-    const jump = button("", () => {
-      heading.focus({ preventScroll: true });
-      column.scrollIntoView({ block: "start" });
-    });
-    jump.setAttribute("aria-label", label + " · " + count);
-    jump.innerHTML = symbol;
-    jumps.append(jump);
-    for (const title of order) {
-      const group = sections.get(title);
-      if (!group) continue;
-      const sub = document.createElement("h4");
-      sub.textContent = title;
-      const total = document.createElement("span");
-      total.textContent = group.length;
-      sub.append(total);
-      column.append(sub);
-      group.sort(
-        (a, b) =>
-          (a.cmc ?? Infinity) - (b.cmc ?? Infinity) ||
-          sortName(
-            getCardDisplayName(a, state.cardLanguage),
-            getCardDisplayName(b, state.cardLanguage),
-          ),
+    column.append(heading("h3", (MANA_SVGS[key] || terrainIcon) + label, own.length));
+    for (const section of sectionsOf(own, key === "MULTI"))
+      column.append(
+        heading("h4", section.title, section.cards.length),
+        ...costGroups(section.cards, makeRow),
       );
-      for (const card of group)
-        column.append(
-          copyRow(card, edit, createItem, counts.get(card.oracleId) > 1 || cards.length < 10),
-        );
-    }
     grid.append(column);
   }
   grid.style.setProperty("--columns", grid.childElementCount);
-  board.replaceChildren(jumps, grid);
+  return grid;
+}
+
+const TRACK_WIDTH = 200;
+let widthWatcher = null;
+
+/** One colour only: its types become the columns and share the whole width. */
+function typeBoard(board, cards, color, edit, createItem) {
+  const makeCopy = rowMaker(cards, edit, createItem);
+  const makeRow = (card) => {
+    const row = makeCopy(card);
+    if (color === "MULTI") row.querySelector(".copy-name").prepend(colorPips(card.colors));
+    return row;
+  };
+  const sections = new Map();
+  for (const section of sectionsOf(cards, false)) {
+    const element = document.createElement("section");
+    element.className = "cube-column type-section";
+    element.dataset.color = color;
+    const body = document.createElement("div");
+    body.className = "type-cards";
+    body.append(...costGroups(section.cards, makeRow));
+    element.append(heading("h3", section.title, section.cards.length), body);
+    sections.set(section.title, { element, count: section.cards.length });
+  }
+  const grid = document.createElement("div");
+  grid.className = "type-columns";
+  const sizes = [...sections].map(([title, { count }]) => ({ title, count }));
+  let tracks = 0;
+  const arrange = () => {
+    const width = board.clientWidth;
+    const available = width <= 520 ? 1 : Math.floor(width / TRACK_WIDTH);
+    if (available === tracks) return;
+    tracks = available;
+    const layout = typeColumns(sizes, tracks);
+    grid.style.setProperty(
+      "--tracks",
+      layout.reduce((sum, { span }) => sum + span, 0),
+    );
+    grid.replaceChildren(
+      ...layout.map(({ titles, span }) => {
+        const column = document.createElement("div");
+        column.className = "type-column";
+        column.style.setProperty("--span", span);
+        column.append(...titles.map((title) => sections.get(title).element));
+        return column;
+      }),
+    );
+  };
+  arrange();
+  widthWatcher = new ResizeObserver(arrange);
+  widthWatcher.observe(board);
+  return grid;
+}
+
+function renderColumns(board, cards, redraw, edit, createItem) {
+  const color = colorFilter();
+  const bar = colorBar(board, cards, redraw);
+  if (color === "ALL") {
+    board.replaceChildren(bar, colorColumns(cards, edit, createItem));
+    return;
+  }
+  const own = cards.filter((card) => colorKeyOf(card) === color);
+  if (own.length) {
+    board.replaceChildren(bar, typeBoard(board, own, color, edit, createItem));
+    return;
+  }
+  const empty = document.createElement("p");
+  empty.className = "color-empty";
+  empty.textContent = "Aucune carte de cette couleur avec ces filtres.";
+  board.replaceChildren(bar, empty);
 }
 
 function syncFilters(view, redraw) {
@@ -853,7 +999,7 @@ function syncFilters(view, redraw) {
   filters.textContent = count ? "Filtres (" + count + ")" : "Filtres";
   filters.onclick = () =>
     filters.setAttribute("aria-expanded", String(view.classList.toggle("show-filters")));
-  el("cards-reset").disabled = !count && !state.searchQuery;
+  el("cards-reset").disabled = !count && !state.searchQuery && colorFilter() === "ALL";
   el("cards-reset").onclick = () => {
     resetFilters();
     redraw();
@@ -915,7 +1061,8 @@ export function renderWorkshopCards(cards, redraw, createItem) {
   updateSelection();
   const edit = list && editor(cube, list, redraw);
   const focusedSlot = document.activeElement?.closest(".copy-edit")?.dataset.slot;
-  const hasTribalBar = renderTribalBar(cube, maybe, redraw);
+  renderTribalBar(cube, maybe, redraw);
+  widthWatcher?.disconnect();
   board.replaceChildren();
   if (focusedSlot !== undefined) elements.cardSearchInput.focus({ preventScroll: true });
   if (!compact) return false;
@@ -929,10 +1076,10 @@ export function renderWorkshopCards(cards, redraw, createItem) {
       board.append(button("Effacer les filtres", () => el("cards-reset").click()));
     return true;
   }
-  if (hasTribalBar && state.maybeboardGroupBy === "tribe") {
+  if (groupedByTribe()) {
     renderTribalBoard(board, cards, edit, createItem);
   } else {
-    renderColumns(board, cards, edit, createItem);
+    renderColumns(board, cards, redraw, edit, createItem);
   }
   if (focusedSlot !== undefined)
     board

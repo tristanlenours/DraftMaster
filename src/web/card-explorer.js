@@ -1,6 +1,6 @@
 import {currentCards,workshop} from "./cube-workshop.js";
 import {physicalCopies} from "./workshop-print.js";
-import {renderWorkshopCards, rarityOf} from "./cards-workshop.js";
+import {renderWorkshopCards, rarityOf, colorFilter, colorKeyOf} from "./cards-workshop.js";
 import {libraryCards,maybeCards} from "./proxy-library.js";
 // Card explorer: tier matrix, list views, filtering and the hover popover.
 import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, withPublishedPrint, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
@@ -101,7 +101,10 @@ function getFilteredCards() {
 
 // Render Limited Grades Matrix
 export function renderMatrix() {
-  const filteredCards = getFilteredCards();
+  const matchingCards = getFilteredCards();
+  const color = colorFilter();
+  const filteredCards =
+    color === "ALL" ? matchingCards : matchingCards.filter((card) => colorKeyOf(card) === color);
   const cubeKey = state.activeCubeKey;
 
   const totalInCube = workshop(cubeKey)?.cards.length ?? currentCards(cubeKey,libraryCards()).length;
@@ -168,7 +171,7 @@ export function renderMatrix() {
   // Clear mobile list
   elements.mobileTierList.innerHTML = "";
   hideCardPopover();
-  if (renderWorkshopCards(filteredCards, renderMatrix, createCardMatrixItem)) return;
+  if (renderWorkshopCards(matchingCards, renderMatrix, createCardMatrixItem)) return;
 
   // Bucket cards by Tier -> Color
   const buckets = {};
