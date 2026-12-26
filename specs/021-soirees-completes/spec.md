@@ -25,6 +25,10 @@ Cette spécification remplace, dans `specs/006-multiplayer-draft/spec.md`, les r
 13. Il reste toujours au moins un joueur actif. Une table ne se joue jamais toute seule.
 14. Le journal garde chaque remplacement, chaque reprise et chaque choix automatique.
 
+## Redéploiement
+
+15. Un redéploiement n’efface pas une soirée en cours. Quand `CUBE_WORKSHOP_DIR` est défini, les Salons et les sessions Solo sont enregistrés sous ce dossier, donc sur le même volume durable que les cubes de guilde. Sans cette variable, ils restent sous `data/`. Chacun reprend avec le même Accès de reprise.
+
 ## Hors périmètre
 
 Notification hors du site, liste publique des Salons, exclusion d’un joueur avant le départ et stockage partagé entre plusieurs serveurs. Créer un cube avec l’IA fera l’objet d’une autre spécification.

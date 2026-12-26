@@ -19,7 +19,7 @@ Le token est prive, stocke localement dans le navigateur et persiste uniquement 
 
 ## Stockage et reconstruction
 
-Le runtime web actuel utilise par defaut `data/multiplayer-draft/global.json` pour le Salon commun et `data/multiplayer-draft/salons/<id>.json` pour chaque Salon prive. Ces fichiers contiennent les choix des joueurs : ils sont ignores par Git. L'adapter ecrit un fichier temporaire en mode `0600`, puis le renomme atomiquement. Le journal d'evenements et les Sessions permettent de reconstruire Salon, Tour, choix, pools et ateliers apres redemarrage sur une instance unique avec disque persistant.
+Le runtime web actuel utilise par defaut `data/multiplayer-draft/global.json` pour le Salon commun et `data/multiplayer-draft/salons/<id>.json` pour chaque Salon prive. Quand `CUBE_WORKSHOP_DIR` est defini (a faire en production), les deux passent sous ce dossier (`multiplayer-draft/`), avec les sessions Solo (`draft-sessions/`) : un seul volume durable suffit. Les fichiers deja presents sous `data/` ne sont pas deplaces. Ces fichiers contiennent les choix des joueurs : ils sont ignores par Git. L'adapter ecrit un fichier temporaire en mode `0600`, puis le renomme atomiquement. Le journal d'evenements et les Sessions permettent de reconstruire Salon, Tour, choix, pools et ateliers apres redemarrage sur une instance unique avec disque persistant.
 
 Pour une production multi-instance, appliquer la section multijoueur de `supabase/schema.sql` et brancher `createSupabaseMultiplayerDraftStore` sur un gateway service-role qui appelle `commit_multiplayer_lobby`. Les tables sont protegees par RLS et leurs droits `anon`/`authenticated` sont revoques ; seul le backend service-role doit pouvoir executer la transaction.
 
