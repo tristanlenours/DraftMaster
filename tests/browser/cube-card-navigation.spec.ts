@@ -67,6 +67,7 @@ test("Papayou shows the selected prints from cube detail to the 360 px card list
   await expect(page.locator(".mana-copy")).toHaveCount(1);
   await page.locator(".mana-copy .card-item-name").click();
   await expect(page.locator("#modal-card-image")).toHaveAttribute("src", new RegExp(minaHarker));
+  await expect(page.locator("#card-modal")).not.toContainText("Scans HD");
   await expect(page.locator("#modal-print-link")).toHaveAttribute(
     "href",
     new RegExp("edition=" + minaHarker),

@@ -2,7 +2,12 @@ import { linkedTokens } from "./tokens.ts";
 import { InvalidChange } from "../cube-workshop/workshop.ts";
 import { cardNameToSlug } from "../cards/types.ts";
 import type { ProxyCardFallbackInput, ProxyScanVariant, ScryfallPrint } from "./types.ts";
-import { selectBestProxyVariants, toProxyScanVariant } from "./print-selector.ts";
+import {
+  isBorderlessPrint,
+  rankPrintsByPopularity,
+  selectBestProxyVariants,
+  toProxyScanVariant,
+} from "./print-selector.ts";
 import {
   readJsonBody,
   sendJson,
@@ -190,19 +195,20 @@ function selectPrints(
     ),
     ...(editions
       ? {
-          editions: prints
-            .filter(
+          editions: rankPrintsByPopularity(
+            prints.filter(
               (p) =>
                 p.oracle_id === resolvedOracleId && (p.image_uris ?? p.card_faces?.[0]?.image_uris),
-            )
-            .map((p) => ({
-              scryfallId: p.id,
-              lang: p.lang,
-              setCode: p.set,
-              collectorNumber: p.collector_number,
-              rarity: p.rarity,
-              doubleFaced: !!p.card_faces?.[1]?.image_uris,
-            })),
+            ),
+          ).map((p) => ({
+            scryfallId: p.id,
+            lang: p.lang,
+            setCode: p.set,
+            collectorNumber: p.collector_number,
+            rarity: p.rarity,
+            borderless: isBorderlessPrint(p),
+            doubleFaced: !!p.card_faces?.[1]?.image_uris,
+          })),
         }
       : {}),
   };

@@ -255,10 +255,20 @@ function choosePrinting(copy, { cube, list, maybe, redraw, subtitle, save }) {
         " · " +
         (variants.length
           ? copy
-            ? "Choisir une autre édition"
+            ? "Changer le visuel"
             : "Choisir une édition pour ajouter dans " + destination
           : "Aucune impression disponible.");
-      for (const variant of variants) {
+      const borderless = variants.filter((variant) => variant.borderless);
+      const others = variants.filter((variant) => !variant.borderless);
+      const grouped = borderless.length > 0 && others.length > 0;
+      for (const variant of [...borderless, ...others]) {
+        if (grouped && (variant === borderless[0] || variant === others[0])) {
+          const heading = document.createElement("h3");
+          heading.textContent = variant.borderless
+            ? "Sans bordure (" + borderless.length + ")"
+            : "Autres visuels (" + others.length + ")";
+          choices.append(heading);
+        }
         const b = button(
           [label(variant), rarities[rarityOf(variant)]].filter(Boolean).join(" · "),
           () => {
@@ -511,7 +521,7 @@ function copyRow(card, edit, createItem, { showPrinting, showCost }) {
     change.className = "copy-edit";
     change.dataset.slot = card.slot;
     change.innerHTML = pencil;
-    change.title = "Modifier l’édition ou retirer · " + title;
+    change.title = "Changer le visuel ou retirer · " + title;
     change.setAttribute("aria-label", change.title);
     row.append(change);
   }
