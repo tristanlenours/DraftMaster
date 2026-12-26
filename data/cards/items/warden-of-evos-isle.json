@@ -74,20 +74,73 @@
         "cost-reducer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Warden of Evos Isle est le moteur de tempo privilégié d'Azorius Fliers : une 2/2 Vol pour {2}{U} qui réduit de {1} le coût de toutes vos créatures volantes. Dans ce cube rempli de volants à forte valeur (Mulldrifter, Mist Raven, Seraph of Dawn, Cloudreader Sphinx), il vous permet de doubler vos sorts dès le Tour Pivot et de prendre un avantage aérien décisif.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez Warden of Evos Isle au tour 3 si votre main contient plusieurs volants afin de lancer Mist Raven pour {1}{U}{U} ou Mulldrifter pour {3}{U} dès le tour 4 ! Rappel de règles précieux : la réduction de {1} s'applique aussi aux coûts alternatifs comme l'Évocation de Mulldrifter (qui ne coûte plus que {1}{U} !) ou la Grâce, mais pas au Ninjutsu (qui est une capacité activée).",
+        "keySynergies": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "rampe",
+            "description": "Réduit Mulldrifter à {3}{U} en incantation normale et à seulement {1}{U} en Évocation, un gain de tempo énorme."
+          },
+          {
+            "cardName": "Mist Raven",
+            "synergyType": "tempo",
+            "description": "Permet de lancer Mist Raven dès le tour 3 ou 4 pour seulement {1}{U}{U} et enchaîner deux menaces dans le même tour."
+          },
+          {
+            "cardName": "Seraph of Dawn",
+            "synergyType": "rampe",
+            "description": "Accélère cette 2/4 Vol Lien de vie à 3 manas pour verrouiller la course contre les decks agressifs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Accélère Mulldrifter, Mist Raven et Kor Skyfisher d'un tour entier tout en menaçant lui-même dans les airs."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "C+",
             "winrateOrScore": "Score 18.3",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Réduit le coût de vos volants (Faerie Seer, Pestermite, Stitched Drake) pour dérouler plus vite sous protection."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disfigure",
+            "synergyType": "anti-créature",
+            "description": "Élimine le Warden 2/2 pour un seul mana noir avant qu'il ne réduise le coût d'un seul volant."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "anti-créature",
+            "description": "Tue immédiatement l'accélérateur pour {R} et brise votre tour 4 explosif."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper",
+            "description": "Nettoie Warden of Evos Isle et la majorité des petits volants qu'il accélère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp et Gruul Stompy : déborde le ciel avant que les bloqueurs verts n'arrivent et accélère vos effets de bounce."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence et Red Deck Wins : son corps 2/2 meurt facilement sur les anti-créatures à 1–2 manas avant de rentabiliser sa réduction."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

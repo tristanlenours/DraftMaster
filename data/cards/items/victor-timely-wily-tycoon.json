@@ -75,20 +75,75 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Victor Timely, Wily Tycoon est un moteur de valeur à 5 mana taillé pour Izzet et Dimir : à son arrivée, il relance gratuitement depuis le cimetière un artefact, éphémère ou rituel de valeur de mana ≤ 4. Juste après le tour pivot T3-T4, il génère un 2-pour-1 immédiat en rejouant un anti-créature, un sort de pioche massif ou un artefact clé, tout en laissant un corps 3/4 solide. Sa limite est sa dépendance totale au cimetière et son coût de 5 mana en vitesse de rituel.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne jouez pas Victor Timely à vide : assurez-vous d'avoir un sort à fort impact (valeur de mana 2 à 4 comme Stock Up, Expressive Iteration, Fell ou un artefact à ETB) au cimetière avant le tour 5. Le sort est lancé sans payer son coût lors de la résolution de la capacité déclenchée, ce qui déclenche aussi vos payoffs de sorts non-créature (Third Path Iconoclast, Coruscation Mage). Si vous avez un effet de bounce ou de blink, rejouer Victor Timely vous offre un second sort gratuit.",
+        "keySynergies": [
+          {
+            "cardName": "Stock Up",
+            "synergyType": "value",
+            "description": "Relancer ce rituel à 3 mana gratuitement via Victor Timely creuse 5 cartes de profondeur tout en posant une 3/4."
+          },
+          {
+            "cardName": "Expressive Iteration",
+            "synergyType": "value",
+            "description": "Un sort bon marché qui remplit tôt le cimetière et se transforme en avantage de cartes massif lorsqu'il est rejoué au tour 5."
+          },
+          {
+            "cardName": "This Town Ain't Big Enough",
+            "synergyType": "engine",
+            "description": "Peut remonter Victor Timely pour relancer un autre sort du cimetière, ou être elle-même relancée gratuitement par Victor."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B",
             "winrateOrScore": "Score 26.4",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Relance gratuitement Expressive Iteration, Stock Up ou un burn/artefact clé pour un 2-pour-1 décisif au tour 5."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B-",
+            "winrateOrScore": "Score 26.4",
+            "comment": "Recycle vos anti-créatures noirs ou sorts de pioche tout en stabilisant le sol avec son corps 3/4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "graveyard-hate",
+            "description": "Exiler le cimetière en réponse à la capacité d'arrivée de Victor Timely annule complètement le sort gratuit."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "graveyard-hate",
+            "description": "Nettoie vos meilleures cibles au cimetière tour après tour avant que vous n'atteigniez 5 mana."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Empêche à la fois la 3/4 et le déclenchement de l'ETB pour seulement 2 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & Golgari Midrange : dans les parties d'attrition, une 3/4 couplée à un sort gratuit crée un avantage décisif.",
+            "Gruul Midrange : relancer un anti-créature ou un bounce tout en posant une 3/4 bloqueuse retourne la table."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro : 5 mana peut arriver trop tard si vous êtes déjà submergé au tour 4.",
+            "Decks blancs/verts avec hate de cimetière : perdre ses cibles transforme Victor en simple 3/4 vanille pour 5 mana."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

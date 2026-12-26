@@ -260,7 +260,7 @@ function getAdvisorCubePolicy(cubeKey: string): AdvisorCubePolicy {
           ? "peasant"
           : "unrestricted",
     preserveCreatureTypes: cubeKey === "titou_tribal",
-    allowsRestrictedFastMana: cubeKey === "nico_candyshop",
+    allowsRestrictedFastMana: cubeKey === "nico_candyshop" || cubeKey === "papayou_cube",
   };
 }
 

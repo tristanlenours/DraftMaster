@@ -40,7 +40,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.1).",
@@ -103,20 +104,74 @@
         "cast-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'un des contres les plus complets du cube (Tier A+, Score 31.1), qui résout le défaut historique de Mana Leak en fin de partie grâce à la Réplication ({U}). Pour {1}{U}, sa taxe de {2} suffit à contrer presque n'importe quel sort des tours 2 à 4 ; passé le tour pivot, payer un ou deux {U} supplémentaires impose {4} ou {6} de taxe et crée plusieurs copies sur la pile, rendant le sort quasiment impossible à contrer en retour. Une valeur sûre dans chaque archétype bleu.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le simplement pour {1}{U} en début de partie pour briser le rythme adverse, sans attendre de pouvoir le répliquer. Face à un autre deck bleu ou en fin de partie, payez Replicate {U} au moins une fois : un seul Counterspell ou Daze adverse ne peut contrer qu'une copie, laissant l'autre taxer le sort visé.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "protection-tempo",
+            "description": "Protège votre moteur de pioche dès le tour 2-3 pour {1}{U} sans jamais devenir obsolète si la partie s'allonge."
+          },
+          {
+            "cardName": "Impulse",
+            "synergyType": "posture-ephemere",
+            "description": "Même coût {1}{U} en éphémère, offrant un plan de jeu réactif fluide à chaque tour."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "protection-lategame",
+            "description": "En fin de partie, Replicate permet de sécuriser la résolution ou la survie de vos grosses menaces même face aux contres adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "A+",
             "winrateOrScore": "Score 31.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Contre de tempo souple au tour 2 qui reste un verrou redoutable en milieu et fin de partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A",
+            "winrateOrScore": "Score 31.1",
+            "comment": "Excellent contre polyvalent qui domine les guerres de pile grâce à Replicate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "ramp",
+            "description": "Le mana supplémentaire des elfes permet de payer la taxe de {2} plus tôt avant que vous ne puissiez répliquer."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "defausse",
+            "description": "Arrache Lose Focus de votre main avant que vous n'atteigniez le mana nécessaire pour exploiter Replicate."
+          },
+          {
+            "cardName": "Savannah Lions",
+            "synergyType": "aggro-t1",
+            "description": "Les départs aggro saturés de tours 1 vous mettent sous pression avant même de pouvoir laisser {1}{U} ouvert."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & Izzet Spells : Replicate vous donne un net avantage dans toutes les guerres de contres.",
+            "Rakdos Pestilence & Orzhov Extort : contre leurs sorts phares T2-T5 et continue de les bloquer en fin de partie."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & White Weenie (sur la pioche) : la densité de sorts à 1 mana déborde un contre à 2 mana."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -149,6 +204,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "cast-trigger-self",
+        "cast-trigger"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Lose Focus · MH2 49 · EN.",
+      "tier": "B+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

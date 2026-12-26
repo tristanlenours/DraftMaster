@@ -75,20 +75,74 @@
         "death-trigger-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Créature-artefact menaçante qui entre 2/2 au tour 3 et grossit chaque fois que vous lancez au moins deux sorts dans le tour, récompensant les courbes très basses autour du tour pivot T4-T5. Elle combine pression évasive (Menace force des doubles blocs défavorables) et résilience via Modulaire 2, mais son corps initial 2/2 reste fragile en arrivant en jeu.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Conservez un sort à 1 mana (blast, cantrip ou créature T1) pour déclencher son marqueur +1/+1 dès le tour 4 plutôt que de vider votre main trop tôt. Si vous contrôlez une autre créature-artefact, attaquez sans hésiter : même détruit au combat ou par un removal, Modulaire transférera tous ses marqueurs sur votre autre menace.",
+        "keySynergies": [
+          {
+            "cardName": "Porcelain Legionnaire",
+            "synergyType": "Modulaire",
+            "description": "Modulaire 2 transfère ses marqueurs +1/+1 sur une 3/1 Initiative pour créer un monstre au combat quasi imbattable."
+          },
+          {
+            "cardName": "Vault Skirge",
+            "synergyType": "Modulaire",
+            "description": "Récupérer deux ou trois marqueurs +1/+1 sur un volant Lien de vie renverse instantanément la course aux points de vie."
+          },
+          {
+            "cardName": "Rift Bolt",
+            "synergyType": "Enabler",
+            "description": "Lancé gratuitement à l'entretien via Suspension, il compte comme votre premier sort du tour et rend le second sort trivial à déclencher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D",
+            "archetype": "Red Deck Wins",
+            "grade": "C+",
             "winrateOrScore": "Score 16.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bénéficie des sorts à 1 mana pour grossir vite et met une pression pénible à bloquer."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "C+",
+            "winrateOrScore": "Score 16.0",
+            "comment": "Les cantrips et blasts peu chers déclenchent régulièrement son marqueur +1/+1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "Anti-artefact",
+            "description": "Le détruit instantanément pour 2 mana en exploitant son type artefact avant qu'il ne grossisse."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "Removal",
+            "description": "L'élimine pour un seul mana noir dès son arrivée tant qu'il est encore 2/2."
+          },
+          {
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "Anti-artefact",
+            "description": "Casse l'artefact en arrivant en jeu tout en laissant un corps 2/3, générant un 2-pour-1 net."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value (sa Menace punit les bloqueurs utilitaires isolés à faible endurance)",
+            "Izzet Burn & Spells (dès qu'il atteint 3/3 ou 4/4, il échappe aux petits blasts et maintient la pression)"
+          ],
+          "unfavorable": [
+            "White Weenie & Equipment (les nombreux petits corps bloquent facilement Menace)",
+            "Selesnya Auras & Hexproof (dispose de créatures anti-artefacts comme Qasali Pridemage et Wickerbough Elder)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

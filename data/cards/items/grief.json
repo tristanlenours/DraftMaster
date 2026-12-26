@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 40.0).",
@@ -109,21 +110,93 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Grief est l'une des cartes les plus oppressives du cube : pour 0 mana via son Évocation dès le tour 1, il déchire la meilleure carte non-terrain de la main adverse et protège vos combos (Reanimator) ou brise ceux de l'adversaire. Même sans tricherie, son corps 3/2 Menace à 4 manas reste honnête, mais c'est sa synergie avec le blink et la réanimation qui en fait une carte de Tier A.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En mode Évocation, vous pouvez empiler les déclencheurs d'arrivée (défausse) et de sacrifice dans l'ordre voulu : laissez résoudre la défausse en premier pour sécuriser le terrain, puis lancez Ephemerate en réponse au sacrifice afin que Grief revienne comme nouvelle créature permanente (2e défausse immédiatement, 3e au tour suivant par Rebond). Pensez à vérifier que vous avez bien une carte noire sacrifiable en main avant de garder une main de départ autour de Grief.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Combo emblématique du cube : T1 Grief évoqué + Ephemerate inflige trois Thoughtseize et laisse une 3/2 Menace dès le tour 1."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Ramène Grief dès le T1 après son Évocation pour une double défausse ciblée et une 3/2 Menace immédiate."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "synergy",
+            "description": "Réutilise l'effet de défausse de Grief chaque tour tout en mettant la pression."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Dégage la voie au T1 contre les contres/hate cimetière avant de lancer Entomb et Reanimate."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A+",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Le combo T1 Grief + Ephemerate vide littéralement la main adverse en laissant une 3/2 Menace."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "En réponse à Ephemerate ou Reanimate sur Grief, elle exile définitivement l'Incarnation et brise tout le combo."
+          },
+          {
+            "cardName": "Subtlety",
+            "synergyType": "counter",
+            "description": "Peut renvoyer Grief sur/sous la bibliothèque depuis la pile pour 0 mana, créant un 2-pour-1 brutal si Grief était évoqué."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Lancé en réponse à Ephemerate sur un Grief évoqué, il exile l'Incarnation et transforme votre combo en désastre de card advantage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell & Dimir Reanimator : retire la pièce clé ou la protection dès le T1 avant même que le combo ne se monte.",
+            "Azorius Control : arrache les contre-sorts et sweepers pour un investissement en mana nul."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Rakdos Sacrifice : l'Évocation pure coûte deux cartes contre des decks très redondants où chaque topdeck menace vos points de vie.",
+            "Selesnya Tokens : une main pleine de menaces interchangeables amortit la perte d'une seule carte."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "virtual-french-vanilla"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Tempo Dimir. Grief · MH2 311 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

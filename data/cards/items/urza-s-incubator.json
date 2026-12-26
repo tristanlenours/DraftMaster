@@ -69,20 +69,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Accélérateur tribal explosif qui réduit de {2} le coût de tous les sorts de la tribu nommée, permettant par exemple de poser un Dragon à 6 manas (Miirym, Dragonlord Atarka, Kolaghan) dès le Tour Pivot T4. C'est un outil redoutable pour les tribus à courbe lourde (Dragons, Anges), mais il comporte un piège majeur : sa réduction est symétrique et profite aussi aux créatures de ce type — ainsi qu'aux Changelins — de l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Jouez Urza's Incubator sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la au T3 dans un deck contenant beaucoup de coûts génériques élevés (Dragons ou Anges) afin d'enchaîner immédiatement une bombe à 6 manas au T4. Avant de nommer votre tribu, vérifiez si l'adversaire joue la même famille ou des Changelins : dans un match miroir, attendez d'avoir assez de mana pour profiter de la réduction le tour même où vous la posez afin de bénéficier de l'effet en premier.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "payoff",
+            "description": "Tombe dès le T4 pour 4 manas seulement, puis vous laisse enchaîner plusieurs Dragons à coût réduit au T5."
+          },
+          {
+            "cardName": "Tiamat",
+            "synergyType": "payoff",
+            "description": "Réduit le coût de Tiamat puis celui de tous les Dragons tutorisés en main pour inonder le ciel."
+          },
+          {
+            "cardName": "Avacyn, Angel of Hope",
+            "synergyType": "payoff",
+            "description": "Ramène son coût de {5}{W}{W}{W} à {3}{W}{W}{W}, la rendant jouable dès le T6 sans triche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Transforme vos Dragons à 5-7 manas en menaces T4-T5 et permet d'enchaîner deux Dragons dans le même tour."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Aide à déployer plus vite les gros Anges (Baneslayer, Lyra, Avacyn), même si leurs coûts colorés restent exigeants."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "removal",
+            "description": "Détruit l'Incubator pour 2 manas avant que vous ne puissiez déployer vos Dragons à prix réduit."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "removal",
+            "description": "Casse l'artefact en éphémère de manière incounterable, faisant perdre votre T3."
+          },
+          {
+            "cardName": "Mirror Entity",
+            "synergyType": "counter",
+            "description": "En tant que Changelin, elle profite gratuitement de la réduction symétrique de votre Urza's Incubator quelle que soit la tribu nommée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange / Contrôle lent : poser deux Dragons au T5 submerge les réponses 1-pour-1 de l'adversaire.",
+            "5-Color Legends : vous permet de déployer vos menaces aériennes plus vite qu'eux."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Humains Aggro : un T3 sans bloqueur qui ne fixe pas les couleurs est très risqué face à l'aggro.",
+            "Miroirs tribaux ou decks riches en Changelins : la symétrie de la réduction peut se retourner contre vous."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

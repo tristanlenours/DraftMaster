@@ -77,20 +77,75 @@
         "exile-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Tour 1 polyvalent de liant, Faerie Dreamthief lisse vos sorties grâce au Surveil 1 tout en embarquant une pioche instantanée différée depuis le cimetière. Dans ce cube, son vrai intérêt dépasse sa taille 1/1 vol : elle alimente le cimetière dès le tour 1 et déclenche les payoffs « deuxième carte piochée » de Dimir à vitesse d'éphémère sans même pouvoir être contrée par un contre-sort classique. Elle reste en revanche trop frêle pour contenir seule les départs agressifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez-la tour 1 pour sécuriser vos terrains T2-T3 ou envoyer directement Sneaky Snacker ou Retrofitted Transmogrant au cimetière avec Surveil 1. N'hésitez jamais à l'échanger au combat ou à la sacrifier à Deadly Dispute : une fois au cimetière, gardez {2}{B} ouvert pendant le tour adverse pour piocher en instantané et activer vos synergies de pioche sans craindre Counterspell. Attention au point de vie perdu contre Boros Aggro.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "payoff",
+            "description": "Exiler Dreamthief du cimetière à vitesse d'éphémère déclenche facilement la deuxième pioche du tour pour créer une Fée 1/1."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "enabler",
+            "description": "Le Surveil 1 du tour 1 peut meuler Snacker gratuitement, puis la capacité du cimetière aide à atteindre la troisième pioche du tour."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "engine",
+            "description": "Sacrifier Dreamthief vous fait piocher deux cartes et un Trésor tout en débloquant sa propre capacité de pioche au cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D+",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B",
             "winrateOrScore": "Score 22.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Fixe le dessus de bibliothèque, meule Sneaky Snacker et déclenche Mischievous Mystic depuis le cimetière."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "C+",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Corps volant bon marché qui remplit le cimetière et assure une carte supplémentaire en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fungal Infection",
+            "synergyType": "removal",
+            "description": "Tue la 1/1 pour un mana noir tout en créant un Saprobionte 1/1 chez l'adversaire."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile Faerie Dreamthief du cimetière avant que vous ne puissiez en tirer votre carte supplémentaire."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Vide votre cimetière en éphémère, supprimant la deuxième moitié de la valeur de la carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control (fournit deux cartes de valeur pour un seul mana et résiste bien à l'attrition)",
+            "Orzhov Recursion & ETB Grind (bloque les petits volants comme Deep-Cavern Bat puis se recycle en pioche)"
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant (corps 1/1 trop léger et capacité à {2}{B} trop lente sous forte pression)",
+            "Selesnya Go-Wide & Anthems (incapable d'endiguer les armées de jetons)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -74,20 +74,74 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Carte modulable d'aggro rouge qui fait office soit de menace 4/2 Célérité au tour 3 (en se ciblant elle-même), soit de boost +2/+0 Célérité pour {R} via Évocation afin d'accélérer une grosse créature ou conclure autour du tour pivot T4. Son coût exigeant {1}{R}{R} et son endurance fragile de 2 la réservent aux decks très rouges et offensifs.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Au tour 3 sur un board dégagé, payez {1}{R}{R} et ciblez-la elle-même pour frapper à 4 immédiatement ; plus tard, évoquez-la pour {R} sur un attaquant massif ou pour déclencher Nécrophage (Brimstone Volley) grâce à son sacrifice automatique. En Rakdos ou Golgari splash rouge, l'Évocation remplit aussi le cimetière pour la récursion.",
+        "keySynergies": [
+          {
+            "cardName": "Brimstone Volley",
+            "synergyType": "Enabler",
+            "description": "L'Évocation à {R} sacrifie l'Acolyte en arrivant et active instantanément Nécrophage pour 5 dégâts."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "Récursion",
+            "description": "Après une Évocation à {R}, la réanimer pour {B} redonne +2/+0 Célérité tout en gardant le corps 2/2 en jeu."
+          },
+          {
+            "cardName": "Spelleater Wolverine",
+            "synergyType": "Combo",
+            "description": "Donner +2/+0 et Célérité à une créature Double initiative inflige 4 dégâts supplémentaires par surprise."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D-",
+            "archetype": "Red Deck Wins",
+            "grade": "C",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Ajoute de l'explosivité T3 en 4/2 Célérité ou un burst surprise à 1 mana via Évocation."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "C",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Donne Célérité et +2/+0 à une grosse créature verte pour punir un tour adverse engagé."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disfigure",
+            "synergyType": "Removal",
+            "description": "Tue son corps 2/2 pour un seul mana noir avant qu'elle n'inflige ses 4 dégâts au tour 3."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine l'Acolyte ou la créature ciblée avant les dégâts de combat, punissant l'Évocation d'un 2-pour-1."
+          },
+          {
+            "cardName": "Force Spike",
+            "synergyType": "Contre-sort",
+            "description": "Punit durement un lancement sur courbe à 3 mana ou une Évocation décisive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies (punit les tours de ramp passifs avec 4 dégâts Célérité dès le tour 3)",
+            "Izzet Burn & Spells (met la pression tôt dès que le joueur bleu engage son mana)"
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition (son endurance de 2 meurt très facilement sous Pestilence et Crypt Rats)",
+            "Orzhov Extort & Drain (les bloqueurs jetables et le gain de vie absorbent son burst éphémère)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

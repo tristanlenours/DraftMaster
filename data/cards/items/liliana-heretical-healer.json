@@ -74,20 +74,75 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature-planeswalker à fort plafond dans les decks capables de sacrifier ou d'échanger des créatures non-jetons : dès qu'une alliée meurt, elle se retourne en planeswalker accompagné d'un bloqueur Zombie 2/2 et d'un moteur de réanimation (-X). Son coût {1}{B}{B} et sa dépendance à une mort de créature non-jeton la rendent cependant plus situationnelle au tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la idéalement lorsque vous contrôlez déjà un outlet de sacrifice ou une créature non-jeton prête à s'échanger en combat, afin de la retourner avant qu'elle ne prenne un removal. Piège classique à éviter : la mort d'un jeton NE déclenche PAS sa transformation — il faut impérativement une autre créature non-jeton qui aille au cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Sacrifie une autre créature non-jeton en éphémère (même en réponse à un removal sur Liliana) pour la retourner immédiatement et créer le Zombie 2/2."
+          },
+          {
+            "cardName": "Plaguecrafter",
+            "synergyType": "Sacrifice / Récursion",
+            "description": "Se sacrifie lui-même à son arrivée pour retourner Liliana sur-le-champ, puis le -3 de Liliana peut le réanimer au tour suivant."
+          },
+          {
+            "cardName": "Gravecrawler",
+            "synergyType": "Tribal / Sacrifice",
+            "description": "Créature non-jeton récursive idéale à sacrifier pour déclencher la transformation, et le Zombie 2/2 créé permet de relancer Gravecrawler."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.8",
+            "comment": "Bon moteur de valeur avec les outlets de sacrifice et les créatures non-jetons récursives."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "D+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 18.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Solide en midrange créatures grâce au lien de vie et à la récursion des drops 2–3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "Exile Liliana pour 1 mana avant sa transformation, ou exile l'autre créature non-jeton pour bloquer le déclencheur."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine facilement son corps 2/3 pour 1 mana en réponse à vos préparatifs."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Remplace la mort de vos créatures par l'exil, empêchant à la fois la transformation de Liliana et le remplissage de son -X."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Guerres d'attrition Midrange (une fois retournée, le Zombie 2/2 et les réanimations -X créent un avantage écrasant)",
+            "Boros Aggro (son corps 2/3 lien de vie bloque bien et un échange favorable la retourne en planeswalker protégé)"
+          ],
+          "unfavorable": [
+            "Azorius Control / Decks à exil (Swords to Plowshares, Solitude et les contre-sorts l'empêchent de se retourner)",
+            "Dimir Reanimator / Sneak Attack (trop lente à mettre en place face aux combos T2–T3)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

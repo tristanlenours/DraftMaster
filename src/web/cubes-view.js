@@ -1,7 +1,8 @@
 // Cubes page: cube selector, comparison and cube detail panel.
-import { elements, escapeHtml, state } from "./app-state.js";
+import { elements, escapeHtml, state, withPublishedPrint } from "./app-state.js";
 import { attachHoverCardPreview, formatCostPip, hideCardPopover } from "./card-explorer.js";
 import { formatFixing, formatPowerTier, openCardModal } from "./card-modal.js";
+import { cubeArt, paintCubeArt } from "./cube-art.js";
 import { CUBE_FORMAT_DETAILS, CUBE_KEYS, CUBE_STRATEGIC_ADVICE } from "./cube-config.js";
 
 // Synchronize and select active cube across Desktop table, Mobile pills, and Mobile cards
@@ -14,6 +15,11 @@ export function selectCube(cubeKey) {
   document.querySelectorAll(".btn-select-cube-tab").forEach((btn) => {
     const cube = btn.dataset.tabCube;
     btn.classList.toggle("active", cube === cubeKey);
+  });
+
+  // Sync covers
+  document.querySelectorAll(".cube-cover").forEach((cover) => {
+    cover.setAttribute("aria-pressed", String(cover.dataset.coverCube === cubeKey));
   });
 
   // Sync mobile pill selector
@@ -35,6 +41,7 @@ export function selectCube(cubeKey) {
 
 // Render Cubes Synthetic Page & Detailed Deep Dive
 export function renderCubesPage() {
+  paintCubeArt(elements.viewCubes);
   const selectedCube = state.detailCubeKey || state.activeCubeKey || CUBE_KEYS.TITOU;
   selectCube(selectedCube);
 }
@@ -49,6 +56,24 @@ function findCardByRef(ref) {
         (c.name && c.name.toLowerCase() === target),
     ) || null
   );
+}
+
+function renderCardChipHtml(ref, extraClass = "strategic-chip") {
+  const card = findCardByRef(ref);
+  if (!card) {
+    return `<span class="package-raw-chip">${escapeHtml(ref)}</span>`;
+  }
+  const score = Number.isFinite(card.powerScore?.score)
+    ? Math.round(card.powerScore.score * 10) / 10
+    : "";
+  const pip = formatCostPip(card.manaCost, card.cmc);
+  return `
+    <button type="button" class="archetype-card-chip ${extraClass}" data-oracle="${card.oracleId || ""}" data-name="${escapeHtml(card.name)}">
+      <span class="chip-name">${escapeHtml(card.name)}</span>
+      ${pip ? `<span class="chip-cost">${pip}</span>` : ""}
+      ${score ? `<span class="chip-score">${score}</span>` : ""}
+    </button>
+  `;
 }
 
 function buildCubeStrategicAdviceHtml(cubeKey, meta) {
@@ -116,7 +141,6 @@ function buildCubeStrategicAdviceHtml(cubeKey, meta) {
     .map(
       (r) => `
       <div class="rule-card-item">
-        <div class="rule-icon-wrap">${r.icon}</div>
         <div class="rule-content">
           <h5 class="rule-title">${escapeHtml(r.title)}</h5>
           <p class="rule-desc">${escapeHtml(r.description)}</p>
@@ -130,25 +154,7 @@ function buildCubeStrategicAdviceHtml(cubeKey, meta) {
   if (advice.keyPackages && advice.keyPackages.length > 0) {
     const pkgsCardsHtml = advice.keyPackages
       .map((pkg) => {
-        const chipsHtml = (pkg.cards || [])
-          .map((ref) => {
-            const card = findCardByRef(ref);
-            if (!card) {
-              return `<span class="package-raw-chip">${escapeHtml(ref)}</span>`;
-            }
-            const score = Number.isFinite(card.powerScore?.score)
-              ? Math.round(card.powerScore.score * 10) / 10
-              : "";
-            const pip = formatCostPip(card.manaCost, card.cmc);
-            return `
-              <button type="button" class="archetype-card-chip strategic-chip" data-oracle="${card.oracleId || ""}" data-name="${escapeHtml(card.name)}">
-                <span class="chip-name">${escapeHtml(card.name)}</span>
-                ${pip ? `<span class="chip-cost">${pip}</span>` : ""}
-                ${score ? `<span class="chip-score">${score}</span>` : ""}
-              </button>
-            `;
-          })
-          .join("");
+        const chipsHtml = (pkg.cards || []).map((ref) => renderCardChipHtml(ref)).join("");
 
         return `
           <div class="package-card">
@@ -168,7 +174,7 @@ function buildCubeStrategicAdviceHtml(cubeKey, meta) {
     packagesHtml = `
       <div class="strategic-packages-wrap">
         <div class="packages-heading">
-          <h4>⚡ Packages Transversaux & Moteurs Incontournables</h4>
+          <h4>Packages transversaux</h4>
           <p class="packages-sub">Des synergies transversales qui transcendent les couleurs uniques et définissent les parties.</p>
         </div>
         <div class="packages-grid">
@@ -178,17 +184,106 @@ function buildCubeStrategicAdviceHtml(cubeKey, meta) {
     `;
   }
 
+  let combosHtml = "";
+  if (advice.signatureCombos && advice.signatureCombos.length > 0) {
+    const comboCardsHtml = advice.signatureCombos
+      .map((combo) => {
+        const chipsHtml = (combo.cards || []).map((ref) => renderCardChipHtml(ref)).join("");
+        const krypt = combo.kryptonites;
+        const kryptChipsHtml = (krypt?.cards || [])
+          .map((ref) => renderCardChipHtml(ref, "kryptonite-chip"))
+          .join("");
+
+        return `
+          <article class="combo-spotlight-card">
+            <div class="combo-card-header">
+              <div class="combo-badges-row">
+                <span class="combo-cat-tag">${escapeHtml(combo.category || "Synergie")}</span>
+                ${
+                  combo.difficulty
+                    ? `<span class="combo-diff-pill">${escapeHtml(combo.difficulty)}</span>`
+                    : ""
+                }
+              </div>
+              <h5 class="combo-card-title">${escapeHtml(combo.name)}</h5>
+            </div>
+            <p class="combo-how-text">${escapeHtml(combo.howItWorks)}</p>
+            <div class="combo-cards-wrap">
+              <span class="combo-mini-label">Pièces clés :</span>
+              <div class="package-chips-wrap">${chipsHtml}</div>
+            </div>
+            ${
+              krypt
+                ? `
+            <div class="combo-kryptonite-box">
+              <div class="kryptonite-box-title">Kryptonites & Contre-jeu</div>
+              <p class="kryptonite-box-desc">${escapeHtml(krypt.summary)}</p>
+              <div class="package-chips-wrap">${kryptChipsHtml}</div>
+            </div>
+            `
+                : ""
+            }
+          </article>
+        `;
+      })
+      .join("");
+
+    combosHtml = `
+      <div class="strategic-combos-wrap">
+        <div class="packages-heading">
+          <h4>Synergies & Combos les Plus Efficaces (${advice.signatureCombos.length})</h4>
+          <p class="packages-sub">Décryptage pas-à-pas des interactions majeures du cube — et des cartes qui les cassent. Survolez ou cliquez une carte pour ouvrir sa fiche détaillée.</p>
+        </div>
+        <div class="combos-spotlight-grid">
+          ${comboCardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  let kryptonitesHtml = "";
+  if (advice.kryptonites && advice.kryptonites.length > 0) {
+    const kryptCardsHtml = advice.kryptonites
+      .map((item) => {
+        const chipsHtml = (item.cards || [])
+          .map((ref) => renderCardChipHtml(ref, "kryptonite-chip"))
+          .join("");
+        return `
+          <article class="kryptonite-matchup-card">
+            <div class="kryptonite-card-header">
+              <span class="kryptonite-adv-tag">${escapeHtml(item.advantage || "Contre-plan")}</span>
+              <h5 class="kryptonite-threat-title">${escapeHtml(item.threat)}</h5>
+            </div>
+            <p class="kryptonite-explanation">${escapeHtml(item.explanation)}</p>
+            <div class="package-chips-wrap">${chipsHtml}</div>
+          </article>
+        `;
+      })
+      .join("");
+
+    kryptonitesHtml = `
+      <div class="strategic-kryptonites-wrap">
+        <div class="packages-heading">
+          <h4>Kryptonites & Matchups Clés du Format</h4>
+          <p class="packages-sub">Quelles cartes punissent quelles stratégies, et où se situent les faiblesses majeures du métagame.</p>
+        </div>
+        <div class="kryptonites-grid">
+          ${kryptCardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
   return `
     <div class="cube-strategic-section">
       <div class="strategic-section-header">
-        <div class="strategic-badge-pill">📖 Présentation & Guide de Draft</div>
         <h3 class="strategic-section-title">${escapeHtml(advice.title)}</h3>
         <p class="strategic-section-subtitle">${escapeHtml(advice.subtitle)}</p>
       </div>
 
       <div class="strategic-overview-card">
         <div class="strategic-overview-content">
-          <h4>🏛️ Présentation & Philosophie de l'Environnement</h4>
+          <h4>L’esprit du cube</h4>
           <p class="strategic-intro-text">${escapeHtml(advice.presentation)}</p>
           <div class="strategic-key-facts">
             ${factsHtml}
@@ -198,7 +293,7 @@ function buildCubeStrategicAdviceHtml(cubeKey, meta) {
 
       <div class="strategic-rules-grid">
         <div class="strategic-rules-heading">
-          <h4>🎯 Les 4 Piliers Stratégiques pour Réussir votre Draft</h4>
+          <h4>Quatre principes pour réussir votre draft</h4>
           <p class="rules-sub">Principes fondamentaux à garder en tête de la première pioche du Pack 1 jusqu'à la construction finale.</p>
         </div>
         <div class="rules-cards-grid">
@@ -207,6 +302,8 @@ function buildCubeStrategicAdviceHtml(cubeKey, meta) {
       </div>
 
       ${packagesHtml}
+      ${combosHtml}
+      ${kryptonitesHtml}
     </div>
   `;
 }
@@ -260,7 +357,6 @@ function renderCubeDetail(cubeKey) {
     formatBoxHtml = `
       <div class="cube-format-box">
         <div class="format-box-header">
-          <div class="format-badge-icon">🏆</div>
           <div>
             <span class="format-badge-label">Format Exclusif Créé par Titou</span>
             <h3 class="format-title">${fd.name}</h3>
@@ -337,12 +433,12 @@ function renderCubeDetail(cubeKey) {
           <p class="arch-description">${escapeHtml(arch.description)}</p>
 
           <div class="arch-gameplan-box">
-            <strong>🎯 Plan de jeu :</strong>
+            <strong>Plan de jeu</strong>
             <p>${escapeHtml(arch.gameplan)}</p>
           </div>
 
           <div class="arch-cards-section">
-            <div class="arch-cards-heading">⭐ Cartes Clés de l'Archétype</div>
+            <div class="arch-cards-heading">Cartes clés</div>
             <div class="arch-chips-wrap">
               ${keyCardsHtml || '<span class="empty-note">Cartes en cours d\'alignement</span>'}
             </div>
@@ -352,7 +448,7 @@ function renderCubeDetail(cubeKey) {
             supportCardsHtml
               ? `
           <div class="arch-cards-section">
-            <div class="arch-cards-heading">🛡️ Cartes de Support</div>
+            <div class="arch-cards-heading">Cartes de support</div>
             <div class="arch-chips-wrap">
               ${supportCardsHtml}
             </div>
@@ -365,8 +461,8 @@ function renderCubeDetail(cubeKey) {
             arch.recommendedCreatureCount
               ? `
           <div class="arch-meta-footer">
-            <span>👾 Créatures suggérées : ${arch.recommendedCreatureCount[0]}-${arch.recommendedCreatureCount[1]}</span>
-            <span>⚡ Removals : ${arch.recommendedRemovalCount ? `${arch.recommendedRemovalCount[0]}-${arch.recommendedRemovalCount[1]}` : "3-5"}</span>
+            <span>Créatures suggérées : ${arch.recommendedCreatureCount[0]}-${arch.recommendedCreatureCount[1]}</span>
+            <span>Removals : ${arch.recommendedRemovalCount ? `${arch.recommendedRemovalCount[0]}-${arch.recommendedRemovalCount[1]}` : "3-5"}</span>
           </div>
           `
               : ""
@@ -378,13 +474,10 @@ function renderCubeDetail(cubeKey) {
 
   const strategicAdviceHtml = buildCubeStrategicAdviceHtml(cubeKey, meta);
 
+  const art = cubeArt(cubeKey);
   elements.cubeDetailPanel.innerHTML = `
     <div class="cube-detail-hero">
-      ${
-        meta.coverImage
-          ? `<div class="cube-detail-cover"><img src="/${meta.coverImage}" alt="${escapeHtml(meta.name)}" class="cube-detail-img" /></div>`
-          : ""
-      }
+      ${art ? `<img class="cube-detail-art" src="${escapeHtml(art.url)}" alt="" title="${escapeHtml(art.cardName)}" />` : ""}
       <div class="cube-detail-hero-content">
         <div class="hero-tag-row">
           <span class="badge badge-accent">${formatPowerTier(meta.powerTier)}</span>
@@ -395,7 +488,7 @@ function renderCubeDetail(cubeKey) {
         <p class="cube-detail-desc">${escapeHtml(meta.description || meta.philosophy || "")}</p>
         <div class="cube-detail-actions">
           <button type="button" class="btn-primary-action" id="btn-open-cube-matrix" data-cube-target="${cubeKey}">
-            🎴 Consulter les ${cardCount} cartes de ce Cube dans la Matrice ➔
+            Voir les ${cardCount} cartes
           </button>
         </div>
       </div>
@@ -460,8 +553,9 @@ function renderCubeDetail(cubeKey) {
   elements.cubeDetailPanel.querySelectorAll(".archetype-card-chip").forEach((chip) => {
     const oracleId = chip.dataset.oracle;
     const name = chip.dataset.name;
-    const card = findCardByRef(oracleId) || findCardByRef(name);
-    if (!card) return;
+    const base = findCardByRef(oracleId) || findCardByRef(name);
+    if (!base) return;
+    const card = withPublishedPrint(base, cubeKey);
 
     attachHoverCardPreview(chip, card);
     chip.addEventListener("click", (e) => {

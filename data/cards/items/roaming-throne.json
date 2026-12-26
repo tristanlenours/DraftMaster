@@ -74,20 +74,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B+ (Score : 24.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Roaming Throne est le moteur de synergie universel par excellence de ce cube tribal : pour 4 manas incolores, il s'insère dans chacune des huit tribus et double tous les déclencheurs de votre famille dès le tour pivot T4. Son corps 4/4 avec Parade {2} le rend étonnamment difficile à gérer proprement en milieu de partie, tout en déclenchant lui-même vos synergies d'arrivée en jeu. Sa seule limite est qu'il ne fait rien seul sur un plateau vide et demande un minimum de créatures à capacités déclenchées pour exploser.",
       "pedagogy": {
-        "howToPlay": "Jouez Roaming Throne sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Nommez votre tribu principale en entrant en jeu et privilégiez un déploiement juste avant vos meilleures capacités déclenchées (arrivée en jeu, attaque ou mort). Pensez que Roaming Throne ne double que les déclencheurs des autres créatures de ce type, mais qu'il compte lui-même pour les effets qui vérifient la tribu (comme Dragon Tempest ou Righteous Valkyrie). Contre les decks réactifs, posez-le quand l'adversaire est à court de mana pour rentabiliser immédiatement sa Parade {2}.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "combo",
+            "description": "Double la création de jetons Dragons de Miirym, générant deux copies non-légendaires par Dragon lancé."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "enabler",
+            "description": "Double les drains de 2 PV à chaque mort de créature, verrouillant instantanément la course aux points de vie."
+          },
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "payoff",
+            "description": "Déclenche deux fois la capacité d'arrivée de Muxus pour révéler douze cartes du dessus de la bibliothèque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "A",
             "winrateOrScore": "Score 24.0",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Multiplicateur universel qui se glisse dans n'importe quel deck tribal sans contrainte de couleur."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Double les déclencheurs dévastateurs de Miirym, Terror of the Peaks et des Dragons légendaires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "counter",
+            "description": "Exile tout le champ de bataille sans cibler, contournant complètement la Parade {2} et retirant les cibles à doubler."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit cet artefact pour 2 manas (4 avec la Parade), empêchant l'effet boule de neige au tour pivot."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Peut voler Roaming Throne (en payant la Parade {2}) pour retourner votre propre moteur tribal contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange tribal lent (Anges, Vampires, Dragons) où ses déclencheurs doublés créent un écart de valeur insurmontable.",
+            "Contrôle réactif à base d'anti-bêtes ciblés, freiné par sa Parade {2} au tour 4."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro très rapide qui peut vous tuer avant qu'un tour 4 sans impact immédiat sur le combat ne se rentabilise.",
+            "Decks blancs équipés de rasages de table (Sunfall, Day of Judgment) qui vident le board autour de lui."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

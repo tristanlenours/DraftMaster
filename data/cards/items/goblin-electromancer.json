@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Goblin Electromancer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,21 +73,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang D+ (Score : 18.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Goblin Electromancer est un catalyseur de tempo au tour 2 qui relie les tribus Sorciers et Gobelins en réduisant de {1} le coût de tous vos éphémères et rituels. Dans Izzet Sorciers Spells & Tempo, il accélère d'un tour vos sorts clés autour du tour pivot (Flame of Anor pour 2 manas, Memory Deluge pour 3, Sublime Epiphany pour 5) tout en activant les deux modes de Flame of Anor grâce à son type Sorcier. Son corps fragile 2/2 et son inefficacité sur les coûts purement colorés (Counterspell, Expressive Iteration) limitent toutefois son plancher.",
       "pedagogy": {
-        "howToPlay": "Jouez Goblin Electromancer sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez-le au tour 2 lorsque votre main contient des éphémères ou rituels avec du mana générique (Flame of Anor, Memory Deluge, Solve the Equation, Repulse) pour doubler votre rythme dès le tour 3. Face à un deck chargé en removal à 1 mana, attendez parfois le tour 3-4 pour le poser et lancer immédiatement un sort réduit avant qu'il ne puisse être détruit. Rappelez-vous qu'il ne réduit jamais les coûts sans mana générique comme Lightning Bolt, Counterspell ou Expressive Iteration.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Synergie Sorciers & Coût",
+            "description": "Son type Sorcier débloque les deux modes ET sa capacité réduit le coût de Flame of Anor de {1}{U}{R} à seulement {U}{R}."
+          },
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "Réduction de coût",
+            "description": "Passe à 3 manas depuis la main et à 6 manas en flashback pour un avantage de cartes massif."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche Sorciers",
+            "description": "Permet d'enchaîner plusieurs éphémères et rituels peu coûteux dans le même tour pour inonder votre main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.9",
+            "comment": "Sorcier clé au tour 2 qui accélère Flame of Anor et permet d'enchaîner deux sorts par tour dès le T3."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "D+",
             "winrateOrScore": "Score 18.9",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Jouable uniquement dans un build Grixis Gobelins riche en sorts de burn, mais trop fragile pour aggro pur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal rapide",
+            "description": "L'élimine pour 1 mana avant que vous ne puissiez profiter de sa réduction de coût."
+          },
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "Removal rapide",
+            "description": "Le détruit proprement pour {R} tout en offrant un Regard 1 à l'adversaire."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe non-créature",
+            "description": "Annule totalement sa réduction de {1} sur vos éphémères et rituels."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain (permet d'enchaîner pioche et contre-sorts plus vite que leurs grosses bombes)",
+            "Temur/5-Color Dragons Ramp & Bombes (accélère Flame of Anor et vos réponses pour contrôler leurs tours pivots)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (meurt sur le moindre burn et ne bloque pas bien une marée de Gobelins)",
+            "Mardu Vampires Aristocrates & Drain (les removals noirs peu chers l'éliminent facilement avant qu'il ne rentabilise vos gros sorts)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -120,6 +175,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cost-reducer-instant-sorcery",
+        "cost-reducer-sorcery",
+        "synergy-sorcery"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Goblin Electromancer · GRN 174 · EN.",
+      "tier": "D",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

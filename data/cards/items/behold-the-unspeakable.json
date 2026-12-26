@@ -75,20 +75,75 @@
         "burst-draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Finisher midrange/contrôle de premier ordre à 5 mana (Tier B+) : le chapitre I neutralise une vague d'attaque adverse (-2/-0 jusqu'à votre prochain tour), le chapitre II recharge massivement votre main (2 cartes après Regard 2, ou 4 si vous avez au plus une carte en main), et le chapitre III la transforme en géant volant piétinement dont la force égale votre taille de main. Elle récompense aussi bien les decks contrôle à grosse main que les decks tempo qui vident leur main rapidement. Son seul vrai défaut est son coût de {3}{U}{U} qui expose la Saga aux contresorts et casse-enchantements avant le chapitre II.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Utilisez le chapitre I comme un quasi-Fog pour survivre à une grosse attaque adverse au tour 5 sans perdre vos bloqueurs. Si vous avez deux cartes en main juste avant votre tour suivant, essayez d'en jouer une (même un terrain ou un sort mineur) avant le chapitre II pour tomber à une carte ou moins et piocher quatre cartes au lieu de deux ! Protégez la créature transformée au chapitre III contre les removals instantanés, ou attaquez immédiatement en gardant vos cartes en main pour maximiser sa taille.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "draw_two",
+            "description": "Le chapitre II fait piocher au moins deux cartes supplémentaires, déclenchant automatiquement la création d'une Faerie."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "draw_two",
+            "description": "Atteint facilement la 3e pioche du tour au chapitre II pour ramener gratuitement vos Sneaky Snacker."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce",
+            "description": "Peut remonter la Saga après le chapitre II si vous préférez rejouer le fog et la pioche plutôt que d'exposer la créature."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.8",
+            "comment": "Stabilise la partie, déclenche les payoffs de 2e pioche au chapitre II et ferme le match au chapitre III."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
             "grade": "B+",
             "winrateOrScore": "Score 30.8",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Excellent haut de courbe qui gagne la course aux points de vie et finit dans les airs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "enchantment_hate",
+            "description": "Détruit la Saga avant le chapitre II, vous privant de toute la pioche et du finisher pour 2 mana."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "enchantment_hate",
+            "description": "Casse l'enchantement avant sa rentabilité tout en ajoutant une 2/2 sur le plateau."
+          },
+          {
+            "cardName": "Fell",
+            "synergyType": "removal",
+            "description": "Élimine proprement la créature géante transformée au chapitre III avant qu'elle ne puisse attaquer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant : le -2/-0 du chapitre I coupe net leur offensive si vous atteignez 5 mana.",
+            "Orzhov Recursion & ETB Grind : la pioche massive et le volant piétinement écrasent les parties d'attrition."
+          ],
+          "unfavorable": [
+            "Dimir Draw-Two & Control : risque élevé de se prendre Counterspell sur un tap-out à 5 mana.",
+            "Selesnya Go-Wide & Anthems : les casse-enchantements main deck peuvent détruire la Saga avant le chapitre II."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

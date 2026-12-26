@@ -43,7 +43,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Mana Confluence est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang F (Score : 17.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Fixeur pentacolore arrivant dégagé dès le T1, Mana Confluence sert de filet de sécurité pour les archétypes multicolores exigeants du cube (5-Color Legends, Temur Dragons, Mardu Vampires) qui ne peuvent pas se permettre un terrain engagé avant le Tour Pivot T4. Elle garantit les coûts colorés stricts de Jodah, Niv-Mizzet Reborn ou Kaalia dans la courbe. En contrepartie, son obligation de payer 1 PV à chaque activation — sans option incolore gratuite — pèse lourd face aux dégâts directs et à la pression agressive du cube.",
       "pedagogy": {
-        "howToPlay": "Jouez Mana Confluence sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Engagez toujours Mana Confluence en dernier lorsque vos autres terrains suffisent déjà à couvrir vos exigences de couleur, afin de préserver votre total de PV. Utilisez-la en priorité pour lancer vos moteurs ou bombes multicolores dans la courbe T2–T5 plutôt que pour des sorts génériques. Si Urborg, Tomb of Yawgmoth est en jeu, engagez-la pour {B} gratuitement sans payer de PV.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Fixage pentacolore",
+            "description": "Exige les cinq couleurs de mana ; Mana Confluence comble toujours la couleur manquante tout en arrivant dégagée pour le poser dans la courbe."
+          },
+          {
+            "cardName": "Niv-Mizzet Reborn",
+            "synergyType": "Fixage pentacolore",
+            "description": "Son coût {W}{U}{B}{R}{G} demande une manabase irréprochable que Mana Confluence fiabilise dès le tour 1."
+          },
+          {
+            "cardName": "Urborg, Tomb of Yawgmoth",
+            "synergyType": "Mitigation de coût",
+            "description": "Confère le type Marais à Mana Confluence, permettant de produire {B} sans subir la perte de 1 PV à chaque activation."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
             "winrateOrScore": "Score 17.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Indispensable pour lisser les coûts pentacolores (Jodah, Atraxa, Ur-Dragon) sans perdre de tempo."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Sécurise les coûts tricolores de Miirym, Atarka et Tiamat, mais le coût en PV demande de la prudence face à l'aggro."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression aux PV",
+            "description": "Bloque tout gain de vie et inflige 2 dégâts par tour, rendant chaque activation de Mana Confluence rapidement fatale."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit ce terrain non-base et prive brutalement un deck multicolore de son meilleur fixeur universel."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Pression agressive",
+            "description": "La pression immédiate de Rakdos Gobelins transforme chaque PV payé sur Mana Confluence en tour de survie perdu face au burn."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Midrange lents et miroirs 5-Color Legends, où la perte de quelques PV compte peu face à la fluidité de mana garantie dès le T1.",
+            "Izzet Sorciers Spells & Tempo, où lancer vos menaces multicolores dans la courbe sans terrain engagé est décisif."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, où chaque PV payé pour votre mana rapproche Goblin Grenade et Lightning Bolt de la létalité.",
+            "Mono-W / Selesnya Humains Aggro, qui exerce une pression constante sur votre total de PV dès les premiers tours."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -159,23 +219,93 @@
         "peasant_plus"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Terrain pentacolore qui produit n'importe quelle couleur dès le tour 1, mais au prix d'1 PV à chaque activation. Dans un cube Peasant midrange d'attrition où les parties durent et où presque tous les decks agressifs possèdent du burn ou du drain (Arabella, Oni-Cult Anvil, Burst Lightning, Improvised Club), perdre 4 à 6 PV sur son propre terrain est un handicap majeur. Il reste utile dans un deck très agressif ou très gourmand en couleurs (3+ couleurs), mais bien moins universel que les shocklands.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Engagez vos autres terrains en priorité pour payer les coûts génériques et n'utilisez Mana Confluence que lorsque vous avez absolument besoin d'une couleur précise. Dans un deck contrôle ou midrange lent, évitez de le jouer sauf si votre base de mana tricolore ne peut vraiment pas s'en passer. Si vous le jouez dans un deck avec gain de vie (Food, Arabella, Oni-Cult Anvil), comptez précisément vos PV face aux decks rouges qui disposent de reach.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Support",
+            "description": "Le gain de vie régulier de l'Enclume aide à amortir les points de vie perdus sur Mana Confluence."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Support",
+            "description": "Dans un deck Boros agressif, le gain de vie d'Arabella annule facilement la taxe de Mana Confluence tout en assurant {R}{W} au tour 2."
+          },
+          {
+            "cardName": "Vinereap Mentor",
+            "synergyType": "Support",
+            "description": "Les jetons Nourriture produits par Golgari permettent de regagner les PV perdus si vous utilisez Mana Confluence pour un splash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "F",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "C+",
             "winrateOrScore": "Score 17.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Acceptable dans une courbe très basse qui veut tuer vite et ne se soucie pas de ses PV."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "C",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Fixe {B}/{R} dès le tour 1 et l'Enclume peut partiellement compenser la perte de PV, mais reste douloureux en miroir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Counterplay",
+            "description": "Un terrain qui vous inflige 1 dégât par tour met rapidement vos PV à portée du burn rouge."
+          },
+          {
+            "cardName": "Coruscation Mage",
+            "synergyType": "Counterplay",
+            "description": "Cumuler les pings d'Izzet avec la perte de PV de Mana Confluence vous tue sans même passer par la phase de combat."
+          },
+          {
+            "cardName": "Heartfire Hero",
+            "synergyType": "Counterplay",
+            "description": "Contre la pression immédiate de Boros, perdre 3 ou 4 PV sur sa propre base de mana est souvent fatal."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups contrôle lents (Dimir, Azorius pur contrôle) qui mettent peu de pression sur votre total de PV en début de partie."
+          ],
+          "unfavorable": [
+            "Boros Aggro, Rakdos Sacrifice et Izzet Burn qui exploitent chaque point de vie perdu avec du reach direct."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "drawback",
+        "rainbow-land",
+        "painland"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Mana Confluence · EXP 42 · EN.",
+      "tier": "F",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Confluence de mana",

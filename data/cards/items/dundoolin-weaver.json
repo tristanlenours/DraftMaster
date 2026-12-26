@@ -72,20 +72,75 @@
         "regrowth-permanent"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Un moteur de récursion à 2 mana redoutable dans le rythme d'attrition de ce cube : comme elle se compte elle-même parmi les trois créatures requises, il suffit d'avoir déjà deux autres créatures (jetons inclus !) pour récupérer n'importe quel permanent du cimetière et signer un 2-pour-1 net. Sa limite est claire : posée au tour 2 sur un board vide, ce n'est qu'une 2/1 sans effet, elle brille donc surtout à partir du tour pivot T3–T4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne la jouez pas au tour 2 sauf urgence contre aggro : gardez-la pour le tour 3 ou 4 dès que deux créatures ou jetons sont en jeu (un simple Hop to It ou Malevolent Rumble + un tour 1 suffit). Elle récupère tout type de permanent : terrains Landscapes/Fabled Passage, Hunter's Talent, Tough Cookie ou créatures échangées tôt — mais méfiez-vous des removals éphémères en réponse à son arrivée !",
+        "keySynergies": [
+          {
+            "cardName": "Malevolent Rumble",
+            "synergyType": "Cimetière",
+            "description": "Meule des permanents à récupérer tout en créant un jeton Rejeton Eldrazi qui aide à franchir le seuil de trois créatures dès le tour 3."
+          },
+          {
+            "cardName": "Hop to It",
+            "synergyType": "Jetons",
+            "description": "Pose trois jetons Lapin d'un coup, garantissant immédiatement la condition de trois créatures pour que Dundoolin Weaver récupère votre meilleur permanent."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Bounce",
+            "description": "Remonter la Tisseuse en main une fois votre board établi permet de la rejouer pour {1}{G} et de boucler vos meilleurs permanents du cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "B",
+            "winrateOrScore": "Score 25.8",
+            "comment": "La densité de jetons valide sans effort le seuil de trois créatures pour recycler vos moteurs clés."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B-",
             "winrateOrScore": "Score 25.8",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Excellent 2-pour-1 avec l'auto-meule et le Rejeton de Malevolent Rumble pour remonter vos meilleurs permanents."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal",
+            "description": "Piège de règle (clause « if » intermédiaire) : tuer l'une de vos créatures — ou Dundoolin Weaver elle-même — en réponse à son déclencheur d'arrivée fait passer votre total sous 3 et annule totalement la récupération !"
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Removal",
+            "description": "En réponse à son arrivée, éliminer une de vos créatures (ou la 2/1 elle-même) pour {R} empêche le déclencheur de se résoudre."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Hate Cimetière",
+            "description": "Exile vos meilleurs permanents du cimetière avant qu'elle puisse les récupérer en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov & Golgari Grind : récupérer un permanent clé pour 2 mana gagne la guerre d'attrition, surtout avec des terrains Landscapes.",
+            "Selesnya Mirror : les jetons rendent la condition triviale et créent un fort avantage de cartes."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Dimir Control : les anti-bêtes éphémères brisent facilement le seuil de trois créatures en réponse à son arrivée.",
+            "Boros Aggro : son corps 2/1 bloque mal et vous force parfois à la jouer sans valeur au tour 2 pour survivre."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

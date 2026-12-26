@@ -68,20 +68,73 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Futurist Forge est un artefact de pioche lente taillé pour les parties longues d'attrition : elle se remplace immédiatement pour {1}{U}, puis se sacrifie pour {3}{U} afin de piocher deux cartes d'un coup. Bien que trop lente dans un deck tempo pur, elle déclenche directement Mischievous Mystic et Sneaky Snacker à vitesse d'éphémère tout en servant d'artefact jetable ou de cible de bounce.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez Futurist Forge au tour 2 lorsque la table est calme, ou plus tard pour lisser votre main. Gardez {3}{U} ouvert pendant le tour adverse afin de menacer un contre-sort ; si l'adversaire ne joue rien de dangereux, sacrifiez la Forge en fin de tour pour piocher deux cartes et déclencher Mischievous Mystic (voire Sneaky Snacker pendant votre propre tour après votre phase de pioche). Évitez de la sacrifier face à un adversaire qui laisse un antibête ouvert si vous voulez protéger votre Mystic.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "draw_two_payoff",
+            "description": "Sacrifier Futurist Forge fait piocher deux cartes d'un seul coup, déclenchant immédiatement la création d'une Fée 1/1 vol même pendant le tour adverse."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "graveyard_recursion",
+            "description": "Sacrifiée pendant votre tour après votre pioche normale, Futurist Forge atteint instantanément la 3e carte piochée pour ramener tous vos Sneaky Snacker du cimetière."
+          },
+          {
+            "cardName": "Rescue, Pepper Potts",
+            "synergyType": "artifact_bounce",
+            "description": "Remonte cet artefact en Flash pour gagner un marqueur +1/+1 sur Rescue et rejouer la Forge pour une nouvelle carte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Moteur de recharge tardif : casser la Forge en fin de tour adverse pioche 2 cartes et déclenche Mischievous Mystic instantanément."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "C+",
             "winrateOrScore": "Score 19.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Cible correcte pour Nurturing Pixie ou Rescue, Pepper Potts afin de piocher une carte par cycle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "artifact_hate",
+            "description": "Peut détruire l'artefact avant que vous n'ayez les {3}{U} disponibles pour le sacrifier en réponse."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "artifact_hate",
+            "description": "Élimine la Forge en cours de partie tout en laissant un corps, vous empêchant d'encaisser la pioche de deux cartes."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counterplay",
+            "description": "Contre Futurist Forge pour {U} avant même qu'elle ne puisse piocher sa première carte à l'arrivée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Control & Orzhov Recursion : les trois cartes piochées au total font la différence dans les guerres d'usure."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Gruul Ramp : investir 2 mana puis 4 mana sans affecter la table est très risqué face à une pression rapide."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

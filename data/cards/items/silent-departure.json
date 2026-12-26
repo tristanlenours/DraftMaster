@@ -69,20 +69,74 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Bounce à 1 mana en rituel doté du Flashback {4}{U}, pensé pour les decks tempo bleus qui veulent dégager la voie dès les premiers tours sans sacrifier leur portée en fin de partie. Renvoyer un bloqueur à 3 ou 4 mana pour un seul {U} avant le tour pivot crée un énorme trou dans la défense adverse, puis le Flashback offre un second souffle gratuit pour conclure au tour 5-6. Sa vitesse rituel reste sa principale faiblesse, l'empêchant d'interrompre un sort de combat ou une aura sur la pile.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez le premier lancer pendant votre phase principale pour retirer le bloqueur gênant d'un Ninja of the Deep Hours ou faire tomber des auras déjà posées sur une menace. Défaussez-le volontiers sur Looter il-Kor, Merfolk Looter ou Faithless Looting : son Flashback reste une arme de fin de partie disponible au cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo-evasion",
+            "description": "Pour {U}, Silent Departure écarte un bloqueur volant ou terrestre afin de déclencher Ninjutsu dès le tour 3."
+          },
+          {
+            "cardName": "Looter il-Kor",
+            "synergyType": "synergie-defausse",
+            "description": "Défausser Silent Departure au loot convertit la défausse en vrai avantage de cartes grâce au Flashback."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "synergie-defausse",
+            "description": "Permet de défausser Silent Departure tôt tout en gardant un bounce accessible au cimetière pour le tour létal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.2",
+            "comment": "Ouvre la voie aux Ninjas pour un seul mana et se recycle merveilleusement via le loot."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
             "grade": "C+",
             "winrateOrScore": "Score 18.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bon outil de tempo double usage, particulièrement rentable avec Faithless Looting."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "valeur-etb",
+            "description": "Renvoyer une créature à fort effet d'arrivée offre à l'adversaire un nouveau 2-pour-1 gratuit."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "hexproof",
+            "description": "La Défense talismanique empêche Silent Departure de la cibler, même chargée d'auras."
+          },
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Sa protection contre le monocolore le rend complètement inciblable par un rituel bleu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy & Green Ramp : punit lourdement les grosses créatures sans ETB et les auras déjà posées (Rancor, Elephant Guide).",
+            "Selesnya Auras (hors Hexproof) : retire deux fois un porteur chargé d'auras grâce au Flashback."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : renvoyer Man-o'-War, Mist Raven ou Mulldrifter profite souvent davantage à l'adversaire."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -62,9 +62,6 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
   try {
-    await page.addInitScript(() => {
-      localStorage.setItem("lmcdeu_colibri_pub_seen", "true");
-    });
     await page.request.post(base + "/api/auth/login", { data: { password } });
     await page.route("https://**", (r) => r.abort());
     await page.route("**/api/proxy-scans/image**", (r) =>
@@ -81,7 +78,10 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     await expect(page.locator("#cards-list")).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".cube-column")).toHaveCount(8);
     await expect(page.locator(".mana-copy")).toHaveCount(545);
-    await expect(page.locator(".mana-copy img")).toHaveCount(0);
+    // Rows only carry small decorative scans, fetched when they scroll into view
+    await expect(
+      page.locator('.mana-copy img:not(.row-art[loading="lazy"][alt=""][src*="/small"])'),
+    ).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       1280,
     );

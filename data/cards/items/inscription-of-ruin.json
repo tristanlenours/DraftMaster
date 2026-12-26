@@ -65,20 +65,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D+ (Score : 18.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Rituel modal flexible à 3 manas qui offre trois modes utiles dès le début de partie — défausse de 2 cartes, réanimation d'une créature à CMC ≤ 2 ou destruction d'une créature à CMC ≤ 3 — et explose en 3-pour-1 si vous la kickez à 7 manas. Dans ce cube tribal, le mode removal à CMC ≤ 3 gère de nombreux piliers (Elvish Archdruid, Goblin Warchief, Adeline, Baral, Drana), tandis que la réanimation à CMC ≤ 2 ramène vos moteurs clés (Bloodtithe Harvester, Thalia's Lieutenant, Snapcaster Mage, Vraan). Sa vitesse rituel et son coût de 3 manas pour un effet unitaire la rendent un peu lourde au tour pivot T4, mais sa polyvalence limite les mains mortes.",
       "pedagogy": {
-        "howToPlay": "Jouez Inscription of Ruin sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne soyez pas trop gourmand sur le kicker : la plupart du temps, lancer Inscription of Ruin au tour 3 ou 4 pour détruire un seigneur adverse (Elvish Archdruid, Goblin Chieftain, Adeline) ou réanimer un drop T2 clé vaut bien mieux que d'attendre 7 manas. Si la partie s'enlise et que vous avez un cimetière garni, le mode kické à 7 manas génère un avantage massif en vidant la main adverse tout en développant votre board et en gérant une menace. Notez que vous devez avoir des cibles valides pour chaque mode choisi au moment du lancement.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Réanimation / Récursion",
+            "description": "Cible de réanimation excellente (CMC 2) qui permet ensuite de relancer un sort du cimetière, ou de flashback l'Inscription elle-même."
+          },
+          {
+            "cardName": "Bloodtithe Harvester",
+            "synergyType": "Réanimation tribale",
+            "description": "Se sacrifie pour tuer une créature, puis revient gratuitement via Inscription of Ruin pour recommencer et créer un nouveau jeton Sang."
+          },
+          {
+            "cardName": "Black Market Connections",
+            "synergyType": "Rampe / Kicker",
+            "description": "Les Trésors accélèrent l'accès aux 7 manas du kicker tout en vous donnant un flux continu d'options."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C+",
             "winrateOrScore": "Score 18.9",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Boîte à outils solide : tue un seigneur T3 ou ramène un Vampire T2, avec un gros mode kické en late game."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.9",
+            "comment": "La rampe permet d'atteindre plus souvent le kicker à 7 manas pour renverser une partie d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Un contre-sort sur une Inscription kickée à 7 manas est catastrophique en tempo."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Haine de cimetière",
+            "description": "Exile votre cible de réanimation à CMC ≤ 2 en réponse, réduisant la valeur du sort."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contre aisément le mode de base au tour 3 pour 1 mana bleu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-W / Selesnya Humains Aggro et Golgari Elfes : la quasi-totalité de leurs créatures clés ont un CMC ≤ 3.",
+            "Mardu Vampires et midrange : le mode kické à 7 manas brise les parties longues d'attrition."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : presque tous leurs Dragons ont un CMC ≥ 4, rendant le mode destruction inutile.",
+            "Izzet Sorciers Spells & Tempo : la vitesse rituel et le coût élevé du kicker sont très exposés aux contre-sorts."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Intrepid Adversary est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D+ (Score : 19.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Intrepid Adversary offre une flexibilité bienvenue dans Humains Aggro et les decks blancs larges : 3/1 lien de vie pour 2 manas en début de partie, puis hymne +1/+1 (ou +2/+2) sur pattes à partir du tour pivot T4–T6. Sa capacité à scaler avec votre mana en fait un excellent topdeck tardif dans un archétype qui s'essouffle parfois après le tour 4. En revanche, son endurance de base de 1 (ou 2 avec un compteur de valeur) le rend vulnérable aux anti-bêtes rouges en plein combat, ce qui peut provoquer un retournement brutal si l'hymne disparaît.",
       "pedagogy": {
-        "howToPlay": "Jouez Intrepid Adversary sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne le jouez au tour 2 que si vous avez besoin de pression immédiate ou de lien de vie contre aggro ; dès que vous avez 3 ou 4 créatures sur table, patientez jusqu'à 4 manas pour payer {1}{W} une fois (4/2 lien de vie + hymne +1/+1). Attention à la phase de combat : si l'adversaire a du mana rouge ouvert (Lightning Bolt), évitez des attaques qui deviennent suicidaires si l'Adversary meurt et retire son bonus +1/+1. Notez que le clignoter avec Ephemerate en fin de partie vous permet de payer le coût de valeur à nouveau !",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Armée large",
+            "description": "L'armée de jetons Humains générée par Adeline démultiplie l'impact du bonus +1/+1 dès le tour 4."
+          },
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "Synergie Humains",
+            "description": "Déclenche le compteur Humain et ajoute un bonus statique supplémentaire pour conclure la partie."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Réinitialisation d'ETB",
+            "description": "Permet de jouer l'Adversary au tour 2 puis de le clignoter au tour 4+ pour payer le coût de valeur et activer l'hymne."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B-",
             "winrateOrScore": "Score 19.0",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Humain flexible : attaquant lien de vie T2 ou finisseur hymne +1/+1 dès que vous atteignez 4 manas."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.0",
+            "comment": "Le lien de vie aide à atteindre les seuils de PV et le mode 4 manas booste tout votre board aérien."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal en combat",
+            "description": "Tue Intrepid Adversary même après un paiement de valeur (4/2), retirant l'hymne en plein combat pour un désastre tactique."
+          },
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "Ping à 1 mana",
+            "description": "L'exile pour 1 mana s'il est posé au tour 2 en 3/1."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath exilante",
+            "description": "Balaie simultanément l'Adversary et toute l'armée large qu'il cherchait à booster."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : le lien de vie sur une 3/1 ou 4/2 renverse la course aux PV si elle survit à un échange.",
+            "Golgari Elfes Ramp & Swarm : le mode hymne à 4–6 manas permet à vos Humains de dominer les blocages d'Elfes."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les anti-bêtes instantanés punissent facilement son faible total d'endurance en plein combat.",
+            "Mardu Vampires Aristocrates & Drain : les retraits ciblés à bas coût neutralisent l'hymne avant qu'il ne rentabilise le mana investi."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -120,6 +174,21 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "reflexive-trigger",
+        "triggered-ability",
+        "anthem"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Intrepid Adversary · DBL 25 · EN.",
+      "tier": "D",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Adversaire intrépide",

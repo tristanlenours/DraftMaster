@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Kalitas, Traitor of Ghet est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,66 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A- (Score : 25.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Bombe majeure du cube et pilier incontournable de Mardu Vampires au tour pivot T4. Son corps 3/4 lien de vie survit à Lightning Bolt, verrouille les synergies de mort et de cimetière adverses (Vein Ripper, Reanimate, Aristocrates) en exilant toute créature non-jeton adverse qui meurt, et transforme chacun de vos removals en un jeton Zombie 2/2 prêt à attaquer ou à le gonfler.",
       "pedagogy": {
-        "howToPlay": "Jouez Kalitas, Traitor of Ghet sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Si vous craignez un anti-bête immédiat, attendez le T5 pour le poser avec un removal à 1-2 manas (Go for the Throat, Bloodchief's Thirst, Lightning Bolt) afin de sécuriser un Zombie 2/2 dans le même tour. Gardez {2}{B} et un Zombie disponibles en combat ou en réponse à un sort de dégâts pour le faire passer 5/6 et creuser l'écart de PV.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "tribal",
+            "description": "Le triche en jeu dès le T3 ou le buff +1/+1 contact mortel pour dominer immédiatement le plateau."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "moteur",
+            "description": "Chaque anti-bête bon marché devient un 2-pour-1 net en générant un jeton Zombie 2/2."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "combo",
+            "description": "Un balayage qui laisse Kalitas en vie exile toutes les créatures non-jetons adverses et crée une armée de Zombies."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A-",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A",
             "winrateOrScore": "Score 25.3",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Bombe T4 incontournable : moteur de valeur, de gain de vie et de hate cimetière en une seule carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile pour 1 mana avant que vous ne puissiez déclencher son moteur de Zombies."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Renvoie gratuitement cette créature légendaire en main à chaque tour."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "removal",
+            "description": "Inflige 5 dégâts et tue Kalitas malgré ses 4 d'endurance tout en piochant souvent 2 cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn (survit à Bolt, regagne des PV et transforme chaque Gobelin non-jeton tué en bloqueur 2/2)",
+            "Mardu Vampires Aristocrates & Drain (neutralise totalement les déclencheurs de mort adverses comme Vein Ripper)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (vulnérable aux contre-sorts T4, bounces et Flame of Anor)",
+            "Temur/5-Color Dragons Ramp & Bombes (les gros Dragons volants passent au-dessus de son armée de Zombies)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -100,21 +147,91 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Kalitas, Traitor of Ghet est une menace midrange de premier plan à 4 manas (3/4 Lien de vie) qui fait basculer les courses de dégâts tout en servant de haine cimetière à sens unique. Son effet de remplacement qui exile les créatures non-jetons adverses mourantes en créant des Zombies 2/2 punit férocement Rakdos Sacrifice, Reanimator et tous les decks créatures dès le tour pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Privilégiez les removals qui détruisent ou donnent -X/-X (Murderous Cut, Snuff Out, Toxic Deluge à X≤3) plutôt que l'exil (Swords to Plowshares), car Kalitas ne crée un Zombie que si la créature adverse « devait mourir ». Gardez {2}{B} et un Zombie disponible pour grossir Kalitas en réponse à un sort de dégâts comme Flame Slash ou un combat serré.",
+        "keySynergies": [
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "combo",
+            "description": "Lancé à X=3, Deluge épargne Kalitas (3/4) et transforme chaque petite créature adverse détruite en Zombie 2/2."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "synergy",
+            "description": "Un removal gratuit dès le tour où vous posez Kalitas pour générer instantanément un Zombie 2/2 et sécuriser la table."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "synergy",
+            "description": "Force l'adversaire à sacrifier une créature qui est alors exilée par Kalitas pour vous offrir un Zombie 2/2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.3",
+            "comment": "Stabilise les points de vie et convertit chaque removal de destruction en armée de Zombies."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
             "grade": "B+",
             "winrateOrScore": "Score 25.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Brille avec les removals verts/noirs et bloque efficacement les départs agressifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Kalitas pour 1 mana avant qu'il ne puisse générer de Zombies ni regagner de vie."
+          },
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "removal",
+            "description": "Inflige exactement 4 dégâts pour 1 mana rouge, éliminant Kalitas dès son arrivée avec un énorme gain de tempo."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "removal",
+            "description": "Touche Kalitas à travers ses 4 d'endurance pour 1 mana et 4 points de vie, même sans mana noir."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Sacrifice & Golgari Recursion : coupe net la récursion de Bloodghast, Gravecrawler et Vengevine tout en produisant des Zombies.",
+            "Boros Aggro & Gruul Stompy : 3/4 Lien de vie hors de portée de Lightning Bolt qui renverse la course dès le T4."
+          ],
+          "unfavorable": [
+            "Azorius Control : peu de créatures adverses à exiler et vulnérable aux contre-sorts ou sweepers.",
+            "Sneak Attack / Show and Tell : trop lent pour empêcher un monstre T2–T3 d'entrer en jeu."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "death-trigger"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Kalitas, Traitor of Ghet · SLD 1687 · EN.",
+      "tier": "B",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

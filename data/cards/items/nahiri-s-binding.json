@@ -71,20 +71,69 @@
         "prevent-activation"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Une Aura blanche de gestion complète à 3 mana ({1}{W}{W}) qui empêche la créature enchantée d'attaquer, de bloquer ET d'activer la moindre capacité (y compris les capacités de mana). Malgré son double coût blanc plus exigeant que Pacifism, elle neutralise proprement les créatures à capacités activées clés autour du Tour Pivot T4-T5 comme Crypt Rats, Gideon's Lawkeeper ou Viridian Longbow (via son porteur).",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Privilégiez-la sur les créatures dont les capacités activées menacent votre plan de jeu (Crypt Rats, Merfolk Looter, Wall of Roots, Viridian Longbow). Notez qu'elle ne peut cibler que des créatures (il n'y a aucun planeswalker dans ce cube) : gardez vos autres réponses pour Pestilence ou Tortured Existence.",
+        "keySynergies": [
+          {
+            "cardName": "Totem-Guide Hartebeest",
+            "synergyType": "aura_tutor",
+            "description": "Va chercher Nahiri's Binding dans votre deck pour neutraliser instantanément la menace adverse la plus gênante."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "redeploy",
+            "description": "Permet de remonter Nahiri's Binding en main afin de la redéployer sur une plus grosse créature plus tard."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "White Weenie & Equipment",
             "grade": "B-",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Son coût {1}{W}{W} est naturel dans un deck à forte base blanche pour neutraliser les bloqueurs et utilitaires."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Removal fiable qui éteint totalement Crypt Rats, Fireslinger et les grosses menaces adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "enchantment_hate",
+            "description": "Brise l'Aura en éphémère, libérant la créature enchantée au pire moment."
+          },
+          {
+            "cardName": "Wickerbough Elder",
+            "synergyType": "enchantment_hate",
+            "description": "Détruit facilement Nahiri's Binding tout en gardant un solide corps sur le champ de bataille."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "hexproof",
+            "description": "Sa Défense talismanique empêche Nahiri's Binding de la cibler."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : neutralise totalement les plus grosses créatures vertes dès le tour 3.",
+            "Rakdos Pestilence Attrition : éteint complètement Crypt Rats et les créatures utilitaires noires."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : les effets de bounce adverses récupèrent facilement la créature enchantée.",
+            "Selesnya Auras & Hexproof : impuissante face à Silhana Ledgewalker et punie par Qasali Pridemage."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

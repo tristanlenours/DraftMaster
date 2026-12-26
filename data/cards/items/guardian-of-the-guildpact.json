@@ -75,20 +75,75 @@
         "hate"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "La créature la plus iconique et redoutée du Pauper Cube : sa Protection contre le monocolore la rend virtuellement intouchable par 90 % des bloqueurs et removals du format. Dès son arrivée au Tour Pivot T4, elle verrouille le sol, s'empare facilement de la monarchie et forme avec Pestilence le célèbre « Verrou Pauper » qui rase la table adverse chaque tour.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 4 et profitez de sa Protection contre le monocolore pour bloquer gratuitement les plus grosses créatures monocolores du cube ou attaquer sans crainte. Attention à une règle clé : vous ne pouvez PAS non plus l'enchanter avec vos propres Auras monocolores (comme Rancor ou Ethereal Armor), mais vous POUVEZ l'équiper avec des artefacts incolores (Bonesplitter, Vulshok Morningstar) ou l'enchanter avec une Aura multicolore (Armadillo Cloak) !",
+        "keySynergies": [
+          {
+            "cardName": "Pestilence",
+            "synergyType": "lock_combo",
+            "description": "Le Verrou Pauper : le Gardien ne prend aucun dégât de Pestilence (noir monocolore), le maintient en jeu à l'infini et rase le board adverse."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "equipment_carrier",
+            "description": "Artefact incolore qui contourne sa protection pour en faire un 4/3 quasi imblocable et intuable."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "multicolor_aura",
+            "description": "Aura multicolore (G/W) qui peut légalement l'enchanter pour créer un 4/5 lien de vie virtuel inarrêtable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Orzhov Extort & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 30.7",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Forme la combo ultime du cube avec Pestilence et Crypt Rats tout en protégeant votre table indéfiniment."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A+",
+            "winrateOrScore": "Score 30.7",
+            "comment": "Finisseur quasi imblocable et intuable qui porte divinement bien les équipements et sécurise la monarchie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Terminate",
+            "synergyType": "multicolor_removal",
+            "description": "Sort multicolore (B/R) qui contourne sa protection contre le monocolore et le détruit proprement."
+          },
+          {
+            "cardName": "Agony Warp",
+            "synergyType": "multicolor_removal",
+            "description": "Éphémère multicolore (U/B) qui contourne sa protection et tue son endurance de 3 pour 2 mana."
+          },
+          {
+            "cardName": "Pillory of the Sleepless",
+            "synergyType": "multicolor_removal",
+            "description": "Aura multicolore (W/B) qui peut l'enchanter, le neutraliser et drainer son contrôleur chaque tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : bloque gratuitement les créatures vertes ou rouges monocolores et ignore tout le burn monocolore.",
+            "Red Deck Wins : aucune créature ni aucun burn monocolore rouge ne peut le tuer ou le bloquer."
+          ],
+          "unfavorable": [
+            "Dimir Evasion & Ninjutsu Tempo : Agony Warp, Recoil et les cartes multicolores Dimir font partie des rares vraies réponses.",
+            "Green Ramp & Big Bodies : Ulamog's Crusher est incolore (non monocolore) et peut le bloquer ou le forcer au sacrifice via Annihilateur 2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

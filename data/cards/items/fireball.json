@@ -68,20 +68,72 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Sort X classique doublement précieux dans un cube Pauper sans rase-board massif : autour du tour pivot T4-T5, la division des dégâts nettoie plusieurs créatures à 1-2 d'endurance en un seul sort (2-pour-1 ou 3-pour-1), et en fin de partie il termine directement l'adversaire au visage. Son surcoût de {1} par cible supplémentaire et sa division arrondie à l'inférieur exigent toutefois un calcul rigoureux.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Vérifiez toujours les maths avant d'annoncer vos cibles : 1 dégât à 2 créatures coûte 4 mana (X = 2 + {R} + {1}), et 2 dégâts à 2 créatures coûte 6 mana (X = 4 + {R} + {1}). Ne vous privez pas d'un 2-pour-1 propre sur la table pour garder Fireball « pour la tête » si nettoyer le board sécurise la partie. Face à Bleu avec 2 mana ouverts, évitez d'engager tout votre mana dans une grosse Fireball sans avoir testé les contres auparavant.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "accélération",
+            "description": "En Gruul, les elfes à mana permettent d'atteindre rapidement X = 4 à 6 pour démolir le board ou finir."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "accélération",
+            "description": "Produit du mana supplémentaire sur un bloqueur solide pour charger une Fireball létale."
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "synergie",
+            "description": "Ajoute un point gratuit au visage et abaisse le X requis pour tuer l'adversaire."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Brille avec les accélérateurs verts qui gonflent X très vite pour nettoyer la table ou achever l'adversaire."
+          },
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Red Deck Wins",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Portée de finition fiable et option 2-pour-1 contre les decks de petites créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre-sort",
+            "description": "Contrer une Fireball à 6-8 mana pour {U}{U} représente l'un des pires échanges de tempo possibles."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "contre-sort",
+            "description": "Si vous engagez tous vos terrains pour maximiser X, Mana Leak annule intégralement votre tour."
+          },
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "prévention",
+            "description": "Prévient la totalité des dégâts rouges de Fireball, même gratuitement depuis le cimetière via Flashback."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie, Dimir Evasion & Ninjutsu Tempo et Green Ramp : nettoie plusieurs petites créatures d'un coup ou achève l'adversaire en fin de partie."
+          ],
+          "unfavorable": [
+            "Izzet, Dimir et Azorius riches en contres : un gros sort X en rituel est la cible rêvée de Counterspell, Syncopate et Mana Leak."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

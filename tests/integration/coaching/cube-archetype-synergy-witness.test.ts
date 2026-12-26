@@ -180,6 +180,8 @@ describe("cube archetype synergy witnesses", () => {
   it.each([
     ["cedric_cube", "cedric:dimir_reanimator", "reanimation"],
     ["cedric_cube", "cedric:sneak_show", "target"],
+    ["papayou_cube", "papayou:storm", "mana"],
+    ["papayou_cube", "papayou:reanimator", "reanimation"],
     ["hugues_pauper", "hugues:selesnya_auras", "aura"],
     ["titou_arena_peasant_plus", "titou_peasant:dimir_control", "draw"],
   ] as const)(

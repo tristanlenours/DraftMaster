@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ophiomancer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,20 +69,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'un des meilleurs générateurs de jetons du cube : elle crée un Serpent 1/1 contact mortel à chaque entretien (le vôtre et celui de l'adversaire) tant que vous n'en contrôlez pas. Elle verrouille à elle seule les attaques terrestres des Loups-Garous, Elfes et Humains autour du tour pivot T4, tout en fournissant un carburant infini aux moteurs de sacrifice. Son type Humain offre en prime une synergie bonus dans les coquilles Orzhov ou Mardu.",
       "pedagogy": {
-        "howToPlay": "Jouez Ophiomancer sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Sacrifiez le Serpent pendant le tour adverse (ou après l'avoir déclaré bloqueur) afin d'en générer un nouveau dès votre propre entretien et doubler votre production par cycle. Évitez d'exposer le corps 2/2 d'Ophiomancer en combat : sa valeur réside dans sa présence prolongée sur table.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Transforme les Serpents renouvelables en 2 dégâts gratuits par cycle de tour à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Immersturm Predator",
+            "synergyType": "sacrifice",
+            "description": "Dispose d'une créature gratuite à sacrifier à chaque tour pour devenir indestructible et grossir."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "moteur",
+            "description": "Convertit un jeton Serpent gratuit en 2 cartes piochées et un Trésor sans perte de board."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.4",
+            "comment": "Carburant de sacrifice inépuisable et mur défensif d'élite en midrange."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "B",
             "winrateOrScore": "Score 23.4",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Défend efficacement le sol et vos planeswalkers le temps de déployer les Anges."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Détruit simultanément Ophiomancer (2/2) et son jeton Serpent (1/1) pour un 2-pour-1 net."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine le corps 2/2 pour 1 mana avant qu'il ne puisse générer une cascade de jetons."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "removal",
+            "description": "Rase le jeton et Ophiomancer d'un coup pour X=2 en annihilant la présence sur table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange (le Serpent contact mortel bloque indéfiniment les gros attaquants sans piétinement)",
+            "Mono-W / Selesnya Humains Aggro (freine brutalement les Humains gonflés aux marqueurs +1/+1)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (déborde un seul bloqueur par le nombre et détruit facilement le corps 2/2)",
+            "Orzhov/Mono-W Anges & Clercs (les menaces volantes ignorent totalement le Serpent au sol)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -131,23 +188,95 @@
         "intervening-if-clause"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de défense et de sacrifice d'une efficacité remarquable : il crée un jeton Serpent 1/1 Contact mortel à CHAQUE entretien (le vôtre et celui de l'adversaire) tant que vous n'en contrôlez pas. Dès le tour 3, il verrouille seul les attaquants terrestres sans piétinement et fournit une ressource infinie à tous les outlets de sacrifice du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avec un outlet de sacrifice en jeu, sacrifiez le Serpent pendant le tour adverse pour en générer un nouveau à votre entretien, puis sacrifiez-le à votre tour pour en obtenir un autre à l'entretien adverse — soit deux Serpents par cycle de tours. Préservez le corps 2/2 d'Ophiomancer loin du combat afin de maintenir la boucle active.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Sacrifice / Pioche",
+            "description": "Équipez le Serpent 1/1 à chaque tour pour {1} afin de piocher 2 cartes, puis Ophiomancer en recrée un dès l'entretien adverse."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice / Pings",
+            "description": "Convertit deux Serpents par cycle de tours en 2 dégâts gratuits sur les créatures, planeswalkers ou l'adversaire."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Sacrifice / Récursion",
+            "description": "Fournit indéfiniment de la chair à sacrifice gratuite pour réanimer vos meilleures créatures sans jamais épuiser votre plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.4",
+            "comment": "Meilleur générateur récurrent de chair à sacrifice du cube, exceptionnel avec Skullclamp et Goblin Bombardment."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
             "winrateOrScore": "Score 23.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Mur défensif redoutable pour protéger vos planeswalkers contre les decks créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine le 2/2 dès son arrivée avant même l'entretien adverse, empêchant la création du premier Serpent."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping",
+            "description": "Tue gratuitement le Serpent 1/1 chaque tour avec son -1, empêchant le verrou défensif."
+          },
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "Hate tribal",
+            "description": "En nommant Serpent, chaque jeton meurt instantanément en arrivant, neutralisant totalement la production de bloqueurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste / Green Ramp (un bloqueur Contact mortel renouvelé chaque tour arrête net les gros attaquants sans vol ni piétinement)",
+            "Guerres d'attrition Midrange (génère un avantage continu écrasant dès qu'il est couplé à un outlet de sacrifice)"
+          ],
+          "unfavorable": [
+            "Decks à créatures volantes ou Piétinement (Questing Beast, Glorybringer, Craterhoof et les esprits de Lingering Souls ignorent le Serpent)",
+            "Izzet Spells / Burn (Ophiomancer meurt avant son premier entretien sur n'importe quel sort à 2 dégâts)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "per-player",
+        "multiplayer",
+        "intervening-if-clause"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Sacrifice et récursion. Ophiomancer · MH3 276 · EN.",
+      "tier": "B-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Ophiomancienne",

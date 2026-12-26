@@ -69,20 +69,75 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Unearth est une carte de récursion très orientée synergie qui paraît faible dans un deck générique mais brille dans les listes riches en créatures à fort impact coûtant 3 mana ou moins. Pour un seul mana noir, il procure un énorme gain de tempo en ramenant Crypt Rats, Chittering Rats ou Man-o'-War directement en jeu, et son Recyclage {2} évite qu'il ne reste totalement mort en main.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne l'inclus que si ton deck compte au moins 8 à 10 cibles rentables à coût de mana 3 ou moins (idéalement avec effet d'arrivée ou sacrifice). Ne te précipite pas pour le recycler avant le tour 4 : il vaut souvent mieux attendre qu'un Chittering Rats ou un Crypt Rats meure pour générer un vrai 2-pour-1 à un mana.",
+        "keySynergies": [
+          {
+            "cardName": "Crypt Rats",
+            "synergyType": "récursion",
+            "description": "Coûte exactement 3 mana : Unearth le ramène directement en jeu pour un seul mana noir afin de relancer un nettoyage de table massif."
+          },
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "tempo",
+            "description": "Revenir en jeu pour un mana noir au tour 4 ou 5 tout en replaçant une carte adverse sur sa bibliothèque crée un verrou de tempo redoutable."
+          },
+          {
+            "cardName": "Wild Mongrel",
+            "synergyType": "moteur",
+            "description": "Permet de défausser volontairement une créature à coût 3 comme Llanowar Visionary ou Liliana's Specter pour la réanimer aussitôt à bas coût."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "C+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Bon accélérateur de valeur si le deck joue Wild Mongrel, Yavimaya Elder, Crypt Rats et Chittering Rats."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "GOLGARI GRAVEYARD",
-            "grade": "F",
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "C-",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Intéressant uniquement si la courbe est pleine de cibles ETB comme Lone Missionary, Kor Skyfisher ou Chittering Rats."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "hate",
+            "description": "Exile tes meilleures créatures à coût 3 au lieu de les envoyer au cimetière, privant Unearth de ses cibles."
+          },
+          {
+            "cardName": "Unmake",
+            "synergyType": "hate",
+            "description": "L'exil définitif coupe net le plan de réanimation sur tes créatures clés."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre",
+            "description": "Punir un Unearth joué sur courbe ou pour reprendre le tempo coûte un tour crucial et neutralise la récursion."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition : récupère immédiatement tes meilleures créatures à valeur détruites par le removal adverse.",
+            "Izzet Burn & Spells : rentabilise chaque créature détruite au burn en la ramenant pour un seul mana."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Journey to Nowhere et Oblivion Ring exilent tes cibles tandis que les contres punissent la fenêtre rituelle.",
+            "Green Ramp & Big Bodies : les créatures à coût 3 ou moins peuvent être dépassées en taille par les menaces de fin de partie."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

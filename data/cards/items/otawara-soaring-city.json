@@ -40,7 +40,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Otawara, Soaring City est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B- (Score : 22.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Terrain bleu légendaire à coût d'opportunité quasi nul, Otawara, Soaring City fonctionne comme une Île dégagée dès le T1 si vous avez besoin de mana, et comme un renvoi en main incontrable (Channel) qui gère créatures, artefacts, enchantements et planeswalkers en milieu de partie. La forte densité de créatures légendaires du cube (Baral, Lier, Venser, Jodah, Miirym, Atraxa) réduit souvent son coût de Channel à {2}{U} ou {1}{U}, offrant un énorme gain de tempo au Tour Pivot T4 contre une bombe trichée ou un moteur clé comme The Great Henge.",
       "pedagogy": {
-        "howToPlay": "Jouez Otawara, Soaring City sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Une fois vos sources bleues assurées, gardez Otawara en main plutôt que de la poser comme 5e ou 6e terrain afin de conserver la menace du Channel. Comme Channel est une capacité activée depuis la main et non un sort, elle contourne Counterspell et Force of Will ; utilisez-la de préférence pour détruire définitivement un gros jeton (comme un jeton Dragon de Miirym) ou répondre à un équipement/aura. Attention : la Parade (Ward) de créatures comme Vein Ripper s'applique aussi aux capacités activées, donc prévoyez de pouvoir payer le coût de Parade avant de cibler.",
+        "keySynergies": [
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de coût",
+            "description": "Créature légendaire bleue dès le tour 2 qui réduit immédiatement le coût de Channel d'Otawara à {2}{U} pour sécuriser le tempo."
+          },
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Réduction de coût",
+            "description": "Dans 5-Color Legends, l'accumulation de créatures légendaires fait chuter le coût de Channel jusqu'à {U}, offrant un rebond quasi gratuit et incontrable."
+          },
+          {
+            "cardName": "Venser, Shaper Savant",
+            "synergyType": "Réduction & Recyclage",
+            "description": "Sorcier légendaire qui réduit le coût de Channel de {1} et peut même renvoyer en main une Otawara déjà posée sur le champ de bataille pour la recycler en rebond."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A-",
             "winrateOrScore": "Score 22.0",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Île détapée sans coût d'opportunité servant de gestion polyvalente incontrable, réduite par Baral, Lier ou Venser."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "L'accumulation de créatures légendaires réduit régulièrement son Channel à {U} ou {1}{U} pour casser les moteurs adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Si vous êtes obligé de poser Otawara comme terrain en début de partie, son statut non-base l'expose à Wasteland contrairement à une Île de base."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Taxe de Parade",
+            "description": "Sa capacité Parade — sacrifier une créature se déclenche aussi sur la capacité activée Channel, rendant son renvoi en main très coûteux sans créature jetable."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "Défausse aléatoire",
+            "description": "Contrairement à Thoughtseize ou Duress qui ne ciblent pas les terrains, la défausse aléatoire d'Hymn to Tourach peut vous arracher Otawara de la main avant son activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons et stratégies de triche (Kaalia, Sorin), où renvoyer un jeton de Miirym ou une bombe coûteuse en main de façon incontrable renverse le tempo.",
+            "Izzet Sorciers et Contrôle Bleu, car la capacité Channel ignore Counterspell et Force of Will pour gérer un planeswalker ou un moteur clé."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn et Mono-W Humains, où dépenser 3 à 4 manas pour renvoyer une petite créature peu chère fait perdre trop de tempo.",
+            "Decks remplis de créatures à fort déclencheur d'arrivée en jeu (Atraxa, Muxus), que vous ne voulez surtout pas renvoyer dans la main adverse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -109,6 +168,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "removal-bounce",
+        "blue-effect",
+        "bounce"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Otawara, Soaring City · NEO 271 · EN.",
+      "tier": "C",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -71,20 +71,74 @@
         "pauper_fundamental"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Doomed Traveler est l'archétype du drop T1 résilient en Pauper Cube : il laisse un jeton Esprit 1/1 volant à sa mort, punissant les échanges 1-pour-1 et offrant un porteur d'équipement presque impossible à nettoyer proprement. Dans un format où chaque carte compte, il sert à la fois de bloqueur double contre aggro et de carburant pour White Weenie.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 1 et attaquez ou bloquez sans crainte : forcer l'adversaire à tuer le 1/1 au sol vous offre gratuitement le meilleur corps des deux, un 1/1 volant. Équipez-le tôt avec Bonesplitter ou Vulshok Morningstar pour obliger l'adversaire à l'échanger, puis rééquipez immédiatement le jeton Esprit dans les airs. Évitez toutefois de gaspiller une Aura dessus si l'adversaire a un removal instantané.",
+        "keySynergies": [
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "Équipement",
+            "description": "Transforme d'abord le 1/1 en 3/1 menaçant, puis équipe le jeton 1/1 volant en 3/1 aérien après sa mort."
+          },
+          {
+            "cardName": "Vulshok Morningstar",
+            "synergyType": "Équipement",
+            "description": "Fait du jeton Esprit un 3/3 volant redoutable pour clore la partie."
+          },
+          {
+            "cardName": "Cenn's Enlistment",
+            "synergyType": "Synergie",
+            "description": "Aligne le plan large blanc pour déborder les removals ciblés adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D+",
+            "archetype": "White Weenie & Equipment",
+            "grade": "B",
             "winrateOrScore": "Score 17.3",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Excellent porteur de Bonesplitter qui laisse un volant 1/1 après la mort pour reprendre l'équipement."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.3",
+            "comment": "Ralentit très efficacement les aggros terrestres en absorbant deux attaques pour un mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Removal",
+            "description": "Exile le Voyageur sans déclencher la création du jeton Esprit."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Sweeper",
+            "description": "Un premier point tue le 1/1, un second point dans le même tour nettoie immédiatement l'Esprit."
+          },
+          {
+            "cardName": "Tragic Slip",
+            "synergyType": "Removal",
+            "description": "S'il meurt en combat, le jeton reste vulnérable aux petits removals, et Exile/Bounce contourne son trigger."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : bloque deux fois pour un seul mana et résiste aux échanges de créatures 2/1.",
+            "Orzhov Extort & Drain : punit les removals ciblés en laissant toujours une menace aérienne."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : Pestilence et Crypt Rats balaient les deux moitiés sans effort.",
+            "Azorius Fliers & ETB Value : Man-o'-War ou Mist Raven peuvent renvoyer le jeton Esprit pour le faire disparaître définitivement."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

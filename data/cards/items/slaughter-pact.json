@@ -67,20 +67,70 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Anti-créature gratuit en éphémère conçu pour punir les tours explosifs du Cube (Sneak Attack, Show and Tell, Natural Order, Stoneforge Mystic) même lorsque vous êtes entièrement engagé. Sa restriction aux créatures non-noires et son coût différé de {2}{B} à l'entretien en font une carte de tempo situationnelle plutôt qu'un removal principal, surtout autour du tour pivot T3-T4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le lancez jamais avant le tour 3 sans être certain de disposer de {2}{B} (et d'une source noire sûre) à votre prochain entretien. Gardez-le pour tendre un piège après avoir engagé tout votre mana sur un planeswalker ou un moteur, et vérifiez que l'adversaire n'a pas de destruction de terrain ouverte.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Confidant",
+            "synergyType": "engine",
+            "description": "Coût de mana de 0 : révélé par Dark Confidant, il ne vous fait perdre aucun point de vie tout en restant un vrai removal."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Permet de relancer Slaughter Pact pour seulement {1}{U} en éphémère afin de stopper une menace surprise au tour pivot."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
             "winrateOrScore": "Score 19.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de poser une menace ou un planeswalker engagé tout en gardant une réponse gratuite contre une triche adverse."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C",
+            "winrateOrScore": "Score 19.5",
+            "comment": "Filet de sécurité correct en éphémère, mais concurrencé par des removals inconditionnels sans risque de défaite sur l'entretien."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Détruire votre source noire ou votre troisième terrain avant votre entretien vous fait perdre la partie instantanément."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Punit sévèrement les manabases multicolores en vous privant du {2}{B} requis à l'entretien."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "counter",
+            "description": "Créature noire impossible à cibler : Slaughter Pact reste totalement mort face aux meilleures cibles noires de Réanimator."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell et Green Ramp (Natural Order) : tue instantanément une menace non-noire posée en triche même engagé.",
+            "Gruul Haste & Stompy : brise le tempo des menaces à célérité dès le tour 3."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Orzhov Midrange : incapable de cibler les créatures noires clés (Griselbrand, Archon of Cruelty, Sheoldred).",
+            "Decks avec Strip Mine / Wasteland ou Wrenn and Six : le déclencheur d'entretien devient un piège mortel."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

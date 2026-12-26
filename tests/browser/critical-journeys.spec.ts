@@ -445,12 +445,10 @@ test.describe("Cubes view on mobile", () => {
       "Nico's Vintage Candyshop",
     );
 
-    // Cover art is the lightweight WebP and actually loads
-    const cover = page.locator("#cube-detail-panel .cube-detail-img");
-    await expect(cover).toHaveAttribute("src", /\/cover\.webp$/u);
-    await expect
-      .poll(() => cover.evaluate((img: HTMLImageElement) => (img.complete ? img.naturalWidth : 0)))
-      .toBeGreaterThan(0);
+    // The hero shows the illustration of the cube's signature card
+    const hero = page.locator("#cube-detail-panel .cube-detail-art");
+    await expect(hero).toHaveAttribute("src", /art_crop/u);
+    await expect(hero).toHaveAttribute("title", "Bolas's Citadel");
 
     // Switch to comparison table mode
     await page.locator("#btn-cubes-mode-table").tap();
@@ -462,56 +460,5 @@ test.describe("Cubes view on mobile", () => {
     // Body scroll width does not overflow mobile viewport
     const bodyScrollWidth = await page.evaluate(() => document.body.scrollWidth);
     expect(bodyScrollWidth).toBeLessThanOrEqual(390);
-  });
-
-  test("Maison Colibri ad pop-in displays, dismisses on click, sets localStorage, and scales responsively on mobile", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
-
-    // Initially hidden
-    await expect(page.locator("#colibri-ad-modal")).toBeHidden();
-
-    // Trigger popin via window helper
-    await page.evaluate(() => {
-      interface WindowWithColibri {
-        showColibriPopin?: (force: boolean) => void;
-      }
-      const win = window as unknown as WindowWithColibri;
-      win.showColibriPopin?.(true);
-    });
-
-    await expect(page.locator("#colibri-ad-modal")).toBeVisible();
-    await expect(page.locator("#colibri-ad-img")).toBeVisible();
-    await expect(page.locator(".colibri-ad-tag")).toContainText("Partenaire Officiel");
-
-    // Check image loaded correctly
-    await expect
-      .poll(() =>
-        page
-          .locator("#colibri-ad-img")
-          .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
-      )
-      .toBe(true);
-
-    // Responsive check: card must fit mobile screen with no horizontal overflow
-    const cardBox = await page.locator("#colibri-ad-card").boundingBox();
-    expect(cardBox).not.toBeNull();
-    if (cardBox) {
-      expect(cardBox.width).toBeLessThanOrEqual(390);
-    }
-    const bodyScrollWidth = await page.evaluate(() => document.body.scrollWidth);
-    expect(bodyScrollWidth).toBeLessThanOrEqual(390);
-
-    // Click anywhere on the card to dismiss
-    await page.locator("#colibri-ad-card").click();
-
-    // Modal becomes hidden
-    await expect(page.locator("#colibri-ad-modal")).toBeHidden();
-
-    // Storage is set to true
-    const seen = await page.evaluate(() => localStorage.getItem("lmcdeu_colibri_pub_seen"));
-    expect(seen).toBe("true");
   });
 });

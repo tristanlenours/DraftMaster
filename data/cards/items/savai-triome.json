@@ -50,7 +50,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Savai Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -75,20 +76,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 17.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Savai Triome est le ciment naturel des archétypes Mardu (Vampires, Kaalia, Gobelins splashés) et 5-Couleurs Légendes : ses types Montagne, Plaine et Marais le rendent tutorisable par huit fetchlands du cube. Bien que son arrivée engagée freine les sorties purement agressives, sa capacité à fixer trois couleurs d'un coup et son Recyclage à {3} en font un excellent outil de consistance en milieu et fin de partie.",
       "pedagogy": {
-        "howToPlay": "Jouez Savai Triome sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tour 1 si vous n'avez pas de créature T1 à déployer, ou allez le chercher en fin de tour adverse avec un fetchland pour ne pas sacrifier votre tempo sur les tours pivots T3-T4. En fin de partie, si votre mana est déjà établi, recyclez-le pour {3} en fin de tour adverse afin de piocher de l'action.",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "Fetchland",
+            "description": "Va chercher Savai Triome en fin de tour adverse pour débloquer instantanément les trois couleurs Mardu."
+          },
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "Fixation",
+            "description": "Fournit exactement les trois couleurs {R}{W}{B} requises par Kaalia sur une seule carte de terrain."
+          },
+          {
+            "cardName": "Edgar, Charmed Groom",
+            "synergyType": "Fixation",
+            "description": "Stabilise le mana Orzhov tout en ouvrant le rouge pour Immersturm Predator et Kolaghan's Command."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B+",
             "winrateOrScore": "Score 17.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Fixe parfaitement les trois couleurs Mardu pour Edgar, Immersturm Predator et les removals blancs."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Cible idéale de fetchland en fin de tour pour stabiliser trois couleurs et recycler en late game."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit trois sources de couleurs d'un seul coup et punit sévèrement les manabases gourmandes."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Élimine ce terrain avant même qu'il ne se dégage, créant un lourd retard de tempo."
+          },
+          {
+            "cardName": "Goblin Lackey",
+            "synergyType": "Tempo",
+            "description": "Un terrain entré engagé au tour 1 peut vous empêcher de bloquer ou de tuer Lackey avant sa connexion T2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups Midrange et Attrition (Vampires, Anges, 5-Couleurs) où la fixation tricolore et le recyclage brillent."
+          ],
+          "unfavorable": [
+            "Decks Aggro explosifs (Rakdos Gobelins, Humains Aggro) qui punissent tout tour joué avec un mana de retard."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -150,6 +208,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "unique-type-line",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Savai Triome · IKO 312 · EN.",
+      "tier": "F",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

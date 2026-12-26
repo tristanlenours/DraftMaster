@@ -74,20 +74,74 @@
         "virtual-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Skinbrand Goblin est une carte modale de remplissage honnête : un faible 2/1 pour deux manas si vous avez absolument besoin de présence sur table, ou un trick de combat surprise +2/+1 pour un seul mana rouge via Coup de sang. Sa vraie niche tactique dans Huge's Pauper Cube est que Coup de sang est une capacité activée et non un sort : elle contourne totalement les contre-sorts bleus (Counterspell, Mana Leak, Daze) et alimente directement le cimetière en créatures pour la récursion. Sa puissance brute reste toutefois inférieure aux vrais staples rouges du cube.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez Skinbrand Goblin avant tout en mode Coup de sang pour gagner un combat surprise, franchir un bloqueur ou infliger 2 dégâts létaux avec un seul mana rouge ouvert — sans craindre Counterspell ni Daze. Ne le posez en créature 2/1 tour 2 que si votre main manque d'autre action précoce ou face à un deck sans pings à 1 dégât. Attention toutefois aux anti-bêtes instantanés : ne défaussez pas Skinbrand Goblin sur un attaquant ciblable si l'adversaire garde un mana noir ou rouge ouvert pour Snuff Out ou Lightning Bolt, et notez que Coup de sang ne déclenche pas Firebrand Archer.",
+        "keySynergies": [
+          {
+            "cardName": "Porcelain Legionnaire",
+            "synergyType": "aggro-buff",
+            "description": "Le bonus +2/+1 sur une 3/1 initiative permet d'abattre une créature à 5 d'endurance (comme Wall of Roots) sans mourir."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "protection",
+            "description": "Sa défense talismanique sécurise l'activation de Coup de sang contre le risque de 2-pour-1 sur anti-bête instantané."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "recursion",
+            "description": "Coup de sang envoie directement une créature au cimetière pour un mana rouge, offrant une cible immédiate de récursion."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "C-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Trick de combat incontestable aux contres bleus qui punit les blocs et nourrit le cimetière."
+          },
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "F",
+            "archetype": "Red Deck Wins",
+            "grade": "D+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Option de courbe basse correcte quand vous manquez de tours 2 ou de portée surprise."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "removal",
+            "description": "Tuer l'attaquant en réponse à la capacité Coup de sang inflige un 2-pour-1 gratuit dévastateur."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Gère aussi bien le Gobelin 2/1 que la créature boostée en réponse au Coup de sang."
+          },
+          {
+            "cardName": "Fireslinger",
+            "synergyType": "removal",
+            "description": "Élimine gratuitement la face créature 2/1 si vous êtes contraint de la poser sur courbe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value : la capacité Coup de sang ne peut pas être contrée par Mana Leak ni Daze lors d'un combat décisif.",
+            "Green Ramp & Big Bodies : aide un attaquant précoce à traverser ou échanger contre un gros bloqueur vert au tour 3-4."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : les anti-bêtes instantanés punissent lourdement Coup de sang et Pestilence balaie le 2/1.",
+            "Izzet Burn & Spells : la face 2/1 meurt sur chaque ping et la face trick s'expose aux blasts en réponse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

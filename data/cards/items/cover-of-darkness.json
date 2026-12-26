@@ -73,20 +73,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cover of Darkness est un finisher d'évasion tribal à 2 manas conçu pour briser les impasses de plateau au tour pivot T4-T5 dans un cube où les armées de créatures s'accumulent vite. En donnant la Peur à toute votre tribu (Gobelins, Elfes, Humains, Loups, Vampires), il rend vos attaquants quasi imblocables face aux decks non-noirs, mais attention : son effet est symétrique en miroir et ne fait rien sans présence sur table.",
       "pedagogy": {
-        "howToPlay": "Jouez Cover of Darkness sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne le posez pas au T2 sur un board vide : développez d'abord vos créatures et vos seigneurs T1-T3, puis jouez Cover of Darkness le tour où vous attaquez pour une phase de combat létale ou décisive. Vérifiez toujours si l'adversaire joue noir ou des créatures-artefacts (et s'il partage votre tribu, car l'enchantement affecte aussi ses créatures du type choisi !). Gardez-le en réserve ou remplacez-le dans les matchs miroirs noirs.",
+        "keySynergies": [
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "payoff",
+            "description": "Transforme la marée de jetons Gobelins produite par Krenko en attaque imblocable dès le tour où vous posez Cover of Darkness."
+          },
+          {
+            "cardName": "Elvish Warmaster",
+            "synergyType": "payoff",
+            "description": "Génère des jetons Elfes et les booste +2/+2 : avec la Peur de Cover of Darkness, la partie se plie en une seule attaque."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "synergie",
+            "description": "La Peur protège Rabblemaster et ses jetons obligés d'attaquer en les empêchant de s'écraser sur des bloqueurs non-noirs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Rend toute la horde de Gobelins imblocable contre les decks non-noirs pour conclure au T4."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Permet à une armée d'Elfes de passer au travers des bloqueurs terrestres sans attendre Ezuri."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "hate",
+            "description": "Détruit Cover of Darkness à vitesse d'éphémère pour 1-2 manas de manière quasi incontrable, ruinant votre attaque létale."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "hate",
+            "description": "Répond à Cover of Darkness avant la déclaration des bloqueurs pour tendre une embuscade dévastatrice à vos attaquants."
+          },
+          {
+            "cardName": "Reclamation Sage",
+            "synergyType": "hate",
+            "description": "Dans Golgari Elfes, détruit l'enchantement tout en posant un corps Elfe sur table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-W Humains, Gruul Loups & Orzhov/Mono-W Anges sans noir : aucune créature noire pour bloquer, votre armée passe intégralement.",
+            "Temur Dragons : passe sous les bloqueurs verts/rouges/bleus pour conclure avant que les dragons ne prennent le contrôle."
+          ],
+          "unfavorable": [
+            "Mardu Vampires & decks noirs : les créatures noires bloquent la Peur sans difficulté, rendant l'enchantement presque inutile.",
+            "Decks contrôle avec Sunfall / Day of Judgment : Cover of Darkness n'ajoute aucune créature et vous expose davantage aux wraths."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

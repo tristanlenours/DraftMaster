@@ -8,14 +8,17 @@
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e1115" />
+    <meta name="theme-color" content="#0f1a17" />
     <title>LMCDEU — Les Magiciens : Cube Digital Extended Universe</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./cards-workshop.css" />
+    <link rel="stylesheet" href="./pick-view.css" />
+    <link rel="stylesheet" href="./pro-voices.css" />
+    <link rel="stylesheet" href="./quiz-view.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@700;800&family=Alegreya:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Grenze:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@700;800&family=Alegreya:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap"
       rel="stylesheet"
     />
     <!-- Supabase JS & Canvas Confetti pour l'effet WHAOU en direct -->
@@ -45,20 +48,22 @@
 
         <!-- Main SPA Navigation Tabs (Desktop) -->
         <nav class="site-nav" aria-label="Navigation principale">
+          <button class="nav-tab-btn" data-view="pick" id="nav-btn-pick" title="Pick du jour">
+            <span class="tab-label">Pick</span>
+          </button>
+          <button class="nav-tab-btn" data-view="quiz" id="nav-btn-quiz" title="Quiz des cartes">
+            <span class="tab-label">Quiz</span>
+          </button>
           <button class="nav-tab-btn" data-view="cubes" id="nav-btn-cubes" title="Les Cubes">
-            <span class="tab-icon">🎲</span>
             <span class="tab-label">Cubes</span>
           </button>
           <button class="nav-tab-btn" data-view="cards" id="nav-btn-cards" title="Cartes & Ranking">
-            <span class="tab-icon">🎴</span>
             <span class="tab-label">Cartes</span>
           </button>
           <button class="nav-tab-btn" data-view="bots" id="nav-btn-bots" title="Les 8 Bots">
-            <span class="tab-icon">🤖</span>
             <span class="tab-label">Bots</span>
           </button>
           <button class="nav-tab-btn" data-view="draft" id="nav-btn-draft" title="Draft Solo">
-            <span class="tab-icon">⚔️</span>
             <span class="tab-label">Solo</span>
           </button>
           <button
@@ -67,15 +72,12 @@
             id="nav-btn-records"
             title="Mur des Records"
           >
-            <span class="tab-icon">🏆</span>
             <span class="tab-label">Records</span>
           </button>
           <button class="nav-tab-btn" data-view="multi" id="nav-btn-multi" title="Draft Multi">
-            <span class="tab-icon">👥</span>
             <span class="tab-label">Multi</span>
           </button>
           <button class="nav-tab-btn" data-view="tournaments" id="nav-btn-tournaments">
-            <span class="tab-icon">🏟️</span>
             <span class="tab-label">Tournois</span>
           </button>
           <button
@@ -85,7 +87,6 @@
             aria-label="Rate my deck et Pimp my deck"
             title="Rate my deck et Pimp my deck"
           >
-            <span class="tab-icon">🃏</span>
             <span class="tab-label">Rate / Pimp</span>
           </button>
           <button
@@ -95,7 +96,6 @@
             aria-label="Scans HD et impression de proxies"
             title="Scans HD & Proxies FR"
           >
-            <span class="tab-icon">🖨️</span>
             <span class="tab-label">Proxies</span>
           </button>
           <button
@@ -104,7 +104,6 @@
             title="Verrouiller la session / Déconnexion"
             style="display: none"
           >
-            <span class="tab-icon">🔒</span>
             <span class="tab-label">Quitter</span>
           </button>
         </nav>
@@ -150,32 +149,31 @@
       <!-- Mobile Navigation Drawer (Dropdown / Slide-down) -->
       <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navigation mobile" hidden>
         <div class="mobile-nav-drawer-inner">
+          <button class="mobile-nav-item" data-view="pick" id="mobile-nav-pick">
+            <span class="mobile-nav-label">Pick du jour</span>
+          </button>
+          <button class="mobile-nav-item" data-view="quiz" id="mobile-nav-quiz">
+            <span class="mobile-nav-label">Quiz des cartes</span>
+          </button>
           <button class="mobile-nav-item" data-view="cubes" id="mobile-nav-cubes">
-            <span class="mobile-nav-icon">🎲</span>
             <span class="mobile-nav-label">Les Cubes</span>
           </button>
           <button class="mobile-nav-item" data-view="cards" id="mobile-nav-cards">
-            <span class="mobile-nav-icon">🎴</span>
             <span class="mobile-nav-label">Cartes & Ranking</span>
           </button>
           <button class="mobile-nav-item" data-view="bots" id="mobile-nav-bots">
-            <span class="mobile-nav-icon">🤖</span>
             <span class="mobile-nav-label">Les 8 Bots</span>
           </button>
           <button class="mobile-nav-item" data-view="draft" id="mobile-nav-draft">
-            <span class="mobile-nav-icon">⚔️</span>
             <span class="mobile-nav-label">Draft Solo</span>
           </button>
           <button class="mobile-nav-item" data-view="records" id="mobile-nav-records">
-            <span class="mobile-nav-icon">🏆</span>
             <span class="mobile-nav-label">Mur des Records</span>
           </button>
           <button class="mobile-nav-item" data-view="multi" id="mobile-nav-multi">
-            <span class="mobile-nav-icon">👥</span>
             <span class="mobile-nav-label">Draft Multi</span>
           </button>
           <button class="mobile-nav-item" data-view="tournaments" id="mobile-nav-tournaments">
-            <span class="mobile-nav-icon">🏟️</span>
             <span class="mobile-nav-label">Tournois</span>
           </button>
           <button
@@ -184,7 +182,6 @@
             id="mobile-nav-deck-lab"
             aria-label="Rate my deck et Pimp my deck"
           >
-            <span class="mobile-nav-icon">🃏</span>
             <span class="mobile-nav-label">Rate / Pimp my deck</span>
           </button>
           <button
@@ -193,7 +190,6 @@
             id="mobile-nav-proxies"
             aria-label="Scans HD et impression de proxies"
           >
-            <span class="mobile-nav-icon">🖨️</span>
             <span class="mobile-nav-label">Scans & Proxies FR</span>
           </button>
           <button
@@ -201,7 +197,6 @@
             id="mobile-nav-logout"
             style="display: none"
           >
-            <span class="mobile-nav-icon">🔒</span>
             <span class="mobile-nav-label">Quitter / Verrouiller</span>
           </button>
         </div>
@@ -214,35 +209,195 @@
          ========================================================================== -->
     <section class="app-view view-home" id="view-home">
       <div class="home-container">
-        <!-- Hero Banner -->
-        <div class="home-hero">
-          <div class="home-hero-badge">
-            <span class="pulse-dot"></span>
-            <span>LMCDEU • PROJET FONDATEUR</span>
+        <!-- Opening pick: a real pack from one of the cubes (home-view.js) -->
+        <section class="pick" id="home-pick" aria-labelledby="pick-title" hidden>
+          <div class="pick-head">
+            <h1 class="pick-title" id="pick-title">Pack 1, pick 1. Vous prenez quoi ?</h1>
+            <p class="pick-lead" id="pick-lead" role="status"></p>
           </div>
-          <h1 class="home-hero-title">
-            <span class="gold-gradient">CUBE DIGITAL</span>
-            <span class="white-text">EXTENDED UNIVERSE</span>
-          </h1>
-          <p class="home-hero-subtitle">
-            Rendre le Cube Magic accessible à tous — Ma contribution à l'humanité
-          </p>
-          <div class="home-hero-actions">
-            <button class="btn-action-hero primary-hero" id="home-cta-draft">
-              <span class="btn-icon">⚔️</span>
-              <span>Draft Solo (Coach & Records)</span>
+          <ul class="pick-cards" id="pick-cards"></ul>
+          <div class="pick-actions">
+            <button type="button" class="btn-primary-action" id="home-cta-pick">
+              Jouer le Pick du jour
             </button>
-            <button class="btn-action-hero secondary-hero" id="home-cta-cubes">
-              <span class="btn-icon">🎲</span>
-              <span>Explorer les Cubes</span>
+            <button type="button" class="btn-quiet" id="home-cta-quiz">Tester vos cartes</button>
+            <button type="button" class="btn-quiet" id="pick-again">Ouvrir un autre booster</button>
+            <button type="button" class="btn-quiet" id="home-cta-draft">
+              Drafter ce cube en solo
             </button>
-            <button class="btn-action-hero secondary-hero" id="home-cta-cards">
-              <span class="btn-icon">🎴</span>
-              <span>Cartes & Ranking</span>
+            <label class="pick-source" for="pick-cube">
+              <span>Booster tiré de</span>
+              <select id="pick-cube"></select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Community Cubes Overview Cards -->
+        <div class="home-section-header">
+          <h2 class="home-section-title">Six cubes, six façons de jouer</h2>
+          <p class="home-section-desc">Chacun a son auteur, son rythme et ses cartes fétiches.</p>
+        </div>
+
+        <div class="home-cubes-cards">
+          <!-- Cube 1 : Titou Tribal -->
+          <div class="home-cube-card" data-cube-key="titou_tribal">
+            <img
+              class="home-cube-art"
+              data-cube-art="titou_tribal"
+              alt=""
+              loading="lazy"
+              width="626"
+              height="457"
+            />
+            <div class="home-cube-badge">Synergies tribales, tour pivot T4</div>
+            <h3 class="home-cube-name">Titou's Tribal & Chromatic Cube</h3>
+            <span class="home-cube-author">Conçu par Tristan (@eltitou007) • 545 Cartes</span>
+            <p class="home-cube-summary">
+              L'éloge des armées thématiques et des créatures légendaires. Gobelins explosifs,
+              Vampires aristocrates, Elfes ramp, Loups-garous et Anges célestes s'affrontent selon
+              le format original <em>Titou's Master Guild Challenge®</em>.
+            </p>
+            <div class="home-cube-tags">
+              <span>Gobelins</span><span>Vampires</span><span>Elfes</span><span>Loups</span
+              ><span>Anges</span><span>Dragons</span><span>Humains</span><span>Changelins</span>
+            </div>
+            <button class="btn-explore-cube" data-cube-target="titou_tribal">
+              Explorer ce cube
             </button>
-            <button class="btn-action-hero secondary-hero" id="home-cta-bots">
-              <span class="btn-icon">🤖</span>
-              <span>Les 8 Bots</span>
+          </div>
+
+          <!-- Cube 2 : Nico Vintage -->
+          <div class="home-cube-card" data-cube-key="nico_candyshop">
+            <img
+              class="home-cube-art"
+              data-cube-art="nico_candyshop"
+              alt=""
+              loading="lazy"
+              width="626"
+              height="457"
+            />
+            <div class="home-cube-badge badge-vintage">Powered Vintage, tour pivot T2</div>
+            <h3 class="home-cube-name">Nico's Vintage Candyshop Cube</h3>
+            <span class="home-cube-author">Conçu par Nico (@Fedor007) • 730 Cartes</span>
+            <p class="home-cube-summary">
+              L'arène de la vitesse pure et du faste absolu. Fast mana, Power 9 complet,
+              réanimations tour 1, Tinker dans Bolas's Citadel et enchaînements Storm dévastateurs
+              exigent des réponses à 0 mana dès les premiers instants.
+            </p>
+            <div class="home-cube-tags">
+              <span>Power 9</span><span>Storm</span><span>Reanimator</span><span>Artifact Ramp</span
+              ><span>Sneak & Show</span>
+            </div>
+            <button class="btn-explore-cube" data-cube-target="nico_candyshop">
+              Explorer ce cube
+            </button>
+          </div>
+
+          <!-- Cube 3 : Huge Pauper -->
+          <div class="home-cube-card" data-cube-key="hugues_pauper">
+            <img
+              class="home-cube-art"
+              data-cube-art="hugues_pauper"
+              alt=""
+              loading="lazy"
+              width="626"
+              height="457"
+            />
+            <div class="home-cube-badge badge-pauper">100 % communes, tour pivot T4.5</div>
+            <h3 class="home-cube-name">Huge's Pauper Cube</h3>
+            <span class="home-cube-author">Conçu par Huge / Hugues • 450 Cartes</span>
+            <p class="home-cube-summary">
+              Le retour aux fondamentaux purs du Magic papier. Sans fast mana ni bombes mythiques,
+              la victoire se gagne par le card advantage méticuleux, le double-spelling et
+              l'ingéniosité tactique sur le champ de bataille.
+            </p>
+            <div class="home-cube-tags">
+              <span>Ninjutsu</span><span>Synth & Blasts</span><span>Azorius Blink</span
+              ><span>Delve</span><span>Go-Wide</span>
+            </div>
+            <button class="btn-explore-cube" data-cube-target="hugues_pauper">
+              Explorer ce cube
+            </button>
+          </div>
+
+          <!-- Cube 4 : Cédric High-Power -->
+          <div class="home-cube-card" data-cube-key="cedric_cube">
+            <img
+              class="home-cube-art"
+              data-cube-art="cedric_cube"
+              alt=""
+              loading="lazy"
+              width="626"
+              height="457"
+            />
+            <div class="home-cube-badge badge-cedric">Vintage unpowered, tour pivot T3.5</div>
+            <h3 class="home-cube-name">Cédric's High-Power Cube</h3>
+            <span class="home-cube-author">Conçu par Cédric (@Strobinellus) • 720 Cartes</span>
+            <p class="home-cube-summary">
+              L'arène du haut niveau interactif sans les abus de tempo du Power 9. Réanimations
+              véloces, monstres sneak/show, 46 planeswalkers, équipements mirrans et bilands
+              parfaits offrent un environnement d'une profondeur stratégique exceptionnelle.
+            </p>
+            <div class="home-cube-tags">
+              <span>Reanimator</span><span>Sneak & Show</span><span>5 Swords</span
+              ><span>Man-Lands</span><span>Superfriends</span>
+            </div>
+            <button class="btn-explore-cube" data-cube-target="cedric_cube">
+              Explorer ce cube
+            </button>
+          </div>
+
+          <!-- Cube 5 : Titou Arena Peasant Plus -->
+          <div class="home-cube-card" data-cube-key="titou_arena_peasant_plus">
+            <img
+              class="home-cube-art"
+              data-cube-art="titou_arena_peasant_plus"
+              alt=""
+              loading="lazy"
+              width="626"
+              height="457"
+            />
+            <div class="home-cube-badge badge-peasant">Peasant Plus, tour pivot T3.5</div>
+            <h3 class="home-cube-name">Titou's Arena Peasant Plus Cube</h3>
+            <span class="home-cube-author"
+              >Conçu par Tristan (@eltitou007) / Jank Diver • 360 Cartes</span
+            >
+            <p class="home-cube-summary">
+              L'excellence du format Peasant MTG Arena sublimée par 10 Shocklands rares et fixers
+              d'élite. Synergies d'artefacts, mécaniques Food, récursion d'usure et jetons go-wide
+              s'affrontent avec un mana fixing irréprochable.
+            </p>
+            <div class="home-cube-tags">
+              <span>Shocklands</span><span>Oni-Cult Anvil</span><span>Food</span><span>Tokens</span
+              ><span>Draw-Two</span><span>Tempo</span>
+            </div>
+            <button class="btn-explore-cube" data-cube-target="titou_arena_peasant_plus">
+              Explorer ce cube
+            </button>
+          </div>
+
+          <div class="home-cube-card" data-cube-key="papayou_cube">
+            <img
+              class="home-cube-art"
+              data-cube-art="papayou_cube"
+              alt=""
+              loading="lazy"
+              width="626"
+              height="457"
+            />
+            <div class="home-cube-badge badge-vintage">Powered Vintage, tour pivot T3</div>
+            <h3 class="home-cube-name">Papayou Cube</h3>
+            <span class="home-cube-author">Conçu par Papayou • 817 cartes</span>
+            <p class="home-cube-summary">
+              Réanimer Griselbrand, attaquer avec une armée de gobelins ou enchaîner les sorts avec
+              Storm ? À huit, seules 360 cartes sur 817 seront ouvertes. Gardez un plan B.
+            </p>
+            <div class="home-cube-tags">
+              <span>Power Nine</span><span>Storm</span><span>Réanimation</span
+              ><span>Dark Depths</span>
+            </div>
+            <button class="btn-explore-cube" data-cube-target="papayou_cube">
+              Explorer ce cube
             </button>
           </div>
         </div>
@@ -250,7 +405,6 @@
         <!-- Philosophical Manifesto Card -->
         <div class="home-manifesto-card">
           <div class="manifesto-header">
-            <div class="manifesto-icon">✨</div>
             <div>
               <h2 class="manifesto-title">Le Manifeste du Cube Universel</h2>
               <span class="manifesto-tagline">Pourquoi ce projet existe</span>
@@ -296,7 +450,6 @@
         <!-- Founding Pillars -->
         <div class="home-pillars-grid">
           <div class="pillar-card">
-            <div class="pillar-icon">🎓</div>
             <h3 class="pillar-title">Démocratisation & Pédagogie</h3>
             <p class="pillar-desc">
               Supprimer les barrières cognitives. Chaque carte dispose de conseils tactiques clairs
@@ -305,7 +458,6 @@
             </p>
           </div>
           <div class="pillar-card">
-            <div class="pillar-icon">⚖️</div>
             <h3 class="pillar-title">Rigueur Mathématique du Ranking</h3>
             <p class="pillar-desc">
               Finies les appréciations subjectives isolées. Notre échelle harmonisée (1 à 55) croise
@@ -315,140 +467,12 @@
             </p>
           </div>
           <div class="pillar-card">
-            <div class="pillar-icon">👥</div>
             <h3 class="pillar-title">Convivialité & Communauté</h3>
             <p class="pillar-desc">
-              Des cubes vivants façonnés par des magiciens passionnés (Titou, Nico, Huge,
-              Cédric...), complétés par un simulateur solo doté de friend-bots reproduisant les
+              Des cubes vivants façonnés par des magiciens passionnés (Titou, Nico, Huge, Cédric,
+              Papayou…), complétés par un simulateur solo doté de friend-bots reproduisant les
               personnalités et archétypes de jeu de la table des amis.
             </p>
-          </div>
-        </div>
-
-        <!-- Community Cubes Overview Cards -->
-        <div class="home-section-header">
-          <h2 class="home-section-title">Les Cubes de la Communauté</h2>
-          <p class="home-section-desc">
-            Des visions magistrales et complémentaires du jeu en format Limité
-          </p>
-        </div>
-
-        <div class="home-cubes-cards">
-          <!-- Cube 1 : Titou Tribal -->
-          <div class="home-cube-card" data-cube-key="titou_tribal">
-            <div class="home-cube-badge">👑 SYNERGIES TRIBALES • TOUR PIVOT T4</div>
-            <h3 class="home-cube-name">Titou's Tribal & Chromatic Cube</h3>
-            <span class="home-cube-author">Conçu par Tristan (@eltitou007) • 545 Cartes</span>
-            <p class="home-cube-summary">
-              L'éloge des armées thématiques et des créatures légendaires. Gobelins explosifs,
-              Vampires aristocrates, Elfes ramp, Loups-garous et Anges célestes s'affrontent selon
-              le format original <em>Titou's Master Guild Challenge®</em>.
-            </p>
-            <div class="home-cube-tags">
-              <span>Gobelins</span><span>Vampires</span><span>Elfes</span><span>Loups</span
-              ><span>Anges</span><span>Dragons</span><span>Humains</span><span>Changelins</span>
-            </div>
-            <button class="btn-explore-cube" data-cube-target="titou_tribal">
-              Explorer ce Cube ➔
-            </button>
-          </div>
-
-          <!-- Cube 2 : Nico Vintage -->
-          <div class="home-cube-card" data-cube-key="nico_candyshop">
-            <div class="home-cube-badge badge-vintage">⚡ POWERED VINTAGE • TOUR PIVOT T2</div>
-            <h3 class="home-cube-name">Nico's Vintage Candyshop Cube</h3>
-            <span class="home-cube-author">Conçu par Nico (@Fedor007) • 730 Cartes</span>
-            <p class="home-cube-summary">
-              L'arène de la vitesse pure et du faste absolu. Fast mana, Power 9 complet,
-              réanimations tour 1, Tinker dans Bolas's Citadel et enchaînements Storm dévastateurs
-              exigent des réponses à 0 mana dès les premiers instants.
-            </p>
-            <div class="home-cube-tags">
-              <span>Power 9</span><span>Storm</span><span>Reanimator</span><span>Artifact Ramp</span
-              ><span>Sneak & Show</span>
-            </div>
-            <button class="btn-explore-cube" data-cube-target="nico_candyshop">
-              Explorer ce Cube ➔
-            </button>
-          </div>
-
-          <!-- Cube 3 : Huge Pauper -->
-          <div class="home-cube-card" data-cube-key="hugues_pauper">
-            <div class="home-cube-badge badge-pauper">🛡️ 100% COMMUNES • TOUR PIVOT T4.5</div>
-            <h3 class="home-cube-name">Huge's Pauper Cube</h3>
-            <span class="home-cube-author">Conçu par Huge / Hugues • 450 Cartes</span>
-            <p class="home-cube-summary">
-              Le retour aux fondamentaux purs du Magic papier. Sans fast mana ni bombes mythiques,
-              la victoire se gagne par le card advantage méticuleux, le double-spelling et
-              l'ingéniosité tactique sur le champ de bataille.
-            </p>
-            <div class="home-cube-tags">
-              <span>Ninjutsu</span><span>Synth & Blasts</span><span>Azorius Blink</span
-              ><span>Delve</span><span>Go-Wide</span>
-            </div>
-            <button class="btn-explore-cube" data-cube-target="hugues_pauper">
-              Explorer ce Cube ➔
-            </button>
-          </div>
-
-          <!-- Cube 4 : Cédric High-Power -->
-          <div class="home-cube-card" data-cube-key="cedric_cube">
-            <div class="home-cube-badge badge-cedric">⚔️ VINTAGE UNPOWERED • TOUR PIVOT T3.5</div>
-            <h3 class="home-cube-name">Cédric's High-Power Cube</h3>
-            <span class="home-cube-author">Conçu par Cédric (@Strobinellus) • 720 Cartes</span>
-            <p class="home-cube-summary">
-              L'arène du haut niveau interactif sans les abus de tempo du Power 9. Réanimations
-              véloces, monstres sneak/show, 46 planeswalkers, équipements mirrans et bilands
-              parfaits offrent un environnement d'une profondeur stratégique exceptionnelle.
-            </p>
-            <div class="home-cube-tags">
-              <span>Reanimator</span><span>Sneak & Show</span><span>5 Swords</span
-              ><span>Man-Lands</span><span>Superfriends</span>
-            </div>
-            <button class="btn-explore-cube" data-cube-target="cedric_cube">
-              Explorer ce Cube ➔
-            </button>
-          </div>
-
-          <!-- Cube 5 : Titou Arena Peasant Plus -->
-          <div class="home-cube-card" data-cube-key="titou_arena_peasant_plus">
-            <div class="home-cube-badge badge-peasant">🌿 PEASANT PLUS • TOUR PIVOT T3.5</div>
-            <h3 class="home-cube-name">Titou's Arena Peasant Plus Cube</h3>
-            <span class="home-cube-author"
-              >Conçu par Tristan (@eltitou007) / Jank Diver • 360 Cartes</span
-            >
-            <p class="home-cube-summary">
-              L'excellence du format Peasant MTG Arena sublimée par 10 Shocklands rares et fixers
-              d'élite. Synergies d'artefacts, mécaniques Food, récursion d'usure et jetons go-wide
-              s'affrontent avec un mana fixing irréprochable.
-            </p>
-            <div class="home-cube-tags">
-              <span>Shocklands</span><span>Oni-Cult Anvil</span><span>Food</span><span>Tokens</span
-              ><span>Draw-Two</span><span>Tempo</span>
-            </div>
-            <button class="btn-explore-cube" data-cube-target="titou_arena_peasant_plus">
-              Explorer ce Cube ➔
-            </button>
-          </div>
-        </div>
-
-        <!-- Project Stats Counter -->
-        <div class="home-stats-strip">
-          <div class="stat-box">
-            <span class="stat-number">5</span>
-            <span class="stat-caption">Cubes Vivants</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-number">1 650+</span>
-            <span class="stat-caption">Cartes Référencées</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-number">1 – 55</span>
-            <span class="stat-caption">Échelle de Puissance</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-number">100%</span>
-            <span class="stat-caption">Pédagogique & Ouvert</span>
           </div>
         </div>
 
@@ -459,21 +483,131 @@
       </div>
     </section>
 
+    <!-- Pick du jour (pick-view.js) -->
+    <section class="app-view view-pick" id="view-pick" hidden style="display: none">
+      <div class="pick-page">
+        <header class="pick-page-head page-head">
+          <div>
+            <h1>Pick du jour</h1>
+            <p id="pack-intro"></p>
+          </div>
+          <div class="pack-tools">
+            <div class="pack-modes" role="group" aria-label="Mode de jeu">
+              <button type="button" id="pack-mode-daily" aria-pressed="true">Du jour</button>
+              <button type="button" id="pack-mode-practice" aria-pressed="false">
+                Entraînement
+              </button>
+            </div>
+            <div class="pack-days" id="pack-days">
+              <button type="button" class="btn-quiet" id="pack-older" aria-label="Jour précédent">
+                ←
+              </button>
+              <span id="pack-day"></span>
+              <button type="button" class="btn-quiet" id="pack-newer" aria-label="Jour suivant">
+                →
+              </button>
+            </div>
+            <div class="pack-days" id="pack-practice" hidden>
+              <select id="pack-cube" aria-label="Cube d’entraînement"></select>
+              <button type="button" class="btn-quiet" id="pack-next">Autre booster</button>
+            </div>
+          </div>
+        </header>
+        <div class="pack-table">
+          <ul class="pack-cards" id="pack-cards" aria-label="Les 15 cartes du booster"></ul>
+          <aside class="pack-panel" id="pack-panel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz (quiz-view.js) -->
+    <section class="app-view view-quiz" id="view-quiz" hidden style="display: none">
+      <div class="quiz-page">
+        <header class="pick-page-head page-head">
+          <div>
+            <h1>Quiz</h1>
+            <p id="quiz-intro"></p>
+          </div>
+          <select id="quiz-cube" aria-label="Cube du quiz"></select>
+        </header>
+        <ol class="quiz-steps" id="quiz-steps" aria-label="Avancement"></ol>
+        <div id="quiz-board"></div>
+      </div>
+    </section>
+
     <!-- ==========================================================================
          VIEW 2: CUBES (Vision Synthétique & Analyse Détaillée par Cube)
          ========================================================================== -->
     <section class="app-view view-cubes" id="view-cubes" hidden style="display: none">
       <div class="cubes-view-container">
-        <!-- Cubes Synthetic Overview Header -->
         <div class="cubes-view-header">
-          <div class="header-titles">
-            <span class="section-tag">COMMUNAUTÉ DES MAGICIENS</span>
-            <h1 class="cubes-view-title">Les Cubes en Vision Synthétique</h1>
-            <p class="cubes-view-desc">
-              Des formats emblématiques, des rythmes de jeu et des visions stratégiques comparés
-              côte à côte.
-            </p>
-          </div>
+          <h1 class="cubes-view-title">Les cubes</h1>
+          <p class="cubes-view-desc">
+            Choisissez un cube pour lire son analyse, ou comparez-les tous dans le tableau.
+          </p>
+        </div>
+
+        <div class="cube-covers" role="group" aria-label="Choisir un cube">
+          <button
+            type="button"
+            class="cube-cover"
+            data-cover-cube="titou_tribal"
+            aria-pressed="false"
+          >
+            <img data-cube-art="titou_tribal" alt="" width="626" height="457" />
+            <span class="cube-cover-name">Titou's Tribal</span>
+            <span class="cube-cover-meta">545 cartes, tour 4</span>
+          </button>
+          <button
+            type="button"
+            class="cube-cover"
+            data-cover-cube="nico_candyshop"
+            aria-pressed="false"
+          >
+            <img data-cube-art="nico_candyshop" alt="" width="626" height="457" />
+            <span class="cube-cover-name">Nico's Candyshop</span>
+            <span class="cube-cover-meta">730 cartes, tour 2</span>
+          </button>
+          <button
+            type="button"
+            class="cube-cover"
+            data-cover-cube="hugues_pauper"
+            aria-pressed="false"
+          >
+            <img data-cube-art="hugues_pauper" alt="" width="626" height="457" />
+            <span class="cube-cover-name">Huge's Pauper</span>
+            <span class="cube-cover-meta">450 cartes, tour 4,5</span>
+          </button>
+          <button
+            type="button"
+            class="cube-cover"
+            data-cover-cube="cedric_cube"
+            aria-pressed="false"
+          >
+            <img data-cube-art="cedric_cube" alt="" width="626" height="457" />
+            <span class="cube-cover-name">Cédric's High-Power</span>
+            <span class="cube-cover-meta">720 cartes, tour 3,5</span>
+          </button>
+          <button
+            type="button"
+            class="cube-cover"
+            data-cover-cube="titou_arena_peasant_plus"
+            aria-pressed="false"
+          >
+            <img data-cube-art="titou_arena_peasant_plus" alt="" width="626" height="457" />
+            <span class="cube-cover-name">Titou's Peasant Plus</span>
+            <span class="cube-cover-meta">360 cartes, tour 3,5</span>
+          </button>
+          <button
+            type="button"
+            class="cube-cover"
+            data-cover-cube="papayou_cube"
+            aria-pressed="false"
+          >
+            <img data-cube-art="papayou_cube" alt="" width="626" height="457" />
+            <span class="cube-cover-name">Papayou Cube</span>
+            <span class="cube-cover-meta">817 cartes, tour 3</span>
+          </button>
         </div>
 
         <section class="guild-cubes" id="guild-cubes" aria-labelledby="guild-cubes-title" hidden>
@@ -587,7 +721,7 @@
               id="btn-cubes-mode-cards"
               data-mode="cards"
             >
-              📱 Fiches Synthétiques
+              Fiches Synthétiques
             </button>
             <button
               type="button"
@@ -595,7 +729,7 @@
               id="btn-cubes-mode-table"
               data-mode="table"
             >
-              📊 Tableau Comparatif
+              Tableau Comparatif
             </button>
           </div>
 
@@ -613,7 +747,7 @@
               role="tab"
               aria-selected="true"
             >
-              👑 Titou's Tribal
+              Titou's Tribal
             </button>
             <button
               type="button"
@@ -622,7 +756,7 @@
               role="tab"
               aria-selected="false"
             >
-              ⚡ Nico's Candyshop
+              Nico's Candyshop
             </button>
             <button
               type="button"
@@ -631,7 +765,7 @@
               role="tab"
               aria-selected="false"
             >
-              🛡️ Huge's Pauper
+              Huge's Pauper
             </button>
             <button
               type="button"
@@ -640,7 +774,7 @@
               role="tab"
               aria-selected="false"
             >
-              ⚔️ Cédric's High-Power
+              Cédric's High-Power
             </button>
             <button
               type="button"
@@ -649,7 +783,16 @@
               role="tab"
               aria-selected="false"
             >
-              🌿 Peasant Plus
+              Peasant Plus
+            </button>
+            <button
+              type="button"
+              class="cube-pill"
+              data-pill-cube="papayou_cube"
+              role="tab"
+              aria-selected="false"
+            >
+              Papayou Cube
             </button>
           </div>
         </div>
@@ -660,7 +803,6 @@
           <article class="cube-mobile-synth-card active" data-cube-key="titou_tribal">
             <div class="synth-card-header">
               <div class="synth-card-title-row">
-                <span class="synth-card-icon">👑</span>
                 <div>
                   <h3 class="synth-card-name">Titou's Tribal</h3>
                   <span class="synth-card-architect">Tristan (@eltitou007)</span>
@@ -670,27 +812,27 @@
             </div>
             <dl class="synth-card-specs">
               <div class="synth-spec-row">
-                <dt>⏱️ Rythme & Pacing</dt>
+                <dt>Rythme & Pacing</dt>
                 <dd>Midrange & Attrition</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🎯 Tour Fondamental (Zvi)</dt>
+                <dt>Tour Fondamental (Zvi)</dt>
                 <dd><strong>T4</strong> (Critique : T3-T5)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>⚡ Vitesse & CMC</dt>
+                <dt>Vitesse & CMC</dt>
                 <dd>Vitesse : 5.8 / 10 • CMC : 3.1</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>💥 Densité Interaction</dt>
+                <dt>Densité Interaction</dt>
                 <dd>16.0 %</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🗺️ Qualité du Fixing</dt>
+                <dt>Qualité du Fixing</dt>
                 <dd>Rainbow Tribal & Changelins</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🌟 Signature</dt>
+                <dt>Signature</dt>
                 <dd>Armées tribales, Seigneurs, Guild Challenge</dd>
               </div>
             </dl>
@@ -699,7 +841,7 @@
               class="btn-select-cube-tab active btn-mobile-card-action"
               data-tab-cube="titou_tribal"
             >
-              🔍 Voir l'Analyse Détaillée ci-dessous ↓
+              Voir l'Analyse Détaillée ci-dessous ↓
             </button>
           </article>
 
@@ -707,7 +849,6 @@
           <article class="cube-mobile-synth-card" data-cube-key="nico_candyshop">
             <div class="synth-card-header">
               <div class="synth-card-title-row">
-                <span class="synth-card-icon">⚡</span>
                 <div>
                   <h3 class="synth-card-name">Nico's Candyshop</h3>
                   <span class="synth-card-architect">Nico (@Fedor007)</span>
@@ -717,27 +858,27 @@
             </div>
             <dl class="synth-card-specs">
               <div class="synth-spec-row">
-                <dt>⏱️ Rythme & Pacing</dt>
+                <dt>Rythme & Pacing</dt>
                 <dd>Ultra-Rapide (Blistering)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🎯 Tour Fondamental (Zvi)</dt>
+                <dt>Tour Fondamental (Zvi)</dt>
                 <dd><strong>T2</strong> (Critique : T1-T3)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>⚡ Vitesse & CMC</dt>
+                <dt>Vitesse & CMC</dt>
                 <dd>Vitesse : 9.8 / 10 • CMC : 2.1</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>💥 Densité Interaction</dt>
+                <dt>Densité Interaction</dt>
                 <dd>24.5 % (Interactions 0 mana)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🗺️ Qualité du Fixing</dt>
+                <dt>Qualité du Fixing</dt>
                 <dd>10 Fetches & 10 Duals ABU</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🌟 Signature</dt>
+                <dt>Signature</dt>
                 <dd>Fast mana, Power 9, Storm, Combos T1/T2</dd>
               </div>
             </dl>
@@ -746,7 +887,7 @@
               class="btn-select-cube-tab btn-mobile-card-action"
               data-tab-cube="nico_candyshop"
             >
-              🔍 Voir l'Analyse Détaillée ci-dessous ↓
+              Voir l'Analyse Détaillée ci-dessous ↓
             </button>
           </article>
 
@@ -754,7 +895,6 @@
           <article class="cube-mobile-synth-card" data-cube-key="hugues_pauper">
             <div class="synth-card-header">
               <div class="synth-card-title-row">
-                <span class="synth-card-icon">🛡️</span>
                 <div>
                   <h3 class="synth-card-name">Huge's Pauper</h3>
                   <span class="synth-card-architect">Huge / Hugues</span>
@@ -764,27 +904,27 @@
             </div>
             <dl class="synth-card-specs">
               <div class="synth-spec-row">
-                <dt>⏱️ Rythme & Pacing</dt>
+                <dt>Rythme & Pacing</dt>
                 <dd>Tempo & Attrition</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🎯 Tour Fondamental (Zvi)</dt>
+                <dt>Tour Fondamental (Zvi)</dt>
                 <dd><strong>T4.5</strong> (Critique : T4-T5)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>⚡ Vitesse & CMC</dt>
+                <dt>Vitesse & CMC</dt>
                 <dd>Vitesse : 4.5 / 10 • CMC : 2.6</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>💥 Densité Interaction</dt>
+                <dt>Densité Interaction</dt>
                 <dd>22.0 % (Échanges 2-pour-1)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🗺️ Qualité du Fixing</dt>
+                <dt>Qualité du Fixing</dt>
                 <dd>Bouncelands & Taplands</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🌟 Signature</dt>
+                <dt>Signature</dt>
                 <dd>Avantage cartes à l'usure, Ninjutsu, Synthesizer</dd>
               </div>
             </dl>
@@ -793,7 +933,7 @@
               class="btn-select-cube-tab btn-mobile-card-action"
               data-tab-cube="hugues_pauper"
             >
-              🔍 Voir l'Analyse Détaillée ci-dessous ↓
+              Voir l'Analyse Détaillée ci-dessous ↓
             </button>
           </article>
 
@@ -801,7 +941,6 @@
           <article class="cube-mobile-synth-card" data-cube-key="cedric_cube">
             <div class="synth-card-header">
               <div class="synth-card-title-row">
-                <span class="synth-card-icon">⚔️</span>
                 <div>
                   <h3 class="synth-card-name">Cédric's High-Power</h3>
                   <span class="synth-card-architect">Cédric (@Strobinellus)</span>
@@ -811,27 +950,27 @@
             </div>
             <dl class="synth-card-specs">
               <div class="synth-spec-row">
-                <dt>⏱️ Rythme & Pacing</dt>
+                <dt>Rythme & Pacing</dt>
                 <dd>Midrange Attrition (Balanced)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🎯 Tour Fondamental (Zvi)</dt>
+                <dt>Tour Fondamental (Zvi)</dt>
                 <dd><strong>T3.5</strong> (Critique : T3-T4)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>⚡ Vitesse & CMC</dt>
+                <dt>Vitesse & CMC</dt>
                 <dd>Vitesse : 7.8 / 10 • CMC : 3.2</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>💥 Densité Interaction</dt>
+                <dt>Densité Interaction</dt>
                 <dd>25.0 % (Sweepers & Blasts)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🗺️ Qualité du Fixing</dt>
+                <dt>Qualité du Fixing</dt>
                 <dd>Fetches, Duals & 10 Man-Lands</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🌟 Signature</dt>
+                <dt>Signature</dt>
                 <dd>Reanimator, Sneak/Show, 5 Swords, Superfriends</dd>
               </div>
             </dl>
@@ -840,7 +979,7 @@
               class="btn-select-cube-tab btn-mobile-card-action"
               data-tab-cube="cedric_cube"
             >
-              🔍 Voir l'Analyse Détaillée ci-dessous ↓
+              Voir l'Analyse Détaillée ci-dessous ↓
             </button>
           </article>
 
@@ -848,7 +987,6 @@
           <article class="cube-mobile-synth-card" data-cube-key="titou_arena_peasant_plus">
             <div class="synth-card-header">
               <div class="synth-card-title-row">
-                <span class="synth-card-icon">🌿</span>
                 <div>
                   <h3 class="synth-card-name">Titou's Peasant Plus</h3>
                   <span class="synth-card-architect">Tristan (@eltitou007) / Jank Diver</span>
@@ -858,27 +996,27 @@
             </div>
             <dl class="synth-card-specs">
               <div class="synth-spec-row">
-                <dt>⏱️ Rythme & Pacing</dt>
+                <dt>Rythme & Pacing</dt>
                 <dd>Midrange & Attrition</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🎯 Tour Fondamental (Zvi)</dt>
+                <dt>Tour Fondamental (Zvi)</dt>
                 <dd><strong>T3.5</strong> (Critique : T3-T4)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>⚡ Vitesse & CMC</dt>
+                <dt>Vitesse & CMC</dt>
                 <dd>Vitesse : 6.5 / 10 • CMC : 2.6</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>💥 Densité Interaction</dt>
+                <dt>Densité Interaction</dt>
                 <dd>24.5 % (Removals & Échanges)</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🗺️ Qualité du Fixing</dt>
+                <dt>Qualité du Fixing</dt>
                 <dd>10 Shocklands, Fetches MH3 & Confluence</dd>
               </div>
               <div class="synth-spec-row">
-                <dt>🌟 Signature</dt>
+                <dt>Signature</dt>
                 <dd>Synergies Artefacts, Food, Tokens, Shocklands</dd>
               </div>
             </dl>
@@ -887,14 +1025,59 @@
               class="btn-select-cube-tab btn-mobile-card-action"
               data-tab-cube="titou_arena_peasant_plus"
             >
-              🔍 Voir l'Analyse Détaillée ci-dessous ↓
+              Voir l'Analyse Détaillée ci-dessous ↓
+            </button>
+          </article>
+
+          <article class="cube-mobile-synth-card" data-cube-key="papayou_cube">
+            <div class="synth-card-header">
+              <div class="synth-card-title-row">
+                <div>
+                  <h3 class="synth-card-name">Papayou Cube</h3>
+                  <span class="synth-card-architect">Papayou • 817 cartes</span>
+                </div>
+              </div>
+              <span class="badge badge-vintage">Powered Vintage</span>
+            </div>
+            <dl class="synth-card-specs">
+              <div class="synth-spec-row">
+                <dt>Rythme</dt>
+                <dd>Très rapide</dd>
+              </div>
+              <div class="synth-spec-row">
+                <dt>Tour pivot</dt>
+                <dd><strong>T3</strong> (T2–T4)</dd>
+              </div>
+              <div class="synth-spec-row">
+                <dt>Vitesse et CMC</dt>
+                <dd>9/10 • CMC 3,3</dd>
+              </div>
+              <div class="synth-spec-row">
+                <dt>Interactions</dt>
+                <dd>30,1 %</dd>
+              </div>
+              <div class="synth-spec-row">
+                <dt>Mana</dt>
+                <dd>10 fetchlands, 10 bilands et 10 triomes</dd>
+              </div>
+              <div class="synth-spec-row">
+                <dt>Signature</dt>
+                <dd>Power Nine, Storm, Dark Depths</dd>
+              </div>
+            </dl>
+            <button
+              type="button"
+              class="btn-select-cube-tab btn-mobile-card-action"
+              data-tab-cube="papayou_cube"
+            >
+              Voir l’analyse du Papayou Cube ↓
             </button>
           </article>
         </div>
 
         <!-- Scroll Hint for Comparison Table (Visible in Table Mode on Mobile) -->
         <div class="cubes-table-scroll-hint" id="cubes-table-scroll-hint">
-          <span>👉 Glissez horizontalement pour comparer les 5 cubes</span>
+          <span>Glissez horizontalement pour comparer les 6 cubes</span>
         </div>
 
         <!-- Synthetic Comparison Grid -->
@@ -903,11 +1086,12 @@
             <thead>
               <tr>
                 <th class="col-cube-feature">Caractéristique</th>
-                <th class="col-cube-titou">👑 Titou's Tribal</th>
-                <th class="col-cube-nico">⚡ Nico's Candyshop</th>
-                <th class="col-cube-hugues">🛡️ Huge's Pauper</th>
-                <th class="col-cube-cedric">⚔️ Cédric's High-Power</th>
-                <th class="col-cube-peasant">🌿 Titou's Peasant Plus</th>
+                <th class="col-cube-titou">Titou's Tribal</th>
+                <th class="col-cube-nico">Nico's Candyshop</th>
+                <th class="col-cube-hugues">Huge's Pauper</th>
+                <th class="col-cube-cedric">Cédric's High-Power</th>
+                <th class="col-cube-peasant">Titou's Peasant Plus</th>
+                <th>Papayou Cube</th>
               </tr>
             </thead>
             <tbody>
@@ -918,6 +1102,7 @@
                 <td>Huge / Hugues</td>
                 <td>Cédric (@Strobinellus)</td>
                 <td>Tristan (@eltitou007) / Jank Diver</td>
+                <td>Papayou</td>
               </tr>
               <tr>
                 <td class="feat-name">Niveau de Puissance</td>
@@ -926,6 +1111,7 @@
                 <td><span class="badge badge-pauper">Pauper (100% Communes)</span></td>
                 <td><span class="badge badge-cedric">Vintage Unpowered</span></td>
                 <td><span class="badge badge-peasant">Peasant Plus</span></td>
+                <td><span class="badge badge-vintage">Powered Vintage</span></td>
               </tr>
               <tr>
                 <td class="feat-name">Rythme & Pacing</td>
@@ -934,6 +1120,7 @@
                 <td>Tempo & Attrition</td>
                 <td>Midrange Attrition (Balanced)</td>
                 <td>Midrange & Attrition</td>
+                <td>Très rapide</td>
               </tr>
               <tr>
                 <td class="feat-name">Tour Fondamental (Zvi)</td>
@@ -942,6 +1129,7 @@
                 <td><strong>T4.5</strong> (Critique : T4-T5)</td>
                 <td><strong>T3.5</strong> (Critique : T3-T4)</td>
                 <td><strong>T3.5</strong> (Critique : T3-T4)</td>
+                <td><strong>T3</strong> (T2–T4)</td>
               </tr>
               <tr>
                 <td class="feat-name">Vitesse & CMC Moyen</td>
@@ -950,6 +1138,7 @@
                 <td>Vitesse : 4.5 / 10 • CMC : 2.6</td>
                 <td>Vitesse : 7.8 / 10 • CMC : 3.2</td>
                 <td>Vitesse : 6.5 / 10 • CMC : 2.6</td>
+                <td>9/10 • CMC 3,3</td>
               </tr>
               <tr>
                 <td class="feat-name">Densité d'Interaction</td>
@@ -958,6 +1147,7 @@
                 <td>22.0 % (Échanges 2-pour-1)</td>
                 <td>25.0 % (Sweepers & Blasts)</td>
                 <td>24.5 % (Removals & Échanges)</td>
+                <td>30,1 %</td>
               </tr>
               <tr>
                 <td class="feat-name">Qualité du Fixing</td>
@@ -966,6 +1156,7 @@
                 <td>Bouncelands & Taplands</td>
                 <td>Fetches, Duals & 10 Man-Lands</td>
                 <td>10 Shocklands, Fetches MH3 & Confluence</td>
+                <td>10 fetchlands, 10 bilands et 10 triomes</td>
               </tr>
               <tr>
                 <td class="feat-name">Signature de Jeu</td>
@@ -974,6 +1165,7 @@
                 <td>Avantage cartes à l'usure, Ninjutsu, Synthesizer</td>
                 <td>Reanimator, Sneak/Show, 5 Swords, Superfriends</td>
                 <td>Synergies Artefacts, Food, Tokens, Shocklands</td>
+                <td>Power Nine, Storm, Dark Depths</td>
               </tr>
               <tr>
                 <td class="feat-name">Action d'Analyse</td>
@@ -1000,6 +1192,11 @@
                 <td>
                   <button class="btn-select-cube-tab" data-tab-cube="titou_arena_peasant_plus">
                     Analyser Peasant Plus
+                  </button>
+                </td>
+                <td>
+                  <button class="btn-select-cube-tab" data-tab-cube="papayou_cube">
+                    Analyser Papayou
                   </button>
                 </td>
               </tr>
@@ -1103,11 +1300,12 @@
             <span class="control-group-label">Cube</span>
             <div class="select-wrapper">
               <select id="cube-select" aria-label="Sélectionner le Cube de la communauté">
-                <option value="titou_tribal" selected>👑 Titou — Tribal & Chromatique</option>
-                <option value="nico_candyshop">⚡ Nico — Vintage Candyshop</option>
-                <option value="hugues_pauper">🛡️ Huge — Pauper Cube</option>
-                <option value="cedric_cube">⚔️ Cédric — High-Power Cube</option>
-                <option value="titou_arena_peasant_plus">🌿 Titou — Arena Peasant Plus</option>
+                <option value="titou_tribal" selected>Titou — Tribal & Chromatique</option>
+                <option value="nico_candyshop">Nico — Vintage Candyshop</option>
+                <option value="hugues_pauper">Huge — Pauper Cube</option>
+                <option value="cedric_cube">Cédric — High-Power Cube</option>
+                <option value="papayou_cube">Papayou Cube — Powered Vintage</option>
+                <option value="titou_arena_peasant_plus">Titou — Arena Peasant Plus</option>
               </select>
             </div>
           </div>
@@ -1195,7 +1393,6 @@
           <div class="control-group search-group">
             <span class="control-group-label">Recherche</span>
             <div class="search-input-wrapper">
-              <span class="search-icon">🔍</span>
               <input
                 type="search"
                 id="card-search-input"
@@ -1227,7 +1424,7 @@
                 data-lang="FR"
                 title="Afficher les cartes en Français (titres et illustrations FR)"
               >
-                🇫🇷 FR
+                FR
               </button>
               <button
                 class="lang-chip active"
@@ -1235,7 +1432,7 @@
                 data-lang="EN"
                 title="Display cards in English (titles and original art)"
               >
-                🇬🇧 EN
+                EN
               </button>
             </div>
           </div>
@@ -1292,13 +1489,12 @@
               class="action-btn pill-btn"
               title="Filtrer les cartes ayant une proposition de mise à niveau poste pour poste"
             >
-              <span class="btn-icon">⚡</span>
               <span class="btn-text">Mises à niveau</span>
             </button>
           </div>
 
           <span class="matrix-tip"
-            >💡 Survolez pour afficher la carte, cliquez pour l'analyse fine et ses synergies.</span
+            >Survolez pour afficher la carte, cliquez pour l'analyse fine et ses synergies.</span
           >
         </div>
       </div>
@@ -1467,42 +1663,13 @@
          ========================================================================== -->
     <section class="app-view view-bots" id="view-bots" hidden style="display: none">
       <div class="bots-container">
-        <!-- Hero Header -->
-        <div class="bots-hero">
-          <div class="bots-hero-badge">
-            <span class="pulse-dot"></span>
-            <span>SIMULATION SOLO • TABLE D'AMIS (8 BOTS DISPONIBLES)</span>
-          </div>
-          <h1 class="bots-hero-title">
-            <span class="gold-gradient">LES 8 BOTS</span>
-            <span class="white-text">DU DRAFT</span>
-          </h1>
-          <p class="bots-hero-subtitle">
-            Affrontez les personnalités de la table d'amis : chacune dispose d'un style unique, de
-            ses archétypes de prédilection, de sa température d'IA et de biais algorithmiques
-            fidèles à sa vision du jeu.
+        <header class="page-head">
+          <h1>Les 8 bots de la table</h1>
+          <p>
+            Chacun joue comme l’ami qui l’a inspiré : ses couleurs, ses cartes fétiches et ses
+            biais. Plus sa température est haute, plus ses choix surprennent.
           </p>
-
-          <!-- Key Metrics -->
-          <div class="bots-stats-grid">
-            <div class="bots-stat-box">
-              <span class="stat-num">8</span>
-              <span class="stat-lbl">Personnalités IA</span>
-            </div>
-            <div class="bots-stat-box">
-              <span class="stat-num">8</span>
-              <span class="stat-lbl">Profils & Styles</span>
-            </div>
-            <div class="bots-stat-box">
-              <span class="stat-num">0.8 – 2.0</span>
-              <span class="stat-lbl">Échelle Température T</span>
-            </div>
-            <div class="bots-stat-box">
-              <span class="stat-num">100%</span>
-              <span class="stat-lbl">Biais Algorithmiques Réels</span>
-            </div>
-          </div>
-        </div>
+        </header>
 
         <!-- Filter Controls Bar -->
         <div class="bots-filter-bar">
@@ -1510,13 +1677,13 @@
             <span class="filter-label">Filtrer par Style :</span>
             <div class="filter-pills" id="bots-style-filter">
               <button class="bot-filter-btn active" data-style="ALL">Tous les styles (8)</button>
-              <button class="bot-filter-btn" data-style="spike">🎯 Spike & Contrôle</button>
-              <button class="bot-filter-btn" data-style="value">🧠 Value & Curve</button>
-              <button class="bot-filter-btn" data-style="johnny">🧪 Johnny & Combos</button>
-              <button class="bot-filter-btn" data-style="timmy">🦖 Timmy & Ramp</button>
-              <button class="bot-filter-btn" data-style="chaos">🎲 Rouxelettes</button>
-              <button class="bot-filter-btn" data-style="reanimator">💀 Reanimator & Rock</button>
-              <button class="bot-filter-btn" data-style="tribal">👑 Tribal</button>
+              <button class="bot-filter-btn" data-style="spike">Spike & Contrôle</button>
+              <button class="bot-filter-btn" data-style="value">Value & Curve</button>
+              <button class="bot-filter-btn" data-style="johnny">Johnny & Combos</button>
+              <button class="bot-filter-btn" data-style="timmy">Timmy & Ramp</button>
+              <button class="bot-filter-btn" data-style="chaos">Rouxelettes</button>
+              <button class="bot-filter-btn" data-style="reanimator">Reanimator & Rock</button>
+              <button class="bot-filter-btn" data-style="tribal">Tribal</button>
             </div>
           </div>
 
@@ -1524,9 +1691,9 @@
             <span class="filter-label">Niveau d'IA :</span>
             <div class="filter-pills" id="bots-level-filter">
               <button class="bot-filter-btn active" data-level="ALL">Tous (8)</button>
-              <button class="bot-filter-btn" data-level="elite">⭐ Élite (3)</button>
-              <button class="bot-filter-btn" data-level="ambitious">✨ Ambitieux (2)</button>
-              <button class="bot-filter-btn" data-level="medium">⚡ Intermédiaire (3)</button>
+              <button class="bot-filter-btn" data-level="elite">Élite (3)</button>
+              <button class="bot-filter-btn" data-level="ambitious">Ambitieux (2)</button>
+              <button class="bot-filter-btn" data-level="medium">Intermédiaire (3)</button>
             </div>
           </div>
         </div>
@@ -1583,7 +1750,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus"><strong>+3.0</strong> Removals & Contres à CMC ≤ 2</li>
                 <li class="bias-tag bonus">
@@ -1596,7 +1763,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Swords to Plowshares"
                   >Swords to Plowshares</span
@@ -1658,7 +1825,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus"><strong>+3.0</strong> Moteurs de Value & 2-pour-1</li>
                 <li class="bias-tag bonus"><strong>+2.5</strong> Densité Curve Basse (CMC 1-3)</li>
@@ -1667,7 +1834,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Ancestral Recall">Ancestral Recall</span>
                 <span class="sig-card-chip" data-search="Snapcaster Mage">Snapcaster Mage</span>
@@ -1725,7 +1892,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus">
                   <strong>+4.0</strong> Sagas, Artefacts & Moteurs Combo
@@ -1737,7 +1904,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Urza's Saga">Urza's Saga</span>
                 <span class="sig-card-chip" data-search="The One Ring">The One Ring</span>
@@ -1797,7 +1964,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag warning">
                   <strong>T = 2.0</strong> Température Softmax maximale (Picks chaotiques)
@@ -1809,7 +1976,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Reanimate">Reanimate</span>
                 <span class="sig-card-chip" data-search="Wheel of Fortune">Wheel of Fortune</span>
@@ -1870,7 +2037,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus">
                   <strong>+3.5</strong> Bombes Légendaires & Menaces Isolées
@@ -1883,7 +2050,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Phlage, Titan of Fire's Fury"
                   >Phlage, Titan</span
@@ -1939,7 +2106,7 @@
                   <span class="color-dot color-u" title="Bleu">U</span>
                   <span class="color-dot color-b" title="Noir">B</span>
                   <span class="anti-red-pill" title="Pénalité sévère sur le Rouge !"
-                    >🚫 PAS DE ROUGE</span
+                    >PAS DE ROUGE</span
                   >
                 </div>
                 <span class="metric-hint">4-Couleurs Non-Rouge</span>
@@ -1954,7 +2121,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus">
                   <strong>+4.5</strong> Créatures CMC ≥ 5 (et +3.5 bonus si CMC ≥ 7)
@@ -1975,7 +2142,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Craterhoof Behemoth"
                   >Craterhoof Behemoth</span
@@ -2034,7 +2201,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus">
                   <strong>+3.5</strong> Synergies de Types & Seigneurs Tribaux
@@ -2046,7 +2213,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Lord of Atlantis">Lord of Atlantis</span>
                 <span class="sig-card-chip" data-search="Goblin Chieftain">Goblin Chieftain</span>
@@ -2115,7 +2282,7 @@
             </p>
 
             <div class="bot-biases-section">
-              <h4 class="biases-title">⚙️ Biais Algorithmiques Codés :</h4>
+              <h4 class="biases-title">Biais Algorithmiques Codés :</h4>
               <ul class="biases-tags">
                 <li class="bias-tag bonus">
                   <strong>+7.0</strong> Sorts de Réanimation (*Reanimate*, *Animate Dead*,
@@ -2135,7 +2302,7 @@
             </div>
 
             <div class="bot-signatures-section">
-              <h4 class="signatures-title">🎴 Cartes Fétiches dans les Cubes :</h4>
+              <h4 class="signatures-title">Cartes Fétiches dans les Cubes :</h4>
               <div class="signatures-chips">
                 <span class="sig-card-chip" data-search="Reanimate">Reanimate</span>
                 <span class="sig-card-chip" data-search="Animate Dead">Animate Dead</span>
@@ -2156,32 +2323,25 @@
     <section class="app-view view-draft" id="view-draft" hidden>
       <!-- STAGE 1: LOBBY & CONFIGURATION -->
       <div class="draft-stage" id="draft-lobby-stage">
-        <div class="draft-lobby-hero">
-          <div class="home-hero-badge">
-            <span class="pulse-dot"></span>
-            <span>SOLO DRAFT COACH • FEATURE STAR</span>
-          </div>
-          <h1 class="lobby-title">
-            <span class="gold-gradient">DRAFT SOLO CLASSIQUE</span>
-            <span class="white-text">LE DÉFI DES 8 BOTS</span>
-          </h1>
-          <p class="lobby-subtitle">
-            Entrez dans l'arène, draftez 45 cartes face aux 7 amis du LMCDEU, construisez votre deck
-            de 23 cartes et inscrivez votre nom tout en haut du Mur des Records !
+        <header class="page-head">
+          <h1>Draft solo</h1>
+          <p>
+            Draftez 45 cartes face à sept bots, construisez votre deck de 23 cartes et inscrivez
+            votre nom au Mur des records.
           </p>
-        </div>
+        </header>
 
         <div class="lobby-card-box">
           <!-- Saisie du Nom du Joueur -->
           <div class="lobby-player-input-box">
             <div class="form-field-group">
-              <label for="draft-player-name" class="field-label">Votre Nom de Joueur :</label>
+              <label for="draft-player-name" class="field-label">Votre nom de joueur</label>
               <div class="player-input-wrap">
                 <input
                   type="text"
                   id="draft-player-name"
                   class="arcade-input"
-                  placeholder="Entrez votre nom..."
+                  placeholder="Entrez votre nom…"
                   maxlength="16"
                   value="Joueur"
                   autocomplete="off"
@@ -2199,7 +2359,7 @@
           </div>
 
           <div class="lobby-cube-info-banner">
-            <span class="cube-badge-tag">🎲 CUBE SÉLECTIONNÉ</span>
+            <span class="cube-badge-tag">Cube</span>
             <label for="solo-cube" class="cube-badge-name">Cube</label>
             <select id="solo-cube" class="proxy-select" aria-label="Cube du Draft solo"></select>
             <label id="solo-practice" hidden
@@ -2227,7 +2387,7 @@
                 id="btn-shuffle-lobby-table-top"
                 title="Mélanger aléatoirement les sièges des bots"
               >
-                <span>🔀 Mélanger la table</span>
+                <span>Mélanger la table</span>
               </button>
             </div>
 
@@ -2262,7 +2422,7 @@
 
               <div class="draft-table-felt">
                 <div class="felt-inner-ring">
-                  <div class="felt-badge">🃏 TABLE 8 JOUEURS</div>
+                  <div class="felt-badge">TABLE 8 JOUEURS</div>
                   <div class="felt-rotation-guide">
                     <div
                       class="rotation-line rot-p13"
@@ -2280,7 +2440,7 @@
                     </div>
                   </div>
                   <button type="button" class="btn-shuffle-table" id="btn-shuffle-lobby-table">
-                    <span>🔀 Mélanger les Sièges</span>
+                    <span>Mélanger les Sièges</span>
                   </button>
                 </div>
               </div>
@@ -2319,7 +2479,7 @@
 
           <div class="lobby-cta-row">
             <button class="btn-start-draft-epic" id="start-solo-draft-btn">
-              <span>Lancer le Draft Solo 🚀</span>
+              <span>Lancer le draft solo</span>
             </button>
           </div>
         </div>
@@ -2335,21 +2495,19 @@
               <span class="hud-pill pill-pack" id="hud-pack-num">Pack 1 / 3</span>
               <span class="hud-pill pill-pick" id="hud-pick-num">Pick 1 / 15</span>
               <span class="hud-pill pill-direction" id="hud-direction"
-                >🥛 Nourri au bon lait de : TitouBot</span
+                >Nourri au bon lait de : TitouBot</span
               >
             </div>
             <div class="hud-right">
-              <span class="hud-pill pill-homologated" id="arena-homologated-badge"
-                >🛡️ Homologué</span
-              >
-              <span class="hud-pill pill-timer" id="arena-timer">⏱️ 00:00</span>
+              <span class="hud-pill pill-homologated" id="arena-homologated-badge">Homologué</span>
+              <span class="hud-pill pill-timer" id="arena-timer">00:00</span>
               <button
                 type="button"
                 class="btn-coach-advice"
                 id="draft-coach-advice-btn"
                 title="Demander conseil au Coach IA"
               >
-                <span>💡 Conseil IA</span>
+                <span>Conseil IA</span>
               </button>
               <button class="btn-confirm-pick" id="draft-confirm-pick-btn" disabled>
                 <span>Sélectionnez une carte</span>
@@ -2405,7 +2563,7 @@
           <!-- Collapsible Pool Drawer -->
           <div class="draft-pool-drawer" id="draft-pool-drawer">
             <div class="pool-drawer-header">
-              <span class="pool-drawer-title">🎴 Votre Pool Drafté</span>
+              <span class="pool-drawer-title">Votre Pool Drafté</span>
               <span class="pool-count-badge" id="pool-count-badge">0 / 45</span>
             </div>
             <div class="pool-mini-cards-row" id="draft-pool-container">
@@ -2432,11 +2590,11 @@
               id="deck-ai-recommend-btn"
               title="Demander au Coach DeepSeek (Gemini en secours) une liste de 40 cartes validée localement"
             >
-              <span>🧙 Pré-construire avec l'IA</span>
+              <span>Pré-construire avec l'IA</span>
             </button>
             <span class="counter-badge" id="deck-spells-counter">0 / 40 cartes</span>
             <span class="counter-badge" id="total-lands-badge">0 terrain</span>
-            <span class="hud-pill pill-timer" id="deck-timer">⏱️ 00:00</span>
+            <span class="hud-pill pill-timer" id="deck-timer">00:00</span>
             <button
               type="button"
               class="btn-abandon-draft"
@@ -2514,14 +2672,14 @@
         <div class="lands-manager-box">
           <div class="lands-manager-header">
             <div>
-              <h3 class="lands-title">🏔️ Base de mana flexible</h3>
+              <h3 class="lands-title">Base de mana flexible</h3>
               <p class="lands-subtitle">
                 Ajustez manuellement la répartition des 5 terrains de base ou réinitialisez selon
                 les symboles de vos sorts.
               </p>
             </div>
             <button class="btn-action-arcade" id="auto-calculate-lands-btn">
-              ⚡ Répartir Optimalement
+              Répartir Optimalement
             </button>
           </div>
           <div class="lands-steppers-grid">
@@ -2592,7 +2750,7 @@
               />
               <span class="publish-switch"></span>
               <div class="publish-label-text">
-                <span class="publish-title">🏆 Inscrire ce draft sur le Mur des Records</span>
+                <span class="publish-title">Inscrire ce draft sur le Mur des Records</span>
                 <span class="publish-desc"
                   >Par défaut : <strong>ACTIVÉ</strong>. Ce draft sera inscrit au Panthéon des
                   Magiciens. Décochez pour le Mode Entraînement.</span
@@ -2601,7 +2759,7 @@
             </label>
           </div>
           <button class="btn-validate-deck-epic" id="draft-validate-deck-btn" disabled>
-            <span>🏆 Valider et Inscrire au Mur des Records (0/40)</span>
+            <span>Valider et Inscrire au Mur des Records (0/40)</span>
           </button>
         </div>
 
@@ -2656,7 +2814,7 @@
               <div class="ci-details-meta">
                 <div class="ci-meta-title-row">
                   <h3 class="ci-card-name" id="ci-card-name">Nom de la Carte</h3>
-                  <span class="ci-card-cmc-badge" id="ci-card-cmc-badge">⚡ 2</span>
+                  <span class="ci-card-cmc-badge" id="ci-card-cmc-badge">2</span>
                   <span class="ci-card-index-pill" id="ci-card-index-pill">Carte 1 / 45</span>
                 </div>
                 <div class="ci-card-type" id="ci-card-type">Type — Sous-type</div>
@@ -2682,7 +2840,7 @@
       <div class="draft-stage" id="draft-result-stage" hidden>
         <div class="result-highscore-banner" id="result-highscore-banner" hidden>
           <span class="pulse-dot"></span>
-          <span>👑 NOUVEAU RECORD HISTORIQUE DU CUBE DÉCROCHÉ ! 👑</span>
+          <span>NOUVEAU RECORD HISTORIQUE DU CUBE DÉCROCHÉ !</span>
         </div>
 
         <div class="result-hero-card">
@@ -2701,11 +2859,11 @@
             </div>
             <div class="result-stats-row">
               <span class="stat-tag tag-table-rank rank-1" id="result-table-rank-badge"
-                >🏆 1er / 8 de la Table</span
+                >1er / 8 de la Table</span
               >
               <span class="stat-tag" id="result-rank-badge">Rang #1 au Mur des Records</span>
               <span class="stat-tag tag-training" id="result-training-badge" hidden
-                >🛡️ Mode Entraînement (Non publié)</span
+                >Mode Entraînement (Non publié)</span
               >
               <span class="stat-tag" id="result-chrono-text">Temps : 12m 30s</span>
             </div>
@@ -2717,7 +2875,7 @@
           <h3 class="axes-card-title">Évaluation Explicable sur les 5 Axes de Deck</h3>
           <div class="radar-axes-list">
             <div class="radar-axis-row">
-              <span class="axis-lbl">⚡ Puissance Brute</span>
+              <span class="axis-lbl">Puissance Brute</span>
               <div class="axis-track">
                 <div
                   class="axis-fill fill-power"
@@ -2728,7 +2886,7 @@
               <span class="axis-tier-badge grade-a" id="result-radar-val-power">TIER A</span>
             </div>
             <div class="radar-axis-row">
-              <span class="axis-lbl">🔗 Synergie & Thèmes</span>
+              <span class="axis-lbl">Synergie & Thèmes</span>
               <div class="axis-track">
                 <div
                   class="axis-fill fill-synergy"
@@ -2739,7 +2897,7 @@
               <span class="axis-tier-badge grade-s" id="result-radar-val-synergy">TIER S</span>
             </div>
             <div class="radar-axis-row">
-              <span class="axis-lbl">📈 Courbe de Mana</span>
+              <span class="axis-lbl">Courbe de Mana</span>
               <div class="axis-track">
                 <div
                   class="axis-fill fill-curve"
@@ -2750,7 +2908,7 @@
               <span class="axis-tier-badge grade-a" id="result-radar-val-curve">TIER A</span>
             </div>
             <div class="radar-axis-row">
-              <span class="axis-lbl">💧 Stabilité du Mana</span>
+              <span class="axis-lbl">Stabilité du Mana</span>
               <div class="axis-track">
                 <div
                   class="axis-fill fill-mana"
@@ -2761,7 +2919,7 @@
               <span class="axis-tier-badge grade-a" id="result-radar-val-mana">TIER A</span>
             </div>
             <div class="radar-axis-row">
-              <span class="axis-lbl">🛡️ Densité d'Interaction</span>
+              <span class="axis-lbl">Densité d'Interaction</span>
               <div class="axis-track">
                 <div
                   class="axis-fill fill-interaction"
@@ -2791,7 +2949,7 @@
           <div class="table-decks-header">
             <div class="table-decks-title-row">
               <div>
-                <h3 class="axes-card-title">🏛️ Analyse Finale des 8 Decks de la Table</h3>
+                <h3 class="axes-card-title">Analyse Finale des 8 Decks de la Table</h3>
                 <p class="table-decks-subtitle">
                   Comparez le résultat de votre deck face aux 7 bots de la table. Cliquez sur
                   <strong>Inspecter 🔍</strong> pour visualiser les 40 cartes, la courbe et les
@@ -2800,10 +2958,10 @@
               </div>
               <div class="table-decks-sort-controls">
                 <button type="button" class="btn-sort-toggle active" id="btn-seats-sort-rank">
-                  🏆 Par Classement
+                  Par Classement
                 </button>
                 <button type="button" class="btn-sort-toggle" id="btn-seats-sort-seat">
-                  🪑 Autour de la Table
+                  Autour de la Table
                 </button>
               </div>
             </div>
@@ -2832,7 +2990,6 @@
                 box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
               "
             >
-              <span class="btn-icon">🏆</span>
               <span>Inscrire ce score au Mur des Records !</span>
             </button>
             <button
@@ -2846,11 +3003,9 @@
                 box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
               "
             >
-              <span class="btn-icon">📱</span>
-              <span>Partager mon Deck aux Magiciens 🌟</span>
+              <span>Partager mon Deck aux Magiciens</span>
             </button>
             <button class="btn-action-hero secondary-hero" id="btn-go-to-records">
-              <span class="btn-icon">🏆</span>
               <span>Consulter le Mur des Records</span>
             </button>
             <a
@@ -2860,7 +3015,6 @@
               class="btn-action-hero secondary-hero"
               id="btn-open-walkthrough-report"
             >
-              <span class="btn-icon">📑</span>
               <span>Parcours 17Lands (45 Écrans) ↗</span>
             </a>
             <a
@@ -2870,11 +3024,9 @@
               class="btn-action-hero secondary-hero"
               id="btn-open-boosters-report"
             >
-              <span class="btn-icon">📦</span>
               <span>Répartition 360 Cartes (24 Boosters) ↗</span>
             </a>
             <button class="btn-action-hero secondary-hero" id="btn-restart-draft">
-              <span class="btn-icon">🔄</span>
               <span>Recommencer un Draft</span>
             </button>
           </div>
@@ -2888,24 +3040,15 @@
          ========================================================================== -->
     <section class="app-view view-records" id="view-records" hidden>
       <div class="records-container">
-        <!-- Arcade Marquee Header -->
-        <div class="arcade-marquee-banner">
-          <div class="arcade-glow-frame">
-            <h1 class="arcade-title">
-              <span class="arcade-neon-gold">MUR DES RECORDS</span>
-              <span class="arcade-neon-cyan">• HALL OF FAME •</span>
-            </h1>
-            <p class="arcade-tagline">
-              Le tableau d'honneur des plus grands deckbuilders du Cube Digital Extended Universe
-            </p>
-          </div>
-        </div>
+        <header class="page-head">
+          <h1>Mur des records</h1>
+          <p>Les meilleurs decks de la guilde, notés sur cinq axes.</p>
+        </header>
 
         <!-- Arcade High Scores Table Card -->
         <div class="arcade-table-card" id="general-records-table-card">
           <div class="arcade-table-header-row">
             <div class="ath-title-wrap">
-              <span class="ath-icon">👑</span>
               <h2 class="ath-title">Classement Général Officiel</h2>
             </div>
             <span class="ath-badge">Scores Homologués 5 Axes</span>
@@ -2943,7 +3086,7 @@
         <div class="admin-header-banner">
           <div class="admin-banner-content">
             <div class="admin-badge-row">
-              <span class="admin-badge-secret">🔒 CONSOLE D'ADMINISTRATION</span>
+              <span class="admin-badge-secret">CONSOLE D'ADMINISTRATION</span>
               <span class="admin-badge-mode">ACCÈS DIRECT</span>
             </div>
             <h1 class="admin-title">Historique des Drafts & Decks des Bots</h1>
@@ -2958,11 +3101,10 @@
         <div class="admin-card">
           <div class="admin-card-header">
             <div class="ach-title-wrap">
-              <span class="ach-icon">📋</span>
               <h2 class="ach-title">Sessions de Draft Enregistrées</h2>
             </div>
             <button class="btn btn-sm btn-secondary" id="admin-refresh-btn" type="button">
-              🔄 Actualiser
+              Actualiser
             </button>
           </div>
           <div class="table-responsive">
@@ -2989,7 +3131,6 @@
         <div class="admin-card" id="admin-table-inspector" hidden>
           <div class="admin-card-header">
             <div class="ach-title-wrap">
-              <span class="ach-icon">🔍</span>
               <h2 class="ach-title" id="admin-inspector-title">
                 Inspection des 8 Decks de la Table
               </h2>
@@ -3012,7 +3153,6 @@
         <div class="admin-card">
           <div class="admin-card-header">
             <div class="ach-title-wrap">
-              <span class="ach-icon">📊</span>
               <h2 class="ach-title">Fichiers de Rapports Archivés (reports/)</h2>
             </div>
             <span class="ach-badge">Audit 17Lands & Boosters</span>
@@ -3037,7 +3177,6 @@
         <div class="admin-card">
           <div class="admin-card-header">
             <div class="ach-title-wrap">
-              <span class="ach-icon">🏟️</span>
               <h2 class="ach-title">Gestion des Tournois de Cube</h2>
             </div>
             <span class="ach-badge">Archives & Administration</span>
@@ -3069,9 +3208,8 @@
          ========================================================================== -->
     <section class="app-view view-multi" id="view-multi" hidden style="display: none">
       <div class="multi-page-container" id="multi-page">
-        <header class="multi-hero">
+        <header class="multi-hero page-head">
           <div>
-            <span class="multi-kicker">DRAFT ENTRE AMIS</span>
             <h1>Salon de draft multijoueur</h1>
             <p>
               Invitez vos amis par un lien, choisissez un chrono ou prenez votre temps. Les places
@@ -3237,6 +3375,7 @@
                 <option value="nico_candyshop">Nico — Vintage Candyshop</option>
                 <option value="hugues_pauper" disabled>Hugues — Pauper (354/360 cartes)</option>
                 <option value="cedric_cube">Cédric — High Power</option>
+                <option value="papayou_cube">Papayou Cube — Powered Vintage</option>
                 <option value="titou_arena_peasant_plus">Titou — Arena Peasant+</option>
               </select>
             </label>
@@ -3361,8 +3500,7 @@
 
     <section class="app-view view-deck-lab" id="view-deck-lab" hidden style="display: none">
       <div class="deck-lab-container">
-        <header class="deck-lab-header">
-          <span class="tournament-kicker">ATELIER DE DECK</span>
+        <header class="deck-lab-header page-head">
           <h1>Rate my deck · Pimp my deck</h1>
           <p>
             Collez une liste MTGA ou importez une photo, corrigez les cartes reconnues, puis lancez
@@ -3401,7 +3539,7 @@
             </div>
             <div class="deck-lab-actions">
               <button type="button" class="deck-lab-photo-button" id="deck-lab-photo-trigger">
-                📷 Importer une photo
+                Importer une photo
               </button>
               <input id="deck-lab-photo" type="file" accept="image/*" tabindex="-1" />
               <button type="button" id="deck-lab-print">Imprimer la liste et la réserve</button>
@@ -3425,9 +3563,8 @@
          ========================================================================== -->
     <section class="app-view view-tournaments" id="view-tournaments" hidden style="display: none">
       <div class="tournament-page-container">
-        <header class="tournament-page-header">
+        <header class="tournament-page-header page-head">
           <div>
-            <span class="tournament-kicker">LE COLISÉE DES MAGICIENS</span>
             <h1>Tournois Cube</h1>
             <p>
               Préparez les joueurs et leurs decks, choisissez le cube, puis retrouvez chaque tournoi
@@ -3542,7 +3679,7 @@
                     type="button"
                     title="Annuler définitivement ce tournoi"
                   >
-                    🗑️ Annuler le tournoi
+                    Annuler le tournoi
                   </button>
                 </div>
               </div>
@@ -3689,7 +3826,6 @@
             </section>
 
             <section class="tournament-panel tournament-welcome" id="tournament-welcome">
-              <span class="tournament-welcome-icon">🏟️</span>
               <h2>Préparez votre prochaine table</h2>
               <p>
                 Créez un tournoi ou rouvrez-en un depuis l'historique pour retrouver les joueurs et
@@ -3706,9 +3842,8 @@
          ========================================================================== -->
     <section class="app-view view-proxies" id="view-proxies" hidden style="display: none">
       <div class="proxy-studio-container">
-        <header class="proxy-studio-header">
+        <header class="proxy-studio-header page-head">
           <div class="proxy-studio-title-group">
-            <span class="proxy-eyebrow">BASE DE SCANS HD • IMPRESSION PROXIES FR</span>
             <h1 class="proxy-studio-title">Studio Scans &amp; Proxies</h1>
             <p class="proxy-studio-subtitle">
               Choisis une suggestion ou cherche une carte.
@@ -3719,7 +3854,7 @@
           <div class="proxy-studio-header-side">
             <div class="proxy-studio-stats" id="proxy-studio-stats"></div>
             <button type="button" class="proxy-btn-primary" id="proxy-btn-new-custom">
-              ✨ Créer une carte inédite
+              Créer une carte inédite
             </button>
           </div>
         </header>
@@ -3937,7 +4072,7 @@
                   id="proxy-global-original"
                   aria-pressed="false"
                 >
-                  Alternative collector ✨
+                  Alternative collector
                 </button>
               </div>
             </div>
@@ -3970,10 +4105,10 @@
 
             <div class="proxy-controls-actions">
               <button type="button" class="proxy-btn-secondary" id="proxy-btn-toggle-import">
-                📋 Importer un deck
+                Importer un deck
               </button>
               <button type="button" class="proxy-btn-secondary" id="proxy-btn-select-filtered">
-                ☑ Tout sélectionner (vue)
+                Tout sélectionner (vue)
               </button>
             </div>
           </div>
@@ -4104,10 +4239,10 @@
               Vider
             </button>
             <button type="button" class="proxy-btn-secondary" id="proxy-btn-download-zip" disabled>
-              📦 Lot PNG (.zip)
+              Lot PNG (.zip)
             </button>
             <button type="button" class="proxy-btn-primary" id="proxy-btn-print-sheets" disabled>
-              🖨️ Planches A4 (PDF)
+              Planches A4 (PDF)
             </button>
           </div>
         </div>
@@ -4187,7 +4322,7 @@
                 id="proxy-picker-slot-original"
                 aria-pressed="false"
               >
-                Illustration Originale ✨
+                Illustration Originale
               </button>
             </div>
             <div class="proxy-picker-preview-frame">
@@ -4227,10 +4362,10 @@
           <div class="proxy-picker-right">
             <div class="proxy-picker-tabs">
               <button type="button" class="proxy-tab-btn active" id="proxy-picker-tab-prints">
-                🎨 Impressions Scryfall
+                Impressions Scryfall
               </button>
               <button type="button" class="proxy-tab-btn" id="proxy-picker-tab-french">
-                🇫🇷 Texte Français
+                Texte Français
               </button>
             </div>
 
@@ -4299,7 +4434,7 @@
                     Réinitialiser (auto)
                   </button>
                   <button type="button" class="proxy-btn-primary" id="proxy-fr-save-btn">
-                    💾 Enregistrer &amp; prévisualiser
+                    Enregistrer &amp; prévisualiser
                   </button>
                 </div>
               </div>
@@ -4476,7 +4611,7 @@
                 Annuler
               </button>
               <button type="submit" class="proxy-btn-primary" id="proxy-custom-save-btn">
-                💾 Enregistrer
+                Enregistrer
               </button>
             </div>
           </form>
@@ -4628,10 +4763,10 @@
 
           <!-- Basic lands adjusters -->
           <div class="tournament-deck-lands-panel" id="tournament-deck-lands-panel">
-            <span class="tournament-deck-lands-title">🏔️ Terrains de base :</span>
+            <span class="tournament-deck-lands-title">Terrains de base :</span>
             <div class="tournament-deck-lands-controls">
               <div class="tournament-land-stepper" data-land="Plains">
-                <span class="tournament-land-label">☀️ Plaine</span>
+                <span class="tournament-land-label">Plaine</span>
                 <button
                   type="button"
                   class="tournament-land-btn"
@@ -4651,7 +4786,7 @@
                 </button>
               </div>
               <div class="tournament-land-stepper" data-land="Island">
-                <span class="tournament-land-label">💧 Île</span>
+                <span class="tournament-land-label">Île</span>
                 <button
                   type="button"
                   class="tournament-land-btn"
@@ -4671,7 +4806,7 @@
                 </button>
               </div>
               <div class="tournament-land-stepper" data-land="Swamp">
-                <span class="tournament-land-label">💀 Marais</span>
+                <span class="tournament-land-label">Marais</span>
                 <button
                   type="button"
                   class="tournament-land-btn"
@@ -4691,7 +4826,7 @@
                 </button>
               </div>
               <div class="tournament-land-stepper" data-land="Mountain">
-                <span class="tournament-land-label">🔥 Montagne</span>
+                <span class="tournament-land-label">Montagne</span>
                 <button
                   type="button"
                   class="tournament-land-btn"
@@ -4711,7 +4846,7 @@
                 </button>
               </div>
               <div class="tournament-land-stepper" data-land="Forest">
-                <span class="tournament-land-label">🌲 Forêt</span>
+                <span class="tournament-land-label">Forêt</span>
                 <button
                   type="button"
                   class="tournament-land-btn"
@@ -4780,7 +4915,7 @@
                 id="deck-review-copy-link-btn"
                 title="Copier le lien unique du deck"
               >
-                <span>📋 Copier le Lien</span>
+                <span>Copier le Lien</span>
               </button>
             </div>
           </div>
@@ -4830,6 +4965,27 @@
           ✕
         </button>
 
+        <div class="modal-stepper">
+          <button
+            type="button"
+            id="modal-prev-card"
+            aria-label="Carte précédente"
+            title="Carte précédente (flèche gauche)"
+            hidden
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            id="modal-next-card"
+            aria-label="Carte suivante"
+            title="Carte suivante (flèche droite)"
+            hidden
+          >
+            →
+          </button>
+        </div>
+
         <div class="modal-body">
           <!-- Left Column : Card Visual Art (High-Res Scryfall) -->
           <div class="modal-col-left">
@@ -4842,7 +4998,7 @@
               id="modal-open-proxy-btn"
               title="Voir le scan classique, l'illustration originale et imprimer un proxy FR"
             >
-              🖨️ Scans HD &amp; Proxy FR
+              Scans HD &amp; Proxy FR
             </button>
             <a class="modal-proxy-shortcut-btn" id="modal-print-link">Imprimer cette carte</a>
             <a class="modal-proxy-shortcut-btn" id="modal-swap-link" hidden>Accepter et imprimer</a>
@@ -4891,7 +5047,7 @@
             <div class="modal-ranking-hero" id="modal-ranking-hero">
               <div class="hero-tier-card" id="modal-hero-tier-card">
                 <span class="hero-tier-letter" id="modal-hero-tier-letter">S</span>
-                <span class="hero-tier-label" id="modal-hero-tier-label">TIER S</span>
+                <span class="hero-tier-label" id="modal-hero-tier-label">Note</span>
               </div>
               <div class="hero-metrics-grid">
                 <div class="hero-metric-box">
@@ -4927,7 +5083,6 @@
             <!-- Upgrade Proposal Section (1-to-1 Swap) -->
             <div class="modal-section upgrade-advisor-section" id="modal-upgrade-section" hidden>
               <div class="modal-section-header">
-                <span class="section-badge-icon">⚡</span>
                 <h3 class="modal-section-title" id="modal-upgrade-section-title">
                   Mise à Niveau Suggérée (Poste pour Poste)
                 </h3>
@@ -4935,10 +5090,10 @@
               <div class="upgrade-advisor-card" id="modal-upgrade-card">
                 <div class="upgrade-badges-row" id="modal-upgrade-badges-row">
                   <span class="upgrade-recency-pill" id="modal-upgrade-recency-pill"
-                    >✨ Nouveauté (Veille)</span
+                    >Nouveauté (Veille)</span
                   >
                   <span class="upgrade-benchmark-pill" id="modal-upgrade-benchmark-pill"
-                    >⚡ Référence CubeCobra</span
+                    >Référence CubeCobra</span
                   >
                 </div>
                 <div class="upgrade-proposal-grid">
@@ -5008,7 +5163,6 @@
                 <!-- Detailed Meta Added Value Analysis -->
                 <div class="upgrade-meta-added-value-box" id="modal-upgrade-meta-box">
                   <div class="meta-box-header">
-                    <span class="meta-box-icon">🎯</span>
                     <span class="meta-box-title" id="modal-upgrade-meta-title"
                       >Plus-Value pour la Méta du Cube</span
                     >
@@ -5028,7 +5182,7 @@
                     Imprimer la suggestion
                   </button>
                   <button type="button" class="btn-inspect-upgrade" id="modal-btn-inspect-upgrade">
-                    🔍 Consulter la fiche de la carte proposée
+                    Consulter la fiche de la carte proposée
                   </button>
                 </div>
               </div>
@@ -5037,7 +5191,7 @@
             <!-- Rules Text Section (synchronized with the global card language) -->
             <div class="modal-oracle-section">
               <div class="oracle-lang-bar">
-                <span class="oracle-lang-title">📜 Texte de la carte :</span>
+                <span class="oracle-lang-title">Texte de la carte :</span>
                 <div class="lang-toggle-chips">
                   <button
                     type="button"
@@ -5060,12 +5214,12 @@
               <p id="modal-oracle-text" class="card-rule-text"></p>
             </div>
 
+            <!-- Voices of the pros (pro-voices-view.js) -->
+            <div class="modal-section" id="modal-voices" hidden></div>
+
             <!-- Pedagogical Section: "Comment la jouer" -->
             <div class="modal-section pedagogy-section">
-              <h3 class="section-title">
-                <span class="sec-icon">💡</span>
-                Comment la jouer dans ce Cube
-              </h3>
+              <h3 class="section-title">Comment la jouer dans ce Cube</h3>
               <p class="pedagogy-text" id="modal-pedagogy-play">
                 Conserver avec 2 manas ouverts en réponse à une pioche adverse.
               </p>
@@ -5073,10 +5227,7 @@
 
             <!-- Deck & Archetype Fit Table (Guild mana icons, Grades S/A/B/C/D) -->
             <div class="modal-section archetype-table-section">
-              <h3 class="section-title">
-                <span class="sec-icon">📊</span>
-                Évaluation par Deck & Archétype
-              </h3>
+              <h3 class="section-title">Évaluation par Deck & Archétype</h3>
               <div class="table-responsive">
                 <table class="archetype-fit-table">
                   <thead>
@@ -5096,21 +5247,41 @@
 
             <!-- Key Synergies in Cube -->
             <div class="modal-section synergies-section">
-              <h3 class="section-title">
-                <span class="sec-icon">🔗</span>
-                Synergies Clés du Cube
-              </h3>
+              <h3 class="section-title">Synergies Clés du Cube</h3>
               <div class="synergies-grid" id="modal-synergies-grid">
                 <!-- Dynamically populated synergy cards -->
               </div>
             </div>
 
+            <!-- Kryptonites & Matchups -->
+            <div class="modal-section kryptonites-section" id="modal-kryptonites-section" hidden>
+              <h3 class="section-title">Kryptonites & Matchups</h3>
+              <div class="matchups-columns" id="modal-matchups-box" hidden>
+                <div
+                  class="matchup-col matchup-favorable"
+                  id="modal-matchups-favorable-wrap"
+                  hidden
+                >
+                  <div class="matchup-col-title">Brille contre</div>
+                  <ul class="matchup-list" id="modal-matchups-favorable"></ul>
+                </div>
+                <div
+                  class="matchup-col matchup-unfavorable"
+                  id="modal-matchups-unfavorable-wrap"
+                  hidden
+                >
+                  <div class="matchup-col-title">Vulnérable face à</div>
+                  <ul class="matchup-list" id="modal-matchups-unfavorable"></ul>
+                </div>
+              </div>
+              <div class="synergies-grid" id="modal-kryptonites-grid">
+                <!-- Dynamically populated kryptonite cards -->
+              </div>
+            </div>
+
             <!-- Cross-Cube Perspective (Comparative across Nico, Hugues, Titou) -->
             <div class="modal-section cross-cube-section" id="modal-cross-cube-section">
-              <h3 class="section-title">
-                <span class="sec-icon">🔄</span>
-                Regard Croisé Multi-Cubes
-              </h3>
+              <h3 class="section-title">Regard Croisé Multi-Cubes</h3>
               <p class="cross-cube-help">
                 Comment le rôle et la note de cette carte changent selon le cube :
               </p>
@@ -5131,7 +5302,6 @@
       <div class="deck-modal-card">
         <div class="deck-modal-header">
           <div class="dmh-title-wrap">
-            <span class="dmh-icon">🎴</span>
             <div>
               <h2 class="dmh-title" id="deck-modal-player-title">Deck Showcase</h2>
               <span class="dmh-subtitle" id="deck-modal-subtitle"
@@ -5145,42 +5315,6 @@
         </div>
         <div class="deck-modal-body" id="deck-modal-body">
           <!-- Populated dynamically -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Popin Publicitaire Humoristique : Madeleines Maison Colibri -->
-    <div
-      id="colibri-ad-modal"
-      class="colibri-ad-backdrop"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-label="Publicité Maison Colibri"
-    >
-      <div class="colibri-ad-card" id="colibri-ad-card">
-        <button
-          type="button"
-          class="colibri-ad-close"
-          id="colibri-ad-close-btn"
-          aria-label="Fermer la publicité"
-          title="Fermer"
-        >
-          ✕
-        </button>
-        <div class="colibri-ad-img-wrapper" id="colibri-ad-click-target">
-          <img
-            src="./pubColibri.png"
-            alt="Offre 10% sur votre prochaine commande - Maison Colibri"
-            class="colibri-ad-img"
-            id="colibri-ad-img"
-            loading="lazy"
-            draggable="false"
-          />
-        </div>
-        <div class="colibri-ad-footer">
-          <span class="colibri-ad-tag">🍪 Partenaire Officiel des Magiciens</span>
-          <span class="colibri-ad-dismiss-text">Cliquez n'importe où pour fermer</span>
         </div>
       </div>
     </div>

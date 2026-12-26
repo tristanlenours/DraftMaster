@@ -69,20 +69,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A- (Score : 26.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Exemplar of Light est un moteur de croissance et de pioche monstrueux (Tier A-) qui incarne le cœur d'Orzhov/Mono-W Anges & Clercs au tour pivot T4. Dès qu'un effet vous fait gagner des PV (ou pose directement un marqueur +1/+1), il grossit de façon exponentielle tout en vous faisant piocher une carte par tour, transformant un deck tribal blanc en véritable machine à avantage de cartes. Sa seule vraie faiblesse est son endurance initiale de 3, qui l'expose aux anti-bêtes rouges juste avant son premier déclencheur.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Idéalement, posez-le après avoir déjà installé une source de gain de vie (Soul Warden, Guide of Souls, Righteous Valkyrie) ou un générateur de marqueurs (Luminarch Aspirant) afin qu'il passe 4/4 et pioche immédiatement le tour où il arrive. Contre rouge, évitez de le jouer nu au T4 face à un mana rouge ouvert si vous pouvez d'abord le déclencher instantanément ou le protéger. Pensez que le lien de vie durant le combat déclenche aussi la pioche, y compris en bloquant pendant le tour adverse !",
+        "keySynergies": [
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "Moteur",
+            "description": "Déclenche le gain de vie dès l'arrivée d'Exemplar of Light (ou de toute créature suivante) pour piocher immédiatement et le faire passer hors de portée de Lightning Bolt."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "Moteur",
+            "description": "Pose directement un marqueur +1/+1 à chaque début de combat, déclenchant la pioche d'Exemplar of Light tous les tours même sans gain de vie."
+          },
+          {
+            "cardName": "Lyra Dawnbringer",
+            "synergyType": "Synergie tribale",
+            "description": "Donne +1/+1 et le lien de vie à Exemplar of Light : chaque attaque ou blocage le fait alors grossir et piocher automatiquement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A-",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A",
             "winrateOrScore": "Score 26.7",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Meilleur payoff de gain de vie du cube : combine menace aérienne grandissante et pioche récurrente."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.7",
+            "comment": "Excellente courbe haute grâce aux marqueurs +1/+1 (Luminarch Aspirant) et au gain de vie (Guide of Souls, Soul Warden)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "L'élimine pour 1 mana en réponse à son arrivée ou au premier déclencheur tant qu'il n'est encore que 3/3."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-gain de vie",
+            "description": "Coupe net tous les déclencheurs de gain de vie, réduisant Exemplar of Light à un simple 3/3 vol à moins d'avoir des marqueurs externes."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Empêche la pioche supplémentaire pendant votre tour, privant Exemplar of Light de son avantage de cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : s'il survit au premier tour et grossit à 4/4+, il domine le ciel et alimente votre main en réponses.",
+            "Mardu Vampires Aristocrates & Drain : surpasse la guerre d'attrition grâce à son corps aérien grandissant et à sa pioche gratuite."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts et blasts rapides (Lightning Bolt, Flame of Anor) punissent un T4 qui demande un peu de mise en place.",
+            "5-Color Chromatic Legends & Domain : les anti-bêtes d'exil et sweepers comme Sunfall effacent tous les marqueurs accumulés d'un coup."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

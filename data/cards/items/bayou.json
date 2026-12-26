@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Bayou est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 43.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Badlands est le biland original Rouge/Noir du cube : il arrive dégagé sans aucune perte de points de vie et possède les types de terrain de base Marais et Montagne, ce qui le rend tutorisable par tous les fetchlands rouges ou noirs. Dans Rakdos Gobelins Aggro & Burn, Mardu Vampires ou 5-Color Legends, il garantit un mana parfait dès le tour 1 (Goblin Guide, Thoughtseize, Knight of the Ebon Legion) tout en préservant vos PV dans les courses serrées. C'est une sélection prioritaire en draft car il renforce la fluidité de presque tous les archétypes agressifs et midrange du cube.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Bayou dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Allez chercher Badlands en priorité avec vos fetchlands (Bloodstained Mire, Arid Mesa, Polluted Delta, Verdant Catacombs, Wooded Foothills) plutôt que Blood Crypt afin d'économiser 2 PV gratuits. Contre un adversaire soupçonné de jouer Wasteland, évitez de poser Badlands au tour 1 si un terrain de base suffit pour votre premier sort, afin de protéger votre fixeur. Il compte aussi pour le Domaine et pour les cartes comptant les Marais ou Montagnes.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "enabler",
+            "description": "Tuteure Badlands dégagé dès le tour 1 pour seulement 1 PV, garantissant un accès immédiat au Rouge et au Noir."
+          },
+          {
+            "cardName": "Immersturm Predator",
+            "synergyType": "payoff",
+            "description": "Facilite le coût exigeant {2}{B}{R} au tour 4 pour poser l'un des meilleurs Vampires du cube."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "payoff",
+            "description": "Assure le mana rouge dans les decks Rakdos/Mardu tout en gardant le noir ouvert pour les sacrifices et anti-bêtes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixe parfaitement le splash noir (Goblin Bombardment, Sling-Gang Lieutenant, Thoughtseize) sans ralentir la sortie T1."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Indispensable pour enchaîner les tours 1 noirs et les bombes Rakdos comme Immersturm Predator ou Bloodtithe Harvester."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit Badlands en tant que terrain non-base, coupant parfois l'accès à une couleur entière."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Élimine ce biland clé dès le début de partie sans compensation."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "counter",
+            "description": "Détruit Badlands de manière incontrable (bien qu'en vous permettant d'aller chercher un Marais ou une Montagne de base)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les matchups agressifs où économiser 2 PV par rapport à Blood Crypt fait souvent la différence."
+          ],
+          "unfavorable": [
+            "Decks midrange ou tempo jouant Wasteland et Strip Mine qui peuvent punir les bases de mana trop avides en non-bases."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +200,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cycle-abu-dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Bayou · OLGC 2019A · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

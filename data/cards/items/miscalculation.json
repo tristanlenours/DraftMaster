@@ -40,7 +40,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 33.0).",
@@ -134,21 +135,90 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Mana Leak est l'un des meilleurs contre-sorts du cube (Score 41, Tier A+) : avec un coût splashable de {1}{U}, elle fonctionne comme un véritable Counterspell durant les 5 à 6 premiers tours, soit toute la fenêtre critique autour du tour pivot T3.5. Sa flexibilité de mana la rend supérieure à Counterspell dans les decks bicolores gourmands en mana coloré comme Simic, Izzet ou Azorius.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Utilisez Mana Leak de manière proactive entre les tours 2 et 5 : sa valeur diminue fortement en fin de partie lorsque l'adversaire dispose de 6+ terrains ou de jetons Rejeton Eldrazi. N'attendez pas « la cible parfaite » au tour 8 ; contrez plutôt le sort pivot du tour 3 ou 4 (Oni-Cult Anvil, Rosie Cotton of South Lane, Heroic Reinforcements) pendant que payer {3} est impossible.",
+        "keySynergies": [
+          {
+            "cardName": "Deduce",
+            "synergyType": "instant_speed_plan",
+            "description": "Offre une excellente option en fin de tour adverse pour ne jamais gaspiller vos deux manas ouverts si Mana Leak reste en main."
+          },
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "tempo_protection",
+            "description": "Déployez l'Iconoclast au tour 2 ou 3 puis protégez-le avec Mana Leak tout en créant un jeton Soldat 1/1 supplémentaire."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "tempo_protection",
+            "description": "Permet de défendre votre moteur de Fées dès le tour 3 tout en gardant un plan entièrement à vitesse d'éphémère."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 33.0",
+            "comment": "Contre-sort fiable au tour 2 sans contrainte {U}{U}, idéal pour protéger vos moteurs et casser le tour 3 adverse."
+          },
+          {
+            "colors": [
+              "G",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "A-",
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "A",
             "winrateOrScore": "Score 33.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Beaucoup plus facile à lancer que Counterspell dans un deck vert-bleu pour sécuriser vos tours clés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Eldrazi Repurposer",
+            "synergyType": "mana_ramp",
+            "description": "Les jetons Rejeton Eldrazi génèrent du mana incolore supplémentaire qui permet de payer la taxe de {3} bien plus tôt que prévu."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counterplay",
+            "description": "Neutralise Mana Leak sur la pile pour un seul mana bleu."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "hand_disruption",
+            "description": "Retire Mana Leak de votre main dès le tour 2 avant que vous ne puissiez contrer les sorts suivants."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp & Orzhov Recursion : punit les sorts à 3-5 mana joués sur courbe lorsque l'adversaire engage tous ses terrains."
+          ],
+          "unfavorable": [
+            "Simic Eldrazi Spawn & Ramp : les Rejetons Eldrazi et le ramp rapide rendent la taxe de {3} obsolète dès le milieu de partie.",
+            "Boros Go-Wide Aggro : les sorts à 1 mana se faufilent sous la taxe ou sont joués avant que vous n'ayez 2 mana ouverts."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "single-english-word-name",
+        "card-names"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Miscalculation · ULG 36 · EN.",
+      "tier": "A-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

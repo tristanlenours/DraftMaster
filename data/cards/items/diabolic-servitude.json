@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
@@ -98,23 +99,95 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Diabolic Servitude est un sort de réanimation lent (4 manas) pensé pour le grind midrange plutôt que le combo explosif T1–T2 de Dimir Reanimator. Son vrai intérêt est sa capacité à revenir en main si la créature réanimée meurt, offrant une source de valeur répétable dans les guerres d'attrition, au prix d'une vulnérabilité majeure aux anti-enchantements et à l'exil.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ciblez en priorité des créatures à effet d'arrivée immédiat (Archon of Cruelty, Ravenous Chupacabra, Grave Titan) pour rentabiliser vos 4 manas même si l'enchantement est détruit en réponse. Évitez de la lancer face à un adversaire blanc ou vert avec du mana ouvert, car la destruction de l'enchantement exile définitivement votre créature sans renvoyer Diabolic Servitude en main.",
+        "keySynergies": [
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "enabler",
+            "description": "Alimente le cimetière en créatures à fort impact que Diabolic Servitude peut ramener tour après tour."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "payoff",
+            "description": "Génère un swing massif dès son arrivée en jeu, rentabilisant l'investissement même si l'enchantement est géré ensuite."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "enabler",
+            "description": "Place la cible idéale au cimetière avant le tour 4 pour rentabiliser Diabolic Servitude à coup sûr."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "D",
+            "archetype": "Dimir Reanimator",
+            "grade": "C-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sort de réanimation de secours derrière Reanimate et Animate Dead, trop lent pour le plan combo pur."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Correct en plan de grind avec Survival of the Fittest et des créatures à gros effet d'arrivée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à l'ETB de Diabolic Servitude, elle exile définitivement la créature ciblée au lieu de la laisser entrer en jeu."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Empêche le cimetière de se remplir et rend Diabolic Servitude complètement mort en main."
+          },
+          {
+            "cardName": "Fracture",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement en éphémère pour 2 manas et exile du même coup la créature réanimée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov & Golgari Midrange : excelle dans les parties longues où le retour en main crée un flot continu de menaces.",
+            "Gruul Stompy : peu de réponses aux enchantements une fois qu'un gros bloqueur est réanimé."
+          ],
+          "unfavorable": [
+            "Azorius Blink & Control : contre-sorts, Containment Priest et Flickerwisp punissent sévèrement un investissement de 4 manas.",
+            "Boros Aggro : trop lent face à une sortie rapide et exposé aux removals sur l'enchantement."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator"
+      ],
+      "synergyTags": [
+        "bounce-self",
+        "bounce",
+        "death-trigger"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Réanimation. Diabolic Servitude · USG 130 · EN.",
+      "tier": "D-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

@@ -2043,7 +2043,7 @@ describe("Cube Upgrade Advisor", () => {
       expect(upgrades["Aether Spellbomb"]).toBeUndefined();
     });
 
-    it("allows Power 9 candidates for the canonical powered cube key", () => {
+    it.each(["nico_candyshop", "papayou_cube"])("allows Power 9 candidates for %s", (cubeKey) => {
       const mockWeakArtifact: MasterCatalogCard = {
         ...mockTargetCard,
         oracleId: "powered-target",
@@ -2054,7 +2054,7 @@ describe("Cube Upgrade Advisor", () => {
         typeLine: "Artifact",
         types: ["Artifact"],
         subtypes: [],
-        presentInCubes: ["nico_candyshop"],
+        presentInCubes: [cubeKey],
         cubeAnalyses: {},
       };
       const mockBlackLotus: MasterCatalogCard = {
@@ -2071,11 +2071,10 @@ describe("Cube Upgrade Advisor", () => {
         powerScore: { ...mockCandidateUpgrade.powerScore, score: 55 },
       };
 
-      const upgrades = generateCubeUpgradeProposals(
-        "nico_candyshop",
-        [mockWeakArtifact, mockBlackLotus],
-        { cubeKey: "nico_candyshop", archetypes: [] },
-      );
+      const upgrades = generateCubeUpgradeProposals(cubeKey, [mockWeakArtifact, mockBlackLotus], {
+        cubeKey,
+        archetypes: [],
+      });
 
       expect(upgrades["Weak Powered Artifact"]?.suggestedCard.name).toBe("Black Lotus");
     });

@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Linvala, Keeper of Silence est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Linvala, Keeper of Silence est une pièce de hate chirurgicale sur un corps solide 3/4 vol au T4, spécialement redoutable dans un cube tribal rempli de créatures à capacités activées. Elle verrouille unilatéralement les moteurs clés de plusieurs archétypes majeurs (dorks d'Elfes, Krenko, Mother of Runes, Olivia Voldaren, Grim Lavamancer) sans jamais gêner vos propres créatures. Hors de ces matchups, elle reste un Ange 3/4 vol correct pour les synergies tribales, mais d'impact modéré (Tier C).",
       "pedagogy": {
-        "howToPlay": "Jouez Linvala, Keeper of Silence sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Évaluez dès la phase de draft et en partie les cibles adverses : contre Elfes ou Gobelins, protégez Linvala comme une condition de victoire, car elle éteint littéralement leur mana et leurs moteurs de sacrifice. Attention aux règles : Linvala bloque uniquement les capacités activées (format « Coût : Effet »), y compris les capacités de mana des créatures (Llanowar Elves, Elvish Archdruid), mais ne bloque PAS les capacités déclenchées (comme Adeline, Miirym ou Vein Ripper). Gardez-la en vie contre les terrains légendaires comme Karakas.",
+        "keySynergies": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Protège Linvala des anti-bêtes ciblés afin de maintenir le verrou actif tout en empêchant la Mother of Runes adverse de fonctionner."
+          },
+          {
+            "cardName": "Lyra Dawnbringer",
+            "synergyType": "Synergie tribale",
+            "description": "Fait passer Linvala à 4/5 vol lien de vie, la transformant en véritable mur aérien difficile à déloger."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Protection",
+            "description": "En nommant Ange, rend Linvala incontestable face aux decks bleus qui comptent sur Jace, Vryn's Prodigy ou des créatures activées."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B-",
             "winrateOrScore": "Score 20.4",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Ange 3/4 résistant à Lightning Bolt qui verrouille des archétypes entiers tout en nourrissant la tribu."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.4",
+            "comment": "Excellente carte de courbe haute ou de réserve contre Elfes, Gobelins et les miroirs à Mother of Runes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Linvala étant légendaire, Karakas la renvoie gratuitement en main à répétition et annule son verrou dès que nécessaire."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile Linvala pour 1 mana en éphémère, libérant immédiatement toutes les capacités activées adverses."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal",
+            "description": "Gère proprement son corps 3/4 pour 2 manas avant que le verrou ne ruine le plan adverse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : éteint Llanowar Elves, Elvish Mystic, Elvish Archdruid, Ezuri et Deathrite Shaman d'un seul coup !",
+            "Rakdos Gobelins Aggro & Burn : neutralise Krenko, Mob Boss, Skirk Prospector, Pashalik Mons et Sling-Gang Lieutenant."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : les Dragons fonctionnent presque exclusivement sur des capacités déclenchées et la surclassent largement en vol.",
+            "Gruul Loups & Garous Midrange : peu de capacités activées clés et des menaces plus grosses que 3/4 dès le T4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -118,6 +174,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "prevent-activation",
+        "hatebird",
+        "hate"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Linvala, Keeper of Silence · ROE 33 · EN.",
+      "tier": "C-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Linvala, Gardienne du Silence",

@@ -76,20 +76,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Le meilleur facilitateur tour 1 du bleu dans ce cube : pour un seul mana, elle combine un corps volant qui ouvre Ninjutsu dès le tour 2 et un Regard 2 qui sécurise immédiatement vos deux prochains tours. Elle sert de colle parfaite entre Dimir Ninjutsu, Azorius Blink/Rejeu et Delver, tout en restant utile même piochée autour du tour pivot T4-T5.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-la au tour 1 pour lisser votre sortie (trouver un deuxième terrain ou placer un sort sur le dessus pour Delver of Secrets), puis attaquez au tour 2 pour activer Ninjutsu avec Ninja of the Deep Hours et rejouer Regard 2 en boucle. En Azorius, elle est une cible à 1 mana idéale à remonter avec Kor Skyfisher lorsque vous cherchez une réponse précise.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "Combo",
+            "description": "Attaque volante T2, Ninjutsu pour piocher une carte et récupérer Faerie Seer en main afin de rejouer Regard 2."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "Combo",
+            "description": "Regard 2 prépare exactement la carte du dessus de la bibliothèque pour retourner Delver en 3/2 Vol à coup sûr."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Moteur",
+            "description": "Remonte Faerie Seer pour rejouer Regard 2 à moindre coût et maintenir votre rythme aérien."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Enabler numéro un pour Ninja of the Deep Hours dès le tour 2 avec un Regard 2 répétable."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "FAERIES NINJAS TEMPO",
-            "grade": "C",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Cible idéale à remonter avec Kor Skyfisher ou Deputy of Acquittals pour filtrer la pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Vulshok Sorcerer",
+            "synergyType": "Contrôle",
+            "description": "L'abat dès le tour 3 grâce à la Célérité et coupe net votre moteur Ninjutsu."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Sweeper",
+            "description": "Un seul mana noir suffit à nettoyer Faerie Seer et tous les petits volants sans avoir à cibler."
+          },
+          {
+            "cardName": "Radiating Lightning",
+            "synergyType": "Sweeper",
+            "description": "L'élimine en dégât collatéral tout en mettant 3 dégâts directs au joueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies (passe librement au-dessus des créatures terrestres pour enclencher Ninjutsu dès le T2)",
+            "Gruul Stompy (les bloqueurs au sol ne peuvent pas empêcher ses attaques aériennes ni ses moteurs de tempo)"
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition (son endurance de 1 disparaît au moindre Pestilence, Crypt Rats ou Evincar's Justice)",
+            "Red Deck Wins (les pings comme Fireslinger, Mogg Fanatic et Lava Dart la nettoient à moindre coût)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

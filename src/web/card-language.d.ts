@@ -1,6 +1,9 @@
 export type CardLanguage = "EN" | "FR";
 
 export interface CardImageLike {
+  readonly workshopPrint?: string;
+  readonly printingId?: string;
+  readonly scryfallId?: string;
   readonly name?: string;
   readonly frenchName?: string;
   readonly imageUrl?: string;
@@ -11,6 +14,7 @@ export interface CardImageLike {
   readonly localFrenchPath?: string;
   readonly image?: {
     readonly url?: string;
+    readonly artCropUrl?: string;
     readonly localPath?: string;
     readonly localFrenchPath?: string;
   };
@@ -31,3 +35,5 @@ export function getCardImageUrl(
   isLarge?: boolean,
 ): string;
 export function getCardImageFallbackUrl(card: CardImageLike | null, language: unknown): string;
+export function getCardThumbUrl(card: CardImageLike | null): string | null;
+export function getCardArtUrl(card: CardImageLike | null): string | null;

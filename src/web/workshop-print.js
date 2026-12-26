@@ -48,6 +48,7 @@ export function physicalCopies(list, library) {
     return {
       ...card,
       ...ref,
+      catalogName: card?.name,
       slug: card?.slug || ref.oracleId,
       slot,
       workshopPrint: ref.scryfallId,

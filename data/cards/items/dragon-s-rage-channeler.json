@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.0).",
@@ -108,23 +109,93 @@
         "card-types-in-graveyard-matter"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Une menace 1-drop au plafond impressionnant (3/3 Vol pour {R}) qui lisse toutes vos pioches grâce au Surveil 1 sur chaque sort non-créature. Son score modeste reflète son exigence en construction dans ce cube sans fetchlands classiques : il faut activement réunir des cartes multi-types (Sagas, Landscapes, Mishra's Bauble, artefacts sacrifiés) pour activer Délire dès le tour 3-4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-la au tour 1 et utilisez chaque Surveil 1 de vos cantrips, burn et artefacts pour envoyer volontairement au cimetière les types manquants (Terrain via un Landscape, Artefact via Mishra's Bauble, Enchantement via The Modern Age ou Kumano Faces Kakkazan). Une fois Délire actif, rappelez-vous qu'elle doit attaquer à chaque combat : dégagez d'abord les créatures avec Portée ou méfiez-vous d'un bloqueur Flash comme Sunpearl Kirin.",
+        "keySynergies": [
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "Activation",
+            "description": "Artefact à 0 mana qui déclenche Surveil 1 dès le tour 1 et rejoint tout seul le cimetière pour valider le type Artefact du Délire."
+          },
+          {
+            "cardName": "Seething Landscape",
+            "synergyType": "Activation",
+            "description": "Les Landscapes mettent naturellement le type Terrain au cimetière tout en fixant vos couleurs pour activer Délire dès le tour 3."
+          },
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "Moteur",
+            "description": "Partage la même forte densité de sorts non-créature qui transforment rapidement la Channeler en 3/3 Vol tout en peuplant le board."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B-",
             "winrateOrScore": "Score 19.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Demande une liste riche en types de cartes, mais récompense par un filtrage constant et une 3/3 Vol à 1 mana."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "C",
+            "winrateOrScore": "Score 19.0",
+            "comment": "Atteint facilement Délire via les artefacts sacrifiés et Landscapes tout en creusant vers Oni-Cult Anvil."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Anti-cimetière",
+            "description": "Exiler votre cimetière en éphémère pendant le combat coupe Délire sur-le-champ, réduisant la 3/3 Vol à une simple 1/1 au sol !"
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "Removal",
+            "description": "L'élimine facilement avant Délire (ou avec Bargain à 3 dégâts) tout en l'exilant définitivement."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Anti-cimetière",
+            "description": "Grignote les types de cartes clés dans votre cimetière tour après tour, bloquant durablement l'activation de Délire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : impose une horloge aérienne précoce tout en filtrant vos pioches face aux échanges de ressources.",
+            "Simic Eldrazi Spawn & Ramp : punit les mains lentes et survole les rejetons Eldrazi dès que Délire est en ligne."
+          ],
+          "unfavorable": [
+            "Selesnya Go-Wide & Anthems : Thraben Charm brise Délire en plein combat et les créatures avec Portée punissent son attaque obligatoire.",
+            "Orzhov Recursion & ETB Grind : l'obligation d'attaquer l'expose aux bloqueurs volants et aux removals efficaces."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "forced-attacker",
+        "drawback",
+        "card-types-in-graveyard-matter"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Dragon's Rage Channeler · MH2 121 · EN.",
+      "tier": "D",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

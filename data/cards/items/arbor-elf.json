@@ -43,7 +43,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 26.8).",
@@ -107,20 +108,75 @@
         "synergy-forest"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Parmi les quatre elfes à 1 mana de hugues_pauper, Arbor Elf possède le plafond le plus explosif (Tier A+) : associé à Utopia Sprawl sur une Forêt, il génère 4 mana dès le tour 2 ! En contrepartie, une spécificité cruciale de CE cube est qu'aucun biterre (gainlands, ponts artefacts, Thriving) ne possède le sous-type Forêt : Arbor Elf exige donc un bon compte de Forêts de base pour dégager un terrain de manière fiable.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le impérativement au tour 1 sur une Forêt de base, et soignez votre base de mana au deckbuilding (au moins 7-8 Forêts de base) car il ne peut pas dégager un Thornglint Bridge ni un Thornwood Falls. Si vous avez Utopia Sprawl en main, enchantez votre Forêt au tour 2, engagez-la pour 2 mana, dégagez-la avec Arbor Elf et engagez-la encore pour disposer de 4 mana dès le tour 2 ! En fin de partie, il sert volontiers de porteur pour Rancor ou de bloqueur d'urgence.",
+        "keySynergies": [
+          {
+            "cardName": "Utopia Sprawl",
+            "synergyType": "Combo",
+            "description": "Le combo de rampe le plus explosif du cube : 4 mana disponibles dès le tour 2 (et fixation de la couleur choisie !)."
+          },
+          {
+            "cardName": "Blastoderm",
+            "synergyType": "Payoff",
+            "description": "Arriver dès le tour 2 avec Utopia Sprawl ou tour 3 naturellement pose une 5/5 Linceul ingérable avant le tour pivot."
+          },
+          {
+            "cardName": "Ulamog's Crusher",
+            "synergyType": "Payoff",
+            "description": "Accélère l'arrivée du colosse Annihilateur 2 bien avant que les decks contrôle ne puissent se stabiliser."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Green Ramp & Big Bodies",
             "grade": "A+",
             "winrateOrScore": "Score 26.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Meilleur accélérateur T1 du cube, capable de propulser un tour 4 dès le tour 2 avec Utopia Sprawl."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.8",
+            "comment": "Accélère vers des menaces tour 3 dès le tour 2 tout en portant volontiers un Rancor en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mogg Fanatic",
+            "synergyType": "Anti-créature",
+            "description": "Tue votre elfe tour 1 instantanément pour un seul mana rouge avant même qu'il ne puisse produire du mana."
+          },
+          {
+            "cardName": "Lava Dart",
+            "synergyType": "Anti-créature",
+            "description": "Le détruit pour {R} puis peut recommencer avec Flashback sur un deuxième elfe ou une X/1."
+          },
+          {
+            "cardName": "Fireslinger",
+            "synergyType": "Anti-créature",
+            "description": "Rase les elfes 1/1 gratuitement dès qu'il est dégagé, étouffant votre départ rampe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain et Rakdos Pestilence Attrition : prendre un ou deux tours d'avance en mana permet de déployer de grosses menaces avant que le contrôle ne s'installe.",
+            "Azorius Fliers & ETB Value : déborder le tempo bleu-blanc avant qu'il ne puisse verrouiller le ciel."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : regorge de pings et de burn à 1 mana (Mogg Fanatic, Lava Dart, Fireslinger) qui tuent l'elfe à vue.",
+            "Rakdos Pestilence Attrition : une seule activation de Pestilence ou Crypt Rats balaye tous vos elfes d'un coup."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -138,23 +194,95 @@
         "synergy-forest"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Arbor Elf est un accélérateur à 1 mana d'élite dans ce cube rempli de bilands originaux et de shocklands : en dégageant une Forêt double (Tropical Island, Taiga, Bayou, Savannah), il fixe vos couleurs autant qu'il accélère vos menaces de T3 dès le tour 2. Il constitue une pièce clé pour franchir le tour pivot T3.5 avant l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Allez chercher en priorité un biland ou un shockland de type Forêt avec vos fetchlands au tour 1 pour qu'Arbor Elf produise deux couleurs dès le tour 2. Attention à ne pas compter sur lui si votre main de départ ne contient que des terrains non-Forêts (comme City of Brass ou des manlands) : sans Forêt en jeu, il ne produit aucun mana.",
+        "keySynergies": [
+          {
+            "cardName": "Tropical Island",
+            "synergyType": "Fixer",
+            "description": "Dégager une Forêt bicolore transforme Arbor Elf en producteur de mana bleu ou vert dès le tour 2."
+          },
+          {
+            "cardName": "Dryad of the Ilysian Grove",
+            "synergyType": "Moteur",
+            "description": "Transforme tous vos terrains (y compris Ancient Tomb ou Gaea's Cradle) en Forêts dégageables par Arbor Elf pour des tours explosifs."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Sacrifice",
+            "description": "Une fois son travail d'accélération effectué, Arbor Elf est la créature verte idéale à sacrifier au tour 3 pour Craterhoof ou Woodfall Primus."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.8",
+            "comment": "Accélérateur T1 qui fixe le bleu via Tropical Island/Breeding Pool et se sacrifie pour Natural Order."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A-",
             "winrateOrScore": "Score 26.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de poser une menace à 3 manas dès le tour 2 tout en produisant du rouge via Taiga ou Stomping Ground."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal",
+            "description": "Élimine Arbor Elf en Flash dès son arrivée tout en laissant deux corps en jeu."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Removal",
+            "description": "Son -1 tue gratuitement la 1/1 dès le tour 2 tout en restant sur le champ de bataille."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Disruption",
+            "description": "Détruire votre unique Forêt bicolore peut non seulement vous couper une couleur mais aussi rendre Arbor Elf inopérant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (accélère les menaces clés comme Oko ou Minsc & Boo avant que les contre-sorts ne soient prêts)",
+            "Orzhov Midrange & Recursion (donne un temps d'avance décisif sur la courbe de mana)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (très vulnérable à Orcish Bowmasters et aux removals à 1 mana)",
+            "Gruul Haste & Stompy (Wrenn and Six et Fury nettoient facilement les accélérateurs à 1 d'endurance)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "untapper-land",
+        "untapper",
+        "synergy-forest"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order. Arbor Elf · A25 160 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Elfe de la charmille",

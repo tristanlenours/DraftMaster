@@ -224,6 +224,33 @@
                   "comment": { "type": "string" }
                 }
               }
+            },
+            "kryptonites": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["cardName", "description"],
+                "properties": {
+                  "cardName": { "type": "string" },
+                  "synergyType": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            },
+            "matchups": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "favorable": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "unfavorable": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
             }
           }
         },

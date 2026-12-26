@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Virtue of Persistence est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B- (Score : 22.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Virtue of Persistence est une carte à double détente parfaitement calibrée pour le rythme midrange_attrition du cube : son Aventure Locthwain Scorn ({1}{B}) élimine les dorks et menaces rapides (-3/-3 et gain de 2 PV) dès le tour 2, avant que l'enchantement à 7 manas ne prenne le relais en fin de partie pour réanimer gratuitement une créature de N'IMPORTE QUEL cimetière à chaque entretien. C'est un outil d'attrition exceptionnel qui fait gagner les parties longues sans jamais être mort en main de départ.",
       "pedagogy": {
-        "howToPlay": "Jouez Virtue of Persistence sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Lancez presque toujours la partie Aventure ({1}{B}) en début de partie pour tuer un dork, un seigneur ou un attaquant rapide : elle part en exil et reste disponible plus tard comme enchantement, ce qui en fait un 2-pour-1 naturel. En fin de partie, n'oubliez pas que l'enchantement peut cibler le cimetière ADVERSE pour voler leurs meilleures bombes tribales (Dragons, Anges, Seigneurs). Attention à ne pas laisser votre Aventure se faire contrer en début de partie, car elle irait alors au cimetière au lieu de l'exil.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "tutor",
+            "description": "Place directement une créature colossale dans votre cimetière la veille de votre entretien pour une réanimation immédiate."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "payoff",
+            "description": "La meilleure cible possible à ramener gratuitement à l'entretien pour sceller la partie."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "engine",
+            "description": "Stabilise le milieu de partie jusqu'au tour 7 tout en remplissant les deux cimetières de cibles juteuses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Anti-bête rapide qui soigne contre aggro puis moteur de réanimation inarrêtable en late-game."
+          },
+          {
+            "colors": [
+              "B",
+              "G",
+              "W"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "B-",
             "winrateOrScore": "Score 22.0",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Gère le début de partie avant de recycler vos propres bombes légendaires et celles de l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement à 7 manas à vitesse d'éphémère pour 1 ou 2 manas avant votre entretien, sans pouvoir être contré."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile les meilleures cibles des cimetières en réponse au déclencheur d'entretien pour priver l'enchantement de valeur."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "removal",
+            "description": "Réponse instantanée à 2 manas qui détruit l'enchantement avant qu'il ne déclenche son premier entretien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires & Gruul Midrange : la partie Aventure gère une menace tôt et l'enchantement domine totalement la guerre d'attrition.",
+            "Golgari Elfes & Rakdos Gobelins : le -3/-3 + 2 PV au tour 2 freine nettement leur départ avant de stabiliser."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : peut contrer l'Aventure (qui perd alors son côté enchantement) ou l'enchantement à 7 manas.",
+            "5-Color Ramp ultra-rapide : atteindre 7 manas peut être trop lent si l'adversaire déploie ses bombes dès les tours 4-5."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -110,6 +168,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "removal-toughness",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Virtue of Persistence · WOE 115 · EN.",
+      "tier": "C",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -15,7 +15,7 @@ export function cardNameToSlug(name) {
     .replace(/^-+|-+$/g, "");
 }
 
-export async function fetchScryfallByOracleId(oracleIds) {
+export async function fetchScryfallByOracleId(oracleIds, printingIds = new Map()) {
   const byOracleId = new Map();
   for (let index = 0; index < oracleIds.length; index += 75) {
     const response = await fetch("https://api.scryfall.com/cards/collection", {
@@ -26,7 +26,10 @@ export async function fetchScryfallByOracleId(oracleIds) {
         "User-Agent": "DraftMaster/0.1 (+https://github.com/tristanlenours/DraftMaster)",
       },
       body: JSON.stringify({
-        identifiers: oracleIds.slice(index, index + 75).map((oracle_id) => ({ oracle_id })),
+        identifiers: oracleIds.slice(index, index + 75).map((oracle_id) => {
+          const id = printingIds.get(oracle_id);
+          return id ? { id } : { oracle_id };
+        }),
       }),
     });
     if (!response.ok) throw new Error(`Scryfall collection HTTP ${response.status}`);

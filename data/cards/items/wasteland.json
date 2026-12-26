@@ -36,7 +36,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Wasteland est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -62,20 +63,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 25.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Wasteland est l'une des armes stratégiques les plus redoutables de ce cube rempli de terrains utilitaires surpuissants : Gaea's Cradle, Karakas, Cavern of Souls, Field of the Dead, Ancient Tomb et tous les Triomes/bilands. Il s'intègre aussi bien dans les decks aggro (Gobelins, Humains) pour asphyxier l'adversaire avant le Tour Pivot T4 que dans les decks midrange pour neutraliser une win-condition adverse. Sa limite est de ne produire que du mana incolore, ce qui peut gêner les courbes très exigeantes en symboles colorés.",
       "pedagogy": {
-        "howToPlay": "Jouez Wasteland sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne sacrifiez pas Wasteland machinalement sur le premier biland venu si votre adversaire joue un deck avec Gaea's Cradle, Karakas, Field of the Dead ou Cavern of Souls : gardez-le pour la menace critique. En revanche, contre un deck 5-Couleurs ayant gardé une main à 2 terrains, casser son unique source verte ou son Triome au tour 2 peut plier la partie instantanément. N'oubliez pas de compter Wasteland comme un sort d'interaction plutôt que comme une source colorée lors de la construction de votre base de mana.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "combo",
+            "description": "Permet de rejouer Wasteland depuis le cimetière chaque tour pour verrouiller totalement la base de mana non-base adverse."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "synergy",
+            "description": "La taxe de {1} combinée à la destruction de terrain rend les sorts de gestion adverses pratiquement injouables."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "tempo",
+            "description": "Met la pression dès le tour 1 pendant que Wasteland prive l'adversaire du mana nécessaire pour se stabiliser."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Combine pression précoce et déni de mana pour empêcher l'adversaire d'atteindre ses sweepers T4."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A-",
             "winrateOrScore": "Score 25.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Punit les bases gourmandes et détruit Karakas ou Gaea's Cradle sans ralentir la courbe rouge."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Chromatic Lantern",
+            "synergyType": "counter",
+            "description": "Rend tous les terrains de base de l'adversaire pentacolores et immunise son mana contre le color-screw de Wasteland."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "counter",
+            "description": "Les créatures à mana d'Elfes produisent des tonnes de mana sans dépendre des terrains non-bases."
+          },
+          {
+            "cardName": "Relic of Legends",
+            "synergyType": "counter",
+            "description": "Offre une accélération et une fixation multicolore sur artefact qui contourne la destruction de terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain et Temur Dragons, très dépendants de leurs Triomes, bilands et Field of the Dead."
+          ],
+          "unfavorable": [
+            "Decks bicolores ou monocolores riches en terrains de base et dorks (Golgari Elfes sans Cradle, Mono-W Humains) où Wasteland manque de cibles rentables."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -142,6 +196,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "utility-land"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre. Wasteland · EXP 45 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Terres dévastées",

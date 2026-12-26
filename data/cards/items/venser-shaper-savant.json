@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Venser, Shaper Savant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B- (Score : 21.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Venser, Shaper Savant est une pièce de tempo chirurgicale qui s'intègre naturellement dans Titou's Tribal Cube grâce à sa double typologie Humain et Sorcier. Au tour pivot (T4), son Flash et sa capacité d'arrivée en jeu permettent de renvoyer un permanent menaçant (y compris un terrain clé comme Gaea's Cradle ou un artefact tribal) ou un sort directement sur la pile, ce qui contourne les protections contre les contre-sorts comme Cavern of Souls ou Allosaurus Shepherd. Sa limite reste son gabarit fragile (2/2 pour 4 manas) qui le rend moins percutant face aux sorties très larges et rapides.",
       "pedagogy": {
-        "howToPlay": "Jouez Venser, Shaper Savant sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Gardez 4 manas ouverts au tour 4 pour jouer Venser en réponse à une bombe adverse (Dragon, Vein Ripper, Muxus) sur la pile : le renvoyer avant qu'il ne touche le champ de bataille évite ses effets d'arrivée en jeu et contourne la parade de Vein Ripper. En fin de tour adverse, vous pouvez aussi rebondir un terrain bloquant ou un bloqueur pour ouvrir la voie à vos attaquants. Évitez de le sacrifier bêtement au combat si vous avez de quoi le clignoter ou le remonter en main pour réutiliser son effet.",
+        "keySynergies": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "combo",
+            "description": "Venser étant légendaire, Karakas permet de le remonter en main gratuitement et de verrouiller la partie en renvoyant un sort ou un permanent adverse à chaque tour."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "synergy",
+            "description": "Clignoter Venser en réponse à un anti-bête ou en phase de combat déclenche deux renvois supplémentaires (avec le Rebond) pour un seul mana blanc."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "tribal",
+            "description": "Posé en Flash, Venser garantit le contrôle d'un Sorcier pour choisir deux modes sur Flame of Anor et générer un énorme avantage de cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Sorcier Flash idéal au tour pivot : active les deux modes de Flame of Anor, protège le tempo et contourne Cavern of Souls."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
             "winrateOrScore": "Score 21.8",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Splash bleu solide en version Azorius/Bant Humains pour le tempo, la synergie Humain et les boucles avec Karakas ou Ephemerate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Empêche de lancer Venser en Flash, le privant totalement de sa capacité à renvoyer un sort sur la pile ou à surprendre l'adversaire."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Contre Venser pour 2 manas et convertit son coût de 4 en un énorme saut de mana au tour suivant, punissant sévèrement un jeu de tempo."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Inflige 2 dégâts suffisants pour éliminer Venser (2/2) tout en tuant un autre petit Sorcier ou Humain à 1 d'endurance, générant un 2-pour-1 facile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : renvoyer un Dragon coûteux sur la pile (même lancé via Cavern of Souls) ruine le tempo adverse et évite les déclencheurs d'arrivée.",
+            "Izzet Sorciers / Contrôle Bleu : le Flash permet d'agir en fin de tour ou de renvoyer un sort décisif sur la pile pour forcer le passage."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : investir 4 manas pour un corps 2/2 et renvoyer un gobelin peu coûteux est souvent trop lent contre une sortie explosive.",
+            "Golgari Elfes Ramp & Swarm : renvoyer une créature isolée ne freine pas une armée d'elfes bon marché et un 2/2 peine à stabiliser le combat."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -151,6 +207,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "counterspell-with-set-mechanic",
+        "staple-with-set-s-mechanic"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Venser, Shaper Savant · MM3 55 · EN.",
+      "tier": "C",
       "metaBonus": 4,
       "metaRole": "support"
     }

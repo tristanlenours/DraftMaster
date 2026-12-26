@@ -67,20 +67,74 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Sort de renvoi cantrip modulable qui brille dans ce Pauper Cube grâce à l'abondance de jetons (Sprout Swarm, Triplicate Spirits, Indice) et de permanents bon marché à 1–2 mana (auras, équipements, créatures aggro). Pour {U} (X=0), il détruit définitivement un jeton en piochant une carte ; pour 2–3 mana, il casse un enchantement ou dégage un bloqueur sans perte de ressources. Sa limite apparaît contre les créatures chères ou à Fouille (Gurmag Angler, Mulldrifter, Ulamog's Crusher) dont la valeur de mana élevée rend X prohibitif.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Gardez Repeal pour répondre à une aura (Armadillo Cloak, Ancestral Mask) ou un sort de combat adverse afin de générer un véritable 2-pour-1 plus la pioche. Vous pouvez aussi le lancer pour {U} sur un jeton adverse (Saprobionte, Esprit, Soldat) ou pour X=1/2 sur votre propre Thraben Inspector ou Prophetic Prism en fin de tour pour rejouer son effet d'arrivée.",
+        "keySynergies": [
+          {
+            "cardName": "Prophetic Prism",
+            "synergyType": "rejeu-etb",
+            "description": "En fin de tour, renvoyer votre propre Prisme pour X=2 vous fait piocher avec Repeal puis piocher à nouveau en le rejouant."
+          },
+          {
+            "cardName": "Izzet Chronarch",
+            "synergyType": "recursion-sorts",
+            "description": "Permet de récupérer Repeal du cimetière pour prolonger la boucle de tempo et de pioche en milieu de partie."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "tempo-sorts",
+            "description": "Éphémère peu coûteux qui dégage le chemin ou casse un boost adverse tout en remplaçant sa carte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Éphémère cantrip très flexible qui punit les jetons et les auras tout en alimentant vos synergies de sorts."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
             "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Gagne du tempo sans perdre de carte et peut même recycler vos propres permanents à 1–2 mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "cmc-eleve",
+            "description": "Sa valeur de mana reste de 7 malgré la Fouille, rendant le coût de Repeal ({7}{U}) quasiment injouable."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "hexproof",
+            "description": "La Défense talismanique empêche de cibler le porteur d'auras, vous obligeant à ne renvoyer qu'une aura à la fois."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "cmc-eleve-etb",
+            "description": "Même lancé pour Évocation, sa valeur de mana est de 5 — beaucoup trop chère pour Repeal — et le remonter lui offrirait deux cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie & Selesnya Auras : punit les jetons (Triplicate Spirits, Doomed Traveler), les créatures à 1–2 mana et les auras sans perdre de carte.",
+            "Red Deck Wins : renvoie un attaquant équipé ou boosté tout en creusant vers vos réponses."
+          ],
+          "unfavorable": [
+            "Green Ramp & Dimir Delve : les menaces à haute valeur de mana (Ulamog's Crusher, Gurmag Angler, Hooting Mandrills) échappent à Repeal."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

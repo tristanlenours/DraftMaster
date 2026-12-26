@@ -100,20 +100,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Un bloqueur artefact incolore 2/3 pour 3 manas qui fait gagner 2 PV à l'arrivée et pioche une carte dès qu'il quitte le champ de bataille (mort, exil ou bounce). Son score bas reflète son rythme lent par rapport aux menaces explosives du tour 3, mais il excelle dans les decks d'attrition (Orzhov Récursion, Rakdos Sacrifice, Azorius Bounce) qui exploitent son déclencheur de départ à répétition. C'est un excellent stabilisateur contre aggro qui ne vous coûte jamais de carte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Bloquez agressivement avec Circuit Mender contre les decks rapides : son départ du jeu vous assure une carte même face à un exil (Glass Casket, Ossification) ou un bounce (Fading Hope). En Azorius, remontez-le avec Sunpearl Kirin ou Nurturing Pixie pour piocher immédiatement sur son départ ET regagner 2 PV en le rejouant. En Rakdos, sacrifiez-le sur Deadly Dispute pour piocher trois cartes d'un coup !",
+        "keySynergies": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "combo",
+            "description": "Remonter Circuit Mender en flash déclenche immédiatement sa pioche (quitte le champ de bataille) et permet de le rejouer pour 2 PV supplémentaires."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "moteur",
+            "description": "Sacrifier Circuit Mender rapporte 3 cartes au total et un Trésor, ce qui recharge entièrement la main."
+          },
+          {
+            "cardName": "Hero of the Dunes",
+            "synergyType": "moteur",
+            "description": "Ramène Circuit Mender du cimetière (coût 3) en 3/4 pour regagner 2 PV et garantir une nouvelle pioche à son prochain départ."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "F",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Se sacrifie ou s'échange pour piocher, puis revient avec Hero of the Dunes pour recommencer la boucle de PV et de cartes."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Cible de sacrifice royale pour Oni-Cult Anvil, Deadly Dispute ou Improvised Club car il pioche en partant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "L'empêche d'entrer en jeu : vous ne gagnez ni les 2 PV ni la pioche de départ."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "hate",
+            "description": "L'exile directement depuis la main sans déclencher ni l'arrivée ni le départ du champ de bataille."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "contre",
+            "description": "Un contre au tour 3 prive totalement le deck de sa stabilisation et de son card advantage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant : gagne 2 PV, bloque les petits attaquants 2/1 ou 2/2 et se remplace en mourant.",
+            "Rakdos Artifacts & Sacrifice : absorbe la pression tout en offrant un échange positif en cartes."
+          ],
+          "unfavorable": [
+            "Simic Eldrazi Spawn & Ramp : une 2/3 pour 3 manas n'exerce aucune pression et laisse l'adversaire ramper librement.",
+            "Dimir Draw-Two & Control : trop lent pour menacer un deck contrôle qui peut simplement le contrer ou l'ignorer."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

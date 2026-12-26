@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Plateau est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 46.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Plateau est le sommet de la fixation Boros dans ce cube : il arrive toujours dégagé sans aucun coût en points de vie et possède les types Montagne et Plaine pour les fetchlands. Il brille aussi bien dans les sorties agressives Humains/Gobelins splashées que dans les bases Mardu (Kaalia, Vampires) et 5-Couleurs Légendes, où la vitesse de déploiement jusqu'au tour pivot T4 est déterminante.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Plateau dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Posez Plateau tôt pour débloquer vos doubles coûts blancs et rouges sans compromettre votre total de PV. Contre un adversaire susceptible de jouer Wasteland, privilégiez d'abord vos terrains de base si vous n'avez pas besoin des deux couleurs immédiatement, afin de ne pas exposer votre meilleur biland inutilement.",
+        "keySynergies": [
+          {
+            "cardName": "Arid Mesa",
+            "synergyType": "Fetchland",
+            "description": "Trouve Plateau dégagé à la demande pour garantir une courbe parfaite en Boros ou Mardu."
+          },
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "Fixation",
+            "description": "Fournit deux des trois couleurs nécessaires pour poser Kaalia au tour 4 sans perte de tempo ni de PV."
+          },
+          {
+            "cardName": "General Ferrous Rokiric",
+            "synergyType": "Fixation",
+            "description": "Sécurise le coût {1}{R}{W} dès le tour 3 et facilite l'enchaînement de sorts multicolores Boros."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "A+",
             "winrateOrScore": "Score 46.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Autorise un splash rouge quasi gratuit pour du burn ou des créatures Boros sans jamais ralentir la courbe."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Cible idéale des fetchlands blancs et rouges pour fixer deux couleurs sans perdre de PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Cible prioritairement les terrains doubles non-base comme Plateau pour casser votre manabase."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit Plateau sans condition dès les premiers tours et coupe l'accès à deux couleurs d'un coup."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut éliminer Plateau pour 2 manas en éphémère, même si vous récupérez un terrain avec type de base en échange."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les matchups rapides (Rakdos Gobelins, Humains Aggro) où l'absence de perte de PV donne un net avantage sur un shockland."
+          ],
+          "unfavorable": [
+            "Decks contenant Wasteland et Strip Mine (notamment avec Crucible of Worlds) qui ciblent les bilands non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +203,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cycle-abu-dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Plateau · OLGC 2018A · EN.",
+      "tier": "A+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

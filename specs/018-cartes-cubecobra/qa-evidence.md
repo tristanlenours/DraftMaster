@@ -51,3 +51,41 @@ Le test Playwright du scan DMU a ensuite réussi séparément avec l’image du 
 ## À confirmer
 
 Réimport dans l’éditeur CubeCobra externe, reproduction sur papier à 100 %, stockage de production et revue humaine. Aucune donnée partagée de production n’a été modifiée.
+
+## Papayou Cube · 26 décembre 2026
+
+Le [mainboard 1itq2](https://cubecobra.com/cube/list/1itq2?view=mainboard) de Papayou correspond à la révision 153 du 12 décembre 2026. Le [JSON CubeCobra](https://cubecobra.com/cube/api/cubeJSON/1itq2) et le [CSV CubeCobra](https://cubecobra.com/cube/download/csv/1itq2) donnent chacun 817 lignes principales, avec 817 couples édition et numéro distincts. Winternight Stories (TDM 336) figure une fois dans ces deux listes malgré un champ `quantity` à 2. Les 251 lignes de maybeboard sont exclues.
+
+- L’archive locale retient le mainboard et les informations du cube. Elle exclut les données de compte, les prix et les tags d’illustration. Les 249 finitions omises du JSON ont été complétées d’après le CSV. Le total est de 584 non-foil, 230 foil et 3 etched.
+- Vérification par identifiant de tirage dans Scryfall, en lots de 75. Les 817 tirages correspondent aux identités Oracle, éditions, numéros et langues du JSON, avec 221 codes d’édition, 30 cartes recto verso et 18 noms alternatifs. Time Warp (STA 85) est en japonais. La révision initiale `2026-12-12.1` conserve les 77 écarts de finition et les 19 tirages numériques.
+- Le catalogue associe 669 cartes existantes et 148 nouvelles fiches. Le profil de coaching compile 19 archétypes. Le tour pivot estimé à T3 est une hypothèse de jeu fondée sur le Power Nine, la réanimation et les accélérateurs. La liste contient 291 sorts de valeur de mana inférieure ou égale à deux. Les 246 sorts portant un tag de gestion, de contre, de défausse adverse ou de renvoi expliquent les 30,1 % d’interaction estimés.
+- `npm run cube:validate -- --file data/cubes/papayou_cube/2026-12-12.1.json` valide les 817 instances. La simulation à huit avec la graine 42 retrouve les 360 identifiants de tirage des boosters et le draft solo conserve les 45 tirages choisis dans le pool.
+- Chromium vérifie la sélection au clavier et à 360 px, les 817 lignes, la recherche par nom Oracle et le lien proxy de Mina Harker (VOW 331). Les images sont simulées dans ce test. Les contrôles hors ligne comparent les éditions du snapshot, de l’atelier, du CSV réexporté et des cartes préparées pour l’impression.
+
+### Empreintes SHA-256 de la collecte
+
+| Document | Empreinte |
+| --- | --- |
+| Réponse JSON originale | `7eaef34cb64e6c6d626fe30f0406c1a23de50e375217840f06f7f5797f9d0019` |
+| Export CSV original | `ccd4d025ca3a9ecc9d238456056e46e47c7e9ee2bc4d1fb3d1bb687e75a0fc2a` |
+| Archive du mainboard initial (révision 2026-12-12.1) | `3c19bd262637d670223a7058570d3ce80e61e992fb43ce882ddf4576cec0e326` |
+
+### Résultats des contrôles
+
+- Formatage, ESLint, TypeScript, contrôle des faits, profils de synergie, intégrité du coach, rapports de référence et `git diff --check` validés. Les 295 tests ciblés sur le catalogue, les cubes, le coaching, l’atelier et le Deck Lab passent.
+- La commande globale `npm run check` n’a pas abouti en une passe. Le terminal utilisait Node 24 et plusieurs tests ont dépassé leurs délais sous charge. Les 21 fichiers Vitest concernés et le test Papayou ont été rejoués sous Node 26.13.1 avec deux workers et un délai par défaut de 25 secondes. Les 102 tests passent. Le seuil global de couverture V8 reste à confirmer.
+- Chromium a validé 75 scénarios sur plusieurs exécutions, avec deux scénarios ignorés. Après suppression du rendu initial des vues masquées, les quatre tests des fichiers `cards-workshop.spec.ts` et `cube-card-navigation.spec.ts` repassent ensemble avec un seul worker.
+
+### Révision papier locale `2026-12-12.2`
+
+- Les [19 substitutions validées](papayou-finitions.md) ont les mêmes identifiants Oracle et d’illustration Scryfall que les PRM. Les 9 foils et 10 non-foils sont disponibles en papier dans la langue et la finition sélectionnées. Abrade PHOU 83 résout un écart. Les 76 autres écarts restent à vérifier.
+- Les 817 références actives sont disponibles en papier. Les 798 autres exemplaires sont identiques à la révision initiale, hormis le préfixe de révision de leur identifiant. Le snapshot initial reste disponible pour la relecture.
+- SHA-256 du mainboard local `dfdb2f02ff33eb53e58ed9a6c738dc40d1e05dcbbf3e2254ed49d3fb5df5d978`. Empreinte canonique du snapshot `8c84b81e928543d380563bc08ece3e9209e34e92e273afc1f68f3294ca13a3cf`.
+- Sous Node 26.13.1, la validation du snapshot, les profils de synergie, le contrôle du coach, ESLint sur le test Papayou et TypeScript passent. Les 260 tests ciblés passent dans 34 fichiers, dont la comparaison des deux révisions, les contrôles de l’atelier, des proxies et du draft solo.
+
+### Finitions papier · révision locale `2026-12-12.3`
+
+- Le contrôle des finitions a d’abord échoué sur la révision précédente. Après correction, 75 changements de finition et un changement de tirage correspondent aux 76 lignes approuvées. Les 741 autres exemplaires restent identiques hors préfixe de révision.
+- Les 817 tirages de l’atelier correspondent au snapshot validé et proposent la finition retenue dans Scryfall. Les 847 identifiants d’illustration restent identiques, y compris les deux faces de Nicol Bolas SLD 1158 foil. Les 13 tirages grand format hors sélection restent inchangés. Le CSV réexporté contient 518 non-foils, 294 foils et 5 etched.
+- SHA-256 du mainboard local `53b221c2e0123d9c4ab8e7962e134bdd4e900a3fb8a37cc62bec679b9c9c6222`. Empreinte canonique du snapshot `fc1e7f0d6a5844c8230ed4bd30c14e12f81c8039f79575eadcfd0194a8b9fcf2`.
+- Les 273 tests ciblés passent dans 38 fichiers sous Node 26.13.1. Les profils de synergie, le contrôle du coach, ESLint sur le test Papayou et TypeScript sur le code source et ce test passent. Le contrôle TypeScript global signale TS2353 dans `tests/browser/daily-pick.spec.ts` à la ligne 26 sur `dailyPickNow`.

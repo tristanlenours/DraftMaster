@@ -14,3 +14,13 @@
 Un filtre de rareté s’applique à l’édition retenue. Distinguer les raretés commune, peu commune, rare, mythique et spéciale des valeurs inconnues. Associer les choix d’un même groupe par « ou » et les groupes entre eux par « et ».
 
 Les cinq cubes de l’atelier possèdent chacun une liste principale et une maybeboard. La liste principale accepte plusieurs exemplaires. La maybeboard reste unique par identité Oracle et exclut les cartes déjà présentes dans le cube. L’échange avec CubeCobra passe par fichier et concerne la liste principale. Les autres plateaux sont signalés et ignorés. Les visuels personnalisés externes ne peuvent être remplacés silencieusement. La langue d’interface ne change pas le tirage choisi. Les anciennes révisions restent consultables sur disque.
+
+## Papayou Cube
+
+Application du [contrat des exemplaires #124](https://github.com/tristanlenours/DraftMaster/issues/124) au [mainboard 1itq2](https://cubecobra.com/cube/list/1itq2?view=mainboard). Les 817 lignes du CSV définissent les exemplaires. Aucun ajout depuis la maybeboard ni multiplication du champ quantity. Conserver édition, numéro, langue, finition déclarée et illustration de chaque ligne, même sous un nom alternatif. Rendre la liste accessible dans Cartes, le comparatif, les drafts et les proxies, sans modifier les snapshots existants.
+
+Le contrôle compare les identifiants Scryfall au JSON et les finitions au CSV, puis vérifie hors ligne le snapshot, le catalogue Oracle, le profil du coach et le trajet de l’exemplaire jusqu’au booster. Contrôler le sélecteur au clavier et à 360 px.
+
+Après validation des [19 correspondances papier](papayou-finitions.md), la révision locale suivante remplace uniquement les 19 tirages PRM. Conserver pour chacun l’identité Oracle, l’illustration Scryfall, la langue et la finition choisie par Papayou. Les 798 autres tirages et l’ordre du mainboard restent identiques. Garder le snapshot original pour la relecture.
+
+La révision `2026-12-12.3` corrige les 76 écarts restants. Modifier uniquement la finition pour 75 cartes, dont Thoughtseize SLD 1117 en Etched. Pour Nicol Bolas, the Ravager, remplacer SLD 1211 par SLD 1158 foil avec les mêmes illustrations sur les deux faces. Conserver l’ordre, la langue et les identités Oracle des 817 cartes.

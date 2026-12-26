@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
@@ -101,23 +102,93 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Excellent accélérateur défensif de tour 2 qui présente deux atouts majeurs dans ce cube : son endurance de 5 stoppe net presque toutes les créatures agressives (hors portée de Lightning Bolt) et sa capacité de mana ne nécessite pas de s'engager, donc fonctionne immédiatement le tour où elle arrive en jeu. En plus, elle peut produire {G} une fois par tour, y compris pendant le tour adverse pour des éphémères ou des activations de Survival of the Fittest. C'est un socle très fiable pour franchir le tour pivot T3-T4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Profitez du fait qu'elle n'a pas le mal d'invocation pour produire {G} dès le tour 2 (par exemple pour jouer un elfe à 1 mana ou activer Survival dans la foulée). N'oubliez pas que vous pouvez ajouter un marqueur -0/-1 une fois pendant votre tour ET une fois pendant le tour adverse ; attention toutefois à ne pas la descendre à 0 d'endurance par mégarde ou à la laisser mourir sur un Lightning Bolt après deux activations (0/3). Elle peut aussi payer {G} pour Natural Order avant d'être sacrifiée comme coût du même sort !",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Rampe & Sacrifice",
+            "description": "Wall of Roots peut produire {G} pour aider à payer Natural Order puis être sacrifiée au coût du sort dans la même séquence."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Mana en éphémère",
+            "description": "Produit {G} durant le tour adverse pour activer Survival en éphémère tout en protégeant vos points de vie."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Réinitialisation de marqueurs",
+            "description": "Clignoter Wall of Roots retire tous ses marqueurs -0/-1, la restaurant en 0/5 neuve prête à produire à nouveau du mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Accélère immédiatement, protège contre aggro et sert de sacrifice vert idéal pour Natural Order."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fournit du mana vert pendant le tour adverse pour activer Survival of the Fittest tout en bloquant au sol."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Removal économique",
+            "description": "Détruit Wall of Roots pour deux manas sans se soucier de son endurance de 5 ni d'un contre-sort."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "Exil & Tempo",
+            "description": "Exile proprement le mur tout en générant de la pression, ne vous laissant qu'un jeton 2/2 si elle meurt."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper global",
+            "description": "Nettoie Wall of Roots avec le reste de vos accélérateurs malgré son endurance élevée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Stompy (bloque efficacement les attaquants terrestres dès le tour 2 et résiste à Lightning Bolt)",
+            "Decks midrange (garantit une transition fluide vers les tours 4-5 tout en protégeant vos planeswalkers)"
+          ],
+          "unfavorable": [
+            "Azorius Control & Izzet Tempo (peu utile face aux menaces volantes et balayé par les sweepers)",
+            "Reanimator / Sneak Attack (un mur 0/5 sans vol ne bloque ni Griselbrand ni Emrakul)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Sylvan Library · DMR 441 · EN.",
+      "tier": "C",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

@@ -69,20 +69,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Grim Harvest est une arme de guerre d'attrition qui, une fois le tour pivot T4-T5 franchi, transforme la moindre mort de créature en avantage de cartes infini. Sa capacité Récupération ({2}{B}) te permet de remonter sans cesse tes meilleures créatures à effet d'arrivée (Mulldrifter, Chittering Rats, Crypt Rats, Gray Merchant of Asphodel), écrasant littéralement les decks contrôle et midrange.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Attention absolue à la règle de Récupération : dès qu'une de tes créatures meurt depuis le champ de bataille pendant que Grim Harvest est au cimetière, tu DOIS payer {2}{B} ou Grim Harvest est définitivement exilé ! Ne le lance donc tôt que si tu peux garder {2}{B} ouvert à tes tours suivants, et associe-le à des créatures auto-sacrifiables (Fume Spitter, Mulldrifter évoqué) pour contrôler exactement le moment du déclencheur.",
+        "keySynergies": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "combo",
+            "description": "Évoquer Mulldrifter le fait mourir immédiatement, déclenchant la Récupération de Grim Harvest pour piocher deux cartes en boucle chaque tour."
+          },
+          {
+            "cardName": "Crypt Rats",
+            "synergyType": "combo",
+            "description": "Nettoie la table et se tue en même temps, permettant de récupérer Grim Harvest puis de remonter Crypt Rats à l'infini."
+          },
+          {
+            "cardName": "Fume Spitter",
+            "synergyType": "moteur",
+            "description": "Offre un sacrifice contrôlé à la demande pour déclencher Récupération exactement quand tu as {2}{B} disponible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "GOLGARI GRAVEYARD",
-            "grade": "C",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur de fin de partie quasiment imbattable en attrition, soutenu par le ramp vert et les sacrifices volontaires."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Très puissant avec Crypt Rats et Chittering Rats pour achever les parties qui s'allongent."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "hate",
+            "description": "Exile tes créatures au lieu de les envoyer au cimetière, empêchant à la fois les cibles et le déclenchement de Récupération."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "tempo",
+            "description": "Lancé sur l'une de tes créatures quand tu es engagé à sec en mana, il force le déclencheur de Récupération et exile définitivement Grim Harvest."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Neutralise Grim Harvest au moment où tu tentes de lancer la boucle, ou contre la créature clé remontée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition : remporte presque automatiquement la guerre de ressources sur les parties longues.",
+            "Azorius Fliers & ETB Value : rivalise et finit par dépasser les moteurs de blink grâce à sa récursion infinie."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : beaucoup trop gourmand en mana pour avoir un impact avant que le burn ne conclue la partie.",
+            "Dimir Evasion & Ninjutsu Tempo : la pression rapide et les contres empêchent de garder {2}{B} ouvert en permanence."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

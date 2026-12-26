@@ -36,7 +36,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 31.5).",
@@ -67,21 +68,91 @@
         "hate-color"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ultimate Price est un removal en éphémère à {1}{B} propre et fiable dans cedric_cube, où une grande majorité des menaces décisives restent monocolores (Sheoldred, Archon of Cruelty, Griselbrand, Questing Beast, Consecrated Sphinx, Primeval Titan, Monastery Mentor). Il permet de répondre instantanément aux sorties explosives autour du tour pivot T3.5 sans perte de vie ni condition de cimetière. Son angle mort est toutefois bien réel dans un cube 720 cartes rempli de créatures multicolores (Uro, Baleful Strix, Bloodbraid Elf, Hydroid Krasis) et incolores/artefacts (Wurmcoil Engine, Blightsteel Colossus, Ulamog, Myr Battlesphere).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Conservez Ultimate Price pour les menaces monocolores clés et gardez vos removals inconditionnels (Swords to Plowshares, Sheoldred's Edict, Vindicate, Assassin's Trophy) pour les créatures multicolores ou artefacts que Ultimate Price ne peut pas cibler. En éphémère, attendez toujours l'étape de combat, un équipement ou un sort de boost (Rancor, Embercleave, Ephemerate) pour obtenir un 2-pour-1. Contre Tinker ou Simic/Golgari très multicolores, n'hésitez pas à le remplacer au sideboard par une réponse plus large.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "value",
+            "description": "Transforme Ultimate Price en double removal en éphémère pour verrouiller le milieu de partie."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "value",
+            "description": "Offre une cible de flashback économique et toujours utile en défense contre les gros monstres monocolores."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "protection",
+            "description": "Protège vos planeswalkers au tour pivot contre les créatures à célérité monocolores (Questing Beast, Glorybringer)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
             "winrateOrScore": "Score 31.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Removal économique en éphémère qui gère la majorité des menaces monocolores du cube sans contrainte de PV."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
+            "winrateOrScore": "Score 31.5",
+            "comment": "Complète idéalement Swords to Plowshares et Vindicate pour maintenir une courbe d'interaction basse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "counterplay",
+            "description": "Créature-artefact incolore totalement inciblable par Ultimate Price."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "counterplay",
+            "description": "Créature multicolore (vert-bleu) que Ultimate Price ne peut jamais cibler."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "counterplay",
+            "description": "Sa protection contre le joueur nommé l'immunise totalement contre Ultimate Price."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator (Archon of Cruelty, Griselbrand), Boros Aggro et Green Ramp (dorks, Primeval Titan, Questing Beast).",
+            "Matchups centrés sur des menaces monocolores rapides ou des équipements posés sur des porteurs monocolores."
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp (Wurmcoil Engine, Blightsteel Colossus, Myr Battlesphere, Sundering Titan) où il est souvent une carte morte.",
+            "Decks très multicolores (Golgari, Simic, Gruul avec Bloodbraid Elf, Uro, Hydroid Krasis, Baleful Strix)."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "hate-monocolor",
+        "hate-color"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Ultimate Price · F15 10 · EN.",
+      "tier": "A-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

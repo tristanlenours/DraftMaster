@@ -63,20 +63,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Burn Down the House est une carte modale de haut de courbe (5 manas) qui répond à deux situations opposées du cube : balayer un board tribal et des planeswalkers avec 5 dégâts globaux, ou créer trois Diables 1/1 célérité pour mettre la pression sur un deck contrôle. Dans un environnement dominé par les synergies de créatures et les planeswalkers clés (Sorin, Sarkhan, Tovolar/Arlinn), sa flexibilité évite qu'une wrath ne soit jamais morte en main. Son coût de 5 manas en rituel reste toutefois un peu lent face aux départs explosifs d'aggro pur.",
       "pedagogy": {
-        "howToPlay": "Jouez Burn Down the House sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "En mode wrath (5 dégâts), attendez que l'adversaire s'étende sur le plateau ou pose son planeswalker clé pour maximiser le card advantage, mais n'attendez pas que les seigneurs poussent l'endurance des créatures adverses à 6+. En mode Diables, lancez-le après un balayage adverse ou face à un planeswalker isolé : chaque Diable inflige 1 dégât en mourant, permettant d'achever des créatures à 2 d'endurance ou de finir l'adversaire. Méfiez-vous des sorts donnant l'indestructible avant de lancer le mode 5 dégâts.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Permet de sacrifier les trois jetons Diable pour infliger 6 dégâts ciblés immédiatement (1 par Bombardment + 1 par décès de Diable)."
+          },
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "Dégâts directs",
+            "description": "Chaque Diable entrant en jeu déclenche 1 dégât, puis menace 1 dégât supplémentaire à sa mort."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Aristocrates",
+            "description": "Convertit la mort des trois jetons Diable en drain de points de vie supplémentaire tout en punissant les bloqueurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Excellente soupape de sécurité à 5 manas contre les armées tribales ou planeswalkers, jamais morte contre contrôle."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Utilisable en haut de courbe pour créer 3 Diables agressifs ou renverser une course mal engagée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection de masse",
+            "description": "Sacrifié en réponse, il rend toutes les créatures adverses indestructibles et annule totalement le mode 5 dégâts."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Punit sévèrement un rituel à 5 manas en l'annulant pour seulement 2 manas."
+          },
+          {
+            "cardName": "Avacyn, Angel of Hope",
+            "synergyType": "Indestructible",
+            "description": "Rends toute l'équipe adverse indestructible et survit sans peine à 5 dégâts grâce à ses 8 d'endurance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm (les 5 dégâts rasent toute l'armée y compris Elvish Archdruid et les planeswalkers)",
+            "Mono-W / Selesnya Humains Aggro (nettoie un plateau large avant qu'il ne devienne létal, hors Selfless Spirit)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (les contre-sorts rendent un rituel à 5 manas risqué à résoudre)",
+            "Orzhov/Mono-W Anges & Clercs (les gros Anges à 5+ d'endurance ou Avacyn encaissent malicieusement le mode dégâts)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

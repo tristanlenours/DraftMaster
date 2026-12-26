@@ -51,7 +51,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
@@ -73,61 +74,238 @@
       "cubeKey": "nico_candyshop",
       "fit": "staple",
       "tier": "A",
-      "archetypes": [],
+      "archetypes": [
+        "nico:wheels_lock"
+      ],
       "synergyTags": [
         "ramp",
         "repeatable-treasures",
         "repeatable-artifact-tokens"
       ],
-      "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "scoreModifier": 8,
+      "analysis": "Kryptonite absolue des decks pioche bleus et moitié létale du verrou Roues : lancé en Flash sur Ancestral Recall, Brainstorm ou surtout votre propre Timetwister / Wheel of Fortune, il prive l'adversaire de toute sa main et vous offre jusqu'à 7 Trésors pour gagner dans la foulée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
+        "howToPlay": "Ne jouez presque jamais Hullbreacher à vitesse rituel : gardez {2}{U} ouvert pour le flasher en réponse à un Brainstorm, Ancestral Recall, Time Spiral ou Timetwister adverse, ou en fin de tour avant de lancer votre propre roue (Timetwister, Wheel of Fortune, Echo of Eons). Contre une roue, l'adversaire défausse sa main et ne pioche RIEN pendant que vous obtenez 7 nouvelles cartes et 7 Trésors !",
+        "keySynergies": [
+          {
+            "cardName": "Timetwister",
+            "synergyType": "Combo Verrou + 7 Trésors",
+            "description": "Vide totalement la main adverse tout en vous donnant 7 cartes neuves et 7 jetons Trésor utilisables immédiatement."
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "Combo Verrou + 7 Trésors",
+            "description": "Même verrou dévastateur en Izzet/Grixis : l'adversaire n'a plus aucune carte et vous accélérez de 7 manas."
+          },
+          {
+            "cardName": "Echo of Eons",
+            "synergyType": "Combo Verrou",
+            "description": "Répète le lock roue + Trésors même depuis le cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal Instantané",
+            "description": "Avec 2 d'endurance, un simple Lightning Bolt en réponse à la roue sauve la main adverse."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil à 1 Mana",
+            "description": "Gère Hullbreacher en réponse à une roue ou dès sa pose."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre Gratuit",
+            "description": "Indispensable pour stopper soit Hullbreacher, soit la roue qui suit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Bleus / Simic / Storm / Contrôle (Brainstorm, Ancestral Recall, Time Spiral, Fact or Fiction) : transforme leur pioche en Trésors pour vous",
+            "Tinker & Artifacts : les Trésors alimentent Tolarian Academy, Urza et Tinker"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro qui ne pioche pas de cartes supplémentaires et le tue pour 1 mana avec Lightning Bolt"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B",
+              "R"
             ],
-            "archetype": "STORM COMBO",
+            "archetype": "Roues & Punition de Pioche",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Pièce maîtresse qui verrouille la partie sur place avec Timetwister ou Wheel of Fortune."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir / Grixis Tempo",
             "grade": "A",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "comment": "3/2 Flash qui punit les cantrips bleus et génère du mana explosif."
           }
         ]
       },
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     "cedric_cube": {
       "cubeKey": "cedric_cube",
       "fit": "staple",
       "tier": "A+",
       "archetypes": [
-        "cedric:high_power_staple"
+        "cedric:high_power_staple",
+        "cedric:azorius_control",
+        "cedric:dimir_tempo"
       ],
       "synergyTags": [
         "ramp",
         "repeatable-treasures",
         "repeatable-artifact-tokens"
       ],
-      "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "scoreModifier": 4,
+      "analysis": "Même sans roues de masse dans le cube de Cédric, Hullbreacher reste un cauchemar Flash pour tous les decks bleus : il transforme Brainstorm, Fact or Fiction, Consecrated Sphinx, Jace ou Sylvan Library adverses en pluie de Trésors tout en imposant une 3/2 instantanée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le en Flash en réponse à un sort de pioche adverse (Brainstorm, Ponder, Fact or Fiction, Sphinx's Revelation, Activation de Jace ou Consecrated Sphinx). Les Trésors générés accélèrent aussitôt vos propres bombes ou alimentent Tinker et Urza.",
+        "keySynergies": [
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie Artefacts",
+            "description": "Chaque Trésor produit grossit le Construct d'Urza et reste engageable pour {U} sans le sacrifier."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Ressource Artefact",
+            "description": "Un seul Trésor volé suffit à sacrifier pour Tinker vers Blightsteel Colossus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal à 1 Mana",
+            "description": "Élimine son corps 3/2 facilement en réponse."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil Rapide",
+            "description": "Libère immédiatement la pioche bleue pour 1 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, Izzet Spells & Simic Ramp : punit tous les cantrips, planeswalkers piocheurs et Sylvan Library"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy qui ne piochent pas et le tuent au blast"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Arme fatale en mirror de contrôle et accélérateur Flash inattendu."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Pression 3/2 Flash qui étouffe la pioche adverse."
           }
         ]
       },
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "staple",
+      "archetypes": [
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "ramp",
+        "repeatable-treasures",
+        "repeatable-artifact-tokens"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Pièce maîtresse de l'archétype Roues du Papayou Cube : en Flash sur Timetwister, Wheel of Fortune, Time Spiral ou Echo of Eons, il laisse l'adversaire à 0 carte tout en créant 7 Trésors pour plier immédiatement la partie.",
+      "pedagogy": {
+        "howToPlay": "Gardez {2}{U} disponible pour surprendre une pioche adverse ou flashez-le en fin de tour adverse avant de résoudre votre roue au tour suivant. Les 7 Trésors vous permettent de dérouler instantanément les 7 cartes piochées.",
+        "keySynergies": [
+          {
+            "cardName": "Timetwister",
+            "synergyType": "Combo Verrou + 7 Trésors",
+            "description": "L'adversaire perd toute sa main, vous piochez 7 cartes et encaissez 7 Trésors."
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "Combo Verrou + 7 Trésors",
+            "description": "Même verrou asymétrique redoutable dès le tour 3."
+          },
+          {
+            "cardName": "Time Spiral",
+            "synergyType": "Combo Verrou + Mana Dégagé",
+            "description": "Dégage vos terrains en plus des 7 Trésors : victoire quasi automatique."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal Rapide",
+            "description": "Tue Hullbreacher en réponse à la roue pour sauver la pioche."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil à 1 Mana",
+            "description": "Réponse instantanée avant la résolution de la roue."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre Gratuit",
+            "description": "Casse la combo avant qu'elle ne se résolve."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Bleus / Simic / Storm / Contrôle riches en pioche supplémentaire"
+          ],
+          "unfavorable": [
+            "Boros / Gobelins Aggro sans pioche et riches en blasts"
+          ]
+        },
+        "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Roues et restriction de pioche",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Meilleure moitié du combo Roues grâce au Flash et aux 7 Trésors."
+          }
+        ]
+      },
+      "tier": "A+",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

@@ -40,7 +40,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 30.4).",
@@ -71,21 +72,93 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Second exemplaire fonctionnel d'Animate Dead dans ce cube de 720 cartes, Dance of the Dead est essentiel pour donner à Dimir Reanimator la densité critique de sorts de réanimation à 2 manas. Contrairement à Animate Dead, elle confère +1/+1 mais fait arriver la créature engagée et exige {1}{B} à l'entretien pour la dégager. Ce surcoût est très mineur sur les cibles à gros ETB ou capacité activée immédiate (Griselbrand, Archon of Cruelty) avant le tour pivot T3-T4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Privilégiez des cibles qui rentabilisent la réanimation même en arrivant engagées : Griselbrand (pioche immédiate de 7 cartes) ou Archon of Cruelty (ETB dévastateur). N'oubliez pas que vous pouvez aussi cibler le cimetière adverse et que payer {1}{B} à votre entretien reste optionnel si vous préférez investir votre mana ailleurs ce tour-là. Protégez-la contre les anti-enchantements qui sacrifieraient la créature si l'Aura quitte le jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "Combo",
+            "description": "Prépare la cible idéale dès le tour 1 pour une réanimation tour 2 avant que l'adversaire ne stabilise."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Cible",
+            "description": "Sa capacité activée fonctionne même engagé, transformant Dance of the Dead T2 en 7 cartes piochées immédiates."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Cible",
+            "description": "L'effet d'arrivée en jeu se déclenche malgré l'état engagé et rentabilise immédiatement le sort."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Dimir Reanimator",
             "grade": "A-",
             "winrateOrScore": "Score 30.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Redondance cruciale d'Animate Dead pour réanimer dès le T2, idéale avec les monstres à impact immédiat."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
+            "winrateOrScore": "Score 30.4",
+            "comment": "Ramène les grosses créatures défaussées à Survival of the Fittest pour un coût minimal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "En Flash en réponse au déclencheur de Dance of the Dead, il exile la créature au lieu de la laisser entrer en jeu."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit l'Aura de façon incontrable, déclenchant le sacrifice forcé de la créature réanimée."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "Anti-cimetière",
+            "description": "Lancé gratuitement en Évocation en réponse, il remélange votre cimetière et fait échouer la réanimation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Green Ramp et Gruul Haste qui manquent d'interactions rapides contre un monstre T2",
+            "Contre Selesnya Tokens qui ne peut pas rivaliser avec un Archon of Cruelty ou un Griselbrand précoce"
+          ],
+          "unfavorable": [
+            "Contre Azorius Blink équipé de Containment Priest, Solitude et Swords to Plowshares",
+            "Contre Golgari Rock grâce à Abrupt Decay, Assassin's Trophy et Scavenging Ooze"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator"
+      ],
+      "synergyTags": [
+        "notorious-templating",
+        "intervening-if-clause",
+        "triggered-ability"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Réanimation. Dance of the Dead · ICE 118 · EN.",
+      "tier": "B+",
       "metaBonus": 4,
       "metaRole": "support"
     }

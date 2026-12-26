@@ -1,6 +1,7 @@
 import type { CardCatalog } from "../cards/card-catalog.ts";
 import { toCardEvaluationInput } from "../cards/evaluation-input.ts";
 import { loadCoachContext, type CoachContext } from "../cubes/coach-context.ts";
+import { snapshotPrint } from "../cubes/snapshot-print.ts";
 import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import { contextWithSnapshot, practiceContext } from "../cube-workshop/training.ts";
 import {
@@ -325,16 +326,8 @@ export class SoloDraftSession {
       const howToPlay =
         analysis?.pedagogy?.howToPlay ?? analysis?.analysis ?? doc.objectiveAnalysis.summary;
 
+      const print = snapshotPrint(card, Boolean(input.practice));
       const enriched: EnrichedCard = {
-        ...(input.practice
-          ? {
-              workshopPrint: card.printingId,
-              setCode: card.setCode,
-              collectorNumber: card.collectorNumber,
-              lang: card.lang ?? "en",
-              doubleFaced: card.doubleFaced ?? false,
-            }
-          : {}),
         instanceId: card.instanceId,
         oracleId,
         name,
@@ -346,8 +339,7 @@ export class SoloDraftSession {
         isLand,
         staticScore,
         isBomb: bombClassification.oracleIds.has(oracleId),
-        imageUrl,
-        localImagePath,
+        ...(print ?? { imageUrl, localImagePath }),
         slug,
         frenchName: doc.frenchName,
         frenchText: doc.frenchText,

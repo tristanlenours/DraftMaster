@@ -68,21 +68,63 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 11.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ob Nixilis, the Adversary est un planeswalker d'attrition à 3 manas dont la mécanique Casualty permet de dupliquer immédiatement la menace en sacrifiant une créature. Dans ce cube tribal très orienté créatures et présence sur table, il souffre néanmoins d'un défaut majeur : sa loyauté de base est faible (3), ses capacités ne protègent pas le plateau face à une nuée de créatures tribales et l'adversaire peut simplement encaisser 2 dégâts en début de partie au lieu de défausser. Il ne devient réellement dangereux que si vous avez un jeton ou une créature à sacrifier pour poser deux Ob Nixilis dès le tour 3 face à un deck lent.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Cherchez presque toujours à payer Casualty X (avec une créature de force 2 ou 3 qui a déjà fait son travail, comme Bloodtithe Harvester ou un jeton) afin de mettre deux planeswalkers en jeu dès le T3 : deux +1 par tour forcent 4 dégâts ou 2 cartes défaussées. Créez un Diable 1/1 avec l'un des deux exemplaires pour activer le gain de 2 PV sur le +1 de l'autre et dissuader les petits attaquants. Évitez de le poser nu sur un plateau où l'adversaire contrôle déjà deux créatures prêtes à l'attaquer.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodtithe Harvester",
+            "synergyType": "enabler",
+            "description": "Excellente chair à Casualty de force 3 au tour 3 après avoir déjà laissé son jeton Sang en jeu."
+          },
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "enabler",
+            "description": "Fournit une créature sacrifiable à bas coût tout en laissant des jetons Gobelins pour protéger les deux Ob Nixilis."
+          },
+          {
+            "cardName": "Tenacious Underdog",
+            "synergyType": "enabler",
+            "description": "Créature de force 3 récursive parfaite pour payer Casualty 3 sans perdre de ressource à long terme."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "D+",
             "winrateOrScore": "Score 11.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "S'intègre dans le thème sacrifice pour activer Casualty, mais reste fragile contre les boards tribaux larges."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Maelstrom Pulse",
+            "synergyType": "removal",
+            "description": "Détruit en un seul sort Ob Nixilis ET sa copie issue de Casualty puisqu'ils portent exactement le même nom."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine immédiatement l'Ob Nixilis d'origine à 3 de loyauté (ou sa copie) pour un seul mana rouge."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "tempo",
+            "description": "Met une pression de plateau ingérable qui rase facilement des planeswalkers incapables de détruire une grosse créature."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers et contrôles lents qui peinent à gérer deux planeswalkers simultanés (un contre-sort ne neutralise pas la copie Casualty)."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins, Humains et Elfes qui ignorent la perte de 2 PV et rasent Ob Nixilis par le combat dès le tour suivant."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

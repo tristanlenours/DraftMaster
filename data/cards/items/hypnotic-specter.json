@@ -42,7 +42,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.6).",
@@ -73,21 +74,91 @@
         "saboteur"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Classique historique du cube qui punit durement les mains lentes grâce à sa défausse aléatoire répétable dès qu'il connecte dans les airs. À {1}{B}{B} pour un simple corps 2/2 sans impact immédiat, il reste toutefois lent et fragile au tour pivot T3.5 s'il n'est pas accéléré au tour 1–2 via Dark Ritual ou un accélérateur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Cherchez à le déployer avant le tour 3 grâce à Dark Ritual, Mox Diamond ou un accélérateur vert afin qu'il attaque avant la stabilisation adverse. Ouvrez-lui la voie avec Thoughtseize ou un removal sur les bloqueurs volants, car sa vraie valeur dépend d'au moins deux connexions qui disloquent le plan adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "Accélération",
+            "description": "Permet le départ emblématique Hypnotic Specter au tour 1, forçant une défausse aléatoire dès le tour 2 avant la plupart des réponses."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "Attrition / Défausse",
+            "description": "Combine la défausse aléatoire en vol avec le +1 de Liliana pour vider complètement la main adverse."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Équipement",
+            "description": "Un corps volant charge facilement Jitte, qui nettoie ensuite les bloqueurs volants adverses pour maintenir le verrou de défausse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 22.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace volante d'attrition correcte lorsqu'elle est protégée par la défausse ou le removal."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
+            "winrateOrScore": "Score 22.6",
+            "comment": "Gagne nettement en impact lorsqu'il arrive au tour 2 derrière un mana dork."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine le corps 2/2 pour 1 mana avant qu'il ne puisse attaquer, créant un lourd déficit de tempo."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Bloqueur",
+            "description": "Bloque et tue le Spectre dans les airs pour 2 manas tout en piochant une carte."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile proprement le Spectre pour 1 mana sans jamais lui laisser déclencher sa défausse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Combos lents (la défausse aléatoire brise les mains de contre-sorts ou les paires combo comme Sneak Attack)",
+            "Decks Midrange sans bloqueurs volants (impose un verrou de ressources s'il connecte deux fois)"
+          ],
+          "unfavorable": [
+            "Boros Aggro / Rakdos Sacrifice (un 2/2 à 3 manas sans impact à l'arrivée est trop lent et meurt au premier sort de burn)",
+            "Dimir Tempo (se heurte directement à Baleful Strix, Brazen Borrower et aux removals économiques)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "specter-ability",
+        "hand-disruption",
+        "saboteur"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Hypnotic Specter · LEA 112 · EN.",
+      "tier": "C+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

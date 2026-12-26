@@ -41,7 +41,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.9).",
@@ -73,21 +74,93 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Massacre Wurm est une arme de destruction massive contre les stratégies larges : son arrivée en jeu inflige -2/-2 à tout le plateau adverse tout en drainant 2 points de vie par créature qui meurt, transformant souvent un retard critique en victoire immédiate. Son coût strict {3}{B}{B}{B} le rend exigeant à lancer à la main, mais il devient dévastateur réanimé ou tutorisé face aux decks remplis de mana dorks et de jetons.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez-le pour punir un plateau rempli de petites créatures (accélérateurs verts, jetons de Lingering Souls ou attaquants Boros) plutôt que de le poser sur un terrain vide. Pensez que sa deuxième capacité reste active tant qu'il est en jeu : vos removals ultérieurs ou vos combats défavorables pour l'adversaire continuent d'infliger 2 dégâts par mort.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Accélération",
+            "description": "Réanimer Massacre Wurm au T2-T3 contre Green Ramp ou Boros rase le plateau adverse tout en infligeant 4 à 8 dégâts directs."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Moteur",
+            "description": "Permet de rejouer le déclencheur -2/-2 chaque tour pour verrouiller complètement les decks de créatures."
+          },
+          {
+            "cardName": "Urborg, Tomb of Yawgmoth",
+            "synergyType": "Fixer",
+            "description": "Corrige l'exigeant coût {B}{B}{B} pour lancer Massacre Wurm de manière fiable au tour 6 dans un deck bicolore."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Cible de réanimation de choix contre Aggro, Tokens et Green Ramp grâce à son effet sweeper + burn."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
             "winrateOrScore": "Score 21.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisseur à haut impact si votre base de mana supporte le triple noir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Contre",
+            "description": "Contrer un sort à 6 manas aussi coloré fait perdre tout votre tour et propulse l'adversaire en mana."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Gère la 6/5 pour un seul mana blanc en l'exilant, empêchant la récursion ultérieure."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "En Flash, elle exile Massacre Wurm si vous essayez de le tricher depuis le cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens & Anthems (rase l'armée de jetons et inflige souvent des dégâts létaux sur le coup)",
+            "Green Ramp & Natural Order (balaie les accélérateurs à 1 mana tout en laissant un monstre 6/5)"
+          ],
+          "unfavorable": [
+            "Azorius Control (peu de cibles à -2/-2 et très vulnérable aux contre-sorts)",
+            "Sneak Attack / Show and Tell (son -2/-2 n'affecte ni Emrakul ni les autres titans du combo)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "removal-toughness",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Massacre Wurm · M21 316 · EN.",
+      "tier": "C",
       "metaBonus": 4,
       "metaRole": "support"
     }

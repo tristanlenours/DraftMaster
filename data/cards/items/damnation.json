@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.9).",
@@ -99,21 +100,91 @@
         "sweeper"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Damnation est le sweeper noir de référence à 4 manas : il réinitialise totalement la table sans entamer vos points de vie, contrairement à Toxic Deluge. Arrivant juste après le tour pivot T3.5, il punit les decks créatures gourmands (Gruul, Selesnya, Golgari) et empêche la régénération, mais son coût double noir {2}{B}{B} et sa vitesse rituel demandent une manabase solide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Laissez l'adversaire sur-engager une ou deux créatures supplémentaires avant de raser le board, surtout contre Gruul et Selesnya qui craignent de perdre tout leur tempo. Ne déployez pas vos propres menaces avant de jouer Damnation, et préférez poser un planeswalker ou garder du mana bleu ouvert le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "synergy",
+            "description": "Un board fraîchement vidé par Damnation permet à Liliana de verrouiller la partie en toute sécurité."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "synergy",
+            "description": "Revient gratuitement du cimetière dès votre prochain terrain posé après Damnation, rendant le sweeper asymétrique."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "synergy",
+            "description": "Permet de reconstruire immédiatement une présence aérienne après avoir rasé le board au tour 4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.9",
+            "comment": "Nettoyage propre sans perte de vie, idéal pour stabiliser avant de déployer vos planeswalkers."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
             "grade": "B-",
             "winrateOrScore": "Score 22.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon bouton reset dans les versions contrôle/attrition orientées planeswalkers plutôt que créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "hate",
+            "description": "Se sacrifie en réponse pour rendre tout le board adverse indestructible, annulant complètement Damnation."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre un investissement de 4 manas en rituel et laisse l'adversaire libre de vous achever au tour suivant."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "hate",
+            "description": "Repousse Damnation au tour 5, un tour souvent fatal contre Boros ou Selesnya."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Selesnya Tokens : efface les boards larges ou les grosses créatures vertes sans sacrifier vos points de vie.",
+            "Golgari Midrange : balaie les accélérateurs et menaces de milieu de partie en un seul sort."
+          ],
+          "unfavorable": [
+            "Azorius Control & Dimir Tempo : peu de créatures à détruire et vulnérable aux contre-sorts.",
+            "Rakdos Sacrifice : les créatures récursives (Bloodghast, Gravecrawler) et les jetons limitent la valeur du reset."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "sweeper"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Damnation · SPG 68 · EN.",
+      "tier": "C+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

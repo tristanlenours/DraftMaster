@@ -25,6 +25,7 @@ test("the published CubeCobra lists round-trip offline by printing, including du
   for (const cube of [
     "titou_tribal",
     "cedric_cube",
+    "papayou_cube",
     "hugues_pauper",
     "nico_candyshop",
     "titou_arena_peasant_plus",

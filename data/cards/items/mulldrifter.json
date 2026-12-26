@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Moteur de card advantage classique combinant corps aérien et pioche, avec flexibilité d'évocation.",
@@ -79,19 +80,24 @@
         "evoke"
       ],
       "scoreModifier": 8,
-      "analysis": "Bombe absolue et définition même du format Pauper. Jouable en évocation T3 pour creuser ou en 2/2 vol T5 pour un 3-pour-1. Dévastateur combiné avec Ephemerate.",
+      "analysis": "Pilier absolu du format Pauper et carte phare de ce cube axé sur l'attrition, Mulldrifter incarne le 3-pour-1 ultime dès le tour pivot (T5) en combinant un volant 2/2 évasif et deux cartes piochées. Sa flexibilité grâce à l'Évocation (Evoke) pour {2}{U} au tour 3 lui permet de lisser vos sorties, de trouver vos terrains et de ne jamais rester coincé en main face aux départs rapides. Sa seule limite est son coût de 5 mana en lancer normal, qui expose à une fenêtre de tempo vulnérable si vous vous engagez totalement contre les decks agressifs ou les contresorts bleus.",
       "pedagogy": {
-        "howToPlay": "Trick fondamental d'Évocation : castez pour {2}{U}. Quand le trigger de sacrifice et le trigger de pioche vont sur la pile, répondez avec Ephemerate ! Vous exilez la créature avant qu'elle ne se sacrifie, elle revient comme nouvel objet permanent, pioche 2 cartes supplémentaires et reste sur table !",
+        "howToPlay": "N'hésitez pas à l'évoquer au tour 3 si vous manquez de terrain ou cherchez une réponse urgente : mieux vaut piocher deux cartes tôt que mourir avec un sort à 5 mana en main. En milieu de partie, privilégiez le lancer complet à {4}{U} pour profiter du corps 2/2 volant, surtout si vous disposez d'un rebond comme Kor Skyfisher. Astuce de règles clé : quand vous évoquez Mulldrifter, la pioche et le sacrifice vont sur la pile ; vous pouvez répondre au déclencheur de sacrifice avec un Flash (Deputy of Acquittals) pour piocher deux cartes tout en récupérant Mulldrifter en main.",
         "keySynergies": [
           {
-            "cardName": "Ephemerate",
-            "synergyType": "Combo Mythique Pauper",
-            "description": "Piocher 6 cartes et conserver une 2/2 vol pour 4 mana au total."
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Moteur ETB / Bounce",
+            "description": "Remonte Mulldrifter en main pour le rejouer et enchaîner les pioches de 2 cartes tout en maintenant une pression aérienne constante."
           },
           {
-            "cardName": "Kor Skyfisher",
-            "synergyType": "Rebond Value",
-            "description": "Remonte Mulldrifter en main après résolution pour le rejouer plus tard."
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "Combo Evoke / Flash",
+            "description": "Lancé en Flash en réponse au déclencheur de sacrifice d'Évocation (ou à un removal), il renvoie Mulldrifter en main après la pioche pour le rejouer plus tard."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Récursion Cimetière",
+            "description": "Permet d'évoquer Mulldrifter au tour 3 pour alimenter le cimetière, puis de le récupérer en boucle pour {B} en fin de partie afin de créer un avantage de cartes infini."
           }
         ],
         "archetypeFit": [
@@ -100,22 +106,49 @@
               "W",
               "U"
             ],
-            "archetype": "Azorius Blink",
-            "grade": "S",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Le payoff absolu du jeu de rebond et d'attrition."
+            "comment": "Le meilleur moteur de pioche de l'archétype, décuplé par les rebonds de Kor Skyfisher et Deputy of Acquittals."
           },
           {
             "colors": [
-              "U",
-              "R"
+              "G",
+              "U"
             ],
-            "archetype": "Izzet Skred",
-            "grade": "S",
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "A",
             "winrateOrScore": "Score 27.8",
-            "comment": "Moteur de pioche stabilisateur pour alimenter les sorts de contrôle."
+            "comment": "Lancé dès le tour 3 ou 4 grâce aux elfes, il recharge la main en grosses menaces tout en fournissant un bloqueur volant précieux."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Exclude",
+            "synergyType": "Contresort Anti-ETB",
+            "description": "L'antidote parfait : il contre Mulldrifter avant son arrivée en jeu (annulant la pioche) tout en faisant piocher l'adversaire pour 3 mana."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "Contre Tempo",
+            "description": "Punit sévèrement un Mulldrifter lancé sur courbe (Évocation T3 ou lancer normal T5) lorsque vous engagez tous vos terrains, créant un gouffre de tempo."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "Défausse / Attrition",
+            "description": "Peut arracher Mulldrifter de votre main avant le tour pivot ou effacer d'un seul sort l'avantage de deux cartes que vous venez tout juste de piocher."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition & Orzhov Extort (Midrange/Control) : les removals 1-pour-1 adverses perdent leur efficacité face à une créature qui a déjà pioché deux cartes en arrivant.",
+            "Miroirs Midrange & Azorius Fliers : dans les guerres d'usure du cube, piocher deux cartes tout en posant un volant fait basculer la partie passé le tour 5."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & White Weenie (Aggro) : dépenser son tour 3 à piocher sans bloquer ou son tour 5 pour une simple 2/2 laisse souvent l'agresseur conclure avant que le card advantage ne compte.",
+            "Dimir Evasion & Ninjutsu Tempo : les contresorts à bas coût punissent un sort sorcery-speed aussi cher pendant que les menaces évasives gardent la pression."
+          ]
+        }
       },
       "keyPairs": [
         "Ephemerate",
@@ -153,6 +186,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "cheaper-than-mv",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Mulldrifter · 2X2 349 · EN.",
+      "tier": "B+",
       "metaBonus": 4,
       "metaRole": "support"
     }

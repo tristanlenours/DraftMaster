@@ -41,7 +41,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Allosaurus Shepherd est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,23 +69,83 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B- (Score : 21.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Allosaurus Shepherd remplit un double rôle précieux dans Golgari Elfes : dès le tour 1, il rend tous vos sorts verts impossibles à contrer, neutralisant à lui seul le plan réactif d'Izzet Sorciers, puis en milieu de partie sa capacité à {4}{G}{G} transforme toute votre armée d'Elfes en Dinosaures 5/5 pour un coup de grâce décisif. Son corps 1/1 reste fragile face au burn, mais sa synergie tribale et sa polyvalence en font une pièce maîtresse du deck.",
       "pedagogy": {
-        "howToPlay": "Jouez Allosaurus Shepherd sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Contre bleu, posez-le dès le tour 1 (il ne peut lui-même pas être contré) pour dérouler ensuite vos Elvish Archdruid, Collected Company ou Craterhoof Behemoth en toute impunité. Ne négligez pas sa capacité activée : avec Elvish Archdruid ou Gaea's Cradle, 6 manas arrivent dès le tour 3 ou 4 et transforment vos simples dorks et jetons 1/1 en 5/5 (tout en gardant leurs autres types, donc ils conservent les bonus de vos seigneurs Elfes !). Contre rouge, gardez-le en réserve si vous n'avez pas besoin de sa protection, afin de ne pas l'offrir à un ping gratuit.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "ramp",
+            "description": "Génère facilement les 6 manas nécessaires pour activer Shepherd dès le tour 3-4 tout en ajoutant +1/+1 sur vos 5/5."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "ramp",
+            "description": "Produit le mana explosif permettant d'activer la transformation en 5/5 avec un board rempli d'Elfes."
+          },
+          {
+            "cardName": "Elvish Warmaster",
+            "synergyType": "engine",
+            "description": "Multiplie les jetons Elfe 1/1 qui se transforment tous en 5/5 dévastateurs lors de l'activation."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A-",
             "winrateOrScore": "Score 21.7",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Protège vos moteurs verts contre bleu et sert de finisseur de masse dès que votre mana explose."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Élimine ce 1/1 en même temps qu'un autre dork Elfe pour un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "removal",
+            "description": "Balaie facilement tout votre board d'Elfes 1/1 avant que vous puissiez activer la capacité à 6 manas."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Supprime la protection anti-contre pour 1 mana en réponse à vos menaces vertes ou avant le combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : invalide complètement leurs contre-sorts contre tous vos sorts verts.",
+            "Midrange lent (Orzhov Anges, 5-Color) : puni par une vague de 5/5 dès le tour 4."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro : les pings et anti-bêtes peu coûteux nettoient facilement son corps 1/1.",
+            "Mardu Vampires : les effets -1/-1 et sacrifices réduisent rapidement la masse critique d'Elfes."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "universal-type-change",
+        "type-change",
+        "typal-elf"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Allosaurus Shepherd · JMP 28 · EN.",
+      "tier": "C",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Berger des allosaures",

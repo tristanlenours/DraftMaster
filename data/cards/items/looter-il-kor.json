@@ -75,20 +75,74 @@
         "repeatable-draw"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Moteur de sélection de cartes quasi imblocable grâce à l'Ombre : seule une poignée de créatures du cube peuvent interagir avec lui en combat. Dès le tour 3, il grignote les points de vie, transforme vos terrains excédentaires en sorts utiles et remplit le cimetière pour le Flashback (Deep Analysis, Firebolt) ou la Fouille (Gurmag Angler, Treasure Cruise). Ses faiblesses sont claires : incapable de bloquer les créatures classiques et vulnérable au moindre dégât (1 d'endurance).",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 2 et attaquez systématiquement puisqu'il ne peut pas bloquer les attaquants sans Ombre. Transformez sa défausse en avantage de cartes en envoyant au cimetière Deep Analysis, Firebolt, Prismatic Strands ou des créatures pour Tortured Existence ; gardez à l'esprit que le déclencheur est obligatoire si votre bibliothèque approche de zéro.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "evasion-ninjutsu",
+            "description": "Grâce à l'Ombre, Looter il-Kor garantit une attaque non bloquée pour poser le Ninja dès le tour 3 puis rejouer le looter."
+          },
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "synergie-defausse",
+            "description": "Défausser Deep Analysis sur le déclencheur du looter génère un pur +2 cartes pour {1}{U} et 3 PV grâce au Flashback."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "equipement-evasion",
+            "description": "Transforme ce 1/1 imblocable en horloge 3/1 qui filtre toute votre partie jusqu'à la victoire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Porteur imblocable rêvé pour Ninja of the Deep Hours et moteur de qualité de main dès le tour 2."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Filtre vos pioches chaque tour et alimente le cimetière pour Firebolt, Deep Analysis et Treasure Cruise."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fireslinger",
+            "synergyType": "ping-repetable",
+            "description": "Tue Looter il-Kor dès qu'il arrive sans coûter aucune carte, en ignorant totalement l'Ombre."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper-endurance-1",
+            "description": "Un seul mana noir rase ce 1/1 imblocable en même temps que le reste du board fragile."
+          },
+          {
+            "cardName": "Lava Dart",
+            "synergyType": "burn-1",
+            "description": "Removal à 1 dégât qui élimine Looter il-Kor pour un mana (ou gratuitement en Flashback) avant même sa première attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort, Azorius Blink & Green Ramp : très peu de bloqueurs avec Ombre et une énorme valeur sur la qualité de main dans les matchs lents.",
+            "Selesnya Auras : passe sous les bloqueurs boostés et creuse vers vos bounces ou contres."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & Rakdos Pestilence : bourrés de pings et de blasts à 1 dégât (Lava Dart, Fireslinger, Crypt Rats), et Looter il-Kor ne peut pas défendre."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

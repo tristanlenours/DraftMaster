@@ -67,20 +67,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 4.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dragon artefact 2/2 double initiative à 3 manas qui cumule deux rôles : porteur de buffs/équipements explosif au T3 et second souffle en milieu de partie grâce à son Unearth ({3}{R}{R}) qui permet de défausser une main vide pour piocher 3 cartes tout en attaquant immédiatement pour 4 dégâts. Son profil fragile (2 d'endurance sans vol) limite son impact brut, mais son type Dragon et son potentiel de recharge le rendent utile dans les listes rouges agressives ou Dragons.",
       "pedagogy": {
-        "howToPlay": "Jouez Phyrexian Dragon Engine sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Cherchez à lui donner un boost de force (équipement, marqueur ou buff de combat) car la double initiative double chaque point de force ajouté. Une fois au cimetière, videz votre main avant d'activer Unearth à 5 manas pour transformer la défausse de main en véritable pioche de 3 cartes gratuites ; il profite aussi grandement des effets de loot qui le mettent directement au cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "enabler",
+            "description": "Le Chapitre II permet de le défausser pour préparer un Unearth à 3 cartes, et Reflection of Kiki-Jiki peut le copier en double initiative."
+          },
+          {
+            "cardName": "Heirloom Blade",
+            "synergyType": "payoff",
+            "description": "Le bonus +3/+1 sur une créature double initiative la fait frapper à 10 dégâts par tour tout en piochant un Dragon si elle meurt."
+          },
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "payoff",
+            "description": "Chaque arrivée du Dragon Engine (en jeu puis via Unearth) déclenche Terror of the Peaks et bénéficie de la synergie Dragon."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C",
             "winrateOrScore": "Score 4.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Dragon bon marché pour la courbe qui se recycle en pioche de 3 cartes quand la main se vide."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C-",
+            "winrateOrScore": "Score 4.0",
+            "comment": "Correct en courbe T3 agressive pour recharger 3 cartes en fin de partie via Unearth."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exiler Phyrexian Dragon Engine l'empêche d'atteindre le cimetière et coupe définitivement son Unearth."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "removal",
+            "description": "Le détruit pour 2 manas (en tant que créature à 2 d'endurance ou artefact) avant qu'il ne frappe."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "counter",
+            "description": "Exile le Dragon Engine depuis votre cimetière en réponse ou avant que vous ne puissiez activer Unearth."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks d'attrition sans exil (Golgari Elfes, Gruul Loups) : l'Unearth qui pioche 3 cartes retourne les fins de partie à court de ressources.",
+            "Decks rouges / noirs sans exil : son statut de créature-artefact le rend insensible à Go for the Throat."
+          ],
+          "unfavorable": [
+            "Orzhov / Mono-W (Swords to Plowshares, Path to Exile, Sunfall) : l'exil annule la moitié de la valeur de la carte.",
+            "Decks riches en bloqueurs 3+ d'endurance : sans buff, une 2/2 double initiative au sol rebondit sur les grosses bêtes midrange."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

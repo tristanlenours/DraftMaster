@@ -36,7 +36,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Mana Vault est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -62,20 +63,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 41.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dans un cube synergy_unpowered au tour pivot T4, Mana Vault est l'un des rares accélérateurs capables de briser complètement la courbe de mana dès le tour 1. Il agit comme un rituel incolore explosif (+2 manas nets) qui propulse vos moteurs tribaux coûteux (Roaming Throne, Coat of Arms) ou vos bombes à fort coût générique (Miirym, Sentinel Wyrm, Ugin, the Ineffable) deux tours avant la fenêtre normale du format. Ne pas se dégager naturellement et infliger 1 dégât par étape de pioche tant qu'il reste engagé le rend médiocre dans les decks aggro très colorés, mais largement rentable dès qu'il sert à verrouiller la partie tôt.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Mana Vault dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Gardez son activation pour un tour décisif (T2 ou T3) qui déploie une menace majeure ou un moteur tribal plutôt que de le gaspiller sur un sort anodin. Si vous n'avez rien à accélérer au tour 1, attendez parfois le tour du payoff pour éviter de perdre inutilement des points de vie et de vous exposer à une destruction d'artefact pendant votre entretien. Ne payez les {4} à l'entretien pour le dégager que lors d'un tour creux avec une autre grosse menace en main : dans la plupart des parties, investir votre mana sur la table vaut mieux que d'économiser 1 PV par tour.",
+        "keySynergies": [
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "Accélération explosive",
+            "description": "Pour {4} incolores, Roaming Throne tombe dès le tour 2 avec Mana Vault et un seul terrain, doublant tous vos déclencheurs tribaux bien avant le tour pivot T4."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "Ramp vers bombe",
+            "description": "Mana Vault couvre intégralement les {3} génériques de Miirym, permettant de la poser dès le tour 3 tout en dédiant vos terrains aux manas colorés."
+          },
+          {
+            "cardName": "Ugin, the Ineffable",
+            "synergyType": "Rampe incolore",
+            "description": "Entièrement incolore ({6}), Ugin profite pleinement des {C}{C}{C} pour arriver dès le tour 3, générer des bloqueurs et réduire le coût de vos artefacts tribaux."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur Dragons Ramp & Bombes",
+            "grade": "A+",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Absorbe les coûts génériques des dragons et propulse Miirym ou Terror of the Peaks deux tours plus tôt."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Accélère massivement vers les moteurs tribaux et bombes coûteuses malgré sa production strictement incolore."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "Gestion d'artefact",
+            "description": "Lancé en éphémère à votre entretien pour 2 manas, Abrade détruit Mana Vault avant votre phase principale, vous empêchant d'utiliser son mana à vitesse rituel."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Gestion imparable",
+            "description": "Sa capacité de Canalisation détruit Mana Vault de manière imparable pour 2 manas, punissant sévèrement les mains gardées pour un départ accéléré."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Son -2 vole directement votre Mana Vault, privant votre plan ramp de son accélération tout en offrant à l'adversaire un saut de mana gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange tribaux (Vampires, Anges, Loups-Garous) : sauter à 4 ou 5 manas dès le tour 2-3 permet de poser vos bombes avant que l'adversaire ne stabilise la table.",
+            "5-Color Legends & Ramp : la vitesse brute de Mana Vault vous donne une longueur d'avance décisive dans la course aux menaces de fin de partie."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : subir 1 dégât par tour sur un Vault engagé pèse lourd face à un deck agressif, qui dispose en plus d'Abrade ou de Goblin Cratermaker.",
+            "Izzet Sorciers Spells & Tempo : les contre-sorts peu coûteux (Spell Pierce, Remand, Force of Will) annulent le gain de tempo et punissent le désavantage de cartes."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +200,24 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:storm",
+        "papayou:artifacts"
+      ],
+      "synergyTags": [
+        "drawback",
+        "doesn-t-untap",
+        "untaps-self"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Grixis Storm, Tinker et artefacts. Mana Vault · MPS 17 · EN.",
+      "tier": "A",
       "metaBonus": 4,
       "metaRole": "support"
     }

@@ -70,20 +70,75 @@
         "graveyard-fuel"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Anti-bête instantané flexible et fiable (Tier B+, score 29.8), Feed the Cycle détruit n'importe quelle créature ou planeswalker pour {1}{B} dès que vous pouvez fourrager (sacrifier une Food ou exiler trois cartes du cimetière), avec un plancher très honorable à {1}{B}{B}. Il est particulièrement redoutable en Golgari Food & Graveyard où il active en plus Ravenous Squirrel, mais s'intègre facilement dans Dimir et Orzhov grâce aux Landscapes et aux sorts bon marché qui remplissent le cimetière avant le tour pivot T3-T4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "En Golgari, sacrifiez en priorité un jeton Food si vous contrôlez Ravenous Squirrel pour gagner un marqueur +1/+1 gratuit ; sinon, exilez trois cartes inutiles du cimetière (terrains Landscapes, anti-bêtes dépensés) en préservant vos cibles de récursion (Honest Rutstein, Hero of the Dunes, Retrofitted Transmogrant). Piège de règles important : même si vous payez le {B} additionnel au lieu de fourrager, la valeur de mana de Feed the Cycle sur la pile reste toujours 2, donc Spell Snare peut le contrer dans tous les cas !",
+        "keySynergies": [
+          {
+            "cardName": "Vinereap Mentor",
+            "synergyType": "enabler",
+            "description": "Produit des jetons Food en continu pour garantir le coût réduit à deux manas sans vider votre cimetière."
+          },
+          {
+            "cardName": "Ravenous Squirrel",
+            "synergyType": "payoff",
+            "description": "Sacrifier une Food pour fourrager fait immédiatement grossir l'Écureuil en même temps que vous tuez une menace."
+          },
+          {
+            "cardName": "Malevolent Rumble",
+            "synergyType": "enabler",
+            "description": "Remplit instantanément le cimetière de trois cartes dès le tour 2 pour activer Feed the Cycle à {1}{B} dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "A-",
+            "winrateOrScore": "Score 29.8",
+            "comment": "Murder à deux manas facile grâce aux Food de Vinereap Mentor ou Tough Cookie, qui gonfle Ravenous Squirrel."
+          },
+          {
+            "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Dimir Draw-Two & Control",
             "grade": "B+",
             "winrateOrScore": "Score 29.8",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Anti-bête universel instantané souvent ramené à deux manas par les cantrips et Landscapes au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counter",
+            "description": "Contre toujours Feed the Cycle pour {U} (sa valeur de mana reste 2 même si vous payez {B} ou fourragez), punissant le coût additionnel."
+          },
+          {
+            "cardName": "Tyvar's Stand",
+            "synergyType": "protection",
+            "description": "Sauve la cible avec Défense talismanique ou Indestructible pour {G} après que vous avez déjà payé le fourrage."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Exile votre cimetière en éphémère pour vous priver du fourrage et alourdir le coût à {1}{B}{B}."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Simic Eldrazi Spawn & Ramp (détruit les plus gros finishers à vitesse d'éphémère pour deux manas)",
+            "Gruul Ramp, Fight & Landfall (réponse propre et rapide aux créatures à 4+ mana dès le tour pivot)"
+          ],
+          "unfavorable": [
+            "Dimir Draw-Two & Control (se faire contrer par Spell Snare ou Counterspell après avoir fourragé coûte très cher)",
+            "Boros Go-Wide Aggro & Valiant (si le cimetière est vide aux tours 2-3, payer {1}{B}{B} peut manquer de vitesse)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Pact of Negation est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Pact of Negation est le contre-sort gratuit de protection ultime pour les tours pivots et les tours de combo du cube : pour 0 mana, il garantit la résolution de votre bombe décisive (Miirym, Jodah, Craterhoof) ou stoppe un létal adverse inattendu. La contrepartie — payer {3}{U}{U} à votre prochain entretien sous peine de perdre la partie — en fait une carte à haut risque qui ne se joue pas comme un contre-sort de début de partie. Il brille avant tout dans les decks capables de gagner dans le tour ou de générer beaucoup de mana bleu.",
       "pedagogy": {
-        "howToPlay": "Jouez Pact of Negation sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne lancez Pact of Negation que dans deux cas : soit vous gagnez la partie avant votre prochain entretien, soit vous êtes certain de disposer de 5 manas dont {U}{U} au tour suivant (méfiez-vous de Strip Mine ou Wasteland en face !). En début de partie, gardez-le en main plutôt que de contrer une menace mineure qui vous condamnerait à perdre automatiquement au tour 2 ou 3. Utilisez-le idéalement en tapant tout votre mana pour poser votre finisher, puis en punissant la réponse adverse gratuitement.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "Protection de combo",
+            "description": "Vous permet de vous engager totalement au T5–T6 pour poser Miirym tout en protégeant votre moteur contre un removal ou contre-sort."
+          },
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Protection de bombe",
+            "description": "Garantit la résolution de Jodah dans 5-Color Legends tout en pouvant facilement payer {3}{U}{U} grâce au ramp chromatique."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche",
+            "description": "Remplace Pact of Negation par une pioche gratuite dès que vous protégez votre plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Protection gratuite pour sécuriser un tour décisif ou un moteur clé quand vous êtes engagé."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Sécurise vos bombes à 5–6 manas tout en profitant du ramp pour payer le pacte sereinement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit une de vos sources bleues en réponse ou avant votre entretien pour vous empêcher de payer {3}{U}{U} et vous faire perdre immédiatement."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-contre tribal",
+            "description": "Rend les créatures tribales adverses impossibles à contrer, laissant Pact of Negation inutile en main."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrouillage instantané",
+            "description": "Interdit complètement de lancer Pact of Negation à vitesse d'éphémère tant qu'il est en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo (gagne les guerres de contre-sorts décisives pour 0 mana)",
+            "Orzhov/Mono-W Anges & Clercs (protège votre board d'une wrath décisive comme Sunfall pour 0 mana)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (trop rapide : vous n'avez pas les 5 manas pour payer le pacte dans les 4 premiers tours)",
+            "Golgari Elfes Ramp & Swarm (Cavern of Souls et Allosaurus Shepherd rendent ses sorts impossibles à contrer)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -110,6 +167,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-fut-pact",
+        "cycle",
+        "single-target-instant-sorcery"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Pact of Negation · MB2 169 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

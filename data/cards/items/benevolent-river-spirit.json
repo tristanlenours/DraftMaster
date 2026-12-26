@@ -76,20 +76,75 @@
         "synergy-artifact"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Stature, Size Shifter est un tour 1 bleu modulable : imblocable tant que sa force reste à 1 ou moins, elle dispose d'une capacité Power-up unique ({X}{U}{U}) qui lui pose X marqueurs +1/+1 — réduite de {U} (donc {X}{U}) si elle vient d'arriver ce tour-ci. Elle permet ainsi de s'adapter à votre courbe (1/1 imblocable au T1, ou 3/3 au T3, 4/4 au T4), mais reste très fragile aux removals instantanés au moment où vous investissez beaucoup de mana dans son Power-up.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Attention au piège majeur : n'activez JAMAIS son Power-up pour un gros X si l'adversaire a du mana ouvert pour un removal instantané (Cut Down, Burst Lightning), car il tuera votre 1/1 en réponse avant la pose des marqueurs ! Privilégiez l'activation le tour même de son arrivée (pour bénéficier de la réduction de {U}, soit {X}{U}) quand l'adversaire est tapé, ou avec une protection en main (Tyvar's Stand, Plumecreed Escort). Rappelez-vous qu'une fois grossie à 2+ de force, elle perd son imblocabilité.",
+        "keySynergies": [
+          {
+            "cardName": "Tyvar's Stand",
+            "synergyType": "Protection et combo combat",
+            "description": "Protège Stature contre un removal en réponse à son Power-up, ou lui permet d'attaquer imblocable à 1 de force puis d'être boostée après la déclaration des bloqueurs !"
+          },
+          {
+            "cardName": "Hunter's Talent",
+            "synergyType": "Synergie grosse créature",
+            "description": "Une fois Stature grossie via son Power-up, elle gagne le piétinement et peut éliminer une créature adverse en combat."
+          },
+          {
+            "cardName": "Plumecreed Escort",
+            "synergyType": "Protection flash",
+            "description": "Donne Défense talismanique à Stature en flash pour sécuriser l'investissement de mana de son Power-up."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "C+",
             "winrateOrScore": "Score 20.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Excellent mana sink en milieu de partie grâce aux rejetons Eldrazi, tout en profitant des protections vertes."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "C",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Peut être remontée avec Sunpearl Kirin après son Power-up pour réinitialiser la capacité ou esquiver un removal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Punition en réponse",
+            "description": "Lancé en réponse à l'activation du Power-up pendant qu'elle est encore 1/1, Cut Down vous inflige une perte de mana et de tempo catastrophique."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Punition en réponse",
+            "description": "Même punition : 2 dégâts en réponse au Power-up éliminent Stature avant que les marqueurs +1/+1 n'arrivent."
+          },
+          {
+            "cardName": "Fading Hope",
+            "synergyType": "Reset tempo",
+            "description": "Renvoyer Stature en main après qu'elle a dépensé son unique Power-up efface tous ses marqueurs +1/+1 pour 1 seul mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp, Fight & Landfall : si l'adversaire est tapé pour ramper, un gros Power-up sécurisé ou un boost après non-blocage peut surprendre.",
+            "Orzhov Recursion & ETB Grind : peut mettre une grosse menace en fin de partie une fois les removals épuisés."
+          ],
+          "unfavorable": [
+            "Dimir Draw-Two & Control : les removals instantanés et contre-sorts rendent le Power-up extrêmement risqué.",
+            "Boros Go-Wide Aggro & Valiant : une 1/1 sans impact défensif est trop lente face aux sorties agressives."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

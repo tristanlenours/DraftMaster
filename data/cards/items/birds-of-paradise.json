@@ -49,7 +49,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 43.0).",
@@ -113,21 +114,94 @@
         "type-errata-genericise"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Birds of Paradise est l'un des meilleurs tours 1 de tout le cube : il accélère votre courbe d'un tour entier tout en fixant n'importe quelle couleur dès le tour 2, permettant les départs les plus explosifs du format (Oko T2, Minsc & Boo T3, splashs multicolores fluides). Son Vol en fait aussi un porteur d'équipements redoutable en milieu de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez presque toutes les mains à 2-3 terrains avec Birds of Paradise et un sort à 3 manas : passer de 1 à 3 manas au tour 2 définit le rythme de la partie. Ne négligez jamais son Vol en fin de partie : équipé d'une Umezawa's Jitte ou d'une épée, un simple Oiseau de paradis devient une menace létale.",
+        "keySynergies": [
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Accélération",
+            "description": "Permet de poser Oko dès le tour 2 sans aucune contrainte de couleurs, un des départs les plus forts du cube."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Sacrifice",
+            "description": "Fournit à la fois l'accélération et le sacrifice vert pour aller chercher Craterhoof Behemoth ou Woodfall Primus au tour 3."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Porteur",
+            "description": "Le Vol des Oiseaux garantit de connecter en combat pour charger les marqueurs de la Jitte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier absolu de l'archétype : accélération T1, fixation parfaite et corps vert pour Natural Order."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Ouvre les sorties T2 à 3 manas et porte parfaitement les équipements ou marqueurs en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Le célèbre « Bolt the Bird » au tour 1 casse immédiatement tout votre plan de sortie accélérée."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal",
+            "description": "Tuent l'Oiseau en Flash tout en installant deux corps sur le plateau."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Removal",
+            "description": "Son -1 élimine l'Oiseau dès le tour 2 sans dépenser de carte supplémentaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (pose vos menaces majeures sous les contre-sorts dès le tour 2)",
+            "Orzhov Midrange & Recursion (fixe aisément vos splashs tout en prenant un tour d'avance)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (vulnérable à Orcish Bowmasters et aux removals à 1 mana)",
+            "Boros Aggro & Equipment (facilement détruit par le burn à 1 mana qui casse votre tempo)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "type-errata-specific-bird",
+        "type-errata-specific",
+        "type-errata-genericise"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order, Cinq couleurs et légendes. Birds of Paradise · SLD 92 · EN.",
+      "tier": "A",
       "metaBonus": 4,
       "metaRole": "support"
     }

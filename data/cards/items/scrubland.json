@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Scrubland est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 43.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Scrubland est le meilleur fixeur Orzhov du cube : il produit blanc ou noir dégagé dès le tour 1 sans perte de PV et se laisse tutoriser par sept fetchlands grâce à ses types Plaine et Marais. Il brille dans Mardu Vampires, Orzhov Anges & Clercs et 5-Couleurs Légendes, permettant d'enchaîner sans accroc les sorts exigeants en double blanc ou double noir autour du tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Scrubland dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Posez Scrubland dès que vous avez besoin d'enchaîner des sorts blancs et noirs sur les trois premiers tours (comme T1 Thoughtseize/Mother of Runes suivi de T2-T3 Sorin ou Righteous Valkyrie). Contre un adversaire disposant de Wasteland, ouvrez avec un terrain de base si vos deux couleurs ne sont pas immédiatement nécessaires.",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "Fetchland",
+            "description": "Va chercher Scrubland dégagée à la demande pour stabiliser Orzhov sans perte de PV additionnelle."
+          },
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "Fixation",
+            "description": "Garantit le noir pour tricher Vein Ripper au tour 3 tout en laissant le blanc ouvert pour vos réponses."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Fixation",
+            "description": "Couvre exactement les deux couleurs de ce removal universel dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixe instantanément le noir des Vampires et le blanc d'Edgar, Kaalia et des meilleurs removals."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Assure un mana Orzhov fluide sans perdre de PV, préservant ainsi vos seuils de vie pour les Anges."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit Scrubland sans contrepartie, vous privant d'une source double essentielle."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Élimine ce biland non-base dès le début de partie et fragilise votre courbe Orzhov."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut détruire Scrubland en éphémère pour perturber vos doubles coûts colorés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups Aggro (Gobelins, Humains) où ne pas payer 2 PV de shockland préserve vos seuils de vie (Righteous Valkyrie)."
+          ],
+          "unfavorable": [
+            "Decks à destruction de terrain (Wasteland/Strip Mine) ciblant les bilands non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +201,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cycle-abu-dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Scrubland · OLGC 2018 · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

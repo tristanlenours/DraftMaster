@@ -73,20 +73,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Équipement tribal d'attrition qui donne +3/+1 pour seulement {1} d'équipement et remplace automatiquement la créature équipée lorsqu'elle meurt en révélant la prochaine créature partageant un type avec elle. Dans un cube aussi axé sur les synergies de plateau et les échanges au combat, il transforme chaque créature modeste en menace létale tout en punissant les anti-créatures classiques à partir du T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Heirloom Blade sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez-la au T3 sur un plateau déjà peuplé (ou au T4 avec {1} ouvert pour équiper dans la foulée) afin de mettre immédiatement la pression. Équipez en priorité vos créatures évasives ou vos jetons de la tribu pour forcer l'adversaire à bloquer et déclencher la pioche, et gardez un moteur de sacrifice ouvert contre les decks blancs pour contourner l'exil.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "enabler",
+            "description": "Sacrifier la créature équipée en réponse à un exil ou après les dégâts de combat garantit le déclencheur de pioche tribale."
+          },
+          {
+            "cardName": "Immersturm Predator",
+            "synergyType": "engine",
+            "description": "Offre un moteur de sacrifice gratuit dans Vampires pour cycler vos créatures équipées et alimenter votre main."
+          },
+          {
+            "cardName": "Changeling Outcast",
+            "synergyType": "payoff",
+            "description": "Imblocable qui frappe à 4 dégâts par tour et, grâce au Changelin, révèle n'importe quelle créature de votre deck à sa mort."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Synergise idéalement avec vos moteurs de sacrifice pour recharger votre main en Vampires tout en frappant fort."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Convertit vos jetons Gobelins en menaces 4/2 qui se recyclent en véritables cartes Gobelins à leur mort."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exiler la créature équipée empêche complètement le déclencheur de mort d'Heirloom Blade."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "removal",
+            "description": "Détruit l'équipement pour 2 manas en éphémère avant qu'il ne génère de la valeur."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole Heirloom Blade au T3 et retourne le bonus +3/+1 contre vos propres bloqueurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange / Attrition sans exil (Gruul Loups, Golgari Elfes) : chaque échange au combat vous rapporte une nouvelle créature en main.",
+            "Decks basés sur les dégâts directs (burn rouge) : tuer la créature équipée ne fait que recharger votre main."
+          ],
+          "unfavorable": [
+            "Orzhov / Mono-W (Swords to Plowshares, Path to Exile, Sunfall) : l'exil annule la capacité de remplacement.",
+            "Izzet / Decks avec gestion d'artefacts (Dack Fayden, Abrade) : investir 3 manas puis perdre l'équipement casse votre rythme."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

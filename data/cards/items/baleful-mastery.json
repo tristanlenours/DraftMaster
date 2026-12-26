@@ -65,20 +65,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 14.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Removal instantané d'exil touchant à la fois les créatures et les planeswalkers, particulièrement utile dans ce cube face aux bombes indestructibles ou récursives (Avacyn, Immersturm Predator, Edgar). Son coût alternatif à {1}{B} offre une soupape de sécurité face aux sorties explosives du tour pivot T3-T4, même si offrir une carte à l'adversaire reste coûteux dans un environnement midrange_attrition.",
       "pedagogy": {
-        "howToPlay": "Jouez Baleful Mastery sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Payez le coût complet {3}{B} par défaut dans les parties d'attrition pour ne pas offrir de card advantage. Ne recourez au coût réduit {1}{B} que pour briser une combo létale (Kaalia, Sorin T3, Miirym, Krenko) ou lorsque vous tuez l'adversaire au tour suivant et que sa pioche supplémentaire sera sans effet.",
+        "keySynergies": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "combo",
+            "description": "Lancée au coût {1}{B} pendant le tour adverse après sa phase de pioche, Narset empêche l'adversaire de piocher la carte bonus."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "moteur",
+            "description": "Permet de la rejouer depuis le cimetière en choisissant à nouveau entre le coût {3}{B} et le coût d'urgence {1}{B}."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "moteur",
+            "description": "Vous fait piocher une carte en lançant l'éphémère, compensant ainsi la carte offerte au coût réduit."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 14.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Exil flexible en éphémère précieux contre les bombes indestructibles et planeswalkers."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Réponse d'urgence facile à splasher grâce à son unique mana noir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Contre efficacement la version à 4 manas en créant un gros écart de tempo."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "contre",
+            "description": "Punit sévèrement le coût alternatif {1}{B} lorsque vous jouez sur le fil en mana."
+          },
+          {
+            "cardName": "Vines of Vastwood",
+            "synergyType": "protection",
+            "description": "Rend la cible illégale pour 1 mana vert et fait échouer le sort entier en éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs (exile proprement Avacyn, Angel of Hope et les Anges récursifs)",
+            "Temur/5-Color Dragons Ramp & Bombes (gère en éphémère un gros Dragon ou Miirym avant qu'il ne s'emballe)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (4 manas pour un Gobelin est trop lent, et offrir une carte à 2 manas les recharge)",
+            "Golgari Elfes Ramp & Swarm (inefficace face aux stratégies go-wide qui multiplient les menaces)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -127,20 +186,70 @@
         "removal-exile"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Baleful Mastery offre une réponse en éphémère qui exile aussi bien une créature qu'un planeswalker, un luxe précieux dans un cube comptant 46 planeswalkers et de nombreuses menaces récursives. Son coût normal de 4 manas est un peu lent face au tour pivot T3.5, et son mode réduit à {1}{B} offre une carte à l'adversaire : il brille surtout comme removal d'urgence ou couplé aux punisseurs de pioche du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Privilégiez le coût complet à 4 manas dans les parties d'attrition où chaque carte compte, et réservez le coût alternatif à {1}{B} pour briser un combo (réanimation, Sneak Attack, Kaldra Compleat) ou lorsqu'un punisseur de pioche est en jeu. Lancez-le en réponse à un équipement, un blink ou une activation critique en gardant l'éphémère ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "combo",
+            "description": "Transforme l'inconvénient du mode à {1}{B} en avantage : la pioche offerte à l'adversaire déclenche un ping et un marqueur Amass sur votre Armée."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "combo",
+            "description": "Si l'adversaire a déjà pioché sa carte du tour, Narset annule purement et simplement la pioche offerte par le coût alternatif à {1}{B}."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "synergy",
+            "description": "Fait perdre 2 points de vie à l'adversaire lorsque vous payez {1}{B}, transformant le contrecoup en pression directe."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse polyvalente créature/planeswalker qui exile les menaces récursives et Wurmcoil Engine."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B-",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Le mode à {1}{B} devient dévastateur avec Orcish Bowmasters, Narset ou Hullbreacher en jeu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Contre facilement un Baleful Mastery lancé à {1}{B} en début de partie ou à 4 manas en tap-out."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "hate",
+            "description": "Donne la protection contre le noir en réponse, faisant échouer l'exil tout en laissant l'adversaire garder la carte piochée si le coût alternatif a été payé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Sacrifice & Reanimator : l'exil coupe net la récursion et gère les monstres réanimés dès le T2 en mode {1}{B}.",
+            "Superfriends / Planeswalkers : répond en éphémère aux 46 planeswalkers du cube, y compris Teferi ou Oko."
+          ],
+          "unfavorable": [
+            "Azorius Control : offrir une carte à un deck contrôle via le coût alternatif est catastrophique, et 4 manas se fait facilement contrer.",
+            "Boros Aggro : 4 manas est trop lent contre une courbe basse et donner une carte à {1}{B} recharge son souffle."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

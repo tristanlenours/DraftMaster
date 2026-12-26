@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Phyrexian Arena est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de pioche passif classique qui s'épanouit dans le rythme midrange_attrition du cube dès que la partie dépasse le tour 6. Posée au T3, elle enterre les decks lents sous le card advantage, mais son coût exigeant {1}{B}{B}, son absence d'impact immédiat sur le board et la perte de 1 PV par tour la rendent risquée face aux sorties explosives.",
       "pedagogy": {
-        "howToPlay": "Jouez Phyrexian Arena sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne la jouez au tour 3 que si le champ de bataille est maîtrisé ou si vous possédez déjà des bloqueurs à lien de vie et des removals bon marché. Contre un deck agressif, priorisez la survie et la défense du board, quitte à la garder en main ou à la retirer après la première manche.",
+        "keySynergies": [
+          {
+            "cardName": "Vampire Nighthawk",
+            "synergyType": "lifegain",
+            "description": "Son lien de vie compense aisément la perte de 1 PV par tour tout en protégeant votre tempo."
+          },
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "lifegain",
+            "description": "Stabilise le plateau et remonte votre total de PV pour exploiter sereinement les cartes piochées."
+          },
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "lifegain",
+            "description": "Ses capacités +1 procurent du gain de vie régulier qui neutralise l'inconvénient de l'Arène."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Solide moteur d'attrition dans les shells riches en lien de vie et anti-bêtes."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Bonne source de pioche en Orzhov où le gain de vie efface la perte de PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "hate",
+            "description": "Détruit l'enchantement pour un coût minime avant qu'il ne génère un avantage décisif."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "removal",
+            "description": "Réponse propre à 2 manas en éphémère qui l'élimine avant même votre première pioche."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "hate",
+            "description": "Bloque tout gain de vie et transforme la perte de 1 PV par tour en compte à rebours fatal."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain (génère un avantage de cartes décisif dans les parties longues)",
+            "Izzet Sorciers Spells & Tempo (force le deck réactif à gérer un permanent qui pioche en continu)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (passer son T3 sans bloquer tout en perdant des PV est souvent létal)",
+            "Mono-W / Selesnya Humains Aggro (trop lente face à une sortie agressive T1-T3)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -95,21 +152,91 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de pioche classique des guerres d'attrition qui génère une carte supplémentaire à chaque entretien pour 1 point de vie, assurant la victoire dans les parties longues. Toutefois, au tour pivot T3.5 de ce cube, investir 3 manas ({1}{B}{B}) sans affecter le plateau ni piocher immédiatement (la première carte n'arrive qu'au tour 4) est très risqué face aux decks rapides ou aux punisseurs de pioche.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la posez au tour 3 que si le plateau est calme ou déjà sécurisé par Thoughtseize et un removal économique. Contre les decks agressifs, sortez-la au sideboard : la perte de tempo combinée à la perte de vie obligatoire chaque entretien joue directement dans le plan adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Gain de PV / Pioche",
+            "description": "Transforme la perte de 1 PV de l'Arène en un gain net de +1 PV par tour (+2 PV sur la pioche, -1 PV sur l'Arène) tout en creusant votre deck."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Stabilisation",
+            "description": "Nettoie le plateau au tour 4 pour rattraper la perte de tempo du tour 3, puis l'Arène reconstruit rapidement votre main."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Tempo / Contrôle",
+            "description": "Les removals à 1 mana compensent le tour 3 passif et convertissent immédiatement vos pioches supplémentaires en contrôle du plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon moteur de grind contre contrôle et midrange, à retirer au sideboard contre aggro."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Utile dans les matchs lents si vous disposez de gain de vie pour amortir la perte de PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Punit chaque pioche supplémentaire à l'entretien par 1 dégât et une armée qui grossit, rendant l'Arène suicidaire."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Anti-Pioche",
+            "description": "Côté adverse, elle vous inflige 3 PV de perte obligatoires à chaque entretien (1 de l'Arène + 2 de Sheoldred)."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "Hate enchantement",
+            "description": "Détruit l'Arène en faisant un 2-pour-1 avant qu'elle n'ait rentabilisé son investissement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Orzhov Midrange / Golgari Rock (une carte gratuite par tour finit par submerger l'adversaire dans les parties longues)",
+            "Decks lents sans anti-enchantement (accumule un avantage décisif sur 5–6 tours)"
+          ],
+          "unfavorable": [
+            "Boros Aggro / Gruul Haste / Rakdos Sacrifice (ne fait rien au T3 et la perte de PV aide l'adversaire à vous achever au burn)",
+            "Dimir Tempo avec Orcish Bowmasters ou Sheoldred (les punisseurs de pioche retournent l'Arène contre vous)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Phyrexian Arena · FDN 180 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

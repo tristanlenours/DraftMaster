@@ -71,20 +71,68 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Fixer tricolore Mardu (R/W/B) qui arrive dégagé pour {C}, cherche une Montagne, une Plaine ou un Marais de base engagé et se recycle pour {R}{W}{B}. Il relie Rakdos, Orzhov et Boros, même si sa nature de fetchland lent convient bien mieux à Orzhov (grind/récursion) ou à un Rakdos midrange qu'à un Boros pur très agressif. Son sacrifice reste un outil précieux pour déclencher Révolte (Vengeful Rebel) et Délire (Dragon's Rage Channeler) tout en alimentant le cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Utilisez son mana incolore aux tours 1 ou 2 pour jouer vos artefacts ou sorts à coût générique (comme Experimental Synthesizer, Piggy Bank ou Thraben Inspector via un autre terrain), puis sacrifiez-le dès que vous disposez d'un mana libre. En Orzhov/Mardu, gardez-le parfois en jeu pour déclencher Vengeful Rebel au moment exact où une menace à 3 d'endurance arrive. Évitez de le jouer dans un Boros à 15-16 terrains qui a besoin de double couleur dégagée dès le tour 2.",
+        "keySynergies": [
+          {
+            "cardName": "Vengeful Rebel",
+            "synergyType": "Trigger",
+            "description": "Sacrifier Shattered Landscape pendant votre tour active Révolte sans avoir besoin de sacrifier une créature ou un artefact."
+          },
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "Enabler",
+            "description": "Ajoute le type terrain au cimetière pour atteindre Délire beaucoup plus vite dans Rakdos ou Mardu."
+          },
+          {
+            "cardName": "Ossification",
+            "synergyType": "Enabler",
+            "description": "Va chercher une Plaine, une Montagne ou un Marais de base, garantissant une cible légale pour Ossification."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "C+",
             "winrateOrScore": "Score 20.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Fixe {W}/{B}, ouvre un splash rouge (Oni-Cult Anvil, Arabella) et active Révolte."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.1",
+            "comment": "Stabilise les couleurs et aide à activer Dragon's Rage Channeler, bien que moins explosif qu'un terrain dégagé."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kumano Faces Kakkazan",
+            "synergyType": "Counterplay",
+            "description": "Dans les affrontements rapides rouges, un basique engagé au tour 1 ou 2 fait perdre l'initiative sur le board."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Hate",
+            "description": "Peut exiler le Landscape du cimetière pour freiner le Délire ou les interactions de cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups d'attrition (Orzhov, Golgari, Dimir) où le recyclage tardif et la fixation Mardu apportent une vraie souplesse."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro et Selesnya rapide qui punissent un développement ralenti avant le tour 3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

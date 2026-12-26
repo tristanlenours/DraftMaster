@@ -71,20 +71,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un planeswalker vert polyvalent qui combine présence sur le plateau (+1 pour un jeton Bête 3/3) et explosion de pioche (-3 pour piocher autant de cartes que la plus grande force de vos créatures). Dans ce cube, son coût très exigeant ({2}{G}{G}{G}) le réserve aux decks fortement verts (Green Ramp, Golgari, Gruul avec dorks), où il sert soit à stabiliser avec des 3/3, soit de « Harmonize sur stéroïdes » pour piocher 4 à 6 cartes dès le tour où il arrive. Sa faible loyauté de départ (3) le rend toutefois fragile face aux menaces à célérité et au burn.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à le sacrifier immédiatement avec son -3 dès qu'il vous permet de piocher 4 cartes ou plus contre Contrôle ou Midrange : un sorcery à 5 manas qui pioche 5 cartes est déjà excellent. Si le plateau est vide ou que vous affrontez un deck interactif, faites +1 pour créer une 3/3 qui le protège et le monte à 4 de loyauté (hors de portée de Lightning Bolt). Attention au séquençage avec le -3 : l'adversaire peut tuer votre plus grosse créature en réponse à l'activation, alors choisissez bien votre fenêtre !",
+        "keySynergies": [
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "engine",
+            "description": "Fournit facilement le triple mana vert ({G}{G}{G}) pour poser Garruk dès le tour 3."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "payoff",
+            "description": "Une 4/4 qui permet de piocher 4 cartes immédiatement via le -3 de Garruk si vous avez besoin de carburant."
+          },
+          {
+            "cardName": "Wolfir Silverheart",
+            "synergyType": "combo",
+            "description": "Associé à une autre créature, il offre une force de 8 pour piocher 8 cartes d'un coup sur le -3 de Garruk."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.4",
+            "comment": "Excellente source de recharge en cartes après avoir posé une grosse créature verte, ou générateur continu de 3/3."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
             "winrateOrScore": "Score 19.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Le -3 sur un Questing Beast ou un Surrak recharge complètement la main contre les decks Contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "counter",
+            "description": "Arrive avec la célérité, traverse le jeton 3/3 (ou le bloqueur de petite force) et élimine Garruk très rapidement."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "counter",
+            "description": "Gère proprement Garruk pour 3 manas avant qu'il ne puisse accumuler les jetons 3/3."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Lancé en réponse au -3 de Garruk sur votre plus grosse créature, il peut réduire votre pioche à zéro tout en tuant Garruk."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : enchaîner des 3/3 chaque tour ou piocher 4-5 cartes d'un coup met Contrôle sous une pression énorme.",
+            "Orzhov Midrange & Recursion : les jetons 3/3 gagnent la guerre d'usure contre les removals ciblés."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : un coût {2}{G}{G}{G} lent et une loyauté de 3 vulnérable aux attaquants rapides et au burn.",
+            "Sneak Attack / Show and Tell : trop lent pour perturber une sortie combo T3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

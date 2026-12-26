@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
@@ -106,21 +107,91 @@
         "restock-to-bottom"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Incarnation gratuite (via Évocation) qui sert de filet de sécurité crucial dans ce cube face à Dimir Reanimator, Recurring Nightmare, Uro et Snapcaster Mage. En dehors de son rôle anti-cimetière à 0 mana, son corps 3/4 Flash avec la Portée au tour 3 en fait un excellent bloqueur surprise contre les menaces volantes ou rapides (Vendilion Clique, Brazen Borrower, Dragonlord Ojutai) au tour pivot. Sa cote modeste reflète le fait que son Évocation coûte une carte (2-pour-1 en votre défaveur) si vous n'avez pas de blink pour la garder.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre Reanimator, attendez que l'adversaire lance Reanimate ou Animate Dead et cible son monstre avant d'évoquer Endurance en réponse : le cimetière est remis sous la bibliothèque et son sort échoue sans cible ! N'évoquez pas Endurance gratuitement à la légère si vous pouvez la lancer normalement pour {1}{G}{G} en phase de combat adverse pour tendre une embuscade à un attaquant. Si vous avez Ephemerate en main, évoquez Endurance pour 0 mana puis clignotez-la avant que le déclencheur de sacrifice ne se résolve afin de conserver la 3/4 en jeu !",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo Évocation + Blink",
+            "description": "Clignoter Endurance en réponse à son déclencheur de sacrifice d'Évocation vous laisse une 3/4 Flash Portée pour un mana blanc et vide deux fois un cimetière."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Boîte à outils instantanée",
+            "description": "Permet de tutoriser Endurance en éphémère en réponse à un Entomb ou un Reanimate pour briser instantanément la combo adverse."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Synergie Blink",
+            "description": "Permet de réutiliser l'effet d'Endurance en milieu de partie pour contrôler à nouveau le cimetière adverse ou le vôtre contre la meule."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Assurance gratuite contre Reanimator et bloqueur Flash/Portée très utile pour protéger vos planeswalkers."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
-            "grade": "D",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de boîte à outils idéale sur Survival of the Fittest contre les decks cimetière ou volants."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Removal économique",
+            "description": "Détruit Endurance proprement pour 2 manas malgré son endurance de 4 dès qu'elle est posée en jeu."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil économique",
+            "description": "Exile la 3/4 pour un mana blanc, punissant une embuscade de combat ou une ligne Évocation + Ephemerate."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal gratuit",
+            "description": "Élimine gratuitement Endurance (créature verte non-noire) même si l'adversaire est engagé, brisant votre tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator & Orzhov Recursion (coupe net Entomb/Reanimate, Unburial Rites et Lurrus à 0 mana)",
+            "Izzet Spells & Dimir Tempo (la 3/4 Flash Portée intercepte les volants et vide le cimetière avant Snapcaster Mage ou Treasure Cruise)"
+          ],
+          "unfavorable": [
+            "Azorius Control (si le cimetière n'est pas central, une 3/4 est souvent un simple corps honnête qui souffre des sweepers)",
+            "Gruul Stompy & Green Ramp (les grosses créatures terrestres dépassent vite une 3/4)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "restock-to-bottom"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Endurance · MH2 317 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

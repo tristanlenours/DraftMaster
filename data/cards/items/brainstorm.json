@@ -38,7 +38,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
@@ -136,21 +137,94 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Dans un cube Peasant sans fetchlands classiques, Brainstorm est moins un cantrip générique qu'un véritable déclencheur de combos : il pioche 3 cartes en éphémère pour {U}, déclenchant instantanément Mischievous Mystic (2e carte) ET ramenant gratuitement tous vos Sneaky Snacker du cimetière (3e carte) même pendant le tour adverse. Sans effets de mélange (Fabled Passage, Landscapes) ou de meule/défausse, il peut toutefois vous enfermer deux tours avec deux cartes mortes sur le dessus de votre bibliothèque (« Brainstorm lock »).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne lancez presque JAMAIS Brainstorm au tour 1 sans raison urgente : gardez-le en main jusqu'à avoir un moyen de mélanger (Fabled Passage, un terrain Landscape) ou un payoff en jeu/cimetière (Mischievous Mystic, Sneaky Snacker). En réponse à une défausse adverse (Deep-Cavern Bat), cachez vos deux meilleures cartes sur le dessus de votre bibliothèque pour les protéger ! Si vous avez Sneaky Snacker au cimetière, lancez Brainstorm à la fin du tour adverse pour le ramener prêt à attaquer dès votre tour.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "Payoff Draw-Two",
+            "description": "Un seul Brainstorm déclenche le Mystic pour créer un jeton Fée 1/1 volant, y compris pendant le tour adverse."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "Combo 3e carte",
+            "description": "Pioche 3 cartes d'un coup, ramenant gratuitement tous les Sneaky Snacker de votre cimetière directement en jeu."
+          },
+          {
+            "cardName": "Fabled Passage",
+            "synergyType": "Effet de mélange",
+            "description": "Permet de mélanger les deux pires cartes replacées sur le dessus de la bibliothèque, transformant Brainstorm en véritable Ancestral Recall miniature."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Déclenche Mischievous Mystic et ressuscite Sneaky Snacker en éphémère pour un seul mana."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "C+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Sort non-créature à 1 mana efficace surtout si vous avez des moyens de mélanger ou filtrer le dessus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "Perturbation main",
+            "description": "Vous force parfois à lancer Brainstorm trop tôt pour cacher vos meilleures cartes, ou punit une main figée."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Si vous lancez Brainstorm en fin de tour pour sauver votre main ou déclencher Snacker, un contre-sort brise votre séquence."
+          },
+          {
+            "cardName": "Heartfire Hero",
+            "synergyType": "Pression aggro",
+            "description": "La pression extrême de Boros punit les mains qui dépensent du mana à filtrer sans affecter le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : vous donne le temps d'assembler vos combos Draw-Two et de protéger vos meilleures cartes contre la défausse.",
+            "Dimir Draw-Two & Control : excellent en miroir de contrôle pour trouver le bon contre-sort ou ressusciter Sneaky Snacker en fin de tour."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : ne gère aucune menace et risque de vous laisser bloqué sur des cartes mortes si vous n'avez pas de mélange.",
+            "Rakdos Artifacts & Sacrifice : le rythme rapide ne laisse pas toujours le luxe d'attendre le tour idéal pour le lancer."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sneak_show",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cantrip"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Brainstorm · SLP 1 · EN.",
+      "tier": "C",
       "metaBonus": 4,
       "metaRole": "support"
     }

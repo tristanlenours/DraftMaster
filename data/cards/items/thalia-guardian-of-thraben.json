@@ -44,7 +44,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Thalia, Guardian of Thraben est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -75,24 +76,69 @@
         "counters"
       ],
       "scoreModifier": 8,
-      "analysis": "Moteur de l'archétype Humains, prend rapidement de la valeur avec les synergies tribales.",
+      "analysis": "Thalia, Guardian of Thraben est la taxe anti-sort la plus efficace du cube, doublée d'un solide corps 2/1 initiative qui porte le type Humain. Elle freine drastiquement les decks Izzet Sorciers, les ramp spells verts (Cultivate, Green Sun's Zenith), les mana rocks chromatiques et les wraths T4 qui passent à 5 manas — exactement ce dont Humains Aggro a besoin pour passer sous le tour pivot. Son coût symétrique vous impose toutefois de construire un deck très majoritairement composé de créatures.",
       "keyPairs": [
         "Champion of the Parish",
         "Thalia's Lieutenant"
       ],
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Posez-la impérativement au tour 2 sur la play pour casser la courbe des decks sorts ou ramp avant qu'ils ne puissent lancer leurs accélérateurs ou leurs cantrips. En combat, son initiative lui permet de dissuader les 2/1 et 2/2 adverses (Gobelins, Elfes) ; boostée par Luminarch Aspirant ou Thalia's Lieutenant, elle devient un cauchemar à bloquer. Pensez à limiter vos propres sorts non-créatures (équipements, éphémères) quand vous la jouez.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "La passe rapidement 3/2 ou 4/3 initiative, la rendant quasiment imbattable au combat au sol."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Empêche l'adversaire de s'en débarrasser facilement avec un blast ou un anti-créature, prolongeant la taxe plusieurs tours."
+          },
+          {
+            "cardName": "Maul of the Skyclaves",
+            "synergyType": "pump",
+            "description": "Malgré la taxe de 1 mana pour lancer le Maul, une Thalia équipée 4/3 vol initiative clôt très vite la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "HUMANS",
-            "grade": "B-",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Hatebear tribal parfait qui retarde les wraths et les anti-créatures tout en déclenchant vos synergies Humains."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Comme Thalia est légendaire, Karakas la renvoie gratuitement en main à chaque tour, annulant totalement sa pression."
+          },
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "removal",
+            "description": "Même taxé à 2 manas, tue Thalia proprement grâce à son endurance de 1 et l'exile."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Même pour 3 manas avec la taxe, détruit Thalia et un autre petit Humain en un seul sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : taxe chaque cantrip, contre-sort et Flame of Anor, étranglant complètement le plan de jeu adverse.",
+            "5-Color Chromatic Legends & Domain : retarde les mana rocks, Cultivate et les wraths d'un tour crucial."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm : un deck presque 100 % créatures qui ignore largement la taxe de Thalia.",
+            "Rakdos Gobelins Aggro & Burn : les nombreux Gobelins et blasts peu chers la gèrent facilement malgré la taxe."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -159,6 +205,24 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:equipment",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "alliteration",
+        "card-names",
+        "cost-increaser"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Humains et taxation. Soutien pour Stoneforge et équipements. Mina Harker · VOW 331 · EN.",
+      "tier": "C",
       "metaBonus": 8,
       "metaRole": "key"
     }

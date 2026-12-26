@@ -72,20 +72,75 @@
         "cycle-mh2-bridge"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Rustvale Bridge est le bi-terrain artefact indestructible de Boros (blanc-rouge), utile aussi bien pour les decks aggro bicolores que pour les decks midrange blanc qui splashent du burn rouge. Son indestructibilité le protège de Mold Shambler et son type artefact offre une synergie directe avec Cranial Plating. Son arrivée engagée demande cependant une gestion stricte de la courbe dans les listes agressives.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Glissez Rustvale Bridge dans votre séquence au tour où vous n'avez pas besoin de tout votre mana (souvent tour 1 sans drop à 1 mana, ou tour 3 avec un sort à 2 manas). Attention : il ne compte ni comme Plaine ni comme Montagne pour Wild Nacatl ou Fireblast. Si vous jouez Kor Skyfisher, évitez de le remonter tôt sauf nécessité absolue afin de ne pas casser votre tempo.",
+        "keySynergies": [
+          {
+            "cardName": "Wojek Halberdiers",
+            "synergyType": "enabler",
+            "description": "Garantit les couleurs R/W précises pour lancer cette 3/2 agressive et déclencher le Bataillon."
+          },
+          {
+            "cardName": "Goblin Legionnaire",
+            "synergyType": "enabler",
+            "description": "Fournit à la fois le rouge et le blanc pour lancer la créature et activer ses capacités de dégâts ou de prévention."
+          },
+          {
+            "cardName": "Cranial Plating",
+            "synergyType": "synergy",
+            "description": "Ajoute un artefact indestructible sur le champ de bataille pour amplifier gratuitement les dégâts d'un attaquant équipé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "R"
+            ],
+            "archetype": "White Weenie & Equipment",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Permet un splash rouge pour le burn et les menaces Boros, tout en comptant comme artefact pour Cranial Plating."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C-",
+            "archetype": "Red Deck Wins",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Utile uniquement si vous splashez du blanc (Goblin Legionnaire, Wojek Halberdiers, Orim's Thunder) ; trop lent en mono-rouge pur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Capsize",
+            "synergyType": "counter",
+            "description": "Contournant l'indestructibilité, Capsize renvoie le pont en main et vous inflige un tour de retard à chaque repose."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "counter",
+            "description": "Le mana perdu à l'arrivée engagée rend vos créatures clés vulnérables aux contres gratuits de tempo."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "counter",
+            "description": "En miroir agressif, un terrain engagé sans gain de vie laisse l'initiative au joueur qui déroule sur terrains dégagés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Recursion & Tortured Existence : immunisé contre Mold Shambler, il assure un accès durable au burn de finition et au removal blanc.",
+            "Orzhov Extort & Drain : fixe fiablement les sorts Boros polyvalents comme Orim's Thunder contre les enchantements noirs et blancs."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : perdre un tour de tempo sans gagner de vie est coûteux dans une course rapide.",
+            "Dimir Evasion & Ninjutsu Tempo : entrer engagé complique la réponse immédiate aux menaces évasives tour 1-2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

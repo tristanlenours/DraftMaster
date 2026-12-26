@@ -75,20 +75,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Pierre angulaire absolue de l'archétype Azorius Bounce Value et l'un des meilleurs tours 1 blancs du cube. En remontant dès le tour 2 un permanent à ETB (Thraben Inspector, Novice Inspector, Cryogen Relic ou Glass Casket), elle se transforme en 2/2 vol pour un seul mana tout en relançant votre moteur de valeur avant le tour pivot T3-T4. Elle demande toutefois une densité suffisante de cibles non-Fée à bas coût pour ne pas rester une simple 1/1 vol.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne la jouez presque jamais à vide au tour 1 : attendez le tour 2 pour remonter un permanent joué au tour 1 (Inspecteur, Portable Hole, Mishra's Bauble) et profiter immédiatement du marqueur +1/+1. Attention à la restriction « non-Fée » : elle ne peut pas remonter une autre Nurturing Pixie ni une Faerie Dreamthief, mais peut remonter des artefacts et enchantements.",
+        "keySynergies": [
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "Combo T1-T2 Bounce",
+            "description": "Séquence d'ouverture emblématique : Inspecteur T1, Pixie T2 (2/2 vol) + rejouer Inspecteur pour accumuler deux Indices."
+          },
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "Bounce d'artefact ETB",
+            "description": "Remonter Cryogen Relic permet de rejouer un moteur de pioche et d'étourdissement à répétition."
+          },
+          {
+            "cardName": "Glass Casket",
+            "synergyType": "Reset de removal",
+            "description": "Permet de réinitialiser Glass Casket pour exiler une créature adverse plus dangereuse en milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
             "grade": "A-",
             "winrateOrScore": "Score 31.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Moteur principal de l'archétype : 2/2 vol pour {W} qui recycle tous vos permanents à ETB."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B",
+            "winrateOrScore": "Score 31.7",
+            "comment": "Rejoue vos créatures à ETB noires et blanches ou vos removals comme Glass Casket."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fungal Infection",
+            "synergyType": "Réponse à l'ETB",
+            "description": "Lancée en réponse à la capacité d'arrivée de Pixie, elle la tue tant qu'elle est encore 1/1 avant qu'elle ne reçoive son marqueur."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Burn 1 mana",
+            "description": "Inflige 2 dégâts pour {R}, ce qui tue Pixie même après qu'elle a reçu son marqueur +1/+1."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal 1 mana",
+            "description": "L'élimine pour {B} aussi bien en 1/1 qu'en 2/2 (force + endurance = 4)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : l'évasion dans les airs combinée au recyclage d'ETB surclasse leurs échanges au sol.",
+            "Dimir Draw-Two & Control : met une pression aérienne rapide dès le tour 2 tout en générant un avantage en cartes durable."
+          ],
+          "unfavorable": [
+            "Rakdos Artifacts & Sacrifice : les nombreux anti-créatures à 1-2 mana et pings peuvent interrompre votre séquençage de bounce.",
+            "Gruul Ramp, Fight & Landfall : les créatures à portée comme Twinshot Sniper ou Hivespine Wolverine bloquent net sa progression aérienne."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

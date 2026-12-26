@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Finale of Devastation est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,23 +66,86 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 22.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Elvish Warmaster est à la fois le meilleur générateur de présence large des Elfes dès le tour 2 et un finisseur intégré capable de convertir votre excès de mana au tour 4–5. En doublant la cadence d'arrivée de vos Elfes grâce à ses jetons 1/1, il accélère exponentiellement les synergies tribales comme Elvish Archdruid et Gaea's Cradle. Sa limite est son corps fragile de 2/2 qui attire immédiatement les anti-bêtes avant qu'il ne puisse accumuler de la valeur.",
       "pedagogy": {
-        "howToPlay": "Jouez Finale of Devastation sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tour 2 si la voie est libre, ou attendez tour 3 pour jouer un Elfe à 1 mana dans la foulée et garantir au moins un jeton avant qu'il ne meure. Sa capacité ne se déclenche qu'une fois par tour, mais elle fonctionne aussi pendant le tour adverse via un effet à éphémère comme Collected Company. En fin de partie, gardez {5}{G}{G} ouvert pour menacer contact mortel en attaque comme en défense.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "combo",
+            "description": "Déclenche la création d'un jeton à son arrivée, puis génère l'énorme quantité de mana nécessaire pour activer le boost {5}{G}{G}."
+          },
+          {
+            "cardName": "Collected Company",
+            "synergyType": "synergy",
+            "description": "Permet de poser des Elfes en éphémère pendant le tour adverse pour déclencher un jeton supplémentaire d'Elvish Warmaster."
+          },
+          {
+            "cardName": "Ezuri, Renegade Leader",
+            "synergyType": "payoff",
+            "description": "Transforme l'armée de jetons 1/1 produite par Warmaster en vague létale avec piétinement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A-",
             "winrateOrScore": "Score 22.9",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Moteur de jetons et finisseur tribal de premier plan, indispensable dans le plan swarm des Elfes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Son endurance de 2 en fait une cible facile pour 1 mana avant qu'il ne génère des jetons."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "counter",
+            "description": "Nettoie Warmaster et toute son armée de jetons 1/1 d'un coup tout en drainant vos points de vie."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "counter",
+            "description": "Punit durement l'étalement sur le plateau en exilant tous les Elfes et jetons."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange à anti-bêtes ciblés (Vampires, Loups) : même s'il meurt après un tour, ses jetons laissent déjà de la valeur.",
+            "Matchups lents (5-Color, Dragons) : déborde rapidement le plateau et punit tout blocage avec contact mortel."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Burn : ses 2 d'endurance meurent sur n'importe quel sort de dégâts directs.",
+            "Contrôle avec wraths (Anges, 5-Color) : incite à sur-étendre le plateau face à Sunfall ou The Meathook Massacre."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp",
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "cycle-war-finale",
+        "cycle",
+        "tutor-creature"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Ramp et Natural Order, Selesnya et mana infini. Finale of Devastation · CMM 700 · EN.",
+      "tier": "C+",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Finale of Devastation",

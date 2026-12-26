@@ -74,20 +74,75 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Équivalent vert de Gurmag Angler : grâce à Fouille (Delve), il arrive souvent pour {1}{G} ou {G} dès le tour 3-4, offrant un 4/4 Piétinement hors norme au tour pivot. Son coût réduit permet de jouer deux sorts dans le même tour (ex. Mandrills + removal ou trick) pour renverser brutalement le tempo de la partie.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Remplissez vite le cimetière avec des terrains fetch (Evolving Wilds, Terramorphic Expanse), du cycle (Krosan Tusker), du burn ou des échanges précoces pour le lancer à prix cassé tour 3-4. En Golgari, discipline stricte lors de la Fouille : exilez d'abord les terrains et sorts, et gardez vos meilleures créatures au cimetière si vous jouez Tortured Existence ou Gravedigger. Contre Bleu, méfiez-vous des renvois en main après avoir vidé votre cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Krosan Tusker",
+            "synergyType": "cimetière",
+            "description": "Cycler Krosan Tusker au tour 3 remplit le cimetière et trouve un terrain, facilitant un Mandrills à prix réduit au tour 4."
+          },
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "cimetière",
+            "description": "Met immédiatement une carte gratuite au cimetière pour accélérer la Fouille sans dépenser de sort."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "En Gruul, met 3 cartes au cimetière dès le tour 1 pour déployer un 4/4 Piétinement dès le tour 2-3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY",
-            "grade": "C",
+            "archetype": "Gruul Stompy",
+            "grade": "B",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Permet des tours pivots explosifs avec un 4/4 Piétinement pour 1-2 mana suivi de burn ou Rancor."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Très fort au tempo si vous avez assez de fetchs et sorts à exiler sans cannibaliser Tortured Existence."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "removal",
+            "description": "Ses 4 dégâts pour un seul mana rouge éliminent exactement le 4/4 même lorsqu'il n'a coûté que {G}."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "removal",
+            "description": "Répond gratuitement au Mandrills en annulant le gain de tempo offert par la Fouille."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "tempo",
+            "description": "Le renvoyer en main une fois votre cimetière vidé le rend souvent très difficile à relancer rapidement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins et White Weenie : un 4/4 Piétinement pour 1-2 mana tour 3-4 survit à Lightning Bolt et domine immédiatement le sol.",
+            "Izzet Burn & Spells : met une grosse pression au tempo tout en perçant les petits bloqueurs grâce au Piétinement."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Man-o'-War et Mist Raven sont dévastateurs après avoir vidé le cimetière pour la Fouille.",
+            "Rakdos Pestilence Attrition : les removals durs bon marché gèrent efficacement une menace sans ETB."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

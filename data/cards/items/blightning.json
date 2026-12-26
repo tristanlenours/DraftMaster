@@ -70,21 +70,63 @@
         "cycle-a25-draft-signpost"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Blightning combine défausse et burn dans un rituel à 3 mana qui met une pression hybride redoutable avant le Tour Pivot. Infliger 3 dégâts tout en arrachant deux cartes met les decks lents dans une position intenable, à condition que l'adversaire ait encore des cartes en main. Son principal défaut est d'être une pioche faible en fin de partie lorsque la main adverse est déjà vide.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Lancez Blightning idéalement au tour 3 ou 4, quand l'adversaire a encore 3 à 4 cartes en main mais n'a pas encore déployé ses menaces majeures. Ne le jouez pas à l'aveugle si l'adversaire joue Golgari avec Tortured Existence ou des cartes à Flashback comme Deep Analysis, sous peine de lui offrir de la valeur gratuite.",
+        "keySynergies": [
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "synergy",
+            "description": "Enchaîner Hymn tour 2 puis Blightning tour 3 vide intégralement la main adverse avant le Tour Pivot."
+          },
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "synergy",
+            "description": "Maintient la pression sur la main adverse tout en développant le board au tour 3-4."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "payoff",
+            "description": "Les 3 dégâts directs de Blightning mettent rapidement l'adversaire à portée de finition au burn."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ATTRITION",
-            "grade": "D+",
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "C+",
             "winrateOrScore": "Score 17.5",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Outil de pression et de card advantage efficace pour vider la main des decks contrôle au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange 2 mana contre un rituel à 3 mana en protégeant la main et les points de vie."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "hate",
+            "description": "Transforme les créatures défaussées en ressources immédiatement récupérables au cimetière."
+          },
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "punisher",
+            "description": "Offre à l'adversaire une cible de défausse idéale qui lui permet de piocher deux cartes via Flashback."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink et Green Ramp qui gardent des cartes en main et souffrent énormément de la perte de ressources."
+          ],
+          "unfavorable": [
+            "Golgari Recursion (qui exploite le cimetière) et White Weenie / RDW qui vident leur main trop vite."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

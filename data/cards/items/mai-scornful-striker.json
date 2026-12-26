@@ -68,20 +68,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 9.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Créature 2/2 initiative qui agit comme une pièce de haine symétrique punissant chaque sort non-créature de 2 points de vie. Son statut d'Humain lui donne une petite accroche dans les decks agressifs Orzhov/Mardu, mais dans un cube très majoritairement orienté créatures tribales, son effet déclenché manque souvent d'impact face aux armées d'Elfes, Gobelins ou Vampires. Elle brille surtout comme menace anti-sorts contre Izzet Sorciers et les decks 5-Couleurs gourmands en mana rocks et piocheurs.",
       "pedagogy": {
-        "howToPlay": "Jouez Mai, Scornful Striker sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez Mai tôt pour taxer les sorts de pioche, de ramp non-créature et les removals adverses dès les tours 2-3. Attention à la symétrie de sa capacité : elle vous inflige aussi 2 dégâts sur vos propres removals, planeswalkers ou enchantements (comme Black Market Connections), donc privilégiez un deck riche en créatures. En combat, son initiative lui permet de bloquer ou d'attaquer efficacement les petits drops à 2 d'endurance.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Synergie tribale",
+            "description": "Profite du type Humain de Mai pour la grossir et la rendre bien plus dangereuse avec son initiative."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe anti-sorts",
+            "description": "Double punition contre les decks sorts : chaque éphémère ou rituel coûte 1 mana de plus ET 2 points de vie."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression PV",
+            "description": "Combine pression constante sur les points de vie et interdiction de se soigner pour fermer rapidement la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C-",
             "winrateOrScore": "Score 9.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Humain T2 avec initiative qui met la pression aux decks sorts en splash noir."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "D",
+            "winrateOrScore": "Score 9.0",
+            "comment": "Hors tribu Vampire, à réserver au sideboard ou contre un pod riche en contrôle/sorciers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal efficace",
+            "description": "L'élimine pour 1 mana malgré la perte de 2 PV, avant que la taxe ne s'accumule."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Étant légendaire, Mai est renvoyée en main gratuitement avant que l'adversaire ne lance ses sorts non-créatures."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil efficace",
+            "description": "L'exile pour 1 mana blanc et redonne même 2 PV si besoin (même si le contrôleur de Swords perd 2 PV, Mai disparaît définitivement)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : chaque cantrip, contre-sort ou Flame of Anor coûte 2 PV douloureux.",
+            "5-Color Chromatic Legends & Domain : punit les artefacts de mana, tuteurs et sorts de pioche."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm et Rakdos Gobelins : jouent presque exclusivement des créatures, rendant sa capacité quasi inexistante.",
+            "Orzhov/Mono-W Anges & Clercs : leur gain de vie massif annule totalement les pertes de 2 PV."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

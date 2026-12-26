@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Glorybringer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang F (Score : 15.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Glorybringer est l'une des meilleures créatures de tempo du cube : un Dragon 4/4 vol et célérité à 5 manas qui élimine immédiatement une créature non-Dragon adverse (jusqu'à 4 d'endurance) dès sa première attaque. Dans un cube tribal rempli de seigneurs, de clercs et de moteurs à 3–4 d'endurance, son Surmenage (Exert) crée un renversement de plateau brutal dès le tour 4 (avec ramp) ou 5. Sa principale limite est que son déclencheur ne peut pas cibler les Dragons adverses et qu'il reste engagé au tour suivant si vous le surmenez.",
       "pedagogy": {
-        "howToPlay": "Jouez Glorybringer sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Accélérez-le au tour 4 via un dork ou Sarkhan pour punir immédiatement le tour pivot adverse. Ne le surmenez pas systématiquement : si la cible adverse n'est pas critique et que vous avez besoin de bloquer ou d'infliger 4 dégâts au tour suivant pour tuer, attaquez sans surmenage. Pensez que la cible des 4 dégâts doit être choisie lors de la déclaration des attaquants : un removal instantané adverse joué en début de combat l'empêchera de déclencher sa capacité.",
+        "keySynergies": [
+          {
+            "cardName": "Sarkhan, Fireblood",
+            "synergyType": "Accélération Dragon",
+            "description": "Permet de lancer Glorybringer dès le tour 4 grâce à ses 2 manas dédiés aux Dragons."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "Copie de Dragon",
+            "description": "Crée un second Glorybringer jeton avec la célérité capable lui aussi de se surmener pour infliger 8 dégâts de removal cumulés."
+          },
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "Dégâts tribaux",
+            "description": "Ajoute des dégâts directs à son arrivée en jeu avant même qu'il ne déclare son attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Menace aérienne de tempo exceptionnelle qui accélère la course tout en tuant les seigneurs adverses."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Excellent haut de courbe agressif offrant évasion, célérité et gestion de créature intégrée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Baneslayer Angel",
+            "synergyType": "Protection tribale",
+            "description": "Sa protection contre les Dragons l'immunise au Surmenage et aux dégâts de combat de Glorybringer tout en le bloquant sans risque."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal efficace",
+            "description": "Exile Glorybringer en début de combat pour 1 mana avant qu'il ne puisse attaquer ni déclencher son Surmenage."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal ciblé",
+            "description": "Le détruit à vitesse d'éphémère pour 2 manas, coupant net la tentative de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-W / Selesnya Humains Aggro (tue un seigneur ou bloqueur clé en vol tout en infligeant 4 dégâts aériens)",
+            "Golgari Elfes Ramp & Swarm (élimine Elvish Archdruid ou Ezuri à vue et domine les airs)"
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes (son Surmenage ne peut pas cibler les Dragons adverses)",
+            "Orzhov/Mono-W Anges & Clercs (Baneslayer Angel et les gros Anges à 5+ d'endurance lui barrent la route)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -150,6 +207,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Glorybringer · PAKH 134 · EN.",
+      "tier": "F",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Annonciateur de gloire",

@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.8).",
@@ -69,20 +70,74 @@
         "bottom-deck-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Le meilleur sort de sélection à vitesse d'éphémère pour 2 mana du cube : creuser quatre cartes d'un coup en fin de tour adverse permet de trouver exactement la pièce manquante autour du tour pivot T4-T5 (terrain, contre, anti-enchantement ou menace). Sa vraie puissance réside dans sa synergie naturelle avec les contres-sorts à 2 mana (Counterspell, Mana Leak, Lose Focus), vous permettant de jouer en réactif sans jamais perdre de mana. Sa limite : dépenser 2 mana sans toucher le board reste risqué contre les départs aggro les plus rapides.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne le lancez en phase principale que si vous risquez de manquer votre terrain du tour. Dans tous les autres cas, passez le tour avec {1}{U} ou {U}{U} ouvert pour représenter Mana Leak ou Counterspell, puis résolvez Impulse à la fin du tour adverse avec une information complète sur la table.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "posture-ephemere",
+            "description": "Duo idéal « draw-go » : si l'adversaire refuse de jouer dans vos deux mana bleus, Impulse convertit ce mana en sélection sur 4 cartes."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "posture-ephemere",
+            "description": "Partage exactement le coût {1}{U}, rendant votre mana ouvert illisible entre contre-sort et pioche."
+          },
+          {
+            "cardName": "Izzet Chronarch",
+            "synergyType": "recursion-sorts",
+            "description": "Récupérer Impulse au cimetière permet de creuser 4 nouvelles cartes pour trouver la carte qui ferme la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Creuse profondément vers vos blasts, Treasure Cruise ou réponses sans baisser votre garde."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Complément parfait des contres-sorts pour stabiliser votre milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Contre gratuitement un Impulse lancé sur vos deux seuls mana engagés en début de partie."
+          },
+          {
+            "cardName": "Force Spike",
+            "synergyType": "contre-tempo",
+            "description": "Punit le lancement d'Impulse en fin de tour quand vous engagez tout votre mana tôt dans la partie."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "pression-aggro",
+            "description": "Face à une pression tour 1 agressive, consacrer le tour 2 à filtrer sa main sans bloquer ni tuer peut coûter la course."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence, Orzhov Extort & Golgari Recursion : dans les parties longues, creuser 4 cartes vers vos meilleures réponses est décisif.",
+            "Azorius Fliers : excelle dans les duels de tempo et de contres à vitesse d'éphémère."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & White Weenie : investir 2 mana sans affecter la table est dangereux contre des sorties très rapides."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -117,6 +172,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sneak_show",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "bottom-deck-manipulation"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Impulse · V13 5 · EN.",
+      "tier": "C-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Impulsion",

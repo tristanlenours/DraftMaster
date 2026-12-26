@@ -86,9 +86,26 @@ export function escapeHtml(str) {
 }
 
 // App State
+// The catalogue supplies Oracle facts. A published singleton cube can pin its own scans.
+export function withPublishedPrint(card, cubeKey) {
+  const print = state.publishedPrints[cubeKey]?.get(card.oracleId);
+  if (!print) return card;
+  const { printingId, setCode, collectorNumber, lang, doubleFaced } = print;
+  return {
+    ...card,
+    workshopPrint: printingId,
+    scryfallId: printingId,
+    setCode,
+    collectorNumber,
+    lang,
+    doubleFaced,
+  };
+}
+
 export const state = {
   activeCubeKey: CUBE_KEYS.TITOU,
   cubesMeta: {},
+  publishedPrints: {},
   cards: [],
   selectedType: "ALL",
   selectedCosts: new Set(),
@@ -120,6 +137,8 @@ export const elements = {
   viewDraft: document.getElementById("view-draft"),
   viewRecords: document.getElementById("view-records"),
   viewAdmin: document.getElementById("view-admin"),
+  viewPick: document.getElementById("view-pick"),
+  viewQuiz: document.getElementById("view-quiz"),
   viewMulti: document.getElementById("view-multi"),
   viewTournaments: document.getElementById("view-tournaments"),
   viewDeckLab: document.getElementById("view-deck-lab"),
@@ -132,6 +151,8 @@ export const elements = {
   navBtnBots: document.getElementById("nav-btn-bots"),
   navBtnDraft: document.getElementById("nav-btn-draft"),
   navBtnRecords: document.getElementById("nav-btn-records"),
+  navBtnPick: document.getElementById("nav-btn-pick"),
+  navBtnQuiz: document.getElementById("nav-btn-quiz"),
   navBtnMulti: document.getElementById("nav-btn-multi"),
   navBtnTournaments: document.getElementById("nav-btn-tournaments"),
   navBtnDeckLab: document.getElementById("nav-btn-deck-lab"),
@@ -148,6 +169,8 @@ export const elements = {
   mobileNavBots: document.getElementById("mobile-nav-bots"),
   mobileNavDraft: document.getElementById("mobile-nav-draft"),
   mobileNavRecords: document.getElementById("mobile-nav-records"),
+  mobileNavPick: document.getElementById("mobile-nav-pick"),
+  mobileNavQuiz: document.getElementById("mobile-nav-quiz"),
   mobileNavMulti: document.getElementById("mobile-nav-multi"),
   mobileNavTournaments: document.getElementById("mobile-nav-tournaments"),
   mobileNavDeckLab: document.getElementById("mobile-nav-deck-lab"),
@@ -256,6 +279,13 @@ export const elements = {
   modalPedagogyPlay: document.getElementById("modal-pedagogy-play"),
   modalArchetypeRows: document.getElementById("modal-archetype-rows"),
   modalSynergiesGrid: document.getElementById("modal-synergies-grid"),
+  modalKryptonitesSection: document.getElementById("modal-kryptonites-section"),
+  modalMatchupsBox: document.getElementById("modal-matchups-box"),
+  modalMatchupsFavorableWrap: document.getElementById("modal-matchups-favorable-wrap"),
+  modalMatchupsFavorable: document.getElementById("modal-matchups-favorable"),
+  modalMatchupsUnfavorableWrap: document.getElementById("modal-matchups-unfavorable-wrap"),
+  modalMatchupsUnfavorable: document.getElementById("modal-matchups-unfavorable"),
+  modalKryptonitesGrid: document.getElementById("modal-kryptonites-grid"),
   modalCrossCubeSection: document.getElementById("modal-cross-cube-section"),
   modalCrossCubeCards: document.getElementById("modal-cross-cube-cards"),
   qValOpening: document.getElementById("q-val-opening"),

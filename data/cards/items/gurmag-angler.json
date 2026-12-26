@@ -72,14 +72,24 @@
         "zombie"
       ],
       "scoreModifier": 0,
-      "analysis": "Une 5/5 pour 1 mana noir qui échappe à Lightning Bolt et bloque tout le format. La terreur des champs de bataille Pauper.",
+      "analysis": "Gurmag Angler est l'une des menaces les plus dominantes de hugues_pauper (Tier A+) : dans un cube 100 % communes où la majorité des créatures sont des 2/2 ou 3/3, poser un 5/5 pour un seul mana noir autour du tour 3-4 brise les mathématiques du combat. De plus, son endurance de 5 et sa couleur noire le mettent à l'abri de Lightning Bolt, Flame Slash, Disfigure, Snuff Out, Doom Blade et même des quatre premières activations de Pestilence.",
       "pedagogy": {
-        "howToPlay": "Remplissez votre cimetière au T1-T2 avec des cantrips ou de la défausse (Thought Scour, Looting) pour poser la 5/5 dès le T3 avec du mana de contre ouvert.",
+        "howToPlay": "Séquencez vos sorts bon marché (cantrips, défausse, terrains fetch, removals gratuits comme Snuff Out) durant les trois premiers tours afin de poser Gurmag Angler dès le tour 3-4, idéalement avec un mana ouvert pour protéger votre avance. Ne surexilez jamais une ressource clé de cimetière si vous pouvez payer {1}{B} ou {2}{B} à la place. Contre les decks bleus, évitez de vider tout votre cimetière dans un Man-o'-War ou un Repulse évident sans filet de sécurité.",
         "keySynergies": [
           {
-            "cardName": "Counterspell",
-            "synergyType": "Menace Protégée",
-            "description": "Poser Gurmag pour 1 mana et garder UU ouvert pour contrer la réponse adverse."
+            "cardName": "Snuff Out",
+            "synergyType": "Tempo",
+            "description": "Dégage le bloqueur adverse pour 0 mana et place aussitôt une carte de plus au cimetière pour lancer le 5/5 dans le même tour."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "Enabler",
+            "description": "Remplit le cimetière de trois cartes pour {R} et permet des sorties explosives de Gurmag Angler dès le tour 3."
+          },
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "Enabler",
+            "description": "Assure la stabilité de mana tout en offrant une carte gratuite à exiler pour la Fouille."
           }
         ],
         "archetypeFit": [
@@ -88,12 +98,49 @@
               "U",
               "B"
             ],
-            "archetype": "Dimir Delver / Delve",
-            "grade": "S",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "A+",
             "winrateOrScore": "Score 39.0",
-            "comment": "L'horloge de fin de partie la plus intimidante."
+            "comment": "Les cantrips, contres et fetchs le posent dès le tour 3-4 tout en gardant Daze ou Counterspell ouvert."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "A",
+            "winrateOrScore": "Score 39.0",
+            "comment": "Profite du cyclage et de la défausse pour écraser le sol très tôt, en exilant les cartes non-récursives."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "Tempo",
+            "description": "Renvoyer un Gurmag Angler en main juste après qu'il a vidé votre cimetière inflige une perte de tempo colossale."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "Anti-créature",
+            "description": "L'un des rares removals noirs efficaces capables de tuer une créature noire 5/5 pour deux mana."
+          },
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Exil",
+            "description": "Exile ce 5/5 pour deux mana blancs en contournant son énorme endurance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins et Gruul Stompy : une 5/5 au tour 3-4 stoppe net l'agression terrestre et survit à tous les blasts individuels.",
+            "Rakdos Pestilence Attrition : son endurance de 5 et sa couleur noire résistent à Pestilence et à de nombreux removals noirs."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Man-o'-War, Mist Raven et Journey to Nowhere punissent durement l'investissement de Fouille.",
+            "Selesnya Auras & Hexproof : un gros porteur protégé ou évasif comme Silhana Ledgewalker peut le dépasser ou l'ignorer."
+          ]
+        }
       },
       "keyPairs": [
         "Counterspell"

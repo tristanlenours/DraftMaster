@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
@@ -69,6 +70,7 @@
       "tier": "A",
       "archetypes": [
         "nico:vintage_staple",
+        "nico:wheels_lock",
         "nico:dimir_tempo"
       ],
       "synergyTags": [
@@ -77,18 +79,80 @@
         "draw-hate"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Kryptonite absolue des decks Bleus, Simic et Storm : 4/5 contact mortel à 4 manas qui inflige 2 dégâts à chaque pioche adverse (14 dégâts sur une roue !) et vous fait gagner 2 PV par carte piochée. En revanche, sans effet immédiat à l'arrivée, elle souffre face aux removals économiques noirs et blancs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
+        "howToPlay": "Déployez Sheoldred dès que possible contre les decks Bleus/Simic (Brainstorm coûte 6 PV, Ancestral Recall 6 PV, une roue 14 PV !) et contre Aggro Rouge (5 d'endurance esquive Lightning Bolt et gagne 2 PV/tour). Contre Noir ou Blanc, testez d'abord leur main avec Thoughtseize ou Grief : perdre 4 manas sur un Swords to Plowshares, un Bitter Triumph ou un Sheoldred's Edict coûte cher en tempo.",
+        "keySynergies": [
+          {
+            "cardName": "Timetwister",
+            "synergyType": "Combo 14 Dégâts",
+            "description": "Inflige 14 dégâts à l'adversaire tout en vous rendant 14 PV d'un seul coup !"
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "Combo 14 Dégâts",
+            "description": "Même swing de 28 points de vie en Grixis/Rakdos."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "Sortie Explosive T2",
+            "description": "Poser Sheoldred au tour 2 verrouille instantanément la course aux PV avant que l'adversaire n'ait ses réponses."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil à 1 Mana",
+            "description": "Échange 4 manas contre 1 mana blanc avant que Sheoldred n'ait eu aucun impact."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Édit Noir à 2 Manas",
+            "description": "Contourne toute protection et gère Sheoldred (que Snuff Out ne peut pas cibler car elle est noire) pour 2 manas."
+          },
+          {
+            "cardName": "Bitter Triumph",
+            "synergyType": "Removal Noir à 2 Manas",
+            "description": "Les decks Noirs détruisent Sheoldred proprement pour 2 manas (Bitter Triumph, Sheoldred's Edict)."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Exil à 0 Mana",
+            "description": "Réponse gratuite qui punit l'investissement de 4 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Bleus, Simic & Izzet (pioche & cantrips) : Simic manque de removals directs sur une 4/5 et chaque pioche les tue",
+            "Storm & Roues : bloque leurs chaînes de cantrips et tue sur place avec une roue",
+            "Aggro Rouge : 5 d'endurance hors de portée de Lightning Bolt + gain de 2 PV par tour"
+          ],
+          "unfavorable": [
+            "Noir / Dimir / Orzhov : removals inconditionnels à 2 manas (Bitter Triumph, Sheoldred's Edict) qui la tuent sans contrepartie",
+            "Blanc (Azorius / Boros) : Swords to Plowshares, Path to Exile et Solitude la gèrent pour 0–1 mana"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
+            "archetype": "Dimir / Grixis Tempo",
+            "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "comment": "Finisher idéal après une défausse T1 qui nettoie les removals adverses."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Roues & Punition de Pioche",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Inflige 14 dégâts et rend 14 PV sur n'importe quelle roue."
           }
         ]
       },
@@ -109,21 +173,149 @@
         "draw-hate"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Monstre de midrange à 4 manas qui détruit les decks Bleus, Simic et Red Aggro grâce à ses 5 d'endurance, son contact mortel et sa punition de pioche, mais reste exposée aux removals économiques Noirs et Blancs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans le cube de Cédric où les parties durent plus longtemps (Tour Pivot T3.5–T4), Sheoldred stabilise complètement contre Aggro et punit férocement Simic, Azorius et Izzet (Brainstorm, Ponder, Fact or Fiction, Sylvan Library). Protégez-la par Thoughtseize contre les decks Noirs et Blancs.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Protection Préventive",
+            "description": "Retire Swords to Plowshares ou le removal noir avant de poser Sheoldred au T4."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Gain de 6 PV",
+            "description": "Vous fait gagner 6 PV en éphémère tout en sculptant votre main."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil à 1 Mana",
+            "description": "La réponse la plus efficace du format : 1 mana contre 4."
+          },
+          {
+            "cardName": "Heartless Act",
+            "synergyType": "Removal Noir à 2 Manas",
+            "description": "Détruit Sheoldred immédiatement pour 2 manas sans condition."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Édit Noir",
+            "description": "Réponse noire économique et instantanée."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Exil à 0 Mana",
+            "description": "Exile Sheoldred gratuitement avant qu'elle ne déclenche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Simic Ramp & Decks Bleus (Izzet Spells, Contrôle) : très peu de removals directs sur une 4/5 et chaque pioche coûte 2 PV",
+            "Aggro Rouge / Gruul : bloque presque tout avec 4/5 contact mortel et regagne 2 PV/tour"
+          ],
+          "unfavorable": [
+            "Noir / Orzhov / Golgari : Heartless Act, Assassin's Trophy, Vindicate et Sheoldred's Edict la gèrent facilement",
+            "Blanc : Swords to Plowshares, Path to Exile et Solitude"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Couronne parfaite du plan Tempo + Défausse."
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "staple",
+      "archetypes": [
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "draw-hate"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Double terreur du Papayou Cube : punit les decks Bleus/Simic et les cantrips tout en transformant n'importe quelle roue (Timetwister, Wheel of Fortune, Echo of Eons) en drain létal de 14 PV ! Moins à l'aise contre les decks Noirs et Blancs bourrés de removals économiques.",
+      "pedagogy": {
+        "howToPlay": "Posez-la en priorité contre les decks Bleus, Simic et Aggro Rouge où son 4/5 contact mortel et ses dégâts de pioche verrouillent la table. Contre Noir/Orzhov/Blanc, nettoyez d'abord le removal adverse avec Thoughtseize ou Duress avant d'investir 4 manas.",
+        "keySynergies": [
+          {
+            "cardName": "Timetwister",
+            "synergyType": "Combo 14 Dégâts",
+            "description": "Inflige 14 dégâts à l'adversaire et vous rend 14 PV immédiatement."
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "Combo 14 Dégâts",
+            "description": "Même swing de 28 points de vie d'écart en Grixis."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Ouverture de Voie",
+            "description": "Retire Go for the Throat ou Swords to Plowshares avant le T4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal Noir à 2 Manas",
+            "description": "Détruit Sheoldred proprement pour 2 manas avant qu'elle ne déclenche."
+          },
+          {
+            "cardName": "Bitter Triumph",
+            "synergyType": "Removal Noir à 2 Manas",
+            "description": "Réponse noire directe et économique."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil à 1 Mana",
+            "description": "Punit les 4 manas investis pour un seul mana blanc."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Exil Gratuit",
+            "description": "Exile Sheoldred pour 0 mana avant votre étape de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Bleus / Simic / Izzet : manque de removals directs contre une 4/5 et chaque pioche fait mal",
+            "Roues & Storm : tue l'adversaire sur sa propre pioche",
+            "Boros / Gobelins Aggro : stabilise instantanément les PV"
+          ],
+          "unfavorable": [
+            "Noir / Dimir / Orzhov : Go for the Throat, Bitter Triumph et Sheoldred's Edict la détruisent facilement",
+            "Blanc : Swords to Plowshares, Path to Exile et Solitude"
+          ]
+        },
+        "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Roues et restriction de pioche",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Finisher brutal avec les roues et cauchemar des decks bleus/Simic."
+          }
+        ]
+      },
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

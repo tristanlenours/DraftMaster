@@ -73,20 +73,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'Aura la plus fiable du cube aux côtés de Rancor : son bonus +3/+3 crée une menace dominante dès le tour 3 tout en neutralisant le risque classique du 2-pour-1 grâce au jeton Éléphant 3/3 laissé à la mort du porteur. Elle excelle aussi bien dans Gruul Stompy pour accélérer l'horloge que dans Selesnya Auras pour alimenter les payoffs enchantements.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-la sur une créature T1-T2 évasive ou résiliente (Silhana Ledgewalker, River Boa, Looter il-Kor, Soltari Trooper) pour prendre l'ascendant dès le tour 3. Gardez toujours en tête les deux seules façons de perdre votre jeton 3/3 : l'exil (Journey to Nowhere, Oblivion Ring, Unmake) et le renvoi en main (Man-o'-War, Mist Raven, Blink of an Eye) — évitez d'enchanter une cible vulnérable si Bleu ou Blanc laisse du mana ouvert pour un bounce ou un exil instantané.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "porteur",
+            "description": "Crée une 4/4 Hexproof quasi imblocable dès le tour 3, impossible à exiler ou renvoyer en main par ciblage."
+          },
+          {
+            "cardName": "River Boa",
+            "synergyType": "porteur",
+            "description": "5/4 imblocable contre les decks bleus qui peut régénérer ou laisser un Éléphant 3/3 derrière lui."
+          },
+          {
+            "cardName": "Ancestral Mask",
+            "synergyType": "synergie",
+            "description": "Ajoute un enchantement de plus sur la table tout en offrant une assurance contre la destruction."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Gruul Stompy",
             "grade": "A-",
             "winrateOrScore": "Score 21.4",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Transforme n'importe quel T1-T2 en menace 5/5+ dès le T3 sans craindre le removal de destruction."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "A-",
+            "winrateOrScore": "Score 21.4",
+            "comment": "Aura premium qui protège votre présence sur table même face à Crypt Rats ou Pestilence."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "bounce",
+            "description": "Remonter la créature en main envoie l'Aura au cimetière sans la faire mourir, donc sans créer d'Éléphant 3/3."
+          },
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "exil",
+            "description": "Exiler le porteur contourne le déclencheur de mort et prive totalement du jeton 3/3."
+          },
+          {
+            "cardName": "Unmake",
+            "synergyType": "exil",
+            "description": "À vitesse d'éphémère, peut même être lancé en réponse à l'Aura ou après pour exiler sans laisser de jeton."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : le +3/+3 met le porteur hors de portée d'un seul blast et même deux blasts laissent un Éléphant 3/3.",
+            "Rakdos Pestilence Attrition : tout le removal de destruction noir déclenche le jeton 3/3 et neutralise le 2-pour-1."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Man-o'-War, Mist Raven, Journey to Nowhere et Oblivion Ring contournent tous le déclencheur de mort.",
+            "Dimir Evasion & Ninjutsu Tempo : vulnérable aux effets de bounce comme Blink of an Eye et Repulse ainsi qu'aux contres."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

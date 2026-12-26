@@ -67,20 +67,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Witch's Oven est un moteur de sacrifice gratuit et répétable à 1 mana conçu pour les stratégies Mardu Vampires Aristocrates et les synergies de gain de vie. En sacrifiant vos créatures condamnées en réponse à un antibête ou à un blocage, il nie l'exil (Swords to Plowshares, Sunfall) et le lien de vie adverse tout en générant des jetons Nourriture. Bien que sa note brute soit modeste car il ne fait rien seul, il fluidifie remarquablement les boucles de sacrifice autour du tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Coldsteel Heart sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez le Four au tour 1 puis utilisez-le principalement en réponse à un antibête adverse ou après avoir déclaré un bloqueur (qui bloque les dégâts sans Piétinement avant d'être sacrifié). Pensez à sacrifier en priorité des créatures à 4 d'endurance ou plus lorsqu'elles doivent mourir afin de récolter deux jetons Nourriture d'un coup.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "combo",
+            "description": "Produit un jeton Serpent à chaque entretien (y compris celui de l'adversaire) : le Four génère ainsi un jeton Nourriture gratuit à chaque tour !"
+          },
+          {
+            "cardName": "Vraan, Executioner Thane",
+            "synergyType": "engine",
+            "description": "Permet de déclencher de façon fiable le drain de 2 PV de Vraan durant votre tour comme durant le tour adverse."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "synergy",
+            "description": "Chaque créature sacrifiée au Four déclenche le drain de 2 PV de Vein Ripper, et sacrifier Vein Ripper en réponse à un exil rapporte deux Nourritures."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C-",
             "winrateOrScore": "Score 23.6",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Exutoire de sacrifice à 1 mana pour déclencher vos drains et valoriser chaque créature mourante."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "D+",
+            "winrateOrScore": "Score 23.6",
+            "comment": "Les jetons Nourriture alimentent les déclencheurs de gain de vie et protègent contre l'aggro."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit l'artefact pour 2 manas avant que votre moteur de sacrifice ne puisse s'installer."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "counter",
+            "description": "Casse le Four de manière quasi imparable pour priver votre deck Aristocrates de son exutoire."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "counter",
+            "description": "Empêche tout gain de points de vie, rendant les jetons Nourriture inutiles pour stabiliser."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn, où bloquer puis sacrifier pour créer des Nourritures (+3 PV) fait dérailler la course aux dégâts.",
+            "Decks Blanc/Bleu basés sur l'exil (Swords to Plowshares, Path to Exile) dont vous privez les cibles pour déclencher vos effets de mort."
+          ],
+          "unfavorable": [
+            "Temur/5C Dragons et Golgari Elfes à Piétinement qui écrasent vos petits bloqueurs et ignorent un lent moteur de Nourritures.",
+            "Contrôle Bleu qui laisse le Four sur table et contre vos vrais moteurs Aristocrates."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

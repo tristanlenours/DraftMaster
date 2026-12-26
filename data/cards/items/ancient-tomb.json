@@ -36,7 +36,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ancient Tomb est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -62,20 +63,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 29.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Portal to Phyrexia est un artefact massif à 9 manas qui force chaque adversaire à sacrifier trois créatures à son arrivée, puis réanime gratuitement une créature de n'importe quel cimetière à chacun de vos entretiens. Bien que son effet de retournement soit spectaculaire dans un cube de créatures tribales, son coût de 9 manas sans moyen de le tricher (pas de Tinker ni de Goblin Welder dans ce cube) le rend presque injouable au rythme du tour pivot T4. Il n'est envisageable que dans un deck d'accélération extrême (Gaea's Cradle, Elvish Archdruid, Mana Vault) cherchant un finisseur incolore de très fin de partie.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "N'intégrez Portal to Phyrexia que si vous disposez d'une accélération explosive (Mana Vault, Ancient Tomb, Gaea's Cradle, Elvish Archdruid) et de quoi survivre jusqu'à 9 manas. Jouez-le quand l'adversaire possède au moins deux ou trois vraies créatures (pas seulement des jetons 1/1) afin que les sacrifices remplissent le cimetière de cibles de choix pour votre prochain entretien. Pensez que vous pouvez réanimer une créature depuis le cimetière adverse comme depuis le vôtre : un Entomb peut aussi préparer une bombe comme Atraxa, Grand Unifier pour l'entretien.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "ramp",
+            "description": "Produit les montagnes de mana nécessaires pour payer réellement les 9 manas du Portail avant la fin de la partie."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "ramp",
+            "description": "Accélère brutalement de 3 manas pour permettre un lancement dès le tour 5 ou 6 dans un deck ramp."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "enabler",
+            "description": "Place directement une bombe comme Atraxa, Grand Unifier au cimetière pour la réanimer gratuitement à votre entretien suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A-",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "D-",
             "winrateOrScore": "Score 29.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Seul archétype capable de générer 9 manas assez tôt via Gaea's Cradle ou Elvish Archdruid, mais Craterhoof Behemoth reste bien supérieur."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "F",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Trop lent à 9 manas sans triche d'artefact ; reste bloqué en main la majorité des parties."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole votre Portail à 9 manas pour -2 et récupère toute sa réanimation gratuite chaque tour contre vous."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contre gratuitement un sort à 9 manas, annihilant plusieurs tours de préparation."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit le Portail pour 2 manas après les sacrifices, empêchant tout déclencheur de réanimation à l'entretien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups très lents de Dragons ou de Légendes où forcer trois sacrifices puis voler la plus grosse bombe du cimetière met fin à la partie."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins, Mono-W Humains et Golgari Elfes qui vous tuent bien avant 9 manas ou absorbent les sacrifices avec des jetons.",
+            "Izzet Sorciers qui le contre facilement ou le vole avec Dack Fayden."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -143,6 +200,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "drawback",
+        "ramp",
+        "mana-ability-with-extra-effect"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Ancient Tomb · EXP 36 · EN.",
+      "tier": "B+",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Ancienne tombe",

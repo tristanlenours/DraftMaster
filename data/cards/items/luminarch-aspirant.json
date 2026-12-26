@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "cedric_cube",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Luminarch Aspirant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 22.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Luminarch Aspirant est un moteur de snowball redoutable au tour 2 qui réunit deux tribus majeures du cube : Humains et Clercs. Elle fait grossir vos créatures gratuitement avant le tour pivot T4, permettant à vos petits drops blancs de franchir les bloqueurs midrange des Loups-Garous ou des Vampires tout en punissant sévèrement un adversaire sans gestion immédiate. Sa fragilité initiale (1/1) est sa seule vraie limite si elle est gérée avant la phase de combat.",
       "pedagogy": {
-        "howToPlay": "Jouez Luminarch Aspirant sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez-la en phase principale 1 pour obtenir immédiatement son premier marqueur +1/+1 au début du combat. Répartissez les marqueurs sur une créature évasive ou sur un autre menace (comme Adeline ou Champion of the Parish) plutôt que de tout concentrer sur l'Aspirant afin de limiter l'impact d'un anti-créature ciblé. Face à rouge, mettre le premier marqueur sur elle-même (2/2) la met déjà hors de portée de Spikefield Hazard.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "L'Aspirant déclenche le Lieutenant en tant qu'Humain et continue ensuite de faire grossir l'équipe chaque tour."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Protège l'Aspirant des blasts T2 et permet à la créature boostée de passer imblocable."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "tempo",
+            "description": "Déjà difficile à tuer au combat, Adeline avec des marqueurs +1/+1 devient une horloge ingérable dès le T3-T4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
             "winrateOrScore": "Score 22.7",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Tour 2 premium qui accélère la létalité et fait grossir toute la courbe d'Humains."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.7",
+            "comment": "Clerc synergique qui booste vos bloqueurs/volants et rentabilise les créatures à lien de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "removal",
+            "description": "La tue en réponse au passage en combat avant qu'elle ne puisse distribuer le moindre marqueur."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "La gère proprement pour 1 mana même après qu'elle s'est mis un ou deux marqueurs +1/+1."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "wrath",
+            "description": "Annule tout l'investissement de marqueurs accumulés sur le board en exilant toute votre armée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange : ses marqueurs permettent à vos Humains de dominer le combat au sol avant que la nuit ne s'installe.",
+            "Izzet Sorciers Spells & Tempo : met une pression constante à 2 manas qui force le deck bleu-rouge à dépenser ses blasts tôt."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les nombreux blasts à 1 mana l'éliminent souvent avant qu'elle ne prenne de la valeur.",
+            "Orzhov/Mono-W Contrôle avec wraths : empiler des marqueurs sur le board expose à un retournement brutal sur Sunfall ou Day of Judgment."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -138,6 +194,24 @@
       "tier": "C",
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "repeatable-p1-p1-counters",
+        "gives-p1-p1-counters"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative, Humains et taxation. Luminarch Aspirant · ZNR 24 · EN.",
+      "tier": "C+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Aspirante luminarque",

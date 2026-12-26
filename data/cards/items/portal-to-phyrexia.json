@@ -60,20 +60,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 10.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Morophon, the Boundless est une 6/6 Changelin légendaire à 7 manas conçue pour l'archétype 5-Color Chromatic Legends et les decks Dragons multicolores : en nommant une tribu, elle réduit le coût coloré de vos sorts de cette famille de {W}{U}{B}{R}{G} et donne +1/+1 à vos autres créatures du type choisi. Elle permet de lancer gratuitement ou presque des bombes multicolores comme The Ur-Dragon, Tiamat ou Niv-Mizzet Reborn, tout en comptant elle-même pour toutes les synergies tribales grâce au Changelin. Son coût de 7 manas la rend toutefois trop lourde et fragile hors d'un vrai plan de ramp dédié, car elle meurt facilement avant d'avoir rentabilisé son énorme investissement.",
       "pedagogy": {
-        "howToPlay": "Jouez Portal to Phyrexia sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne jouez Morophon que si votre deck possède suffisamment de ramp (dorks, Triomes, Relic of Legends, Ancient Tomb) et au moins 4 à 5 créatures très colorées de la même tribu (Dragons ou Humains/Sorciers multicolores) pour exploiter immédiatement sa réduction de {W}{U}{B}{R}{G}. Si possible, attendez d'avoir assez de mana pour lancer une créature réduite dans le même tour afin de garantir une valeur immédiate avant que Morophon ne soit géré. Rappelez-vous que sa réduction ne s'applique qu'aux manas colorés (pas au coût générique) et que son type Changelin lui permet de profiter de tous vos seigneurs tribaux en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "The Ur-Dragon",
+            "synergyType": "combo",
+            "description": "Morophon nommant Dragon réduit le coût de The Ur-Dragon de {W}{U}{B}{R}{G}, permettant de le lancer pour seulement {4} incolores (ou {3} avec son éminence)."
+          },
+          {
+            "cardName": "Tiamat",
+            "synergyType": "combo",
+            "description": "Passe de {2}{W}{U}{B}{R}{G} à seulement {2} manas génériques pour tuteurer cinq Dragons dès son arrivée."
+          },
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "enabler",
+            "description": "Profite du statut légendaire et de la réduction de coût, tout en donnant un énorme bonus de force à Morophon grâce aux autres légendes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C-",
             "winrateOrScore": "Score 10.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Rend les Dragons pentacolores (The Ur-Dragon, Tiamat) quasi gratuits, mais demande beaucoup de ramp pour être rentable."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C-",
+            "winrateOrScore": "Score 10.0",
+            "comment": "Fixe virtuellement les 5 couleurs pour une tribu choisie, idéal avec Jodah ou des légendes multicolores."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "counter",
+            "description": "Renvoie cette légende à 7 manas en main gratuitement sur un terrain, ruinant complètement votre tour."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile Morophon pour 1 mana avant même que vous ne puissiez rentabiliser sa réduction de coût."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Punit sévèrement un sort à 7 manas pour seulement 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups lents de ramp ou contrôle sans contre-sorts où déployer plusieurs Dragons ou légendes dans le même tour submerge la table."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins et Mono-W Humains qui terminent la partie bien avant le tour 7.",
+            "Decks blancs avec Karakas ou decks bleus avec contre-sorts qui punissent impitoyablement un coût de 7 manas."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

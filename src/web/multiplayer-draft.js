@@ -21,6 +21,7 @@ const cubeLabels = {
   titou_tribal: "Titou — Tribal & Chromatic",
   nico_candyshop: "Nico — Vintage Candyshop",
   hugues_pauper: "Hugues — Pauper",
+  papayou_cube: "Papayou Cube",
   cedric_cube: "Cédric — High Power",
   titou_arena_peasant_plus: "Titou — Arena Peasant+",
 };
@@ -1168,7 +1169,7 @@ async function downloadTournamentDeckExport() {
 async function printDeck() {
   try {
     const { deckWorkspace, pool, workshopRevision } = currentPlayerState ?? {};
-    if (!workshopRevision) {
+    if (!workshopRevision && !pool?.every((card) => card.lang && card.doubleFaced !== undefined)) {
       printList(await fetchTournamentDeckExport());
       return;
     }

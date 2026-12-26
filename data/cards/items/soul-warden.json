@@ -72,24 +72,77 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Excellente pièce de l'archétype Anges, capitalise sur les synergies de gain de vie et le vol.",
+      "analysis": "Soul Warden est un moteur discret mais redoutable dans Titou Tribal : comme elle se déclenche sur TOUTES les créatures qui entrent en jeu (les vôtres comme celles de l'adversaire), elle génère facilement 6 à 12 PV dans un cube où les armées tribales et jetons pullulent. Double-typée Humain et Clerc, elle sert de carburant idéal pour atteindre les seuils de points de vie d'Anges & Clercs (Righteous Valkyrie, Ajani, Exemplar of Light) tout en cassant les plans aggro adverses. Seule, c'est une 1/1 sans pression offensive ; sa valeur dépend donc fortement de vos synergies PV.",
       "keyPairs": [
         "Righteous Valkyrie",
         "Restoration Angel"
       ],
       "pedagogy": {
-        "howToPlay": "Jouez Soul Warden sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la au tour 1 avant de déployer vos créatures ou face à un adversaire tribal qui va remplir le board (Gobelins, Elfes, Humains). Ne la sacrifiez jamais en blocage gratuit tant qu'elle vous rapproche d'un seuil clé (27 PV pour Righteous Valkyrie, 35 PV pour Ajani) ou qu'elle alimente un moteur comme Exemplar of Light. Contre Burn, elle agit presque comme un contre-sort passif sur chaque créature adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Seuil de PV",
+            "description": "Vous propulse rapidement au-dessus des 27 PV pour activer l'hymne +2/+2 permanent sur toute votre armée."
+          },
+          {
+            "cardName": "Exemplar of Light",
+            "synergyType": "Moteur de pioche/PV",
+            "description": "Déclenche son compteur +1/+1 et sa pioche de carte presque à chaque tour, même pendant le tour adverse."
+          },
+          {
+            "cardName": "Ajani, Strength of the Pride",
+            "synergyType": "Seuil de PV",
+            "description": "Permet d'atteindre les 35 PV requis pour déclencher son ultime qui exile toutes les créatures et artefacts adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "ANGELS",
-            "grade": "B-",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B+",
             "winrateOrScore": "Score 22.2",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Carburant à 1 mana qui déclenche tous vos moteurs de gain de vie et atteint rapidement les 27 PV."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
+            "winrateOrScore": "Score 22.2",
+            "comment": "Humain à 1 mana correct pour déclencher Champion et gagner la course contre Gobelins, mais peu agressif seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Hate gain de vie",
+            "description": "Interdit totalement le gain de vie, transformant Soul Warden en une simple 1/1 inutile."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal 2-pour-1",
+            "description": "L'élimine facilement au passage tout en tuant une autre créature à 1 d'endurance."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Ping répétable",
+            "description": "La tue gratuitement pour 1 dégât dès que les Gobelins veulent stopper le flux de PV."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : chaque jeton Gobelin de Krenko ou Rabblemaster vous soigne et neutralise leur plan de dégâts directs.",
+            "Golgari Elfes Ramp & Swarm : gagne des quantités massives de PV sur leur déploiement large, vous offrant des tours précieux."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : quelques créatures colossales donnent peu de déclencheurs et vous tuent malgré les PV gagnés.",
+            "5-Color Chromatic Legends & Domain : gagne par la valeur écrasante de ses bombes, pas par une course serrée aux PV."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -284,7 +284,7 @@ test.describe("AI Maybeboard on mobile", () => {
     const tierBorderColor = await page
       .locator("#modal-hero-tier-card")
       .evaluate((element) => getComputedStyle(element).borderColor);
-    expect(tierBorderColor).toBe("rgb(168, 85, 247)");
+    expect(tierBorderColor).toBe("rgb(255, 178, 77)");
 
     const bodyScrollWidth = await page.evaluate(() => document.body.scrollWidth);
     expect(bodyScrollWidth).toBeLessThanOrEqual(360);

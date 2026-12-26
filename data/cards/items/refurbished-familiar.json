@@ -76,20 +76,75 @@
         "affinity"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Refurbished Familiar est une créature-artefact volante 2/1 avec Affinité pour les artefacts qui devient absurdement forte dans ce cube. Grâce aux Indices, Nourritures, Trésors, Servos, Mishra's Bauble et Piggy Bank présents partout, elle se lance couramment pour {1}{B} voire {B} dès le tour 2 ou 3, garantissant toujours un 2-pour-1 (défausse adverse ou pioche si sa main est vide). Sa valeur de mana imprimée de 4 la protège de plus des antibêtes ciblant les petits coûts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Séquencez vos artefacts gratuits ou bon marché (Mishra's Bauble, Thraben Inspector, Piggy Bank, Experimental Synthesizer) AVANT de lancer Refurbished Familiar afin de maximiser la réduction d'Affinité. N'oubliez pas une subtilité de règles importante : Affinité réduit le coût payé mais pas sa valeur de mana (qui reste de 4) — elle échappe donc à Spell Snare, Portable Hole, Glass Casket, Annex Sentry et The Witch's Vanity, mais ne peut pas non plus être ramenée par Hero of the Dunes (limité à valeur de mana ≤ 3).",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Moteur",
+            "description": "L'Anvil et ses Constructs réduisent son coût à {B}, et le Familiar peut ensuite être sacrifié à l'Anvil une fois son ETB résolu."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "Blink / Bounce",
+            "description": "Remonte le Familiar en main pour le rejouer immédiatement à {B}, vidant la main adverse tout en grossissant la Pixie."
+          },
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "Enabler",
+            "description": "Réduit gratuitement le coût du Familiar de {1} dès les premiers tours avant d'être sacrifiée."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.8",
+            "comment": "Se joue presque toujours pour un seul mana noir, met la pression dans les airs et alimente Oni-Cult Anvil."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Orzhov Recursion & ETB Grind",
             "grade": "B+",
             "winrateOrScore": "Score 30.8",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Réduction d'Affinité via les Indices et Servos, et cible de bounce sensationnelle pour vider la main adverse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "Anti-défausse",
+            "description": "L'adversaire choisit sa carte défaussée et se fera un plaisir d'envoyer Sneaky Snacker au cimetière gratuitement."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "Removal",
+            "description": "Le mode 1 dégât à toutes les créatures adverses balaye cette 2/1 volante en même temps que vos jetons."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Removal",
+            "description": "Élimine la 2/1 volante pour un mana rouge même si l'effet d'arrivée a déjà été encaissé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : attaque la main adverse, passe au-dessus du sol et esquive Spell Snare grâce à sa valeur de mana de 4.",
+            "Azorius Fliers & Bounce Value : esquive Portable Hole et Annex Sentry tout en contestant efficacement l'espace aérien."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : une 2/1 fragile bloque mal et l'adversaire peut défausser une carte redondante sans perdre son rythme.",
+            "Selesnya Go-Wide & Anthems : peu d'impact défensif face à une avalanche de jetons au sol."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

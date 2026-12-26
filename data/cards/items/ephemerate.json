@@ -67,20 +67,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 9.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ephemerate est un éphémère de protection et de valeur à 1 mana qui brille dès que votre deck accumule des créatures à effet d'arrivée en jeu (ETB), offrant deux clignotements grâce au Rebond. Dans Titou Tribal, où la majorité des decks privilégient les seigneurs statiques plutôt qu'un archétype Blink dédié, son plancher est bas si votre liste manque de cibles rentables, d'où son classement modeste. Bien entouré (Atraxa, Spellseeker, Aether Channeler, Thraben Inspector), il génère un avantage de cartes absurde au tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Ephemerate sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Gardez {W} ouvert en réponse à un anti-bête adverse pour faire d'une pierre deux coups : sauver votre créature et réactiver son ETB deux fois (immédiatement puis à votre entretien suivant). Évitez de le lancer de façon proactive dans du mana bleu ou rouge ouvert : si la cible meurt en réponse, le sort est annulé et ne part même pas en Rebond.",
+        "keySynergies": [
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "Moteur d'ETB",
+            "description": "La sauve d'un anti-bête et révèle jusqu'à 20 cartes supplémentaires sur deux tours, scellant instantanément la partie."
+          },
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "Avantage de cartes",
+            "description": "Convertit 1 mana blanc en deux jetons Indice supplémentaires tout en esquivant un sort de retrait."
+          },
+          {
+            "cardName": "Aether Channeler",
+            "synergyType": "Moteur d'ETB",
+            "description": "Offre deux choix supplémentaires (pioche, renvoi ou jeton Oiseau) pour un investissement dérisoire d'un seul mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C-",
             "winrateOrScore": "Score 9.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Protège vos Anges et réactive les ETB de valeur (Inspiring Overseer, Karmic Guide), mais reste dépendant du board."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 9.0",
+            "comment": "Explosif sur Atraxa, Grand Unifier ou Niv-Mizzet Reborn pour enterrer l'adversaire sous la pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Hate vitesse éphémère",
+            "description": "Empêche de jouer Ephemerate en éphémère ET bloque totalement le lancement du Rebond durant votre entretien."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal en réponse",
+            "description": "Tuer la cible en réponse fait fizzler Ephemerate, qui va au cimetière sans déclencher le Rebond."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contre facilement Ephemerate pour 1 mana et ruine le tempo de votre phase de protection."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : transforme les anti-bêtes ciblés adverses en 3-pour-1 grâce au Rebond.",
+            "Gruul Loups & Garous Midrange : génère un tempo et une valeur d'ETB que les decks purement combat peinent à suivre."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts et anti-bêtes instantanés punissent facilement le ciblage en créant un 2-pour-1.",
+            "Rakdos Gobelins Aggro & Burn : trop lent et situationnel si vous n'avez pas déjà une créature rentable sur table."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

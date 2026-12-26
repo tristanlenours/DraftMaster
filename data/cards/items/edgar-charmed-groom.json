@@ -72,20 +72,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Seigneur Vampire résilient au tour pivot T4, Edgar, Charmed Groom combine un boost tribal (+1/+1) avec une assurance anti-destruction : lorsqu'il meurt, il se transforme en Edgar Markov's Coffin, générant un Vampire 1/1 lien de vie à chaque entretien avant de revenir en jeu trois tours plus tard. Dans un cube midrange d'attrition, ce cycle le rend très pénible à gérer par les anti-bêtes classiques basés sur la destruction, mais son coût bicolore {2}{W}{B} et son absence d'impact immédiat s'il est exilé ou renvoyé en main le maintiennent en soutien solide plutôt qu'en bombe absolue.",
       "pedagogy": {
-        "howToPlay": "Jouez Edgar, Charmed Groom sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez Edgar après avoir établi 1 ou 2 Vampires T1–T3 (ou trichez-le dès le T3 avec Sorin, Imperious Bloodlord) pour rentabiliser immédiatement son +1/+1. Gardez un moteur de sacrifice instantané ouvert si l'adversaire représente un exil (Swords to Plowshares, Path to Exile) afin de le sacrifier en réponse et sécuriser sa transformation en Cercueil. Une fois transformé, protégez l'artefact et laissez les jetons 1/1 lien de vie stabiliser vos points de vie avant son retour.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "Triche & Sacrifice",
+            "description": "Le -3 de Sorin pose Edgar dès le tour 3, et son -2 permet de sacrifier Edgar pour infliger 3 dégâts tout en déclenchant volontairement sa transformation en Cercueil."
+          },
+          {
+            "cardName": "Welcoming Vampire",
+            "synergyType": "Moteur de pioche",
+            "description": "Chaque entretien où Edgar Markov's Coffin crée un jeton Vampire 1/1 lien de vie déclenche automatiquement la pioche de Welcoming Vampire, transformant le Cercueil en moteur de card advantage."
+          },
+          {
+            "cardName": "Immersturm Predator",
+            "synergyType": "Protection & Aristocrates",
+            "description": "Offre un exutoire de sacrifice gratuit à vitesse d'éphémère pour sauver Edgar d'un sort d'exil et déclencher sa face artefact tout en grossissant un autre Vampire volant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 21.2",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Seigneur résilient qui alimente gratuitement vos moteurs de sacrifice et de lien de vie après sa mort."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Anges & Clercs",
+            "grade": "C",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Jouable en courbe comme menace récursive créant des jetons lien de vie pour activer les seuils de PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "Exile Edgar pour 1 mana blanc, contournant complètement sa capacité déclenchée à la mort et l'empêchant de se transformer en Cercueil."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Rebond répétable",
+            "description": "Edgar étant légendaire, Karakas le renvoie gratuitement en main de façon répétable sans jamais le faire mourir ni déclencher son artefact."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Balayage exilant",
+            "description": "Exile simultanément Edgar et toute son armée de jetons Vampires sans déclencher sa transformation, retournant la partie en un seul sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins & Mono-W Humains : sa 4/4 bloque efficacement et ses jetons 1/1 lien de vie issus du Cercueil étouffent la course aux dégâts.",
+            "Midrange noir/rouge basé sur la destruction : les anti-bêtes qui détruisent ne font que lancer sa boucle de valeur gratuite."
+          ],
+          "unfavorable": [
+            "Contrôle Blanc / Orzhov : l'abondance d'exil (Swords to Plowshares, Path to Exile, Sunfall) et Karakas neutralisent totalement sa récursion.",
+            "Izzet Sorciers & Tempo : son coût de 4 manas est vulnérable aux contre-sorts et aux vols d'artefact une fois retourné."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

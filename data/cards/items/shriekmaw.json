@@ -43,7 +43,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 31.4).",
@@ -72,21 +73,91 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Shriekmaw est l'un des meilleurs removals flexibles du cube : pour {1}{B} en Évocation, il gère une menace dès le T2 avant le tour pivot (T3.5), puis se transforme en 2-pour-1 évasif (3/2 Peur) en milieu de partie. Dans un cube riche en blink et récursion, son corps d'Élémental qui touche le cimetière démultiplie sa valeur, même s'il reste impuissant face aux créatures noires et artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le en Évocation au T2-T3 pour casser le rythme d'un deck Ramp ou Stompy, puis gardez-le en main jusqu'au T5 si vous n'avez pas d'urgence afin de garder le corps 3/2 Peur. Si vous disposez d'Ephemerate, répondez au déclencheur de sacrifice de l'Évocation : Shriekmaw revient définitivement en jeu et détruit jusqu'à trois créatures avec le Rebond.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo",
+            "description": "Clignoter Shriekmaw en réponse à son sacrifice d'Évocation vous fait garder la 3/2 Peur et déclenche trois destructions de créatures pour seulement {1}{B}{W}."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Moteur",
+            "description": "Shriekmaw se sacrifie seul en Évocation pour remplir le cimetière, puis Recurring Nightmare le réanime en boucle comme removal répétable."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Tuteur",
+            "description": "Transforme n'importe quelle créature morte en un removal à deux manas immédiatement disponible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A",
+            "winrateOrScore": "Score 31.4",
+            "comment": "Removal précoce qui se recycle à l'infini avec le blink blanc ou la récursion noire."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
             "grade": "A-",
             "winrateOrScore": "Score 31.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Tuteurisé par Survival of the Fittest et bouclé par Recurring Nightmare pour nettoyer le plateau."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "Immunité",
+            "description": "Créature artefact impossible à cibler par Shriekmaw et capable de bloquer sa Peur sans difficulté."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Immunité",
+            "description": "Créature noire totalement immunisée à la capacité d'arrivée de Shriekmaw et qui domine le combat contre sa Peur."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Lancée en Flash, elle exile Shriekmaw si vous tentez de le clignoter ou de le réanimer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy (détruit Questing Beast ou un accélérateur clé dès le T2)",
+            "Green Ramp & Natural Order (élimine les gros bloqueurs non-noirs et passe en Peur)"
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp (aucune cible valide sur Blightsteel Colossus, Wurmcoil ou Myr Battlesphere)",
+            "Dimir Reanimator (incapable de cibler Archon of Cruelty, Griselbrand ou Grave Titan)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cheaper-than-mv",
+        "virtual-french-vanilla",
+        "flavors-of-vanilla"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Shriekmaw · C20 136 · EN.",
+      "tier": "B+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

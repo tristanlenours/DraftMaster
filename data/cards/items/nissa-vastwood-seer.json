@@ -44,7 +44,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.7).",
@@ -75,21 +76,91 @@
         "repeatable-impulse"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature midrange très fiable qui se remplace immédiatement par une Forêt de base en main au tour 3, puis se transforme en un planeswalker redoutable (Nissa, Sage Animist) dès que vous atteignez sept terrains. Dans un cube de rythme midrange/attrition riche en rampe, elle sécurise vos land drops autour du tour pivot T3-T4 avant de devenir une véritable machine à card advantage (+1 qui pioche ou rampe) et à défense (-2 qui crée une 4/4 légendaire). Elle est solide sans être explosive, et demande des parties assez longues pour se transformer.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la tôt pour sécuriser votre quatrième terrain sans craindre qu'elle meure : elle a déjà fait son 2-pour-1 en cherchant la Forêt. En fin de partie, si vous avez déjà six terrains, posez Nissa AVANT votre septième terrain pour la transformer immédiatement dans le même tour (ou tutorisez-la avec Green Sun's Zenith avant votre land drop) afin d'activer son +1 ou son -2 sans laisser de fenêtre de rituel à l'adversaire. Une fois transformée, utilisez le -2 (Ashaya 4/4) pour la protéger face à un plateau adverse, ou le +1 pour ensevelir Contrôle sous les cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Dryad of the Ilysian Grove",
+            "synergyType": "Accélération vers 7 terrains",
+            "description": "Les terrains supplémentaires par tour permettent d'atteindre très rapidement le seuil des 7 terrains pour transformer Nissa."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "Tuteur & Transformation immédiate",
+            "description": "Permet de tutoriser Nissa en milieu/fin de partie juste avant votre pose de terrain pour la transformer immédiatement en planeswalker."
+          },
+          {
+            "cardName": "Sylvan Library",
+            "synergyType": "Manipulation du dessus",
+            "description": "Permet de placer un terrain ou votre meilleur sort sur le dessus de la bibliothèque avant d'activer le +1 de Nissa, Sage Animist."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 22.7",
+            "comment": "Assure les land drops, atteint vite les 7 terrains grâce à la rampe et domine ensuite en planeswalker."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
             "grade": "B-",
             "winrateOrScore": "Score 22.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent 2-pour-1 naturel dans les parties d'attrition qui se transforme en menace majeure en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Maintient votre compteur de terrains sous le seuil critique des 7 terrains, retardant indéfiniment sa transformation."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Menace anti-planeswalker",
+            "description": "Punit immédiatement Nissa une fois transformée en planeswalker grâce à la célérité et à sa capacité d'infliger des dégâts aux planeswalkers."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Removal universel",
+            "description": "Gère proprement Nissa aussi bien en créature qu'en planeswalker ou même en détruisant un terrain pour bloquer sa transformation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Orzhov Midrange (garantit un 2-pour-1 dès le tour 3 et devient un planeswalker très dur à contenir en fin de partie)",
+            "Golgari Rock (excelle dans les longues guerres de ressources où les deux joueurs atteignent 7 terrains)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy (une 2/2 pour 3 manas est faible en combat et la partie se joue souvent avant 7 terrains)",
+            "Sneak Attack & Reanimator (beaucoup trop lente pour peser sur la course aux combos)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "untapper-land",
+        "untapper",
+        "repeatable-impulse"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Nissa, Vastwood Seer · V17 15 · EN.",
+      "tier": "C+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

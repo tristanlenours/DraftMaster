@@ -40,7 +40,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Sorin, Imperious Bloodlord est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,23 +68,84 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B (Score : 23.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Pièce maîtresse absolue de Mardu Vampires et moteur de la combo emblématique du cube avec Vein Ripper dès le tour 3. Même sans tricher une bombe en jeu, ses deux capacités +1 font grimper sa loyauté à 5 dès son arrivée tout en transformant vos Vampires en bloqueurs/attaquants contact mortel et lien de vie, ou en convertissant vos jetons en foudres à 3 dégâts et 3 PV.",
       "pedagogy": {
-        "howToPlay": "Jouez Sorin, Imperious Bloodlord sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Activez le -3 dès le tour 3 dès que vous avez Vein Ripper, Kalitas ou Bloodvial Purveyor en main pour prendre un avantage de tempo décisif. Sans grosse cible en main, utilisez le premier +1 pour gonfler un Vampire T1-T2 et protéger Sorin, puis exploitez le second +1 pour tuer les créatures adverses ou achever directement l'adversaire.",
+        "keySynergies": [
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "combo",
+            "description": "Combo phare T3 du cube : pose gratuitement une 6/5 vol quasi intouchable qui draine toute la table."
+          },
+          {
+            "cardName": "Bloodvial Purveyor",
+            "synergyType": "combo",
+            "description": "Triché en jeu au T3 pour une 5/6 vol piétinement qui impose une horloge immédiate."
+          },
+          {
+            "cardName": "Preacher of the Schism",
+            "synergyType": "tribal",
+            "description": "Fournit à la fois un excellent corps Vampire à buffer et des jetons 1/1 gratuits à sacrifier au +1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A+",
             "winrateOrScore": "Score 23.6",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Carte signature de l'archétype, capable de plier la partie dès le tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "removal",
+            "description": "Détruit Sorin pour 2 manas même après un +1 qui le monte à 5 de loyauté."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Réponse universelle qui élimine Sorin proprement sans dépendre du combat."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Bloque sa résolution au T3 et empêche toute triche de Vampire avant même qu'elle ne se produise."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn (le drain de 3 PV et le lien de vie retournent la course immédiatement)",
+            "Gruul Loups & Garous Midrange (un gros Vampire triché T3 ou le contact mortel bloque leur plan de jeu)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (vulnérable aux contre-sorts T3 et aux bounces sur le Vampire triché)",
+            "Mono-W / Selesnya Humains Aggro (une sortie large T1-T2 peut attaquer et tuer Sorin s'il arrive sur un board vide)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "reflexive-trigger",
+        "triggered-ability",
+        "repeatable-lifegain"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Sorin, Imperious Bloodlord · M20 115 · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Sorin, seigneur de sang impérieux",

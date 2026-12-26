@@ -46,7 +46,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Glen Elendra Archmage est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B+ (Score : 24.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Glen Elendra Archmage est un verrou de tempo et de contrôle redoutable au Tour Pivot (T4), capable de contrer deux sorts non-créatures tout en activant les synergies Sorciers d'Izzet. Dans un cube où les sweepers (Sunfall, Day of Judgment), planeswalkers (Sorin) et moteurs tribaux (Kindred Discovery, The Great Henge) décident des parties, sa simple présence sur table paralyse les plans de jeu adverses. Sa principale limite est son corps fragile qui ne bloque pas bien les armées tribales au sol et sa vulnérabilité à l'exil qui court-circuite sa Persistance.",
       "pedagogy": {
-        "howToPlay": "Jouez Glen Elendra Archmage sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la idéalement au T5 avec un mana bleu ouvert pour menacer immédiatement un contre dès son arrivée, plutôt que de vous engager à blanc au T4 face à un removal. Si vous disposez d'un générateur de compteurs +1/+1 comme Luminarch Aspirant, posez un compteur sur elle après son retour de Persistance : le compteur +1/+1 et le -1/-1 s'annulent mutuellement selon les règles, vous permettant de la sacrifier à l'infini. Contre aggro, n'hésitez pas à l'utiliser comme bloqueur aérien avant de la sacrifier en réponse.",
+        "keySynergies": [
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "combo",
+            "description": "Pose un compteur +1/+1 qui annule le compteur -1/-1 de la Persistance, transformant l'Archimage en contre répétable à chaque tour."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "tribal",
+            "description": "Son type Sorcier débloque instantanément les deux modes de Flame of Anor tout en protégeant vos sorts des contres adverses."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "tribal",
+            "description": "Bien que la Persistance soit déclenchée (et ne réanime qu'une fois), nommer Sorcier ou Fée renforce l'ensemble du shell tribal autour d'elle."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Sorcier à double contre intégré qui protège votre board contre les sweepers et active Flame of Anor."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "B+",
             "winrateOrScore": "Score 24.0",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Verrouille les sorts non-créatures adverses en milieu de partie tout en profitant des compteurs +1/+1 pour réinitialiser la Persistance."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "hate",
+            "description": "L'exile pour 1 mana sans déclencher la Persistance, forçant le sacrifice immédiat pour éviter de la perdre définitivement."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "hate",
+            "description": "Exile tout le champ de bataille et contourne la Persistance si vous n'avez plus de mana bleu ouvert pour le contrer."
+          },
+          {
+            "cardName": "Linvala, Keeper of Silence",
+            "synergyType": "hate",
+            "description": "Empêche totalement d'activer sa capacité de sacrifice, la réduisant à une simple 2/2 vol."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre 5-Color Chromatic Legends et Contrôle Bleu, où elle neutralise les moteurs non-créatures, planeswalkers et sweepers clés.",
+            "Contre Mardu Vampires, où elle bloque Sorin, Imperious Bloodlord et les removals clés pour protéger vos menaces."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins et Mono-W Humains, qui déploient presque exclusivement des créatures et ignorent sa capacité de contre.",
+            "Contre Orzhov/Mono-W Anges & Clercs, qui disposent de removals d'exil bon marché et de plus gros volants."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -150,6 +209,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "counterspell-noncreature",
+        "counterspell",
+        "blue-effect"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Glen Elendra Archmage · SLD 115 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

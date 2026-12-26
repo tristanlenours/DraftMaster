@@ -41,7 +41,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Shark Typhoon est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -66,20 +67,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Shark Typhoon est un outil de contrôle et de tempo d'une polyvalence remarquable : 80 % du temps, il se joue comme un jeton Requin volant incounterable en éphémère qui se remplace par une pioche via son Recyclage {X}{1}{U}. Dans les parties longues d'attrition, le poser pour 6 manas comme enchantement transforme tous vos éphémères, rituels et planeswalkers en une armée aérienne imbattable. Il est légèrement moins explosif dans un cube très tribal (Tier C) car les Requins n'ont pas de tribu dédiée, mais sa flexibilité et son statut incounterable en font un excellent liant bleu.",
       "pedagogy": {
-        "howToPlay": "Jouez Shark Typhoon sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Privilégiez le Recyclage en fin de tour adverse (ou en réponse à une attaque pour tendre une embuscade à une créature X/2 ou X/3) : la création du Requin est une capacité déclenchée qui ne peut pas être contrée par Counterspell ou Force of Will ! Ne posez l'enchantement pour 6 manas que lorsque la table est stabilisée et que vous avez plusieurs sorts non-créatures en main (Memory Deluge, Flame of Anor, Expressive Iteration) pour submerger le ciel. N'hésitez pas à le recycler pour X=0 (juste {1}{U}) en début de partie si vous avez besoin de creuser un terrain.",
+        "keySynergies": [
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "synergy",
+            "description": "Avec l'enchantement sur table, Memory Deluge crée un Requin 4/4 (et un 7/7 en Flashback ? Attention : la valeur de mana reste 4, donc un Requin 4/4 à chaque lancer !)."
+          },
+          {
+            "cardName": "Sublime Epiphany",
+            "synergyType": "synergy",
+            "description": "Crée un énorme Requin 6/6 vol en plus de tous les modes de Sublime Epiphany si l'enchantement est en jeu."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "synergy",
+            "description": "Aligne le jeu en éphémère de fin de tour et génère un Requin 3/3 vol gratuit si l'enchantement est posé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Recyclage en fin de tour pour garder son mana de contre ouvert, et finisseur aérien redoutable une fois posé en fin de partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Flex-slot fiable qui cycle tôt pour trouver un terrain ou une bombe, ou crée un bloqueur/attaquant volant géant en late game."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sublime Epiphany",
+            "synergyType": "hate",
+            "description": "L'un des rares moyens du cube de contrer la capacité déclenchée de Recyclage pour empêcher la création du Requin."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "hate",
+            "description": "Détruit l'enchantement pour 1-2 manas dès qu'il touche la table avant qu'il ne produise des Requins."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "hate",
+            "description": "Gère proprement un gros jeton Requin (X=4+) pour 1 mana sans vous faire gagner de PV supplémentaires... enfin, il vous donne des PV mais tue le Requin à vil prix."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle Bleu et Izzet Sorciers, où un Requin cyclé en fin de tour est quasiment impossible à contrer et applique une pression constante.",
+            "Contre Gruul Loups et Golgari Elfes, qui manquent de volants pour bloquer un gros Requin surprise."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro, où payer 4-5 manas pour un Requin 2/2 ou 3/3 ne ralentit pas assez une sortie explosive.",
+            "Contre Orzhov Anges, qui dominent déjà les airs avec des créatures plus rentables."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -115,6 +174,23 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:azorius"
+      ],
+      "synergyTags": [
+        "cheaper-than-mv",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Contrôle Azorius. Shark Typhoon · SLC 2020 · EN.",
+      "tier": "C-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Typhon de requins",

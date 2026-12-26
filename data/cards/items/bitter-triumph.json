@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 39.0).",
@@ -103,21 +104,94 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "L'un des meilleurs anti-bêtes du cube (Tier A, score 39), Bitter Triumph détruit n'importe quelle créature ou planeswalker à vitesse d'éphémère pour deux manas, sans aucune restriction de taille ou de coût. Dans un format où le tour pivot T3-T4 voit apparaître des moteurs critiques et des menaces à forte endurance, cette polyvalence absolue vaut de l'or. Mieux encore, son coût additionnel de défausse se transforme en synergie gratuite dès que vous jouez Sneaky Snacker ou Retrofitted Transmogrant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Contre les decks midrange ou contrôle, payez 3 points de vie pour conserver l'avantage de carte (1-pour-1 propre) ; contre Boros Aggro, préférez défausser un terrain superflu ou une carte de cimetière (Sneaky Snacker, Retrofitted Transmogrant) pour préserver votre total de vie. Piège critique : la défausse ou la perte de 3 PV est un coût additionnel payé au LANCEMENT. Face à un adversaire bleu avec {U} ou {U}{U} ouvert, méfiez-vous de Spell Snare et Counterspell qui vous infligeraient un désastreux 2-pour-1.",
+        "keySynergies": [
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "enabler",
+            "description": "Défausser Snacker paie le coût additionnel sans rien perdre tout en préparant son retour gratuit sur la troisième pioche."
+          },
+          {
+            "cardName": "Retrofitted Transmogrant",
+            "synergyType": "enabler",
+            "description": "Se défausse volontiers pour Bitter Triumph afin de revenir plus tard du cimetière en 3/3 artefact."
+          },
+          {
+            "cardName": "Halo Forager",
+            "synergyType": "recursion",
+            "description": "Permet de relancer Bitter Triumph depuis le cimetière pour {2} (en repayant le coût additionnel) afin d'éliminer une seconde menace majeure."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 39.0",
+            "comment": "Réponse universelle instantanée qui permet aussi de défausser Sneaky Snacker gratuitement."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
             "grade": "A",
             "winrateOrScore": "Score 39.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Élimine tout ce qui résiste à Cut Down ou Grim Bauble, et remplit le cimetière si besoin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counter",
+            "description": "Punit sévèrement Bitter Triumph pour {U} après que vous avez déjà payé 3 PV ou défaussé une carte au lancement."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "counter",
+            "description": "Renvoie Bitter Triumph en main après paiement du coût additionnel, vous forçant à le payer une deuxième fois."
+          },
+          {
+            "cardName": "Tyvar's Stand",
+            "synergyType": "protection",
+            "description": "Protège la cible pour un mana vert après paiement du coût additionnel, créant un énorme renversement de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Simic Eldrazi Spawn & Ramp (répond instantanément à Glacier Godmaw ou Spinewoods Armadillo pour deux manas)",
+            "Gruul Ramp, Fight & Landfall (détruit les menaces à 4+ mana sans se soucier de leur endurance)"
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant (payer 3 PV aide le plan burn adverse et le 1-pour-1 peine contre les créateurs de jetons)",
+            "Dimir Draw-Two & Control (les contre-sorts bon marché comme Spell Snare punissent durement le coût additionnel)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "discard-outlet",
+        "removal-planeswalker"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Réanimation, Anges et résurrection. Bitter Triumph · SCH 42 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

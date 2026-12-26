@@ -74,20 +74,75 @@
         "recursion-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Un outil de liant exceptionnellement polyvalent : pour 2 manas incolores, c'est une créature-artefact 2/1 qui lisse votre main (rummage) à l'arrivée, puis revient du cimetière avec Unearth pour {1}{R} en refaisant le même effet avec la célérité. Dans ce cube, elle connecte Rakdos Artefacts & Sacrifice (double corps artefact à sacrifier), Boros Aggro (pression + filtrage) et Izzet/Dimir (défausser Sneaky Snacker ou remplir le cimetière). Son corps 2/1 fragile est compensé par le fait qu'elle génère de la valeur même lorsqu'elle est défaussée ou sacrifiée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "N'hésitez pas à l'échanger tôt au combat ou à la sacrifier sur Deadly Dispute / Oni-Cult Anvil, car sa vraie valeur vient de son retour par Unearth au tour 3-4. En fin de partie, si vous la déterrez (Unearth) pour attaquer, pensez à la sacrifier avant l'étape de fin (à Oni-Cult Anvil, Improvised Club ou Deadly Dispute) : elle sera exilée de toute façon, mais vous encaissez le bénéfice du sacrifice. Vous pouvez aussi refuser de défausser si votre main est parfaite.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "moteur",
+            "description": "Sert de carburant artefact à sacrifier une première fois, puis une seconde fois après Unearth avant son exil de fin de tour."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "moteur",
+            "description": "Sacrifier Scrapwork Mutt après son Unearth transforme une créature condamnée à l'exil en deux cartes et un Trésor."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "enabler",
+            "description": "Permet de défausser Sneaky Snacker de la main au tour 2 pour préparer son retour gratuit dès votre prochaine salve de pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.1",
+            "comment": "Deux artefacts sacrifiables sur une seule carte, filtre les terrains en trop et alimente Oni-Cult Anvil et Deadly Dispute."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B-",
             "winrateOrScore": "Score 20.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Maintient la pression avec Unearth célérité tout en recyclant les terrains superflus en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile Scrapwork Mutt du cimetière avant que vous ne puissiez activer son Unearth."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Le mode exil de cimetière neutralise son retour par Unearth en éphémère."
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "removal",
+            "description": "En payant le Bargain, Torch the Tower exile Scrapwork Mutt directement depuis le champ de bataille et lui interdit l'Unearth."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : sa récursion via Unearth force deux réponses et filtre les cartes mortes en milieu de partie.",
+            "Orzhov Recursion & ETB Grind : tient le rythme de l'attrition grâce à ses deux passages sur le champ de bataille."
+          ],
+          "unfavorable": [
+            "Selesnya Go-Wide & Anthems : une 2/1 au sol se fait vite bloquer sans impact par des jetons grossis.",
+            "Azorius Fliers & Bounce Value : ne peut pas bloquer les volants et reste trop lente si elle ne trouve pas de moteur de sacrifice."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

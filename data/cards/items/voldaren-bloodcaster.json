@@ -71,20 +71,77 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 20.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dans le Titou Tribal & Chromatic Cube, Voldaren Bloodcaster occupe un rôle de moteur d'attrition au tour 2 pour Mardu Vampires, tout en servant de pont discret grâce à son double sous-type Vampire Sorcier. Posée avant le tour pivot (T4), elle transforme chaque échange de combat ou sacrifice de créature non-jeton en jeton Sang pour lisser vos pioches et éviter les sorties enlisées. Sa limite tient à son corps fragile (2/1) et à la condition de cinq jetons Sang rarement atteinte sans moteur de sacrifice dédié, ce qui la rend surtout précieuse pour sa valeur incrémentale plutôt que comme finisher fiable.",
       "pedagogy": {
-        "howToPlay": "Jouez Voldaren Bloodcaster sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez-la dès le tour 2 avant vos créatures sacrificielles afin qu'elle voie chaque mort de créature non-jeton — attention, les jetons ne déclenchent pas sa capacité. Si vous disposez d'un moteur de sacrifice ou de Bloodtithe Harvester, conservez temporairement vos jetons Sang plutôt que de les craquer immédiatement : la transformation ne se déclenche qu'au moment où un jeton Sang est créé alors que vous en contrôlez au moins cinq. Une fois retournée, animez un jeton Sang au début de chaque combat pour presser les points de vie dans les airs sans sacrifier votre avantage matériel.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodtithe Harvester",
+            "synergyType": "synergie",
+            "description": "Double synergie Vampires et jetons Sang : Harvester arrive avec son propre jeton, son sacrifice déclenche Bloodcaster pour en créer un autre, et les jetons accumulés démultiplient son effet de retrait -X/-X."
+          },
+          {
+            "cardName": "Immersturm Predator",
+            "synergyType": "moteur",
+            "description": "Exutoire de sacrifice Vampire idéal au tour pivot : sacrifier des créatures non-jetons alimente la production de jetons Sang de Bloodcaster pour filtrer la main ou atteindre le seuil de transformation."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "avantage de cartes",
+            "description": "Exploite les deux ressources du moteur : sacrifier un jeton Sang superflu pour piocher deux cartes et créer un Trésor, ou sacrifier une créature non-jeton qui se remplace aussitôt par un jeton Sang."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 20.9",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Tour 2 volant tribal efficace qui convertit vos échanges et sacrifices de non-jetons en filtrage de main, avec une excellente synergie autour de Bloodtithe Harvester."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Grixis Sorciers Spells & Tempo",
+            "grade": "C-",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Son sous-type Sorcier débloque Flame of Anor en splash noir et ses jetons Sang recyclent les terrains excédentaires, mais son impact reste secondaire hors base Vampires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "anti-synergie",
+            "description": "Son effet de remplacement exile vos créatures non-jetons au lieu de les laisser mourir, coupant totalement la production de jetons Sang tout en offrant des Zombies à l'adversaire."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "exil de masse",
+            "description": "Nettoie votre champ de bataille par exil, vous privant de tous les déclencheurs de mort de Bloodcaster au moment où vous comptiez accumuler des jetons Sang."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "retrait ciblé",
+            "description": "Exile Bloodcaster (ou sa face transformée) pour un seul mana blanc sans déclencher sa propre capacité de mort, neutralisant votre moteur pour zéro valeur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange et attrition (Orzhov, Golgari, Gruul) : son vol évasif et le filtrage de main via les jetons Sang sur chaque échange de créatures creusent un net avantage de qualité de pioche.",
+            "Decks à retraits destructeurs (Rakdos, Golgari) : tant que l'adversaire détruit vos créatures non-jetons sans les exiler, chaque retrait laisse un jeton Sang pour recycler vos terrains excédentaires."
+          ],
+          "unfavorable": [
+            "Aggro explosif (Rakdos Gobelins, Mono-W Humains) : son corps 2/1 défend mal au sol et payer du mana pour activer les jetons Sang coûte trop de tempo sous pression.",
+            "Contrôle blanc à exil (Orzhov/Azorius) : les retraits par exil comme Swords to Plowshares ou Sunfall court-circuitent totalement ses déclencheurs de mort."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

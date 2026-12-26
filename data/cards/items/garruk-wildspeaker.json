@@ -39,7 +39,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
@@ -70,23 +71,93 @@
         "cycle-lrw-lorwyn-five"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Garruk Wildspeaker est le prototype même du planeswalker vert polyvalent : au tour pivot T3-T4, il peut soit générer immédiatement une Bête 3/3 pour se protéger, soit dégager deux terrains avec son +1 pour jouer un second sort dans le même tour (rampe effective de +2 manas) et monter à 4 de loyauté. Si vous le protégez un seul tour, son ultime à -4 (Overrun : +3/+3 et piétinement) clôt la partie très vite dans un deck à créatures ou jetons. Sa faiblesse est sa loyauté de départ modeste (3), qui l'expose à un Lightning Bolt s'il crée une Bête dès son arrivée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Sur un plateau calme ou face à un deck rouge, préférez souvent le +1 dès son arrivée : Garruk passe à 4 de loyauté (hors de portée de Lightning Bolt) et les deux terrains dégagés vous permettent de poser un bloqueur, un mana dork ou de garder un contre-sort ouvert. N'oubliez pas que le +1 peut dégager des terrains spéciaux qui produisent plusieurs manas (Gaea's Cradle, Ancient Tomb) ou des terrains-créatures après le combat. Surveillez toujours le compte de loyauté : dès que vous avez 3-4 créatures en jeu, un +1 au tour 4 permet un -4 létal dès le tour 5.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Combo de mana",
+            "description": "Dégager Gaea's Cradle avec le +1 de Garruk génère une explosion de mana vert dès le tour 4."
+          },
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "Synergie jetons",
+            "description": "Esika's Chariot peut copier le jeton Bête 3/3 de Garruk tout en élargissant le plateau pour son -4 Overrun."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "Rampe & Finisher",
+            "description": "Garruk aide à atteindre 7 manas avec son +1, puis son -4 transforme l'armée de Plantes en victoire immédiate."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "W"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "C+",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Produit des 3/3 pour l'attrition et menace un Overrun (-4) létal dès le tour suivant avec vos jetons."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Son +1 accélère massivement (surtout avec Gaea's Cradle ou Ancient Tomb) tout en mettant la pression."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn direct",
+            "description": "Si vous faites -1 pour créer une Bête 3/3 à son arrivée, Garruk tombe à 2 de loyauté et meurt immédiatement sur un Bolt."
+          },
+          {
+            "cardName": "Glorybringer",
+            "synergyType": "Menace célérité",
+            "description": "Arrive avec la célérité et vole au-dessus de votre Bête 3/3 pour abattre Garruk en une attaque."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Anti-planeswalker",
+            "description": "Gère Garruk proprement avant qu'il ne puisse accumuler de la loyauté ou déclencher son ultime."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : enchaîne des 3/3 gratuits chaque tour et punit les taps adverses grâce à son +1.",
+            "Golgari Rock : excelle dans les guerres de plateau midrange en combinant présence, mana et finisher."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : sa faible loyauté initiale le rend difficile à défendre contre les créatures rapides et le burn.",
+            "Izzet Spells & Tempo : les contre-sorts et les sorts de dégâts directs punissent facilement un planeswalker à 4 manas."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "untapper-land",
+        "untapper",
+        "cycle-lrw-lorwyn-five"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Garruk Wildspeaker · SLD 1142 · EN.",
+      "tier": "C",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

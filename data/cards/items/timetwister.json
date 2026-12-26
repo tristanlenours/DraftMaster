@@ -36,7 +36,8 @@
     "updatedAt": "2026-09-14T20:22:01.616Z"
   },
   "presentInCubes": [
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 37.0).",
@@ -56,35 +57,180 @@
   "cubeAnalyses": {
     "nico_candyshop": {
       "cubeKey": "nico_candyshop",
-      "fit": "staple",
+      "fit": "build_around",
       "tier": "B+",
       "archetypes": [
         "nico:vintage_staple",
-        "nico:storm_combo"
+        "nico:storm_combo",
+        "nico:wheels_lock"
       ],
       "synergyTags": [
         "whirlpool",
         "wheel",
         "draw"
       ],
-      "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "scoreModifier": 8,
+      "analysis": "Membre du Power 9 qui n'est fort que si vous brisez sa symétrie : vider votre main de Fast Mana/Moxen avant de piocher 7 cartes neuves, ou la combiner à Hullbreacher, Narset, Leovold, Sheoldred ou Orcish Bowmasters pour verrouiller ou tuer l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
+        "howToPlay": "Ne lancez jamais Timetwister à l'aveugle dans un deck midrange lent : offrir 7 cartes à un adversaire qui joue en premier peut vous faire perdre ! Utilisez-la soit après avoir vidé votre main sur le plateau (Moxen, Black Lotus, Sol Ring), soit en combo avec Hullbreacher / Narset / Leovold / Sheoldred / Orcish Bowmasters. Bonus caché : elle remélange les cimetières, ce qui casse net Réanimator et Underworld Breach !",
+        "keySynergies": [
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Combo Verrou + 7 Trésors",
+            "description": "Vous piochez 7 cartes et gagnez 7 Trésors ; l'adversaire se retrouve avec 0 carte en main."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Combo Verrou",
+            "description": "L'adversaire ne pioche qu'une seule carte pendant que vous rechargez à 7."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Combo 14 Dégâts",
+            "description": "Fait perdre 14 PV à l'adversaire (et vous fait gagner 14 PV) d'un seul coup !"
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Combo 7 Dégâts + Armée 8/8",
+            "description": "Inflige 7 dégâts répartis à votre guise et crée une Armée 8/8 en un seul sort."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Piège Flash Adverse",
+            "description": "Un adversaire qui flashe Bowmasters en réponse à votre Timetwister retourne la roue contre vous !"
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Piège Flash Adverse",
+            "description": "Attention face au mana bleu ouvert : un Hullbreacher adverse en réponse vole votre propre roue."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre Gratuit",
+            "description": "Exile Timetwister pour 0 mana avant qu'elle ne recharge votre main vide."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimator & Underworld Breach : remélange gratuitement leur cimetière dans la bibliothèque",
+            "Matchups de ressources dès que vous avez Fast Mana ou un punisseur de pioche en jeu"
+          ],
+          "unfavorable": [
+            "Adversaire avec {1}{B} ou {2}{U} ouvert (risque d'Orcish Bowmasters ou Hullbreacher en réponse)",
+            "Decks aggro rapides qui vident leur main plus vite que vous si vous n'avez pas de punisseur"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B",
+              "R"
             ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
+            "archetype": "Roues & Punition de Pioche",
+            "grade": "A+",
             "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "comment": "Déclencheur à 3 manas parfait pour Hullbreacher, Narset, Sheoldred et Bowmasters."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet / Grixis Storm",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Recharge 7 cartes après une sortie Fast Mana ; attention, elle vide votre cimetière pour Breach."
           }
         ]
       },
-      "metaBonus": 4,
-      "metaRole": "support"
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "build_around",
+      "archetypes": [
+        "papayou:storm",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "force-shuffle",
+        "whirlpool",
+        "wheel"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Roue du Power 9 à 3 manas : redoutable dès que vous brisez la symétrie (Fast Mana ou punisseur de pioche comme Hullbreacher, Narset, Leovold, Sheoldred, Orcish Bowmasters) et bonus anti-cimetière intégré contre Réanimator.",
+      "pedagogy": {
+        "howToPlay": "Videz vos Moxen/artefacts avant de lancer Timetwister, ou résolvez-la avec Hullbreacher, Narset, Sheoldred ou Orcish Bowmasters en jeu pour plier la partie. Vérifiez toujours si l'adversaire garde {1}{B} ou {2}{U} ouvert !",
+        "keySynergies": [
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Combo Verrou + 7 Trésors",
+            "description": "Laisse l'adversaire sans main tout en générant 7 Trésors et 7 nouvelles cartes."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Combo Verrou",
+            "description": "Limite l'adversaire à 1 carte pendant que vous en piochez 7."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Combo 14 Dégâts",
+            "description": "Drain de 28 points de vie d'écart (14 perdus pour l'adversaire, 14 gagnés pour vous) !"
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Piège Flash Adverse",
+            "description": "Flashé en réponse à votre Timetwister, il vous inflige 7 dégâts et pose une 8/8."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Piège Flash Adverse",
+            "description": "Retourne complètement votre roue contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation & Storm cimetière (remélange les cimetières)",
+            "Decks lents dès que vous combinez avec un punisseur de pioche"
+          ],
+          "unfavorable": [
+            "Dimir Tempo / Roues adverses gardant du mana ouvert pour Bowmasters ou Hullbreacher"
+          ]
+        },
+        "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Roues et restriction de pioche",
+            "grade": "A+",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Pièce clé du moteur Roues avec Hullbreacher, Narset et Sheoldred."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Grixis Storm",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Recharge 7 cartes après une rafale de Fast Mana."
+          }
+        ]
+      },
+      "tier": "A-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

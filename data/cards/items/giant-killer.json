@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Giant Killer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,20 +73,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A- (Score : 26.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Giant Killer est l'une des cartes blanches les plus polyvalentes du cube : son Aventure à 3 manas en éphémère abat net les Dragons, Anges, Vein Ripper et Loups-Garous majeurs qui dominent le tour pivot T4+, puis il revient comme un Humain à 1 mana qui verrouille le meilleur bloqueur ou attaquant adverse. Dans Titou Tribal, presque tous les archétypes jouent des menaces à 4+ de force, garantissant un 2-pour-1 régulier. Sa seule faiblesse est son corps fragile 1/2 qui meurt facilement aux dégâts de zone ou aux pings.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Privilégiez presque toujours le côté Aventure (Chop Down) en fin de tour adverse ou en réponse à une attaque pour obtenir un 2-pour-1 propre. Une fois en jeu comme 1/2, engagez les menaces adverses au début de leur phase de combat (avant la déclaration des attaquants) ou en fin de tour pour ouvrir la voie à votre attaque. N'oubliez pas qu'il est tutorisable par Ranger of Eos car sa valeur de mana en tant que créature est de 1.",
+        "keySynergies": [
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "Synergie Humains",
+            "description": "Une fois l'Aventure résolue, lancer Giant Killer pour {W} offre un déclencheur Humain bon marché qui grossit le Champion."
+          },
+          {
+            "cardName": "Ranger of Eos",
+            "synergyType": "Tuteur",
+            "description": "Peut aller chercher Giant Killer directement dans la bibliothèque, offrant un anti-bête caché dans un tuteur de drops 1."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Lord tribal",
+            "description": "Renforce le corps 1/2 en attaquant crédible tout en profitant de l'arrivée d'un Humain supplémentaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "A-",
             "winrateOrScore": "Score 26.2",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Élimine les gros bloqueurs adverses puis s'intègre parfaitement dans la courbe et les synergies Humains."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.2",
+            "comment": "Anti-bête instantané contre les bombes du cube doublé d'un bloqueur/tappeur très pénible en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Avacyn, Angel of Hope",
+            "synergyType": "Indestructibilité",
+            "description": "Bien qu'elle ait plus de 4 de force, son indestructibilité l'immunise à l'Aventure (seule la capacité d'engagement reste utile)."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection ciblée",
+            "description": "Donner la protection contre le blanc contrecarre aussi bien la destruction de l'Aventure que la capacité d'engagement."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal 2-pour-1",
+            "description": "Élimine le corps 1/2 en passant tout en tuant une autre petite créature ou en grattant vos PV."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : abat presque tous les Dragons du cube en éphémère puis engage le suivant.",
+            "Gruul Loups & Garous Midrange : punit les Loups-Garous transformés à haute force tout en bloquant leurs attaques."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : peu de cibles à 4+ de force en début de partie, forçant parfois à le jouer directement en 1/2.",
+            "Golgari Elfes Ramp & Swarm : le plan large de petites créatures laisse l'Aventure sans cible jusqu'à Craterhoof Behemoth."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -151,6 +205,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "castable-from-exile",
+        "unexile"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Humains et taxation. Giant Killer · PELD 14p · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Tueur de géant // Petit bois",

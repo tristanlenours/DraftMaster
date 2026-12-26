@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Path to Exile est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,68 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 37.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Path to Exile est l'un des piliers d'interaction instantanée de Titou Tribal : pour {W}, il exile définitivement n'importe quelle créature, contournant l'indestructibilité d'Avacyn, la régénération d'Ezuri et les déclencheurs de mort de Vein Ripper ou des Vampires Aristocrates. Le terrain de base offert à l'adversaire est un vrai coût dans les tours 1–3, mais devient négligeable au tour pivot T4+ quand vous exilez un Dragon ou un commandant légendaire. Sa vitesse éphémère en fait une assurance-vie indispensable dans tout deck blanc.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Path to Exile dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Retenez Path to Exile dans les tout premiers tours sauf urgence absolue (Goblin Lackey T1 ou Kaalia T4) afin de ne pas offrir une rampe gratuite à votre adversaire. Utilisez-le en réponse à une activation de combat (Kaalia, Krenko, Miirym) ou à un sort de boost adverse pour maximiser le différentiel de tempo. Notez que les decks 5-Couleurs jouent souvent peu de terrains de base : en fin de partie, Path devient parfois un exil pur sans contrepartie !",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion de sort",
+            "description": "Double l'accès à un exil instantané à 1 mana pour gérer deux bombes successives."
+          },
+          {
+            "cardName": "Spellseeker",
+            "synergyType": "Tuteur",
+            "description": "Va chercher Path to Exile à la demande dès que l'adversaire menace de poser une bombe légendaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "A",
             "winrateOrScore": "Score 37.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Réponse instantanée ultime aux bombes adverses sans jamais craindre l'indestructibilité ni la réanimation."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Retire le bloqueur décisif en plein combat pour 1 mana, même si l'on évite de ramper l'adversaire au T1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection ciblée",
+            "description": "Annule proprement Path to Exile en donnant la protection contre le blanc à la cible."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Parade punitive",
+            "description": "Sa Parade (sacrifier une créature) transforme un simple Path en 2-pour-1 douloureux accompagné d'un drain de 2 PV."
+          },
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "Protection de board",
+            "description": "Donne la défense talismanique à la cible et sauve la menace pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : exile pour 1 mana des Dragons à 6–8 manas quand un terrain supplémentaire n'a plus d'importance.",
+            "Mardu Vampires Aristocrates & Drain : empêche les déclencheurs de mort et les réanimations sur Kalitas ou Immersturm Predator."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm : donner un terrain de base tôt peut accélérer encore davantage leurs gros sorts, et ils jouent large plutôt que grand.",
+            "Izzet Sorciers Spells & Tempo : les contre-sorts bon marché (Spell Pierce, Counterspell) protègent facilement leurs moteurs clés."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -143,6 +192,24 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:azorius"
+      ],
+      "synergyTags": [
+        "drawback",
+        "single-target-instant-sorcery",
+        "removal-exile"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative, Contrôle Azorius. Path to Exile · OTP 6 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

@@ -40,7 +40,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.2).",
@@ -71,23 +72,95 @@
         "typal-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Une armée dans une seule carte conçue pour dominer les parties longues : pour 5 manas, il arrive avec deux corps qui deviennent immédiatement 3/3 à la fin du tour, puis grossissent de +1/+1 à chaque fin de tour tout en servant de puits de mana infini. Dans ce cube Vintage Unpowered, il résiste naturellement aux removals ciblés 1-pour-1 (puisqu'il laisse toujours un jeton 2/2 ou 3/3 derrière lui) et profite pleinement du mana excédentaire des decks Green Ramp. Sa lenteur relative à 5 manas le rend vulnérable aux sweepers et aux decks combo qui gagnent avant qu'il ne s'emballe.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "S'il est joué au tour 4 après un accélérateur, laissez le déclencheur de fin de tour passer pour obtenir immédiatement deux 3/3 sur table (soit 6 de force et 6 d'endurance pour 5 manas). Activez sa capacité de création de jeton {1}{G}{G}{G} à la fin du tour adverse juste avant votre propre tour, ou pendant votre phase principale si vous voulez que le nouveau jeton prenne son marqueur +1/+1 dès votre étape de fin ! Protégez le Limon original en priorité : c'est lui qui porte la capacité de boost à chaque tour.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "engine",
+            "description": "Double le mana des Forêts et vous permet de produire plusieurs jetons Limon par tour tout en les faisant grossir massivement."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "synergy",
+            "description": "Clignote Biogenic Ooze pour créer des jetons Limon supplémentaires qui seront tous boostés à votre étape de fin."
+          },
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "synergy",
+            "description": "Copie un jeton Limon à chaque attaque, multipliant exponentiellement les corps qui reçoivent des marqueurs +1/+1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente menace d'attrition qui convertit le mana vert excédentaire en une armée exponentielle."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Apporte de la largeur immédiate et une pression croissante qui résiste bien aux removals ciblés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "counter",
+            "description": "Nettoie l'original et tous ses jetons en une seule carte avant qu'ils ne puissent prendre le contrôle de la partie."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "counter",
+            "description": "Balaie efficacement tout le plateau de Limons pour 3 manas même après un ou deux tours de marqueurs +1/+1."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Contre un sort à 5 manas pour offrir un gigantesque boost de tempo et de mana au joueur bleu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion : les removals 1-pour-1 peinent à gérer deux corps qui grossissent dès le tour d'arrivée.",
+            "Dimir Tempo & Disruption : résiste bien aux removals ciblés une fois résolu et déborde rapidement les bloqueurs."
+          ],
+          "unfavorable": [
+            "Azorius Control : les sweepers et contre-sorts punissent un investissement de 5 manas qui met plusieurs tours à tuer.",
+            "Sneak Attack / Show and Tell : incapable d'interagir avec une menace colossale posée gratuitement."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "typal-ooze",
+        "typal-creature"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Selesnya et mana infini. Biogenic Ooze · RNA 122 · EN.",
+      "tier": "D",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

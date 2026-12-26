@@ -41,7 +41,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Memory Deluge est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -66,20 +67,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 25.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Memory Deluge est le meilleur moteur de sélection de cartes en éphémère du cube, parfait pour le rythme midrange_attrition où la qualité des topdecks au-delà du T4 décide de l'issue. Contrairement à une pioche classique, il regarde et met en main (contournant Narset, Parter of Veils) et son Flashback à 7 manas offre une profondeur de 7 cartes qui scelle les parties longues. Il demande toutefois de survivre à l'agression initiale des tribus rapides avant de pouvoir investir 4 manas sans affecter le board.",
       "pedagogy": {
-        "howToPlay": "Jouez Memory Deluge sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Gardez toujours votre mana ouvert au tour adverse pour représenter un contre-sort ou un removal, puis lancez Memory Deluge en fin de tour si la menace ne vient pas. Attention aux réducteurs de coût comme Baral ou Goblin Electromancer : X correspond au mana réellement dépensé, donc payer 3 manas ne vous fera regarder que 3 cartes (et inversement, une taxe comme Thalia augmente X à 5 !). N'utilisez le Flashback qu'une fois la table stabilisée pour aller chercher votre finisher.",
+        "keySynergies": [
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "engine",
+            "description": "Ajoute une vraie pioche sur le lancer initial puis une seconde sur le Flashback, transformant la carte en véritable avalanche de ressources."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "engine",
+            "description": "Donne à Memory Deluge un Flashback alternatif à {2}{U}{U} depuis le cimetière, vous permettant de regarder 4 cartes pour 4 manas au lieu de payer 7."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "ramp",
+            "description": "Le mana incolore généré par Mana Drain finance très facilement le coût de Flashback à {5}{U}{U} dès le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A",
+            "winrateOrScore": "Score 25.2",
+            "comment": "Moteur de card advantage en éphémère qui alimente les synergies sorts et assure des munitions en fin de partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A-",
             "winrateOrScore": "Score 25.2",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Creuse profondément pour trouver vos bombes multicolores ou vos réponses, et rentabilise l'abondance de mana en Flashback."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "hate",
+            "description": "Contre Memory Deluge gratuitement en fin de tour pour casser votre tempo avant que vous ne rechargiez votre main."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile Memory Deluge du cimetière avant que vous ne puissiez profiter de son Flashback décisif."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "hate",
+            "description": "Grignote Memory Deluge au cimetière pour 1 mana en vous infligeant 2 dégâts, supprimant la moitié de sa valeur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Mardu Vampires et Gruul Loups Midrange, où l'avantage de cartes massif en fin de tour gagne la guerre d'attrition.",
+            "Contre Izzet Sorciers et Contrôle Bleu, car le Flashback garantit de gagner le duel de ressources à long terme."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro, où passer le T4 sans bloquer ni gérer le board peut être fatal face à Muxus ou Goblin Grenade.",
+            "Contre Golgari Elfes Ramp, qui peut tuer au T4-T5 via Craterhoof Behemoth avant que le Flashback ne soit pertinent."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -114,6 +173,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:azorius"
+      ],
+      "synergyTags": [
+        "more-expensive-than-mv",
+        "amount-spent-matters",
+        "mana-spent-matters"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Contrôle Azorius. Memory Deluge · MID 62 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Déluge de réminiscences",

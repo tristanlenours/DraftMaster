@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 41.0).",
@@ -102,21 +103,94 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Édit à 1 mana qui contourne la défense talismanique, l'indestructible et la protection — des protections cruciales dans ce Cube face à True-Name Nemesis, Kaldra Compleat, Emrakul ou Geist of Saint Traft. Sa symétrie limite son utilisation aux decks Contrôle pauvres en créatures ou aux decks capables de sacrifier un jeton jetable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le idéalement quand votre plateau est vide (avant de poser votre propre créature ou planeswalker) pour en faire un édit unilatéral à {B}. Contre Sneak Attack ou Show and Tell, il nettoie un monstre isolé au rituel, mais contre les decks à jetons, gardez-le en réserve ou nettoyez d'abord les petits corps.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "engine",
+            "description": "Génère un jeton Serpent 1/1 à chaque entretien, rendant le sacrifice totalement indolore de votre côté."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "payoff",
+            "description": "S'intègre dans le même plan contrôle sans créatures qui empile les effets de sacrifice pour garder le plateau vide."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "engine",
+            "description": "Se sacrifie sans regret avant de revenir gratuitement dès votre prochain terrain."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Efficace dans les versions orientées planeswalkers et contrôle pour punir un monstre isolé dès le tour 1-2."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "C",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Réponse économique à une créature solitaire adverse avant de poser votre propre monstre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "counter",
+            "description": "Inonde la table de jetons Esprit 1/1 qui rendent l'édit complètement inoffensif face aux vraies menaces."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "counter",
+            "description": "Produit des jetons Élémental à la chaîne pour absorber le sacrifice."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "counter",
+            "description": "Un flux continu de jetons Peuple fée 1/1 neutralise définitivement Innocent Blood."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell et Dimir Reanimator : gère pour {B} un monstre solitaire même protégé ou indestructible (Emrakul, Kaldra Compleat).",
+            "Gruul Haste & Stompy : efficace contre un début de partie axé sur un seul gros attaquant (Questing Beast, Thrun)."
+          ],
+          "unfavorable": [
+            "Selesnya Tokens, Boros Aggro et Rakdos Sacrifice : trop de petits corps ou de jetons à sacrifier à la place de la menace principale.",
+            "Izzet Spells & Tempo : Young Pyromancer rend la carte presque morte."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo",
+        "papayou:depths"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "namesake-spell",
+        "card-names"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Tempo Dimir, Golgari Dark Depths. Inquisition of Kozilek · 2X2 355 · EN.",
+      "tier": "A",
       "metaBonus": 4,
       "metaRole": "support"
     }

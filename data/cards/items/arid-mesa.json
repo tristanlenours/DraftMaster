@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Arid Mesa est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 46.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ancient Ziggurat est un terrain fixeur pentacolore dédié aux decks ultra-denses en créatures : il arrive dégagé et produit n'importe quelle couleur dès le tour 1, à condition de dépenser ce mana uniquement pour lancer des sorts de créature. Dans ce cube tribal où de nombreux decks jouent 24 à 30 créatures (5-Color Legends, Dragons, Humains, Changelins), il stabilise parfaitement les coûts colorés exigeants sans perte de PV ni tempo. Sa restriction stricte est toutefois piégeuse : il ne paie ni vos anti-bêtes, ni vos contre-sorts, ni vos capacités activées (comme Ezuri ou les équipements).",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Arid Mesa dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Ne jouez Ancient Ziggurat que dans les decks comptant une très grande majorité de créatures (au moins 20+ créatures et peu d'éphémères/rituels) afin d'éviter les mains bloquées. Engagez toujours Ancient Ziggurat en premier lorsque vous lancez une créature, afin de garder vos terrains polyvalents libres pour vos sorts non-créatures ou vos capacités activées. Rappelez-vous qu'il ne peut pas payer la taxe de Ward adverses sur un sort non-créature, ni les coûts d'activation de vos créatures en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "enabler",
+            "description": "Aide à réunir les 5 couleurs dès le tour 5 sans terrain engagé pour lancer Jodah et enchaîner les légendes."
+          },
+          {
+            "cardName": "Niv-Mizzet Reborn",
+            "synergyType": "enabler",
+            "description": "Fixe facilement les 5 manas colorés requis pour résoudre Niv-Mizzet dès le tour 5."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "enabler",
+            "description": "Forme avec Ziggurat une base de mana pentacolore dégagée idéale pour les decks tribaux multicolores."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A+",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
             "winrateOrScore": "Score 46.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixeur pentacolore qui arrive dégagé dès le tour 1 pour déployer vos légendes et dorks multicolores."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Aide à lancer des Dragons tricolores ou pentacolores sans ralentir la courbe, tant que le deck reste dense en créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit ce terrain non-base et coupe potentiellement l'accès à plusieurs couleurs d'un seul coup."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Prive un deck multicolore gourmand de son meilleur fixeur dégagé dès les premiers tours."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "counter",
+            "description": "Punit les decks presque exclusivement composés de créatures (nécessaires pour jouer Ziggurat) qui n'ont pas de contre-sorts pour se protéger."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks midrange où déployer des menaces multicolores dégagées dans la courbe met une pression constante."
+          ],
+          "unfavorable": [
+            "Decks contrôle avec rasages de table et gestion de terrains non-base, face auxquels un deck trop chargé en créatures manque d'interaction non-créature."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +198,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "tutor-land-mountain",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Arid Mesa · EXP 24 · EN.",
+      "tier": "A+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

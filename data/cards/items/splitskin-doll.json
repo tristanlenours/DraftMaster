@@ -72,20 +72,75 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Créature-artefact 2/1 à 2 mana qui se remplace à l'arrivée dès que vous contrôlez une autre créature de force inférieure ou égale à 2 — une condition très facile à remplir dans ce cube rempli de tours 1, de jetons et de petites créatures synergiques. Son double statut d'artefact et de créature à ETB la rend jouable en Azorius Bounce, Boros Go-Wide ou Orzhov Récursion, même si son corps fragile et sa faiblesse sur un board vide expliquent son score modeste.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Évitez de la jouer au tour 2 sur un plateau vide sauf si vous voulez volontairement défausser une carte à réanimer (Orzhov) ou un Sneaky Snacker : privilégiez un tour 1 (Thraben Inspector, Novice Inspector, Heartfire Hero) pour garantir la pioche nette. Attention : l'adversaire peut tuer votre autre petite créature en réponse à la capacité d'arrivée pour vous forcer à défausser.",
+        "keySynergies": [
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "enabler",
+            "description": "Splitskin Doll remplit la condition de force ≤ 2 pour Arabella tout en piochant une carte grâce à elle dès le tour 2 ou 3."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "engine",
+            "description": "Remonte Splitskin Doll en main pour rejouer son ETB ; comme Kirin a 2 de force, la condition de pioche sans défausse est automatiquement satisfaite au retour."
+          },
+          {
+            "cardName": "The Mountain-king's Return",
+            "synergyType": "engine",
+            "description": "Peut la défausser si nécessaire au chapitre I ou la ramener du cimetière au chapitre II pour piocher une carte gratuite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "C+",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Corps 2/1 qui pioche facilement grâce aux tours 1 et alimente Arabella, Abandoned Doll."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Cible de bounce correcte pour piocher à répétition si un inspecteur ou un jeton est déjà en jeu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "Peut tuer soit Splitskin Doll, soit votre autre créature de force ≤ 2 en réponse à l'ETB pour vous forcer à défausser."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Punit la séquence de la même manière en supprimant le partenaire à faible force en réponse au trigger d'arrivée."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "removal",
+            "description": "Élimine proprement la créature ou coupe le partenaire avant la résolution de l'ETB."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion et Dimir Control, où une 2/1 qui se remplace maintient la pression sans perdre de cartes dans les échanges.",
+            "Selesnya Go-Wide, dont les petits jetons et créatures facilitent l'échange de Splitskin Doll après avoir déjà pioché."
+          ],
+          "unfavorable": [
+            "Rakdos et Izzet riches en removal instantané à 1 mana capables de casser la condition de force ≤ 2 en réponse.",
+            "Gruul Ramp, où un corps 2/1 devient très vite obsolète face à des créatures à 4 d'endurance dès le tour 3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

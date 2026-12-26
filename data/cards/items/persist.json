@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 28.0).",
@@ -100,21 +101,93 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Persist est l'un des piliers de Dimir Reanimator dans cedric_cube : un sort de réanimation à 2 manas sans perte de vie (contrairement à Reanimate) et sans dépendre d'un enchantement fragile (contrairement à Animate Dead). Sa restriction « créature non-légendaire » impose toutefois une vraie discipline au draft et au deckbuilding : elle exclut Griselbrand, Emrakul et Ulamog, mais fonctionne parfaitement sur Archon of Cruelty, Sphinx of the Steel Wind, Grave Titan ou Sundering Titan. Au tour 2 après un Entomb ou un Faithless Looting, elle met une pression immédiate bien avant le tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Au draft, vérifiez toujours que vous avez au moins deux cibles non-légendaires décisives (Archon of Cruelty, Sphinx of the Steel Wind, Sundering Titan, Grave Titan) avant de compter sur Persist comme moteur principal. Règle cruciale : si vous réanimez Woodfall Primus avec Persist, le marqueur -1/-1 qu'il reçoit empêchera sa propre capacité de Persistance de le ramener s'il meurt ensuite. Comme pour tout sort de réanimation en rituel, testez d'abord les contres ou la hate cimetière avec Thoughtseize ou Duress.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "Le tandem classique T1 Entomb vers Archon of Cruelty, T2 Persist pour dominer la partie dès le deuxième tour."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "payoff",
+            "description": "La meilleure cible non-légendaire du cube : son arrivée et son attaque dévastent la main, le plateau et les PV adverses malgré le marqueur -1/-1."
+          },
+          {
+            "cardName": "Sphinx of the Steel Wind",
+            "synergyType": "payoff",
+            "description": "Cible non-légendaire quasi impossible à tuer en combat ou au removal rouge/vert, qui verrouille instantanément la course aux PV."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Dimir Reanimator",
             "grade": "A-",
             "winrateOrScore": "Score 28.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réanimation ultra-efficace à 2 manas, excellente dès que le deck inclut 2 à 3 cibles non-légendaires majeures."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
+            "winrateOrScore": "Score 28.0",
+            "comment": "Plan de valeur solide pour ramener une grosse créature non-légendaire ou une menace tuée en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à Persist, elle exile définitivement le monstre au lieu de le laisser entrer en jeu."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Coupe net l'accès au cimetière en exilant toute créature défaussée ou mise au cimetière."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "hate",
+            "description": "Exile la créature ciblée en réponse à Persist tant qu'un mana vert est disponible."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks midrange et ramp (Gruul, Simic, Selesnya) qui peinent à répondre à un Archon of Cruelty ou un Sphinx dès le tour 2.",
+            "Boros Aggro qui ne peut pas rivaliser avec le gain de vie et la taille d'une cible réanimée tôt."
+          ],
+          "unfavorable": [
+            "Azorius Blink & Control armés de Containment Priest, Swords to Plowshares et contre-sorts gratuits.",
+            "Golgari et Orzhov équipés de Dauthi Voidwalker, Scavenging Ooze et Endurance."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "single-english-word-name",
+        "card-names"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Réanimation. Persist · SPG 42 · EN.",
+      "tier": "B+",
       "metaBonus": 4,
       "metaRole": "support"
     }

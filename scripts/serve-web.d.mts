@@ -26,6 +26,7 @@ export interface CreateRequestHandlerOptions {
   /** Durable store for in-progress Solo sessions (defaults to data/draft-sessions/). */
   readonly soloDraftStore?: SoloDraftStore;
   readonly soloSessionsDirectory?: string;
+  readonly dailyPickNow?: () => Date;
   /** Advice provider for Solo; `null` forces the deterministic engine. */
   readonly soloLanguageModel?: CoachLanguageModel | null;
   /** Origins allowed to call the API cross-origin (defaults to CORS_ALLOWED_ORIGINS). */

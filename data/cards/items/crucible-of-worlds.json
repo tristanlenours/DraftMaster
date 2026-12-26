@@ -35,7 +35,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Crucible of Worlds est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -60,20 +61,68 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 6.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Crucible of Worlds est un moteur de récurrence de terrains très situationnel dans ce cube : sans partenaire précis, il ne fait rien au tour 3 face aux sorties tribales rapides. En revanche, associé à Strip Mine, Wasteland ou aux fetchlands du cube, il verrouille totalement la base de mana des decks 5-Couleurs et midrange lents.",
       "pedagogy": {
-        "howToPlay": "Jouez Crucible of Worlds sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne la mettez dans votre deck que si vous disposez d'au moins 3 à 4 terrains qui vont au cimetière (fetchlands, Strip Mine, Wasteland, Fabled Passage). Si vous avez le combo avec Strip Mine ou Wasteland, stabilisez d'abord votre propre mana avant de détruire méthodiquement les couleurs les plus rares de votre adversaire chaque tour.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Combo Land Destruction",
+            "description": "Forme un verrou brutal qui détruit un terrain adverse chaque tour, paralysant complètement les decks gourmands en mana."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Verrouillage non-basique",
+            "description": "Punit impitoyablement les Triomes, bilands et terrains tribaux (Cavern of Souls, Gaea's Cradle) de manière répétable."
+          },
+          {
+            "cardName": "Fastbond",
+            "synergyType": "Combo Mana & Verrou",
+            "description": "Combiné à Strip Mine ou aux fetchlands, permet de jouer un nombre quasi illimité de terrains depuis le cimetière en un seul tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "D",
             "winrateOrScore": "Score 6.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Jouable uniquement si vous avez drafté plusieurs fetchlands, Strip Mine ou Wasteland pour sécuriser vos land drops ou verrouiller l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact rapide",
+            "description": "Brise immédiatement le moteur Crucible avant que la boucle de destruction de terrains ne prenne effet."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Anti-artefact incontraînable",
+            "description": "Gère l'artefact à vitesse d'éphémère sans passer par les contre-sorts, même sous pression de mana."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Hate cimetière",
+            "description": "Exile Strip Mine, Wasteland et vos fetchlands du cimetière avant que vous ne puissiez les rejouer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : vulnérable au verrou Wasteland/Strip Mine qui détruit ses Triomes et bloque ses bombes à 5 couleurs.",
+            "Temur/5-Color Dragons Ramp & Bombes : couper les sources de mana empêche les gros Dragons de toucher la table."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : dépenser 3 manas sans impact sur le board contre un deck qui fonctionne sur 2 terrains est souvent fatal.",
+            "Golgari Elfes Ramp & Swarm : les dorks de mana (Llanowar Elves, Elvish Archdruid) contournent complètement la destruction de terrains."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -106,6 +155,24 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands",
+        "papayou:depths"
+      ],
+      "synergyTags": [
+        "repeatable-reanimate",
+        "reanimate",
+        "recursion"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Temur toucheterre. Soutien pour Golgari Dark Depths. Crucible of Worlds · MPS 11 · EN.",
+      "tier": "F",
       "metaBonus": 8,
       "metaRole": "key"
     }

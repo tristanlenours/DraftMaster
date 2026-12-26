@@ -70,20 +70,75 @@
         "counterspell-soft"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Contresort hybride conçu pour Dimir Contrôle et les decks cimetière : il commence par Surveil 2 avant de demander une taxe de {1} par carte dans votre cimetière. Même en début de partie, les deux cartes surveillées garantissent au minimum une taxe de {2}, qui grimpe vite en contre dur dès le tour 4-5 tout en alimentant vos synergies de cimetière. Sa limite est son coût de {2}{U}, un peu lourd pour répondre aux départs très bas de Boros.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Gardez {2}{U} ouvert à partir du tour 3 en sachant que le Surveil 2 se résout avant le calcul de la taxe : vous pouvez choisir de mettre 0, 1 ou 2 cartes au cimetière selon le mana libre de l'adversaire. Si l'adversaire est complètement engagé, profitez-en pour laisser une excellente carte sur le dessus de votre bibliothèque. N'hésitez pas à le lancer sur un sort mineur en fin de partie uniquement pour creuser de 2 cartes et déclencher vos payoffs de cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "graveyard",
+            "description": "Le Surveil 2 peut déposer Sneaky Snacker directement au cimetière tout en augmentant la taxe du contre."
+          },
+          {
+            "cardName": "Eddymurk Crab",
+            "synergyType": "graveyard",
+            "description": "Remplit le cimetière d'éphémères et rituels via Surveil 2 et sa propre résolution pour accélérer le Crabe."
+          },
+          {
+            "cardName": "Shoreline Looter",
+            "synergyType": "graveyard",
+            "description": "Remplit rapidement le cimetière en début de partie pour transformer Swallowed by Leviathan en contre dur dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B",
+            "winrateOrScore": "Score 27.6",
+            "comment": "Contresort modulable qui filtre les pioches suivantes et envoie Sneaky Snacker au cimetière."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
             "grade": "B-",
             "winrateOrScore": "Score 27.6",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Protège vos moteurs tout en remplissant le cimetière pour réduire le coût d'Eddymurk Crab."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "graveyard_hate",
+            "description": "Exiler votre cimetière en réponse réduit drastiquement la taxe et permet à l'adversaire de payer le coût."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "graveyard_hate",
+            "description": "Grignote votre cimetière tour après tour, rendant la taxe du contre trop faible pour être fiable."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "counter",
+            "description": "Renvoie Swallowed by Leviathan en main pour {1}{W} tout en faisant piocher l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp, Fight & Landfall : contre facilement leurs grosses menaces T3-T4 qui consomment tout leur mana.",
+            "Simic Eldrazi Spawn & Ramp : punit leurs sorts coûteux tout en sélectionnant vos prochaines réponses."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : coûte 3 mana pour contrer des menaces à 1 ou 2 mana, ce qui fait perdre la course au tempo.",
+            "Azorius Fliers & Bounce Value : leurs menaces bon marché et Flash passent souvent sous la fenêtre de contre."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -63,20 +63,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B- (Score : 21.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Venser, Shaper Savant est le couteau suisse tempo d'Izzet Sorciers et d'Azorius Humains : un Humain Sorcier avec Flash capable de renvoyer en main n'importe quel permanent (y compris un terrain clé comme Gaea's Cradle ou Karakas) ou n'importe quel sort sur la pile. Sa capacité à renvoyer un sort contourne les clauses « ne peut pas être contrecarré » si présentes dans ce cube (Cavern of Souls, Allosaurus Shepherd, Lier, Disciple of the Drowned). Son corps 2/2 pour 4 manas reste fragile, mais sa flexibilité tactique au Tour Pivot en fait une pièce maîtresse de tempo.",
       "pedagogy": {
-        "howToPlay": "Jouez Desertion sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez Venser pour casser le tempo adverse au moment où il investit tout son mana dans une bombe (Muxus, Craterhoof, Atraxa) ou un sort incounterable via Cavern of Souls. Si vous jouez blanc, l'associer à Karakas ou Ephemerate crée un soft-lock dévastateur qui renvoie un permanent ou un sort adverse à chaque tour. Contre les decks gourmands en mana, n'hésitez pas à le lancer à l'entretien adverse pour renvoyer son terrain clé (Triome, Gaea's Cradle) et le priver de son tour.",
+        "keySynergies": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "combo",
+            "description": "Votre propre Karakas renvoie Venser en main à volonté pour répéter son effet de bounce sur les sorts et permanents adverses chaque tour."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Pour 1 mana blanc, blink Venser en réponse à un removal puis au tour suivant avec Rebond pour renvoyer deux autres sorts ou permanents."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "tribal",
+            "description": "Arrive en Flash pour débloquer les deux modes de Flame of Anor juste avant de lancer votre éphémère."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Sorcier en Flash qui gagne un tour crucial contre les bombes, contourne Cavern of Souls et active Flame of Anor."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "B-",
             "winrateOrScore": "Score 21.8",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "En splash bleu (Azorius/Bant Humains), il ajoute une interaction imprévisible qui déclenche Champion of the Parish et Thalia's Lieutenant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Interdit de lancer Venser en Flash, le privant de sa capacité à renvoyer les sorts sur la pile."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "hate",
+            "description": "Élimine facilement son corps 2/2 pour 1 mana une fois son effet d'arrivée résolu."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Le Karakas adverse renvoie Venser gratuitement, même si cela peut parfois vous arranger si vous avez le mana pour le relancer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Temur Dragons et 5-Color Legends, où renvoyer un sort à 6-8 manas (même joué via Cavern of Souls) fait gagner un tour entier décisif.",
+            "Contre Golgari Elfes (Allosaurus Shepherd, Gaea's Cradle), car il contourne l'incounterabilité et peut renvoyer Gaea's Cradle."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro, où renvoyer un sort bon marché pour 4 manas ne suffit pas à contenir la vague de jetons.",
+            "Contre les decks Azorius/Bant jouant Teferi, Time Raveler qui coupe le jeu en instant."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

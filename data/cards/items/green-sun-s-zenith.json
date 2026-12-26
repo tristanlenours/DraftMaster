@@ -41,7 +41,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Green Sun's Zenith est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,20 +69,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A (Score : 40.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Green Sun's Zenith est le tuteur boîte à outils de référence des decks verts du cube (Tier A) : il met n'importe quelle créature verte directement sur le champ de bataille et se remélange dans votre bibliothèque pour être repioché plus tard. Sa force exceptionnelle vient de sa courbe flexible : il trouve un dork ou Allosaurus Shepherd pour 2 manas en début de partie, Elvish Archdruid ou Reclamation Sage au tour pivot T4, puis Craterhoof Behemoth pour clore la partie.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Green Sun's Zenith dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Construisez votre deck avec une vraie boîte à outils de créatures vertes à chaque coût de mana (1, 2, 3, 4 et finisseur) pour maximiser la polyvalence du Zénith. Attention aux règles : il ne peut chercher que des créatures VERTES (pas de créatures incolores ou mono-rouges/noires), mais une créature multicolore contenant du vert (comme Tovolar ou Glissa Sunslayer) est tout à fait valide. Contre bleu, n'hésitez pas à lancer X=1 pour Allosaurus Shepherd en premier afin de sécuriser tous vos sorts verts suivants.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "payoff",
+            "description": "Transforme Green Sun's Zenith en condition de victoire instantanée dès que vous atteignez 9 manas avec un board vert."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "tutor",
+            "description": "Cible prioritaire à X=3 pour lancer le moteur de mana explosif d'Elfes dès le tour 3-4."
+          },
+          {
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "protection",
+            "description": "Tutorable à X=1 contre bleu pour rendre vos sorts verts (et les prochains Zéniths) impossibles à contrer."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Double l'accès à vos pièces clés (Archdruid, Shepherd, Ezuri, Craterhoof) à chaque moment de la partie."
+          },
+          {
+            "colors": [
+              "G",
+              "R"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "A-",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Va chercher vos meilleurs loups verts (Nightpack Ambusher, Tovolar's Huntmaster) ou réponses utilitaires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Neutralise tout votre investissement de X+1 manas pour seulement 2 manas bleus."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Particulièrement punitif quand vous engagez tout votre mana sur un gros X aux tours 2 à 4."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "discard",
+            "description": "Retire le tuteur flexible de votre main dès le tour 1 avant qu'il ne comble les trous de votre courbe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Attrition (Mardu Vampires, Orzhov Anges) : trouver exactement la créature adaptée (Reclamation Sage, Glissa, Craterhoof) puis remélanger le sort donne un avantage décisif.",
+            "Temur/5-Color Dragons : permet d'aller chercher votre accélération tôt ou votre finisseur avant eux."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts punissent très durement un rituel à coût X si vous n'avez pas Allosaurus Shepherd.",
+            "Rakdos Gobelins Aggro : payer 1 mana de taxe supplémentaire sur chaque créature cherchée peut ralentir votre défense."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -132,21 +188,93 @@
         "tutor-creature-green"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Gilded Goose est un accélérateur à 1 mana polyvalent qui se distingue par son endurance de 2 (survivant à Orcish Bowmasters et Wrenn and Six), son Vol et sa capacité à fixer n'importe quelle couleur dès le tour 2 grâce à son jeton Nourriture. S'il ne produit du mana qu'une fois sans recharger en Nourriture, sa synergie avec Oko, Tinker et le gain de 3 points de vie contre Aggro en fait une carte de premier plan.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez son jeton Nourriture au tour 2 pour accélérer votre meilleur sort à 3 manas (souvent Oko ou Uro), puis rechargez une Nourriture uniquement lors des tours creux où vous avez 2 manas inutilisés. Contre Boros ou Rakdos Aggro, n'oubliez pas que sa 0/2 Vol bloque les petits volants et que chaque Nourriture vaut 3 précieux points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Combo",
+            "description": "Oko transforme la Nourriture de l'Oie en Élan 3/3 dès le tour 2, ou crée de nouvelles Nourritures pour redonner du mana à l'Oie chaque tour."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Sacrifice",
+            "description": "Le jeton Nourriture est un artefact gratuit à sacrifier pour aller chercher Blightsteel Colossus ou Bolas/Wurmcoil dès le tour 2-3."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Sacrifice",
+            "description": "Une fois la Nourriture consommée, l'Oie reste une créature verte idéale à sacrifier pour un finisseur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélérateur résistant aux pings qui forme un duo dévastateur avec Oko, Thief of Crowns."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Splashee en Simic, son jeton Nourriture sert de sacrifice gratuit pour Tinker dès le tour 2-3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Removal",
+            "description": "Détruit le jeton Nourriture ET inflige 2 dégâts à l'Oie en un seul sort pour un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Termine proprement la 0/2 au tour 1 avant qu'elle ne puisse fixer votre tour 2."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Removal",
+            "description": "Inflige facilement 2 dégâts à l'Oie tout en gérant une autre menace pour 0 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Disruption (sa 0/2 résiste à Orcish Bowmasters et bloque bien en début de partie)",
+            "Boros Aggro & Equipment (le gain de vie des Nourritures aide à stabiliser en fin de partie)"
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Recursive Threats (Kolaghan's Command et les removals à 2 dégâts punissent l'investissement)",
+            "Azorius Control (perd de sa valeur en mana continu si vous n'avez pas Oko pour alimenter les Nourritures)"
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp",
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "cycle-mbs-sun-zenith",
+        "cycle",
+        "tutor-creature-green"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Ramp et Natural Order. Soutien pour Selesnya et mana infini. Green Sun's Zenith · EMA 169 · EN.",
+      "tier": "A-",
       "metaBonus": 8,
       "metaRole": "key"
     }

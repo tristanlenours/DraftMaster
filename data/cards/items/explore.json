@@ -67,20 +67,75 @@
         "cantrip"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Explore est un cantrip d'accélération à 2 manas qui permet de poser un terrain supplémentaire tout en se remplaçant dans votre main. Dans ce cube Vintage Non-Powered, il est nettement plus faible que Farseek ou Rampant Growth dans un deck standard car il exige d'avoir déjà les terrains en main, mais il trouve sa place dans les decks Simic ou Golgari riches en terrains, pioche et déclencheurs Landfall. Il brille surtout en synergie avec les moteurs qui multiplient les terrains joués et les cartes piochées autour du tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez Explore avant de jouer votre terrain du tour uniquement si vous avez déjà deux terrains en main, ou après une pioche si vous espérez en toucher un sur le cantrip (puisque vous piochez une carte et pouvez jouer un terrain supplémentaire ce tour-ci). Maximisez-le dans des mains à 3-4 terrains et avec des cartes qui jouent des terrains depuis le dessus de la bibliothèque ou le cimetière (Oracle of Mul Daya, Wrenn and Six). Évitez de garder une main à 2 terrains en comptant sur Explore pour ramper.",
+        "keySynergies": [
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Synergie",
+            "description": "Deux poses de terrains dans le même tour génèrent deux jetons Indice supplémentaires pour alimenter votre moteur de pioche."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "Synergie",
+            "description": "Permet de déclencher deux fois Landfall dans le même tour tout en remboursant le coût d'Explore avec le mana généré."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "Moteur",
+            "description": "En révélant le dessus de votre bibliothèque, Oracle vous garantit souvent d'avoir des terrains supplémentaires à poser grâce à Explore."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Remplit le rôle de rampe-cantrip dans les builds riches en terrains (18+) avec Oracle of Mul Daya, Uro et Hydroid Krasis."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "D+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Alimente les déclencheurs Landfall (Tireless Tracker, Lotus Cobra) et creuse le deck sans perdre de carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-Pioche",
+            "description": "Comme Explore est un rituel lancé pendant votre tour (après votre pioche de tour), Narset vous empêche purement et simplement de piocher la carte !"
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Punit la pioche supplémentaire d'Explore en infligeant 1 dégât et en faisant grossir l'armée d'orques."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit le terrain supplémentaire que vous venez d'accélérer, annulant l'avantage de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : ne coûte pas de carte (cantrip) et aide à dépasser les contre-sorts mous comme Mana Leak ou Daze.",
+            "Golgari Rock : permet d'accélérer vers vos gros moteurs de valeur sans perdre en densité de ressources."
+          ],
+          "unfavorable": [
+            "Dimir Tempo : puni par Orcish Bowmasters, Narset, Parter of Veils et Hullbreacher qui transforment votre cantrip en désastre.",
+            "Boros Aggro et Gruul Stompy : investir le tour 2 pour jouer un terrain sans affecter le plateau cède beaucoup trop de tempo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

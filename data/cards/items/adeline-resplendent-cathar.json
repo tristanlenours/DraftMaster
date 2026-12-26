@@ -46,7 +46,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Adeline, Resplendent Cathar est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -78,24 +79,79 @@
         "counters"
       ],
       "scoreModifier": 8,
-      "analysis": "Moteur de l'archétype Humains, prend rapidement de la valeur avec les synergies tribales.",
+      "analysis": "Adeline, Resplendent Cathar est l'un des meilleurs tours 3 offensifs du cube et la locomotive absolue de Mono-W / Selesnya Humains. Avec 4 d'endurance, la vigilance et la création automatique d'un jeton Humain 1/1 attaquant dès qu'une de vos créatures attaque — y compris le tour même où elle arrive si vous avez déjà un drop T1/T2 — elle génère immédiatement de la valeur et esquive Lightning Bolt. Elle alimente toutes les synergies Humains (Champion of the Parish, Thalia's Lieutenant) et met une pression létale dès le tour pivot T4.",
       "keyPairs": [
         "Champion of the Parish",
         "Thalia's Lieutenant"
       ],
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Adeline, Resplendent Cathar dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Jouez-la en phase principale 1 lorsque vous avez déjà au moins une créature prête à attaquer : son déclencheur s'active dès que vous attaquez avec n'importe quelle créature, vous offrant immédiatement un jeton Humain 1/1 gratuit ! Grâce à la vigilance, attaquez librement même face à des decks aggro, car sa force augmente avec votre board et elle reste debout pour bloquer. Évitez simplement de sur-étendre toute votre main autour d'elle si l'adversaire laisse du mana pour une wrath.",
+        "keySynergies": [
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "tribal",
+            "description": "Adeline booste le Champion en arrivant puis lui ajoute un marqueur +1/+1 à chaque phase d'attaque grâce aux jetons Humains créés."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "Chaque jeton Humain créé par Adeline fait grossir le Lieutenant ; à l'inverse, poser le Lieutenant après Adeline buffe toute son escouade."
+          },
+          {
+            "cardName": "Coat of Arms",
+            "synergyType": "pump",
+            "description": "Avec la génération continue de jetons Humains d'Adeline, Coat of Arms transforme toute l'équipe en armée létale en un tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "HUMANS",
-            "grade": "A",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Finisher T3 de premier plan qui crée des jetons Humains chaque tour et survit aux blasts rouges."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Même hors tribu principale, sa puissance brute et sa génération de jetons justifient sa place dans tout deck blanc agressif ou midrange."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Adeline étant légendaire, Karakas la renvoie gratuitement en main à chaque tour, brisant totalement son rythme."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "La gère proprement pour 1 mana en ignorant ses 4 d'endurance."
+          },
+          {
+            "cardName": "Valorous Stance",
+            "synergyType": "removal",
+            "description": "Ses 4 d'endurance la rendent directement vulnérable au mode destruction de Valorous Stance pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : ses 4 d'endurance résistent à Lightning Bolt et ses jetons submergent vite un deck léger en bloqueurs.",
+            "Gruul Loups & Garous Midrange : la vigilance et la taille croissante d'Adeline dominent le combat au sol au tour pivot T4."
+          ],
+          "unfavorable": [
+            "Decks avec Karakas ou wraths rapides (Sunfall, Day of Judgment) : Karakas annule sa présence sur table et Sunfall nettoie Adeline et ses jetons d'un coup.",
+            "Mardu Vampires Aristocrates & Drain : les créatures à contact mortel (Vampire of the Dire Moon, Gifted Aetherborn) dissuadent facilement ses attaques."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -162,6 +218,24 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "warlord",
+        "creature-count-matters",
+        "per-player"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Humains et taxation. Soutien pour Boros agression et initiative. Hero of Light · FCA 1 · EN.",
+      "tier": "A",
       "metaBonus": 8,
       "metaRole": "key"
     }

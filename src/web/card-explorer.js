@@ -3,8 +3,8 @@ import {physicalCopies} from "./workshop-print.js";
 import {renderWorkshopCards, rarityOf} from "./cards-workshop.js";
 import {libraryCards,maybeCards} from "./proxy-library.js";
 // Card explorer: tier matrix, list views, filtering and the hover popover.
-import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
-import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl } from "./card-language.js";
+import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, withPublishedPrint, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
+import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl, getCardThumbUrl } from "./card-language.js";
 import { fetchFrenchCardOnDemand, getOrBuildCardObject, openCardModal, updateModalCardText } from "./card-modal.js";
 import { getCardTier } from "./card-ranking.js";
 
@@ -44,7 +44,7 @@ function getFilteredCards() {
     });
   } else {
     const list=workshop(cubeKey);
-    baseCards = list ? physicalCopies(list,libraryCards()) : currentCards(cubeKey,libraryCards());
+    baseCards = list ? physicalCopies(list,libraryCards()) : currentCards(cubeKey,libraryCards()).map((card) => withPublishedPrint(card, cubeKey));
   }
 
   return baseCards.filter((card) => {
@@ -68,7 +68,7 @@ function getFilteredCards() {
       const q = state.searchQuery.toLowerCase();
       const matchEn = card.name && card.name.toLowerCase().includes(q);
       const matchFr = card.frenchName && card.frenchName.toLowerCase().includes(q);
-      if (!matchEn && !matchFr) return false;
+      if (!matchEn && !matchFr && !card.catalogName?.toLowerCase().includes(q)) return false;
     }
 
     // 3. Type filter
@@ -109,8 +109,8 @@ export function renderMatrix() {
   if (state.onlyUpgrades) {
     elements.resultsStats.innerHTML = `
       <span class="stats-count">${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""} avec mise à niveau</span>
-      <span class="stats-filter-tag" style="background: rgba(234, 179, 8, 0.15); border-color: rgba(250, 204, 21, 0.4); color: #facc15;">
-        Filtre actif : ⚡ Mises à niveau (${filteredCards.length} sur ${totalInCube})
+      <span class="stats-filter-tag">
+        Filtre actif : Mises à niveau (${filteredCards.length} sur ${totalInCube})
         <button type="button" id="clear-upgrades-filter-btn" class="btn-clear-inline" title="Afficher toutes les cartes du cube">
           ✕ Afficher tout le cube
         </button>
@@ -138,7 +138,7 @@ export function renderMatrix() {
     elements.resultsStats.innerHTML = `
       <span class="stats-count">${filteredCards.length} cartes affichées</span>
       <span class="stats-filter-tag">
-        Filtre actif : 🔄 Communes aux Cubes (${filteredCards.length} sur ${totalInCube})
+        Filtre actif : Communes aux Cubes (${filteredCards.length} sur ${totalInCube})
         <button type="button" id="clear-shared-filter-btn" class="btn-clear-inline" title="Afficher toutes les cartes du cube">
           ✕ Afficher tout le cube
         </button>
@@ -211,6 +211,10 @@ export function renderMatrix() {
       tierTotalCount += buckets[tier][col.key].length;
     });
 
+    // One overfull color (often the lands) must not stretch the row for all the others.
+    const cellSizes = COLOR_COLUMNS.map((col) => buckets[tier][col.key].length).sort((a, b) => b - a);
+    const cellLimit = Math.max(12, cellSizes[1]);
+
     // Row Header Cell (Tier Badge)
     const th = document.createElement("th");
     th.className = "tier-cell-header";
@@ -231,10 +235,19 @@ export function renderMatrix() {
       stack.className = "cards-col-stack";
 
       const cardsInCell = buckets[tier][col.key];
-      cardsInCell.forEach((card) => {
-        const item = createCardMatrixItem(card, col.cssClass);
-        stack.appendChild(item);
-      });
+      const createItem = (card) => createCardMatrixItem(card, col.cssClass);
+      const visible = cardsInCell.length > cellLimit + 1 ? cellLimit : cardsInCell.length;
+      stack.append(...cardsInCell.slice(0, visible).map(createItem));
+      if (visible < cardsInCell.length) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "matrix-more";
+        more.textContent = `Voir ${cardsInCell.length - visible} cartes de plus`;
+        more.addEventListener("click", () => {
+          more.replaceWith(...cardsInCell.slice(visible).map(createItem));
+        });
+        stack.append(more);
+      }
 
       td.appendChild(stack);
       tr.appendChild(td);
@@ -342,7 +355,53 @@ function observeVisibleFrenchCard(element, card, nameSelector) {
   observer.observe(element);
 }
 
+// Each row carries a strip of its card's illustration, loaded only when it nears the screen.
+function paintRowArt(row, card) {
+  const src = getCardThumbUrl(card);
+  if (!src) return;
+  const art = new Image();
+  art.className = "row-art";
+  art.alt = "";
+  art.loading = "lazy";
+  art.decoding = "async";
+  art.onerror = () => art.remove();
+  art.src = src;
+  row.append(art);
+}
+
+// The row whose card is open, so the arrow keys can walk through the list as displayed.
+let openedRow = null;
+
+function openFromRow(row, card) {
+  hideCardPopover();
+  openedRow = row;
+  openCardModal(card);
+  syncCardStepper();
+}
+
+function neighbourRow(delta) {
+  if (!openedRow?.isConnected || !state.selectedCard) return null;
+  const rows = [...document.querySelectorAll("#view-cards .card-matrix-item, #view-cards .lg-card-row")]
+    .filter((row) => row.offsetParent !== null);
+  const position = rows.indexOf(openedRow);
+  return position < 0 ? null : (rows[position + delta] ?? null);
+}
+
+function syncCardStepper() {
+  document.getElementById("modal-prev-card").hidden = !neighbourRow(-1);
+  document.getElementById("modal-next-card").hidden = !neighbourRow(1);
+}
+
+/** Opens the previous (-1) or next (1) card of the list. */
+export function stepCard(delta) {
+  const row = neighbourRow(delta);
+  if (!row) return;
+  row.scrollIntoView({ block: "center" });
+  row.click();
+}
+
 function attachCardListInteractions(element, card, nameSelector, withPopover) {
+  paintRowArt(element, card);
   if (!(element instanceof HTMLButtonElement)) {
     element.setAttribute("tabindex", "0");
     element.setAttribute("role", "button");
@@ -352,15 +411,13 @@ function attachCardListInteractions(element, card, nameSelector, withPopover) {
   element.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    hideCardPopover();
-    openCardModal(card);
+    openFromRow(element, card);
   });
   element.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     event.stopPropagation();
-    hideCardPopover();
-    openCardModal(card);
+    openFromRow(element, card);
   });
 
   if (withPopover) {
@@ -390,7 +447,7 @@ function createCardMatrixItem(card, colClass, compact = false) {
     <span class="card-item-name">${escapeHtml(presentation.displayName)}</span>
     ${compact ? "" : `<span class="card-item-score" title="Power score : ${presentation.score}">${presentation.score}</span>`}
     ${renderSuggestionBadge(presentation.suggestionBadge)}
-    ${!compact && presentation.isShared ? '<span class="card-shared-pip" title="Présente dans plusieurs cubes">🔄</span>' : ""}
+    ${!compact && presentation.isShared ? '<span class="card-shared-pip" title="Présente dans plusieurs cubes"></span>' : ""}
   `;
   attachCardListInteractions(item, card, ".card-item-name", true);
 
@@ -468,7 +525,7 @@ function createLimitedGradesCardRow(card) {
     <span class="lg-card-tick"></span>
     <span class="lg-card-name">${escapeHtml(presentation.displayName)}</span>
     ${renderSuggestionBadge(presentation.suggestionBadge)}
-    ${presentation.isShared ? '<span class="lg-card-shared" title="Présente dans plusieurs cubes">🔄</span>' : ""}
+    ${presentation.isShared ? '<span class="lg-card-shared" title="Présente dans plusieurs cubes"></span>' : ""}
     <span class="lg-card-score" title="Power score : ${presentation.score}">${presentation.score}</span>
   `;
   attachCardListInteractions(row, card, ".lg-card-name", true);

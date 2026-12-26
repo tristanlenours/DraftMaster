@@ -706,7 +706,7 @@ function renderProxyGrid() {
             data-action="picker"
             title="Choisir un autre print Scryfall ou éditer le texte français"
           >
-            🎨 Prints
+            Prints
           </button>
           <button
             type="button"
@@ -2112,7 +2112,7 @@ function bindProxyStudioEvents() {
     updateBasketTray();
     const printBtn = document.getElementById("proxy-btn-print-sheets");
     if (printBtn) {
-      printBtn.textContent = `🖨️ Planches ${e.target.selectedOptions[0].textContent} (PDF)`;
+      printBtn.textContent = `Planches ${e.target.selectedOptions[0].textContent} (PDF)`;
     }
   });
   document.getElementById("proxy-opt-bleed")?.addEventListener("change", (e) => {

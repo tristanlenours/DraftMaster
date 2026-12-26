@@ -74,20 +74,75 @@
         "turn-face-up-trigger-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Den Protector est une carte d'attrition polyvalente pour les decks Golgari et Midrange verts : jouée face cachée en Mégamue puis retournée pour {1}{G}, elle devient une 3/2 quasi imblocable qui récupère n'importe quelle carte de votre cimetière. Dans un cube orienté midrange_attrition autour du tour pivot T3.5, elle agit comme une seconde Eternal Witness plus chère en mana total (5 manas en deux fois) mais plus difficile à contrer sur sa capacité de récupération. Son rythme lent la rend toutefois dépassée contre les départs les plus explosifs du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la presque toujours face cachée au tour 3 pour {3} afin de profiter du déclencheur de Mégamue au tour 4 ou en éphémère en combat. Règle essentielle : retourner une créature face visible via Mégamue est une action spéciale qui ne passe PAS par la pile — votre adversaire ne peut pas y répondre avec Counterspell ni tuer la 2/2 avant qu'elle ne devienne 3/2 ! Seule la capacité déclenchée de récupération passe par la pile. Utilisez son évasion (les créatures de force inférieure ne peuvent pas la bloquer) pour achever les planeswalkers derrière des jetons 1/1 ou 2/2.",
+        "keySynergies": [
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Moteur",
+            "description": "Permet de tutoriser Den Protector en milieu de partie pour récupérer un sort non-créature crucial au cimetière (comme un removal ou un planeswalker)."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Récursion",
+            "description": "Bien que réanimée face visible elle ne déclenche pas la Mégamue, Den Protector peut récupérer Recurring Nightmare si celui-ci a été détruit ou défaussé."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "Synergie",
+            "description": "Porter Den Protector à 5 de force avec Rancor la rend imblocable par presque toutes les créatures du cube."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
-            "grade": "D+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
             "winrateOrScore": "Score 19.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Récupère vos removals, planeswalkers ou Survival of the Fittest tout en attaquant facilement les planeswalkers adverses."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C",
+            "winrateOrScore": "Score 19.4",
+            "comment": "Permet de rejouer un Natural Order, un tuteur ou un contre-sort clé dans les parties longues."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate Cimetière",
+            "description": "Exile toutes les cartes qui iraient dans votre cimetière, privant totalement la Mégamue de cibles à récupérer."
+          },
+          {
+            "cardName": "Bonecrusher Giant",
+            "synergyType": "Removal",
+            "description": "Stomp tue aussi bien la créature face cachée (2/2) que Den Protector retournée en 3/2 pour seulement 2 manas."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate Cimetière",
+            "description": "Peut exiler la carte ciblée dans votre cimetière en réponse au déclencheur de Mégamue, annulant le card advantage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : brille dans les longues guerres d'usure en recyclant vos meilleures menaces et en contournant les contre-sorts lors du retournement.",
+            "Selesnya Tokens : une 3/2 ne peut pas être bloquée par les jetons 1/1 ou 2/2, mettant une pression constante sur les planeswalkers."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack / Show and Tell : 5 manas étalés sur deux tours pour une 3/2 est beaucoup trop lent face aux combos T2-T3.",
+            "Boros Aggro : payer 3 manas pour une 2/2 au tour 3 cède trop de tempo contre une courbe basse."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

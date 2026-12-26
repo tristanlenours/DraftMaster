@@ -70,20 +70,75 @@
         "sacrifice-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Back for Seconds est un sort de récursion qui passe d'honnête à explosif dès que vous payez son coût de Marchandage. Dans un cube saturé de jetons jetables (Nourriture, Indice, Servo, Trésor) et d'enchantements déjà rentabilisés (Nowhere to Run, Sagas), sacrifier un permanent pour réanimer une créature à valeur de mana ≤ 4 tout en récupérant une seconde créature en main crée un renversement de tempo massif au tour 3 ou 4. Sans Marchandage ni cimetière garni, la carte reste en revanche lente.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Essayez toujours de payer Marchandage : réanimer une créature à 4 mana (comme Chupacabra Echo) pour 3 mana tout en récupérant une deuxième carte en main est la vraie raison de jouer ce sort. Attention aux règles de lancement : vous devez désigner les cibles au cimetière ET sacrifier le permanent de Marchandage dès que vous lancez le sort, donc ne vous jetez pas dans un contre-sort ou un Thraben Charm ouvert sous peine de subir un désastreux 2-pour-1 !",
+        "keySynergies": [
+          {
+            "cardName": "Chupacabra Echo",
+            "synergyType": "Récursion",
+            "description": "Avec sa valeur de mana de 4, Chupacabra Echo est la cible rêvée de Marchandage pour tuer une menace dès le tour 3 ou 4."
+          },
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "Sacrifice",
+            "description": "Fournit le Servo pour payer Marchandage et inflige 1 perte de PV supplémentaire lorsque vous le sacrifiez."
+          },
+          {
+            "cardName": "Experimental Synthesizer",
+            "synergyType": "Moteur",
+            "description": "Sacrifier le Synthesizer via Marchandage vous offre une carte exilée jouable en plus de la réanimation."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B-",
             "winrateOrScore": "Score 21.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Réanime un gros moteur à ETB pour 3 mana tout en rechargeant la main grâce aux jetons Indices ou Servos."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Marchandage est gratuit avec les artefacts jetables et déclenche vos payoffs de sacrifice en prime."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Anti-cimetière",
+            "description": "Exile le cimetière en réponse après que vous avez déjà sacrifié votre permanent de Marchandage : un 2-pour-1 catastrophique."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contre le sort alors que le sacrifice de Marchandage a déjà été payé comme coût additionnel."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Anti-cimetière",
+            "description": "Retire les meilleures créatures à valeur de mana 3-4 de votre cimetière avant que vous ne puissiez les réanimer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind / Golgari Midrange : dans les parties d'échanges constants, ce 2-pour-1 avec gain de tempo fait la différence.",
+            "Rakdos Artifacts & Sacrifice (miroir) : reconstruit instantanément vos moteurs clés éliminés tôt dans la partie."
+          ],
+          "unfavorable": [
+            "Dimir Draw-Two & Control : risqué à lancer face à du mana bleu ouvert à cause du sacrifice irréversible de Marchandage.",
+            "Boros Go-Wide Aggro & Valiant : parfois mort en main de départ avant que des créatures n'aient atteint le cimetière."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

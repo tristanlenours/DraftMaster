@@ -43,7 +43,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Sanctuary Warden est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,21 +71,93 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sanctuary Warden est l'un des meilleurs finisseurs d'attrition du cube au-delà du Tour Pivot : 5/5 vol avec deux compteurs bouclier, il résiste naturellement aux anti-créatures classiques basés sur la destruction ou les dégâts tout en générant un avantage de cartes et de plateau dès son arrivée. Dans Orzhov/Mono-W Anges & Clercs, son type Ange et ses 5 points d'endurance déclenchent facilement les synergies tribales et de gain de vie. À 6 manas, il reste vulnérable à l'exil direct qui ignore totalement ses compteurs bouclier.",
       "pedagogy": {
-        "howToPlay": "Jouez Sanctuary Warden sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Retirez en priorité un compteur +1/+1 d'une autre créature (ou un marqueur loyauté excédentaire d'un planeswalker) plutôt qu'un compteur bouclier de Sanctuary Warden afin de préserver sa protection. Attention à la règle avec Kaalia of the Vast : si Kaalia pose Sanctuary Warden « engagé et attaquant », son déclencheur d'arrivée en jeu fonctionne, mais pas son déclencheur d'attaque pour ce combat.",
+        "keySynergies": [
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "Moteur de compteurs",
+            "description": "Distribue un compteur +1/+1 à chaque combat pour alimenter gratuitement la pioche et les jetons de Sanctuary Warden sans entamer ses boucliers."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Synergie tribale Ange",
+            "description": "L'arrivée de cet Ange à 5 d'endurance vous fait gagner 5 PV, franchissant aisément le seuil des 27 PV pour donner +2/+2 à tout votre plateau."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink & Valeur",
+            "description": "Protège Sanctuary Warden contre l'exil, recharge ses deux compteurs bouclier et déclenche deux nouvelles fois sa pioche et sa création de jeton."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
             "winrateOrScore": "Score 20.2",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Finisseur aérien ultra-résilient qui rentabilise les synergies Anges et creuse un écart décisif en cartes et en jetons."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Sommet de courbe redoutable capable de consommer vos nombreux compteurs +1/+1 pour piocher à chaque attaque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil direct",
+            "description": "Exile Sanctuary Warden pour 1 mana en ignorant complètement ses deux compteurs bouclier."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "Réduction d'endurance",
+            "description": "Inflige -5/-5, ce qui réduit son endurance à 0 et la tue par action basée sur un état sans être stoppé par les compteurs bouclier."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Exil de masse",
+            "description": "Exile Sanctuary Warden et ses jetons Citoyen sans que les compteurs bouclier puissent intervenir."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins & Gruul Loups : les compteurs bouclier encaissent les sorts de dégâts directs et les combats pendant que les jetons 1/1 chump-bloquent au sol.",
+            "Mardu Vampires (anti-créatures destruction) : Go for the Throat, Heartless Act ou Dreadbore se brisent sur les compteurs bouclier."
+          ],
+          "unfavorable": [
+            "Contrôle Blanc / Orzhov (exil) : Swords to Plowshares, Path to Exile et Sunfall annulent son principal atout défensif.",
+            "Izzet Sorciers Spells & Tempo : un sort à 6 manas s'expose fortement aux contre-sorts ou aux rebonds comme Fading Hope qui retirent ses compteurs."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Sanctuary Warden · SNC 343 · EN.",
+      "tier": "C-",
       "metaBonus": 4,
       "metaRole": "support"
     }

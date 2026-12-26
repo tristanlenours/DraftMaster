@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 36.0).",
@@ -100,21 +101,93 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sheoldred's Edict est l'un des meilleurs removals polyvalents de cedric_cube (Tier A), taillé sur mesure pour cet environnement. Sa force vient de ses trois modes en éphémère pour {1}{B} : il élimine n'importe lequel des 46 planeswalkers du cube, gère les menaces inciblables ou indestructibles (True-Name Nemesis, Emrakul, Thrun, Carnage Tyrant, le jeton Germe de Kaldra Compleat) et, surtout, le mode « créature non-jeton » contourne les jetons chump-blockers (Lingering Souls, Young Pyromancer, Bitterblossom) qui neutralisent habituellement les édits classiques. Il trouve sa place dans tous les decks noirs, du Tempo au Contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Choisissez le bon mode avec précision : face à un deck qui génère des jetons (Young Pyromancer, Ophiomancer, Bitterblossom), le mode « créature non-jeton » tue directement le moteur sans être absorbé par les jetons ! Contre un deck avec Kaldra Compleat ou Batterskull, le mode « jeton de créature » force le sacrifice du Germe (qui ignore l'indestructible de Kaldra !). Contre Réanimator ou Sneak Attack, gardez {1}{B} ouvert pour forcer le sacrifice du monstre avant qu'il n'attaque.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "value",
+            "description": "Rejouer Sheoldred's Edict en éphémère nettoie une seconde menace ou un planeswalker adverse au tour pivot."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "synergy",
+            "description": "Éliminer la petite créature secondaire de l'adversaire garantit que l'édit touche exactement sa grosse menace."
+          },
+          {
+            "cardName": "Dark Confidant",
+            "synergyType": "synergy",
+            "description": "Coût de mana de 2 idéal avec Dark Confidant pour maintenir la pression dans un deck d'attrition."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A",
             "winrateOrScore": "Score 36.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse propre à 2 manas contre planeswalkers, monstres réanimés et menaces à défense talismanique."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Éphémère polyvalent qui protège le tempo sans jamais être une carte morte, même contre Contrôle pur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "counterplay",
+            "description": "Les decks verts qui multiplient les petits dorks non-jetons peuvent sacrifier un mana dork pour protéger leur grosse menace."
+          },
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "counterplay",
+            "description": "Offre volontiers un corps non-jeton jetable tout en laissant des jetons gobelins derrière lui."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterplay",
+            "description": "Empêche l'édit de résoudre lorsque vous comptez dessus pour gérer un planeswalker ou un monstre réanimé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator, Sneak Attack et Azorius Control/Superfriends (46 planeswalkers, True-Name Nemesis, Emrakul).",
+            "Izzet Spells et Rakdos Tokens où le mode non-jeton snipe directement Young Pyromancer ou Sedgemoor Witch."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment et Green Ramp qui posent plusieurs créatures non-jetons bon marché, diluant la précision de l'édit.",
+            "Decks capables de protéger leur menace clé via contre-sorts ou Blink en réponse."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo"
+      ],
+      "synergyTags": [
+        "hate-token",
+        "hate",
+        "removal-planeswalker"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Tempo Dimir. Sheoldred's Edict · ONE 279 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

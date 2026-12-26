@@ -73,20 +73,75 @@
         "adds-multiple-mana"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur d'attrition sur mesure pour Dimir Draw-Two au tour 4 : les chapitres I et II font chacun piocher deux cartes (puis défausser une), déclenchant immédiatement Mischievous Mystic et ramenant automatiquement tous vos Sneaky Snacker du cimetière puisque vous atteignez votre 3e pioche du tour ! Le chapitre III recycle vos meilleures cartes du cimetière et génère {U}{U} pour accélérer votre tour 6. Sa faiblesse reste son absence d'impact immédiat sur le plateau au tour 4 et sa vulnérabilité aux casse-enchantements.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez The Bath Song en sachant que le chapitre I vous fait piocher votre 2e et 3e carte du tour : si Sneaky Snacker est déjà au cimetière (ou si vous le défaussez avant le chapitre II), il reviendra gratuitement en jeu ! Pensez également à lancer Deem Inferior juste après la résolution du chapitre I ou II pour le payer seulement {U}. En Azorius/Esper, vous pouvez remonter la Saga en main après le chapitre II avec Sunpearl Kirin pour boucler la pioche à l'infini.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "draw_two",
+            "description": "Déclenche la création d'un jeton Faerie 1/1 volant aux chapitres I et II sans dépenser de mana supplémentaire."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "draw_two",
+            "description": "Les chapitres I et II déclenchent la 3e pioche du tour, ramenant gratuitement vos Sneaky Snacker du cimetière."
+          },
+          {
+            "cardName": "Deem Inferior",
+            "synergyType": "draw_two",
+            "description": "Passe immédiatement à {U} après la résolution du chapitre I ou II pendant votre phase principale."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 28.5",
+            "comment": "Déclenche à la fois les payoffs de 2e pioche et Sneaky Snacker deux tours d'affilée sans effort."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
             "grade": "B",
             "winrateOrScore": "Score 28.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Sort non-créature qui filtre la main, alimente le cimetière et rembourse {U}{U} au chapitre III."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "enchantment_hate",
+            "description": "Détruit cette Saga en éphémère après le chapitre I, coupant net la deuxième pioche et le mana du chapitre III."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "enchantment_hate",
+            "description": "Élimine la Saga dès son arrivée tout en développant un corps 2/2 menaçant."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "enchantment_hate",
+            "description": "Supprime facilement cet enchantement en main deck pour empêcher l'effet boule de neige."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : l'avantage en cartes sur deux tours et le recyclage du chapitre III dominent les parties longues.",
+            "Golgari Food, Sacrifice & Graveyard : la qualité de pioche permet de surclasser leurs échanges lents si la Saga survit."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : dépenser 4 mana sans bloquer au tour 4 ouvre souvent une fenêtre létale à l'adversaire.",
+            "Selesnya Go-Wide & Anthems : trop lent contre une sortie go-wide et vulnérable aux casse-enchantements blancs/verts."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

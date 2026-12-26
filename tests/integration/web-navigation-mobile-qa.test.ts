@@ -62,8 +62,10 @@ describe("Web Navigation & Mobile Target QA", () => {
       expect(htmlContent).not.toContain('data-view="home"');
     });
 
-    it("declares desktop navigation tabs for all 9 SPA views including deck lab and proxies", () => {
+    it("declares desktop navigation tabs for every SPA view", () => {
       const views = [
+        "pick",
+        "quiz",
         "cubes",
         "cards",
         "bots",
@@ -150,6 +152,7 @@ describe("Web Navigation & Mobile Target QA", () => {
       expect(htmlContent).toContain('data-pill-cube="nico_candyshop"');
       expect(htmlContent).toContain('data-pill-cube="hugues_pauper"');
       expect(htmlContent).toContain('data-pill-cube="cedric_cube"');
+      expect(htmlContent).toContain('data-pill-cube="papayou_cube"');
       expect(htmlContent).toContain('data-pill-cube="titou_arena_peasant_plus"');
     });
   });

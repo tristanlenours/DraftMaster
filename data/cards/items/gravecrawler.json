@@ -72,20 +72,75 @@
         "recursion-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version modernisée et nettement supérieure des 1-drops noirs récursifs grâce à son gabarit 2/2 et son retour immédiat sur le champ de bataille pour seulement {B} dès que vous commettez un crime. Dans ce Cube, il transforme chaque sort de défausse, removal ciblé ou ping de Goblin Bombardment en moteur de récursion explosif pour Rakdos Sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Séquencez vos crimes (cibler l'adversaire, un permanent adverse ou une carte dans son cimetière) en gardant toujours {B} ouvert pour ramener Forsaken Miner immédiatement. Avec Goblin Bombardment en jeu, sacrifiez Miner pour cibler l'adversaire ou une créature adverse : le ciblage commet un crime et déclenche aussitôt le retour de Miner pour {B} !",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "combo",
+            "description": "Combo quasi infinie : sacrifier Miner pour pinger l'adversaire ou une créature adverse commet un crime, permettant de le ramener pour {B} en boucle."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "enabler",
+            "description": "Cibler l'adversaire commet un crime et ramène Forsaken Miner du cimetière pour un simple {B}."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "enabler",
+            "description": "Tout burn ciblant l'adversaire ou ses créatures déclenche gratuitement le retour du Miner."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Meilleur partenaire récursif pour Goblin Bombardment : chaque {B} devient 1 dégât répétable."
+          },
+          {
+            "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correct dans un build agressif très dense en Thoughtseize et removals ciblés, même si l'impossibilité de bloquer limite sa polyvalence."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Empêche Forsaken Miner de toucher le cimetière, désactivant totalement sa récursion."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Peut l'exiler en réponse au déclencheur de crime avant qu'il ne revienne en jeu."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile proprement pour {W} sans passer par le cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : revient sans cesse après les sweepers dès que vous lancez un sort ciblant l'adversaire ou ses planeswalkers.",
+            "Orzhov Midrange : son endurance de 2 résiste à Orcish Bowmasters et punit les removals destructeurs classiques."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Selesnya Tokens : incapable de bloquer, il souffre dans les courses de dégâts pures sans Bombardment.",
+            "Azorius Blink : l'abondance d'exil (Swords to Plowshares, Skyclave Apparition, Solitude) contourne sa récursion."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

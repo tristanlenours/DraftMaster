@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Bloodstained Mire est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,68 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Blood Crypt est le shockland Rouge/Noir du cube : doté des types Marais et Montagne, il est tutorisable par tous les fetchlands rouges ou noirs et peut arriver dégagé moyennant 2 PV. Il double la fiabilité de Badlands pour Rakdos Gobelins, Mardu Vampires, Jund Dragons et 5-Color Legends, garantissant des sorties fluides dès le tour 1 jusqu'au tour pivot T4. Sa seule limite face au biland original est le coût de 2 PV pour entrer dégagé, ce qui demande un peu de discipline face aux decks burn et aggro.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Bloodstained Mire dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Faites entrer Blood Crypt engagé chaque fois que vous n'avez pas besoin de son mana le tour même (notamment si vous le tuteurez en fin de tour adverse avec un fetchland), afin d'économiser 2 PV gratuitement. Dans Mardu Vampires, les 2 PV payés pour l'avoir dégagé au tour 1 ou 2 sont très vite remboursés par Gifted Aetherborn, Sorin ou Vein Ripper. Contre Rakdos Gobelins ou Mono-W Humains, soyez prudent avant de payer 2 PV si un terrain de base suffit pour votre jeu du tour.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "enabler",
+            "description": "Fixe le mana noir tout en permettant de jouer les Vampires rouges, pendant que Sorin regagne aisément les 2 PV perdus."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "payoff",
+            "description": "Assure le mana {1}{B}{R} au tour 3 en éphémère pour répondre aux artefacts et créatures adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Double la consistance rouge/noir pour jouer Goblin Guide T1 puis vos sorts Rakdos sans jamais rater la courbe."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Fixeur essentiel pour enchaîner les Vampires noirs et rouges tout en compensant les 2 PV perdus par le drain et le lien de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit Blood Crypt après que vous ayez éventuellement déjà payé 2 PV pour le faire entrer dégagé."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Élimine ce fixeur non-base dès son arrivée pour briser votre base de mana."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "counter",
+            "description": "Met une pression telle sur vos points de vie que payer 2 PV pour Blood Crypt devient un vrai risque létal."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks midrange et contrôle lents où payer 2 PV au début de partie n'a presque aucun impact en échange d'un tempo parfait."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, où chaque shockland à -2 PV aide directement le plan de dégâts directs adverse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +189,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "tutor-land-swamp",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Bloodstained Mire · EXP 18 · EN.",
+      "tier": "A+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

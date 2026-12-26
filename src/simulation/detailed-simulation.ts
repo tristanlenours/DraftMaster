@@ -8,6 +8,7 @@ import {
 import { CubeMetaRegistry } from "../cubes/cube-meta.ts";
 import { CardCatalog } from "../cards/card-catalog.ts";
 import { MAX_POWER_SCORE } from "../cards/power-harmonizer.ts";
+import { snapshotPrint } from "../cubes/snapshot-print.ts";
 import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import {
   getDraftView,
@@ -357,6 +358,7 @@ export async function runDetailedDraftSimulation(
     const howToPlay =
       analysis?.pedagogy?.howToPlay ?? analysis?.analysis ?? doc?.objectiveAnalysis.summary;
 
+    const print = snapshotPrint(card);
     const enriched: EnrichedCard = {
       instanceId: card.instanceId,
       oracleId,
@@ -369,8 +371,7 @@ export async function runDetailedDraftSimulation(
       isLand,
       staticScore,
       isBomb: bombClassification.oracleIds.has(oracleId),
-      imageUrl,
-      localImagePath,
+      ...(print ?? { imageUrl, localImagePath }),
       slug,
       frenchName: doc?.frenchName,
       frenchText: doc?.frenchText,

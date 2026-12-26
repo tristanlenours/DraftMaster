@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Swords to Plowshares est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -66,20 +67,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 47.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Swords to Plowshares est tout simplement le meilleur anti-bête du cube et un premier choix (P1P1) indiscutable : pour un seul mana blanc en éphémère, il exile n'importe quelle menace du format sans jamais ramper l'adversaire. Dans Titou Tribal, où les parties basculent autour du tour pivot T4 sur des bombes indestructibles, légendaires ou à déclencheur de mort (Avacyn, Vein Ripper, Miirym, Kaalia, Krenko), Swords répond à tout proprement. Le gain de vie offert à l'adversaire est un prix dérisoire face au différentiel de mana et de tempo généré.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Swords to Plowshares dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Gardez {W} disponible autant que possible aux tours charnières (T3–T5) pour punir instantanément un Sorin posant Vein Ripper, une Kaalia qui s'apprête à attaquer, ou un Krenko avec la célérité. Si vous jouez aggro, évitez de l'utiliser trop vite sur un petit bloqueur remplaçable alors que l'adversaire garde un gros bloqueur en main ; en défense, attendez la déclaration des attaquants ou un sort de boost pour arracher un 2-pour-1.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion de sort",
+            "description": "Redonne accès au meilleur exil du format pour {W}, verrouillant deux menaces majeures adverses."
+          },
+          {
+            "cardName": "Spellseeker",
+            "synergyType": "Tuteur",
+            "description": "Tutorise Swords to Plowshares à la demande pour répondre immédiatement à une menace indestructible."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Protection de sort",
+            "description": "Garantit la résolution de Swords to Plowshares contre les decks bleus chargés en contre-sorts."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "A+",
             "winrateOrScore": "Score 47.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Anti-bête absolu du cube, incontournable dans toute liste contenant du blanc."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A+",
+            "winrateOrScore": "Score 47.0",
+            "comment": "Retire le plus gros bloqueur ou la menace adverse pour {W} sans jamais ralentir votre courbe."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection ciblée",
+            "description": "Contrecarre Swords to Plowshares à répétition en octroyant la protection contre le blanc."
+          },
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "Protection de board",
+            "description": "Donne la défense talismanique à la créature visée et fait échouer l'exil."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Permet aux decks bleus de protéger une bombe contre Swords pour un seul mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : exile des Dragons à 6–8 manas pour 1 mana en éphémère, renversant complètement le tempo.",
+            "Mardu Vampires Aristocrates & Drain : contourne les effets de mort et le sacrifice en exilant Kalitas ou Sorin-Vein Ripper."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm : reste excellent sur Elvish Archdruid, mais ne gère qu'une seule créature face à un essaim massif.",
+            "Izzet Sorciers Spells & Tempo : les contre-sorts et créatures à valeur immédiate (Snapcaster, Spellseeker) limitent l'impact d'un échange 1-pour-1."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +200,24 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:azorius"
+      ],
+      "synergyTags": [
+        "drawback",
+        "single-target-instant-sorcery",
+        "opponent-lifegain"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative, Contrôle Azorius. Swords to Plowshares · SLD 1021 · EN.",
+      "tier": "A+",
       "metaBonus": 4,
       "metaRole": "support"
     }

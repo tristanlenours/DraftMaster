@@ -77,20 +77,73 @@
         "draw"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'une des cartes les plus emblématiques et puissantes du Pauper Cube : un 2-pour-1 en éphémère au tour 3 (chercher un terrain de base + piocher pour {2}{G}), quasi impossible à contrer, qui fixe vos couleurs et garantit votre tour pivot T4-T5. En prime, il place un monstre 6/5 directement au cimetière pour la récursion Golgari ou sert de finisseur solide à 7 mana en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Dans la grande majorité des parties, recyclez-le ({2}{G}) à la fin du tour 3 adverse : la recherche du terrain de base se résout AVANT la pioche, ce qui épure votre bibliothèque, sécurise le 4e terrain et facilite un splash. Comme le Recyclage est une capacité activée suivie d'une capacité déclenchée, Counterspell et Mana Leak ne peuvent pas le bloquer. Si la partie s'éternise et que vous avez 7 mana sans moteur de récursion, n'hésitez pas à le lancer comme 6/5 pour conclure.",
+        "keySynergies": [
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "combo",
+            "description": "Cyclez le Tusker pour piocher + chercher un terrain, puis remontez-le pour {B} afin de répéter le 2-pour-1 à l'infini."
+          },
+          {
+            "cardName": "Gravedigger",
+            "synergyType": "récursion",
+            "description": "Récupère le Tusker cyclé au tour 3 pour soit le recycler à nouveau, soit le poser en finisseur 6/5."
+          },
+          {
+            "cardName": "Grim Harvest",
+            "synergyType": "récursion",
+            "description": "Associé au Recyclage du Tusker, le Recover de Grim Harvest génère un flot continu de cartes et de terrains."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "SIMIC RAMP VALUE",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "A+",
+            "winrateOrScore": "Score 23.1",
+            "comment": "Partenaire numéro un de Tortured Existence et Gravedigger : valeur infinie, fixage et finisseur 6/5."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
             "grade": "A",
             "winrateOrScore": "Score 23.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Fixe les couleurs, sécurise les land drops au tour 3 et offre une menace 6/5 en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Slayer",
+            "synergyType": "tempo",
+            "description": "Consacrer tout son tour 3 à cycler sans poser de bloqueur laisse des attaques libres aux menaces agressives rapides."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "agression",
+            "description": "Les départs Red Deck Wins punissent la perte de tempo du Recyclage tour 3 si votre main manque d'interaction précoce."
+          },
+          {
+            "cardName": "Terminate",
+            "synergyType": "removal",
+            "description": "Lorsque vous dépensez 7 mana pour le lancer en 6/5, les removals durs bon marché règlent son corps sans Piétinement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition, Orzhov Extort & Drain et Azorius Fliers : un 2-pour-1 incounterable qui sécurise le mana et alimente le cimetière domine les parties d'attrition."
+          ],
+          "unfavorable": [
+            "Red Deck Wins et White Weenie : investir le tour 3 dans du card advantage sans toucher le board peut coûter trop de points de vie."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

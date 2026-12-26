@@ -76,20 +76,75 @@
         "cycle-ala-c-1-drop"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Treasure Cruise est le moteur de recharge ultime des decks riches en cantrips, burns, fetchs et défausse : payer {U} ou {1}{U} pour piocher trois cartes brise instantanément la symétrie en milieu de partie après le tour pivot T4.5. Sa seule vraie limite en cube est la construction : sans assez de sorts bon marché pour remplir le cimetière, elle reste coincée en main trop longtemps.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Allez chercher des cantrips (Ponder, Preordain), du burn à 1 mana, des fetchs (Evolving Wilds, Terramorphic Expanse) et Faithless Looting lors du draft pour la lancer à 1 ou 2 mana dès le T5-T6. Lorsque vous payez Delve, exilez d'abord les terrains et sorts sans utilité au cimetière, et gardez vos cartes à Flashback (Firebolt, Deep Analysis) ou vos cibles d'Izzet Chronarch. Évitez de la jouer dans un deck à forte densité de permanents lents.",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "Enabler",
+            "description": "Remplit le cimetière de trois cartes en un seul tour pour réduire drastiquement le coût de Delve."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "Enabler",
+            "description": "Creuse vers Treasure Cruise tout en alimentant le cimetière d'une carte pour {U}."
+          },
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "Enabler",
+            "description": "Un terrain fetch gratuit qui ajoute une carte au cimetière dès les premiers tours pour accélérer Delve."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "B-",
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A-",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Ancestral Recall de fin de partie dans le deck rempli de cantrips, burns et Faithless Looting."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Recharge complètement la main après avoir échangé contres et removals à bas coût."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre",
+            "description": "Si Treasure Cruise est contrée, les cartes exilées par Delve restent perdues définitivement."
+          },
+          {
+            "cardName": "Mana Tithe",
+            "synergyType": "Contre",
+            "description": "Punit sévèrement un joueur qui se tape exactement pour {U} en pensant résoudre une pioche à 1 mana."
+          },
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "Tempo",
+            "description": "Ralentit le développement et menace de priver le deck de ses outils avant qu'il ne puisse remplir le cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition : refait le plein de trois cartes pour un mana après une guerre d'échanges 1-pour-1.",
+            "Orzhov Extort & Drain : écrase les parties longues en écrasant l'adversaire sous l'avantage de cartes."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : peut rester morte en main dans les premiers tours décisifs si le cimetière n'est pas encore plein.",
+            "White Weenie & Equipment : un tour passé à remplir le cimetière sans bloquer coûte cher contre aggro rapide."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

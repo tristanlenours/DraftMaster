@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 30.4).",
@@ -105,21 +106,93 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ravenous Chupacabra est l'étalon-or du removal sur pattes à 4 manas : aucune restriction de couleur ni d'artefact, aucun risque de devoir cibler sa propre créature, et un 2-pour-1 immédiat garanti dès le tour pivot. Il brille particulièrement dans les shells de récursion, blink et tutor de créatures (Golgari, Orzhov, Dimir), où chaque réutilisation enterre l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le gaspillez pas sur un simple mana dork si vous pouvez encaisser un tour et tuer la vraie menace qui arrive au tour pivot. Gardez vos effets de blink ou de réanimation prêts : un Ravenous Chupacabra qui tue deux ou trois créatures gagne à lui seul la plupart des matchs midrange.",
+        "keySynergies": [
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "combo",
+            "description": "Boucle Ravenous Chupacabra tour après tour pour empêcher l'adversaire de garder la moindre créature en jeu."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Transforme une seule créature à 4 manas en trois removals inconditionnels en deux tours."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "tutor",
+            "description": "Permet de tutoriser un removal inconditionnel à la demande contre n'importe quelle bombe adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
             "grade": "A-",
             "winrateOrScore": "Score 30.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible parfaite de Survival of the Fittest et moteur de verrouillage avec Recurring Nightmare."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.4",
+            "comment": "2-pour-1 inconditionnel qui se multiplie avec Ephemerate, Flickerwisp et Restoration Angel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Empêche l'arrivée en jeu et le 2-pour-1 tout en créant un gain de tempo de 2 manas."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "hate",
+            "description": "Donne la protection contre le noir en réponse à l'ETB pour sauver la menace ciblée et laisser une simple 2/2."
+          },
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "hate",
+            "description": "L'indestructible du jeton Germe rend la destruction de Ravenous Chupacabra complètement inopérante."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy & Green Ramp : élimine les grosses menaces vertes ou à célérité tout en laissant un bloqueur.",
+            "Tinker & Reanimator : détruit les monstres non-indestructibles (Griselbrand, Archon of Cruelty, Wurmcoil Engine) sans restriction."
+          ],
+          "unfavorable": [
+            "Azorius Control : peu de cibles pertinentes et facile à contrer sur la pile.",
+            "Boros Aggro : 4 manas pour tuer une seule créature rapide peut être un peu lent contre un départ explosif."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "removal-destroy",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Ravenous Chupacabra · PW23 10 · EN.",
+      "tier": "B+",
       "metaBonus": 4,
       "metaRole": "support"
     }

@@ -68,20 +68,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Caillou à mana tricolore/pentacolore dédié à l'archétype Dragons qui stabilise votre base de mana au T3 pour le Tour Pivot T4-T5, tout en se convertissant en moteur de pioche dès que vos Dragons touchent la table. Sa force est de transformer un fixeur de début de partie en avantage de cartes répétable dans les matchs d'attrition, mais à 3 manas il reste vulnérable au tempo des decks aggro rapides.",
       "pedagogy": {
-        "howToPlay": "Jouez Dragon's Hoard sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au T3 pour accélérer vers un Dragon à 5 manas au T4 ; privilégiez la production de mana tant que vous développez votre plateau, puis convertissez vos marqueurs or en pioche en fin de tour adverse lorsque vous avez du mana libre. Si l'adversaire menace de le détruire avec un sort d'artefact, pensez à le garder dégagé pour piocher en réponse dès que vous avez un marqueur or.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "engine",
+            "description": "Chaque Dragon lancé avec Miirym en jeu crée une copie jeton, plaçant deux marqueurs or d'un coup sur Dragon's Hoard pour piocher deux cartes."
+          },
+          {
+            "cardName": "Tiamat",
+            "synergyType": "ramp",
+            "description": "Fixe les 5 couleurs nécessaires à Tiamat, puis recharge massivement en marqueurs or grâce aux Dragons tutorisés."
+          },
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "payoff",
+            "description": "Permet de le lancer dès le T4 tout en transformant chaque Dragon suivant en dégâts directs et en pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Fixe les 3 à 5 couleurs pour Tiamat ou Miirym tout en rechargeant votre main sur chaque Dragon joué."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bon fixeur chromatique si votre liste embarque quelques Dragons légendaires comme The Ur-Dragon ou Niv-Mizzet Reborn."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Son -2 vole Dragon's Hoard au T3, retournant votre ramp et votre fixage contre vous."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "removal",
+            "description": "Détruit le caillou pour 2 manas en éphémère, coupant net votre accélération avant le Tour Pivot."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "removal",
+            "description": "Réponse incounterable à l'artefact qui neutralise votre moteur de pioche en milieu de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange / Attrition (Vampires, Loups) : la pioche répétable sur vos Dragons fait la différence sur la durée.",
+            "Contrôle / Izzet Sorciers : permet de recharger votre main après leurs contre-sorts ou anti-créatures."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Humains Aggro : dépenser son T3 sur un caillou sans impact immédiat sur le plateau expose à un départ létal.",
+            "Izzet / Temur avec gestion d'artefacts (Dack Fayden, Abrade) : perte sèche de tempo au T3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

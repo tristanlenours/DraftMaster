@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
@@ -71,20 +72,74 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Searing Blaze est l'un des plus gros renversements de tempo de tout Huge's Pauper Cube : pour deux manas rouges sous Toucheterre, il combine un Lightning Bolt sur créature ET un Lightning Bolt gratuit sur le joueur adverse. Dans Red Deck Wins, il brise l'équilibre du tour pivot T4.5 en éliminant un bloqueur clé (Kor Skyfisher, Mulldrifter, Aven Riftwatcher) tout en avançant la course de 3 points de vie. Ses deux contraintes réelles sont son double coût rouge ({R}{R}) exigeant et l'obligation d'avoir une créature adverse ciblable sur la table.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Retenez un terrain en main dès que vous avez atteint 3 ou 4 terrains afin de garantir Toucheterre au moment où vous lancez Searing Blaze à votre tour. Avec Evolving Wilds ou Terramorphic Expanse en jeu, vous pouvez activer Toucheterre pendant le tour adverse pour lancer Searing Blaze à 3+3 en pur éphémère. Point de règle important : vous ne pouvez pas le lancer sur un board vide, mais si la créature ciblée meurt ou devient illégale en réponse, le sort se résout tout de même et inflige ses 3 dégâts au joueur adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "landfall",
+            "description": "Permet de déclencher Toucheterre à vitesse éphémère pendant le tour adverse pour surprendre un attaquant avec 3+3 dégâts."
+          },
+          {
+            "cardName": "Terramorphic Expanse",
+            "synergyType": "landfall",
+            "description": "Garantit un déclenchement Toucheterre instantané en fin de tour ou en phase de combat adverse."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "finisher",
+            "description": "Les 3 dégâts gratuits au visage de Searing Blaze mettent rapidement l'adversaire à portée de Fireblast."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C-",
+            "archetype": "Red Deck Wins",
+            "grade": "A-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Carte phare du deck : 6 dégâts totaux en éphémère pour deux manas qui cassent la course."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Très puissant si la base de mana supporte {R}{R} avec Evolving Wilds ou Terramorphic Expanse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Ne peut pas être ciblé par Searing Blaze ; s'il est la seule créature adverse, votre sort reste coincé en main."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "protection",
+            "description": "Sa défense talismanique empêche de la cibler, rendant Searing Blaze injouable si le board n'a pas d'autre cible."
+          },
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "protection",
+            "description": "Annule d'un seul coup les 3 dégâts sur la créature et les 3 dégâts sur le joueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie & Equipment : tue presque n'importe quelle créature blanche tout en punissant le joueur de 3 dégâts.",
+            "Azorius Fliers & ETB Value : abat Kor Skyfisher, Mulldrifter ou Sea Gate Oracle sans perdre un seul point de pression au visage."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : contre les sorties sans créatures orientées Pestilence, Searing Blaze peut rester bloqué en main.",
+            "Selesnya Auras & Hexproof : inutile face à Silhana Ledgewalker et dépassé si le porteur passe au-dessus de 3 d'endurance."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -119,6 +174,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative. Searing Blaze · WWK 90 · EN.",
+      "tier": "D-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Brasier calcinant",

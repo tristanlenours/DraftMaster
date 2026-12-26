@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Nullpriest of Oblivion est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,20 +75,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Excellent pont tribal cumulant les deux types Vampire et Clerc, avec une rare polyvalence entre début et fin de partie. Au tour 2, son lien de vie et sa menace stabilisent la course aux PV tout en déclenchant les synergies Clercs/Anges ; kickée au tour 6, elle se transforme en sort de réanimation qui ramène une bombe (Vein Ripper, Avacyn, Kalitas) avec un corps 2/1 en bonus. Sa faiblesse reste ses statistiques modestes (2/1) qui la rendent fragile en début de partie si on la joue sans kicker.",
       "pedagogy": {
-        "howToPlay": "Jouez Nullpriest of Oblivion sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Contre un deck agressif (Gobelins, Humains), n'hésitez pas à la jouer dès le tour 2 pour gagner des PV et forcer un double blocage grâce à la menace. Contre un deck midrange ou contrôle, conservez-la en main si possible jusqu'à 6 manas pour réanimer votre meilleure menace éliminée — pensez à la combiner avec un sacrifice ou une défausse préalable pour avoir une cible garantie. Notez que la capacité de réanimation est un déclencheur d'arrivée en jeu : si elle est copiée par Roaming Throne (nommant Vampire ou Clerc), vous réanimez deux créatures !",
+        "keySynergies": [
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Synergie tribale",
+            "description": "En tant que Clerc avec lien de vie, Nullpriest déclenche le gain de vie et aide à franchir le seuil de PV pour booster tout le board."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Réanimation",
+            "description": "Cible de réanimation dévastatrice sur le kicker, permettant de ramener la 6/5 vol et parade tout en développant un Vampire supplémentaire."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "Double déclencheur",
+            "description": "En nommant Vampire ou Clerc, le Trône double le déclencheur du kicker pour ramener deux créatures du cimetière d'un seul coup."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.6",
+            "comment": "Vampire T2 fiable qui devient un excellent topdeck de réanimation en late game."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B",
             "winrateOrScore": "Score 20.6",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Clerc avec lien de vie qui active Righteous Valkyrie et ramène les Anges tombés au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "Removal efficace",
+            "description": "Tue et exile la 2/1 pour 1 mana rouge sans même laisser de corps au cimetière."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Haine de cimetière",
+            "description": "Vide votre cimetière en éphémère en réponse au lancement kické, privant Nullpriest de toute cible de réanimation."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrer une Nullpriest kickée à 6 manas constitue un énorme retournement de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : le lien de vie et la menace au tour 2 freinent efficacement l'agression.",
+            "Mardu Vampires et decks d'attrition : le mode kické génère un 2-pour-1 décisif après les échanges de début de partie."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : un investissement de 6 manas est très exposé aux contre-sorts et aux bounces.",
+            "Temur/5-Color Dragons Ramp & Bombes : trop lent pour contester des volants colossaux si vous n'avez pas de grosse cible au cimetière."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -103,21 +160,91 @@
         "more-expensive-than-mv"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Nullpriest of Oblivion est une créature modale conçue pour les decks noirs qui veulent de la flexibilité tout au long de la courbe : au tour 2, son corps 2/1 Menace Lien de vie met la pression et stabilise les points de vie ; au tour 6 (kickée pour {4}{B}{B}), elle devient un sort de réanimation attaché à une créature. Dans cedric_cube, elle n'a pas l'explosivité d'un Reanimate tour 2, mais son double rôle anti-aggro tôt et moteur de valeur tard colle parfaitement aux stratégies d'attrition. Sa fragilité (1 d'endurance) reste son principal défaut face aux nombreux pings du format.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez le matchup dès le tour 2 : contre Boros ou Gruul, posez-la immédiatement pour profiter du Lien de vie et forcer un removal ou deux bloqueurs grâce à la Menace. Contre Contrôle ou Midrange, gardez-la souvent en main pour la kicker à 6 manas et ramener un monstre tué précédemment (ou une créature à fort ETB). Évitez de la poser nue au T2 face à un adversaire qui laisse {1}{B} ouvert (Orcish Bowmasters) ou qui joue Wrenn and Six.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "equipment",
+            "description": "La Menace et le Lien de vie rendent Nullpriest redoutable équipée d'une Jitte, rentabilisant chaque connexion en combat."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "payoff",
+            "description": "Cible de rêve lorsque Nullpriest est kickée à 6 manas pour renverser une partie d'attrition."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "sacrifice",
+            "description": "Son endurance de 1 permet de la recycler immédiatement en 2 cartes si elle devient obsolète sur le plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "C-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 20.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Stabilise tôt face à Aggro grâce au Lien de vie puis ramène une menace majeure en fin de partie."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.6",
+            "comment": "Bon porteur d'équipements agressif au tour 2 avec un plan B de réanimation si la partie s'éternise."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "L'élimine instantanément grâce à son endurance de 1 tout en laissant un bloqueur sur le plateau."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "removal",
+            "description": "Son -1 nettoie Nullpriest gratuitement et empêche de rentabiliser son mode tour 2."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counterplay",
+            "description": "En Flash en réponse au déclencheur du Kick, elle exile la créature ciblée dans le cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment où le Lien de vie combiné à la Menace fait basculer la course aux points de vie.",
+            "Guerres d'attrition midrange où la version kickée à 6 manas génère un gros 2-pour-1 en fin de partie."
+          ],
+          "unfavorable": [
+            "Decks jouant Orcish Bowmasters ou Wrenn and Six qui punissent sans effort ses 1 point d'endurance.",
+            "Azorius Control qui contre facilement la version kickée à 6 manas pour un énorme gain de tempo."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "more-expensive-than-mv"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Nullpriest of Oblivion · ZNR 118 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

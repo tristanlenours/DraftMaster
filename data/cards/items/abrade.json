@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Abrade est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 30.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Éphémère modal de premier plan qui ne connaît quasiment jamais de partie morte dans ce cube. Son mode à 3 dégâts gère la majorité des seigneurs tribaux et moteurs clés T1-T4, tandis que son mode anti-artefact détruit les piliers du Liant Universel et du ramp (Coat of Arms, The Great Henge, Roaming Throne, Chromatic Lantern, Smuggler's Copter). C'est l'un des meilleurs choix polyvalents de tous les archétypes rouges.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Si vous savez que votre adversaire joue des artefacts critiques (Coat of Arms, The Great Henge, Roaming Throne, Portal to Phyrexia), conservez Abrade plutôt que de le dépenser sur une créature secondaire gérable autrement. Utilisez-le en éphémère en réponse à un équipement ou une activation de véhicule (Smuggler's Copter) pour un 2-pour-1 propre.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursivité",
+            "description": "Permet de réutiliser Abrade au moment opportun, que ce soit pour gérer une seconde créature ou casser un artefact tardif."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "moteur de pioche",
+            "description": "Transforme cette réponse flexible en 2-pour-1 net grâce à la pioche déclenchée."
+          },
+          {
+            "cardName": "Goblin Electromancer",
+            "synergyType": "réduction de coût",
+            "description": "Réduit son coût à un seul mana rouge, en faisant un quasi-Lightning Bolt anti-artefact."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.0",
+            "comment": "Réponse principale universelle qui déclenche les synergies sorts tout en gérant les artefacts clés."
+          },
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A-",
             "winrateOrScore": "Score 30.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Anti-bête efficace qui débloque aussi les murs d'artefacts comme The Great Henge ou Smuggler's Copter."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "protection",
+            "description": "Donne défense talismanique et indestructible à la créature ou l'artefact ciblé, annulant Abrade en éphémère."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "contre-sort",
+            "description": "Contre facilement cet éphémère à 2 manas pour un seul mana bleu lors d'un tour critique."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Neutralise le mode 3 dégâts sur une créature clé en lui donnant la protection contre le rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : casse les accélérateurs et fixeurs artefacts (Chromatic Lantern, Relic of Legends, Mana Vault).",
+            "Changelins & Liant Universel (The Glue) : répond proprement à Coat of Arms, Roaming Throne, Herald's Horn et Urza's Incubator."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : les anges à 4+ d'endurance échappent aux 3 dégâts et l'archétype joue peu d'artefacts cibles.",
+            "Temur/5-Color Dragons Ramp & Bombes : utile sur les rocks/incubateurs, mais impuissant face aux gros dragons déjà posés."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +195,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "quote-name",
+        "card-names",
+        "single-target-instant-sorcery"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Abrade · PHOU 83 · EN.",
+      "tier": "B+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

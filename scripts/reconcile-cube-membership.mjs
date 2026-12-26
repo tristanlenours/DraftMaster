@@ -88,8 +88,9 @@ function canonicalName(scryfall) {
 }
 
 const missingOracleIds = [...rawByOracleId.keys()].filter((id) => !itemByOracleId.has(id));
-const scryfallByOracleId =
-  missingOracleIds.length > 0 ? await fetchScryfallByOracleId(missingOracleIds) : new Map();
+// Keep the owner's print for newly catalogued cards. Shared items retain their existing art.
+const printingIds = new Map(missingOracleIds.map((id) => [id, rawByOracleId.get(id).scryfall_id]));
+const scryfallByOracleId = await fetchScryfallByOracleId(missingOracleIds, printingIds);
 const created = [];
 const problems = [];
 for (const oracleId of missingOracleIds) {
@@ -97,6 +98,10 @@ for (const oracleId of missingOracleIds) {
   const scryfall = scryfallByOracleId.get(oracleId);
   if (!scryfall) {
     problems.push(`${details.name}: absent from Scryfall`);
+    continue;
+  }
+  if (details.scryfall_id && scryfall.id !== details.scryfall_id) {
+    problems.push(`${details.name}: unexpected Scryfall printing`);
     continue;
   }
   if (!Number.isFinite(details.elo)) {

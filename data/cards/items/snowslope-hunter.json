@@ -73,20 +73,75 @@
         "gives-castable-from-exile"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Snowslope Hunter est un moteur d'attrition de soutien pour Rakdos Sacrifice qui convertit un artefact ou une créature excédentaire par tour en une carte exilée jouable jusqu'à la fin du tour suivant. Dans Titou's Arena Peasant Plus, sa limite à une activation par tour durant votre propre tour et son coût de 3 mana pour un corps 2/3 le placent nettement derrière Oni-Cult Anvil ou Deadly Dispute en explosivité. Il reste jouable comme second moteur de valeur dans un deck bourré de jetons, mais il ralentit trop votre tour pivot sans carburant déjà en place.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne posez Snowslope Hunter au tour 3 que si vous contrôlez déjà un artefact ou une créature sacrifiable (Robot de Mouser Foundry, Piggy Bank, jeton Sang ou Nourriture), afin de déclencher immédiatement une carte d'impulsion avant qu'il ne prenne un removal. Comme la carte exilée reste jouable jusqu'à la fin de votre prochain tour, activez-le volontiers en phase principale 2 même sans mana restant pour préparer votre tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Mouser Foundry",
+            "synergyType": "enabler",
+            "description": "Fournit des jetons Robot et la Fonderie elle-même pour alimenter Snowslope Hunter sur plusieurs tours consécutifs."
+          },
+          {
+            "cardName": "Piggy Bank",
+            "synergyType": "synergie",
+            "description": "Le sacrifier offre une carte exilée plus un Trésor qui aide immédiatement à la lancer."
+          },
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "payoff",
+            "description": "Ajoute 1 perte de vie adverse à chaque artefact ou créature sacrifié pour piocher par impulsion."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "C",
             "winrateOrScore": "Score 19.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Moteur de pioche d'appoint sur les jetons artefacts ou créatures, mais trop lent sans départ déjà établi."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "D+",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Peut recycler un jeton en fin de partie, mais son rythme ne correspond pas au plan agressif de Boros."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Élimine ce 2/3 pour {B} dès son arrivée avant qu'il ne puisse enchaîner ses tours d'avantage de cartes."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "removal",
+            "description": "Détruit proprement ce moteur à 3 d'endurance à vitesse éphémère pour un net gain de tempo."
+          },
+          {
+            "cardName": "Pinecone Strike",
+            "synergyType": "removal",
+            "description": "Tue et exile Snowslope Hunter tout en détruisant un jeton artefact destiné à alimenter sa capacité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov et Golgari midrange dans les parties longues d'attrition où sacrifier un jeton par tour finit par creuser l'écart.",
+            "Contre Dimir Control s'il résout derrière un plateau déjà fourni en artefacts jetables."
+          ],
+          "unfavorable": [
+            "Contre Boros aggro et Gruul Ramp, qui punissent sévèrement un tour 3 défensif 2/3 sans impact immédiat.",
+            "Contre les decks riches en retraits à 1-2 mana qui l'éliminent avant qu'il ne rentabilise son coût."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 23.9).",
@@ -70,21 +71,58 @@
         "draft-signpost"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Terminate est le removal absolu du cube : pour seulement 2 mana en éphémère, il détruit n'importe quelle créature sans restriction de couleur, d'endurance ni de régénération. C'est surtout l'une des rarissimes réponses propres au cube contre Guardian of the Guildpact grâce à son statut bicolore. Sa polyvalence et son efficacité en font un premier choix évident dès qu'on s'oriente vers Rakdos.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne gaspillez pas Terminate sur une petite créature gérable par un burn ou Pestilence : gardez-le pour les menaces impossibles à tuer autrement (Guardian of the Guildpact, Ulamog's Crusher, River Boa ou un porteur d'Auras avant qu'il ne soit protégé). Contre Selesnya Auras, lancez-le toujours en réponse à la pose de l'Aura pour réaliser un 2-pour-1.",
+        "keySynergies": [
+          {
+            "cardName": "Thorn of the Black Rose",
+            "synergyType": "synergy",
+            "description": "Élimine à bas coût le meilleur attaquant adverse pour conserver la monarchie sans effort."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "synergy",
+            "description": "Complément parfait : Pestilence rase les petites créatures tandis que Terminate gère les gros bloqueurs et Guardian of the Guildpact."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ATTRITION",
-            "grade": "A",
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A+",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Removal premium incontournable qui gère toutes les menaces, y compris Guardian of the Guildpact et River Boa."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "protection",
+            "description": "La Défense talismanique empêche Terminate de la cibler, la rendant totalement inutile face au plan Voltron."
+          },
+          {
+            "cardName": "Vines of Vastwood",
+            "synergyType": "protection",
+            "description": "Rend la cible inciblable pour 1 mana et fait gaspiller votre meilleur removal."
+          },
+          {
+            "cardName": "Gods Willing",
+            "synergyType": "protection",
+            "description": "La protection contre le noir ou le rouge suffit à faire échouer Terminate."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Gruul Stompy et Orzhov (Guardian of the Guildpact) dont les grosses menaces tombent pour 2 mana."
+          ],
+          "unfavorable": [
+            "Selesnya Hexproof (Silhana Ledgewalker) et decks à jetons (Sprout Swarm, Triplicate Spirits) où un 1-pour-1 pèse peu."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -116,6 +154,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-mm3-draft-signpost",
+        "cycle",
+        "draft-signpost"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Terminate · 2X2 389 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

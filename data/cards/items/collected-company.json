@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Collected Company est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -66,21 +67,93 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 18.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Collected Company est une bombe de tempo et de synergie tribale dans le Titou Tribal Cube, taillée sur mesure pour Golgari Elfes et Selesnya Humains. Lancer ce sort en éphémère au tour pivot T4 pour poser gratuitement deux seigneurs ou moteurs à 3 manas (comme Elvish Archdruid + Imperious Perfect, ou Thalia's Lieutenant + Adeline) génère un renversement de plateau massif et contourne les sweepers sorcery. Elle exige toutefois une discipline stricte à la construction : visez au moins 22 à 26 créatures à coût 3 ou moins pour éviter les ratés.",
       "pedagogy": {
-        "howToPlay": "Jouez Collected Company sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Lancez Collected Company soit en fin de tour adverse (pour éviter les sweepers et attaquer/activer vos Elfes dès votre tour sans mal d'invocation), soit en phase de déclaration des attaquants pour tendre une embuscade avec deux bloqueurs imprévus. Attention aux règles : les deux créatures arrivent en jeu EN MÊME TEMPS, donc si vous touchez Thalia's Lieutenant et un autre Humain, le Lieutenant voit l'autre Humain arriver et déclenche son propre marqueur +1/+1 ! Ne jouez pas Collected Company dans un deck avec moins de 20 cibles valides (MV <= 3).",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Tribal Payoff",
+            "description": "Poser l'Archdruid en fin de tour adverse avec un second Elfe garantit un détapage immédiat à votre tour pour une explosion de mana."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Tribal Payoff",
+            "description": "Arrivé sur Collected Company en même temps qu'un autre Humain, il booste toute votre équipe et gagne lui-même un marqueur +1/+1."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Aggro Payoff",
+            "description": "Un des plus gros corps à 3 manas du cube : la poser en éphémère avec un second allié met immédiatement une pression énorme."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Permet de déployer deux seigneurs Elfes en fin de tour adverse, prêts à s'engager ou attaquer dès votre tour."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Pose simultanément des Humains clés comme Thalia's Lieutenant et Adeline pour déclencher une avalanche de marqueurs +1/+1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Counterspell",
+            "description": "Un contre-sort à 2 manas neutralise un investissement de 4 manas et vous prive d'un énorme gain de tempo."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Static Hate",
+            "description": "Vous empêche de lancer Collected Company pendant le tour adverse, détruisant sa valeur d'embuscade et son jeu autour des sweepers."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Tax / Hate",
+            "description": "Fait passer Collected Company à 5 manas, retardant d'un tour crucial votre pic de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : reconstruire instantanément un board en fin de tour adverse punit sévèrement Day of Judgment et Sunfall.",
+            "Mardu Vampires Aristocrates & Drain : un 2-pour-1 instantané en créatures synergiques submerge les anti-bêtes unitaires du deck noir."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts peu coûteux (Counterspell, Spell Pierce, Remand) punissent lourdement un sort non-créature à 4 manas.",
+            "Temur/5-Color Dragons Ramp & Bombes : si vous ne touchez pas de seigneurs explosifs, deux créatures à 3 manas peuvent manquer de taille face aux Dragons volants."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "impulse-creature",
+        "impulse",
+        "card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Selesnya et mana infini. Collected Company · SLD 166 · EN.",
+      "tier": "D-",
       "metaBonus": 4,
       "metaRole": "support"
     }

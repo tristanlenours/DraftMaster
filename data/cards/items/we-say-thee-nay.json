@@ -71,20 +71,73 @@
         "tap-fuel-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "We Say Thee Nay! est un contre-sort tempo taillé pour les decks créatures bleus : de base, c'est une taxe de {2} pour {1}{U}, mais avec Teamwork 2 (en engageant des créatures totalisant au moins 2 de force), la taxe bondit à {4} — l'équivalent d'un contre-sort absolu jusqu'en fin de partie ! Elle brille dans Azorius Fliers, Simic Spawn ou Dimir Tempo où un simple tour 2 ou deux jetons suffisent à verrouiller le tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Règle clé de Teamwork 2 : engager vos créatures est un coût supplémentaire payé au lancement, et même une créature qui vient d'arriver en jeu (avec le mal d'invocation) peut être engagée pour Teamwork ! Laissez donc une créature de force ≥ 2 dégagée si vous anticipez un sort majeur, ou engagez vos créatures possédant Vigilance (comme Floodpits Drowner) après avoir attaqué. Ne payez Teamwork que si l'adversaire a réellement de quoi payer {2} ; sinon, gardez vos bloqueurs dégagés.",
+        "keySynergies": [
+          {
+            "cardName": "Floodpits Drowner",
+            "synergyType": "vigilance_enabler",
+            "description": "Grâce à Vigilance, elle peut attaquer puis rester dégagée pour payer Teamwork 2 toute seule pendant le tour adverse !"
+          },
+          {
+            "cardName": "Fear of Isolation",
+            "synergyType": "teamwork_enabler",
+            "description": "Sa force de 2 active Teamwork 2 en une seule créature dès le tour 3 pour protéger votre avance aérienne."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "tempo_protection",
+            "description": "Sa force de 2 (ou deux jetons Fée 1/1) paie facilement Teamwork 2 pour contrer les antibêtes qui la menacent."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 29.3",
+            "comment": "Facile d'activer Teamwork 2 avec un volant ou deux petits corps pour contrer les plus grosses menaces adverses."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
             "grade": "B",
             "winrateOrScore": "Score 29.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Vos créatures de force ≥ 2 activent Teamwork 2 sans effort pour protéger vos gros moteurs à 4-5 mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counterplay",
+            "description": "Contre We Say Thee Nay! pour un seul mana bleu même après que vous avez engagé vos créatures pour Teamwork."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "board_clear",
+            "description": "Nettoie vos petits jetons et créatures à 1 d'endurance, vous privant de la force nécessaire pour activer Teamwork 2."
+          },
+          {
+            "cardName": "Eldrazi Repurposer",
+            "synergyType": "mana_ramp",
+            "description": "Les Rejetons Eldrazi fournissent le mana supplémentaire pour payer {2}, voire {4} en milieu de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp & Orzhov Recursion : une taxe de {4} pour deux manas neutralise proprement leurs sorts à 4-5 mana."
+          ],
+          "unfavorable": [
+            "Dimir Control : si vos créatures sont régulièrement éliminées, la carte retombe à une simple taxe de {2} facile à payer tard."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

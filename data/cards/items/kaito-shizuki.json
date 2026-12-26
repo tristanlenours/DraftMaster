@@ -67,21 +67,63 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.5) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dimir Doppelganger est un clone de cimetière à 3 manas qui peut copier n'importe quelle créature dans n'importe quel cimetière (y compris celui de l'adversaire) pour {1}{U}{B}, tout en exilant la carte copiée. Dans ce cube, son vrai potentiel est double : servir d'anti-cimetière en éphémère contre la réanimation ou Persist, et tricher une énorme bombe (Avacyn, Vein Ripper, Baneslayer Angel) pour seulement 3 manas une fois qu'elle touche un cimetière. En revanche, son corps 0/2 initial et son investissement total de 6 manas sur deux tours le rendent beaucoup trop lent face aux sorties tribales rapides.",
       "pedagogy": {
-        "howToPlay": "Jouez Kaito Shizuki sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne le posez pas nu face à un adversaire agressif sans pouvoir le transformer rapidement ; privilégiez les decks dotés de défausse (Thoughtseize) ou d'auto-meule (Entomb, Jace, Vryn's Prodigy) pour remplir les cimetières. Gardez {1}{U}{B} ouverts en fin de tour adverse : vous pouvez copier une créature en réponse à un Reanimate adverse pour la lui voler, ou copier un gros bloqueur surprise pendant le combat. Comme pour Lazav, sa transformation ne déclenche pas les effets d'arrivée en jeu (ETB), donc visez plutôt des créatures à puissantes capacités statiques ou de combat.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "Envoie directement Avacyn, Angel of Hope ou Vein Ripper au cimetière pour transformer le Doppelganger dès le tour 4 pour {1}{U}{B}."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "enabler",
+            "description": "Fait défausser la plus grosse bombe adverse au tour 1 pour la copier ensuite dès le tour 4 avec le Doppelganger."
+          },
+          {
+            "cardName": "Avacyn, Angel of Hope",
+            "synergyType": "payoff",
+            "description": "Cible de copie idéale au cimetière : 8/8 vol vigilance indestructible sans dépendre d'un effet d'arrivée en jeu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "D+",
             "winrateOrScore": "Score 23.5",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Clone de cimetière et anti-réanimation polyvalent en partie longue, mais trop lent et fragile face à l'aggro du cube."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Détruit ce corps 0/2 pour un mana avant même qu'il puisse s'activer."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile la cible au cimetière en réponse à l'activation à {1}{U}{B}, neutralisant complètement le Doppelganger."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "removal",
+            "description": "Élimine le Doppelganger pour 2 manas, que ce soit avant ou après son investissement de 3 manas de transformation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups lents et decks de réanimation où il vole les bombes des cimetières à vitesse d'éphémère."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins et Mono-W Humains qui punissent durement un 0/2 à 3 manas ne bloquant presque rien."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

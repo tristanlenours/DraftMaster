@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "titou_arena_peasant_plus",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte sélectionnée pour le Cube Titou Arena Peasant Plus (Score : 41.0).",
@@ -69,20 +70,75 @@
         "impulse"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Meilleur sort de card advantage pur du cube (Tier A+), Stock Up creuse cinq cartes en profondeur pour seulement {2}{U} et vous assure de trouver exactement le terrain, la réponse ou le moteur nécessaire autour du tour pivot. Attention à la règle : il « met » les deux cartes en main sans les piocher, donc il ne déclenche ni Mischievous Mystic ni Sneaky Snacker et ne réduit pas Deem Inferior. En revanche, sa qualité de sélection absolue le rend incontournable dans tous les decks bleus midrange ou contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne vous précipitez pas pour le jouer au tour 3 si vous êtes sous forte pression aggro : stabilisez d'abord le plateau avec un removal, puis lancez Stock Up au tour 4-5 pour sceller la partie. Si vous jouez avec Third Path Iconoclast ou Coruscation Mage, posez votre payoff au tour 2 avant de résoudre Stock Up au tour 3 pour convertir la sélection en présence de plateau. Profitez de la profondeur de 5 cartes pour chercher vos réponses modales précises (Thraben Charm, Counterspell, sweeper).",
+        "keySynergies": [
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "spells",
+            "description": "Transforme votre tour de recharge en création de jeton Soldat artefact sur le plateau."
+          },
+          {
+            "cardName": "Coruscation Mage",
+            "synergyType": "spells",
+            "description": "Ajoute 2 dégâts directs à l'adversaire pendant que vous rechargez votre main en profondeur."
+          },
+          {
+            "cardName": "Eddymurk Crab",
+            "synergyType": "graveyard",
+            "description": "Stock Up au cimetière réduit son coût tout en vous aidant à le trouver dans les cinq premières cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Dimir Draw-Two & Control",
             "grade": "A+",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Moteur de recharge inégalé pour trouver contresorts, removals et moteurs de fin de partie."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "A+",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Rituel bon marché qui déclenche les payoffs de sorts tout en refaisant le plein de carburant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange 2 mana contre votre rituel à 3 mana et vous empêche de reconstruire votre main."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "counter",
+            "description": "Sanctionne sévèrement un Stock Up joué sur courbe au tour 3 en laissant l'adversaire prendre le tempo."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "hand_disruption",
+            "description": "Peut retirer Stock Up de votre main dès le tour 2 avant que vous ne puissiez le résoudre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : l'énorme sélection de cartes permet de dominer les guerres d'attrition longues.",
+            "Golgari Food, Sacrifice & Graveyard : trouve les réponses exactes et maintient l'avance en ressources en milieu de partie."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : taper 3 mana en rituel sans toucher le plateau au tour 3 peut coûter trop de points de vie.",
+            "Selesnya Go-Wide & Anthems : vous oblige à choisir entre développer la défense et prendre le temps de recharger."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -99,6 +155,21 @@
       "scoreModifier": 0,
       "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
       "tier": "A-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "bottom-deck-manipulation",
+        "library-manipulation",
+        "impulse"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Stock Up · SOA 24 · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

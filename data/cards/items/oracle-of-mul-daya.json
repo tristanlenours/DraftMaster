@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
@@ -106,21 +107,93 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Oracle of Mul Daya est un moteur de rampe et d'avantage de cartes unique qui vous permet de jouer deux terrains par tour, y compris directement depuis le dessus de votre bibliothèque. En retirant les terrains du sommet de votre deck, elle filtre vos pioches pour ne vous laisser que des sorts actifs tout en vous propulsant à 7-8 manas très rapidement. Son corps 2/2 pour 4 manas est cependant extrêmement fragile au tour pivot T3.5 : elle meurt sur le moindre burn ou removal, et révéler le dessus de votre bibliothèque donne aussi des informations gratuites à l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Pour maximiser Oracle of Mul Daya, ne jouez PAS votre terrain du tour avant de la lancer si vous avez déjà 4 manas : posez Oracle d'abord, puis jouez immédiatement jusqu'à deux terrains (en commençant par celui du dessus de la bibliothèque si c'en est un !) avant que l'adversaire n'ait le temps de la tuer à son tour. Utilisez vos fetchlands pour mélanger votre bibliothèque dès que la carte révélée au sommet n'est pas un terrain et que vous voulez en trouver un second. Avec Sensei's Divining Top, Sylvan Library ou Brainstorm, vous pouvez manipuler le sommet pour enchaîner deux terrains gratuits presque chaque tour.",
+        "keySynergies": [
+          {
+            "cardName": "Sylvan Library",
+            "synergyType": "Manipulation de bibliothèque",
+            "description": "Vous permet de réorganiser les 3 cartes du dessus pour placer deux terrains au sommet et les jouer immédiatement sans payer de points de vie."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Toucheterre & Valeur",
+            "description": "Deux terrains par tour directement depuis la bibliothèque génèrent un flot ininterrompu d'Indices et de marqueurs +1/+1."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "Manipulation de bibliothèque",
+            "description": "Permet de toujours trouver un terrain dans les 3 cartes du dessus pour rentabiliser le deuxième land drop chaque tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Moteur exceptionnel avec les fetchlands, Brainstorm et Sylvan Library pour enchaîner les land drops et nettoyer le dessus du deck."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente synergie avec Tireless Tracker et les fetchlands pour écraser l'adversaire en ressources."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Tue cette 2/2 à 4 manas pour un seul mana rouge dès qu'elle arrive (ou en réponse si vous n'avez plus de terrain à jouer)."
+          },
+          {
+            "cardName": "Bonecrusher Giant",
+            "synergyType": "2-pour-1 anti-créature",
+            "description": "Stomp élimine Oracle proprement pour 2 manas tout en laissant une 4/3 prête à arriver."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal gratuit",
+            "description": "La détruit gratuitement en éphémère avant même que vous ne puissiez enchaîner les tours."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : si elle survit un tour, l'avantage en terrains et en cartes pures est immense.",
+            "Miroirs de Ramp : creuse l'écart de mana tout en filtrant vos pioches mortes."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Izzet Spells & Tempo : une 2/2 à 4 manas meurt sur tous les sorts de burn à 1-2 manas avec une grosse perte de tempo.",
+            "Rakdos Sacrifice : trop fragile face à Goblin Bombardment, Orcish Bowmasters et aux removals économiques."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands"
+      ],
+      "synergyTags": [
+        "play-additional-land",
+        "extra-land",
+        "ramp"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre. Oracle of Mul Daya · 2X2 370 · EN.",
+      "tier": "B-",
       "metaBonus": 4,
       "metaRole": "support"
     }

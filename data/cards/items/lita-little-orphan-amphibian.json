@@ -79,20 +79,75 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur d'Alliance à 2 mana taillé pour le rythme midrange du cube : dès qu'une autre créature arrive, Lita grossit, génère de la Nourriture ou lisse vos pioches, transformant chaque producteur de jetons en avalanche de valeur au tour pivot (T3-T4). Ses 1 point d'endurance à l'arrivée la rend fragile si elle est posée à vide, mais un seul tour de survie avec un sort multi-jetons suffit à la mettre hors de portée du petit burn.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Séquencez toujours le marqueur +1/+1 en premier lors de la première arrivée de créature pour faire passer Lita à 3/2 et la sortir de la portée des 1 dégât ou de Fungal Infection. Enchaînez ensuite avec un producteur de 2 ou 3 corps (Hop to It, Dalkovan Packbeasts) pour déclencher les trois modes dans le même tour et alimenter vos synergies Artefacts/Food.",
+        "keySynergies": [
+          {
+            "cardName": "Hop to It",
+            "synergyType": "engine",
+            "description": "Crée trois Lapins d'un coup au tour 3, déclenchant immédiatement les trois modes de Lita dans le même tour."
+          },
+          {
+            "cardName": "Dalkovan Packbeasts",
+            "synergyType": "engine",
+            "description": "Son Mobilize 3 génère trois Guerriers à chaque attaque, offrant gratuitement +1/+1, une Food et Regard 1 à chaque phase de combat."
+          },
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "payoff",
+            "description": "La Food créée par le deuxième mode de Lita déclenche Rosie Cotton pour poser un marqueur +1/+1 supplémentaire sur une autre créature."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "A-",
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "A",
             "winrateOrScore": "Score 33.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Payoff d'Alliance de premier plan qui convertit chaque jeton en marqueur, Food et regard."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B+",
+            "winrateOrScore": "Score 33.1",
+            "comment": "Profite des jetons de Dalkovan Packbeasts ou Heroic Reinforcements pour grossir et filtrer les pioches."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "L'élimine pour un seul mana noir avant même qu'un marqueur +1/+1 ne la rende trop grosse (2+1=3)."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "La détruit instantanément pour {R} en réponse à son premier trigger d'Alliance ou dès son arrivée."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "removal",
+            "description": "Lui inflige -3/-3 en éphémère, la tuant même après deux marqueurs +1/+1 accumulés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro et Rakdos Sacrifice, où les jetons Food récurrents stabilisent vos points de vie tout en faisant grossir Lita au-dessus des bloqueurs.",
+            "Orzhov Recursion et Dimir Control, car le Regard 1 répété et les jetons Food creusent un écart de ressources en partie longue."
+          ],
+          "unfavorable": [
+            "Rakdos et Izzet dotés d'anti-créatures à 1 mana (Burst Lightning, Cut Down, Torch the Tower) qui punissent son 1 d'endurance initial.",
+            "Dimir Draw-Two, qui garde facilement mana ouvert pour la contrer ou l'éliminer avant qu'elle ne déclenche ses trois modes."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

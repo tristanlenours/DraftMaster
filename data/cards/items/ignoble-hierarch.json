@@ -50,7 +50,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 42.0).",
@@ -112,21 +113,94 @@
         "mana-producer"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Accélérateur d'élite à un mana pour les archétypes Gruul, Golgari et Jund, Ignoble Hierarch permet de sauter le tour 2 pour poser une menace à 3 manas dès le T2, bien avant le tour pivot T3.5 du cube. Sa capacité Exaltation transforme chaque attaque solitaire en pression supplémentaire tout au long de la partie, ce qui le rend bien supérieur à un simple accélérateur en milieu de partie. Sa fragilité (0/1) en fait toutefois une cible prioritaire pour tous les pings du format.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez-le impérativement au tour 1 pour lancer une menace à 3 manas au tour 2 (comme Questing Beast T3 ou Minsc & Boo T3) tout en corrigeant votre base de mana rouge/noire. En combat, attaquez avec une seule créature évasive ou à célérité pour profiter du bonus +1/+1 d'Exaltation sans exposer le Hiérarque. Face aux decks contenant Orcish Bowmasters ou Wrenn and Six, préparez-vous à le perdre tôt et ne gardez pas une main à un seul terrain qui dépend entièrement de sa survie.",
+        "keySynergies": [
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Accélération",
+            "description": "Ignoble Hierarch fixe le mana rouge et permet de poser Minsc & Boo dès le tour 3 tout en boostant le jeton Boo via Exaltation."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Combo",
+            "description": "Fournit à la fois l'accélération et le corps vert sacrifiable pour lancer Natural Order dès le tour 3."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Synergie",
+            "description": "L'Exaltation fait passer Questing Beast à 5/5 vigilance contact mortel célérité, capable de détruire un planeswalker ou d'écraser les bloqueurs dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A+",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Fixe le rouge et propulse les menaces à 3-4 manas un tour plus tôt tout en boostant les attaquants à célérité via Exaltation."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
             "grade": "A",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe le noir dès le T1 pour accélérer Liliana, Grist ou Tireless Tracker tout en fournissant un corps sacrifiable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping",
+            "description": "L'arrivée en jeu d'Orcish Bowmasters élimine immédiatement ce 0/1 en éphémère tout en laissant deux corps sur la table."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping",
+            "description": "Le +1 de Wrenn and Six détruit Ignoble Hierarch gratuitement dès le tour 2 tout en montant en loyauté."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "Removal",
+            "description": "Permet d'éliminer le Hiérarque et une seconde créature (ou d'infliger 1 dégât au joueur) pour un seul mana rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Dimir Tempo : l'accélération T1 permet de passer sous les contre-sorts à 2-3 manas et d'imposer une pression constante grâce à Exaltation.",
+            "Selesnya Tokens et Golgari Rock : accélère vos menaces décisives avant que l'adversaire ne stabilise le plateau."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice et Gruul Stompy : vulnérable aux nombreux removals à 1 dégât (Orcish Bowmasters, Wrenn and Six, Forked Bolt, Fury).",
+            "Boros Aggro : son corps 0/1 ne bloque pas efficacement et risque de tomber sur Arc Trail ou Grim Lavamancer."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "activated-ability",
+        "mana-dork",
+        "mana-producer"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order, Cinq couleurs et légendes. Ignoble Hierarch · MH2 414 · EN.",
+      "tier": "A",
       "metaBonus": 4,
       "metaRole": "support"
     }

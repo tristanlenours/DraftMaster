@@ -50,7 +50,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Jetmir's Garden est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -75,20 +76,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C- (Score : 20.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Triome Naya (Montagne Forêt Plaine) avec recyclage à {3}, fetchable par sept fetchlands du cube. Trop lent pour un deck aggro pur, il brille dans 5-Couleurs Légendes et les builds Gruul/Selesnya à splash (Aragorn, Tolsimir, Zacama) en fixant trois couleurs simultanément et en se recyclant contre le mana flood après le tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Jetmir's Garden sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Allez le chercher en fin de tour adverse via un fetchland dès que vous avez du mana disponible, ou posez-le tour 1 si vous n'avez pas d'elfe dork. Une fois votre manabase installée, conservez-le en main pour le recycler à vitesse éphémère à la fin du tour adverse et piocher de l'action.",
+        "keySynergies": [
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "fetch",
+            "description": "Tutore Jetmir's Garden en fin de tour adverse pour stabiliser Naya ou 5-Couleurs sans ralentir votre courbe."
+          },
+          {
+            "cardName": "Aragorn, the Uniter",
+            "synergyType": "fixing",
+            "description": "Fournit trois des quatre couleurs d'Aragorn (R/G/W) dans un seul terrain fetchable."
+          },
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "land_synergy",
+            "description": "Ajoute un nom de terrain unique tout en fixant trois couleurs pour accélérer la production de zombies 2/2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.0",
+            "comment": "Triome fetchable de premier choix pour stabiliser W/R/G et alimenter Aragorn, Jodah ou Zacama."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B-",
             "winrateOrScore": "Score 20.0",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Excellent si vous splashez blanc pour Tolsimir ou Swords to Plowshares, mais moins adapté en Gruul pur rapide."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "land_hate",
+            "description": "Cible prioritaire qui supprime trois sources de couleurs d'un seul coup après votre investissement en tempo."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "land_hate",
+            "description": "Brise votre développement mana et peut vous bloquer sur vos sorts multicolores."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "aggro",
+            "description": "Les sorties aggro ultra-rapides punissent sévèrement les terrains qui entrent systématiquement engagés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups midrange et ramp (Gruul Loups, Dragons, 5C) où fixer trois couleurs et éviter le flood priment sur le tour 1"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn et Mono-W Humains (perdre un mana sur les premiers tours met vite sous pression)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -152,6 +210,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "unique-type-line",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Jetmir's Garden · SNC 291 · EN.",
+      "tier": "D+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Jardin de Jetmir",

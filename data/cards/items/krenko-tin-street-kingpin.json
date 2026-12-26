@@ -68,20 +68,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B+ (Score : 23.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Krenko, Tin Street Kingpin est un générateur d'armée explosif au tour 3 qui grandit à chaque attaque tout en créant un nombre de jetons Gobelins 1/1 égal à sa force. Dès sa première attaque (2/3 + deux 1/1), il génère 4 points de force cumulés et s'emballe exponentiellement dès qu'il reçoit le moindre boost de force (seigneur, équipement, marqueurs). Sa limite principale est son corps initial 1/2 sans évasion : il a besoin d'un chemin dégagé, de la célérité ou d'un buff pour survivre à sa première attaque.",
       "pedagogy": {
-        "howToPlay": "Jouez Krenko, Tin Street Kingpin sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Notez l'ordre exact de sa capacité déclenchée : Krenko reçoit d'abord son marqueur +1/+1, PUIS crée un nombre de jetons égal à sa nouvelle force (donc 2 jetons dès sa première attaque à vide). Si vous disposez d'un boost ou de la célérité (Goblin Warchief, Goblin Chieftain), séquencer le boost avant l'attaque multiplie instantanément le nombre de jetons produits.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Chieftain",
+            "synergyType": "tribal-lord",
+            "description": "Lui donne +1/+1 et la célérité : Krenko attaque dès le tour 3 en tant que 3/4 et génère trois jetons 2/2 célérité dans la foulée."
+          },
+          {
+            "cardName": "Goblin Warchief",
+            "synergyType": "haste-enabler",
+            "description": "Réduit son coût et lui donne la célérité pour sécuriser une première vague de jetons avant un antibête rituel."
+          },
+          {
+            "cardName": "Embercleave",
+            "synergyType": "combat-finisher",
+            "description": "Équipé en combat, il porte la force de Krenko plus haut pour ses attaques suivantes et le rend quasi impossible à bloquer grâce à l'initiative et au piétinement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "B+",
             "winrateOrScore": "Score 23.9",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Menace T3 redoutable qui inonde la table de Gobelins et scale de façon explosive avec les seigneurs."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "C+",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Très bon porteur de boosts (Rancor, Embercleave) capable de prendre une partie seul sur table dégagée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "legendary-hate",
+            "description": "Krenko étant légendaire, Karakas le renvoie gratuitement en main à chaque tour, réinitialisant ses marqueurs +1/+1 et bloquant toute attaque."
+          },
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "removal",
+            "description": "Élimine facilement son endurance de 2 pour 1 mana avant qu'il ne puisse attaquer une seule fois."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile instantanément pour 1 mana avant que le marqueur et les jetons ne prennent le contrôle de la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : sanctionne immédiatement l'absence de bloqueurs précoces en inondant le plateau dès le tour 4.",
+            "Izzet Sorciers Spells & Tempo : si vous parvenez à l'attaquer une seule fois, les jetons résistent très bien aux antibêtes 1-pour-1."
+          ],
+          "unfavorable": [
+            "Gruul Loups & Garous Midrange : les créatures 3/3 ou 4/4 dès le tour 3 empêchent Krenko d'attaquer sans mourir.",
+            "Mardu Vampires Aristocrates & Drain : les créatures à contact mortel (Vampire of the Dire Moon, Gifted Aetherborn) dissuadent facilement son attaque."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

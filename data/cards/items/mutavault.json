@@ -70,20 +70,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B+ (Score : 23.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Terrain-créature emblématique d'un cube tribal, Mutavault devient pour seulement {1} une 2/2 possédant tous les types de créatures (Gobelin, Vampire, Elfe, Loup, Ange, Dragon, Humain, Sorcier...). Elle profite donc de chaque seigneur et déclencheur tribal de votre deck, débloque le double mode de Flame of Anor à la demande, et survit intacte aux rase-tables rituels comme Sunfall ou Day of Judgment. Sa seule contrainte est de ne produire que de l'incolore {C}, ce qui demande une manabase suffisamment stable en couleurs (idéalement mono ou bicolore).",
       "pedagogy": {
-        "howToPlay": "Jouez Mutavault sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Laissez Mutavault sous forme de terrain pendant le tour adverse si vous craignez un rase-table rituel (Sunfall, Day of Judgment) afin de reprendre immédiatement l'offensive au tour suivant. Dans Izzet Sorciers, animez-la pour {1} avant de résoudre Flame of Anor pour garantir de contrôler un Sorcier et choisir deux modes. Payez son coût d'activation avec un autre terrain si vous comptez attaquer ou bloquer, et évitez de l'animer dans un anti-bête ouvert (Lightning Bolt, Swords to Plowshares) si la perte d'un terrain vous mettrait en retard de mana.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Enableur tribal",
+            "description": "Animer Mutavault pour {1} garantit de contrôler un Sorcier, débloquant les deux modes (5 dégâts + 2 cartes) même lorsque votre champ de bataille est vide."
+          },
+          {
+            "cardName": "Coat of Arms",
+            "synergyType": "Multiplicateur tribal",
+            "description": "Possédant tous les types de créatures, Mutavault gagne +1/+1 pour chaque autre créature sur le champ de bataille partageant un type, devenant une menace colossale pour {1}."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Synergie Seigneur",
+            "description": "Une fois animée, Mutavault reçoit le +1/+1 de l'Archidruide et compte comme un Elfe supplémentaire pour sa capacité de production de mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "A",
             "winrateOrScore": "Score 23.9",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Meilleur terrain tribal du cube : profite de chaque seigneur, active Flame of Anor et esquive les rase-tables."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Attaquant résilient boosté par Goblin Chieftain/Warchief et sacrifiable pour Goblin Grenade ou Broadside Bombardiers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit Mutavault à tout moment, même non animée, supprimant gratuitement une menace récurrente."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-bête éphémère",
+            "description": "Punit l'animation pour 1 mana (tant qu'elle n'est pas boostée à 4 d'endurance par vos seigneurs), vous faisant perdre un terrain entier."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil éphémère",
+            "description": "Exile définitivement Mutavault dès qu'elle s'anime, même si elle est massivement gonflée par vos seigneurs tribaux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Contrôle et Orzhov jouant Sunfall et Day of Judgment, car Mutavault esquive les rase-tables rituels et met aussitôt la pression sur les planeswalkers.",
+            "Decks tribaux mono ou bicolores (Gobelins, Humains, Elfes, Vampires, Sorciers), où chaque seigneur transforme ce terrain en attaquant surdimensionné."
+          ],
+          "unfavorable": [
+            "Decks riches en anti-bêtes éphémères à 1 mana (Lightning Bolt, Swords to Plowshares, Path to Exile), qui peuvent vous punir d'un terrain perdu si vous l'animez imprudemment.",
+            "Archétypes très gourmands en mana coloré (5-Color Legends), où un terrain incolore complique le lancement des sorts T2–T4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

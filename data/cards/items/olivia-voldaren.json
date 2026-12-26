@@ -71,21 +71,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B- (Score : 21.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Murderous Redcap est un Gobelin hybride à 4 manas qui offre un 2-pour-1 natif grâce à son déclencheur de dégâts à l'arrivée en jeu couplé à Persist. Dans ce cube, son plafond explose véritablement grâce aux seigneurs Gobelins (qui augmentent sa force et donc ses dégâts d'arrivée) et surtout au combo infini qu'il forme avec Metallic Mimic et un moteur de sacrifice gratuit comme Goblin Bombardment. Même sans combo, il nettoie deux petites créatures tribales (Elfes, Humains, Gobelins) ou inflige les derniers points directement au visage.",
       "pedagogy": {
-        "howToPlay": "Jouez Olivia Voldaren sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez d'abord vos seigneurs Gobelins (Goblin Chieftain, Goblin Trashmaster) ou Metallic Mimic avant de poser Redcap afin qu'il inflige 3 dégâts ou plus dès son arrivée. Si vous assemblez Metallic Mimic (nommant Gobelin) + Goblin Bombardment (ou Skirk Prospector), le marqueur +1/+1 du Mimic annule le marqueur -1/-1 de Persist, permettant de sacrifier Redcap à l'infini pour gagner sur-le-champ. N'hésitez pas à le sacrifier en réponse à un exil blanc pour forcer son déclencheur de Persist au cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Metallic Mimic",
+            "synergyType": "combo",
+            "description": "En nommant Gobelin, annule le marqueur -1/-1 de Persist et permet un combo de dégâts infinis avec n'importe quel moteur de sacrifice gratuit."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "combo",
+            "description": "Sacrifie Redcap à volonté pour doubler immédiatement ses déclencheurs de dégâts (et boucle à l'infini avec Metallic Mimic)."
+          },
+          {
+            "cardName": "Goblin Matron",
+            "synergyType": "tutor",
+            "description": "Trouve Murderous Redcap à la demande lorsqu'il faut tuer un seigneur adverse ou compléter le combo."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Excellent 2-pour-1 tribal, tutorisable via Goblin Matron, qui débloque un combo létal avec Metallic Mimic et Goblin Bombardment."
+          },
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "B-",
             "winrateOrScore": "Score 21.8",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Chair à sacrifice récursive de grande qualité qui inflige des dégâts en entrant deux fois sur le champ de bataille."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile directement Redcap sans qu'il ne meure, l'empêchant totalement de revenir par Persist."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile Redcap du cimetière en réponse à son déclencheur de Persist pour l'empêcher de revenir en jeu."
+          },
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "hate",
+            "description": "Remplace la mort de Redcap par un exil et crée un Zombie pour l'adversaire, coupant net Persist."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes et Mono-W Humains, où ses deux déclencheurs de dégâts déciment les créatures à faible endurance."
+          ],
+          "unfavorable": [
+            "Orzhov Anges et contrôles blancs riches en exils qui privent Redcap de sa seconde vie."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

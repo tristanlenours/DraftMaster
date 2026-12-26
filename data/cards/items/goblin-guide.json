@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Goblin Guide est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,20 +73,65 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Le meilleur drop 1 agressif pur de Rakdos Gobelins, imposant une horloge immédiate dès le tour 1 dans un cube au tour pivot T4. Son type Gobelin lui permet de profiter de tous les seigneurs de la tribu (Goblin Chieftain, Goblin Warchief, Battle Cry Goblin) puis d'être recyclé dans Goblin Grenade. Offrir occasionnellement un terrain à l'adversaire reste un compromis très rentable quand vous mettez ses points de vie sous pression avant qu'il ne stabilise.",
       "pedagogy": {
-        "howToPlay": "Jouez Goblin Guide sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le systématiquement tour 1 pour infliger 2 dégâts immédiats et exploiter l'information gratuite révélée au sommet de la bibliothèque adverse (wrath, anti-créature ou bloqueur à venir). Dès que l'adversaire déploie un bloqueur 2/3 ou plus, cessez les attaques suicidaires et attendez un seigneur ou un burn pour rouvrir le passage.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Chieftain",
+            "synergyType": "Seigneur tribal",
+            "description": "Transforme Guide en 3/3 capable de traverser les premiers bloqueurs et d'accélérer l'horloge."
+          },
+          {
+            "cardName": "Goblin Grenade",
+            "synergyType": "Conversion en burn",
+            "description": "Recycle Guide en 5 dégâts directs une fois que le champ de bataille se bloque."
+          },
+          {
+            "cardName": "Battle Cry Goblin",
+            "synergyType": "Synergie aggro tribale",
+            "description": "Gonfle sa force en attaque et démultiplie la pression dès les tours 2 et 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Drop 1 de référence pour imposer le rythme et rentabiliser les synergies Gobelins."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "Hate célérité & PV",
+            "description": "Annule sa célérité en le faisant arriver engagé tout en faisant gagner 1 PV à l'adversaire."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn rapide",
+            "description": "L'élimine proprement pour 1 mana dès son premier tour d'attaque."
+          },
+          {
+            "cardName": "Vampire of the Dire Moon",
+            "synergyType": "Bloqueur T1",
+            "description": "Bloqueur 1/1 contact mortel et lien de vie à 1 mana qui stoppe net sa course."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes (punit sévèrement les mains lentes qui fixent leur mana T1-T2)",
+            "Izzet Sorciers Spells & Tempo (met une pression immédiate avant que le moteur de sorts ne s'installe)"
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs (les bloqueurs rapides et le gain de vie neutralisent vite une 2/2)",
+            "Mono-W / Selesnya Humains Aggro (les bloqueurs T1-T2 et Thalia's Lieutenant surpassent rapidement ses stats)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -153,6 +199,24 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "drawback",
+        "peek-library",
+        "peek"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative, Gobelins et jetons. Goblin Guide · ZEN 126 · EN.",
+      "tier": "C-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Goblin Guide",

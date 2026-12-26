@@ -73,20 +73,74 @@
         "removal-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Jumeau de Man-o'-War au coût plus exigeant ({1}{U}{U}), pilier des stratégies Azorius Blink et Dimir Tempo. Poser un 2/2 tout en renvoyant une menace adverse à 3–5 mana juste avant le tour pivot T4-T5 crée un renversement de tempo massif, détruit définitivement les jetons et casse net les auras empilées (Armadillo Cloak, Elephant Guide). Il sert aussi d'excellent maillon dans les chaînes de rejeu pour boucler ses propres effets d'arrivée.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Attention, la capacité est obligatoire (« target creature ») : ne lancez jamais Aether Adept sur une table vide sous peine de devoir le renvoyer lui-même en main, ni quand seule une de vos créatures est présente si vous ne souhaitez pas la remonter. En milieu de partie, combinez-le à Kor Skyfisher ou Deputy of Acquittals pour renvoyer chaque tour le bloqueur ou l'attaquant clé adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "rejeu-etb",
+            "description": "Remonte Aether Adept en main pour rejouer son effet de renvoi tour après tour tout en gardant un 2/3 volant."
+          },
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo-ninjutsu",
+            "description": "Aether Adept dégage un bloqueur pour laisser passer l'attaque, et peut même être remonté par Ninjutsu afin de rejouer son bounce au tour suivant."
+          },
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "rejeu-etb",
+            "description": "En Flash, sauve Aether Adept d'un removal et vous redonne immédiatement un renvoi en main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.3",
+            "comment": "Cible idéale pour Kor Skyfisher et Deputy of Acquittals afin de verrouiller le board adverse."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "B",
             "winrateOrScore": "Score 20.3",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Grand créateur de tempo au tour 3 qui ouvre le combat aux Ninjas, malgré le double mana bleu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "valeur-etb",
+            "description": "Renvoyer une créature à fort ETB offre à l'adversaire deux nouvelles cartes et se retourne contre vous."
+          },
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Sa protection contre le monocolore l'empêche d'être ciblé par la capacité d'Aether Adept et lui permet de le bloquer gratuitement."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "hexproof",
+            "description": "La Défense talismanique bloque le ciblage et protège tout son paquet d'auras contre Aether Adept."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy & Green Ramp : renvoie des menaces chères sans ETB et détruit les auras/jetons tout en posant un corps 2/2.",
+            "Selesnya Auras (hors Hexproof) : casse les créatures chargées d'auras au tour 3 pour un swing décisif."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : trop de créatures adverses (Sea Gate Oracle, Mulldrifter, Man-o'-War) adorent être renvoyées en main."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

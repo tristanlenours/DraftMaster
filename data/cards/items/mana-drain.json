@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Mana Drain est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -66,20 +67,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 45.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Mana Drain est l'une des cartes les plus explosives de tout le cube : au-delà d'être un Counterspell dur à {U}{U}, il convertit la valeur de mana du sort contré en mana incolore lors de votre prochaine phase principale. Dans le Titou Tribal Cube où les tours 3 à 5 regorgent de menaces à 4–7 manas, contrer un seul sort adverse vous propulse instantanément vers Miirym, The Ur-Dragon, Ugin, Portal to Phyrexia, Cyclonic Rift surchargé ou un Multiple Choice à X=4 avec deux à trois tours d'avance. Son double bleu exigeant est le seul vrai frein à son intégration.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Mana Drain dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Structurez votre base de mana pour obtenir {U}{U} dès le tour 2 et gardez si possible un débouché coûteux ou modulable en main (gros Dragon, Multiple Choice, Shark Typhoon, artefact tribal) pour exploiter le mana incolore. Même sans grosse bombe à lancer, ne soyez pas trop gourmand : contrer un sort T2-T3 pour accélérer un tour 3-4 de deux manas suffit souvent à plier la partie. Pensez que le mana arrive au début de votre prochaine phase principale (pas en combat ni en fin de tour).",
+        "keySynergies": [
+          {
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "Rampe / Finisher",
+            "description": "Contrer un sort à 4 ou 5 manas au tour 4 permet de poser Portal to Phyrexia dès le tour 5 et de verrouiller la partie."
+          },
+          {
+            "cardName": "Ugin, the Ineffable",
+            "synergyType": "Rampe / Finisher",
+            "description": "Absorbe parfaitement le mana incolore généré pour arriver dès le tour 3 ou 4 et dominer la table."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Permet de relancer Mana Drain en milieu de partie pour répéter l'explosion de mana et sécuriser la victoire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Contre une menace T3-T4 et catapulte instantanément vos Dragons colossaux ou artefacts majeurs au tour suivant."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Le meilleur contre du cube : crée des swings de tempo ingérables pour l'adversaire dès le tour 2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-contre",
+            "description": "Prive Mana Drain de ses meilleures cibles tribales en les rendant impossibles à contrer."
+          },
+          {
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "Anti-contre",
+            "description": "Empêche totalement de contrer les sorts verts à fort coût de mana que Mana Drain rêve d'absorber."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock tempo",
+            "description": "Interdit de lancer Mana Drain en éphémère, neutralisant complètement la carte tant qu'il reste en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : contrer un Dragon à 5-6 manas pour poser votre propre bombe au tour suivant est souvent létal.",
+            "5-Color Chromatic Legends & Domain : punit impitoyablement les sorts multicolores coûteux avec un énorme rebond de mana."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les sorts peu coûteux réduisent le bonus de mana et Goblin Lackey contourne les contres.",
+            "Golgari Elfes Ramp & Swarm : Allosaurus Shepherd et Cavern of Souls limitent sévèrement ses fenêtres d'activation."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +203,23 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:azorius"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "adds-multiple-mana",
+        "hate-high-mv"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Contrôle Azorius. Mana Drain · J16 2 · EN.",
+      "tier": "A+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Drain de mana",

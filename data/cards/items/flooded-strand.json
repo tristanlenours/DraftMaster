@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Flooded Strand est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Flooded Strand est l'un des meilleurs terrains du cube : ce fetchland Azorius va chercher n'importe quelle Plaine ou Île — c'est-à-dire tous les bilands, shocklands et Triomes qui partagent l'un de ces types — pour fixer jusqu'à cinq couleurs dès le tour 1. Dans Titou's Tribal & Chromatic Cube, sa valeur dépasse largement le simple fixing : il alimente Crucible of Worlds, double les déclencheurs de Field of the Dead, Nissa, Resurgent Animist et Tireless Provisioner, et remplit le cimetière pour Deathrite Shaman ou Dig/recursivité. C'est un premier pick légitime dans presque tous les archétypes blancs, bleus ou multicolores.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Flooded Strand dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Ne sacrifiez Flooded Strand qu'au moment où vous avez besoin du mana, idéalement en fin de tour adverse : cela vous permet de choisir entre un terrain de base dégagé, un shockland engagé gratuitement (pour économiser 2 PV) ou un Triome selon l'action de l'adversaire. En présence d'une Wasteland adverse, préférez chercher une Plaine ou une Île de base si vos autres couleurs sont déjà sécurisées. Pensez aussi à le combiner avec Brainstorm-like ou les moteurs Toucheterre pour maximiser sa valeur.",
+        "keySynergies": [
+          {
+            "cardName": "Hallowed Fountain",
+            "synergyType": "cible_fetch",
+            "description": "Cible prioritaire en Azorius/Esper pour fixer blanc et bleu immédiatement, ou entrer engagée en fin de tour sans payer 2 PV."
+          },
+          {
+            "cardName": "Raffine's Tower",
+            "synergyType": "cible_fetch",
+            "description": "Permet à un seul fetchland de fixer trois couleurs (W/U/B) dès le tour 1 en fin de tour adverse."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "recursivite",
+            "description": "Garantit un land drop infini chaque tour depuis le cimetière tout en trouvant toutes vos couleurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Va chercher n'importe quel Triome ou shockland Plaine/Île pour stabiliser cinq couleurs sans effort et doubler Field of the Dead."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Tuteurise Steam Vents, Volcanic Island ou Raugrin Triome dégagé au tour 1 tout en filtrant le deck et en remplissant le cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "Ne détruit pas Flooded Strand directement (vous pouvez la sacrifier en réponse), mais punit immédiatement le biland ou Triome non-base que vous allez chercher."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression_pv",
+            "description": "Le cumul de 1 PV du fetchland plus 2 PV d'un shockland dégagé accélère sensiblement la létalité des decks agressifs rouges."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pression_pv",
+            "description": "Rend chaque point de vie dépensé en fetch + shockland irrécupérable dans les matchs serrés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks Midrange et Contrôle : offre une base de mana quasi parfaite pour lancer vos sorts colorés et bombes multicolores dès T1-T4.",
+            "Contre les stratégies land-destruction : permet d'aller chercher des terrains de base pour contourner Wasteland."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Burn : attention à ne pas trop entamer vos PV en fetchant systématiquement des shocklands dégagés."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +198,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-ons-fetchland",
+        "cycle-fetchland",
+        "cycle-nonmana-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Flooded Strand · EXP 16 · EN.",
+      "tier": "A+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -70,20 +70,75 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Vendetta est l'un des anti-créatures les plus efficaces du cube au tour 1–3 : détruire une menace à vitesse d'éphémère pour un seul mana noir ({B}) crée un gain de tempo colossal avant le Tour Pivot (T4–T5). Sa double restriction — cible non-noire uniquement et perte de points de vie égale à l'endurance — impose cependant de bien calculer sa course aux points de vie dans un Pauper Cube où chaque point compte.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez Vendetta tôt sur les créatures à faible endurance mais fort impact (accélérateurs de mana, porteurs d'auras en réponse à une aura, ou créatures à forte force) afin de limiter la perte de points de vie. Évitez de la gaspiller sur un gros mur à forte endurance en fin de partie contre un deck agressif, et privilégiez le timing en réponse à un sort de boost ou d'aura pour réaliser un 2-pour-1 net.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo",
+            "description": "Dégage un bloqueur à vitesse d'éphémère pour {B}, permettant d'activer Ninjutsu dès le tour 2 ou 3 sans ralentir votre tempo."
+          },
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "stabilisation",
+            "description": "Le gain de 4 points de vie efface la perte de vie infligée par Vendetta contre les decks agressifs."
+          },
+          {
+            "cardName": "Syndic of Tithes",
+            "synergyType": "moteur",
+            "description": "Le coût de {B} laisse facilement {1} ouvert pour payer l'Extorsion et amortir la perte de vie tout en drainant l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "A",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Élimine un bloqueur volant pour {B} afin d'ouvrir la voie à Ninja of the Deep Hours tout en gardant du mana de contre."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.0",
+            "comment": "S'enchaîne idéalement avec un trigger d'Extorsion qui compense immédiatement la perte de points de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "immunité",
+            "description": "Possède Protection contre le monocolore et ignore totalement Vendetta, qui est un sort noir monocolore."
+          },
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "immunité",
+            "description": "Étant une créature noire, elle est totalement inciblable par Vendetta."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "punition",
+            "description": "Punit sévèrement la perte de points de vie auto-infligée en achevant un joueur noir descendu trop bas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy et Green Ramp : tue instantanément Llanowar Elves tour 1 ou punit Rancor et Elephant Guide avant le Tour Pivot.",
+            "Selesnya Auras : interrompt un porteur non-hexproof en réponse à Armadillo Cloak ou Ancestral Mask pour un 2-pour-1 décisif."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : perdre 2 à 3 points de vie sur une menace rouge accélère directement le plan de burn adverse.",
+            "Rakdos Pestilence et Orzhov Extort : de nombreuses menaces clés y sont noires et donc inciblables par Vendetta."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

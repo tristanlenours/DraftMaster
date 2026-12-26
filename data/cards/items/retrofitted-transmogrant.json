@@ -73,20 +73,75 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Tour 1 double-type créature-artefact, Retrofitted Transmogrant est taillé sur mesure pour le rythme midrange_attrition du cube et la synergie Rakdos Artifacts & Sacrifice. Il sert d'abord de chair à sacrifice artefact pour Oni-Cult Anvil, Marionette Apprentice ou Deadly Dispute, puis devient un gouffre à mana infini qui revient en jeu comme une 3/3 artefact dès que la partie s'allonge après le tour pivot T3-T4. Son unique vraie faiblesse est la haine de cimetière et l'exil.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez-le tour 1 pour le sacrifier dès que possible à Oni-Cult Anvil ou Deadly Dispute, ou défaussez-le gratuitement pour payer le coût additionnel de Bitter Triumph ou un loot de Shoreline Looter. Activez sa capacité de réanimation {3}{B} à vitesse d'éphémère à la fin du tour adverse : il arrivera engagé mais se dégagera aussitôt à votre tour pour attaquer en 3/3. Répétez la boucle autant de fois que nécessaire tant que l'adversaire ne possède pas d'exil.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "engine",
+            "description": "Sacrifie ce corps artefact pour drainer et créer un Construct, puis le Transmogrant revient en 3/3 artefact pour recommencer."
+          },
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "payoff",
+            "description": "Déclenche une perte de point de vie à chaque fois que le Transmogrant est sacrifié, puis vous le ramenez du cimetière."
+          },
+          {
+            "cardName": "Bitter Triumph",
+            "synergyType": "enabler",
+            "description": "Défausser le Transmogrant paie le coût additionnel de l'anti-bête sans réelle perte de carte en préparant une 3/3 récursive."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
             "winrateOrScore": "Score 26.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Double type créature-artefact idéal pour Oni-Cult Anvil, qui revient indéfiniment en 3/3 pour prolonger la boucle."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B-",
+            "winrateOrScore": "Score 26.9",
+            "comment": "Excellente cible de meule ou de défausse qui garantit une menace 3/3 récursive en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile le Transmogrant du cimetière avant que vous ne disposiez des quatre manas pour le réanimer."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Nettoie tout le cimetière à vitesse d'éphémère, coupant net sa boucle d'attrition."
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "removal",
+            "description": "Tue la 1/1 et l'exile en remplacement, l'empêchant définitivement d'atteindre le cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control (une 3/3 récursive infinie finit par épuiser les anti-bêtes destructeurs)",
+            "Orzhov Recursion & ETB Grind (excelle dans les guerres de ressources prolongées au-delà du tour 5)"
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant (payer {3}{B} pour un bloqueur qui arrive engagé est beaucoup trop lent sous pression)",
+            "Selesnya Go-Wide & Anthems (une 3/3 engagée ne freine pas un débordement de jetons)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

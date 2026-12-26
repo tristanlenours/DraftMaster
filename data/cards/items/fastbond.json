@@ -64,20 +64,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 31.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Fastbond est l'une des cartes au plafond de puissance le plus élevé du cube : pour un seul mana vert, elle permet de vider tous les terrains de votre main dès les tours 1-2 pour poser des bombes à 4 ou 5 manas bien avant le tour pivot T4. Sa contrepartie de 1 dégât par terrain supplémentaire la rend exigeante en construction (elle brille surtout avec pioche, moteurs de terrains ou gain de PV), et c'est un mauvais topdeck en fin de partie une fois votre main vide.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Jouez-la dès le tour 1 quand votre main contient 4 terrains ou plus et une menace ou un moteur de pioche (Up the Beanstalk, Harmonize, Memory Deluge) pour compenser la dépense de cartes. Surveillez votre total de PV contre les decks agressifs : poser 3 terrains supplémentaires vous coûte 3 PV, ce qui peut vous mettre à portée de Goblin Grenade ou Lightning Bolt. Avec Crucible of Worlds et un fetchland ou Strip Mine, vous pouvez convertir vos PV en mana quasi illimité ou verrouiller les terrains adverses.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "combo",
+            "description": "Permet de rejouer les terrains depuis votre cimetière à volonté (fetchlands, Strip Mine) tant que vos PV le permettent."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "engine",
+            "description": "Génère un jeton Nourriture (gain de 3 PV) ou Trésor à chaque terrain posé, annulant totalement la perte de PV de Fastbond."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "combo",
+            "description": "Combiné à Crucible of Worlds et Fastbond, détruit tous les terrains adverses en un seul tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U",
+              "W",
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A-",
             "winrateOrScore": "Score 31.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Permet de déployer Triomes et terrains colorés en rafale pour jouer Jodah ou Atraxa dès le tour 2-3."
+          },
+          {
+            "colors": [
+              "G",
+              "R",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
+            "winrateOrScore": "Score 31.0",
+            "comment": "Accélération explosive capable de poser vos Dragons géants avec deux ou trois tours d'avance."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "hate",
+            "description": "Bloque tout gain de PV et punit sévèrement les points de vie sacrifiés pour accélérer vos terrains."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement pour 1 mana en réponse à vos boucles de terrains sans pouvoir être contré."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "aggro",
+            "description": "La pression agressive dès le tour 1 rend très dangereux le fait de vous infliger des dégâts via Fastbond."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle lent & Midrange sans pression T1-T2 : vos PV sont une ressource libre pour poser des bombes ingérables dès le tour 2.",
+            "5-Color Miroirs : celui qui explose en mana le premier déploie ses légendes avant que l'adversaire ne stabilise."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : chaque point de vie perdu sur Fastbond rapproche dangereusement le burn létal.",
+            "Izzet Sorciers Spells & Tempo : vider sa main de terrains pour se faire contrer sa seule bombe crée un désavantage de cartes fatal."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

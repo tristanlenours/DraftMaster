@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.0).",
@@ -101,23 +102,95 @@
         "color-break"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Éphémère unique et surpuissant en Cube de 720 cartes : pour un seul {B}, vous ouvrez un booster de 15 cartes non draftées du Cube (ou un booster scellé) et ajoutez la meilleure réponse ou bombe directement à votre main. Cette flexibilité hors norme à vitesse d'éphémère permet de trouver une réponse inespérée, un planeswalker ou une bombe hors-plan dès le tour 1 ou en fin de tour adverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le presque toujours à l'étape de fin de l'adversaire pour cacher votre jeu et choisir la carte qui répond exactement à l'état actuel du plateau. Pensez à vos couleurs de mana disponibles avant de sélectionner la carte (les cartes incolores, hybrides ou de vos couleurs sont prioritaires), et notez qu'il s'agit de « mettre en main » et non de piocher : il esquive donc Sheoldred et Orcish Bowmasters.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Permet d'ouvrir un second booster de 15 cartes en milieu de partie pour enterrer l'adversaire sous la qualité de cartes."
+          },
+          {
+            "cardName": "Chromatic Lantern",
+            "synergyType": "enabler",
+            "description": "Vous autorise à choisir la bombe la plus forte du booster sans aucune contrainte de couleur de mana."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Éphémère à 1 mana qui remplace immédiatement sa carte par un choix parmi 15 tout en générant un jeton Élémental."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Se lance en fin de tour adverse en gardant mana de contre ouvert, et trouve presque toujours un sort jouable à fort impact."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A-",
             "winrateOrScore": "Score 29.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Offre une portée tactique exceptionnelle en milieu de partie pour débloquer un plateau ou trouver une bombe supplémentaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Comme vous devez révéler les cartes du booster, l'adversaire connaît la bombe choisie et peut la défausser dès son tour."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "counter",
+            "description": "Vous empêche de lancer Booster Tutor en éphémère à l'étape de fin adverse."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Échange 1-pour-1 très efficace contre un sort non-créature à 1 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : dans les parties longues d'attrition, choisir 1 carte parmi 15 est un avantage de qualité immense.",
+            "Matchups fermés / miroirs midrange : permet d'aller chercher la réponse exacte ou le planeswalker qui fait basculer la partie."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : dépenser {B} sans impact immédiat sur le plateau peut coûter cher si vous êtes sous pression létale.",
+            "Dimir Reanimator : n'interagit pas directement avec un départ T1-T2 à moins de toucher un miracle."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:storm"
+      ],
+      "synergyTags": [
+        "cycle-lea-boon",
+        "cycle",
+        "color-break"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Grixis Storm. Dark Ritual · SLP 16 · EN.",
+      "tier": "B+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

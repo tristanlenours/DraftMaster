@@ -12,7 +12,10 @@ describe("Unified Cube Document Validation", () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       const registry = result.value;
-      expect(registry.size).toBe(5);
+      expect(registry.size).toBe(6);
+      const papayou = registry.getCube("papayou_cube");
+      expect(papayou?.powerTier).toBe("powered_vintage");
+      expect(papayou?.cardIndex).toHaveLength(817);
 
       // 1. Nico Vintage Candyshop
       const nico = registry.getCube("nico_candyshop");

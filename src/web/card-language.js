@@ -32,7 +32,8 @@ export function getCardDisplayName(card, language) {
 }
 
 export function getCardImageUrl(card, language, isLarge = false) {
-  if (card?.workshopPrint) return scanUrl(card.workshopPrint,isLarge?"png":"normal");
+  const print = card?.workshopPrint ?? card?.printingId;
+  if (print) return scanUrl(print, isLarge ? "png" : "normal");
   if (!card) return "/data/cards/images/default.jpg";
 
   if (normalizeCardLanguage(language) === "FR") {
@@ -53,7 +54,8 @@ export function getCardImageUrl(card, language, isLarge = false) {
 }
 
 export function getCardImageFallbackUrl(card, language) {
-  if (card?.workshopPrint) return new URL(backupUrl(card.workshopPrint),location.origin).href;
+  const print = card?.workshopPrint ?? card?.printingId;
+  if (print) return new URL(backupUrl(print), location.origin).href;
   if (normalizeCardLanguage(language) === "FR" && card?.frenchImageUrl) {
     return card.frenchImageUrl;
   }
@@ -62,4 +64,22 @@ export function getCardImageFallbackUrl(card, language) {
     card?.image?.url ||
     `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card?.name || "")}&format=image`
   );
+}
+
+/** Tiny scan (about 10 KB) of the whole card, cropped by CSS to its illustration in card lists. */
+export function getCardThumbUrl(card) {
+  const print = card?.workshopPrint ?? card?.printingId;
+  if (print) return scanUrl(print, "small");
+  const url = card?.imageUrl || card?.image?.url || "";
+  if (/^https:\/\/(cards\.scryfall\.io|assets\.cubecobra\.com)\//u.test(url)) {
+    return url.replace("/normal/", "/small/").replace("/normal.webp", "/small.webp");
+  }
+  return card?.scryfallId ? scanUrl(card.scryfallId, "small") : null;
+}
+
+/** Illustration alone, for covers. */
+export function getCardArtUrl(card) {
+  const print = card?.workshopPrint ?? card?.printingId;
+  if (print) return scanUrl(print, "art_crop");
+  return card?.image?.artCropUrl || (card?.scryfallId ? scanUrl(card.scryfallId, "art_crop") : null);
 }

@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "hugues_pauper"
+    "hugues_pauper",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Doom Blade est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 31.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Deadly Dispute est l'un des meilleurs moteurs de pioche éphémères du cube pour les decks noirs : il convertit un jeton, un artefact (Trésor, Sang, Indice) ou une créature condamnée en 2 cartes et 1 Trésor, ce qui vous fixe en mana et vous rampe vers le tour pivot T4. Dans Titou Tribal, il punit systématiquement les removals adverses tout en alimentant les synergies Aristocrates et 5-Couleurs.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Gardez {1}{B} ouverts pendant le tour adverse pour répondre à un removal ou après avoir assigné un chump-bloqueur : vous neutralisez ainsi le sort adverse, piochez 2 cartes et récupérez immédiatement un mana de n'importe quelle couleur via le Trésor. Pensez qu'il peut aussi sacrifier un artefact non-créature (Blood token de Bloodtithe Harvester, Trésor, Cluedo d'un Thraben Inspector) pour rester devant en board. Attention aux contre-sorts : le sacrifice est un coût additionnel payé avant résolution !",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "enabler",
+            "description": "Produit un jeton Serpent 1/1 chaque tour, offrant du carburant infini et indolore pour Deadly Dispute."
+          },
+          {
+            "cardName": "Bloodtithe Harvester",
+            "synergyType": "enabler",
+            "description": "Crée un jeton Sang (artefact) dès le T2 que Deadly Dispute peut sacrifier sans jamais toucher à vos créatures."
+          },
+          {
+            "cardName": "Vraan, Executioner Thane",
+            "synergyType": "payoff",
+            "description": "Sacrifier une créature pour Deadly Dispute déclenche le drain de 2 PV de Vraan, transformant votre pioche en avantage de vie et de plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A-",
             "winrateOrScore": "Score 31.8",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Moteur de pioche et de fixation idéal sur jetons, Blood tokens et créatures ciblées."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B+",
+            "winrateOrScore": "Score 31.8",
+            "comment": "Recharge la main en sacrifiant un jeton Gobelin et accélère Muxus ou les gros sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Contrer Deadly Dispute après le sacrifice payé en coût additionnel inflige un 2-pour-1 douloureux."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Si vous lancez Deadly Dispute pendant votre propre tour, Narset vous empêche de piocher la deuxième carte ; lancez-le impérativement pendant le tour adverse."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "contre",
+            "description": "Contre facilement Deadly Dispute pour 1 mana bleu en début de partie alors que vous venez de sacrifier une ressource."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Midrange & Contrôle chargés en removals ciblés : chaque removal adverse sur votre créature se transforme en 2-pour-1 grâce à la réponse instantanée.",
+            "5-Color Chromatic Legends : le jeton Trésor fixe vos couleurs tout en vous permettant de piocher vos bombes."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers : les contre-sorts bon marché punissent sévèrement le coût additionnel de sacrifice.",
+            "Decks avec Narset, Parter of Veils : limite fortement votre timing de pioche."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -97,23 +154,93 @@
         "spot-removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Doom Blade reste une référence absolue du Pauper Cube : un removal éphémère à {1}{B} qui élimine proprement la grande majorité des menaces du format, du Kor Skyfisher au gigantesque Ulamog's Crusher. Sa seule limite par rapport à Cast Down est de ne pas pouvoir cibler les créatures noires (Gurmag Angler, Crypt Rats, Thorn of the Black Rose) et de laisser la régénération active.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilise Doom Blade en fin de tour ou en réponse à une aura (Armadillo Cloak, Rancor) pour obtenir un 2-pour-1 décisif. Contre un adversaire jouant du vert avec mana ouvert, vérifie si River Boa ou Mire Boa peut régénérer avant de lancer ton sort, et contre un adversaire noir garde tes autres réponses pour ses menaces noires.",
+        "keySynergies": [
+          {
+            "cardName": "Thorn of the Black Rose",
+            "synergyType": "protection",
+            "description": "Protège efficacement la Monarchie en éphémère contre la plupart des attaquants adverses."
+          },
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo",
+            "description": "Libère le passage contre un bloqueur gênant à faible coût de mana pour maintenir la pression tempo."
+          },
+          {
+            "cardName": "Syndic of Tithes",
+            "synergyType": "moteur",
+            "description": "Son coût léger de deux mana facilite le paiement de l'Extorsion en éphémère pour enchaîner contrôle et drain."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Rakdos Pestilence Attrition",
             "grade": "A+",
             "winrateOrScore": "Score 31.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Removal premium indispensable pour tenir le début de partie et gérer les plus grosses créatures non-noires."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A+",
+            "winrateOrScore": "Score 31.8",
+            "comment": "S'associe idéalement au removal blanc pour couvrir presque tout le méta à deux mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "protection",
+            "description": "Créature noire, donc totalement immunisée à Doom Blade."
+          },
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Protection contre le monocolore empêche Doom Blade de le cibler."
+          },
+          {
+            "cardName": "River Boa",
+            "synergyType": "résilience",
+            "description": "Peut régénérer pour un seul mana vert afin de survivre à Doom Blade."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : élimine à deux mana les énormes menaces vertes et incolores comme Ulamog's Crusher ou Walker of the Grove.",
+            "Azorius Fliers & ETB Value : touche 100 % des créatures blanches et bleues clés, y compris Seraph of Dawn."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : ne peut cibler ni Crypt Rats, ni Gray Merchant of Asphodel, ni Gurmag Angler.",
+            "Selesnya Auras & Hexproof : impuissant face à Silhana Ledgewalker et contré par Gods Willing ou Vines of Vastwood."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "doom-blade",
+        "spot-removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Doom Blade · STA 28 · EN.",
+      "tier": "A-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Lame du destin",

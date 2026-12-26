@@ -67,20 +67,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Planeswalker de valeur classique qui s'inscrit dans le rythme midrange_attrition du cube : Jace Beleren arrive au tour 3 pour piocher 2 à 3 cartes via son -1 tout en absorbant des attaques adverses. Il fonctionne comme un Phyrexian Arena bleu sans perte de PV, capable de recharger la main d'Izzet Sorciers ou d'un deck contrôle bleu. Sa limite majeure est qu'il ne se protège pas sur le plateau face aux nuées tribales (Gobelins, Elfes, Humains) et que son +2 symétrique est dangereux si l'adversaire a plus de mana que vous.",
       "pedagogy": {
-        "howToPlay": "Jouez Jace Beleren sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Dans la majorité des cas, activez immédiatement le -1 pour piocher seul et garantir votre avantage de cartes avant qu'il ne soit attaqué. N'utilisez le +2 que si vous avez un avantage clair de tempo/mana, si vous contrôlez Narset, Parter of Veils (qui empêche l'adversaire de piocher pendant votre tour s'il a déjà pioché, ou qui ne l'empêche pas si c'est sa première pioche du tour — attention à la règle : pendant VOTRE tour, l'adversaire peut piocher 1 carte avec le +2 de Jace, donc Narset ne le bloque pas à elle seule !), ou pour faire monter Jace hors de portée d'un Lightning Bolt. Évitez de le poser sur un board où l'adversaire a déjà deux créatures non gérées.",
+        "keySynergies": [
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "Moteur de valeur",
+            "description": "Peut renvoyer votre propre Jace Beleren à 1 de loyauté dans votre main pour piocher en fin de tour puis le reposer à 3 de loyauté."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Contrôle de plateau",
+            "description": "Nettoie les armées tribales avant ou après la pose de Jace pour qu'il puisse piocher tranquillement pendant plusieurs tours."
+          },
+          {
+            "cardName": "Forbid",
+            "synergyType": "Moteur de pioche",
+            "description": "La pioche régulière de Jace alimente la main pour payer le Rappel de Forbid en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Recharge votre main en sorts et removals tout en détournant la pression adverse de vos PV."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Contrôle Bleu / Azorius",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Moteur de pioche fiable au tour 3 après un removal précoce ou avant un Sunfall."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Vampire Hexmage",
+            "synergyType": "Anti-planeswalker",
+            "description": "Se sacrifie en vitesse éphémère pour retirer tous les marqueurs loyauté de Jace Beleren dès son arrivée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-planeswalker",
+            "description": "Si Jace descend à 2 de loyauté sur son -1, un simple Lightning Bolt l'achève instantanément pour 1 mana."
+          },
+          {
+            "cardName": "Reckless Stormseeker",
+            "synergyType": "Pression rapide",
+            "description": "Sa célérité punit immédiatement un Jace posé au tour 3 sur un plateau sans bloqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle & Midrange lent (Mardu Vampires, 5-Color Legends) : un avantage de cartes soutenu au tour 3 fait souvent la différence."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Mono-W Humains : Jace ne se protège pas et meurt immédiatement sous la pression des petites créatures."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

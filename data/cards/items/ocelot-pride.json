@@ -44,7 +44,8 @@
     "updatedAt": "2026-09-12T09:26:40.779Z"
   },
   "presentInCubes": [
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 47.0).",
@@ -76,21 +77,150 @@
         "copy-token"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Tour 1 blanc surpuissant qui transforme le moindre point de vie gagné en avalanche exponentielle de jetons. Avec Ajani, Nacatl Pariah et Guide of Souls, elle submerge le champ de bataille dès le tour 3 tout en stabilisant votre total de vie contre Aggro.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
+        "howToPlay": "Posez Ocelot Pride dès le T1 : sa double combinaison Initiative + Lien de vie la rend pénible à bloquer et déclenche son propre effet de fin de tour (1 Chat 1/1 par tour). Dès que vous atteignez 10 permanents (Ascension), elle recrée une copie de TOUS les jetons créés ce tour-ci (Chats d'Ajani, Trésors, Constructs, Soldats...) : les parties deviennent incontrôlables en deux tours !",
+        "keySynergies": [
+          {
+            "cardName": "Ajani, Nacatl Pariah",
+            "synergyType": "Duo Chats Explosif",
+            "description": "Ocelot Pride est un Chat (qui peut retourner Ajani !) et dédouble les jetons Chat 2/1 d'Ajani dès que l'Ascension est active."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "Déclencheur Gratuit",
+            "description": "Déclenche le gain de PV d'Ocelot Pride sans même avoir besoin d'attaquer, dès qu'une créature arrive en jeu."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur de Pioche",
+            "description": "Convertit les jetons Chat 1/1 gratuits en 2 cartes piochées chaque tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-X/1 Instantané",
+            "description": "Élimine immédiatement Ocelot Pride (1 d'endurance) avec son ping d'arrivée en jeu."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping Répétable",
+            "description": "Son -1 tue Ocelot Pride et tous ses jetons Chat 1/1 gratuitement."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Sweeper Gratuit",
+            "description": "Nettoie Ocelot Pride et sa nuée de jetons pour 0 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Aggro / Burn : Initiative + Lien de vie + bloqueurs infinis retournent complètement la course aux PV",
+            "Midrange sans ping : génère un board ingérable dès le T3"
+          ],
+          "unfavorable": [
+            "Cartes à ping (Orcish Bowmasters, Wrenn and Six, Fury) qui punissent son 1 d'endurance"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "R"
             ],
-            "archetype": "VINTAGE STAPLE",
+            "archetype": "Boros Aggro & Initiative",
             "grade": "A+",
             "winrateOrScore": "Score 47.0",
-            "comment": "Alignement Vintage compétitif."
+            "comment": "Tour 1 d'élite, synergie folle avec Ajani, Nacatl Pariah et Guide of Souls."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Selesnya +1/+1 Counters",
+            "grade": "A",
+            "winrateOrScore": "Score 47.0",
+            "comment": "L'initiative + lien de vie adore recevoir des marqueurs +1/+1 de Luminarch Aspirant."
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "staple",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "copy-token"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Meilleur tour 1 go-wide du cube : gagne des PV, génère un jeton Chat par tour et dédouble tous vos jetons dès l'Ascension. Irrésistible aux côtés d'Ajani, Nacatl Pariah et Guide of Souls.",
+      "pedagogy": {
+        "howToPlay": "Déployez-la au tour 1 pour lancer le compteur d'Ascension dès que possible (fetchlands, jetons et Moxen vous mènent très vite à 10 permanents). Chaque jeton créé pendant le tour est dupliqué à l'étape de fin !",
+        "keySynergies": [
+          {
+            "cardName": "Ajani, Nacatl Pariah",
+            "synergyType": "Duo Chats Explosif",
+            "description": "Duplique les Chats 2/1 d'Ajani et déclenche sa transformation en planeswalker si Ocelot Pride meurt."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "Déclencheur Gratuit",
+            "description": "Garantit le gain de vie à chaque tour sans exposer Ocelot Pride au combat."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Pioche Infinie",
+            "description": "Transforme chaque jeton Chat 1/1 en deux cartes piochées."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping T2",
+            "description": "Tue net son corps 1/1 dès son arrivée."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping Répétable",
+            "description": "Neutralise Ocelot Pride et tous ses jetons 1/1."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper Rapide",
+            "description": "Efface toute l'armée de jetons pour seulement 1 PV payé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Aggro / Burn : gagne la course aux PV tout en produisant des bloqueurs",
+            "Midrange : boule de neige exponentielle dès l'Ascension"
+          ],
+          "unfavorable": [
+            "Pings à 1 dégât (Orcish Bowmasters, Wrenn and Six, Fury) et sweepers"
+          ]
+        },
+        "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "R"
+            ],
+            "archetype": "Boros agression et initiative",
+            "grade": "A+",
+            "winrateOrScore": "Score 47.0",
+            "comment": "Synergie monstrueuse avec Ajani, Nacatl Pariah et Guide of Souls."
+          }
+        ]
+      },
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

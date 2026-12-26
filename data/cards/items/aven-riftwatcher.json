@@ -77,20 +77,65 @@
         "intervening-if-clause"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Un volant 2/3 pour 3 mana qui fait gagner 2 points de vie en arrivant ET 2 points de vie en quittant le champ de bataille. Malgré sa Disparition 3, il constitue une brique anti-aggro remarquable avant le Tour Pivot T4-T5 et une cible en or pour les boucles de rejeu d'Azorius qui réinitialisent ses marqueurs temps.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 3 pour freiner l'agression adverse ; ses 4 PV garantis sont déjà un énorme coussin contre le burn. Avant que son dernier marqueur temps ne soit retiré, remontez-le en main avec Kor Skyfisher ou Deputy of Acquittals : vous déclencherez son gain de 2 PV au départ, puis encore 2 PV en le rejouant avec 3 nouveaux marqueurs !",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "etb_ltb_loop",
+            "description": "Déclenche le gain de 2 PV quand Aven Riftwatcher quitte le jeu, puis réinitialise sa Disparition en le rejouant."
+          },
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "etb_ltb_loop",
+            "description": "Le remonte en Flash lors de son dernier entretien ou face à un removal pour accumuler 4 PV gratuits."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D+",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B-",
             "winrateOrScore": "Score 17.4",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Rejouer Aven Riftwatcher avec Kor Skyfisher réinitialise sa Disparition et génère 4 PV à chaque cycle."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.4",
+            "comment": "Gagne 4 points de vie garantis tout en bloquant dans les airs pour stabiliser la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "cheap_removal",
+            "description": "Le détruit rapidement avant qu'il ne bloque plusieurs fois, même s'il vous laisse tout de même les 4 PV."
+          },
+          {
+            "cardName": "Penumbra Spider",
+            "synergyType": "reach_blocker",
+            "description": "L'empêche d'attaquer dans les airs et le laisse expirer naturellement à cause de la Disparition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : 4 points de vie garantis plus un bloqueur 2/3 cassent complètement le plan de burn rouge.",
+            "White Weenie & Equipment : bloque les volants 2/1 et stabilise la course aux points de vie."
+          ],
+          "unfavorable": [
+            "Green Ramp & Big Bodies : une menace temporaire qui n'impose pas assez de pression face au ramp.",
+            "Rakdos Pestilence Attrition : finit par disparaître tout seul dans une partie d'attrition lente."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

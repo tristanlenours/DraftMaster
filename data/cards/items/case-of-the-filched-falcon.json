@@ -73,20 +73,75 @@
         "pure-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Case of the Filched Falcon est un enchantement à 1 mana discret mais redoutable dans les decks riches en artefacts : il arrive en créant immédiatement un jeton Indice (qui compte déjà pour 1 des 3 artefacts requis) et se résout dès que vous contrôlez 3 artefacts en fin de tour. Une fois résolu, il transforme n'importe quel artefact non-créature (Indice, Carte, Trésor, Food) en une créature Oiseau 4/4 volante pour {2}{U}, créant une énorme menace aérienne dès le tour 3 ou 4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-la au tour 1 puis enchaînez avec deux générateurs d'artefacts (Spyglass Siren, Thraben Inspector, Hard Evidence) pour la résoudre dès la fin du tour 2 ou 3. Évitez d'animer votre artefact en présence de mana ouvert pour un removal instantané : la capacité s'active à vitesse d'éphémère, vous pouvez donc attendre la fin du tour adverse pour animer un Indice et attaquer aussitôt avec votre 4/4 volante ! Ne sacrifiez pas vos jetons trop tôt avant l'étape de fin de tour où l'Affaire se résout.",
+        "keySynergies": [
+          {
+            "cardName": "Spyglass Siren",
+            "synergyType": "Générateur d'artefact",
+            "description": "Crée un jeton Carte dès le tour 1, ce qui vous met déjà à 2 artefacts sur 3 et offre une cible parfaite à transformer en 4/4 volante."
+          },
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "Artefact à valeur",
+            "description": "Compte comme artefact pour résoudre l'Affaire et constitue une excellente cible d'animation qui reste utile même si elle meurt."
+          },
+          {
+            "cardName": "Hard Evidence",
+            "synergyType": "Générateur d'Indice",
+            "description": "Génère un second Indice dès le tour 1 ou 2 pour résoudre l'Affaire rapidement tout en protégeant vos PV."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Fournit un Indice pour déclencher Draw-Two et convertit un jeton en 4/4 volante de finition."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D-",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Résolu très vite avec les Inspecteurs et Spyglass Siren pour dominer le ciel avec une 4/4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "Hate permanent <= 2",
+            "description": "Exile directement l'Affaire pour un seul mana blanc avant même qu'elle ne puisse être résolue ou activée."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Hate enchantement",
+            "description": "Détruit l'enchantement pour 2 mana en réponse ou avant la résolution, vous laissant juste un Indice."
+          },
+          {
+            "cardName": "Fading Hope",
+            "synergyType": "Tempo bounce",
+            "description": "Renvoyer en main un jeton Indice animé en 4/4 le détruit définitivement ; même sur un artefact réel, tous les 4 marqueurs +1/+1 sont perdus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp, Fight & Landfall : une 4/4 volante au tour 3 ou 4 survole complètement les bloqueurs terrestres Gruul.",
+            "Golgari Food, Sacrifice & Graveyard : l'Indice de départ rentabilise la carte et le volant 4/4 met une horloge très difficile à bloquer."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : trop lent si vous n'avez pas d'autres bloqueurs tôt et vulnérable à une course agressive.",
+            "Azorius Fliers & Bounce Value : les effets de bounce (Fading Hope, Floodpits Drowner) punissent lourdement l'investissement de 3 mana sur l'animation."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

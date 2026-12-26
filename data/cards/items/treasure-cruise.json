@@ -40,7 +40,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 14.0).",
@@ -104,20 +105,75 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Errant Ephemeron est un classique du Pauper Cube : suspendu T2 pour {1}{U}, il entre en jeu gratuitement T6 avec la célérité en 4/4 volant, permettant de garder tout son mana ouvert ce tour-là pour contrer ou gérer le board. C'est un investissement de tempo remarquable qui contourne le goulot d'étranglement du tour pivot T4.5, même si son arrivée télégraphiée laisse le temps à l'adversaire de s'y préparer.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Suspendez-le dès le tour 2 contre les decks lents ou midrange pour que son arrivée T6 avec la célérité punisse un tapout adverse. Attention : lorsqu'il quitte l'exil, il est lancé comme un sort (donc contrable par Counterspell ou Exclude), mais vous disposez de tous vos terrains dégagés ce tour-là pour remporter la bataille de contres. En topdeck tardif, il reste faible : gardez-le surtout en main de départ ou via rampe.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Protection",
+            "description": "Le tour où l'Ephemeron arrive gratuitement, tout votre mana reste disponible pour le protéger."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "Protection",
+            "description": "Empêche l'adversaire de répondre au 4/4 célérité lors de son tour d'arrivée gratuit."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "Synergie",
+            "description": "Aide à le trouver tôt ou à l'écarter en fin de partie lorsque Suspend 4 est trop lent."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Finisseur aérien 4/4 célérité qui tombe gratuitement T6 pendant que vous gardez vos réponses ouvertes."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Excellente pression différée qui arrive avec Mana Leak ou Snuff Out en protection."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Exclude",
+            "synergyType": "Contre",
+            "description": "L'arrivée étant télégraphiée quatre tours à l'avance, l'adversaire peut simplement garder Exclude ouvert le tour T6."
+          },
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Removal",
+            "description": "Gère facilement le 4/4 dès son arrivée pour 2 mana, annulant l'investissement de temps."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal",
+            "description": "Élimine le 4/4 célérité avant même qu'il ne puisse infliger ses 4 dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition : arrive gratuitement avec du mana de protection ouvert et résiste à 3 points de Pestilence.",
+            "Gruul Stompy : 4/4 volant célérité surclasse le sol et clôt la course brutalement."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : suspendre T2 ne bloque rien pendant 4 tours, vous risquez de mourir avant son arrivée.",
+            "White Weenie & Equipment : trop lent face à une sortie agressive T1-T3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -153,6 +209,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "delve",
+        "graveyard-fuel",
+        "discount-self"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Treasure Cruise · TSR 319 · EN.",
+      "tier": "F",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Fortune des mers",

@@ -73,20 +73,75 @@
         "living-weapon"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Équipement « Job select » à 2 mana qui pose directement un Héros 1/1 équipé en 2/1 volante pendant votre tour, tout en apportant à la fois un jeton et un artefact sur le plateau. Il brille dans Boros Aggro et Azorius Bounce : il attaque fort dans les airs dès le tour 3 (tour pivot) et se recycle à merveille avec Nurturing Pixie ou Sunpearl Kirin pour générer de nouveaux jetons 1/1. Son coût d'équipement de {4} est en revanche très lourd si le premier jeton est détruit tôt.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Attention à la subtilité de ses règles : la créature équipée n'a le vol que pendant VOTRE tour, elle ne peut donc pas bloquer les volants adverses ! En Azorius, privilégiez de remonter la Lance (et non le jeton) avec Nurturing Pixie ou Sunpearl Kirin pour générer un nouveau jeton Héros 1/1 et éviter de payer le coût d'équipement de {4}.",
+        "keySynergies": [
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "Bounce Job Select",
+            "description": "Remonter Dragoon's Lance permet de la rejouer pour 2 mana afin de créer un second jeton Héros 1/1 équipé automatiquement."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Bounce Flash",
+            "description": "Recycle la Lance en Flash pour multiplier les jetons 1/1 sans jamais payer l'Equip {4}."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Synergie Force ≤ 2",
+            "description": "Le Héros équipé a une force de 2, comptant pleinement pour le déclencheur d'Arabella tout en attaquant dans les airs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
             "grade": "B",
             "winrateOrScore": "Score 28.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Excellent permanent à remonter avec Nurturing Pixie ou Sunpearl Kirin pour recréer un Héros 1/1 gratuit."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B",
+            "winrateOrScore": "Score 28.2",
+            "comment": "Attaquant 2/1 volant dès le tour 3 qui compte pour Arabella et porte bien les boosts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fungal Infection",
+            "synergyType": "Removal 1 mana",
+            "description": "Tue le jeton Héros 2/1 pour {B} dès son arrivée, laissant la Lance bloquée sur le plateau avec un Equip {4}."
+          },
+          {
+            "cardName": "Twinshot Sniper",
+            "synergyType": "Ping + Portée",
+            "description": "Élimine facilement le Héros 2/1 ou le bloque dans les airs grâce à la portée."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "Contre-sort CMC 2",
+            "description": "Contre proprement la Lance au tour 2 pour un seul mana bleu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Go-Wide & Anthems : vole au-dessus des plateaux terrestres encombrés dès le tour 3.",
+            "Dimir Draw-Two & Control : met une pression aérienne rapide de 2 dégâts par tour tout en laissant un artefact derrière."
+          ],
+          "unfavorable": [
+            "Rakdos Artifacts & Sacrifice : les removals à 1 mana détruisent le jeton 2/1 avant que l'équipement ne rentabilise son coût.",
+            "Azorius Fliers & Bounce Value : ne peut pas bloquer les volants adverses pendant leur tour, perdant les courses aériennes défensives."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

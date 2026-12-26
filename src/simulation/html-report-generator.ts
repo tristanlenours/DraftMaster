@@ -1366,6 +1366,11 @@ ${serializedReport}
     }
 
     function onImageError(img) {
+      // A pinned scan must never fall back to another edition by name.
+      if (img.src.startsWith('https://cards.scryfall.io/')) {
+        img.onerror = null;
+        return;
+      }
       if (!img.dataset.retried) {
         img.dataset.retried = '1';
         const currentSrc = img.getAttribute('src') || '';
@@ -1734,7 +1739,7 @@ ${serializedReport}
         item.className = \`card-item \${card.isPicked ? 'is-picked' : ''}\`;
 
         const fallbackUrl = 'https://api.scryfall.com/cards/named?format=image&exact=' + encodeURIComponent(card.name);
-        const imgSrc = card.localImagePath || fallbackUrl;
+        const imgSrc = card.workshopPrint ? card.imageUrl : card.localImagePath || fallbackUrl;
 
         item.innerHTML = \`
           \${card.isPicked ? '<span class="picked-flag">CHOIX</span>' : ''}
@@ -1967,7 +1972,7 @@ ${serializedReport}
           const mini = document.createElement('div');
           mini.className = 'deck-card-mini';
           const fallbackUrl = 'https://api.scryfall.com/cards/named?format=image&exact=' + encodeURIComponent(c.name);
-          const imgSrc = c.localImagePath || fallbackUrl;
+          const imgSrc = c.workshopPrint ? c.imageUrl : c.localImagePath || fallbackUrl;
 
           mini.innerHTML = \`
             <img src="\${escapeHtml(imgSrc)}"
@@ -1991,7 +1996,7 @@ ${serializedReport}
         const mini = document.createElement('div');
         mini.className = 'deck-card-mini';
         const fallbackUrl = 'https://api.scryfall.com/cards/named?format=image&exact=' + encodeURIComponent(c.name);
-        const imgSrc = c.localImagePath || fallbackUrl;
+        const imgSrc = c.workshopPrint ? c.imageUrl : c.localImagePath || fallbackUrl;
 
         mini.innerHTML = \`
           <img src="\${escapeHtml(imgSrc)}"

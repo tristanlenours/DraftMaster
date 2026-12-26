@@ -70,20 +70,69 @@
         "tap-fuel-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'une des meilleures cartes de protection et de tempo défensif du format Pauper : elle prévient tous les dégâts d'une couleur donnée pendant un tour, puis peut être rejouée gratuitement depuis le cimetière en engageant simplement une créature blanche. Elle retourne complètement les phases de combat, annule les sweepers rouges ou noirs et neutralise le burn de Red Deck Wins au Tour Pivot T4-T5.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "En attaque ou en défense, choisissez la couleur des bloqueurs ou attaquants adverses : vos créatures infligeront leurs dégâts normalement tandis que celles de l'adversaire ne feront rien ! Gardez toujours une créature blanche dégagée (même malade d'invocation !) pour pouvoir flasher le Flashback à 0 mana en réponse à un Fireblast, Rolling Thunder ou Pestilence. N'hésitez pas à la défausser sur un looter pour obtenir un Flashback gratuit.",
+        "keySynergies": [
+          {
+            "cardName": "Cenn's Enlistment",
+            "synergyType": "flashback_enabler",
+            "description": "Fournit des jetons blancs à engager facilement pour payer le coût de Flashback gratuit de Prismatic Strands."
+          },
+          {
+            "cardName": "Looter il-Kor",
+            "synergyType": "discard_value",
+            "description": "Permet de défausser Prismatic Strands pour la jouer directement depuis le cimetière sans jamais payer 3 mana."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "discard_value",
+            "description": "Transforme Prismatic Strands en carte gratuite au cimetière tout en creusant votre deck."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D+",
+            "archetype": "White Weenie & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 16.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Double Fog asymétrique qui permet d'attaquer à fond puis de gagner le combat retour sans subir de dégâts."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "B",
+            "winrateOrScore": "Score 16.8",
+            "comment": "Protège vos porteurs contre Pestilence, Crypt Rats et les combats défavorables deux tours de suite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterspell",
+            "description": "Contrer la première résolution ou le Flashback brise votre calcul de combat au moment décisif."
+          },
+          {
+            "cardName": "Doom Blade",
+            "synergyType": "destroy_removal",
+            "description": "La destruction directe (et les effets -X/-X) n'inflige pas de dégâts et contourne totalement Prismatic Strands."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : annule deux salves entières de burn rouge (Fireblast, Rolling Thunder, attaques) et fait gagner la partie seul.",
+            "Rakdos Pestilence Attrition : nommer Noir prévient tous les dégâts de Pestilence, Crypt Rats et Evincar's Justice pendant deux tours."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : les decks bicolores qui gagnent à la valeur et au bounce souffrent moins d'une prévention sur une seule couleur.",
+            "Golgari Recursion & Tortured Existence : les decks bicolores qui tuent à l'attrition ou au drain de vie (Gray Merchant perd de la vie, pas des dégâts !) contournent la prévention."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

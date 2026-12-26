@@ -68,20 +68,75 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Rituel blanc à 3 mana qui crée trois jetons Lapins 1/1 : simple en apparence, mais central dans les synergies Go-Wide, Alliance et Anthems de ce cube. Au tour pivot, trois corps sur une seule carte surchargent immédiatement les anti-créatures 1-pour-1 de Dimir et Orzhov, déclenchent trois fois Rosie Cotton ou Lita et financent Waterbend ou Convoke sans perdre de temps.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "L'ordre de jeu fait toute la différence : posez vos payoffs d'arrivée ou de jetons AVANT Hop to It (Lita au tour 2, Rosie Cotton ou Shocking Sharpshooter en amont) pour maximiser les déclenchements, plutôt que de lancer Hop to It à vide au tour 3 si vous avez un payoff en main. Contre un deck rouge, gardez en tête la possibilité d'Iroh's Demonstration et ne surexposez pas tous vos jetons si vous avez un anthem ou Rosie Cotton à jouer pour les passer à 2 d'endurance.",
+        "keySynergies": [
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "combo",
+            "description": "Crée trois jetons d'un coup, ce qui pose trois marqueurs +1/+1 sur vos créatures dès la résolution du sort."
+          },
+          {
+            "cardName": "Lita, Little Orphan Amphibian",
+            "synergyType": "payoff",
+            "description": "Déclenche instantanément les trois modes d'Alliance de Lita dans le même tour (+1/+1, Food et Regard 1)."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "payoff",
+            "description": "Ajoute trois créatures de force ≤ 2 d'un seul coup, boostant immédiatement la capacité d'attaque d'Arabella de +3 dégâts et +3 PV."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "B+",
             "winrateOrScore": "Score 26.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Carburant idéal pour Rosie Cotton, Lita, Okoye et Mighty Mutanimals dès le tour 3."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B",
+            "winrateOrScore": "Score 26.5",
+            "comment": "Élargit le board de trois créatures de force ≤ 2 pour Arabella et Shocking Sharpshooter."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "removal",
+            "description": "Balaie les trois Lapins 1/1 d'un seul sort pour 2 mana, réalisant un échange brutal en mana et en cartes."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Annule pour 2 mana un rituel à 3 mana qui laisse le joueur blanc sans présence sur le board au tour pivot."
+          },
+          {
+            "cardName": "Archfiend of Sorrows",
+            "synergyType": "removal",
+            "description": "Son effet -2/-2 à l'arrivée (ou en Unearth) nettoie instantanément toute l'armée de Lapins 1/1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion et Dimir Control, dont les removals ciblés (Fell, Bitter Triumph, Cut Down) sont très inefficaces face à trois corps pour une carte.",
+            "Azorius Fliers, où trois corps permettent d'élargir la course au sol et de rendre Thraben Charm létal."
+          ],
+          "unfavorable": [
+            "Izzet Spells et Rakdos jouant Iroh's Demonstration ou des bloqueurs récurrents capables de contenir des 1/1.",
+            "Gruul Ramp, où des créatures massives avec piétinement ignorent facilement de simples bloqueurs 1/1 sans anthem."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

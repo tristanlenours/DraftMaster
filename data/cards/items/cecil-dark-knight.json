@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Cecil, Dark Knight est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 15.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cecil, Dark Knight apporte un drop T1 2/3 contact mortel très atypique dans la famille Humains, capable de bloquer ou d'attaquer agressivement dès les premiers tours tout en préparant un retournement décisif vers le tour pivot T4. Sa perte de PV auto-infligée est une arme à double tranchant : dangereuse contre burn/aggro, elle accélère sa transformation en 4/4 lien de vie qui rend toute votre équipe attaquante indestructible.",
       "pedagogy": {
-        "howToPlay": "Jouez Cecil, Dark Knight sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le T1 pour mettre la pression ou dissuader les attaquants terrestres grâce à son contact mortel. Combinez-le avec vos propres pertes de PV (Thoughtseize, Black Market Connections, fetchlands) pour franchir le seuil des 10 PV au bon moment : il se dégage et se transforme aussitôt, prêt à stabiliser avec le lien de vie ou à rendre vos attaquants indestructibles au tour suivant. Évitez de vous descendre sous 10 PV face à un deck Rakdos Gobelins chargé en dégâts directs.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "synergie",
+            "description": "Profite du type Humain de Cecil pour lui ajouter des compteurs +1/+1 et grossir encore plus vite, rendant son retournement et son lien de vie encore plus menaçants."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "enabler",
+            "description": "Accélère volontairement votre descente vers 10 PV tout en retirant le removal adverse qui menacerait Cecil avant ou après sa transformation."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "payoff",
+            "description": "Une fois Cecil transformé en 4/4 lien de vie, chaque attaque regagne massivement des PV pour réactiver le bonus +2/+2 de Righteous Valkyrie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Excellent bloqueur et attaquant Humain T1 en Orzhov Humains, mais son mana noir le limite hors splash."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Corps 2/3 deathtouch solide T1 qui synergise avec la perte de PV, même sans le type Vampire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "contre",
+            "description": "Cecil étant une créature légendaire sur ses deux faces, Karakas le renvoie gratuitement en main à volonté et annule sa transformation."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Ses 3 points d'endurance sur la face recto tombent pile dans la portée d'un Lightning Bolt à 1 mana, qui peut aussi punir votre perte de PV."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Cecil pour 1 mana avant qu'il ne puisse se transformer ou profiter de son indestructible en attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Golgari Elfes : son corps 2/3 contact mortel bloque efficacement les bêtes vertes et force des échanges défavorables.",
+            "Midrange sans burn direct : vous contrôlez votre total de PV pour le retourner en toute sécurité et dominer le combat."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : s'infliger 2 dégâts par combat vous met dangereusement à portée de Goblin Grenade et Lightning Bolt.",
+            "Decks blancs avec Karakas : la légende se fait renvoyer en main à répétition sans jamais pouvoir stabiliser."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,6 +158,21 @@
       "scoreModifier": 0,
       "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
       "tier": "D-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "drawback",
+        "repeatable-lifegain",
+        "lifegain"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Cecil, Dark Knight · FIN 525 · EN.",
+      "tier": "F",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

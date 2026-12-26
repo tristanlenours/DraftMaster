@@ -68,20 +68,66 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D+ (Score : 19.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de drain clé de l'archétype Mardu Vampires Aristocrates : pour 2 manas, ce Vampire légendaire inflige un différentiel de 4 points de vie (drain de 2) dès qu'une autre de vos créatures meurt. La restriction « une fois par tour » empêche les combos infinies en un seul tour, mais encourage un jeu intelligent en éphémère afin de déclencher Vraan pendant votre tour ET pendant le tour adverse. Au tour pivot T4, il stabilise la course aux PV tout en rendant chaque blocage et chaque sacrifice extrêmement rentable.",
       "pedagogy": {
-        "howToPlay": "Jouez Vraan, Executioner Thane sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Associez Vraan à des moteurs de sacrifice à vitesse éphémère (Goblin Bombardment, Deadly Dispute, Immersturm Predator, Witch's Oven) pour le déclencher deux fois par cycle de tour : une fois pendant votre tour, une fois pendant celui de l'adversaire. Attention au wording : « une ou plusieurs autres créatures » ne se déclenche qu'une fois même si plusieurs créatures meurent simultanément, et Vraan ne se déclenche pas sur sa propre mort. Protégez-le en priorité plutôt que de l'envoyer dans un échange 1-pour-1 inutile.",
+        "keySynergies": [
+          {
+            "cardName": "Jadar, Ghoulcaller of Nephalia",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Fournit automatiquement un jeton Zombie qui meurt à chaque tour pour déclencher Vraan gratuitement."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice éphémère",
+            "description": "Permet de sacrifier une créature pendant votre tour puis une autre pendant le tour adverse pour drainer 4 PV par cycle complet."
+          },
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "Synergie tribale",
+            "description": "Sacrifier un Vampire sur le +1 de Sorin inflige 3 dégâts directs + 2 PV de drain via Vraan, créant un swing de 7 PV !"
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B+",
             "winrateOrScore": "Score 19.2",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Pilier aristocrate T2 qui punit chaque échange de créatures et stabilise la course aux PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal efficace",
+            "description": "Élimine Vraan (2/2) pour 1 mana rouge avant qu'il ne génère le moindre drain."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Vraan étant légendaire, Karakas le renvoie en main en réponse à un sacrifice pour annuler le déclencheur."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil efficace",
+            "description": "Exile Vraan (ou la créature que vous vouliez voir mourir), empêchant tout déclencheur de mort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : le gain de 2 PV par tour couplé aux blocages renverse complètement la course.",
+            "Midrange et matchs d'attrition : chaque échange en combat ou removal adverse tourne à votre avantage."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : ses 2 points de drain par tour peinent à suivre des Dragons volants qui ferment la partie en deux attaques.",
+            "Izzet Sorciers Spells & Tempo : facilement géré par Flame of Anor ou renvoyé en main avant de rentabiliser vos sacrifices."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

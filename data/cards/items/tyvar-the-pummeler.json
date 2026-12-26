@@ -41,7 +41,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Tyvar, the Pummeler est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,23 +69,98 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang C- (Score : 19.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Tireless Provisioner est un moteur de ressources flexible qui transforme chaque terrain posé en jeton Trésor (accélération et fixation chromatique) ou Nourriture (stabilisation de PV). Dans le Titou Tribal Cube, son type Elfe lui permet d'intégrer Golgari Elfes tout en offrant une passerelle très appréciable vers les stratégies 5-Color ou Golgari sacrifice. Sans fetchlands ni sorts de ramp lands, il reste cependant un corps 3/2 fragile pour 3 manas qui demande du temps pour décoller.",
       "pedagogy": {
-        "howToPlay": "Jouez Tyvar, the Pummeler sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Lorsque c'est possible, posez Tireless Provisioner au tour 4 avant de jouer votre terrain du tour (ou un fetchland) afin de récupérer immédiatement au moins un Trésor même s'il meurt sur un anti-bête. Choisissez presque toujours Trésor par défaut pour accélérer vers vos bombes et fixer vos couleurs, et ne basculez sur Nourriture que lorsque vos points de vie sont directement menacés par Gobelins ou Burn. Associez-le à des moteurs de sacrifice noirs comme Deadly Dispute ou Vraska pour convertir vos jetons excédentaires en pioche.",
+        "keySynergies": [
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "Landfall Enabler",
+            "description": "Un seul fetchland déclenche deux Landfalls dans le même tour, offrant immédiatement deux Trésors pour un bond de mana massif."
+          },
+          {
+            "cardName": "Cultivate",
+            "synergyType": "Landfall Enabler",
+            "description": "Produit un Trésor sur le terrain mis en jeu puis un second sur votre land drop, stabilisant complètement votre mana."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "Sacrifice Engine",
+            "description": "Sacrifie un jeton Nourriture ou Trésor généré par Tireless Provisioner pour piocher deux cartes et créer un autre Trésor."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C+",
             "winrateOrScore": "Score 19.9",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Elfe 3/2 qui génère Trésors pour fixer/ramper ou Nourriture contre Aggro, surtout avec des fetchlands."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Les jetons Trésor sur chaque terrain lissent parfaitement les 5 couleurs dès le tour 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "Removal",
+            "description": "Son endurance de 2 le rend vulnérable aux plus petits sorts de dégâts directs du cube dès son arrivée."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal",
+            "description": "Tue Tireless Provisioner et un autre Elfe pour deux manas avant qu'il n'accumule des jetons."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "L'exile proprement pour un mana blanc avant que votre prochain terrain ne touche la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : le rythme modéré vous laisse accumuler des Trésors et prendre l'ascendant économique.",
+            "Rakdos Gobelins Aggro & Burn : s'il survit ne serait-ce que deux tours, les jetons Nourriture (+3 PV) referment la porte au burn direct."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les anti-bêtes rouges à 1-2 manas l'éliminent facilement avant qu'il ne rentabilise son investissement.",
+            "Mono-W / Selesnya Humains Aggro : une 3/2 pour 3 manas sans impact immédiat sur le board peut manquer de répondant face à une courbe rapide."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "tap-fuel-creature",
+        "tap-outlet",
+        "toughness-boost-to-all"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Selesnya et mana infini. Tyvar, the Pummeler · DSK 353 · EN.",
+      "tier": "D",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Tyvar, le marteleur",

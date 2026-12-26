@@ -75,20 +75,74 @@
         "graveyard-fuel-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Stitched Drake offre un ratio taille/coût exceptionnel en Pauper (3/4 Vol pour {1}{U}{U}) qui survit à Lightning Bolt et domine les combats aériens dès le tour 3–4. Son coût additionnel — exiler une créature de votre cimetière — exige cependant un deck qui remplit tôt son cimetière (looters, évoquer Mulldrifter, échanges précoces), sous peine de rester bloqué en main.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne gardez pas Stitched Drake dans une main de départ sans moyen fiable de mettre une créature au cimetière avant le tour 3–4 (comme Looter il-Kor, Faithless Looting, Sakura-Tribe Elder ou un Mulldrifter évoqué). Rappel de règles : l'exil de la créature est un coût additionnel payé à l'incantation ; si Stitched Drake est contré, votre créature reste exilée ! Méfiez-vous donc des contre-sorts bleus avant de le lancer.",
+        "keySynergies": [
+          {
+            "cardName": "Looter il-Kor",
+            "synergyType": "moteur",
+            "description": "Défausse une créature dès le tour 3 pour activer Stitched Drake sur la courbe tout en filtrant votre main."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "moteur",
+            "description": "Met immédiatement une créature au cimetière dès le tour 1 ou 2 pour garantir Stitched Drake au tour 3."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "moteur",
+            "description": "Évoquer Mulldrifter au tour 3 pioche 2 cartes et place immédiatement une créature au cimetière pour Stitched Drake."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 15.5",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Excellent finisseur aérien 3/4 si votre liste joue des looters (Looter il-Kor, Merfolk Looter) ou des échanges précoces."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "C",
+            "winrateOrScore": "Score 15.5",
+            "comment": "Alimenté par Faithless Looting et les créatures sacrifiées, il offre un bloqueur/attaquant 3/4 qui résiste au burn."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "anti-créature",
+            "description": "Détruit ce 3/4 volant pour 0 mana après que vous ayez payé son coût d'exil et {1}{U}{U}."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "tempo",
+            "description": "Renvoyer Stitched Drake en main vous oblige à exiler une deuxième créature de votre cimetière pour le rejouer."
+          },
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "anti-créature",
+            "description": "Exile proprement cette menace à 4 d'endurance pour seulement {1}{W}."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins et Azorius Fliers : ses 4 d'endurance résistent à Lightning Bolt et dominent les volants 2/2 du cube."
+          ],
+          "unfavorable": [
+            "Dimir Evasion (miroir) : vulnérable aux contres (qui font perdre la créature exilée) et aux bounces qui imposent de repayer le coût additionnel.",
+            "Orzhov Extort : les anti-créatures durs (Doom Blade, Cast Down, Unmake) ignorent son endurance de 4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

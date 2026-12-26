@@ -73,20 +73,74 @@
         "color-change-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Wild Mongrel est un classique du Pauper qui combine pression aggro tour 2 et moteur de défausse gratuit à vitesse d'éphémère. Dans ce cube, sa capacité à changer de couleur pour esquiver les anti-créatures noirs conditionnels tout en alimentant le cimetière (Tortured Existence, Deep Analysis, Gurmag Angler) en fait une carte de pont excellente entre Gruul Stompy et Golgari Recursion.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "En réponse à Doom Blade, Snuff Out ou Vendetta, défaussez une carte avec Wild Mongrel et choisissez la couleur NOIRE : le sort adverse devient illégal et échoue ! En milieu de partie, transformez vos terrains excédentaires en dégâts ou en survie face à Lightning Bolt, et défaussez en priorité vos cartes à Flashback ou vos cibles de Tortured Existence pour annuler le coût de défausse.",
+        "keySynergies": [
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "moteur",
+            "description": "Défausse gratuitement vos créatures clés (Gray Merchant, Crypt Rats) au cimetière tout en boostant Wild Mongrel."
+          },
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "combo",
+            "description": "Défausser Deep Analysis donne +1/+1 gratuit et permet de piocher deux cartes pour seulement {1}{U} en Flashback."
+          },
+          {
+            "cardName": "Firebolt",
+            "synergyType": "moteur",
+            "description": "Fournit une carte gratuite à défausser tout en conservant sa valeur de burn depuis le cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C+",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur de défausse gratuit qui remplit le cimetière pour Tortured Existence et Gravedigger tout en menaçant en combat."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Menace tour 2 difficile à bloquer et quasi impossible à tuer au burn grâce au boost à vitesse d'éphémère."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "anti-créature",
+            "description": "Exile Wild Mongrel quelle que soit la couleur choisie et punit durement si vous avez déjà défaussé des cartes."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "anti-créature",
+            "description": "Détruit Wild Mongrel sans se soucier de sa couleur ni de son endurance boostée."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "tempo",
+            "description": "Renvoie Wild Mongrel en main après une phase de défausse, verrouillant un énorme désavantage de cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins et Dimir (basé sur Snuff Out/Doom Blade) : esquive le burn en grossissant et rend les anti-créatures noirs conditionnels caducs.",
+            "Golgari Recursion (miroir) : convertit les terrains en trop en pression létale."
+          ],
+          "unfavorable": [
+            "Azorius Fliers et Orzhov Extort : les removals blancs inconditionnels (Journey to Nowhere, Oblivion Ring, Unmake) ignorent son changement de couleur."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

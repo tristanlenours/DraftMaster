@@ -65,20 +65,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D+ (Score : 18.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Chandra, Acolyte of Flame est un planeswalker polyvalent au tour 3 qui combine pression immédiate et avantage de cartes récursif. Son premier 0 crée deux Élémentaux 1/1 célérité chaque tour (idéaux pour attaquer les planeswalkers adverses, déclencher Morbide ou nourrir le sacrifice), tandis que son -2 rejoue vos meilleurs éphémères et rituels de coût ≤ 3 depuis le cimetière. Son double coût rouge ({1}{R}{R}) et l'absence de capacité de protection défensive la réservent toutefois aux decks rouges capables de tenir la table.",
       "pedagogy": {
-        "howToPlay": "Jouez Chandra, Acolyte of Flame sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Rappelez-vous que le -2 ne rend pas le sort gratuit : prévoyez le mana nécessaire pour payer le sort ciblé dans votre cimetière (par exemple 4 manas au T4 pour lancer Chandra et rejouer Lightning Bolt dans la foulée). Utilisez les deux jetons 1/1 célérité pour mettre la pression ou les sacrifier avant l'étape de fin plutôt que de les laisser disparaître gratuitement.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "graveyard-payoff",
+            "description": "Cible de rêve pour le -2 de Chandra : rejouer un double mode (5 dégâts + 2 cartes) depuis le cimetière génère un avantage écrasant."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice-outlet",
+            "description": "Transforme les deux jetons Élémentaux éphémères de chaque tour en 2 dégâts directs garantis avant leur sacrifice en fin de tour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "graveyard-payoff",
+            "description": "Permet de nettoyer le champ de bataille au tour 1-2 puis de rejouer Bolt dès le tour 4 avec le -2 pour protéger Chandra ou finir l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 18.4",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Excellent moteur de récursion pour rejouer Flame of Anor, Lightning Bolt ou Expressive Iteration depuis le cimetière."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.4",
+            "comment": "Génère deux attaquants gratuits par tour pour les moteurs de sacrifice et rejoue vos sorts de burn."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "removal",
+            "description": "Détruit Chandra proprement pour 2 manas dès le tour suivant sans subir de perte de tempo."
+          },
+          {
+            "cardName": "Vampire Nighthawk",
+            "synergyType": "evasive-pressure",
+            "description": "Passe par-dessus les jetons au sol grâce au vol pour tuer Chandra en deux attaques tout en regagnant des points de vie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "countermagic",
+            "description": "Annule un investissement de 3 manas colorés avant qu'elle ne puisse activer la moindre loyauté."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : très pénible à gérer pour contrôle une fois résolue, elle génère de la pression chaque tour et recycle vos sorts.",
+            "5-Color Chromatic Legends & Domain : met une horloge constante avant que les grosses légendes ne prennent le contrôle de la partie."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : les créatures volantes ignorent les jetons et tuent Chandra très rapidement.",
+            "Rakdos Gobelins Aggro & Burn : les decks plus rapides qu'elle la laissent sans bloqueurs et punissent un tour 3 trop lent."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

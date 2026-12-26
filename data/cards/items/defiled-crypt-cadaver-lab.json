@@ -70,20 +70,75 @@
         "recursion-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Defiled Crypt // Cadaver Lab est une Salle (Room) d'attrition très flexible qui réunit un sort de récupération de créature à un mana (Cadaver Lab, {B}) et un moteur de jetons Horreur 2/2 à quatre mana (Defiled Crypt, {3}{B}). Dans ce cube où les cartes quittent constamment le cimetière (récursion, Forage, Unearth, Sneaky Snacker, Cult Conscript), la Salle génère un flux inépuisable de 2/2 en milieu et fin de partie. Son seul vrai point faible est sa lenteur initiale face aux sorties aggro les plus explosives.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Si vous avez 5 mana ou le temps d'installer le moteur, ouvrez d'abord Defiled Crypt ({3}{B}) puis déverrouillez Cadaver Lab ({B}) : récupérer la créature de votre cimetière déclenchera aussitôt Defiled Crypt pour créer une 2/2 immédiate ! Rappelez-vous que déverrouiller la seconde porte est une action spéciale à vitesse de rituel qui ne peut pas être contrée par Counterspell (seule la capacité déclenchée de Cadaver Lab passe par la pile), et que Defiled Crypt se déclenche aussi pendant le tour adverse via Feed the Cycle ou Sneaky Snacker.",
+        "keySynergies": [
+          {
+            "cardName": "Feed the Cycle",
+            "synergyType": "Combo",
+            "description": "Exiler 3 cartes de votre cimetière via Forage pour lancer Feed the Cycle pendant le tour adverse déclenche Defiled Crypt et crée un bloqueur 2/2 surprise !"
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "Moteur",
+            "description": "Son retour gratuit depuis le cimetière sur votre 3e carte piochée déclenche Defiled Crypt sans dépenser de mana."
+          },
+          {
+            "cardName": "Hero of the Dunes",
+            "synergyType": "Récursion",
+            "description": "Réanimer une créature depuis le cimetière ajoute gratuitement une Horreur 2/2 en prime sur le plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B+",
+            "winrateOrScore": "Score 27.4",
+            "comment": "Moteur parfait avec Forage (Feed the Cycle) et la récursion verte-noire pour inonder la table d'Horreurs 2/2."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B",
             "winrateOrScore": "Score 27.4",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Chaque réanimation Orzhov produit une 2/2 bonus, et Cadaver Lab assure la souplesse dès le début de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit l'enchantement Salle avant que le moteur de jetons 2/2 ne prenne le contrôle de la partie, tout en posant une 2/2."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit directement la Salle à vitesse éphémère (mieux vaut viser l'enchantement qu'exiler le cimetière, ce qui offrirait un jeton 2/2)."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contre le lancement initial de Defiled Crypt à 4 mana pour une lourde perte de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind / Golgari Midrange : submerge la table d'Horreurs 2/2 dans les parties d'attrition qui dépassent le tour 5.",
+            "Dimir Draw-Two & Control : une fois la Salle posée, chaque retour de cimetière menace d'inonder le plateau de menaces gratuites."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : investir 4 mana sans bloquer immédiatement sur Defiled Crypt est très risqué contre aggro.",
+            "Gruul Ramp, Fight & Landfall : les grosses créatures à 4+ mana mettent trop de pression avant que les 2/2 ne s'accumulent."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

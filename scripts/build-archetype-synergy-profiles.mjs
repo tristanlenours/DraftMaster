@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import papayouCuration from "./archetype-curation/papayou-cube.mjs";
 import cedricCuration from "./archetype-curation/cedric-cube.mjs";
 import huguesCuration from "./archetype-curation/hugues-pauper.mjs";
 import nicoCuration from "./archetype-curation/nico-candyshop.mjs";
@@ -435,7 +436,7 @@ const masterData = await readJson("data/cards/master-cards.json");
 const masterCards = masterData.cards || {};
 
 const curatedCubes = await Promise.all(
-  [cedricCuration, huguesCuration, titouPeasantCuration, nicoCuration].map(async (curation) => ({
+  [cedricCuration, huguesCuration, titouPeasantCuration, nicoCuration, papayouCuration].map(async (curation) => ({
     cubeKey: curation.cubeKey,
     ...(await buildCuratedCube(curation, masterCards)),
   })),

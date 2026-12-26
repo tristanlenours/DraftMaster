@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Charming Prince est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,20 +73,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 21.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Couteau suisse Humain à 2 manas, Charming Prince apporte à la fois de la flexibilité et de la consistance avant le tour pivot (T4) dans un cube où les sorties tribales doivent rester fluides. Son corps 2/2 reste modeste en combat pur, mais ses trois modes répondent aux besoins clés du format : lisser ses pioches en début de partie (Regard 2), stabiliser contre Rakdos Gobelins (+3 PV) ou réactiver une créature à effet d'arrivée en jeu au milieu de partie. Sa principale limite est son absence d'impact immédiat sur un board déjà dominé par des bombes de tour 4-5.",
       "pedagogy": {
-        "howToPlay": "Jouez Charming Prince sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Au tour 2, privilégiez presque toujours le Regard 2 pour sécuriser vos terrains jusqu'au T4 ou trouver vos seigneurs Humains ; gardez le gain de 3 PV contre les sorties explosives de Gobelins ou pour activer un seuil de points de vie. En milieu de partie, utilisez le troisième mode pour réactiver un ETB fort (Thalia's Lieutenant, Ranger of Eos, Inspiring Overseer) ou reprendre une créature que vous possédez volée par Hostage Taker ou Dragonlord Silumgar. Piège classique à éviter : ne faites jamais clignoter un Champion of the Parish déjà chargé, car l'exil efface tous ses marqueurs +1/+1, et rappelez-vous que la créature ne revient qu'à l'étape de fin (elle n'attaquera donc pas ce tour-ci).",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Synergie tribale & Blink",
+            "description": "Charming Prince déclenche d'abord le Lieutenant en tant qu'Humain, puis son mode blink permet d'exiler Thalia's Lieutenant pour redistribuer un nouveau marqueur +1/+1 à toute votre équipe d'Humains dès l'étape de fin."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Seuil de points de vie",
+            "description": "Le mode +3 PV aide directement à franchir le seuil des 27 points de vie qui active le bonus +2/+2 de la Valkyrie, tandis que le blink permet de re-déclencher les arrivées en jeu de vos Anges et Clercs."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Boucle de valeur",
+            "description": "Une fois les deux en jeu, Restoration Angel peut faire clignoter Charming Prince, qui renvoie l'Ange en exil jusqu'à l'étape de fin ; à chaque fin de tour, la boucle génère un Regard 2, 3 PV ou un blink gratuit tant que les deux survivent."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Drop 2 Humain très fiable qui lisse la courbe T2 via Regard 2 et démultiplie les marqueurs en faisant clignoter Thalia's Lieutenant en milieu de partie."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "B-",
             "winrateOrScore": "Score 21.9",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "N'est ni Ange ni Clerc, mais son gain de 3 PV aide à franchir les seuils de points de vie et son blink rentabilise les ETB de vos créatures de soutien."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Anti-créature 2-pour-1",
+            "description": "Punition idéale contre un 2/2 blanc : Arc Trail élimine Charming Prince et un autre petit Humain à 1 d'endurance pour seulement 2 manas, créant un 2-pour-1 brutal en début de partie."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Sweeper d'exil",
+            "description": "Balaie Charming Prince et toute la table d'Humains en les exilant ; sans Flash, Charming Prince ne peut pas non plus sauver un allié d'une gestion jouée pendant le tour adverse."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-gain de vie",
+            "description": "Empêche tout gain de points de vie, neutralisant totalement l'un des principaux modes défensifs de Charming Prince dans les matchs de course contre rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : le mode +3 PV combiné à un bloqueur 2/2 casse la course aux dégâts directs et achète le tour nécessaire pour stabiliser.",
+            "Mardu Vampires & decks Midrange interactifs : le Regard 2 évite les sorties inconsistantes et le blink de créatures à ETB (ou la récupération d'une bête volée) génère un précieux avantage de cartes."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons & 5-Color Chromatic Legends : un corps 2/2 sans évasion est rapidement dépassé par les menaces volantes et les bombes multicolores dès le T4-T5.",
+            "Izzet Sorciers Spells & Tempo : ses petits removals rouges et effets de renvoi punissent facilement un 2/2 dont la valeur dépend souvent de la survie d'une autre créature à faire clignoter."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -153,6 +208,24 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "homeward-effect",
+        "hate-theft",
+        "hate"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Blink et Kiki-Jiki. Soutien pour Humains et taxation. Charming Prince · ELD 8 · EN.",
+      "tier": "C",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Prince charmant",

@@ -74,20 +74,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Pith Driller joue un rôle de couteau suisse très malin dans hugues_pauper : grâce au mana phyrexian {B/P}, n'importe quel deck peut le lancer pour 4 mana génériques et 2 points de vie afin de tuer instantanément une X/1 clé (elfes de mana, Faerie Seer, créatures à ombre) ou d'affaiblir durablement un bloqueur. Attention à une règle importante : son coût {B/P} en fait une créature-artefact NOIRE (monocolore), ce qui lui interdit de bloquer ou de cibler Guardian of the Guildpact, mais lui permet d'ajouter 1 de dévotion au noir et d'esquiver Doom Blade et Snuff Out.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez-le idéalement au tour 4 pour réaliser un 2-pour-1 propre sur un elfe de mana, un Dauthi Slayer ou un Faerie Seer, ou pour affaiblir un gros bloqueur avant d'attaquer. Payez les 2 points de vie plutôt que {B} uniquement si cela accélère votre courbe d'un tour décisif (jamais gratuitement contre Red Deck Wins). Dans un deck blanc-bleu ou noir, remontez-le avec Kor Skyfisher ou recyclez-le avec Tortured Existence pour ronger tout le board adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Moteur",
+            "description": "Remonte Pith Driller en main pour poser un nouveau marqueur -1/-1 et grignoter les créatures adverses sans perdre de cartes."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Payoff",
+            "description": "Avec 4 d'endurance, il survit à trois activations de Pestilence pour maintenir l'enchantement en jeu tout en ajoutant {B} de dévotion."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Récursion",
+            "description": "Permet de le réanimer en main contre une créature du cimetière pour multiplier les marqueurs -1/-1 en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C-",
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Son endurance de 4 survit à plusieurs activations de Pestilence tout en supprimant une X/1 à l'arrivée."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Jouable hors noir pour 4 mana + 2 PV, puis rejouable avec Kor Skyfisher pour distribuer des marqueurs -1/-1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "Anti-artefact",
+            "description": "Son type artefact l'expose directement à toute la haine anti-artefacts jouée en maindeck dans ce cube."
+          },
+          {
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "Anti-artefact",
+            "description": "Détruit Pith Driller à l'arrivée tout en laissant un corps 2/3, créant un 2-pour-1 sévère."
+          },
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "Anti-créature",
+            "description": "Gère son endurance de 4 pour un seul mana rouge, contrairement à Lightning Bolt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies et White Weenie & Equipment : tue net un elfe T1 ou une X/1 équipée tout en posant un mur 2/4.",
+            "Dimir Evasion & Ninjutsu Tempo : punit Faerie Seer et les créatures à ombre 2/1 dès son arrivée en jeu."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : payer 2 points de vie est dangereux et 4-5 mana pour un 2/4 est parfois trop lent face au burn.",
+            "Selesnya Auras & Hexproof : ne peut pas cibler Silhana Ledgewalker (Défense talismanique) et un seul marqueur -1/-1 ne freine pas un voltron gonflé."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

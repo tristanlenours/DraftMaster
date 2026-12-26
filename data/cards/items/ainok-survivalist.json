@@ -74,20 +74,69 @@
         "face-up-face-down-effects"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Ainok Survivalist est une réponse principale précieuse dans un Pauper Cube où les enchantements (Pestilence, Tortured Existence, Armadillo Cloak, Journey to Nowhere) décident régulièrement des parties. Sa mécanique de Mégamue lui permet de rester un corps correct (3/2) tout en détruisant un artefact ou enchantement au moment opportun, bien que son coût total de 5 manas soit lent par rapport au Tour Pivot.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le face cachée au tour 3 contre les decks à enchantements ou artefacts (Orzhov, Selesnya, Rakdos) et gardez {1}{G} ouvert pour le retourner au moment clé. Rappel de règles : retourner une créature avec la Mue/Mégamue est une action spéciale qui ne passe PAS par la pile, donc l'adversaire ne peut pas répondre avant qu'elle devienne une 3/2 et que sa capacité de destruction se déclenche ! Face à un deck sans cible, n'hésitez pas à le jouer simplement 2/1 pour {1}{G} au tour 2.",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "moteur",
+            "description": "Permet de remonter Ainok Survivalist en main pour le rejouer face cachée et détruire un second enchantement."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "rampe",
+            "description": "Accélère la pose face cachée au tour 2, permettant de menacer le retournement dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "C",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Anti-enchantement flexible qui profite du surplus de mana pour retourner la mue et punir Pestilence ou Oblivion Ring."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D",
+            "archetype": "Gruul Stompy",
+            "grade": "C-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Corps 2/1 correct en dépannage tour 2, mais surtout une assurance vie contre les enchantements gênants."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disfigure",
+            "synergyType": "anti-créature",
+            "description": "Tue la créature 2/2 face cachée avant que vous n'ayez le mana de Mégamue, ou force un retournement prématuré sans cible."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "anti-créature",
+            "description": "Détruit Ainok Survivalist aussi bien face cachée (2/2) que face visible (3/2)."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper",
+            "description": "Deux activations suffisent à tuer la 2/2 face cachée si vous n'avez pas {1}{G} ouvert pour la retourner immédiatement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Auras, Orzhov Extort et Rakdos Pestilence : casse Armadillo Cloak, Pillory of the Sleepless, Pestilence ou Journey to Nowhere pour un 2-pour-1 net."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : payer 3 manas pour une 2/2 face cachée sans cible prioritaire est bien trop lent contre le burn.",
+            "Dimir Evasion : peu de cibles artefacts/enchantements et la 2/2 au sol n'arrête pas les volants ni les créatures à ombre."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

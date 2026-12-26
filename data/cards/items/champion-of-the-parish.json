@@ -75,24 +75,68 @@
         "counters"
       ],
       "scoreModifier": 8,
-      "analysis": "Moteur de l'archétype Humains, prend rapidement de la valeur avec les synergies tribales.",
+      "analysis": "Pilier historique de Mono-W et Selesnya Humains, Champion of the Parish transforme chaque tour 1 en menace incontournable qui dépasse rapidement la barre des 4 d'endurance avant le tour pivot T4. Dans un cube où les Humains regorgent de créatures bon marché et de générateurs de jetons, il devient un moteur de pression gratuit qui force l'adversaire à gaspiller son meilleur anti-bête sur un drop à 1 mana. Sa limite est son plancher au topdeck tardif, où une 1/1 sans impact immédiat peine à peser sur un board stabilisé.",
       "keyPairs": [
         "Champion of the Parish",
         "Thalia's Lieutenant"
       ],
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Posez-le impérativement au tour 1 avant vos autres Humains pour maximiser chaque déclencheur +1/+1. Gardez une protection comme Mother of Runes ou Dauntless Bodyguard pour absorber le premier anti-bête, et privilégiez les créatures qui produisent des jetons Humains (comme Adeline) pour le faire exploser en plein combat.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Lord tribal",
+            "description": "Déclenche le compteur du Champion à son arrivée et lui ajoute un second compteur +1/+1, le faisant passer instantanément 3/3 dès le tour 2."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Générateur de jetons",
+            "description": "Crée un jeton Humain à chaque attaque, ce qui booste Champion of the Parish gratuitement en plein combat avant les bloqueurs."
+          },
+          {
+            "cardName": "Ranger of Eos",
+            "synergyType": "Tuteur",
+            "description": "Permet de tutoriser Champion of the Parish en duo avec Mother of Runes ou Guide of Souls pour reconstruire la pression."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "HUMANS",
-            "grade": "B",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
             "winrateOrScore": "Score 23.6",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Meilleur tour 1 pur de la tribu Humains ; grossit de façon exponentielle sur une sortie en courbe."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal rapide",
+            "description": "L'élimine proprement au tour 1 ou 2 avant qu'il n'atteigne 4 d'endurance."
+          },
+          {
+            "cardName": "Bloodchief's Thirst",
+            "synergyType": "Removal ciblé",
+            "description": "Détruit une créature à coût 1 pour un seul mana noir, quelle que soit la taille qu'elle a accumulée."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath exilante",
+            "description": "Exile tout le board Humains d'un coup, balayant des tours d'investissement en compteurs +1/+1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : punit sévèrement les débuts lents orientés rampe avant que les Dragons n'arrivent.",
+            "Izzet Sorciers Spells & Tempo : passe vite hors de portée des 2–3 dégâts directs si l'adversaire ne le tue pas immédiatement."
+          ],
+          "unfavorable": [
+            "Mardu Vampires Aristocrates & Drain : dispose d'anti-bêtes noirs bon marché et de bloqueurs à contact mortel qui freinent sa course.",
+            "Contrôle Blanc / Azorius : Sunfall et Swords to Plowshares réinitialisent ou exilent sa croissance pour un coût minimal."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

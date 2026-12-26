@@ -129,6 +129,22 @@ _Avoid_: Re-simulation when referring to recorded choices, session resume
 A new execution using the same functional inputs and versions to check that distribution and participant decisions are reproducible.
 _Avoid_: Relecture de draft when referring to recalculated choices
 
+**Pick du jour**:
+One first pick from a 15-card pack shared by the whole guild for one calendar day in Paris, played without starting a draft. A member's pick is final once recorded.
+_Avoid_: Draft solo, quiz, mini draft
+
+**Take**:
+The short reason a member gives for a pick, in their own words. It is never generated and never attributed to someone who did not write it.
+_Avoid_: Commentaire du Coach, analyse
+
+**Voix**:
+A French summary of what a renowned player publicly said about a card or a drafting principle, tied to that player's own dated video or article. It is never a quote, an imitation or an endorsement.
+_Avoid_: Citation, Take, avis de l'IA
+
+**Quiz**:
+A ten-question round about the cards of one cube: recognise an illustration, find the card behind an effect, give a mana cost, or guess a recorded Voix. Missed questions return in later rounds; progress stays in the browser.
+_Avoid_: Examen, Pick du jour
+
 ## Tournament Management
 
 **Tournoi de cube**:

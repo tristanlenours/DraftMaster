@@ -42,7 +42,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.6).",
@@ -73,23 +74,93 @@
         "intervening-if-clause"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le moteur récursif emblématique de l'archétype Golgari Rock & Survival : une 4/3 célérité qui revient gratuitement du cimetière dès que vous lancez deux sorts de créature dans le même tour. Dans ce cube, sa vraie puissance se révèle avec Survival of the Fittest, Fauna Shaman et les créatures récursives ou à 1 mana, permettant des tours explosifs dès le Tour Pivot T3-T4. Joué « honnêtement » sans moteur de défausse ni courbe très basse en créatures, c'est une carte médiocre qui ne justifie pas son double coût vert.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne jouez pas vos créatures à 1 mana isolément si Vengevine est au cimetière : gardez-en deux en main (ou un Gravecrawler/Bloodsoaked Champion récursif + un dork) pour déclencher son retour au début de la phase principale et attaquer immédiatement pour 4. Avec Survival of the Fittest, défaussez Vengevine pour tutoriser une créature à 1 mana, puis lancez deux créatures bon marché dans le même tour. Attention : le déclencheur vérifie les sorts de créature LANCÉS (cast), pas ceux mis en jeu par réanimation ou token.",
+        "keySynergies": [
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "combo",
+            "description": "Permet de défausser Vengevine tout en tutorisant les créatures à 1 mana nécessaires pour le ramener immédiatement du cimetière."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Met Vengevine au cimetière dès le tour 1-2 tout en filtrant votre main vers des créatures peu coûteuses pour le déclencher."
+          },
+          {
+            "cardName": "Gravecrawler",
+            "synergyType": "engine",
+            "description": "Peut être lancé plusieurs fois depuis le cimetière pour seulement {B}, ce qui déclenche Vengevine avec une facilité déconcertante."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
-            "grade": "D",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cœur de la combo Survival of the Fittest : revient gratuitement en jeu avec la célérité tour après tour."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Jouable si le deck contient beaucoup de créatures à 1-2 manas et Faithless Looting, sinon trop situationnel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Exile définitivement Vengevine lorsqu'il tente de revenir du cimetière sans être lancé."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Exile Vengevine du cimetière en éphémère en réponse au déclencheur du deuxième sort de créature."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Empêche Vengevine d'atteindre le cimetière en l'exilant à la place, coupant net tout le moteur récursif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : revient gratuitement après un sweeper ou un contre-sort grâce à deux petites créatures et punit les planeswalkers avec la célérité.",
+            "Orzhov Midrange & Recursion : le 1-pour-1 (removal, défausse) est inefficace contre une menace qui revient du cimetière."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : Containment Priest et les exils (Swords to Plowshares, Path to Exile, Skyclave Apparition) l'empêchent d'aller au cimetière.",
+            "Dimir Reanimator : trop dépendant de sa mise en place face à un combo T2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "trigger-from-graveyard",
+        "triggered-ability",
+        "intervening-if-clause"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Vengevine · PUMA U20 · EN.",
+      "tier": "D-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

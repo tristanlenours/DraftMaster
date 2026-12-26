@@ -69,20 +69,75 @@
         "recursion-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Death Denied est l'un des meilleurs sorts de recharge tardive du cube : en éphémère, il convertit ton cimetière en une nouvelle main complète dès que la partie dépasse le tour pivot T4-T5. Bien que mort dans les quatre premiers tours, il brise net les matchs d'attrition en remontant simultanément tes meilleures créatures à effet d'arrivée ou de recyclage.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Garde Death Denied pour le milieu ou la fin de partie et lance-le impérativement à la fin du tour adverse afin de pouvoir rejouer tes meilleures créatures aussitôt avec ton mana dégagé. N'attends pas forcément X = 5 : remonter deux ou trois créatures clés comme Mulldrifter, Gray Merchant of Asphodel et Chittering Rats pour 4 à 5 mana suffit souvent à sceller la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "récursion",
+            "description": "Évoquer Mulldrifter tôt remplit le cimetière et prépare un Death Denied massif qui recommence le cycle de pioche."
+          },
+          {
+            "cardName": "Krosan Tusker",
+            "synergyType": "moteur",
+            "description": "Se met lui-même au cimetière via Recyclage tout en assurant les terrains nécessaires pour lancer un gros Death Denied."
+          },
+          {
+            "cardName": "Crypt Rats",
+            "synergyType": "récursion",
+            "description": "Après avoir rasé la table et s'être envoyé au cimetière, Crypt Rats revient immédiatement en main avec tes autres créatures."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "GOLGARI GRAVEYARD",
-            "grade": "D+",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B-",
             "winrateOrScore": "Score 17.4",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Excellente récompense de fin de partie dans les decks riches en recyclage et créatures à valeur."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.4",
+            "comment": "Bon finisseur de card advantage une fois la table stabilisée, à condition de jouer assez de créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Contrer un Death Denied investi à 5 ou 6 mana crée une perte de tempo catastrophique."
+          },
+          {
+            "cardName": "Unmake",
+            "synergyType": "hate",
+            "description": "Exile tes créatures prioritaires au lieu de les envoyer au cimetière, réduisant drastiquement la valeur de Death Denied."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "tempo",
+            "description": "Les decks très rapides peuvent conclure la partie avant que tu n'aies le mana et le cimetière pour rentabiliser Death Denied."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition : annule tous les échanges un-pour-un adverses d'un seul sort en fin de tour.",
+            "Orzhov Extort & Drain : surclasse facilement un plan lent en rechargeant 3 à 4 créatures d'un coup."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : trop lent et souvent carte morte dans une course contre des menaces à un mana.",
+            "Dimir Evasion & Ninjutsu Tempo : les contres comme Mana Leak et Daze punissent lourdement un gros sort X."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

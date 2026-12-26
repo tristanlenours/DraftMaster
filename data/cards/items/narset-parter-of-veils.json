@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Narset, Parter of Veils est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,20 +69,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B- (Score : 22.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Planeswalker hybride mêlant sélection de cartes (deux activations de -2 qui creusent 8 cartes pour trouver removals, contre-sorts, planeswalkers ou artefacts) et pièce de hate dévastatrice contre tous les moteurs de pioche du cube. Dans Titou's Tribal Cube, sa capacité statique étouffe Kindred Discovery, Archmage Emeritus, Windrider Wizard, Expressive Iteration et Library of Alexandria. Elle demande toutefois un deck contenant au moins 12 à 14 cartes non-créatures non-terrains pour ne pas rater son -2.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Activez son -2 dès son arrivée pour rentabiliser immédiatement la carte et trouver un removal ou un contre-sort, puis laissez-la à 1 de loyauté après la deuxième activation pour conserver son effet statique sur la table. Elle est particulièrement forte quand vous jouez une densité élevée d'éphémères, rituels, artefacts et enchantements ; évitez de l'inclure dans un deck tribal à 20+ créatures où son -2 risquerait trop souvent de rater. Protégez-la des petites créatures volantes pour maintenir la pression sur les moteurs de pioche adverses.",
+        "keySynergies": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Contrôle de plateau",
+            "description": "Narset creuse pour trouver Sunfall, et la wrath protège ensuite Narset tout en laissant son effet statique actif."
+          },
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "Moteur de valeur",
+            "description": "Peut renvoyer votre Narset à 1 de loyauté dans votre main pour piocher en fin de tour puis réinitialiser ses 5 points de loyauté."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Sélection de sorts",
+            "description": "Cible de premier choix trouvée par le -2 de Narset pour nettoyer le plateau et protéger la planeswalker."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B",
             "winrateOrScore": "Score 22.0",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Trouve facilement Flame of Anor, removals et contre-sorts tout en verrouillant les miroirs de pioche."
+          },
+          {
+            "colors": [
+              "U",
+              "W"
+            ],
+            "archetype": "Contrôle Bleu / 5-Color Legends",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Tuteur de qualité pour les wraths, artefacts et planeswalkers, et excellente réponse aux moteurs d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-planeswalker",
+            "description": "Après un seul -2 (elle tombe à 3 de loyauté), Lightning Bolt l'élimine proprement pour un seul mana rouge."
+          },
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Anti-planeswalker",
+            "description": "Détruit Narset pour 2 manas même à 5 de loyauté, sans avoir besoin d'attaquer."
+          },
+          {
+            "cardName": "Glorybringer",
+            "synergyType": "Pression rapide",
+            "description": "Arrive avec vol et célérité pour tuer Narset directement au combat tout en mettant la pression sur le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers & Contrôle Bleu : paralyse Archmage Emeritus, Kindred Discovery, Memory Deluge et Library of Alexandria.",
+            "Golgari Elfes avec moteurs de pioche (Leaf-Crowned Visionary, The Great Henge) : bloque leur snowball de pioche."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Mono-W Humains : peu d'impact contre des decks qui ne piochent pas de cartes supplémentaires et attaquent en largeur."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -91,14 +146,15 @@
       "fit": "support",
       "tier": "C-",
       "archetypes": [
-        "nico:vintage_staple"
+        "nico:vintage_staple",
+        "nico:wheels_lock"
       ],
       "synergyTags": [
         "impulse-battle",
         "impulse",
         "card-advantage"
       ],
-      "scoreModifier": 0,
+      "scoreModifier": 8,
       "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
       "pedagogy": {
         "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
@@ -114,22 +170,23 @@
           }
         ]
       },
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     "cedric_cube": {
       "cubeKey": "cedric_cube",
       "fit": "support",
       "tier": "C+",
       "archetypes": [
-        "cedric:high_power_staple"
+        "cedric:high_power_staple",
+        "cedric:azorius_control"
       ],
       "synergyTags": [
         "impulse-battle",
         "impulse",
         "card-advantage"
       ],
-      "scoreModifier": 0,
+      "scoreModifier": 4,
       "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
       "pedagogy": {
         "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
@@ -145,8 +202,25 @@
           }
         ]
       },
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "impulse-battle",
+        "impulse",
+        "card-advantage"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Roues et restriction de pioche. Narset, Parter of Veils · SLD 508 · EN.",
+      "tier": "C",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Narset, déchireuse des voiles",

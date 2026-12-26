@@ -65,20 +65,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tuteur universel à 1 mana (équivalent rituel de Vampiric Tutor) et l'une des cartes les plus puissantes du Cube. Dans un environnement de 720 cartes à tour pivot T3-T4, il offre une régularité exceptionnelle aux decks combos (Reanimator, Sneak/Show, Tinker, Natural Order) et permet aux decks midrange/contrôle de trouver la réponse ou la bombe exacte au tour suivant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne mélangez jamais votre bibliothèque (fetchland) après avoir résolu Imperial Seal avant d'avoir pioché la carte ! Associez-le si possible à un cantrip (Brainstorm, Ponder, Preordain, Sensei's Divining Top) pour accéder à la carte le tour même, et évitez de révéler votre plan trop tôt face à un adversaire capable de meuler ou de vous faire mélanger.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "combo",
+            "description": "Permet de piocher la carte tutorisée le tour même tout en cachant vos cartes faibles sur le dessus."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "enabler",
+            "description": "Va chercher la moitié manquante du combo (moteur ou monstre) dès le tour 1 pour exploser au tour 3."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "engine",
+            "description": "Pioche la carte placée sur le dessus à vitesse d'éphémère au moment exact où vous en avez besoin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
+            "winrateOrScore": "Score 19.7",
+            "comment": "Assemble Entomb, Reanimate ou la cible manquante dès le tour 1 pour verrouiller la partie au tour 2-3."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "D+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A",
             "winrateOrScore": "Score 19.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Trouve au choix un sweeper, un removal d'exil, une pièce de hate ou votre meilleur planeswalker."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "counter",
+            "description": "Lancé en Flash en réponse, il prend le contrôle de votre recherche et exile la carte choisie pour la jouer contre vous."
+          },
+          {
+            "cardName": "Ashiok, Nightmare Weaver",
+            "synergyType": "counter",
+            "description": "Son +2 exile immédiatement la carte que vous venez de poser sur le dessus de votre bibliothèque."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Contre facilement ce rituel à 1 mana si vous le lancez tôt sur courbe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Golgari Rock : trouve la menace imbattable ou la pièce de combo qui brise la guerre d'usure.",
+            "Matchups nécessitant une réponse précise (hate cimetière, artefact ou planeswalker) : transforme Imperial Seal en copie supplémentaire de votre meilleure réponse."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : la perte de 2 points de vie et le désavantage de cartes temporaire se paient cher si la carte tutorisée ne stabilise pas immédiatement.",
+            "Dimir Tempo : vulnérable aux contres légers et à Opposition Agent."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

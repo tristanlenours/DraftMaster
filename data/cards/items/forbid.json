@@ -65,20 +65,63 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Contre-sort inconditionnel à {1}{U}{U} doté d'un potentiel de verrouillage total en fin de partie grâce au Rappel (défausser deux cartes). Dans un cube tribal de rythme midrange_attrition, Forbid est d'abord un simple Cancel, mais il devient une condition de victoire à lui seul dès qu'un moteur de pioche (Archmage Emeritus, Kindred Discovery, Library of Alexandria) alimente votre main. Sa limite est claire : sans surplus de cartes en main, son Rappel est trop coûteux et son double bleu reste exigeant.",
       "pedagogy": {
-        "howToPlay": "Jouez Forbid sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez-le comme un contre-sort normal sans Rappel tant que la partie n'est pas stabilisée : ne sacrifiez pas votre avantage de cartes trop tôt. Dès que vous contrôlez un moteur de pioche ou que vous avez des terrains morts en main en fin de partie, payez le Rappel pour verrouiller chaque menace adverse jusqu'à la victoire. Les cartes défaussées alimentent aussi votre cimetière pour Snapcaster Mage, Lier ou Reanimate.",
+        "keySynergies": [
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche",
+            "description": "Pioche une carte à chaque lancer de Forbid, réduisant de moitié le coût en cartes de son Rappel."
+          },
+          {
+            "cardName": "Library of Alexandria",
+            "synergyType": "Lock / Contrôle",
+            "description": "Fournit le flux continu de cartes excédentaires nécessaire pour payer le Rappel tour après tour."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Synergie cimetière",
+            "description": "Profite des éphémères et rituels défaussés au coût du Rappel pour les rejouer ensuite depuis le cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Contrôle Bleu / Izzet Sorciers",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Contre-sort honnête qui devient un soft-lock redoutable une fois Archmage Emeritus ou Jace installé."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-contrôle",
+            "description": "Brise complètement le verrouillage de Forbid en rendant les menaces tribales impossibles à contrer."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe",
+            "description": "Alourdit Forbid à 4 manas, le rendant bien trop lent pour suivre le rythme des decks créatures."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Attaque directement la main de contrôle et réduit les ressources disponibles pour payer le Rappel."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Legends & Temur Dragons : dans les parties longues contre des menaces chères, le verrouillage par Rappel est quasi insurmontable."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Mono-W Humains : trop lent à 3 manas et impossible de défausser deux cartes quand on est sous pression."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

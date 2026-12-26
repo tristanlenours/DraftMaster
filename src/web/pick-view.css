@@ -1,0 +1,462 @@
+/* Pick du jour */
+.pick-page {
+  width: min(100% - 40px, 1360px);
+  margin: 0 auto;
+  padding: 28px 0 72px;
+}
+
+.pick-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 24px;
+}
+
+.pack-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 18px;
+}
+
+.pack-modes {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+}
+
+.pack-modes button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-secondary);
+  font: 600 0.92rem var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pack-modes button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pack-days {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pack-days[hidden] {
+  display: none;
+}
+
+.pack-days .btn-quiet {
+  white-space: nowrap;
+}
+
+.pack-days .btn-quiet:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#pack-day {
+  min-width: 11.5em;
+  text-align: center;
+  font-weight: 600;
+}
+
+#pack-cube {
+  min-width: 0;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font: 500 0.92rem var(--font-sans);
+}
+
+.pack-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 32px;
+}
+
+/* Fifteen cards, three rows: sized so the whole pack fits the screen */
+.pack-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 14px;
+  width: min(100%, max(620px, calc((100vh - 270px) * 1.2)));
+  margin: 0 auto;
+}
+
+.pack-cards li {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  animation: dealToTable 0.45s cubic-bezier(0.16, 0.9, 0.3, 1) backwards;
+  animation-delay: calc(var(--order, 0) * 28ms);
+}
+
+.pack-cards.is-revealed li {
+  animation: none;
+}
+
+@keyframes dealToTable {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(3deg);
+  }
+}
+
+.pack-slot::before,
+.pack-card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 488 / 680;
+  border-radius: 4.75% / 3.4%;
+  background: var(--bg-surface);
+}
+
+.pack-slot::before {
+  content: "";
+}
+
+.pack-slot::after,
+.pack-cards:not(.is-revealed) .pack-card::after {
+  content: "";
+  display: block;
+}
+
+.pack-card {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s ease;
+}
+
+.pack-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+@media (hover: hover) {
+  .pack-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .pack-cards.is-revealed .pack-card:hover img {
+    opacity: 1;
+  }
+}
+
+.pack-card[aria-pressed="true"],
+.is-mine .pack-card {
+  box-shadow:
+    0 0 0 4px var(--accent),
+    0 18px 30px -12px rgba(0, 0, 0, 0.85);
+}
+
+.pack-card[aria-pressed="true"] {
+  transform: translateY(-5px);
+}
+
+.pack-cards.is-revealed li:is([data-level="bet"], [data-level="unknown"]):not(.is-mine) img {
+  opacity: 0.45;
+}
+
+/* Verdict colours come from the grade scale */
+[data-level="strong"] {
+  --level: var(--grade-a-plus);
+  --level-ink: #1d1507;
+}
+
+[data-level="debatable"] {
+  --level: var(--grade-a-plus);
+  --level-ink: var(--grade-a-plus);
+}
+
+[data-level="debatable"] .pack-level {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--level);
+}
+
+[data-level="bet"],
+[data-level="unknown"] {
+  --level: var(--bg-card);
+  --level-ink: var(--text-primary);
+}
+
+.pack-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--level);
+  color: var(--level-ink);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.pack-level b {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent-ink);
+  color: var(--accent);
+  font-size: 0.76rem;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Panel: the card in hand, then the verdict */
+.pack-panel {
+  position: sticky;
+  top: 80px;
+  display: grid;
+  gap: 16px;
+  max-height: calc(100vh - 100px);
+  padding: 20px;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.pack-choice,
+.pack-fields,
+.pack-edit {
+  display: grid;
+  gap: 12px;
+}
+
+.pack-large {
+  display: block;
+  width: min(100%, 250px, 25vh);
+  aspect-ratio: 488 / 680;
+  margin: 0 auto;
+  border-radius: 4.75% / 3.4%;
+  background: var(--bg-card);
+}
+
+.pack-fields h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pack-field {
+  display: grid;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.pack-field :is(input, textarea) {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font: 1rem/1.4 var(--font-sans);
+  resize: vertical;
+}
+
+.pack-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pack-buttons .btn-primary-action {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.pack-dismiss {
+  display: none;
+}
+
+.pack-error {
+  color: #ee9a9a;
+}
+
+.pack-error:empty {
+  display: none;
+}
+
+.pack-verdict {
+  color: var(--level);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pack-verdict:focus {
+  outline: none;
+}
+
+.pack-panel:is([data-level="bet"], [data-level="unknown"]) .pack-verdict {
+  color: var(--text-primary);
+}
+
+.pack-why {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.pack-note {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.pack-takes h3 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.pack-takes ul {
+  list-style: none;
+}
+
+.pack-takes li {
+  padding: 11px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pack-take-by {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.pack-take-by b {
+  color: var(--text-primary);
+}
+
+.pack-takes blockquote {
+  margin-top: 4px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .pack-table {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+  }
+
+  .pack-level {
+    font-size: 0.72rem;
+  }
+
+  .pick-page-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pack-tools {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .pick-page {
+    width: calc(100% - 28px);
+    padding-top: 18px;
+  }
+
+  .pack-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pack-cards {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .pack-panel {
+    position: static;
+    max-height: none;
+    scroll-margin-top: 76px;
+  }
+
+  .pack-panel.is-revealed {
+    order: -1;
+  }
+
+  /* The card in hand rises from the bottom, within thumb reach */
+  .pack-panel.is-choosing {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    max-height: 88vh;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--bg-surface-elevated);
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
+  }
+
+  .pack-dismiss {
+    display: block;
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  .pack-large {
+    width: min(58vw, 32vh, 260px);
+  }
+}
+
+@media (max-width: 620px) {
+  .pack-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .pack-tools,
+  .pack-modes,
+  .pack-days {
+    width: 100%;
+  }
+
+  .pack-modes button,
+  #pack-day,
+  #pack-cube {
+    flex: 1;
+  }
+
+  #pack-day {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack-cards li {
+    animation: none;
+  }
+}

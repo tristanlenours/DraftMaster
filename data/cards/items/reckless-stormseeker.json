@@ -47,7 +47,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Reckless Stormseeker est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,20 +75,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 18.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'un des meilleurs tours 3 agressifs de Gruul Loups & Garous : elle frappe immédiatement à 3/3 célérité dès son arrivée (en se ciblant elle-même), puis donne célérité et +1/+0 à chaque menace T4-T5 (Arlinn, Huntmaster, Dragons). Une fois passée en Nuit, son corps 3/4 distribuant +2/+0, piétinement et célérité met une pression létale sur tous les plans lents du cube.",
       "pedagogy": {
-        "howToPlay": "Jouez Reckless Stormseeker sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la au T3 en phase principale 1 afin que son déclencheur de début de combat la cible elle-même pour attaquer immédiatement à 3/3. Si vous contrôlez un sort en éphémère (ou The Celestus), envisagez de passer votre tour 4 sans lancer de sort pour basculer en Nuit et transformer vos créatures suivantes en missiles à piétinement ; attention à sa face Jour 2/3, vulnérable aux sorts à 3 dégâts.",
+        "keySynergies": [
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "engine",
+            "description": "Bascule automatiquement la partie en Nuit à l'entretien et vous fait piocher dès que la Stormseeker connecte avec la célérité."
+          },
+          {
+            "cardName": "Immerwolf",
+            "synergyType": "payoff",
+            "description": "Donne +1/+1 et Intimidation et verrouille la Stormseeker sur sa face Nuit 3/4."
+          },
+          {
+            "cardName": "The Celestus",
+            "synergyType": "enabler",
+            "description": "Permet de forcer le passage à la Nuit en payant {3} sans avoir à sacrifier votre développement de tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Pilier agressif T3 qui lance le cycle Jour/Nuit et accélère toutes vos menaces du Tour Pivot T4."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Donne célérité à vos Dragons dès leur arrivée au T4-T5 pour surprendre l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue sa face Jour (2/3) pour 1 mana en phase principale avant même le déclencheur de début de combat."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "removal",
+            "description": "Réponse propre à 2 manas qui gère la Stormseeker aussi bien face Jour que face Nuit."
+          },
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "counter",
+            "description": "Fait arriver toutes vos créatures engagées, neutralisant l'avantage de la célérité distribuée par la Stormseeker."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Legends & Temur Dragons : punit sévèrement les débuts de partie lents et les arpenteurs adverses grâce à la célérité.",
+            "Izzet Sorciers / Contrôle : force l'adversaire à lancer deux sorts par tour pour empêcher la face Nuit de prendre le contrôle."
+          ],
+          "unfavorable": [
+            "Mardu Vampires (contact mortel, lien de vie, anti-créatures à 1-2 manas) : bloque efficacement la pression au sol.",
+            "Orzhov Anges : les bloqueurs volants à lien de vie et les exils à 1 mana freinent sa course."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -151,6 +208,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "gives-trample",
+        "cycle-mid-r-mono-werewolf",
+        "cycle"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Reckless Stormseeker · MID 294 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

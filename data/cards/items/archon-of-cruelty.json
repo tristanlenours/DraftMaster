@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 43.0).",
@@ -108,21 +109,94 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Archon of Cruelty est la reine incontestée des cibles de triche du cube (Reanimator et Sneak/Show) : même s'il est géré immédiatement, son arrivée en jeu crée un différentiel colossal (sacrifice de créature ou planeswalker, défausse, drain de 3 PV et pioche). Contrairement aux monstres qui demandent un tour de survie, il stabilise instantanément contre Aggro tout en démolissant Contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Tentez de le mettre en jeu dès le T2-T3 via Entomb + Reanimate ou Show and Tell : le gain de 3 points de vie compense même une partie du coût de Reanimate. Avec Sneak Attack, activez-le pendant votre phase principale 1 pour obtenir le déclencheur d'arrivée puis celui d'attaque (2 sacrifices, 2 défausses, 2 cartes piochées et 6 de drain !).",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Combo",
+            "description": "Le ramène au T1-T2 pour un seul mana noir ; le gain de 3 PV amortit la perte de 8 PV de Reanimate."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Combo",
+            "description": "Pour {R}, Archon déclenche son effet à l'arrivée ET à l'attaque, créant un avantage insurmontable en un seul tour."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "Tuteur",
+            "description": "Place Archon directement au cimetière en fin de tour adverse pour une réanimation immédiate au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "U"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Dimir Reanimator",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "La cible numéro un du cube : impact immédiat garanti et impossible à rattraper s'il attaque."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Avec Sneak Attack, il déclenche deux fois sa capacité dans le même tour pour un renversement total."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Lancée en Flash en réponse à Reanimate, Sneak Attack ou Show and Tell, elle exile Archon avant même son déclencheur d'arrivée."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Bloque tout le plan Réanimator en exilant Archon dès qu'il devrait toucher le cimetière."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Si Archon entre en jeu, l'exiler en réponse ou avant l'attaque reste le seul moyen économique d'éviter un deuxième déclencheur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (détruit un planeswalker, fait défausser un contre-sort et pioche une carte dès son arrivée)",
+            "Gruul Haste & Stompy (élimine la meilleure créature, stabilise les PV et bloque facilement au sol ou en vol)"
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value (Containment Priest en Flash et les créatures jetables comme Thraben Inspector réduisent l'impact du sacrifice)",
+            "Selesnya Tokens & Anthems (un simple jeton 1/1 permet d'absorber la partie sacrifice de la capacité)"
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:sneak_show"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation. Soutien pour Sneak and Show. Archon of Cruelty · DSC 371 · EN.",
+      "tier": "A",
       "metaBonus": 8,
       "metaRole": "key"
     }

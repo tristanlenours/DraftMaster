@@ -68,20 +68,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Carte de niche très fragile (2/1 pour 3 manas) qui tente de lier les Gobelins à la défausse dans un deck Rakdos. Malheureusement, elle n'est même pas un Gobelin elle-même (c'est un Humain Clerc), n'a aucun impact immédiat au tour 3 et demande déjà un board de Gobelins capables de passer en combat pour fonctionner. Dans un cube au rythme midrange_attrition avec un tour pivot T4, elle est généralement trop lente et trop facilement punie pour mériter une place de titulaire hors synergie jetons très poussée.",
       "pedagogy": {
-        "howToPlay": "Jouez Callous Bloodmage sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne la posez jamais sur un board vide au tour 3 si vous avez un vrai Gobelin agressif à jouer : attendez idéalement d'avoir déjà un générateur de jetons (Goblin Rabblemaster, Krenko) ou un attaquant imblocable (Changeling Outcast) prêt à connecter ce tour-là. Chaque Gobelin qui inflige des dégâts de combat déclenche une défausse distincte, ce qui peut vider la main d'un adversaire lent en une seule phase d'attaque. Contre un deck avec des bloqueurs solides ou des removals rapides, sortez-la au profit d'une menace plus autonome.",
+        "keySynergies": [
+          {
+            "cardName": "Changeling Outcast",
+            "synergyType": "Synergie tribale",
+            "description": "En tant que Changelin imblocable, il compte comme un Gobelin et garantit une défausse adverse chaque tour."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "Essaim de jetons",
+            "description": "Génère des jetons Gobelins qui forcent les blocages ou déclenchent de multiples défausses sur Cabal Slaver."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "Essaim de jetons",
+            "description": "Déborde les bloqueurs adverses par le nombre afin que plusieurs Gobelins passent et vident la main adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "D-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Trop fragile et hors tribu Gobelin ; ne brille que si vous connectez déjà avec plusieurs jetons."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "F",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Bien que Clerc, sa capacité ne fonctionne qu'avec des Gobelins (ou Changelins) : quasi injouable ici."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal efficace",
+            "description": "Élimine Cabal Slaver (2/1) et un jeton Gobelin en même temps pour un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "Removal efficace",
+            "description": "La tue pour 1 mana rouge en réponse à la déclaration des attaquants avant les dégâts de combat."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Ping répétable",
+            "description": "Un simple ping suffit à la détruire avant qu'un seul Gobelin ne touche l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : les decks lents sans bloqueurs T1-T3 peuvent perdre toute leur main sur une attaque groupée.",
+            "Izzet Sorciers Spells & Tempo : si elle survit et que deux Gobelins connectent, elle brise les mains réactives."
+          ],
+          "unfavorable": [
+            "Gruul Loups & Garous Midrange et Golgari Elfes : leurs créatures bloquent facilement les petits Gobelins au sol.",
+            "Rakdos Gobelins en miroir : trop lente et vulnérable aux sorts de brûlure à 1 mana."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -73,20 +73,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "L'un des meilleurs moteurs de card advantage du cube : dans un environnement d'attrition où le tour pivot se situe au T3-T4 et où les créatures s'échangent constamment, Morbid Opportunist transforme chaque mort (alliée comme adverse) en pioche gratuite. Son endurance de 3 lui permet de bloquer les petits attaquants Boros tout en restant hors de portée des pings à 1 ou 2 dégâts, et sa limite « une fois par tour » s'exploite aussi bien pendant le tour adverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le idéalement au tour 3 quand vous avez déjà un moteur de sacrifice ou un removal prêt pour piocher immédiatement avant qu'il ne meure. Pensez à déclencher sa capacité pendant le tour adverse (via un blocage, un removal éphémère ou Deadly Dispute) pour piocher deux cartes par cycle complet. Ne bloquez jamais de manière imprudente avec lui : sa valeur réside dans sa survie prolongée.",
+        "keySynergies": [
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "Moteur de pioche",
+            "description": "Sacrifie une créature pendant le tour adverse pour piocher trois cartes au total (deux sur Dispute + une sur Opportunist) tout en générant un Trésor."
+          },
+          {
+            "cardName": "Accursed Marauder",
+            "synergyType": "Synergie sacrifice",
+            "description": "Force chaque joueur à sacrifier une créature dès le tour 3 ou 4, déclenchant immédiatement la pioche d'Opportunist."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Moteur récurrent",
+            "description": "Permet de sacrifier un jeton Construct pendant le tour adverse pour déclencher Morbid Opportunist sans dépenser de carte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "A+",
+            "winrateOrScore": "Score 33.5",
+            "comment": "Moteur de pioche idéal avec les sacrifices répétés et les échanges au sol."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Orzhov Recursion & ETB Grind",
             "grade": "A",
             "winrateOrScore": "Score 33.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Rentabilise chaque échange de créatures à ETB avant de les réanimer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal efficace",
+            "description": "Sa somme force + endurance vaut 4 : il se fait éliminer instantanément pour un seul mana noir avant de générer de la valeur."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "Removal efficace",
+            "description": "Le -3/-3 en flash tue Morbid Opportunist net et coupe court à son moteur de pioche dès son arrivée."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "Removal rouge",
+            "description": "Le mode à 4 dégâts élimine proprement son endurance de 3 même si vous gardez du mana pour protéger votre board."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant : chaque blocage ou removal sur ses petites créatures recharge votre main tout en stabilisant vos PV.",
+            "Orzhov Recursion & ETB Grind : dans les parties longues d'attrition, il fait pencher la balance de ressources à votre avantage chaque tour."
+          ],
+          "unfavorable": [
+            "Dimir Draw-Two & Control : peu de créatures à tuer en face et des contre-sorts/removals propres pour le neutraliser avant qu'il ne pioche.",
+            "Azorius Fliers & Bounce Value : les volants évitent le combat au sol et Floodpits Drowner ou Sunpearl Kirin contournent la mort des créatures."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -48,7 +48,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 42.0).",
@@ -111,21 +112,94 @@
         "activated-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Delighted Halfling est l'un des meilleurs accélérateurs à 1 mana jamais imprimés pour ce cube : son corps 1/2 survit aux pings à 1 dégât (Orcish Bowmasters, Wrenn and Six) et son mana coloré rend vos sorts légendaires impossibles à contrer. Dans un environnement comptant 46 planeswalkers et de nombreuses créatures légendaires (Oko, Minsc & Boo, Uro, Questing Beast), c'est un cauchemar absolu pour les decks Bleus.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Engagez toujours Delighted Halfling pour payer au moins un mana coloré de vos planeswalkers ou créatures légendaires contre les decks Bleus afin de verrouiller l'impossibilité de les contrer (attention : cela ne protège pas contre Reprieve ni Subtlety qui renvoient le sort sans le contrer !). Contre Aggro, sa 1/2 bloque aussi très bien les jetons 1/1 et Ragavan.",
+        "keySynergies": [
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Protection",
+            "description": "Pose un Oko incontrable dès le tour 2, contournant totalement Force of Will, Daze et Mana Leak."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Protection",
+            "description": "Garantit la résolution de l'une des menaces les plus explosives du cube dès le tour 3 face à Contrôle."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Accélération",
+            "description": "Fixe le bleu/vert pour lancer Uro de manière incontrable au tour 2 et accélérer encore la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A+",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Rend Oko, Uro et vos planeswalkers incontrables dès le tour 2 tout en résistant aux pings."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
-            "grade": "A",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Propulse Minsc & Boo, Questing Beast ou Ragavan sans craindre les contre-sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Contrairement aux pings à 1 dégât, Lightning Bolt tue proprement la 1/2 dès le tour 1."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Élimine le Halfling pour un mana blanc avant qu'il ne rende un planeswalker incontrable."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Removal",
+            "description": "Peut facilement répartir 2 dégâts pour détruire le Halfling et une autre menace pour 0 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (neutralise les contre-sorts sur vos 46 planeswalkers et menaces légendaires)",
+            "Dimir Tempo & Disruption (survit à Orcish Bowmasters et rend vos menaces clés impossibles à contrer)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (le burn à 1 mana comme Lightning Bolt le gère facilement)",
+            "Sneak Attack / Show and Tell (la protection contre les contres n'empêche pas la combo adverse de gagner au T3)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "restricted-mana",
+        "synergy-legendary",
+        "activated-ability"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order, Cinq couleurs et légendes. Delighted Halfling · LTR 402 · EN.",
+      "tier": "A",
       "metaBonus": 4,
       "metaRole": "support"
     }

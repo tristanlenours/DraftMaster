@@ -69,21 +69,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C+ (Score : 21.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ajani, Sleeper Agent est un planeswalker midrange taillé pour les decks denses en créatures (Humains, Elfes, Loups, Anges) qui veulent maintenir la pression autour du tour pivot T4 sans jamais s'essouffler. Sa capacité Complété offre le choix entre le lancer tôt à 3 manas pour démarrer la pioche du +1 ou payer 4 manas complets pour distribuer immédiatement trois marqueurs +1/+1 avec vigilance via le -3. Son emblème au poison est aussi une arme secrète redoutable pour contourner les gains de points de vie massifs d'Orzhov Anges & Clercs.",
       "pedagogy": {
-        "howToPlay": "Jouez Ajani, Sleeper Agent sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Payez les 4 manas complets dès que vous avez déjà des créatures sur table : vous pourrez soit activer -3 (trois marqueurs +1/+1 + vigilance) tout en gardant Ajani à 1 de loyauté, soit faire +1 pour monter à 5 de loyauté hors de portée du burn. N'utilisez le mode Complété (2 PV) que si le board adverse est calme, car entrer à 2 de loyauté l'expose aussitôt à Lightning Bolt ou à un volant. Contre Anges & Clercs à 40+ PV, protégez-le jusqu'à -6 : lancer 5 créatures tue au poison indépendamment des PV adverses.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "Ramp",
+            "description": "Permet de poser Ajani dès le tour 3 à pleine loyauté (4) pour dominer le milieu de partie."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Synergie Humains & marqueurs",
+            "description": "Ajani alimente la main en Humains via son +1 et renforce le plan marqueurs +1/+1 au -3."
+          },
+          {
+            "cardName": "Zimone, Paradox Sculptor",
+            "synergyType": "Multiplication de marqueurs",
+            "description": "Double les trois marqueurs +1/+1 distribués par le -3 d'Ajani pour clore rapidement la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Moteur de pioche en créatures et amplificateur de marqueurs +1/+1 parfait au sommet de la courbe."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "C+",
             "winrateOrScore": "Score 21.0",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Recharge la main en Elfes au +1 et offre un plan de victoire alternatif dans les parties bloquées."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn direct",
+            "description": "Élimine immédiatement Ajani s'il est joué Complété à 2 de loyauté ou s'il descend à 1 après son -3."
+          },
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Gestion de planeswalker",
+            "description": "Détruit Ajani pour 2 manas même lorsqu'il monte rapidement à 5 de loyauté."
+          },
+          {
+            "cardName": "Vampire Hexmage",
+            "synergyType": "Anti-planeswalker",
+            "description": "Retire tous les marqueurs loyauté d'Ajani en éphémère avant qu'il ne puisse menacer son ultime."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs (le +1 tient l'attrition et l'emblème poison contourne totalement leurs gains de PV)",
+            "Mardu Vampires Aristocrates & Drain (recharge continuellement la main en créatures face aux removals)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (met trop de pression rapide sur sa loyauté dès les tours 3-4)",
+            "Temur/5-Color Dragons Ramp & Bombes (les gros volants tuent facilement Ajani en une seule attaque)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

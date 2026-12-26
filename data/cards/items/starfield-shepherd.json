@@ -75,20 +75,75 @@
         "castable-from-exile"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Starfield Shepherd est une carte de colle remarquable grâce à sa mécanique de Warp à {1}{W} : dès le tour 2, elle va chercher une Plaine de base ou une créature de coût ≤ 1 (Thraben Inspector, Novice Inspector, Ruin-Lurker Bat) pour lisser votre courbe avant de s'exiler à l'étape de fin, prête à être rejouée depuis l'exil au tour 5 en Ange 3/2 Vol qui tutorise une seconde fois. Elle s'intègre idéalement dans le rythme midrange_attrition du cube, et devient carrément injuste en Azorius Bounce où remonter la créature Warped avant l'étape de fin permet de relancer son Warp en boucle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "En début de partie, privilégiez presque toujours le Warp à {1}{W} au tour 2 pour assurer votre troisième terrain (Plaine de base) ou aller chercher un Thraben Inspector / Novice Inspector qui alimentera vos tours 3-4. Si vous avez Sunpearl Kirin (en Flash avant votre étape de fin) ou Nurturing Pixie en main, remontez Starfield Shepherd le tour où vous l'avez Warped : elle retourne en main au lieu d'aller en exil, vous permettant de recommencer le Warp au tour suivant ! Sans bounce, attendez le tour 5 pour la lancer depuis l'exil en volant 3/2 et générer un troisième morceau de valeur.",
+        "keySynergies": [
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "tutor",
+            "description": "Meilleure cible à valeur de mana 1 du cube à tutoriser au tour 2 pour enchaîner les Indices et la présence au sol."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "combo",
+            "description": "Remonte Starfield Shepherd en Flash avant le déclencheur d'exil du Warp, permettant de réutiliser le tuteur à {1}{W} plusieurs tours de suite."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "combo",
+            "description": "Remonte Starfield Shepherd le tour du Warp pour un seul mana blanc afin de multiplier les tuteurs tout en posant une 2/2 vol."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
             "winrateOrScore": "Score 26.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Synergie exceptionnelle avec Sunpearl Kirin et Nurturing Pixie pour réutiliser le Warp à {1}{W} sans jamais l'exiler."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B",
+            "winrateOrScore": "Score 26.2",
+            "comment": "Sécurise les terrains ou va chercher vos meilleurs tours 1 avant de revenir comme volant 2-pour-1 au tour 5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Tue facilement son corps 3/2 (total 5) pour 1 mana lorsqu'elle est lancée pour son coût complet de 5 manas."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "counter",
+            "description": "Punit aussi bien le Warp précoce au tour 2 que le lancement à 5 manas depuis l'exil."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "discard",
+            "description": "Peut exiler soit Starfield Shepherd avant son Warp, soit la créature clé que vous venez de révéler et mettre en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov et Golgari Midrange, où un 3-pour-1 étalé sur la partie (deux tuteurs + un volant 3/2) fait la différence en attrition.",
+            "Azorius Fliers, où la capacité à tutoriser vos tours 1 clés tout en offrant un bloqueur volant est précieuse."
+          ],
+          "unfavorable": [
+            "Boros Aggro très rapide, où payer {1}{W} au tour 2 sans laisser de bloqueur permanent peut vous coûter cher en points de vie.",
+            "Dimir Control, qui neutralise le tour 5 par contre-sort et garde la pression sur votre mana."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.0).",
@@ -105,23 +106,93 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cauchemar des decks à petites créatures : son +1 élimine immédiatement les mana dorks, jetons et attaquants à 1 d'endurance tout en montant à 4 de loyauté, puis neutralise un attaquant chaque tour. Son -2 alimente le cimetière et recycle vos meilleures créatures en guerre d'usure, tandis que son ultime à -7 ferme la partie en deux tours.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Détruisez un mana dork ou un attaquant X/1 dès le tour 3 avec le +1 pour installer Liliana à 4 de loyauté. Contre contrôle sur plateau vide, rappelez-vous que le +1 cible « jusqu'à une » créature : activez-le sans cible pour foncer vers l'ultime à -7, ou utilisez le -2 pour récupérer vos menaces détruites.",
+        "keySynergies": [
+          {
+            "cardName": "Shriekmaw",
+            "synergyType": "Récursion",
+            "description": "Évoquez Shriekmaw pour détruire une grosse créature, puis récupérez-le en main avec le -2 de Liliana pour répéter le removal."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "Boucle de valeur",
+            "description": "Le -2 ramène Eternal Witness du cimetière pour récupérer n'importe quelle carte clé (sort, planeswalker ou terrain) en Golgari Rock."
+          },
+          {
+            "cardName": "Gravecrawler",
+            "synergyType": "Cimetière / Tribal",
+            "description": "La meule du -2 place Gravecrawler au cimetière, et l'ultime génère une armée exponentielle de Zombies."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pièce maîtresse anti-aggro et moteur de récursion fiable dans les guerres d'attrition."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Détruit les accélérateurs adverses au T3 et recycle les créatures utilitaires via son -2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Célérité / Anti-Planeswalker",
+            "description": "Ignore le -2/-1 grâce à ses 4 d'endurance et attaque immédiatement Liliana avec la célérité."
+          },
+          {
+            "cardName": "Hero of Bladehold",
+            "synergyType": "Débordement",
+            "description": "Résiste au +1 et génère des jetons attaquants qui submergent Liliana dès l'attaque suivante."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Removal polyvalent",
+            "description": "Élimine proprement un planeswalker qui monte très vite en loyauté."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp / Gruul (détruit gratuitement Llanowar Elves, Birds of Paradise, Arbor Elf et Noble Hierarch dès le T3)",
+            "Boros Aggro / Rakdos Sacrifice / Selesnya Tokens (nettoie les créatures X/1 et jetons 1/1 tout en gagnant de la loyauté)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator / Sneak Attack (un -2/-1 n'a aucun impact face à Griselbrand ou Archon of Cruelty)",
+            "Decks à grosses menaces à célérité (Questing Beast, Minsc & Boo et Glorybringer la traversent facilement)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "removal-toughness",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Liliana, the Last Hope · MED GR2 · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

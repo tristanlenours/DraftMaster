@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Duskwatch Recruiter est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,20 +73,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Coldsteel Heart est un caillou de mana fiable à 2 manas qui répond parfaitement au besoin d'accélération et de fixation du cube. En vous faisant passer directement à 4 manas au tour 3, il vous permet de devancer le tour pivot T4 dans 5-Color Legends, Temur Dragons ou tout deck tribal à trois couleurs. Son arrivée engagée est un léger coût de tempo, mais sa couleur au choix permanente et son type Neige (qui active Faceless Haven) en font un pilier très propre.",
       "pedagogy": {
-        "howToPlay": "Jouez Duskwatch Recruiter sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Choisissez la couleur la plus exigeante de votre main (souvent celle qui demande un double symbole ou qui vous manque pour lancer votre bombe T4) en anticipant vos prochains tours. Comme il arrive engagé, privilégiez-le au tour 2 lorsque vous n'avez pas besoin d'interagir immédiatement.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "synergy",
+            "description": "Fixe une des cinq couleurs de Jodah et permet de le lancer dès le tour 4 sans dépendre uniquement de vos terrains."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "synergy",
+            "description": "Accélère et fixe le mana Temur pour déployer Miirym un tour plus tôt et verrouiller la partie."
+          },
+          {
+            "cardName": "Faceless Haven",
+            "synergyType": "synergy",
+            "description": "Coldsteel Heart étant un permanent neigeux, le mana qu'il produit compte comme mana neigeux pour animer Faceless Haven."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "B",
             "winrateOrScore": "Score 23.6",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Stabilise une couleur manquante tout en accélérant vers vos légendes T4-T5."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B",
+            "winrateOrScore": "Score 23.6",
+            "comment": "Excellente rampe T2 pour poser Miirym, Sarkhan ou vos gros Dragons un tour plus tôt."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole Coldsteel Heart dès le tour 3, créant un énorme écart de deux manas en faveur de l'adversaire."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit votre accélérateur au tour 2 pour vous maintenir sur une courbe normale."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "counter",
+            "description": "Casse Coldsteel Heart tout en vous faisant défausser ou en infligeant 2 dégâts pour un 2-pour-1 net."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups Midrange et Contrôle où atteindre 4 manas au tour 3 vous donne l'initiative sur le tour pivot.",
+            "Decks pauvres en gestion d'artefacts qui ne peuvent pas contester votre avance de mana."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro qui vous punit d'avoir dépensé votre tour 2 sur un artefact arrivant engagé.",
+            "Izzet Sorciers équipé de Dack Fayden ou Abrade qui punissent sévèrement les mana rocks."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -120,6 +180,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "repeatable-impulse",
+        "repeatable-card-advantage",
+        "card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Selesnya et mana infini. Duskwatch Recruiter · SOI 203 · EN.",
+      "tier": "B-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Duskwatch Recruiter",

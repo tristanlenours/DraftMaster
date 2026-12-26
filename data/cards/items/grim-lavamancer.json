@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Grim Lavamancer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 22.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de contrôle de plateau répétable à 1 mana qui excelle dans un cube tribal rempli de mana dorks, d'Elfes, de Gobelins, d'Humains et de jetons à 1-2 d'endurance. Ses types Humain et Sorcier en font un drop 1 idéal pour Izzet Sorciers (activant les deux modes de Flame of Anor dès le tour 3) tout en convertissant vos terrains fetch et vos éphémères dépensés en 2 dégâts récurrents.",
       "pedagogy": {
-        "howToPlay": "Jouez Grim Lavamancer sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tôt contre les tribus aggro et alimentez son cimetière avec vos terrains fetch (Bloodstained Mire, Wooded Foothills, Arid Mesa), vos cantrips (Consider, Preordain) et vos burns. Activez-le en fin de tour adverse ou en réponse à un buff (+1/+1) pour abattre une créature avant qu'elle ne passe à 3 d'endurance ; en fin de partie, visez directement l'adversaire.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Synergie tribale Sorciers",
+            "description": "Grim Lavamancer étant un Sorcier à 1 mana, il active très tôt le choix des deux modes pour un énorme 3-pour-1."
+          },
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "Carburant de cimetière",
+            "description": "Les terrains fetch remplissent immédiatement le cimetière sans coût de mana pour alimenter ses activations."
+          },
+          {
+            "cardName": "Consider",
+            "synergyType": "Cantrip & Carburant",
+            "description": "Nourrit le cimetière de 1 à 2 cartes tout en lissant vos pioches dès le tour 1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
             "winrateOrScore": "Score 22.8",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Excellent Sorcier T1 qui contrôle le board tribal et active Flame of Anor."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Très fort en anti-dork et en reach de fin de partie, même sans le type Gobelin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Hate cimetière",
+            "description": "Vide votre cimetière en éphémère et coupe complètement son carburant de dégâts."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Hate cimetière",
+            "description": "Grignote votre cimetière à chaque tour tout en gagnant des PV ou du mana."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn rapide",
+            "description": "Élimine cette 1/1 pour 1 mana avant qu'elle ne prenne le contrôle du champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm (snipe les mana dorks T1 et les Elfes à faible endurance à répétition)",
+            "Rakdos Gobelins Aggro & Burn (nettoie Goblin Lackey, Guide et les jetons tour après tour)"
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes (2 dégâts ne suffisent pas face aux Dragons à 4+ d'endurance)",
+            "Orzhov/Mono-W Anges & Clercs (les Anges résistants et le gain de vie absorbent facilement ses activations)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -148,6 +204,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "type-addition-human",
+        "type-errata-addition",
+        "type-errata"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Grim Lavamancer · DMR 434 · EN.",
+      "tier": "C+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 45.0).",
@@ -61,7 +62,8 @@
       "tier": "A+",
       "archetypes": [
         "nico:vintage_staple",
-        "nico:storm_combo"
+        "nico:storm_combo",
+        "nico:wheels_lock"
       ],
       "synergyTags": [
         "tutor-to-hand",
@@ -100,23 +102,96 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Référence absolue des tuteurs en Cube, Demonic Tutor va chercher n'importe quelle carte de votre deck directement en main pour seulement {1}{B}, sans perte de vie ni désavantage de carte. Dans un cube de 720 cartes riche en combos A+B (Reanimator, Sneak/Show, Tinker, Natural Order), il augmente drastiquement la régularité et prépare le tour pivot T3-T4 avec une précision chirurgicale. Sa seule limite est sa vitesse rituelle qui vous oblige à investir 2 manas pendant votre tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si vous n'avez pas besoin de jouer la carte cherchée immédiatement, attendez le dernier moment possible pour lancer Demonic Tutor afin de garder un maximum d'informations sur le développement adverse. En début de partie, n'hésitez jamais à tutoriser un terrain manquant ou un accélérateur si votre main risque de bloquer. Contre les decks noirs, évitez de tutoriser une pièce clé trop tôt si vous risquez de la perdre sur Thoughtseize au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Combo",
+            "description": "Permet d'aller chercher la pièce manquante de Dimir Reanimator et de la lancer dans le même tour dès 3 manas."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Combo",
+            "description": "Stabilise les decks combo Grixis en trouvant indifféremment le moteur ou le monstre géant."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Moteur",
+            "description": "Donne un second Demonic Tutor en fin de partie pour verrouiller n'importe quel match d'attrition."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Reanimator",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Complète n'importe quelle moitié manquante du combo ou trouve la protection nécessaire."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Se transforme en meilleure carte de votre deck selon la situation : sweeper, removal, planeswalker ou terrain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en Flash en réponse, Opposition Agent vole votre recherche et retourne totalement la partie."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre",
+            "description": "Exile Demonic Tutor gratuitement dès le tour 2 pour couper l'accès à votre pièce de combo."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Punit un tuteur lancé trop tôt en vous défaussant la carte précise que vous venez d'aller chercher."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre tous les decks Midrange et Contrôle où la flexibilité tactique et l'accès aux bombes font la différence",
+            "Dans les duels de combos où trouver la pièce manquante un tour plus tôt décide l'issue de la manche"
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro ou Gruul Haste si dépenser 2 manas sans affecter le plateau vous laisse mourir au tempo",
+            "Contre Dimir Tempo équipé de contre-sorts légers et d'Opposition Agent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:depths",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "tutor-to-hand",
+        "tutor-to",
+        "tutor"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Golgari Dark Depths, Roues et restriction de pioche. Demonic Tutor · STA 27 · EN.",
+      "tier": "A+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

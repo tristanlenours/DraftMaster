@@ -33,3 +33,43 @@ test("a card can switch cubes and search for a synergy partner", async ({ page }
   await expect(search).toHaveValue(partnerName);
   await expect(page.locator(".card-matrix-item").first()).toContainText(partnerName);
 });
+
+test("Papayou shows the selected prints from cube detail to the 360 px card list", async ({
+  page,
+}) => {
+  const minaHarker = "1830002a-b512-4e51-b3fa-0137d2b4c749";
+  await page.route("https://cards.scryfall.io/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg"/>',
+    }),
+  );
+  await page.goto("/cubes");
+  await expect(page.locator("#btn-open-cube-matrix")).toBeVisible();
+  await page.locator('.cubes-comparison-table [data-tab-cube="papayou_cube"]').press("Enter");
+  await expect(page.locator("#cube-detail-panel")).toContainText("817");
+  const chip = page
+    .locator('.archetype-card-chip[data-name="Thalia, Guardian of Thraben"]')
+    .first();
+  await chip.hover();
+  await expect(page.locator("#card-hover-popover img")).toHaveAttribute(
+    "src",
+    new RegExp(minaHarker),
+  );
+  await page.setViewportSize({ width: 360, height: 800 });
+  const pill = page.locator('[data-pill-cube="papayou_cube"]');
+  await pill.click();
+  await expect(pill).toHaveAttribute("aria-selected", "true");
+  await page.locator("#btn-open-cube-matrix").click();
+  await expect(page.locator("#cube-select")).toHaveValue("papayou_cube");
+  await expect(page.locator(".mana-copy")).toHaveCount(817);
+  await page.locator("#card-search-input").fill("Thalia, Guardian");
+  await expect(page.locator(".mana-copy")).toHaveCount(1);
+  await page.locator(".mana-copy .card-item-name").click();
+  await expect(page.locator("#modal-card-image")).toHaveAttribute("src", new RegExp(minaHarker));
+  await expect(page.locator("#modal-print-link")).toHaveAttribute(
+    "href",
+    new RegExp("edition=" + minaHarker),
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});

@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Solve the Equation est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -63,23 +64,89 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C+ (Score : 21.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sorcier Humain défensif de référence au tour 3 : son corps 1/3 bloque efficacement les petits attaquants de Gobelins, Elfes et Humains tout en creusant les 2 cartes du dessus pour lisser votre tour pivot T4. Sans être explosif individuellement, Sea Gate Oracle est un excellent liant pour Izzet Sorciers et Azorius Blink/Humains : il ne coûte pas de carte, active Flame of Anor et résiste aux dégâts de 1 ou 2. Son impact offensif nul le rend en revanche remplaçable dans les listes purement agressives.",
       "pedagogy": {
-        "howToPlay": "Jouez Solve the Equation sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au tour 3 pour sécuriser votre quatrième terrain ou aller chercher un removal ou une wrath avant le tour pivot. Utilisez ses 3 points d'endurance pour bloquer sereinement les jetons Gobelins 1/1, les Elfes 1/1 ou les créatures 2/1 sans le perdre. Si vous disposez d'effets de blink (Ephemerate, Restoration Angel) ou de bounce (Barrin), n'hésitez pas à le réutiliser en milieu de partie pour filtrer vos pioches.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink / Valeur",
+            "description": "Fait de Sea Gate Oracle un moteur de sélection de cartes qui regarde 6 cartes et en pioche 3 sur deux tours."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Synergie tribale",
+            "description": "Son endurance de 3 le rend plus difficile à tuer que les autres Sorciers, sécurisant les deux modes de Flame of Anor."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Synergie tribale",
+            "description": "En tant qu'Humain, Sea Gate Oracle déclenche les marqueurs +1/+1 tout en se remplaçant dans votre main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "C+",
             "winrateOrScore": "Score 21.3",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Bloqueur solide contre aggro qui se remplace, filtre les pioches et active les synergies Sorciers."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & Humains",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.3",
+            "comment": "Excellente cible de blink qui stabilise le début de partie et grossit avec Thalia's Lieutenant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Élimine proprement ses 3 points d'endurance pour 1 mana si vous comptiez sur lui comme bloqueur ou Sorcier."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Évasion",
+            "description": "N'est pas suffisant seul, mais combiné à un attaquant 1/1 ou un bloqueur il nettoie Sea Gate Oracle ; à l'inverse, Dreadbore ou Swords to Plowshares le retirent si nécessaire — mieux vaut toutefois surveiller Sulfuric Vortex ou les menaces volantes qui l'ignorent complètement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins & Golgari Elfes : ses 3 d'endurance bloquent très bien les créatures à 1–2 de force tout en cherchant vos réponses."
+          ],
+          "unfavorable": [
+            "Temur Dragons & Orzhov Anges : un bloqueur 1/3 au sol est totalement ignoré par les menaces volantes."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sneak_show",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "tutor-instant",
+        "tutor",
+        "tutor-to-hand"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Solve the Equation · SLD 1022 · EN.",
+      "tier": "C",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Résoudre l'équation",

@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Wooded Foothills est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 45.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Wooded Foothills est un fetchland majeur (Montagne ou Forêt) au cœur des manabases Gruul Loups & Garous, Temur/5C Dragons, Golgari Elfes splash rouge et 5-Couleurs Légendes/Domaine. Il va chercher aussi bien les bilands (Taiga, Volcanic Island, Badlands, Bayou, Tropical Island) que les shocklands et Triomes (Ketria Triome, Ziatora's Proving Ground, Jetmir's Garden), offrant un mana parfait dès le T1 jusqu'au Tour Pivot T4. En bonus, il nourrit Crucible of Worlds, Deathrite Shaman et les moteurs Toucheterre du cube.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Wooded Foothills dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Craquez-le en fin de tour adverse pour aller chercher un Triome ou un shockland engagé sans gaspiller votre mana du tour, ou gardez-le en jeu pour masquer vos couleurs jusqu'au dernier moment. Contre un deck avec Wasteland, privilégiez une Montagne ou Forêt de base si votre main le permet. Avec Nissa, Resurgent Animist ou Tireless Provisioner sur table, utilisez Wooded Foothills pour déclencher deux triggers Toucheterre en un seul tour.",
+        "keySynergies": [
+          {
+            "cardName": "Taiga",
+            "synergyType": "tutor",
+            "description": "Tutorise Taiga dégagée pour 1 point de vie, assurant un mana Gruul impeccable dès le premier tour."
+          },
+          {
+            "cardName": "Nissa, Resurgent Animist",
+            "synergyType": "trigger",
+            "description": "Déclenche deux fois Toucheterre en un tour : vous gagnez 2 manas et révélez immédiatement un Elfe ou Élémental de votre bibliothèque !"
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "combo",
+            "description": "Rejouer Wooded Foothills chaque tour garantit de ne jamais manquer un land drop tout en épurant votre deck."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Gruul Loups & Garous Midrange",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Garantit Tovolar T3 et des courbes agressives dégagées sur Taiga ou Stomping Ground."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Va chercher Ketria Triome ou Volcanic Island pour aligner toutes vos couleurs de Dragons."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Peut détruire immédiatement le biland ou Triome non-base que vous venez d'aller chercher."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Sanctionne le terrain non-base tutorisé et accentue le coût en points de vie du fetchland."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pressure",
+            "description": "Rend périlleux le paiement répété de points de vie via fetchland + shockland face à la pendule rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les matchups midrange et contrôle, où la qualité du mana et les synergies Toucheterre/cimetière créent un avantage décisif."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Burn lorsque vous devez payer 3 PV (fetch + shock) pour tenir la cadence des premiers tours."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -142,6 +197,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "cycle-ons-fetchland",
+        "cycle-fetchland",
+        "cycle-nonmana-land"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Wooded Foothills · EXP 19 · EN.",
+      "tier": "A+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Contreforts boisés",

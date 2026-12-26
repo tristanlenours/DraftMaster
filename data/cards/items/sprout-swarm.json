@@ -70,20 +70,75 @@
         "synergy-color-share"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'un des moteurs de fin de partie les plus redoutables du Pauper : une fois le tour pivot T4-T5 franchi, sa combinaison Convocation + Rappel génère une armée infinie de Saprobiontes 1/1 à partir d'une seule carte. Chaque jeton vert créé aide à payer le lancement suivant jusqu'à la masse critique de 5 créatures où le sort devient gratuit à chaque tour.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Résistez à la tentation de la lancer sans Rappel tôt dans la partie, sauf urgence vitale pour survivre. Jouez-la en fin de tour adverse (ou après la déclaration des attaquants pour créer un bloqueur surprise) en payant systématiquement le Rappel via vos créatures et terrains dégagés ; contre Bleu, attendez que l'adversaire soit engagé en mana pour ne jamais la perdre définitivement sur un contre-sort.",
+        "keySynergies": [
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "combo",
+            "description": "Ajoute {G} via un marqueur -0/-1 puis s'engage pour la Convocation : un seul permanent paye ainsi 2 manas par lancer, y compris pendant le tour adverse !"
+          },
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "moteur",
+            "description": "Fournit immédiatement plusieurs corps dès le tour 2 pour accélérer la masse critique de Convocation."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "synergie",
+            "description": "Transforme chaque Saprobionte 1/1 gratuit en menace 3/1 qui force des échanges favorables en continu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "B+",
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "A-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Condition de victoire inévitable en un seul slot qui rentabilise vos elfes et votre mana abondant."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "B",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Plan B redoutable qui stabilise le sol et submerge les decks d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Si Sprout Swarm est contré, le Rappel ne s'applique pas et tout votre moteur part définitivement au cimetière."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper",
+            "description": "Nettoie toute l'armée de Saprobiontes 1/1 pour un seul mana noir avant que vous n'atteigniez la masse critique."
+          },
+          {
+            "cardName": "Crypt Rats",
+            "synergyType": "sweeper",
+            "description": "Balaie tous les jetons 1/1 d'un coup et brise net la boucle de Convocation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : le removal 1-pour-1 est totalement impuissant face à une usine à jetons inépuisable.",
+            "Gruul Stompy : génère des chump-blockers infinis au sol pour stabiliser puis renverser la table."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : Pestilence, Crypt Rats et Evincar's Justice annulent en boucle les jetons 1/1.",
+            "Dimir Evasion & Ninjutsu Tempo : peut contrer Sprout Swarm sur la pile et passer au-dessus des Saprobiontes avec le vol et l'Ombre."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

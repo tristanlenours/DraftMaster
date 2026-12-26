@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Verdant Catacombs est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Verdant Catacombs est l'un des meilleurs fixeurs du cube : en pouvant chercher n'importe quel Marais ou Forêt non-base (duals originaux comme Bayou, shocklands comme Overgrown Tomb, et Triomes comme Zagoth Triome ou Indatha Triome), elle donne virtuellement accès aux 5 couleurs sans perte de tempo. Elle brille particulièrement dans un cube tribal où les coûts colorés exigeants (double noir pour Vampires, double vert pour Elfes, 5 couleurs pour Légendes et Dragons) doivent être résolus avant le tour pivot T4. En bonus, elle remplit gratuitement le cimetière, mélange la bibliothèque et double les déclencheurs de Toucheterre.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Verdant Catacombs dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Verdant Catacombs : vous cachez ainsi vos couleurs et pouvez chercher un Triome engagé (comme Zagoth Triome ou Indatha Triome) si vous n'avez pas besoin du mana immédiatement, ou un biland dégagé (Bayou, Overgrown Tomb) si vous devez répondre à une menace. Face aux decks contenant Wasteland ou Strip Mine, privilégiez un Marais ou une Forêt de base dès que vos couleurs sont déjà assurées. Pensez aussi à garder la fetch en jeu jusqu'à poser Nissa, Resurgent Animist ou Tireless Provisioner pour doubler les déclencheurs de Toucheterre.",
+        "keySynergies": [
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "combo",
+            "description": "Ouverture emblématique T1 : Verdant Catacombs va chercher Bayou ou Overgrown Tomb pour poser Deathrite Shaman, qui dispose immédiatement d'un terrain au cimetière pour accélérer à 3 manas dès le tour 2."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "engine",
+            "description": "Permet de rejouer Verdant Catacombs à chaque tour pour fixer toutes vos couleurs, ne jamais manquer un terrain et accumuler les déclencheurs de Toucheterre."
+          },
+          {
+            "cardName": "Nissa, Resurgent Animist",
+            "synergyType": "synergy",
+            "description": "Un seul land drop avec Verdant Catacombs génère deux déclencheurs de Toucheterre dans le même tour, offrant à la fois du mana supplémentaire et un tuteur d'Elfe ou d'Élémental."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixation parfaite et dégagée dès le T1 pour Deathrite Shaman, Elvish Mystic et les splashs noirs sans jamais rater la courbe."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Va chercher presque tous les Triomes et bilands du cube (Bayou, Zagoth Triome, Indatha Triome, Ziatora's Proving Ground) pour stabiliser les 5 couleurs dès le T2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "hate",
+            "description": "Punit immédiatement les fetchs trop gourmands sur un dual ou un Triome en détruisant le terrain non-base récupéré."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "punisher",
+            "description": "Aggrave la perte de points de vie cumulée des fetchlands et shocklands (jusqu'à 3 PV par terrain dégagé) tout en empêchant de remonter ses PV."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les archétypes multicolores & midrange (5-Color Legends, Dragons, Mardu Vampires, Golgari Elfes) : garantit une mana base fluide et dégagée pour déployer les bombes tribales dès le T3-T4.",
+            "Contrôle & Tempo Bleu (Izzet Sorciers) : permet de jouer à vitesse d'éphémère autour des contre-sorts en fetchant un Triome en fin de tour adverse."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : payer 1 PV (voire 3 PV avec un shockland dégagé) accélère dangereusement la portée létale de Lightning Bolt et Goblin Grenade.",
+            "Decks équipés de destruction de terrains (Wasteland, Strip Mine) : expose votre mana base si vous devez impérativement fetcher un biland ou un Triome non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -142,6 +196,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "tutor-land-swamp",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Verdant Catacombs · EXP 23 · EN.",
+      "tier": "A",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Catacombes verdoyantes",

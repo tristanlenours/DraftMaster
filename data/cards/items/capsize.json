@@ -69,20 +69,74 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'un des moteurs de fin de partie les plus redoutables du format Pauper et de ce cube. À 3 mana, Capsize reste une soupape de sécurité sur n'importe quel permanent (y compris un terrain ou un enchantement comme Pestilence), mais sa vraie nature explose à 6 mana ({4}{U}{U}) : avec Rappel (Buyback), il renvoie chaque tour un terrain, un bloqueur ou une menace jusqu'au verrouillage total. Sa faiblesse évidente est son coût élevé, qui le rend pesant contre les sorties aggro rapides avant le tour pivot.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Évitez de lancer Capsize sans Buyback sauf urgence vitale (éviter la défaite ou briser une combo adverse). Une fois 6 mana atteints et la table stabilisée, ciblez un terrain adverse pendant son entretien ou à sa fin de tour pour l'asphyxier progressivement, ou remontez votre propre Mulldrifter pour piocher deux cartes chaque tour jusqu'à sceller la victoire.",
+        "keySynergies": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "boucle-etb",
+            "description": "À 6+ mana, renvoyer votre propre Mulldrifter avec Buyback crée un moteur infini de pioche de 2 cartes par tour."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "ramp-stabilisation",
+            "description": "Bloque l'agression au sol tout en accélérant l'accès au seuil critique des 6 mana pour le Rappel."
+          },
+          {
+            "cardName": "Cultivate",
+            "synergyType": "ramp",
+            "description": "Garantit les terrains nécessaires pour activer le verrou de Capsize avec Buyback dès le tour 5."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "B+",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Le ramp vert atteint rapidement les 6 mana du Buyback pour verrouiller définitivement la partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
             "grade": "B-",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Condition de victoire imparable en fin de partie qui peut aussi reboucler vos propres créatures à ETB."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre-dur",
+            "description": "Le Rappel ne renvoie Capsize en main que s'il se résout : un seul Counterspell met fin définitivement au verrou."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Punit un Capsize avec Buyback lancé sur 6 mana tout juste en l'envoyant au cimetière pour zéro mana."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "pression-aggro",
+            "description": "Les sorties agressives de Red Deck Wins menacent de vous tuer bien avant que les 6 mana du Buyback ne comptent."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort, Golgari Recursion & Green Ramp : ces decks lents n'ont presque aucun moyen de briser la boucle de Buyback une fois les 6 mana en place.",
+            "Rakdos Pestilence : renvoie Pestilence ou leurs terrains à répétition jusqu'à l'épuisement total."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & White Weenie : payer 3 mana pour un simple bounce sans perte de carte adverse ne suit pas leur rythme."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

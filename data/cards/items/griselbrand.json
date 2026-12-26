@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ancienne superstar de réanimation devenue un piège de draft en cube moderne (Grade F / winrate 50.3% sur limitedgrades.com/powered), surclassée par Archon of Cruelty et Atraxa.",
@@ -111,21 +112,94 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Griselbrand est le moteur de victoire le plus explosif des decks Réanimator et Sneak/Show : un 7/7 Vol Lien de vie qui permet de piocher 7 cartes immédiatement pour 7 points de vie, transformant presque n'importe quelle situation en victoire. Il exige toutefois une gestion fine de vos points de vie dans un cube où Reanimate coûte 8 PV et où Orcish Bowmasters ou Hullbreacher rôdent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez toujours sa capacité en réponse à un removal adverse afin de repartir avec sept cartes neuves même s'il est exilé. Méfiez-vous de Reanimate (8 PV perdus) contre un deck agressif : si vous tombez à 10 PV, vous ne pourrez activer Griselbrand qu'une fois ; préférez Animate Dead, Show and Tell ou Sneak Attack quand vous avez le choix.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Combo",
+            "description": "Permet d'attaquer immédiatement pour regagner 7 PV grâce au Lien de vie, finançant gratuitement une pioche de 7 cartes."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Combo",
+            "description": "Pose Griselbrand sans payer de points de vie, vous laissant souvent de quoi piocher 14 cartes sur le champ."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "Combo",
+            "description": "Réanime Griselbrand sans la lourde perte de 8 points de vie de Reanimate, préservant votre réserve pour piocher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
             "winrateOrScore": "Score 29.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Parfait avec Sneak Attack : vous piochez 7 à 14 cartes et regagnez 7 PV en attaquant."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Pioche massive immédiate, mais attention au coût de 8 PV de Reanimate qui limite vos activations."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punitif",
+            "description": "Lancé en Flash en réponse à « Payez 7 PV : piochez 7 cartes », il inflige 7 dégâts directs (souvent létaux !) et crée une Armée 7/7."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Punitif",
+            "description": "En Flash en réponse à l'activation, vous perdez 7 PV, ne piochez aucune carte et offrez 7 Trésors à l'adversaire."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Exile Griselbrand en Flash avant qu'il ne touche le champ de bataille depuis le cimetière ou Sneak Attack."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (même si Griselbrand est exilé par Swords to Plowshares, piocher 7 cartes en réponse scelle souvent la partie)",
+            "Golgari Rock & Survival (submerge les decks midrange en avantage de cartes et en gain de vie)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (Orcish Bowmasters et Hullbreacher en Flash punissent mortellement sa capacité)",
+            "Boros Aggro & Equipment (la pression précoce sur vos points de vie empêche souvent d'activer la pioche)"
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:sneak_show"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation, Sneak and Show. Griselbrand · SLD 1620 · EN.",
+      "tier": "B+",
       "metaBonus": 8,
       "metaRole": "key"
     }

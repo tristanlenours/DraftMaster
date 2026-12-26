@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 41.0).",
@@ -100,21 +101,94 @@
         "rules-nightmare"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de réanimation de rang A d'une flexibilité redoutable : pour {2}{B}, il réanime une créature depuis N'IMPORTE QUEL cimetière et peut être lancé en Flash. Même si le mode Flash sacrifie la créature à l'étape de nettoyage suivante, il permet de voler une cible dans le cimetière adverse en réponse à un Reanimate ou de déclencher un ETB dévastateur par surprise.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le pendant votre phase principale (vitesse rituel) pour conserver définitivement le monstre réanimé comme avec Animate Dead. Gardez son option Flash pour répondre à un sort de réanimation adverse en lui volant sa cible, pour bloquer par surprise, ou pour déclencher un ETB massif (Archon of Cruelty) ou piocher 7–14 cartes avec Griselbrand avant le nettoyage.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "Tuteur / Cimetière",
+            "description": "Place Griselbrand ou Archon of Cruelty au cimetière en fin de tour adverse, ou permet même une réanimation surprise en Flash."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Cible de réanimation",
+            "description": "Même lancé en Flash pour un seul tour, l'Archon impose un swing immédiat (sacrifice, défausse, drain de 3 PV, pioche)."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Cible de réanimation",
+            "description": "En rituel il ferme la partie ; en Flash il permet de piocher 7 ou 14 cartes en réponse à une menace adverse avant de se sacrifier."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "U"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "A",
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pièce maîtresse indispensable : réanime depuis tout cimetière avec une option Flash unique."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Synergie immédiate avec Survival of the Fittest pour ramener la créature tout juste défaussée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Triche",
+            "description": "Lancé en Flash en réponse à Necromancy, il exile définitivement la créature réanimée au lieu de la laisser entrer en jeu."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Empêche les créatures d'atteindre le cimetière, coupant l'accès aux cibles de réanimation."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "Hate enchantement",
+            "description": "Détruire l'enchantement Necromancy oblige immédiatement le contrôleur à sacrifier la créature réanimée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Miroir Dimir Reanimator (lancé en Flash en réponse à un Reanimate adverse, il vole le monstre dans le cimetière ennemi)",
+            "Decks Midrange / Gruul sans hate cimetière (un monstre T3 via Necromancy écrase les plans de jeu équitables)"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Blanc (Containment Priest, Swords to Plowshares, Solitude et Loran of the Third Path punissent durement l'Aura)",
+            "Dimir Tempo / Contrôle bleu (Counterspell, Force of Will et Brazen Borrower qui renvoie Necromancy en main font perdre la créature)"
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "rules-nightmare"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Necromancy · PLST VIS-64 · EN.",
+      "tier": "A",
       "metaBonus": 8,
       "metaRole": "key"
     }

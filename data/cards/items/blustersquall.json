@@ -65,20 +65,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Blustersquall est un outil de tempo pur pour les decks bleus agressifs ou Izzet Sorciers : pour {U}, il neutralise un attaquant ou un bloqueur gênant, et pour {3}{U} en Surcharge (Overload), il engage toute l'armée adverse au tour pivot T4. Dans un cube tribal où les combats de créatures décident de l'issue de la majorité des parties, engager tout un board en fin de tour adverse (pour passer en attaque létale) ou en début de combat adverse (pour gagner un tour complet) est souvent décisif. Sa faiblesse reste qu'il ne génère aucun card advantage : s'il ne conclut pas la partie, vous êtes en retard d'une carte.",
       "pedagogy": {
-        "howToPlay": "Jouez Blustersquall sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez le mode Surcharge à deux moments précis : en étape de début de combat adverse (après son passage de phase principale, avant qu'il ne déclare ses attaquants) pour annuler totalement son attaque, ou en fin de tour adverse pour ouvrir un boulevard à vos créatures. Ne le gaspillez pas au tour 2–3 pour prévenir 2 dégâts mineurs à moins de déclencher un moteur de sorts (comme Sprite Dragon ou Archmage Emeritus). Rappelez-vous que la Surcharge ne cible pas : elle contourne donc la Défense talismanique (Hexproof) et la Parade (Ward).",
+        "keySynergies": [
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réducteur de coût",
+            "description": "Réduit la Surcharge de Blustersquall à {2}{U}, rendant ce coup de tempo redoutablement efficace dès le T3–T4."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche",
+            "description": "Compense le désavantage de cartes naturel de Blustersquall en vous faisant piocher à chaque lancement."
+          },
+          {
+            "cardName": "Sprite Dragon",
+            "synergyType": "Menace tempo",
+            "description": "Grossit sur le lancement tout en voyant tous les bloqueurs volants adverses engagés pour un létal aérien."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 17.2",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Surcharge réduite par Baral ou Goblin Electromancer pour ouvrir une attaque létale ou fogger une armée tribale."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.2",
+            "comment": "Option défensive secondaire pour acheter un tour face à un board large avant une wrath."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Annule le mode Surcharge à 4 manas pour 2 manas, ruinant votre tour d'attaque décisif."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe non-créature",
+            "description": "Taxe chaque mode de {1}, repoussant la Surcharge à 5 manas trop lents contre aggro."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrouillage instantané",
+            "description": "Vous empêche de lancer Blustersquall pendant le combat adverse pour bloquer son offensive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange (engage toute la meute en début de combat ou ouvre la voie à un létal tempo)",
+            "Mono-W / Selesnya Humains Aggro (gèle un board large pour gagner la course d'un tour décisif)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (les contre-sorts punissent la Surcharge et l'adversaire gagne souvent par sorts directs)",
+            "Mardu Vampires Aristocrates & Drain (ses dégâts par sacrifice/drain contournent le fait d'être engagé)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

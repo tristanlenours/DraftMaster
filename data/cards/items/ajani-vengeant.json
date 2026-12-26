@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ajani Vengeant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,21 +69,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "General Ferrous Rokiric est un moteur de valeur redoutable à 3 manas qui brille dans deux axes du cube : 5-Color Chromatic Legends et Humains Boros/Naya. Sa défense talismanique contre le monocolore le rend intouchable par la quasi-totalité des removals ciblés du format (Swords to Plowshares, Lightning Bolt, Go for the Throat), lui permettant de survivre jusqu'au tour pivot T4 et de générer une armée de Golems 4/4 à chaque sort multicolore lancé. Son seul point faible est son 1 d'endurance face aux effets non ciblés et aux rares removals multicolores.",
       "pedagogy": {
-        "howToPlay": "Jouez Ajani Vengeant sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tour 3 dès que possible contre les decks riches en removals monocolores (Blanc, Noir, Rouge) : il est presque impossible à tuer en 1-pour-1 ! Enchaînez ensuite vos sorts multicolores bon marché (Rip Apart, Boros Charm, Lightning Helix non présent mais Expressive Iteration, Growth Spiral, Assassin's Trophy) pour créer deux ou trois Golems 4/4 en deux tours. Évitez de l'envoyer au combat comme simple 3/1 : sa vraie valeur est de rester en sécurité sur table pour produire des 4/4.",
+        "keySynergies": [
+          {
+            "cardName": "Aragorn, the Uniter",
+            "synergyType": "Moteur multicolore",
+            "description": "Humain multicolore qui crée un Golem 4/4 à son lancement puis profite exactement de la même densité de sorts multicolores que Rokiric."
+          },
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Combo de valeur",
+            "description": "Humain légendaire multicolore qui déclenche Rokiric, puis cascade dans d'autres légendes multicolores qui créent encore plus de Golems 4/4."
+          },
+          {
+            "cardName": "Rip Apart",
+            "synergyType": "Déclencheur multicolore",
+            "description": "Sort multicolore à 2 manas qui gère une menace adverse tout en produisant immédiatement un Golem 4/4."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Dans un deck saturé de sorts multicolores, il inonde la table de Golems 4/4 dès le tour 4 tout en résistant aux removals classiques."
+          },
           {
             "colors": [
               "R",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Humain difficile à tuer qui rentabilise les sorts Boros/Selesnya/Naya (Rip Apart, Boros Charm, Watchwolf, Aragorn)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Removal multicolore",
+            "description": "Sort multicolore noir-rouge qui contourne la défense talismanique contre le monocolore et détruit Rokiric pour 2 manas."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Removal multicolore",
+            "description": "Étant un sort multicolore bleu-rouge, il peut cibler Rokiric et l'éliminer (tout en piochant 2 cartes avec un Sorcier)."
+          },
+          {
+            "cardName": "Day of Judgment",
+            "synergyType": "Board wipe",
+            "description": "Ne cible pas : nettoie à la fois Rokiric et toute son armée de Golems 4/4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : la plupart des removals noirs (Go for the Throat, Doom Blade, Bloodchief's Thirst) sont monocolores et impuissants face à lui.",
+            "Rakdos Gobelins Aggro & Burn : immunisé à Lightning Bolt et aux brûlures monorouges, pendant que ses Golems 4/4 verrouillent totalement le sol."
+          ],
+          "unfavorable": [
+            "Decks contrôle à board wipes (Sunfall, Day of Judgment, The Meathook Massacre) : ignorent sa défense talismanique contre le monocolore.",
+            "Izzet Sorciers Spells & Tempo : les contre-sorts l'empêchent d'arriver en jeu et Flame of Anor ou Kolaghan's Command peuvent le cibler."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -114,6 +172,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "freeze-permanent-any",
+        "freeze",
+        "repeatable-lifegain"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Ajani Vengeant · DDH 1 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

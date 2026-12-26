@@ -76,21 +76,75 @@
         "reflexive-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur de portée et de gestion répétable au tour pivot (T3) pour Rakdos Artifacts & Sacrifice, rendu très souple par son coût hybride {B/R} qui permet aussi de le jouer en mono-rouge, mono-noir, Izzet ou Golgari. Dès son arrivée, il convertit un artefact jetable ou une carte morte en 2 dégâts sur n'importe quelle cible pour nettoyer un bloqueur ou un moteur adverse, puis menace de réitérer chaque tour. Sa limite vient de sa capacité activée à {3} mana qui demande du temps, et d'un corps 2/3 vulnérable aux removals à bas coût du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le au T3 uniquement si vous avez déjà un artefact jetable (Indice, Trésor, Nourriture, Piggy Bank) ou une carte non-terrain excédentaire à convertir immédiatement en 2 dégâts pour rentabiliser son arrivée. En milieu de partie, gardez {3} mana ouvert pour activer sa capacité en fin de tour adverse ou en réponse à un sort de boost, et n'hésitez pas à défausser une carte inutile en main pour achever l'adversaire. Évitez de sacrifier un moteur d'artefact clé pour un simple ping non décisif.",
+        "keySynergies": [
+          {
+            "cardName": "Piggy Bank",
+            "synergyType": "Sacrifice d'artefact",
+            "description": "Sacrifier Piggy Bank à l'arrivée ou via la capacité de Bullseye crée un Trésor qui rembourse une partie de l'activation tout en infligeant 2 dégâts."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Fournit chaque tour un jeton Construct 1/1 à sacrifier gratuitement à Bullseye, tout en déclenchant le drain d'Anvil à chaque artefact qui quitte le jeu."
+          },
+          {
+            "cardName": "Experimental Synthesizer",
+            "synergyType": "Valeur au sacrifice",
+            "description": "Sacrifier le Synthesizer pour Bullseye crée un jeton Samouraï 2/2 en plus des 2 dégâts, générant un énorme avantage de tempo et de cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARTIFACTS SAC",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 27.2",
+            "comment": "Convertit facilement les artefacts jetables en dégâts directs et nettoie les créatures clés adverses dès le T3."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
             "grade": "B-",
             "winrateOrScore": "Score 27.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Jouable en mono-rouge dans le deck, recycle Indices, Baubles et terrains superflus en portée de fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal efficace",
+            "description": "Avec 2+3=5 de statistiques totales, Bullseye meurt instantanément pour un seul mana noir avant même de pouvoir s'engager."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "Removal efficace",
+            "description": "Son -3/-3 nettoie Bullseye proprement pour 2 mana, souvent en réponse au déclenchement d'arrivée pour limiter son impact sur la table."
+          },
+          {
+            "cardName": "Glass Casket",
+            "synergyType": "Exil ciblé",
+            "description": "Exile Bullseye pour 2 mana (CMC 3), empêchant toute récursion noire et coupant immédiatement son moteur de ping."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Azorius Fliers : ses pings répétés à 2 dégâts déciment les petits volants, Arabella et les créatures à faible endurance.",
+            "Dimir Draw-Two & Control : élimine Mischievous Mystic et Shoreline Looter à vue tout en mettant une pression directe sur les PV."
+          ],
+          "unfavorable": [
+            "Gruul Ramp, Fight & Landfall : ses 2 dégâts peinent à gérer les créatures à 3-4 d'endurance qui arrivent dès le tour 3-4.",
+            "Orzhov Recursion & ETB Grind : l'adversaire rentabilise ses propres créatures sacrifiées et gère Bullseye avec des removals efficaces."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

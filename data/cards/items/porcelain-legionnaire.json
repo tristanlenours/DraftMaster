@@ -46,7 +46,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.7).",
@@ -107,20 +108,73 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Une véritable anomalie de puissance en Pauper : un 3/1 Initiative jouable dès le tour 2 pour 2 mana génériques et 2 points de vie dans N'IMPORTE QUELLE couleur ! Avant même le Tour Pivot T4-T5, Porcelain Legionnaire domine totalement la phase de combat au sol et force presque toujours un removal dédié.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Payez presque toujours les 2 points de vie pour le poser dès le tour 2 : le gain de tempo d'un 3/1 Initiative tour 2 vaut largement 2 PV dans tous les decks agressifs et midrange. Attention à son type Artefact et à son endurance de 1 : n'attaquez pas à l'aveugle dans un mana ouvert pour un ping ou un Disenchant si vous pouvez jouer autour.",
+        "keySynergies": [
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "equipment_carrier",
+            "description": "Un 5/1 Initiative au tour 3 tue presque n'importe quel bloqueur du cube avant même qu'il ne puisse infliger ses dégâts."
+          },
+          {
+            "cardName": "Cranial Plating",
+            "synergyType": "artifact_synergy",
+            "description": "Compte comme artefact supplémentaire et exploite l'Initiative pour rendre le bonus de force mortel en combat."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "aura_carrier",
+            "description": "L'association 5/1 Initiative + Piétinement détruit n'importe quel bloqueur tout en infligeant des dégâts massifs au joueur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "White Weenie & Equipment",
+            "grade": "A",
+            "winrateOrScore": "Score 21.7",
+            "comment": "Tour 2 monstrueux (sans même payer de vie tour 3) qui tue presque tous les bloqueurs grâce à l'Initiative."
+          },
+          {
+            "colors": [
+              "R"
+            ],
+            "archetype": "Red Deck Wins",
             "grade": "A-",
             "winrateOrScore": "Score 21.7",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Jouable dans n'importe quel deck aggro non blanc pour {2} et 2 PV, offrant un attaquant 3/1 Initiative imparable tôt."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fire // Ice",
+            "synergyType": "ping_removal",
+            "description": "La moitié Fire le détruit pour 1 dégât tout en tuant une autre créature à 1 d'endurance."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper",
+            "description": "Un seul mana noir suffit à détruire son endurance de 1 malgré son Initiative."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "artifact_hate",
+            "description": "Étant une créature-artefact, il meurt aussi sur les anti-artefacts comme Disenchant ou Kor Sanctifiers."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : un 3/1 Initiative tour 2 bloque et tue la quasi-totalité des créatures vertes à 1-3 mana.",
+            "Green Ramp & Big Bodies : inflige des dégâts rapides tout en empêchant les bloqueurs terrestres de l'échanger."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : très vulnérable à Pestilence, Crypt Rats et Disfigure.",
+            "Izzet Burn & Spells : meurt sur le moindre ping (Lava Dart, Firebolt, Fireslinger) en vous ayant coûté 2 PV."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -153,6 +207,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "unique-type-line",
+        "french-vanilla",
+        "flavors-of-vanilla"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Porcelain Legionnaire · NPH 19 · EN.",
+      "tier": "C",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

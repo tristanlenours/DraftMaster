@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Windswept Heath est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 46.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Windswept Heath est un fetchland premium (Forêt ou Plaine) qui figure parmi les cartes les plus prisées du cube. Parce qu'il peut aller chercher des bilands (Savannah, Taiga, Bayou, Tundra, Plateau, Scrubland), des shocklands et des Triomes (Jetmir's Garden, Spara's Headquarters, Indatha Triome, Zagoth Triome), il fixe en réalité jusqu'à 5 couleurs sans effort dès le tour 1. Il alimente en prime le cimetière pour Deathrite Shaman et double les déclencheurs de Toucheterre autour du Tour Pivot T4.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Windswept Heath dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Windswept Heath : vous choisirez ainsi la couleur exacte dont vous avez besoin selon la pioche ou le jeu adverse, et vous pourrez chercher un Triome ou un shockland engagé sans perte de rythme. Contre Wasteland, gardez Windswept Heath en jeu non craqué jusqu'au moment où vous avez besoin du mana, ou allez chercher une Plaine/Forêt de base si vous avez déjà vos couleurs. Si Tireless Provisioner ou Nissa, Resurgent Animist est en main, attendez de les poser pour déclencher deux fois Toucheterre dans le même tour.",
+        "keySynergies": [
+          {
+            "cardName": "Savannah",
+            "synergyType": "tutor",
+            "description": "Va chercher Savannah dégagée pour 1 seul point de vie, assurant un mana vert-blanc parfait dès le tour 1."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "enabler",
+            "description": "Envoie un terrain au cimetière dès le tour 1 pour permettre à Deathrite Shaman de produire n'importe quelle couleur dès le tour 2."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "trigger",
+            "description": "Poser puis sacrifier Windswept Heath génère immédiatement deux jetons Trésor ou Nourriture dans le même tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A+",
             "winrateOrScore": "Score 46.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixeur universel capable d'aller chercher n'importe quel Triome ou biland contenant Forêt ou Plaine."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Sécurise vos sorties T1/T2 dégagées sur Savannah ou Temple Garden avec une régularité exemplaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Si vous cherchez un biland ou un Triome trop tôt, Wasteland peut le détruire immédiatement après la résolution du fetch."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Punit le terrain non-base que vous venez de tutoriser et rentabilise votre perte de point de vie."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pressure",
+            "description": "Met une pression sévère sur vos points de vie, rendant coûteuse la combinaison fetchland + shockland (3 PV)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les matchups : sa flexibilité chromatique et sa capacité à chercher un terrain de base ou un Triome s'adaptent à chaque adversaire."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Burn si vous êtes obligé d'enchaîner fetch + shockland pour 3 PV dès les premiers tours."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -142,6 +199,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "cycle-ons-fetchland",
+        "cycle-fetchland",
+        "cycle-nonmana-land"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Windswept Heath · EXP 20 · EN.",
+      "tier": "A+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Lande venteuse",

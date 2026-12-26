@@ -81,20 +81,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Pierre angulaire des archétypes sacrifice du Peasant, Shambling Ghast verrouille le sol dès le tour 1 face aux X/1 et X/2 adverses tout en accélérant votre sortie vers le tour pivot T3-T4 grâce à son jeton Trésor. Sa polyvalence à la mort (-1/-1 ou Trésor artefact) le rend aussi redoutable en défense contre Boros et Azorius qu'en moteur d'accélération et de synergies artefacts en Rakdos et Golgari. Il ne craint véritablement que les anti-bêtes qui exilent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le tour 1 pour dissuader toute attaque d'une 2/1 ou 2/2 (en bloquant, le -1/-1 tue une 2/2 ou achève une seconde 1/1). La séquence royale consiste à jouer Deadly Dispute tour 2 en sacrifiant Shambling Ghast : vous piochez deux cartes et créez deux Trésors, ce qui vous permet de déployer une menace à 4 mana dès le tour 3. Choisissez le -1/-1 en priorité pour éliminer un moteur X/1 comme Rosie Cotton of South Lane ou Deep-Cavern Bat.",
+        "keySynergies": [
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "combo",
+            "description": "Combo emblématique du tour 2 : pioche deux cartes et génère deux Trésors pour exploser dès le tour 3."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "engine",
+            "description": "Le jeton Trésor généré à la mort du Ghast est un artefact prêt à alimenter le drain et les Constructs de l'Anvil."
+          },
+          {
+            "cardName": "Ravenous Squirrel",
+            "synergyType": "payoff",
+            "description": "La mort du Ghast puis le sacrifice du Trésor posent deux marqueurs +1/+1 sur l'Écureuil pour un seul tour 1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B-",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A-",
             "winrateOrScore": "Score 27.6",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Enchaîné à Deadly Dispute tour 2, il produit deux Trésors artefacts et propulse tout le deck."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B+",
+            "winrateOrScore": "Score 27.6",
+            "comment": "Nourrit Ravenous Squirrel deux fois (sa mort puis le sacrifice du Trésor) et fixe les couleurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "removal",
+            "description": "Exile Shambling Ghast au lieu de le laisser mourir, empêchant totalement le Trésor et le -1/-1."
+          },
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "removal",
+            "description": "Exile le Ghast pour un mana sans jamais déclencher sa capacité de mort."
+          },
+          {
+            "cardName": "Glass Casket",
+            "synergyType": "removal",
+            "description": "Neutralise proprement le Ghast par l'exil en privant le joueur noir de sa valeur de mort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant (bloque favorablement les 2/1 et 2/2 et punit les X/1 avec son -1/-1)",
+            "Azorius Fliers & Bounce Value (tue facilement Novice Inspector ou Thraben Inspector tout en accélérant votre sortie)"
+          ],
+          "unfavorable": [
+            "Decks blancs et rouges riches en exil (Portable Hole, Glass Casket et Torch the Tower annulent sa raison d'être)",
+            "Simic Eldrazi Spawn & Ramp (peu de cibles pertinentes pour le -1/-1 passé le tour 3)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

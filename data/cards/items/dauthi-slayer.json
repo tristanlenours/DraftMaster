@@ -75,20 +75,75 @@
         "bear-with-set-s-mechanic"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Dauthi Slayer est une horloge noire exigeante en mana ({B}{B}) mais redoutablement efficace en tempo : son Ombre le rend presque impossible à bloquer et son endurance de 2 lui permet de survivre aux pings à 1 dégât (Desert, Fireslinger, Mogg Fanatic) qui punissent Dauthi Horror. L'obligation d'attaquer à chaque tour ne gêne guère son plan de jeu, mais renforce son statut de carte strictement offensive.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Assure-toi d'avoir au moins neuf sources noires pour le jouer régulièrement au tour 2, puis protège la course avec des contres (Daze, Mana Leak) ou du removal. Au tour 3, profite de son attaque imblocable pour enchaîner sur Ninja of the Deep Hours ou le renforcer avec Bonesplitter ou Vulshok Morningstar.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "combo",
+            "description": "Assure une attaque non bloquée au tour 3 pour enclencher le moteur de pioche de Ninja of the Deep Hours."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "équipement",
+            "description": "Fait passer la menace imblocable à 4/2, imposant une horloge létale extrêmement rapide."
+          },
+          {
+            "cardName": "Gray Merchant of Asphodel",
+            "synergyType": "moteur",
+            "description": "Son coût {B}{B} apporte deux précieux points de dévotion au noir tout en mettant déjà la pression sur les points de vie adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D-",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Solide moteur de Ninjutsu si la base de mana supporte {B}{B} tour 2, plus résistant que Dauthi Horror."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Intéressant seulement dans une liste agressive cherchant de la dévotion pour Gray Merchant of Asphodel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disfigure",
+            "synergyType": "removal",
+            "description": "Échange 1-pour-1 à avantage de mana en tuant Dauthi Slayer pour un seul mana noir."
+          },
+          {
+            "cardName": "Soltari Trooper",
+            "synergyType": "bloqueur",
+            "description": "L'une des rares créatures avec l'Ombre du cube ; son initiative lui permet de bloquer et tuer Dauthi Slayer sans mourir (2/2 bloquant une 2/2, mais avec l'initiative Soltari Trooper n'a pas le bonus +1/+1 en défense donc échange 1-pour-1 seulement — attention : Soltari Trooper est 1/1 et ne gagne +1/+1 qu'en attaquant, donc il ne tue pas Dauthi Slayer en bloquant)."
+          },
+          {
+            "cardName": "Dauthi Marauder",
+            "synergyType": "bloqueur",
+            "description": "Possède l'Ombre et une force de 3, obligeant Dauthi Slayer (qui doit attaquer chaque tour) à s'écraser dessus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : contourne tous les bloqueurs verts et punit les tours dédiés à l'accélération.",
+            "Orzhov Extort & Drain : met une pression constante à 2 points par tour qui force l'adversaire à dépenser son removal tôt."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : incapable de bloquer les créatures rapides adverses et vulnérable à tout le burn rouge.",
+            "Rakdos Pestilence Attrition : deux activations de Pestilence ou un simple Dead Weight le gèrent facilement."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

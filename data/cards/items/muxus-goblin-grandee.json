@@ -68,20 +68,65 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang C (Score : 20.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Muxus, Goblin Grandee est la bombe de fin de partie emblématique de Rakdos Gobelins : à son arrivée, il révèle les 6 cartes du dessus de votre bibliothèque et pose gratuitement tous les Gobelins de valeur de mana 5 ou moins. Bien qu'il coûte 6 manas, il peut être triché dès le tour 2 via Goblin Lackey ou accéléré au tour 4–5 pour submerger instantanément le plateau et tuer dans le tour avec la célérité. Sa limite tient à son côté aléatoire (il exige une forte densité de Gobelins dans le deck, idéalement 14+) et à sa vulnérabilité aux contre-sorts.",
       "pedagogy": {
-        "howToPlay": "Jouez Muxus, Goblin Grandee sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Construisez votre deck avec un maximum de créatures Gobelins (et Changelins !) pour fiabiliser les 6 cartes révélées. Si vous avez Goblin Lackey en main de départ, gardez Muxus pour tenter le coup d'éclat au tour 2. Lorsque Muxus résout, empilez soigneusement les capacités d'arrivée en jeu des Gobelins révélés (par exemple Goblin Matron ou les seigneurs) ; si Goblin Warchief ou Goblin Chieftain est touché, toute la vague — Muxus inclus — peut attaquer immédiatement pour un létal massif.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Lackey",
+            "synergyType": "Triche T2",
+            "description": "Combo mythique : connecté au T2, Lackey pose Muxus gratuitement de votre main pour inonder la table dès le début de partie."
+          },
+          {
+            "cardName": "Goblin Warchief",
+            "synergyType": "Célérité & Réduction",
+            "description": "Réduit le coût de Muxus et donne la célérité à toute l'armée révélée pour tuer dans le tour même."
+          },
+          {
+            "cardName": "Goblin Matron",
+            "synergyType": "Tuteur tribal",
+            "description": "Tutorise Muxus directement dans votre main pour préparer votre finisher ou votre combo avec Goblin Lackey."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A",
             "winrateOrScore": "Score 20.7",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Payoff ultime de la tribu, capable de retourner une partie perdue ou de tuer T2 avec Goblin Lackey."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contre un sort à 6 manas pour 2 manas avant que sa capacité d'arrivée ne se déclenche."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse ciblée",
+            "description": "Retire Muxus de votre main dès le T1, coupant court à la menace de Goblin Lackey comme au plan de fin de partie."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath",
+            "description": "Exile Muxus et toute l'armée de Gobelins qu'il vient de poser sur le champ de bataille en une seule carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange (incapable de contenir l'avalanche de Gobelins et de seigneurs posés d'un coup)",
+            "Mardu Vampires Aristocrates & Drain (les removals 1-pour-1 sont totalement débordés par un 3-pour-1 ou 4-pour-1)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (les contre-sorts l'empêchent de toucher le champ de bataille)",
+            "Orzhov/Mono-W Anges & Clercs (ses wraths nettoient efficacement l'explosion de plateau si vous ne tuez pas dans le tour)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

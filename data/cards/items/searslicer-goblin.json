@@ -43,7 +43,8 @@
     "updatedAt": "2026-06-21T13:00:34.911Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Searslicer Goblin est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,23 +71,86 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Searslicer Goblin est un tour 2 proactif taillé pour Rakdos Gobelins : dès que vous attaquez, il génère gratuitement un jeton Gobelin 1/1 à chaque étape de fin. Il fait boule de neige avant le tour pivot T4, gonfle la masse critique pour vos seigneurs tribaux et alimente sans effort les moteurs de sacrifice du cube. Son corps 2/1 reste toutefois fragile face aux antibêtes rapides si vous n'avez pas d'attaquant T1 pour rentabiliser son Raid dès le tour 2.",
       "pedagogy": {
-        "howToPlay": "Jouez Searslicer Goblin sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Séquencez idéalement un tour 1 agressif (Goblin Guide, Goblin Lackey) afin d'attaquer au tour 2 et de déclencher Raid le tour même où Searslicer Goblin arrive en jeu. Protégez-le en n'attaquant avec lui que si le chemin est libre : il suffit qu'une autre créature attaque pour créer votre jeton en fin de tour.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Lackey",
+            "synergyType": "curve-enabler",
+            "description": "Attaque dès le tour 2 pour activer Raid le tour où Searslicer Goblin arrive, tout en forçant l'adversaire à choisir entre bloquer Lackey ou laisser votre armée grandir."
+          },
+          {
+            "cardName": "Goblin Chieftain",
+            "synergyType": "tribal-lord",
+            "description": "Transforme chaque jeton 1/1 généré par Raid en menace 2/2 avec la célérité dès le tour 3, accélérant brutalement la pression."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice-outlet",
+            "description": "Convertit chaque jeton produit à la fin de tour en dégâts directs gratuits pour achever l'adversaire ou nettoyer les bloqueurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B+",
             "winrateOrScore": "Score 21.0",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Tour 2 idéal qui multiplie les corps Gobelins dès le début de partie pour rentabiliser les seigneurs et le sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Élimine à la fois Searslicer Goblin (2 d'endurance) et le premier jeton 1/1 qu'il vient de créer en un seul sort pour un 2-pour-1 net."
+          },
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "removal",
+            "description": "Le détruit instantanément pour 1 mana avant l'étape de fin tout en offrant un regard 1, coupant net la génération de jetons."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "board-wipe",
+            "description": "Balaie simultanément Searslicer Goblin et toute son armée de jetons en un seul sort de zone au tour pivot."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons & 5-Color Chromatic Legends : punit sévèrement les départs lents en inondant la table de Gobelins avant que leurs bombes n'arrivent.",
+            "Izzet Sorciers Spells & Tempo : force le deck contrôle à dépenser ses antibêtes sur un tour 2 sous peine d'être débordé par les jetons."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : les bloqueurs à forte endurance et le gain de vie empêchent d'attaquer sereinement pour déclencher Raid.",
+            "Gruul Loups & Garous Midrange : ses créatures T2/T3 plus grosses bloquent facilement Searslicer Goblin et ses jetons 1/1."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice",
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "intervening-if-clause",
+        "triggered-ability",
+        "raid"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Gobelins et jetons. Soutien pour Sacrifice et récursion. Searslicer Goblin · FDN 332 · EN.",
+      "tier": "C-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Gobelin calcinotrancheur",

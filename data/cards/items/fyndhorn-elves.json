@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "hugues_pauper"
+    "hugues_pauper",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 32.5).",
@@ -107,21 +108,93 @@
         "mana-dork"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Jumeau fonctionnel de Llanowar Elves et Elvish Mystic, Fyndhorn Elves participe à la masse critique d'accélérateurs tour 1 qui fait la force du vert dans hugues_pauper (Tier A+). Pouvoir drafter 2 à 3 elfes à 1 mana garantit des sorties T2 à 3 mana ultra-régulières, indispensables pour imposer des menaces massives avant le tour pivot T4.5 dans un cube sans fast mana artefact.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Privilégiez toujours Fyndhorn Elves au tour 1 face à un biterre engagé ou un cantrip si vous avez un tour 3 fort en main. Face à un adversaire rouge ou noir susceptible d'avoir un ping ou Pestilence, convertissez rapidement son avance de mana en terrains durables (Cultivate, Kodama's Reach) ou en menaces résilientes (Blastoderm, Penumbra Spider). En fin de partie, ne le jetez pas inutilement au combat si vous avez Quirion Ranger ou un sort à Convocation comme Sprout Swarm.",
+        "keySynergies": [
+          {
+            "cardName": "Blastoderm",
+            "synergyType": "Payoff",
+            "description": "Posé dès le tour 3 grâce à l'elfe, cette 5/5 Linceul domine totalement le board durant trois tours critiques."
+          },
+          {
+            "cardName": "Quirion Ranger",
+            "synergyType": "Moteur",
+            "description": "Permet de dégager Fyndhorn Elves pour générer un mana supplémentaire et sécuriser vos drops sur des mains légères en terrains."
+          },
+          {
+            "cardName": "Llanowar Visionary",
+            "synergyType": "Payoff",
+            "description": "Enchaîner tour 1 elfe puis tour 2 Visionary crée une boule de neige de mana et de cartes difficile à rattraper."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Green Ramp & Big Bodies",
             "grade": "A+",
             "winrateOrScore": "Score 32.5",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Double la probabilité d'un départ T1 elfe vers T2 rampe ou T3 Blastoderm."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "A-",
+            "winrateOrScore": "Score 32.5",
+            "comment": "Accélère Silhana Ledgewalker + Aura dès le tour 2-3 et peut lui-même porter Rancor si besoin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mogg Fanatic",
+            "synergyType": "Anti-créature",
+            "description": "Le tue net dès le tour 1 en privant le joueur vert de son accélération."
+          },
+          {
+            "cardName": "Fireslinger",
+            "synergyType": "Anti-créature",
+            "description": "Un seul ping gratuit suffit à raser l'elfe et tous ses congénères 1/1."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Sweeper",
+            "description": "Une unique activation pour {B} nettoie l'elfe en même temps que le reste des petites créatures."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value et Orzhov Extort & Drain : prend une avance de tempo décisive avant que leurs moteurs à 3-4 mana ne démarrent.",
+            "Golgari Recursion & Tortured Existence : accélère le rythme trop vite pour des mains de cimetière lentes."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : Mogg Fanatic, Lava Dart et Arc Lightning punissent les 1/1 à très faible coût.",
+            "Rakdos Pestilence Attrition : les removals à 1 mana et Pestilence neutralisent rapidement l'avantage de mana."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "type-errata",
+        "activated-ability",
+        "mana-dork"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order. Fyndhorn Elves · CMR 228 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

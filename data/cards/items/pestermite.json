@@ -77,20 +77,74 @@
         "tapper"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Pestermite est un couteau suisse tempo d'une efficacité remarquable : 2/1 Vol avec Flash pour {2}{U} qui engage ou dégage n'importe quel permanent à son arrivée. Il permet d'engager un terrain adverse à son entretien pour le ralentir avant le Tour Pivot, d'engager un bloqueur pour ouvrir Ninjutsu, ou de jouer un plan 100 % éphémère à côté des contre-sorts.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Gardez mana ouvert pour Counterspell ou Mana Leak ; si l'adversaire ne joue rien, flashez Pestermite à la fin de son tour ou à son étape d'entretien pour engager un terrain de couleur critique (attention : l'adversaire peut engager ce terrain en réponse, mais le mana se vide à la fin de l'entretien, donc il ne pourra pas jouer de rituel ni de créature !). Contre aggro, flashez-le avant la déclaration des attaquants pour engager la plus grosse menace adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo",
+            "description": "Pestermite arrive en Flash, engage un bloqueur volant si besoin, puis remonte en main via Ninjutsu pour être rejoué."
+          },
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "combo",
+            "description": "Sauve Pestermite d'un removal en Flash et permet de réutiliser son engagement/dégagement au tour suivant."
+          },
+          {
+            "cardName": "Utopia Sprawl",
+            "synergyType": "rampe",
+            "description": "En Simic, Pestermite peut dégager une Forêt enchantée par Utopia Sprawl pour générer 2 manas supplémentaires immédiatement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.6",
+            "comment": "Engage un bloqueur en fin de tour ou au combat puis rentre en main via Ninja of the Deep Hours pour recommencer."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "FAERIES NINJAS TEMPO",
+            "archetype": "Azorius Fliers & ETB Value",
             "grade": "B",
             "winrateOrScore": "Score 19.6",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Se combine parfaitement aux contre-sorts et se rejoue via Kor Skyfisher ou Deputy of Acquittals."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mogg Fanatic",
+            "synergyType": "anti-créature",
+            "description": "Tue cette 2/1 dès son arrivée en jeu pour un seul mana."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper",
+            "description": "Un seul mana noir suffit à balayer Pestermite à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Lava Dart",
+            "synergyType": "anti-créature",
+            "description": "Punit sévèrement les créatures volantes à 1 d'endurance, même depuis le cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp et Selesnya Auras : engage le plus gros attaquant avant le combat ou retarde un sort clé d'un tour à l'entretien.",
+            "Azorius Fliers : brise la parité en engageant un bloqueur ou en jouant en Flash autour des contres."
+          ],
+          "unfavorable": [
+            "Red Deck Wins et Rakdos Pestilence : son endurance de 1 le rend extrêmement fragile face aux pings, Arc Lightning et Pestilence."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

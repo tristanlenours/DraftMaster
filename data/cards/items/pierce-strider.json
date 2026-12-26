@@ -69,20 +69,74 @@
         "type-addition-phyrexian"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Créature incolore de courbe à 4 mana qui combine un corps 3/3 honnête avec une perte directe de 3 points de vie à l'arrivée. Dans un Pauper Cube où chaque point de vie compte autour du T4-T5, il offre aux decks agressifs ou midrange un peu de portée incolore pour finir une partie serrée. Sa limite est son corps moyen pour 4 mana : sans synergie de rejeu ou de pression initiale, il est vite surclassé par les vrais 4-drops colorés du cube.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le comme un haut de courbe agressif tour 4 pour mettre l'adversaire dans la zone létale de vos sorts de burn ou de vos volants. Dans un deck Azorius, n'hésitez pas à le remonter avec Kor Skyfisher ou Deputy of Acquittals (en réponse à un removal) pour déclencher une seconde perte de 3 points de vie. Notez qu'il s'agit d'une perte de vie (« loses 3 life ») et non de dégâts : elle contourne Prismatic Strands !",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Rejeu ETB",
+            "description": "Remonte le Pierce Strider pour infliger 6 points de vie de perte directe en deux tours."
+          },
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "Sauvetage & Rejeu",
+            "description": "Sauve le Strider d'un removal en Flash et prépare un nouveau drain de 3 points de vie."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Finition par récursion",
+            "description": "Permet de le récupérer en boucle en fin de partie pour achever un adversaire retranché derrière un mur de bloqueurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D-",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "C-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Rejouable avec Kor Skyfisher ou Deputy of Acquittals pour drainer 6 points de vie et finir la partie."
+          },
+          {
+            "colors": [
+              "R"
+            ],
+            "archetype": "Red Deck Wins",
+            "grade": "C-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Apporte 3 dégâts garantis et une 3/3 en haut de courbe si vous manquez de finishers rouges."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal peu cher",
+            "description": "L'élimine pour 1 mana avec un gros gain de tempo, même après sa perte de vie."
+          },
+          {
+            "cardName": "Exclude",
+            "synergyType": "Contre-sort 2-pour-1",
+            "description": "Contre la créature avant son arrivée en jeu tout en piochant une carte, annulant le drain."
+          },
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "Gain de vie",
+            "description": "Annule immédiatement la perte de 3 points de vie et ralentit la course."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : met une pression directe sur les points de vie et contourne les préventions de dégâts.",
+            "Azorius Fliers & ETB Value : inflige des dégâts garantis même si la créature est gérée ensuite."
+          ],
+          "unfavorable": [
+            "Green Ramp & Big Bodies : une 3/3 pour 4 mana est rapidement dominée par les créatures vertes.",
+            "Gruul Stompy : trop lent pour concurrencer les statistiques supérieures des créatures adverses."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

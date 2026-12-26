@@ -76,20 +76,74 @@
         "distinct-echo-cost"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Orcish Hellraiser est un tour 2 sur-mesure pour Red Deck Wins, combinant un profil offensif 3/2 et un déclenchement de 2 dégâts directs au joueur lorsqu'il meurt. Son Écho léger ({R}) offre une vraie flexibilité tactique : vous pouvez payer un mana pour continuer à frapper à 3 tout en punissant tout bloqueur, ou refuser l'Écho au tour 3 pour infliger immédiatement 2 dégâts au visage et activer Morbide. Il souffre toutefois des anti-bêtes d'exil ou de renvoi en main qui court-circuitent son effet de mort.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Évaluez votre plan au début du tour 3 : si la voie est libre ou si votre 3/2 met une vraie pression, payez {R} et jouez un sort à 2 manas ; si l'adversaire a déjà posé un bloqueur gênant ou si vous avez Brimstone Volley ou Bone Picker en main, refusez l'Écho pour prendre vos 2 dégâts gratuits et activer Morbide. Attaquez sans crainte dans les bloqueurs 2/2 ou 3/2, car la mort d'Orcish Hellraiser avance quand même votre plan burn. En Rakdos, réanimez-le avec Unearth pour presser 2 dégâts supplémentaires pour un mana noir.",
+        "keySynergies": [
+          {
+            "cardName": "Brimstone Volley",
+            "synergyType": "combo",
+            "description": "Refuser l'Écho à votre entretien inflige 2 dégâts et active Morbide, permettant un enchaînement brutal à 7 dégâts directs dès le tour 3."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "recursion",
+            "description": "Réanime Orcish Hellraiser pour un mana noir afin de menacer de nouveau 3 au combat plus 2 dégâts à sa mort."
+          },
+          {
+            "cardName": "Bone Picker",
+            "synergyType": "sacrifice",
+            "description": "Sacrifier l'Orque à l'Écho réduit le coût de Bone Picker à {B} tout en infligeant 2 dégâts au visage."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C+",
+            "archetype": "Red Deck Wins",
+            "grade": "B",
             "winrateOrScore": "Score 18.3",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "3/2 agressive qui garantit presque toujours 2 à 5 dégâts et punit les échanges au combat."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Excellente cible d'Unearth et déclencheur d'Écho gratuit pour Brimstone Volley ou Bone Picker."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "removal",
+            "description": "Exile Orcish Hellraiser sans le faire mourir, annulant totalement ses 2 dégâts de sortie."
+          },
+          {
+            "cardName": "Unmake",
+            "synergyType": "removal",
+            "description": "Exile en éphémère pour priver le joueur rouge de son déclenchement de mort et de toute récursion."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "tempo",
+            "description": "Renvoie l'Orque en main sans déclencher la mort et impose de repayer son coût puis son Écho."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Burn & Spells : même géré au blast, il laisse 2 dégâts directs sur le joueur adverse.",
+            "Gruul Stompy : échange volontiers au combat contre les tours 2 verts tout en prenant l'avance à la course grâce aux 2 dégâts."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Journey to Nowhere, Oblivion Ring et les effets de renvoi contournent son effet de mort.",
+            "Orzhov Extort & Drain : les gains de vie de Lone Missionary et Aven Riftwatcher effacent facilement son ping de mort."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -70,20 +70,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A- (Score : 26.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Welcoming Vampire est l'un des meilleurs moteurs de pioche blancs du cube (Tier A-), offrant un flux de cartes régulier dès le T3 dans un format où le tour pivot se joue sur l'attrition de créatures. Bien qu'étiquetée Vampire, sa force dépasse largement Mardu Aristocrates : elle s'insère dans Humains, Jetons ou tout deck blanc à courbe basse pour compenser l'essoufflement naturel de la couleur. Sa limite unique est son plafond d'une pioche par tour et sa fragilité (2/3) face aux blasts.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Posez-la au T3 avant de vider le reste de votre main de petites créatures : garder un 1-drop ou un 2-drop pour le T4 garantit une pioche immédiate. Exploitez la clause « une fois par tour » en générant des créatures pendant le tour adverse (via flash ou déclencheurs d'entretien) pour doubler votre pioche. Attention à l'ordre des effets : si un seigneur ou un effet statique fait entrer une créature avec force 3 au lieu de 2, Welcoming Vampire ne se déclenchera pas.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Moteur",
+            "description": "Crée un jeton Humain 1/1 à chaque phase de combat où vous attaquez, garantissant une pioche gratuite à tous vos tours sans dépenser de carte."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "Combo",
+            "description": "Crée un Serpent 1/1 contact mortel à chaque entretien — y compris celui de l'adversaire — pour piocher deux cartes par cycle de tours."
+          },
+          {
+            "cardName": "Jadar, Ghoulcaller of Nephalia",
+            "synergyType": "Moteur",
+            "description": "Produit un Zombie 2/2 à chaque étape de fin si vous n'en contrôlez pas, assurant une pioche constante dans les decks Mardu Aristocrates."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A-",
             "winrateOrScore": "Score 26.4",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Piocheur tribal d'élite qui rentabilise chaque petit Vampire et jeton sacrifiable."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.4",
+            "comment": "Transforme chaque Humain à force ≤2 et chaque jeton d'Adeline en avantage de cartes pur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine son corps 2/3 pour 1 mana en éphémère avant que vous ne puissiez piocher une seule carte."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Empêche de piocher une carte supplémentaire durant votre propre tour, neutralisant complètement le moteur de Welcoming Vampire."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal",
+            "description": "Anti-bête instantané propre qui coupe le moteur de valeur avant le tour pivot T4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : l'avantage de cartes continu sur un corps volant 2/3 domine les guerres d'attrition midrange.",
+            "Gruul Loups & Garous Midrange : permet de remplacer chaque bloqueur chumpé et de ne jamais manquer de ressources face aux grosses créatures."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : un 2/3 pour 3 manas est vulnérable au burn et peut être trop lent si vous êtes déjà sous pression létale.",
+            "Temur/5-Color Dragons Ramp & Bombes : piocher des petites créatures ne suffit pas toujours à répondre aux bombes volantes colossales sans anti-bêtes."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -75,20 +75,75 @@
         "delayed-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur Go-Wide redoutable au tour 3 : ce Bœuf 0/4 avec Vigilance crée trois jetons Guerriers 1/1 rouges engagés et attaquants à chaque attaque grâce à Mobilize 3. Ses 4 d'endurance et sa Vigilance lui permettent d'attaquer quasi impunément puis de rester en défense, tout en déclenchant massivement les payoffs de jetons, d'Alliance et de sacrifice du cube (Rosie Cotton, Arabella, Shocking Sharpshooter, Marionette Apprentice).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Si vous attaquez en même temps avec Dalkovan Packbeasts et Arabella, Abandoned Doll, empilez le trigger d'Arabella en premier puis Mobilize 3 au-dessus : les trois Guerriers 1/1 arrivent avant la résolution d'Arabella et ajoutent immédiatement +3 dégâts et +3 PV ! Rappelez-vous aussi que les Guerriers sont sacrifiés au début de votre étape de fin : profitez-en pour les sacrifier à Deadly Dispute ou déclencher Marionette Apprentice.",
+        "keySynergies": [
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "combo",
+            "description": "Mobilize 3 crée trois jetons d'un coup, déclenchant Rosie Cotton trois fois pour distribuer trois marqueurs +1/+1 à chaque attaque (y compris sur les Packbeasts pour les rendre menaçants)."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "combo",
+            "description": "En empilant Mobilize 3 avant le trigger d'Arabella, chaque attaque ajoute trois créatures de force ≤ 2 au décompte des dégâts directs."
+          },
+          {
+            "cardName": "Shocking Sharpshooter",
+            "synergyType": "payoff",
+            "description": "Inflige 3 dégâts directs à l'adversaire à chaque attaque de Dalkovan Packbeasts, même si tous les jetons sont bloqués."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B+",
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "A-",
             "winrateOrScore": "Score 30.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Génère 3 créatures à chaque combat pour déclencher Rosie Cotton, Lita et les anthems."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.0",
+            "comment": "Synergie explosive avec Arabella et Shocking Sharpshooter pour infliger des dégâts directs massifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Avec 0+4 = 4, Cut Down détruit Dalkovan Packbeasts pour {B} avant la déclaration des attaquants et empêche tout Mobilize."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "removal",
+            "description": "Nettoie en un sort les trois Guerriers 1/1 attaquants si l'adversaire a besoin de préserver ses PV ou ses bloqueurs."
+          },
+          {
+            "cardName": "Annex Sentry",
+            "synergyType": "removal",
+            "description": "Exile Dalkovan Packbeasts (CMC 3) dès le tour suivant, coupant net le moteur de jetons."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Control et Azorius Fliers, qui manquent de bloqueurs au sol pour absorber trois 1/1 chaque tour sans dépenser de vrais removals.",
+            "Orzhov Recursion, où la pression récurrente de trois corps par attaque déborde les échanges 1-pour-1."
+          ],
+          "unfavorable": [
+            "Gruul Ramp, capable de poser dès le tour 3-4 une créature à 4+ de force qui bloque et tue Dalkovan Packbeasts en combat.",
+            "Rakdos et Dimir équipés de Cut Down, Fell ou Bitter Triumph pour le supprimer avant sa première attaque."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

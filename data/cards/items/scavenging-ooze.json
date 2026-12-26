@@ -40,7 +40,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.7).",
@@ -71,23 +72,93 @@
         "hate-graveyard"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Scavenging Ooze est le couteau suisse anti-cimetière par excellence de ce cube : jouable de base dans n'importe quel deck vert, elle neutralise Dimir Reanimator, Uro, Bloodghast, Vengevine et Snapcaster Mage tout en grossissant et en regagnant des points de vie contre aggro. Autour du tour pivot T3.5, elle passe rapidement d'une 2/2 utilitaire à une menace 5/5 ou 6/6 qui domine le combat au sol et stabilise votre total de vie. Sa limite principale est sa forte gourmandise en mana vert ({G} par activation) et sa vulnérabilité initiale à 2/2 au tour 2.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre un deck avec removals à dégâts (Lightning Bolt, Bonecrusher Giant), évitez de la poser au tour 2 sans mana vert ouvert si des créatures sont déjà au cimetière : attendez le tour 3 pour la jouer avec {G} ou {G}{G} disponible afin de pouvoir grossir en réponse au burn ! Contre Dimir Reanimator, gardez toujours {G} ouvert pour exiler Griselbrand ou Archon of Cruelty en réponse à Reanimate ou Animate Dead. Pensez que vous pouvez aussi cibler des sorts non-créatures (comme une cible de Snapcaster Mage ou un sort de Flashback) même si cela ne donne pas de marqueur.",
+        "keySynergies": [
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Tuteur",
+            "description": "Permet de tutoriser Scavenging Ooze au moment exact où l'adversaire remplit son cimetière, tout en alimentant votre propre cimetière en créatures pour la faire grossir."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "Tuteur",
+            "description": "Accès direct à votre meilleure carte anti-cimetière et anti-aggro pour seulement 3 manas."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "Synergie",
+            "description": "Les défausses et sacrifices répétés de Liliana remplissent les deux cimetières de créatures, transformant rapidement Scavenging Ooze en géant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
-            "grade": "B",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
             "winrateOrScore": "Score 24.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Haine de cimetière intégrée, gain de vie contre aggro et menace croissante dans les guerres d'attrition."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.7",
+            "comment": "Excellente créature à 2 manas qui punit les cimetières adverses et devient énorme après les échanges de créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile Scavenging Ooze pour un seul mana quelle que soit la taille qu'elle a atteinte."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "L'élimine facilement au tour 2 tant qu'elle est 2/2 et que vous n'avez pas assez de mana vert (ou de créatures au cimetière) pour la faire passer à 4 d'endurance."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Removal",
+            "description": "Exile Scavenging Ooze gratuitement en éphémère, même en fin de partie lorsqu'elle est devenue énorme."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator et Rakdos Sacrifice : neutralise les cibles de réanimation (Griselbrand, Archon) ainsi que Bloodghast, Gravecrawler et Lingering Souls tout en regagnant de la vie.",
+            "Boros Aggro et Gruul Stompy : après quelques échanges, le gain de vie répété et sa grande taille ferment complètement la porte aux decks agressifs."
+          ],
+          "unfavorable": [
+            "Azorius Control : peu de créatures au cimetière adverse pour la faire grossir et très exposée à Swords to Plowshares, Solitude et Supreme Verdict.",
+            "Tinker & Artifact Ramp : les menaces incolores (Blightsteel Colossus, Karn, Ugin) ignorent son interaction avec le cimetière."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "hate-graveyard"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Scavenging Ooze · SLD 135 · EN.",
+      "tier": "B",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

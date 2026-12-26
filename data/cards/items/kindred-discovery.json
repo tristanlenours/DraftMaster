@@ -73,20 +73,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang C+ (Score : 21.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Kindred Discovery est le moteur de pioche tribal ultime du cube : une fois résolu à 5 manas, chaque créature de votre tribu qui arrive en jeu OU qui attaque vous fait piocher une carte. Dans un format midrange_attrition rempli de générateurs de jetons tribaux (Krenko, Elvish Warmaster, Adeline, Miirym) et de Changelins, cet enchantement ensevelit l'adversaire sous un avalanche de cartes dès le tour où vous le posez si vous avez déjà des attaquants. Sa limite est son coût de {3}{U}{U} qui n'impacte pas le board seul : si vous êtes derrière contre un aggro rapide, vous risquez de mourir avant d'en récolter les fruits.",
       "pedagogy": {
-        "howToPlay": "Jouez Kindred Discovery sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le idéalement en première phase principale lorsque vous avez déjà 2 ou 3 créatures de la tribu prêtes à attaquer : vous piochez immédiatement en phase de combat, rentabilisant vos 5 manas le tour même. Si vous contrôlez un générateur de jetons (Krenko, Mob Boss, Elvish Warmaster, Adeline), attention à ne pas vous meuler involontairement car la pioche de Kindred Discovery n'est PAS optionnelle (« draw a card », pas « may ») ! Protégez-le des anti-enchantements ou acceptez de piocher 3-4 cartes immédiates pour gagner la guerre de ressources.",
+        "keySynergies": [
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "combo",
+            "description": "Activer Krenko en ayant nommé Gobelin vous fait piocher une carte par jeton Gobelin créé, remplissant instantanément votre main."
+          },
+          {
+            "cardName": "Maskwood Nexus",
+            "synergyType": "tribal",
+            "description": "Donne tous les types à toutes vos créatures (y compris vos jetons), garantissant que 100 % de vos créatures déclenchent la pioche."
+          },
+          {
+            "cardName": "Elvish Warmaster",
+            "synergyType": "tribal",
+            "description": "En Simic/Sultai Elfes, chaque Elfe joué crée un jeton Elfe supplémentaire, doublant les pioches d'arrivée en jeu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "A-",
             "winrateOrScore": "Score 21.7",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "S'adapte à n'importe quelle tribu splashant bleu et transforme chaque attaque ou jeton en pioche exponentielle."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.7",
+            "comment": "Recharge complètement votre main en nommant Sorcier, surtout avec des attaquants évasifs comme Mu Yanling ou Sprite Dragon."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "hate",
+            "description": "Détruit Kindred Discovery pour 1-2 manas en éphémère, souvent avant même la phase d'attaque."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Limite drastiquement la pioche de Kindred Discovery à une seule carte par tour, neutralisant totalement son effet boule de neige."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "hate",
+            "description": "Réponse propre à 2 manas en éphémère qui vous fait perdre un tour complet d'investissement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Mardu Vampires, Gruul Loups et tous les decks Midrange qui jouent à l'attrition et ne peuvent pas suivre 2 à 4 pioches par tour.",
+            "Contre Orzhov Anges, où le card advantage massif permet de trouver tous vos removals et menaces."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro, où investir 5 manas sans bloquer ni gérer le board est souvent trop lent.",
+            "Contre Contrôle Bleu/Azorius jouant Narset, Parter of Veils et des contres bon marché."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

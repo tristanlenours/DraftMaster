@@ -68,20 +68,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 22.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Terrain tribal pentacolore taillé sur mesure pour l'archétype Dragons du cube : il corrige les coûts colorés exigeants de Miirym, Tiamat ou The Ur-Dragon tout en offrant une récursion intégrée contre les removals de destruction. Sa capacité de sacrifice récupère aussi bien un Dragon décisif qu'Ugin, the Ineffable, donnant aux decks ramp un second souffle redoutable après le tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Haven of the Spirit Dragon sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez son mana incolore tôt pour vos cailloux à mana et coûts génériques, puis gardez sa capacité pentacolore pour les symboles colorés stricts de vos Dragons. Ne le sacrifiez pas trop vite : attendez la fin du tour adverse pour remonter votre meilleure bombe Draconique du cimetière, ce qui limite l'exposition à la défausse et au hate cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "tribal_fixing",
+            "description": "Corrige facilement le coût tricolore {3}{G}{U}{R} de Miirym et permet de la récupérer du cimetière si l'adversaire réussit à la détruire."
+          },
+          {
+            "cardName": "The Ur-Dragon",
+            "synergyType": "tribal_fixing",
+            "description": "Fournit n'importe quelle couleur manquante pour lancer le boss pentacolore et le ramène en main en fin de partie."
+          },
+          {
+            "cardName": "Ugin, the Ineffable",
+            "synergyType": "recursion",
+            "description": "Seul planeswalker Ugin du cube, directement récupérable depuis le cimetière via la capacité de sacrifice du terrain."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A",
             "winrateOrScore": "Score 22.4",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Fixeur pentacolore dédié aux Dragons et assurance récursion contre les removals de destruction."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
+            "winrateOrScore": "Score 22.4",
+            "comment": "Très solide si votre noyau de finisseurs repose sur Tiamat, The Ur-Dragon, Atarka ou Ugin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "land_hate",
+            "description": "Détruit Haven avant que vous ne puissiez fixer un Dragon ou récupérer une bombe tombée au cimetière."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "graveyard_hate",
+            "description": "Exile le Dragon ciblé du cimetière en réponse au sacrifice, vous faisant perdre un terrain et 2 manas pour rien."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "graveyard_hate",
+            "description": "Peut exiler la créature Dragon ciblée en réponse (pour gagner 2 PV), faisant échouer la récupération."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups d'attrition midrange (Mardu Vampires, Gruul Loups) où remonter un Dragon en fin de partie brise l'équilibre",
+            "Decks contrôle reposant sur la destruction (Doom Blade, Day of Judgment) plutôt que l'exil"
+          ],
+          "unfavorable": [
+            "Decks blancs à removals d'exil (Swords to Plowshares, Path to Exile, Sunfall) qui empêchent vos Dragons d'aller au cimetière",
+            "Rakdos Gobelins Aggro (n'aide pas à lancer vos sorts défensifs colorés en début de partie)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -75,20 +75,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Thought-Stalker Warlock est un tour 3 d'attrition particulièrement bien pensé pour ce cube : au pire, c'est une 2/2 Menace qui force l'adversaire à défausser une carte (déjà un 2-pour-1), et dès que l'adversaire a perdu ne serait-ce qu'un point de vie dans le tour, il se transforme en défausse ciblée qui révèle la main et arrache sa meilleure carte non-terrain. Très facile à activer grâce aux créatures précoces et aux drains Rakdos/Orzhov, il s'intègre naturellement dans les chaînes de récursion et de renvoi en main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne le jouez presque jamais en première phase principale : attaquez d'abord avec vos créatures des tours 1-2 ou déclenchez un point de drain (Oni-Cult Anvil, Voldaren Epicure) avant de le lancer en seconde phase principale pour obtenir l'information complète et choisir la carte défaussée. Si vous n'avez pas pu faire perdre de vie à l'adversaire, évaluez le risque de lui offrir une défausse gratuite de Sneaky Snacker avant de le poser.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Enabler",
+            "description": "Draine 1 PV sans combattre au tour 3 pour garantir la défausse ciblée à coup sûr en seconde phase principale."
+          },
+          {
+            "cardName": "Hero of the Dunes",
+            "synergyType": "Récursion",
+            "description": "Ramène cette créature à valeur de mana 3 depuis le cimetière pour arracher une seconde carte clé à l'adversaire."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Blink / Bounce",
+            "description": "Remonte le Warlock après un combat réussi pour rejouer sa défausse ciblée au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B-",
             "winrateOrScore": "Score 27.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Cible excellente pour la récursion à 3 mana ou le bounce afin de dépouiller la main adverse tout en gardant la pression Menace."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B-",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Les drains d'Oni-Cult Anvil, Marionette Apprentice ou Voldaren Epicure activent sans effort la défausse ciblée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "Anti-défausse",
+            "description": "Si vous n'avez pas infligé de perte de vie avant de le jouer, l'adversaire se fera un plaisir de défausser Sneaky Snacker gratuitement."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Annule le 2-pour-1 et protège la main adverse pour seulement deux mana bleus."
+          },
+          {
+            "cardName": "Hop to It",
+            "synergyType": "Go-Wide",
+            "description": "Trois jetons Lapins bloquent facilement la 2/2 Menace à deux et punissent un tour 3 orienté défausse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : révèle la main adverse et arrache un contre-sort ou un moteur de pioche après une attaque précoce.",
+            "Simic Eldrazi Spawn & Ramp : dépouille l'adversaire de son gros finisseur avant qu'il ne puisse le lancer."
+          ],
+          "unfavorable": [
+            "Selesnya Go-Wide & Anthems : les jetons multiples bloquent facilement Menace et rendent la défausse d'une seule carte insuffisante.",
+            "Boros Go-Wide Aggro & Valiant : une 2/2 pour 3 mana peine à stabiliser le sol si l'adversaire vide déjà sa main."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

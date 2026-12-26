@@ -73,20 +73,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Pilier emblématique du Pauper, Gray Merchant of Asphodel est le véritable finisseur des decks noirs lourds autour du tour pivot T5 : son arrivée en jeu crée souvent un écart de 8 à 14 points de vie instantané, refermant la porte aux decks aggro tout en concluant les guerres d'attrition. Sa limite réside dans sa dépendance à la dévotion au noir ({B}), ce qui demande une base de mana et des permanents résilients (enchantements, créatures {B}{B}) pour dépasser le simple drain de 2.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Développez d'abord vos permanents riches en symboles {B} difficiles à gérer (Pestilence, Chittering Rats, Pillory of the Sleepless) avant de poser le Marchand au tour 5 ou plus tard. En Golgari ou Orzhov, n'hésitez pas à l'échanger au combat si vous avez Tortured Existence, Gravedigger ou Kor Skyfisher pour rejouer son déclencheur en boucle. Attention aux réponses instantanées adverses qui détruisent un de vos permanents noirs sur la pile pour réduire votre dévotion.",
+        "keySynergies": [
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Payoff",
+            "description": "Apporte {B}{B} de dévotion difficile à retirer et permet d'encaisser la perte de vie symétrique grâce au gros soin du Marchand."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Combo",
+            "description": "Permet de recycler Gray Merchant depuis le cimetière pour {B} et de drainer l'adversaire tour après tour jusqu'à la victoire."
+          },
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "Enabler",
+            "description": "Fournit {B}{B} de dévotion dès le tour 3 tout en freinant le développement adverse jusqu'au tour 5."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A",
+            "winrateOrScore": "Score 19.6",
+            "comment": "Conclut la partie après Pestilence en profitant du double {B} de l'enchantement pour un drain décisif."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "B",
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A-",
             "winrateOrScore": "Score 19.6",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Couronne le plan d'usure et d'Extorsion en regagnant la vie perdue et en achevant l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Annule totalement l'effet d'arrivée en jeu pour deux mana et brise le tempo du tour 5."
+          },
+          {
+            "cardName": "Oblivion Ring",
+            "synergyType": "Exil",
+            "description": "Exile le Marchand (empêchant toute boucle avec Tortured Existence ou Gravedigger) et retire ses deux symboles de dévotion."
+          },
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "Anti-créature",
+            "description": "Inflige les 4 dégâts exacts nécessaires pour tuer son endurance de 4 (là où Lightning Bolt échoue) pour un seul mana rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins et Gruul Stompy : un drain de 4 à 6 points de vie au tour 5 annule souvent deux sorts de burn et scelle la course.",
+            "Orzhov Extort & Drain et Rakdos Pestilence Attrition : brise les miroirs d'attrition en créant un différentiel de vie impossible à remonter."
+          ],
+          "unfavorable": [
+            "Dimir Evasion & Ninjutsu Tempo : les contre-sorts bon marché punissent durement un sort sorcery à 5 mana.",
+            "Izzet Burn & Spells : les contres bloquent le drain et le burn nettoie vos permanents de dévotion avant le tour 5."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

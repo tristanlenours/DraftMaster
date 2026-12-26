@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 19.3).",
@@ -73,20 +74,75 @@
         "type-errata"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Moteur de card advantage pur (souvent un 3-pour-1) taillé pour les parties d'attrition qui dépassent le tour pivot T4-T5. Il fixe le mana, sécurise vos terrains et nourrit le cimetière, mais son coût {1}{G}{G} et son corps 2/1 lent cèdent du tempo face aux sorties agressives rapides.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Bloquez une créature adverse puis payez {2} pour le sacrifier avant les dégâts (il n'inflige alors pas ses 2 dégâts de combat) : vous piochez une carte et cherchez deux terrains de base en main. En fin de tour adverse, sacrifiez-le pour sécuriser votre 4e ou 5e terrain et éviter qu'il ne soit exilé sans valeur. Évitez de le laisser tap-out face à Journey to Nowhere ou Unmake si vous pouvez garder {2} ouverts.",
+        "keySynergies": [
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "récursion",
+            "description": "Rejouer Yavimaya Elder en boucle pour {B} transforme le cimetière en usine inépuisable de terrains et de pioche."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "récursion",
+            "description": "Le ramène du cimetière pour un seul mana noir (coût de mana 3) afin de relancer immédiatement un 3-pour-1 complet."
+          },
+          {
+            "cardName": "Wild Mongrel",
+            "synergyType": "synergie",
+            "description": "Les terrains de base excédentaires mis en main servent de carburant gratuit pour gonfler le bâtard en combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "SIMIC RAMP VALUE",
-            "grade": "B-",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B+",
             "winrateOrScore": "Score 19.3",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur de valeur et de récursion majeur, redoutable avec Tortured Existence ou Unearth."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "B",
+            "winrateOrScore": "Score 19.3",
+            "comment": "Sécurise les land drops vers Ulamog's Crusher tout en absorbant une attaque précoce."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "exil",
+            "description": "L'exile sans déclencher la recherche de terrains si vous n'avez pas {2} ouverts pour le sacrifier en réponse."
+          },
+          {
+            "cardName": "Unmake",
+            "synergyType": "exil",
+            "description": "L'exile en éphémère en coupant net son avantage de cartes dès que vous êtes à court de mana."
+          },
+          {
+            "cardName": "Ashes to Ashes",
+            "synergyType": "exil",
+            "description": "L'exile avec une seconde créature sans jamais le laisser mourir ni alimenter votre cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition et Orzhov Extort & Drain : les decks d'échanges 1-pour-1 s'épuisent face à un 3-pour-1 qui garantit tous vos terrains.",
+            "Green Ramp & Big Bodies : creuse un avantage durable en cartes et en mana dans les parties longues."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : un 2/1 à 3 mana suivi de 2 mana pour piocher cède trop de tempo face au burn.",
+            "Dimir Evasion & Ninjutsu Tempo : les menaces volantes ou à ombre ignorent son blocage et les contres punissent son coût de 3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,21 +160,91 @@
         "type-errata"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Yavimaya Elder est un classique de l'attrition verte qui génère à lui seul un 3-pour-1 garanti dès qu'il meurt : deux terrains de base en main plus une carte piochée si vous payez {2} pour le sacrifier. Dans un cube au rythme T3.5, il est toutefois lent et ne rampe PAS (les terrains vont en main, pas en jeu), ce qui explique son classement modeste par rapport aux moteurs modernes. Il retrouve toute sa valeur dans les decks capables de le sacrifier gratuitement (Skullclamp, Natural Order, Recurring Nightmare) pour convertir son déclencheur de mort en avalanches de ressources.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne vous précipitez pas pour payer {2} et le sacrifier hors combat : bloquez d'abord une créature terrestre adverse, puis sacrifiez Yavimaya Elder avant les dégâts de combat pour absorber l'attaque, piocher une carte et chercher deux terrains de base ! Attention : s'il est exilé (Swords to Plowshares, Solitude), vous n'aurez aucun terrain, donc gardez 2 manas ouverts si vous craignez un exil afin de le sacrifier en réponse. Pensez aussi à vérifier qu'il vous reste bien des terrains de base dans la bibliothèque.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur de pioche",
+            "description": "Équiper Skullclamp pour {1} tue instantanément cette 2/1 : vous piochez 2 cartes et cherchez 2 terrains de base, un 4-pour-1 absurde !"
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Récursion",
+            "description": "Sacrifier Yavimaya Elder pour réanimer une autre créature vous offre 2 terrains en prime, créant une boucle de valeur inépuisable."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Sacrifice rentable",
+            "description": "Le sacrifice de l'Elder comme coût additionnel déclenche tout de même sa recherche de deux terrains de base."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
             "winrateOrScore": "Score 19.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent carburant pour Recurring Nightmare, Skullclamp et les stratégies de sacrifice/attrition."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C",
+            "winrateOrScore": "Score 19.3",
+            "comment": "Sécurise vos land drops et sert de corps sacrifiable rentable pour Natural Order."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "L'exil empêche complètement le déclencheur de mort si vous n'avez pas {2} ouverts pour le sacrifier en réponse."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Exil gratuit",
+            "description": "Peut l'exiler gratuitement en réponse ou dès son arrivée quand vous êtes tapé, vous privant de toute valeur."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Vole vos deux terrains de base au moment où Yavimaya Elder meurt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange et Golgari Rock : génère un énorme avantage de cartes face aux decks d'usure qui jouent des removals de destruction.",
+            "Gruul Stompy : absorbe une attaque au sol avant de se sacrifier pour recharger votre main."
+          ],
+          "unfavorable": [
+            "Azorius Control et Azorius Blink : l'exil blanc (Swords, Solitude, Skyclave Apparition) coupe net son déclencheur de mort.",
+            "Sneak Attack et Dimir Reanimator : beaucoup trop lent pour interagir avec un plan combo T2-T3."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "type-addition-human",
+        "type-errata-addition",
+        "type-errata"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Yavimaya Elder · MH2 288 · EN.",
+      "tier": "D",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

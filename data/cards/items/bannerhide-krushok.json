@@ -73,20 +73,75 @@
         "exile-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Créature modulable qui couvre trois temps du cube : un boost permanent en éphémère au tour 2-3 via Renfort, un solide 4/4 Piétinement au tour pivot T4, puis quatre marqueurs +1/+1 tardifs depuis le cimetière via Récupération. Son corps 4/4 sans effet d'arrivée reste toutefois vulnérable aux removals noirs bon marché et aux renvois en main.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez Renfort 2 ({1}{G}) en éphémère durant un combat clé pour gagner un échange tout en plaçant le Krushok au cimetière ; comme c'est une capacité activée, les contre-sorts classiques ne peuvent pas l'arrêter. Posé au tour 4, son 4/4 Piétinement domine le sol et échappe à Lightning Bolt. Récupération ({5}{G}{G}) ne se jouant qu'en rituel, attendez une fenêtre sans removal ouvert avant d'exiler le Krushok.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "porteur",
+            "description": "Renfort 2 puis Récupération 4 transforment une 1/1 Défense talismanique presque imblocable en menace géante."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "tempo",
+            "description": "Sur le corps 4/4 Piétinement, Rancor porte l'attaque à 6/4 et rend tout blocage ruineux dès le tour pivot."
+          },
+          {
+            "cardName": "Wild Mongrel",
+            "synergyType": "cimetière",
+            "description": "Permet de défausser le Krushok gratuitement pour gagner un combat puis de rentabiliser sa Récupération en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY",
-            "grade": "C",
+            "archetype": "Gruul Stompy",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Courbe flexible entre trick de combat T2, 4/4 Piétinement T4 et finition tardive depuis le cimetière."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Renfort 2 est une capacité activée qui renforce durablement Silhana Ledgewalker sans craindre Counterspell."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cast Down",
+            "synergyType": "removal",
+            "description": "Élimine le 4/4 pour deux mana en éphémère et punit aussi la cible visée par Récupération en réponse."
+          },
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "removal",
+            "description": "Ses 4 dégâts pour un seul mana rouge répondent exactement au corps 4/4 du Krushok."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "tempo",
+            "description": "Renvoyer en main le Krushok ou une créature chargée de ses marqueurs +1/+1 efface totalement l'investissement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : 4 d'endurance échappe à Lightning Bolt et stabilise la course au sol dès le tour 4.",
+            "Gruul Stompy miroir : Renfort 2 remporte les combats décisifs et Récupération débloque les boards figés."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Man-o'-War et Mist Raven punissent sévèrement les marqueurs +1/+1 et les 4-drops sans ETB.",
+            "Rakdos Pestilence Attrition : les removals durs bon marché neutralisent le corps 4/4 sans perdre de tempo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

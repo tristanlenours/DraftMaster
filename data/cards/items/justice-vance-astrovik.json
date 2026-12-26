@@ -76,20 +76,75 @@
         "rescue-nonland"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Pièce maîtresse de l'archétype Azorius Bounce au tour 3 : ce volant 2/2 remonte un permanent non-terrain et non-jeton à son arrivée, puis accumule un marqueur +1/+1 à chaque fois qu'un autre de vos permanents non-terrains repart en main. Il convertit vos boucles de valeur en véritable clock aérienne qui grossit vite hors de portée des petits removals. Sa limite est double : son ETB ne peut pas cibler les jetons et son corps 2/2 initial reste vulnérable avant le premier marqueur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne le jouez pas à vide sur un tour 3 face à un removal bon marché si vous pouvez attendre le tour 4 pour le protéger ou déclencher immédiatement un rebond dans la foulée. Notez bien la subtilité des règles : son ETB exige un permanent non-jeton, mais sa seconde capacité se déclenche même quand vous remontez l'un de vos propres jetons (par exemple un Indice ou un jeton Faerie avec Sunpearl Kirin). Si l'adversaire n'a aucune bonne cible, remontez l'un de vos propres permanents à ETB pour le faire grossir immédiatement en 3/3.",
+        "keySynergies": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce",
+            "description": "Remonte un de vos permanents en Flash pour ajouter un marqueur +1/+1 sur Justice, parfois en réponse à un sort de dégâts."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "bounce",
+            "description": "Déclenche la croissance de Justice dès le tour suivant pour un seul mana blanc tout en recyclant un ETB."
+          },
+          {
+            "cardName": "This Town Ain't Big Enough",
+            "synergyType": "bounce",
+            "description": "Coûte {1}{U} en ciblant l'un de vos permanents, faisant grossir Justice tout en temporisant l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "A-",
             "winrateOrScore": "Score 29.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Payoff dédié qui transforme chaque rebond de Sunpearl Kirin ou Nurturing Pixie en pression aérienne croissante."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "B-",
+            "winrateOrScore": "Score 29.5",
+            "comment": "Profite des rebonds de Mirkwood Nurturer et Stickytongue Sentinel pour devenir une menace volante respectable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Tant que Justice reste 2/2, son total force+endurance de 4 le rend vulnérable à Cut Down pour {B}."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "removal",
+            "description": "Inflige -3/-3 en Flash, éliminant Justice même après son premier marqueur +1/+1."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "Inflige 2 dégâts en éphémère pour l'abattre avant qu'il ne reçoive de marqueur +1/+1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp, Fight & Landfall : remonte leurs créatures coûteuses et survole rapidement leurs bloqueurs terrestres.",
+            "Golgari Food, Sacrifice & Graveyard : peut remonter des permanents clés non-jetons et grossir au-dessus de leurs removals légers."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : son ETB ne peut pas détruire les jetons et il meurt vite face aux sorts de burn.",
+            "Dimir Draw-Two & Control : se fait répondre efficacement par Cut Down ou Fell avant de pouvoir capitaliser sur ses marqueurs."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

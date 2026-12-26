@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.7).",
@@ -76,21 +77,73 @@
         "unique-type-line"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Coiling Oracle est l'archétype même de la carte de valeur Pauper : pour 2 mana, elle ne coûte jamais de carte et accélère votre mana environ 40 % du temps tout en laissant un corps 1/1 bloqueur. Elle fait le pont parfait entre les tours initiaux et le Tour Pivot en Green Ramp, tout en servant d'excellente cible à remonter en main pour Ninja of the Deep Hours ou les effets de blink. C'est un staple fiable qui brille dans presque tous les decks Simic ou Bant.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le dès le tour 2 pour maximiser l'impact d'un terrain gratuit mis en jeu (note : le terrain arrive dégagé si c'est un terrain de base !). Si vous avez Ponder ou Preordain, profitez-en pour placer un terrain sur le dessus de votre bibliothèque avant de lancer Coiling Oracle et garantir l'accélération.",
+        "keySynergies": [
+          {
+            "cardName": "Ponder",
+            "synergyType": "enabler",
+            "description": "Permet d'organiser le dessus de la bibliothèque pour poser un terrain garanti sur l'ETB de l'Oracle."
+          },
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "engine",
+            "description": "Remonte Coiling Oracle en main après une attaque non bloquée pour rejouer son effet de ramp/pioche."
+          },
+          {
+            "cardName": "Ulamog's Crusher",
+            "synergyType": "payoff",
+            "description": "L'accélération et la pioche de l'Oracle aident à atteindre rapidement les 8 mana du finisseur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP VALUE",
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.7",
+            "comment": "Tour 2 idéal qui accélère le mana ou remplace la carte tout en achetant du temps contre aggro."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
             "grade": "B+",
             "winrateOrScore": "Score 20.7",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Très bon splash vert à recycler avec Kor Skyfisher ou Deputy of Acquittals."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Exclude",
+            "synergyType": "counter",
+            "description": "Contre Coiling Oracle avant son ETB tout en piochant une carte, retournant complètement la valeur."
+          },
+          {
+            "cardName": "Fire // Ice",
+            "synergyType": "removal",
+            "description": "Fire élimine le corps 1/1 en même temps qu'un autre accélérateur comme Llanowar Elves."
+          },
+          {
+            "cardName": "Arc Lightning",
+            "synergyType": "removal",
+            "description": "Nettoie l'Oracle et vos autres petites créatures utilitaires d'un seul sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange et contrôle où le card advantage gratuit et l'avance en mana créent un effet boule de neige."
+          ],
+          "unfavorable": [
+            "Red Deck Wins très rapide où une 1/1 peine à contenir la pression initiale."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -122,6 +175,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-rvr-c-two-color",
+        "cycle",
+        "unique-type-line"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Coiling Oracle · 2X2 375 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

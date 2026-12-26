@@ -78,20 +78,73 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Rescue, Pepper Potts est une pièce multifonction taillée sur mesure pour Azorius Bounce et les decks artefacts bleus : 2/1 vol à Flash qui sauve une créature ou recycle un artefact à l'arrivée, en passant 3/2 vol si vous remontez un artefact ! Dans un cube rempli d'Indices, de Cryogen Relic et de Thraben Inspector, atteindre la taille 3/2 vol à vitesse d'éphémère dès le tour 2-3 est remarquablement facile.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Gardez Rescue en main pour réagir à un antibête adverse sur une créature clé, ou lancez-la en fin de tour pour remonter Cryogen Relic, Futurist Forge ou un jeton artefact (attention : remonter un jeton le fait disparaître, mais donne quand même le marqueur +1/+1 à Rescue !). Vérifiez toujours si l'adversaire a un burn à 2 dégâts ouvert : tant que sa capacité d'arrivée est sur la pile, Rescue est encore 2/1 et vulnérable à Burst Lightning avant de recevoir son marqueur +1/+1.",
+        "keySynergies": [
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "artifact_bounce",
+            "description": "Remonter cet artefact en Flash fait piocher une carte sur son départ ET transforme Rescue en 3/2 vol immédiatement."
+          },
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "etb_value",
+            "description": "Sauve l'Inspecteur ou le remonte pour rejouer un nouvel Indice ; vous pouvez aussi remonter un Indice si vous préférez le marqueur +1/+1 immédiat."
+          },
+          {
+            "cardName": "Floodpits Drowner",
+            "synergyType": "bounce_engine",
+            "description": "La sauve d'un antibête en Flash et vous permet de réutiliser son effet d'étourdissement au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
             "winrateOrScore": "Score 24.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Sauve un permanent d'un antibête en Flash ou recycle Cryogen Relic / un artefact pour devenir une 3/2 vol."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B-",
+            "winrateOrScore": "Score 24.1",
+            "comment": "Remonte un artefact à ETB (Cryogen Relic, Futurist Forge) tout en déployant une menace aérienne 3/2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "instant_removal",
+            "description": "Lancée en réponse à sa capacité d'arrivée, Burst Lightning tue Rescue (2/1) avant qu'elle ne reçoive son marqueur +1/+1."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "cheap_removal",
+            "description": "La détruit pour {B} aussi bien en 2/1 (somme 3) qu'une fois boostée en 3/2 (somme 5) !"
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "artifact_hate",
+            "description": "En tant que créature-artefact, Rescue tombe aussi sous le coup du mode anti-artefact de Thraben Charm."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Control & Orzhov Recursion : punit les antibêtes en rituel en sauvant vos créatures en Flash tout en générant de la valeur."
+          ],
+          "unfavorable": [
+            "Rakdos Artifacts & Izzet Spells : sa nature de créature-artefact à 1 d'endurance initiale l'expose à tous les burns et anti-artefacts."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

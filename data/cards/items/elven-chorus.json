@@ -71,20 +71,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D+ (Score : 18.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de pioche virtuel et d'accélération chromatique qui transforme n'importe quel board de créatures en machine à enchaîner les sorts dès le tour pivot T4. Dans Golgari Elfes ou 5-Color Legends, chaque créature devient un mana dork de n'importe quelle couleur, permettant de vider le dessus de la bibliothèque tout en fixant ses splashes. Sa principale faiblesse est de ne rien faire seul au tour 4 si votre champ de bataille est vide.",
       "pedagogy": {
-        "howToPlay": "Jouez Elven Chorus sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez-le lorsque vous contrôlez déjà 2 à 3 créatures (ou T3 après un dork) pour profiter aussitôt de la capacité de mana — gardez en tête que les nouvelles créatures lancées du dessus souffrent du mal d'invocation et ne peuvent pas se taper immédiatement. Conservez un terrain fetch ou un tuteur pour mélanger votre bibliothèque dès qu'un terrain ou un non-créature bloque le sommet.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Warmaster",
+            "synergyType": "Générateur de corps",
+            "description": "Crée des jetons Elfes qui se transforment dès le tour suivant en producteurs de mana de toute couleur pour enchaîner le dessus du deck."
+          },
+          {
+            "cardName": "Realmwalker",
+            "synergyType": "Moteur de pioche",
+            "description": "Double l'accès au sommet de la bibliothèque et renforce la densité de créatures lançables en chaîne."
+          },
+          {
+            "cardName": "Collected Company",
+            "synergyType": "Accélérateur de plateau",
+            "description": "Dépose deux créatures en fin de tour adverse qui pourront se taper pour du mana dès votre tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "B"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.7",
+            "comment": "Excellent moteur de milieu de partie dès que le deck dépasse 20 créatures."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
             "winrateOrScore": "Score 18.7",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Fixe les cinq couleurs via vos créatures et alimente le flot de menaces."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Destruction d'enchantement",
+            "description": "Détruit l'enchantement pour 1 à 2 manas de manière quasi incontrable avant qu'il ne génère de la valeur."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "Destruction d'enchantement",
+            "description": "Répond proprement en éphémère avec un net avantage de tempo de 2 manas."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath d'exil",
+            "description": "Nettoie toutes vos créatures d'un coup, laissant Elven Chorus inerte sans source de mana sur table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain (le flux continu de créatures depuis la bibliothèque épuise les anti-créatures 1-pour-1)",
+            "Gruul Loups & Garous Midrange (le snowball de mana et de présence sur table domine les parties d'attrition)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (passer le tour 4 sans ajouter de bloqueur expose à un kill rapide)",
+            "Izzet Sorciers Spells & Tempo (cible vulnérable aux contre-sorts peu coûteux qui punissent un investissement de 4 manas)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

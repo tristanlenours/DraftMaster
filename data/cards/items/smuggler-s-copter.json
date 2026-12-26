@@ -42,7 +42,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Smuggler's Copter est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Pont malin entre Izzet Spells et Dragons : ce bloqueur 0/4 à 2 manas freine les tribus agressives tout en accumulant des marqueurs braise à chaque éphémère ou rituel lancé. Une fois transformé en Dragon 4/4 vol autour du tour 4 ou 5, il devient un moteur de dégâts directs redoutable qui nettoie le plateau adverse ou termine les PV à chaque sort. Attention toutefois : il exige une vraie densité d'éphémères/rituels coûteux en mana et ne brille pas dans un pur deck Dragons orienté créatures.",
       "pedagogy": {
-        "howToPlay": "Jouez Smuggler's Copter sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez Smoldering Egg au tour 2 pour encaisser les assauts de Gobelins ou Humains (son endurance de 4 résiste à Lightning Bolt). Rappelez-vous qu'il compte le mana réellement dépensé pour vos sorts : les réducteurs de coût comme Baral ou Goblin Electromancer ralentissent légèrement sa transformation, tandis que des sorts à 3-4 manas comme Flame of Anor ou Memory Deluge le retournent en deux coups. Notez que sa transformation ne déclenche pas d'effets d'arrivée en jeu, mais il est déjà un Dragon quand vous le lancez.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "moteur",
+            "description": "Ajoute 3 marqueurs braise en un seul sort tout en générant du card advantage, puis inflige 2 dégâts bonus une fois l'Œuf transformé."
+          },
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "moteur",
+            "description": "Fournit 4 marqueurs braise en éphémère et alimente votre main en sorts pour mitrailler l'adversaire avec Ashmouth Dragon."
+          },
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "tribal",
+            "description": "Smoldering Egg étant déjà un Dragon en entrant, il déclenche Dragon Tempest dès le tour 2 et donne la célérité à vos autres Dragons."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 18.0",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Excellente défense T2 contre aggro qui se mue en finisher volant et moteur de burn dès le milieu de partie."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Compte comme Dragon dès la face recto, mais manque parfois d'éphémères et rituels pour se retourner vite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile proprement son corps 0/4 pour 1 mana avant ou juste après sa transformation, annihilant tout le temps investi."
+          },
+          {
+            "cardName": "Bloodchief's Thirst",
+            "synergyType": "removal",
+            "description": "Gère Smoldering Egg pour un seul mana noir sans jamais être gêné par ses 4 points d'endurance."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "removal",
+            "description": "Contourne son endurance de 4 pour 1 mana et 4 PV, tuant aussi bien l'Œuf que le Dragon 4/4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins et Mono-W Humains : le mur 0/4 stoppe net les créatures T1-T2 avant que le Dragon ne nettoie le reste du board.",
+            "Golgari Elfes : les 2 dégâts par sort du Dragon déciment les mana dorks et seigneurs fragiles."
+          ],
+          "unfavorable": [
+            "Contrôle Blanc/Noir : les removals durs peu chers punissent l'investissement de mana avant le retournement.",
+            "Decks Dragons/Ramp rapides : un 0/4 défenseur n'exerce aucune pression sur les decks qui accélèrent vers de grosses bombes."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -142,6 +199,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "crew",
+        "animate-self",
+        "animate"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Smuggler's Copter · KLD 235 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

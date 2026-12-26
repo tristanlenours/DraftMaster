@@ -54,7 +54,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Atraxa, Grand Unifier est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -82,9 +83,26 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A- (Score : 27.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Bombe emblématique des archétypes 5-Couleurs Légendes et triche de créatures, Atraxa combine un corps 7/7 quasiment imbattable en combat (vol, vigilance, contact mortel, lien de vie) avec un rechargement massif de 3 à 5 cartes dès son arrivée en jeu. Même si le tour pivot du cube est T4, sa capacité à stabiliser instantanément les points de vie et à enterrer l'adversaire sous l'avantage de cartes justifie amplement son coût de 7 manas ou son déploiement anticipé via Kaalia ou Reanimate. Elle appartient aussi à la tribu des Anges, ce qui lui permet de profiter des synergies tribales blanches.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Diversifiez les types de cartes de votre deck (terrains, créatures, éphémères, rituels, artefacts, enchantements, planeswalkers) pour maximiser le nombre de cartes récupérées sur les 10 révélées. Cherchez prioritairement à la tricher T3–T4 via Kaalia of the Vast ou Reanimate plutôt que d'attendre 7 manas naturels. Une fois en jeu, attaquez agressivement : vigilance et contact mortel lui permettent de verrouiller simultanément l'attaque et la défense.",
+        "keySynergies": [
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "combo",
+            "description": "Pose Atraxa gratuitement en jeu, engagée et attaquante dès le tour 4 tout en déclenchant son effet de révélation des 10 cartes."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Ramène Atraxa du cimetière pour un seul mana noir, le lien de vie compensant immédiatement la perte de 7 points de vie."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "payoff",
+            "description": "Protège Atraxa d'un anti-bête et déclenche son arrivée en jeu jusqu'à deux fois supplémentaires pour enterrer l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
@@ -93,12 +111,48 @@
               "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Payoff ultime du deck grâce aux fixeurs 5 couleurs, offrant stabilisation immédiate et énorme avantage de cartes."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "A-",
             "winrateOrScore": "Score 27.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Excellente cible à tricher avec Kaalia of the Vast ou Reanimate, tout en comptant comme Ange pour les synergies tribales."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Empêche Atraxa de toucher le champ de bataille et neutralise totalement son déclencheur d'arrivée en jeu."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Retire Atraxa de la main avant qu'elle ne soit lancée ou posée via Kaalia (attention toutefois à ne pas alimenter un Reanimate adverse)."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile définitivement ce corps 7/7 pour un mana afin d'empêcher tout lien de vie, réanimation ou clignotement ultérieur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins et decks aggro, complètement stoppés par le lien de vie et la vigilance d'une 7/7 volante.",
+            "Midrange attrition (Vampires, Loups), incapable de suivre un différentiel de 4 cartes gratuites."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers et decks tempo riches en contre-sorts qui empêchent Atraxa de se résoudre."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -135,6 +189,25 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:sneak_show",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "mechanical-foreshadow",
+        "repeatable-lifegain",
+        "lifegain"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation, Cinq couleurs et légendes. Soutien pour Sneak and Show. Sephiroth, the Savior · FCA 49 · EN.",
+      "tier": "B",
       "metaBonus": 8,
       "metaRole": "key"
     }

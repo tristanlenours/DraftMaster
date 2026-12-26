@@ -48,7 +48,8 @@
   "presentInCubes": [
     "titou_tribal",
     "cedric_cube",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ertai Resurrected est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -76,21 +77,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B+ (Score : 23.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Kaito Shizuki est un planeswalker de tempo Dimir très solide au tour 3 grâce à sa capacité unique de disparaître (phase out) à la fin du tour où il arrive, le rendant intouchable pendant tout le tour adverse suivant. Dans un cube tribal où la bataille pour le board est féroce, il excelle dans les decks qui déploient une créature rapide T1–T2 : son +1 se transforme alors en pioche pure gratuite chaque tour, tandis que son -2 génère un Ninja 1/1 imblocable qui assure lui-même les attaques futures. Il ne brille pas par des synergies tribales directes mais apporte un moteur de pioche durable et difficile à contester.",
       "pedagogy": {
-        "howToPlay": "Jouez Ertai Resurrected sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez Kaito au tour 3 après avoir attaqué avec une créature T1 ou T2 : son +1 vous fait piocher sans défausser, puis il disparaît en fin de tour pour revenir intact au tour 4. Si vous n'avez pas d'attaquant sur table au tour 3, utilisez son -2 pour créer le Ninja 1/1 imblocable qui garantira vos pioches pures aux tours suivants. Ne cherchez pas forcément son ultime à -7 sauf en partie verrouillée : la vraie force de Kaito est d'accumuler 3 à 4 cartes gratuites tout en forçant l'adversaire à détourner ses attaques.",
+        "keySynergies": [
+          {
+            "cardName": "Changeling Outcast",
+            "synergyType": "enabler",
+            "description": "Tour 1 imblocable qui garantit une attaque au tour 3 pour que Kaito pioche une carte pure dès son arrivée."
+          },
+          {
+            "cardName": "Goro-Goro and Satoru",
+            "synergyType": "payoff",
+            "description": "Le Ninja 1/1 imblocable créé par le -2 de Kaito déclenche facilement un Dragon 5/5 volant si vous lui donnez la célérité."
+          },
+          {
+            "cardName": "Vampire of the Dire Moon",
+            "synergyType": "enabler",
+            "description": "Tour 1 noir qui attaque tôt pour activer Kaito puis protège efficacement le planeswalker grâce au contact mortel."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B",
             "winrateOrScore": "Score 23.9",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Excellent moteur de pioche protégé en splash noir (Grixis tempo), très difficile à déloger au tour 3."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "B",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Carte de valeur polyvalente qui s'insère dans tout deck Dimir/Esper/Grixis capable d'attaquer tôt."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "removal",
+            "description": "Élimine proprement Kaito pour 2 manas dès qu'il revient de sa phase de disparition."
+          },
+          {
+            "cardName": "Anguished Unmaking",
+            "synergyType": "removal",
+            "description": "Exile Kaito en éphémère à son retour en jeu, avant qu'il ne puisse accumuler trop d'avantage de cartes."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Empêche Kaito de toucher la table au tour 3 pour un seul mana bleu, annulant son immunité de phase out."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôles et midrange lents (5-Couleurs, Orzhov), incapables de le tuer le tour où il arrive à cause du phase out."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins et Elfes larges qui peuvent attaquer Kaito en masse dès son retour en jeu au tour 4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -141,6 +194,23 @@
       "tier": "C+",
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "counterspell-ability",
+        "counterspell",
+        "blue-effect"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Ertai Resurrected · DMU 339 · EN.",
+      "tier": "B-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Ertaï revenu à la vie",

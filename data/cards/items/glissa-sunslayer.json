@@ -47,7 +47,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Glissa Sunslayer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,24 +75,96 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B+ (Score : 23.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Glissa Sunslayer est l'une des menaces à 3 manas les plus oppressantes de ce cube orienté créatures : sa combinaison initiative + contact mortel la rend quasiment imbattable en combat, capable de détruire même les plus gros Dragons ou Loups sans subir de dégâts. De type Elfe, elle s'intègre naturellement dans Golgari Elfes tout en offrant une boîte à outils redoutable sur dégâts de combat : pioche récurrente, destruction d'enchantements clés (Dragon Tempest, Kindred Discovery, Virtue of Loyalty) ou retrait de compteurs (planeswalkers, compteurs bouclier, sagas). Son point faible reste son endurance de 3 face aux sorts de dégâts directs et à l'exil.",
       "pedagogy": {
-        "howToPlay": "Jouez Glissa Sunslayer sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Attaquez sans hésiter dès le tour 4 : aucun bloqueur non-indestructible sans initiative ne peut survivre à Glissa, forçant l'adversaire à soit chump-bloquer, soit encaisser l'un de ses trois modes. N'oubliez pas que le mode « retirer jusqu'à 3 compteurs » peut cibler vos propres Sagas (comme Binding the Old Gods) pour rejouer leur chapitre I indéfiniment, ou achever un planeswalker adverse comme Sorin.",
+        "keySynergies": [
+          {
+            "cardName": "Ezuri, Renegade Leader",
+            "synergyType": "Combo combat & Tribal Elfe",
+            "description": "Protège Glissa via la régénération et lui donne +3/+3 et le piétinement : avec contact mortel + initiative + piétinement, un seul dégât suffit pour tuer chaque bloqueur et le reste passe au joueur !"
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "Synergie piétinement",
+            "description": "Octroie +2/+0 et le piétinement à Glissa dès le T3/T4, garantissant qu'elle inflige des dégâts de combat au joueur même face à des bloqueurs."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Synergie tribale Elfe",
+            "description": "Glissa bénéficie de son type Elfe pour recevoir +1/+1 et augmenter la production de mana de l'Archidruide."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.7",
+            "comment": "Elfe légendaire d'élite qui domine totalement le combat terrestre et punit les enchantements et planeswalkers adverses."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "B+",
             "winrateOrScore": "Score 23.7",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Excellent tour 3 légendaire pour stabiliser la table et enchaîner sur Jodah ou des sagas comme Binding the Old Gods."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature rapide",
+            "description": "Élimine cette 3/3 pour un seul mana rouge avant qu'elle ne puisse dominer la phase de combat."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie gratuitement Glissa en main grâce à son statut de créature légendaire avant les dégâts de combat."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil direct",
+            "description": "Exile Glissa proprement pour 1 mana en ignorant sa domination au combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Mono-W Humains : initiative + contact mortel verrouille totalement le sol contre leurs créatures gonflées aux compteurs +1/+1.",
+            "Orzhov Anges / Enchantements & Planeswalkers : retire les compteurs bouclier de Sanctuary Warden, détruit Virtue of Loyalty ou Kindred Discovery et tue Sorin."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Izzet Sorciers : les anti-créatures à 3 dégâts (Lightning Bolt, Abrade, Flame of Anor) et les jetons jetables limitent son impact.",
+            "Contrôle Blanc : Swords to Plowshares, Path to Exile et Karakas la gèrent à moindre coût."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Glissa Sunslayer · ONE 202 · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Glissa Tuesoleil",

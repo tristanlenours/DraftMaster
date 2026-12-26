@@ -68,20 +68,75 @@
         "refund"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Accélérateur et fixeur explosif à vitesse d'éphémère qui pose deux terrains de base DÉGAGÉS, vous laissant aussitôt deux manas disponibles pour enchaîner un sort ou réagir pendant le tour adverse. Sa faiblesse critique dans ce cube est son coût additionnel de sacrifice de terrain : si un joueur bleu la contre, vous perdez à la fois le sort et votre terrain.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne lancez JAMAIS Harrow face à un adversaire bleu gardant du mana dégagé (Counterspell, Mana Leak, Daze, Force Spike), sauf si vous l'avez forcé à s'engager en fin de tour. Profitez des deux terrains dégagés pour enchaîner un sort à 2 manas juste après (Wall of Roots, Ram Through, Mana Leak), ou jouez-la en combat pour un double Landfall surprise (Steppe Lynx, Grazing Gladehart, Plated Geopede).",
+        "keySynergies": [
+          {
+            "cardName": "Werebear",
+            "synergyType": "synergie",
+            "description": "Envoie deux cartes au cimetière d'un coup — Harrow et le terrain sacrifié — accélérant fortement le Seuil 7."
+          },
+          {
+            "cardName": "Grazing Gladehart",
+            "synergyType": "combo",
+            "description": "Double déclencheur Landfall à vitesse d'éphémère pour +4 points de vie surprise en réponse au burn."
+          },
+          {
+            "cardName": "Steppe Lynx",
+            "synergyType": "combo",
+            "description": "Donne +4/+4 à vitesse d'éphémère en plein combat pour un blocage ou une attaque létale imprévisible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Accélération et fixation éphémères très souples, mais très risquées contre les decks à contre-sorts."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Remplit rapidement le cimetière pour Werebear, Gurmag Angler et Hooting Mandrills tout en fixant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Le sacrifice de terrain étant un coût additionnel, un contre-sort vous inflige un 2-pour-1 désastreux en mana et en cartes."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre",
+            "description": "Punition catastrophique au tour 3 qui peut faire basculer la partie immédiatement."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "contre",
+            "description": "Rend Harrow presque injouable tant que le joueur bleu conserve deux manas ouverts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : sans contre-sorts en face, fixe sans danger un splash et accélère vers vos finisseurs.",
+            "Rakdos Pestilence Attrition : aucun risque de contre-sort, permettant de jouer en éphémère tout en montant vite à 5+ manas."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : la simple menace de Mana Leak ou Counterspell bloque la carte en main.",
+            "Dimir Evasion & Ninjutsu Tempo : Daze, Mana Leak et Counterspell transforment Harrow en piège mortel."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

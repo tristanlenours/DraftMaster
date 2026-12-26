@@ -66,20 +66,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sweeper unilatéral dévastateur dans un cube tribal rempli de boards larges (Elfes, Gobelins, Humains, Loups). Lancé depuis la main, son double X reste coûteux (5 manas pour 2 dégâts), mais pioché en Miracle autour du tour pivot T4-T5, il nettoie tout le champ de bataille adverse sans toucher vos créatures tout en infligeant des dégâts directs au joueur.",
       "pedagogy": {
-        "howToPlay": "Jouez Bonfire of the Damned sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Si vous le piochez en première carte du tour, révélez-le immédiatement pour profiter du coût Miracle {X}{R}. S'il arrive en main de départ, ne le gaspillez pas pour X=1 sauf urgence absolue sur un lord critique ; attendez de nettoyer 2 à 3 menaces. Utilisez les effets de Regard (Preordain) pour le laisser au sommet de votre bibliothèque et programmer un Miracle dévastateur au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Preordain",
+            "synergyType": "Préparation de Miracle",
+            "description": "Permet de laisser Bonfire au sommet de la bibliothèque avec Regard pour déclencher son Miracle au tour suivant."
+          },
+          {
+            "cardName": "Goblin Electromancer",
+            "synergyType": "Réducteur de coût",
+            "description": "Réduit le coût normal ou Miracle de {1}, augmentant directement la valeur de X de 1."
+          },
+          {
+            "cardName": "Sarkhan, Fireblood",
+            "synergyType": "Accélération rouge",
+            "description": "Fournit du mana supplémentaire en milieu de partie pour payer un X massif."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Le ramp finance un gros X tout en protégeant votre début de partie contre les tribus aggro."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 18.3",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Bon sweeper asymétrique contre les armées tribales, mais irrégulier en main de départ."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Neutralise un gros tour de Miracle pour 2 manas en annulant tout votre investissement."
+          },
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "Protection de masse",
+            "description": "Rend toute l'armée verte indestructible en réponse, sauvant le board pour 2 manas."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection de masse",
+            "description": "Se sacrifie en réponse pour rendre les créatures blanches indestructibles face aux dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm (X=2 ou 3 en Miracle anéantit les dorks et seigneurs sans toucher votre plateau)",
+            "Mono-W / Selesnya Humains Aggro (nettoie la vague de petits Humains tout en mettant la pression aux PV)"
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes (les Dragons à 5+ d'endurance survivent facilement à un Bonfire)",
+            "Izzet Sorciers Spells & Tempo (peu de créatures à balayer et beaucoup de contre-sorts)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

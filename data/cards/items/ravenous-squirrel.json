@@ -73,21 +73,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Ravenous Squirrel est le tour 1 emblématique de Golgari Food & Sacrifice, mais son coût hybride {B/G} lui ouvre aussi les portes de Rakdos Artifacts ou Orzhov. Dans un cube saturé de jetons sacrifiables (Food, Indices, Trésors, Sang, Constructs, Rejetons Eldrazi), il grossit à vue d'œil dès le tour 2-3 pour sortir de portée du burn, avant de se transformer en moteur de pioche et de gain de vie dès que la partie s'enlise. C'est un rare tour 1 aussi dangereux au début qu'au tour 8.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez Ravenous Squirrel dès le tour 1 si possible, mais contre un deck rouge ou noir ayant mana ouvert, gardez un moyen de sacrifier un artefact/créature en réponse (Food, Mishra's Bauble, Blood token) pour le faire passer 2/2 ou 3/3 hors de portée d'une brûlure à 2 dégâts. Ne sacrifiez pas vos jetons Food pour 3 PV trop vite : utilisez plutôt la capacité activée à {1}{B}{G} de l'Écureuil en fin de tour adverse pour piocher une carte, gagner 1 PV et lui ajouter un marqueur +1/+1 à la fois. Attention aux effets de bounce qui effacent tous ses marqueurs accumulés.",
+        "keySynergies": [
+          {
+            "cardName": "Vinereap Mentor",
+            "synergyType": "enabler",
+            "description": "Génère deux jetons Food (arrivée et mort) qui nourrissent directement les marqueurs et la pioche de Ravenous Squirrel."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "engine",
+            "description": "Transforme chaque terrain posé en jeton Food ou Trésor, faisant exploser la taille de l'Écureuil."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "combo",
+            "description": "Dans un deck Jund ou Golgari splash rouge, chaque sacrifice d'artefact pour l'Enclume ajoute un marqueur +1/+1 gratuit."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "GOLGARI FOOD",
-            "grade": "C+",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "A-",
             "winrateOrScore": "Score 26.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Tour 1 moteur et menace majeure, alimenté par chaque Food, créature sacrifiée ou Trésor."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B",
+            "winrateOrScore": "Score 26.9",
+            "comment": "Jouable grâce au mana hybride noir : grossit chaque tour aux côtés d'Oni-Cult Anvil et des jetons Sang."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Élimine l'Écureuil au tour 1 ou 2 avant qu'il ne dépasse le seuil de force + endurance ≤ 5."
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "removal",
+            "description": "Tue et exile Ravenous Squirrel tôt avant que les marqueurs +1/+1 ne le mettent hors de portée."
+          },
+          {
+            "cardName": "Fading Hope",
+            "synergyType": "removal",
+            "description": "Pour un seul mana bleu, renvoie l'Écureuil en main et efface tous les marqueurs +1/+1 patiemment accumulés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion et Golgari miroir, où son moteur de pioche et sa taille croissante dominent les parties longues.",
+            "Gruul Midrange, qui manque d'antibêtes directs hors dégâts et se fait vite dépasser par une 5/5+ à 1 mana."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Bounce, dont les effets de renvoi en main (Fading Hope, Floodpits Drowner) réinitialisent ses marqueurs.",
+            "Dimir Control, qui dispose de Cut Down, Fell et Bitter Triumph pour le tuer avant qu'il ne pioche."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

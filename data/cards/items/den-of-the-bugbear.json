@@ -65,20 +65,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 22.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Den of the Bugbear est un atout redoutable pour Rakdos Gobelins Aggro & Burn, combinant une Montagne dégagée sur les deux premiers tours avec un générateur de jetons Gobelins résistant aux sweepers. Dès que la partie s'enlise après le Tour Pivot T4 ou qu'un Day of Judgment nettoie la table, l'animer en 3/2 Gobelin qui crée un jeton 1/1 attaquant relance instantanément la pression et les synergies tribales. Même hors tribal pur, c'est un excellent terrain utilitaire pour tout deck rouge agressif.",
       "pedagogy": {
-        "howToPlay": "Jouez Den of the Bugbear sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez Den of the Bugbear au tour 1 ou 2 pour éviter qu'elle n'arrive engagée et ne freine vos Gobelins à 1-2 manas. Attention au piège du tempo : ne l'animez pas pour {3}{R} face à du mana rouge ou noir ouvert si votre adversaire peut la tuer avec un Lightning Bolt ou un anti-bête à bas coût. Profitez plutôt d'un tour où l'adversaire est engagé, ou combinez-la avec un seigneur Gobelin en jeu pour que le Den et son jeton frappent immédiatement plus fort.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Chieftain",
+            "synergyType": "synergie_tribale",
+            "description": "Booste à la fois Den of the Bugbear animé (4/3) et le jeton Gobelin créé à l'attaque (2/2), transformant une attaque en 6 dégâts."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice_reach",
+            "description": "Convertit le jeton 1/1 généré gratuitement à chaque attaque (ou le Den condamné) en dégâts directs imparables."
+          },
+          {
+            "cardName": "Goblin Warchief",
+            "synergyType": "synergie_tribale",
+            "description": "Permet d'attaquer avec Den of the Bugbear le tour où il arrive si vous payez son activation, tout en renforçant la pression tribale."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A-",
             "winrateOrScore": "Score 22.3",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Terrain rouge dégagé T1-T2 qui profite de tous les seigneurs Gobelins et repeuple la table après un sweeper."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Bon manland agressif pour conclure les parties serrées, même sans les synergies Gobelins complètes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal_tempo",
+            "description": "Avec seulement 2 d'endurance une fois animé, un simple Lightning Bolt à 1 mana détruit votre terrain et vous fait perdre cinq manas de tempo."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "Détruit Den of the Bugbear en réponse à son activation ou avant qu'il ne puisse prendre le relais après un sweeper."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal_tempo",
+            "description": "Exile proprement le manland pour 1 mana blanc dès qu'il s'anime pour attaquer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Anges et Contrôle à sweepers : punit Day of Judgment et Sunfall en continuant d'attaquer et de produire des jetons chaque tour.",
+            "Contre les decks Midrange qui échangent un-pour-un : offre une source de dégâts gratuite qui ne coûte pas de carte en main."
+          ],
+          "unfavorable": [
+            "Contre Izzet Sorciers et les decks riches en burn/removals éphémères : son endurance de 2 le rend très vulnérable au blowout sur Lightning Bolt ou Abrade."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

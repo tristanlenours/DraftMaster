@@ -63,20 +63,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Terrain-créature bleu de fin de partie qui entre dégagé sur les tours 1 et 2 pour vos sorts précoces, puis devient une 7/7 Parade {3} capable de conclure les parties d'attrition au-delà du tour pivot T4. Dans un cube riche en sweepers de masse (Day of Judgment, Sunfall) et en échanges de ressources, il offre une condition de victoire gratuite dans un slot de terrain, au prix d'arriver engagé dès le tour 3.",
       "pedagogy": {
-        "howToPlay": "Jouez Hall of Storm Giants sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le impérativement aux tours 1 ou 2 pour qu'il entre dégagé et ne ralentisse pas votre développement bleu. En fin de partie, gardez votre mana ouvert au tour adverse pour vos contre-sorts, puis n'animez la 7/7 que lorsque vous menacez létal ou que l'adversaire ne peut pas payer la Parade {3} en plus de son removal.",
+        "keySynergies": [
+          {
+            "cardName": "Day of Judgment",
+            "synergyType": "sweeper",
+            "description": "Hall of Storm Giants survit au rasage de table en restant un terrain, puis s'anime en 7/7 pour conclure sur un plateau vide."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "tempo",
+            "description": "Permet de laisser du mana bleu ouvert au tour adverse pour contrer ses bombes avant de basculer en attaque avec la 7/7."
+          },
+          {
+            "cardName": "Sylvan Advocate",
+            "synergyType": "boost",
+            "description": "Avec 6 terrains en jeu (le seuil pour animer Hall), Sylvan Advocate le transforme en une gigantesque 9/9 Parade {3}."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
             "winrateOrScore": "Score 23.4",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Excellent finisseur gratuit dans un slot de terrain qui contourne les sweepers après avoir contrôlé la table."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.4",
+            "comment": "Utile comme menace de fin de partie mais entre souvent engagé dans une manabase gourmande en couleurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "land_hate",
+            "description": "Détruit Hall of Storm Giants tant qu'il n'est pas animé sans payer la Parade {3}, coupant à la fois votre mana bleu et votre finisseur."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "land_hate",
+            "description": "Élimine gratuitement le terrain avant qu'il ne puisse s'animer et menacer la partie."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Même en payant la Parade {3}, 4 manas à vitesse éphémère suffisent pour exiler la 7/7 et vous faire perdre un terrain."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks contrôle et Orzhov/Mono-W Anges (survit à Day of Judgment et Sunfall avant de clore la partie)",
+            "Matchups d'attrition midrange où une 7/7 Parade {3} est très difficile à gérer proprement"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (arrive engagé dès le T3 et son activation à 6 manas est trop lente)",
+            "Stratégies avec destruction de terrain (Wasteland, Strip Mine) qui punissent l'investissement en mana"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

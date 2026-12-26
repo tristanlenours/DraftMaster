@@ -44,7 +44,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Vein Ripper est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,21 +72,84 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Vein Ripper est le finisseur emblématique de Mardu Vampires : une 6/5 vol avec Parade — Sacrifier une créature qui draine 2 PV à chaque créature qui meurt sur le champ de bataille. Si son coût naturel de {3}{B}{B}{B} est exigeant, son interaction légendaire avec Sorin, Imperious Bloodlord permet de le poser dès le tour 3, créant une situation quasi insolvable dans un cube orienté créatures où chaque anti-bête ciblé coûte deux cartes et 2 PV.",
       "pedagogy": {
-        "howToPlay": "Jouez Vein Ripper sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Cherchez activement à le tricher au tour 3 via le -3 de Sorin, Imperious Bloodlord ; si vous devez le lancer à la main, sécurisez vos trois sources de noir tôt dans la partie. Une fois sur table, ne craignez pas les échanges en combat : chaque créature qui meurt (des deux côtés, jetons inclus) creuse un écart de 4 PV (2 perdus, 2 gagnés). Pensez à déclencher vos sacrifices en réponse à un anti-bête ou à une colère pour achever l'adversaire avant la résolution.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "combo",
+            "description": "Le combo signature du cube : pose gratuitement Vein Ripper dès le tour 3 pour verrouiller instantanément la partie."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "payoff",
+            "description": "Double le drain à chaque créature morte et transforme une colère en finisseur direct hors combat."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Convertit chaque créature de votre bord en 3 points de dégâts (1 du Bombardment + 2 de Vein Ripper) à vitesse d'éphémère."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A-",
             "winrateOrScore": "Score 21.1",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Condition de victoire principale de la tribu, explosive avec Sorin T3 et létale avec les moteurs de sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "removal",
+            "description": "Exile toute la table sans cibler, contournant à la fois la Parade et tous les déclencheurs de mort de Vein Ripper."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Réponse gratuite indispensable pour stopper soit Sorin au tour 3, soit Vein Ripper avant qu'il ne touche le champ de bataille."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Empêche proprement Vein Ripper d'arriver en jeu sans jamais subir sa Parade punitive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes, Rakdos Gobelins & Mono-W Humains : leurs armées larges transforment n'importe quel combat ou colère en drain létal.",
+            "Gruul Loups & Garous Midrange : la 6/5 vol domine les airs et sa Parade punit sévèrement les anti-bêtes rouges."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts l'empêchent de toucher table sans payer la Parade.",
+            "Orzhov/Mono-W Contrôle avec Sunfall : les effets d'exil de masse neutralisent totalement son plan de jeu."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "blood-artist-ability",
+        "repeatable-lifegain",
+        "lifegain"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Vein Ripper · MKM 110 · EN.",
+      "tier": "C",
       "metaBonus": 4,
       "metaRole": "support"
     }

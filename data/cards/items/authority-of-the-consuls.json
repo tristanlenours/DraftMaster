@@ -63,20 +63,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C+ (Score : 21.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Authority of the Consuls est une carte de tech et de synergie gain de vie redoutable pour 1 seul mana blanc dans titou_tribal. Elle neutralise instantanément la célérité qui définit les sorties les plus explosives du cube (Goblin Warchief, Goblin Guide, Dragon Tempest, Kaalia of the Vast, Craterhoof Behemoth) tout en ouvrant le chemin à vos propres attaquants en faisant arriver tous les bloqueurs adverses engagés. En parallèle, son flux continu de points de vie alimente directement les seuils de PV d'Orzhov/Mono-W Anges & Clercs (Righteous Valkyrie, Ajani, Strength of the Pride).",
       "pedagogy": {
-        "howToPlay": "Jouez Authority of the Consuls sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la dès le T1 chaque fois que vous l'avez en main de départ : sa valeur s'accumule exponentiellement sur toute la partie, en particulier contre les générateurs de jetons (Krenko, Mob Boss, Adeline, Elvish Warmaster) qui vous font gagner 1 PV par jeton et arrivent tous engagés. Dans Orzhov/Mono-W Anges & Clercs, gardez-la en jeu pour franchir le seuil des 27 PV de Righteous Valkyrie ou des 35 PV d'Ajani, Strength of the Pride. Contre les decks Contrôle pauvres en créatures, n'hésitez pas à la sortir au side (ou à ne pas la retenir en main de départ) car elle a alors très peu d'impact.",
+        "keySynergies": [
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "synergy",
+            "description": "Accélère massivement l'atteinte du seuil des 27 PV pour donner +2/+2 à toute votre armée dès le T3-T4."
+          },
+          {
+            "cardName": "Vito, Thorn of the Dusk Rose",
+            "synergyType": "combo",
+            "description": "Transforme chaque créature jouée par l'adversaire en 1 point de vie perdu pour lui en plus de votre gain de vie."
+          },
+          {
+            "cardName": "Exemplar of Light",
+            "synergyType": "engine",
+            "description": "Déclenche un compteur +1/+1 et une pioche dès qu'une créature adverse arrive en jeu pendant son propre tour !"
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
             "winrateOrScore": "Score 21.6",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Moteur de gain de vie à 1 mana qui active Righteous Valkyrie, Exemplar of Light et Vito tout en ralentissant aggro."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.6",
+            "comment": "Empêche l'adversaire de bloquer avec ses nouvelles créatures, ouvrant des fenêtres létales pour vos Humains boostés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "hate",
+            "description": "Empêche tout gain de vie pour le reste de la partie, neutralisant la moitié de la carte et vos synergies Anges/Clercs."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "hate",
+            "description": "Détruit proprement l'enchantement pour 1-2 manas avant un tour explosif à base de célérité (Craterhoof, Dragon Tempest)."
+          },
+          {
+            "cardName": "Reclamation Sage",
+            "synergyType": "hate",
+            "description": "S'intègre naturellement dans Golgari Elfes pour détruire Authority of the Consuls dès son arrivée tout en développant le board."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Rakdos Gobelins Aggro (Goblin Warchief, Krenko, Muxus), où elle brise la célérité et génère 5 à 15 PV gratuits.",
+            "Contre Temur Dragons (Dragon Tempest) et Golgari Elfes (Craterhoof Behemoth, jetons d'Elvish Warmaster), où les créatures engagées ne peuvent ni attaquer immédiatement ni bloquer."
+          ],
+          "unfavorable": [
+            "Contre Izzet Sorciers Spells & Contrôle Bleu, qui jouent très peu de créatures et rendent l'enchantement presque sans effet.",
+            "Contre les decks rouges jouant Sulfuric Vortex qui annule tout le gain de vie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

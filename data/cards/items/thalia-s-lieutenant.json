@@ -43,7 +43,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Thalia's Lieutenant combine un effet d'hymne permanent sur le champ de bataille et une menace qui grandit à chaque nouvel humain joué.",
@@ -76,25 +77,87 @@
         "counters"
       ],
       "scoreModifier": 8,
-      "analysis": "Moteur de l'archétype Humains, prend rapidement de la valeur avec les synergies tribales.",
+      "analysis": "Thalia's Lieutenant est la pierre angulaire de l'archétype Humains : un seigneur à 2 manas qui distribue des marqueurs +1/+1 permanents à toute l'équipe en arrivant, puis grossit à chaque nouvel Humain joué. Contrairement à un seigneur statique, ses bonus survivent même si le Lieutenant meurt, permettant de submerger la table dès le tour 3-4. C'est l'un des meilleurs motifs pour drafter Mono-W ou Selesnya Humains dans ce cube.",
       "keyPairs": [
         "Champion of the Parish",
         "Thalia's Lieutenant"
       ],
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Si vous avez déjà un Humain T1 (Champion of the Parish, Mother of Runes, Thraben Inspector), jouer le Lieutenant au T2 lance immédiatement le snowball. En milieu de partie, n'hésitez pas à le retenir un tour pour le poser après un générateur de jetons Humains comme Adeline ou Cosmogrand Zenith afin de distribuer 3 ou 4 marqueurs d'un coup. Avec Ephemerate ou Charming Prince, le clignoter transforme votre board en géants en un instant.",
+        "keySynergies": [
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "tribal",
+            "description": "Le duo historique d'Humains : Champion T1 suivi du Lieutenant T2 crée immédiatement une 3/3 qui attaque T2 et grossit encore sur chaque Humain suivant."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "engine",
+            "description": "Chaque attaque d'Adeline crée un jeton Humain qui déclenche le Lieutenant et le fait grossir à vue d'œil."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Clignoter Thalia's Lieutenant deux fois (avec Rebound) distribue +2/+2 permanent à tous vos autres Humains pour 1 mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "HUMANS",
-            "grade": "A-",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A",
             "winrateOrScore": "Score 25.9",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Payoff tribal numéro un de l'archétype : à la fois seigneur de masse et menace qui grossit exponentiellement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "wrath",
+            "description": "Nettoie d'un coup tout l'investissement de marqueurs +1/+1 accumulés sur votre armée d'Humains."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "wrath",
+            "description": "Punit le déploiement large d'Humains et coupe l'élan du deck tout en soignant l'adversaire."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "L'élimine en réponse à son déclencheur ou tant qu'elle reste à 3 d'endurance ou moins."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : met une pression létale T4 bien trop rapide avant que les gros dragons n'entrent en jeu.",
+            "Izzet Sorciers Spells & Tempo : fait vite sortir vos Humains de la portée des blasts à 2-3 dégâts."
+          ],
+          "unfavorable": [
+            "Decks Contrôle avec wraths (Sunfall, Day of Judgment) : oblige à sur-investir sur la table pour maximiser les marqueurs.",
+            "Mardu Vampires Aristocrates & Drain : le flux d'anti-créatures noirs et le contact mortel ralentissent la construction de la masse critique."
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "typal-human",
+        "typal-creature",
+        "typal"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Humains et taxation. Thalia's Lieutenant · C20 103 · EN.",
+      "tier": "B",
       "metaBonus": 8,
       "metaRole": "key"
     }

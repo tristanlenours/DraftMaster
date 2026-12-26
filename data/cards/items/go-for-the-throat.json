@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-15T21:17:13.920Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Go for the Throat est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -63,21 +64,95 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 32.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Go for the Throat est le removal éphémère à 2 manas le plus fiable du Titou Tribal Cube : contrairement à Doom Blade, il touche toutes les créatures noires et multicolores (Atraxa, Kalitas, Immersturm Predator, The Ur-Dragon, Vein Ripper sous réserve de sa Parade), dans un cube où les créatures-artefacts restent très minoritaires. Il répond proprement aux menaces clés du tour pivot T4 pour un coût minimal.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Gardez-le pour les créatures à effet boule de neige (Miirym, Krenko, Kaalia, Elvish Archdruid, Kalitas) en le lançant en éphémère au moment où l'adversaire s'engage (avant l'attaque de Kaalia ou en réponse à un boost/équipement). Contre Vein Ripper, n'oubliez pas sa Parade — sacrifier une créature : prévoyez un jeton à sacrifier avant de le cibler. Méfiez-vous des quelques créatures-artefacts du cube (Steel Seraph, Adaptive Automaton, Phyrexian Metamorph, Véhicules animés) qui sont des cibles illégales.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "moteur",
+            "description": "Double votre accès au meilleur removal éphémère noir du cube pour contrôler le plateau en milieu de partie."
+          },
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "payoff",
+            "description": "Convertit chaque créature détruite par Go for the Throat en exil et en jeton Zombie 2/2."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Détruit la plus grosse bombe non-artefact adverse en fin de tour pour la réanimer immédiatement à votre profit dès votre tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A",
             "winrateOrScore": "Score 32.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Removal premium à 2 manas, quasi inconditionnel dans un cube dominé par les créatures organiques."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Interaction splashable ({1}{B}) qui gère aussi bien les seigneurs T2 que les bombes T5+."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Steel Seraph",
+            "synergyType": "contre",
+            "description": "Créature-artefact : totalement immunisée contre Go for the Throat, tout comme Adaptive Automaton ou les Véhicules animés."
+          },
+          {
+            "cardName": "Avacyn, Angel of Hope",
+            "synergyType": "protection",
+            "description": "Rend tout le plateau adverse indestructible, neutralisant l'effet de destruction de Go for the Throat."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le noir en réponse pour invalider Go for the Throat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur Dragons, 5-Color Legends & Mardu Vampires : touche pratiquement 100 % des bombes majeures, y compris les menaces noires que Doom Blade ne peut pas cibler.",
+            "Golgari Elfes & Gruul Loups : coupe net les seigneurs et les transformations de loups-garous à vitesse d'éphémère."
+          ],
+          "unfavorable": [
+            "Decks Changelins/Artefacts (Steel Seraph, Adaptive Automaton, Bloodline Pretender) : plusieurs menaces clés sont des artefacts inciblables.",
+            "Mono-W Humains avec Mother of Runes & Selfless Spirit : les protections sur table punissent les removals ciblés de destruction."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "doom-blade",
+        "spot-removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Go for the Throat · ACR 205 · EN.",
+      "tier": "A-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

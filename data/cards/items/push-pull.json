@@ -69,22 +69,74 @@
         "cheaper-than-mv"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Carte split hybride de premier plan (Tier B+) qui couvre deux besoins opposés dans le même emplacement : Push est un removal à 2 mana jouable en blanc ou en noir dès le T2 pour punir les créatures engagées, tandis que Pull est un finisseur explosif à 6 mana en rouge/noir qui réanime jusqu'à deux créatures d'un même cimetière avec la célérité. Dans un cube midrange où les échanges de créatures remplissent vite les cimetières, la flexibilité entre gestion précoce et retournement de partie T6 en fait un pick très convoité. Sa seule faiblesse est que Push reste un rituel incapable de gérer un bloqueur dégagé.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Utilisez Push dès le T2-T3 sur les créatures qui s'engagent pour attaquer ou produire du mana (comme Spider Manifestation ou Wandertale Mentor), sans attendre le moment parfait. En milieu de partie, surveillez autant le cimetière adverse que le vôtre : Pull cible un SEUL cimetière, mais vous pouvez voler les deux meilleures créatures de l'adversaire pour un KO surprise avec la célérité. Pensez à profiter des effets d'arrivée ou de mort des créatures réanimées avant leur sacrifice obligatoire en fin de tour.",
+        "keySynergies": [
+          {
+            "cardName": "Troll of Khazad-dûm",
+            "synergyType": "Cible de réanimation",
+            "description": "Se recycle tôt pour fixer la mana et attend patiemment au cimetière pour revenir avec la célérité sur Pull au T6."
+          },
+          {
+            "cardName": "Oliphaunt",
+            "synergyType": "Cible de réanimation",
+            "description": "Fixe le rouge dès le T1 par recyclage puis offre une 6/4 piétinement avec célérité lorsqu'il est ramené par Pull."
+          },
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "Payoff de sacrifice",
+            "description": "Les créatures ramenées par Pull sont sacrifiées en fin de tour, déclenchant la perte de vie de Marionette Apprentice si l'attaque ne suffit pas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "R",
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "RAKDOS ARTIFACTS SAC",
-            "grade": "B+",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "A-",
             "winrateOrScore": "Score 30.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Push gère les attaquants et mana dorks engagés dès le T2, et un léger splash ou un Trésor ouvre l'accès au finisseur Pull."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.1",
+            "comment": "Accès naturel aux deux moitiés : Push nettoie la route tôt et Pull réanime deux menaces avec célérité avant de les sacrifier."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Hate cimetière",
+            "description": "Exile tout le cimetière ciblé en réponse à Pull, transformant votre sort à 6 mana en rien du tout."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Échange 2 mana contre un Pull à 6 mana, générant un énorme gain de tempo pour le joueur bleu."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Hate cimetière",
+            "description": "Grignote progressivement les meilleures cibles des cimetières avant le tour 6, affaiblissant drastiquement Pull."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp & Simic Ramp : Push élimine leurs mana dorks engagés tôt, et Pull vole leurs énormes créatures envoyées au cimetière.",
+            "Boros Aggro : Push punit immédiatement les attaquants à 2 mana sans perdre de tempo."
+          ],
+          "unfavorable": [
+            "Dimir Control : peu de créatures attaquantes pour Push et beaucoup de contre-sorts pour punir Pull."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

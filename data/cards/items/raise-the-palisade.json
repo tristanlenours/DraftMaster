@@ -73,20 +73,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B+ (Score : 24.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Raise the Palisade est le sweeper asymétrique de référence de titou_tribal : pour 5 manas en rituel, il renvoie dans la main de leurs propriétaires toutes les créatures qui n'appartiennent pas à la tribu que vous choisissez. Dans un cube où presque chaque deck est mono-tribal, cette carte agit comme un Cyclonic Rift surchargé à 5 manas qui nettoie complètement le camp adverse tout en laissant votre armée intacte pour une attaque létale immédiate. Sa principale faiblesse dans ce cube précis est l'existence des Changelins adverses (qui possèdent tous les types et restent donc sur table) ainsi que les miroirs de tribu.",
       "pedagogy": {
-        "howToPlay": "Jouez Raise the Palisade sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Conservez Raise the Palisade pour le tour décisif (T5-T6) où votre armée sur table est suffisante pour tuer l'adversaire d'un seul coup une fois ses bloqueurs renvoyés en main. Vérifiez toujours si l'adversaire a des créatures avec un effet d'arrivée en jeu puissant (Atraxa, Muxus, Craterhoof) : les renvoyer sans pouvoir tuer dans la foulée peut se retourner contre vous ! Si vous jouez en miroir de tribu ou contre un deck Changelins, nommez un type que vous possédez (ou un Changelin) en gardant en tête que les Changelins adverses survivront toujours.",
+        "keySynergies": [
+          {
+            "cardName": "Maskwood Nexus",
+            "synergyType": "tribal",
+            "description": "Fait en sorte que toutes vos créatures (même hors-tribu) partagent le type choisi et survivent toutes à la vague de renvoi."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "tribal",
+            "description": "Reste sur table avec votre tribu après Raise the Palisade pour maximiser les déclencheurs d'attaque sur l'assaut létal."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "synergy",
+            "description": "Dans un deck Izzet/Grixis Gobelins, Raise the Palisade dégage tous les bloqueurs pour que votre horde de Gobelins inflige des dégâts létaux instantanés."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Sweeper unilatéral dévastateur dans n'importe quelle tribu splashant bleu, ouvrant un boulevard pour tuer sur le tour."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "B+",
             "winrateOrScore": "Score 24.0",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Déblaie toutes les menaces adverses pour 5 manas tout en préservant vos Sorciers clés et en faisant gagner un tempo massif."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "hate",
+            "description": "Contre votre sort de finition à 5 manas pour 0 mana et vous laisse sans défense face à la contre-attaque."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "hate",
+            "description": "Punit sévèrement un rituel à 5 manas en conservant l'intégralité du board adverse."
+          },
+          {
+            "cardName": "Chameleon Colossus",
+            "synergyType": "hate",
+            "description": "Grâce au Changelin, il possède tous les types de créatures : quel que soit le type que vous nommez, il reste sur le champ de bataille pour bloquer !"
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Golgari Elfes, Gruul Loups, Orzhov Anges et Rakdos Gobelins, où renvoyer toute l'armée et tous les jetons adverses plie la partie sur-le-champ.",
+            "Contre les decks comptant sur Indestructible (Avacyn) ou Régénération (Ezuri), que le renvoi en main ignore totalement."
+          ],
+          "unfavorable": [
+            "Contre Contrôle Bleu / Izzet Sorciers qui jouent des contres et peu de créatures.",
+            "Contre les decks riches en Changelins (Chameleon Colossus, Mirror Entity, Taurean Mauler) qui survivent systématiquement à l'effet."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

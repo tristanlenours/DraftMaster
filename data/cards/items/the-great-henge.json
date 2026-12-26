@@ -41,7 +41,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "The Great Henge est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,20 +69,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A (Score : 41.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'un des moteurs les plus dominants de tout le cube : grâce à sa réduction de coût, une créature à 4-5 de force permet de la poser pour 2 à 4 manas dès le tour pivot T4. Elle rembourse immédiatement {G}{G}, stabilise vos points de vie contre Aggro et transforme chaque créature non-jeton en cantrip boosté d'un marqueur +1/+1, rendant les parties d'attrition quasi ingagnables pour l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez The Great Henge dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Séquencez vos tours pour maximiser la plus grande force sur votre plateau avant de lancer The Great Henge — un simple lord ou un pump temporaire réduit son coût. Engagez-la aussitôt pour {G}{G} afin de poser une créature non-jeton dans le même tour et garantir immédiatement une pioche avant toute réponse adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Wolfir Silverheart",
+            "synergyType": "Réduction maximale",
+            "description": "Sa 8/8 ramène The Great Henge à son coût plancher {G}{G} pour une pose quasi gratuite."
+          },
+          {
+            "cardName": "Chameleon Colossus",
+            "synergyType": "Réduction de coût",
+            "description": "Sa capacité activée double sa force pour réduire le coût de l'artefact au minimum."
+          },
+          {
+            "cardName": "Elvish Warmaster",
+            "synergyType": "Chaîne de créatures",
+            "description": "Permet d'enchaîner des Elfes à bas coût qui piochent et grossissent continuellement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "A+",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Les grosses stats vertes la posent souvent pour 2 à 4 manas, où elle gagne la partie seule."
+          },
+          {
+            "colors": [
+              "G",
+              "B"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "S'active vite via les seigneurs et transforme chaque petit Elfe en moteur de pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole définitivement The Great Henge avec son -2, retournant complètement la partie en un tour."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Destruction d'artefact",
+            "description": "Détruit l'artefact pour 1 à 2 manas de manière quasi incontrable avant qu'il ne snowball."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Destruction d'artefact",
+            "description": "Casse l'artefact en éphémère pour 2 manas dès son arrivée sur le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain (la pioche et les 2 PV récurrents neutralisent totalement l'attrition)",
+            "Rakdos Gobelins Aggro & Burn (si posée T4, les 2 PV par tour et les marqueurs +1/+1 ferment la porte au burn)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (Dack Fayden, Abrade et les contre-sorts punissent sévèrement sa pose)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -116,6 +171,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "The Great Henge · ELD 370 · EN.",
+      "tier": "A",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Le Grand Cromlech",

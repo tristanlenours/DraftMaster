@@ -69,20 +69,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Migration Path est un sort de rampe de palier qui vous fait passer directement de 4 à 7 manas au tour suivant en cherchant deux terrains de base engagés, idéal pour alimenter les bombes à 7-8 manas (Ugin, Craterhoof Behemoth, Avenger of Zendikar, Emrakul). Son grand atout par rapport à un accélérateur classique est le Recyclage {2}, qui évite qu'elle ne soit une carte morte une fois vos terrains en place. Elle reste toutefois risquée au tour pivot T3.5 car elle n'affecte pas le plateau et s'expose fortement aux decks rapides et aux contre-sorts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "L'enchaînement idéal est un accélérateur à 1-2 manas (Llanowar Elves, Sylvan Caryatid) suivi de Migration Path au tour 3, ce qui vous ouvre les 6-7 manas dès le tour 4 ! Assurez-vous d'avoir suffisamment de terrains de base dans votre deck (au moins 6-7) pour ne pas échouer à trouver deux cibles. En milieu/fin de partie ou sous pression, n'hésitez pas à la recycler en fin de tour adverse pour {2} afin de chercher une vraie réponse.",
+        "keySynergies": [
+          {
+            "cardName": "Ugin, the Spirit Dragon",
+            "synergyType": "Accélération vers bombe",
+            "description": "Migration Path au tour 3-4 vous propulse presque directement aux 8 manas d'Ugin pour nettoyer tout le plateau adverse."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Double Toucheterre",
+            "description": "Déclenche deux fois Toucheterre d'un coup, transformant la rampe en deux jetons Indice immédiats."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "Rampe & Synergie terrains",
+            "description": "Vous fait atteindre les 7 manas rapidement tout en ajoutant deux terrains supplémentaires pour gonfler vos Plantes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Pont efficace vers les finishers à 6-8 manas, recyclable en fin de partie pour creuser vers une menace."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correcte uniquement dans les versions très lourdes en mana ou gourmandes en Toucheterre (Tireless Tracker)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en réponse, il vous prive de vos deux terrains de base pour un désastre complet de tempo."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Contre-sort",
+            "description": "Contrer Migration Path donne à l'adversaire 4 manas incolores gratuits à son tour suivant : renversement total."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "Pression agressive",
+            "description": "Incarne la punition des decks aggro rapides contre un tour 3-4 passé sans poser aucun bloqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (sans contre ouvert) et Orzhov Midrange : permet de sauter directement au-dessus des échanges un-pour-un vers Ugin ou Craterhoof.",
+            "Miroirs de Ramp : celui qui franchit le premier le cap des 7-8 manas prend un avantage décisif."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : ne fait rien contre la pression T1-T3 et arrive trop tard pour stabiliser.",
+            "Izzet Spells & Tempo et Dimir Tempo : un rituel à 4 manas est une cible de choix pour Remand, Daze ou Counterspell."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

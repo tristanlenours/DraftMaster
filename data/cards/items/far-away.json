@@ -70,21 +70,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Far // Away est un couteau suisse Dimir taillé pour un cube de créatures : Far gère temporairement une bombe trichée (Sorin + Vein Ripper ou Kaalia) dès le T2, tandis qu'Away élimine une menace protégée ou indestructible (Avacyn, créatures avec Parade). En milieu de partie (T5), la fusion des deux moitiés produit un véritable 2-pour-1 en éphémère : renvoyer la plus petite créature force l'adversaire à sacrifier sa vraie bombe. Sa limite tient à son coût élevé en fusion et à l'inefficacité d'Away face aux armées de jetons.",
       "pedagogy": {
-        "howToPlay": "Jouez Far // Away sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Résolvez la fusion en ciblant avec Far le jeton ou la petite créature utilitaire de l'adversaire : comme les effets se résolvent dans l'ordre du texte, cette créature remonte en main AVANT qu'Away ne force le sacrifice de la grosse menace restante. Contre un deck rapide, n'attendez pas 5 manas : utilisez Far au T2-T3 pour briser le tempo d'un seigneur ou d'un aura/équipement. Attention, la capacité Fusion ne fonctionne que depuis la main : si vous la rejouez depuis le cimetière, vous ne pourrez lancer qu'une seule moitié.",
+        "keySynergies": [
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Déclencheur de mort",
+            "description": "La moitié Away force l'adversaire à sacrifier une créature, ce qui déclenche le drain de 2 PV de Vein Ripper tout en contournant Indestructible."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de sorts",
+            "description": "Fait piocher une carte à chaque lancement de Far // Away, rentabilisant pleinement même un simple renvoi en main à 2 manas."
+          },
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de coût",
+            "description": "Réduit de {1} le coût de chaque moitié (et de la fusion), rendant le 2-pour-1 accessible dès le tour pivot T4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Izzet Sorciers Spells & Tempo (splash Noir)",
+            "grade": "B-",
             "winrateOrScore": "Score 20.2",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Éphémère flexible qui déclenche les moteurs de sorts tout en répondant aux menaces indestructibles ou à Parade."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Mardu/Dimir Contrôle & Midrange",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Bonne réponse modulaire contre les decks à menaces uniques, mais moins fiable contre les essaims tribaux."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "Essaim de jetons",
+            "description": "Inonde le plateau de jetons Gobelins qui absorbent sans douleur le sacrifice d'Away et rendent le renvoi de Far dérisoire."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Générateur de jetons",
+            "description": "Génère un jeton Humain 1/1 à chaque attaque, fournissant gratuitement de la chair à sacrifice contre Away."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort efficace",
+            "description": "Contre la version fusionnée à 5 manas pour seulement 2 manas, créant un gouffre de tempo difficile à rattraper."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons & Kaalia, où les menaces arrivent souvent seules et où Away contourne Parade et Indestructible.",
+            "Orzhov Anges & Clercs quand une menace comme Avacyn ou Lyra domine le plateau."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro et Golgari Elfes Swarm, qui disposent toujours d'une 1/1 sacrifiable pour neutraliser Away.",
+            "Mono-W Humains Aggro, trop large sur le board pour qu'un sort à 5 manas renverse la table."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
