@@ -54,6 +54,7 @@ import {
   createMultiplayerDraftHttpHandler,
 } from "../src/multiplayer-draft/adapters.ts";
 import { createFinalDeckCoach } from "../src/coach-advice/final-deck-coach.ts";
+import { draftStoragePaths } from "../src/storage/draft-storage.ts";
 import { createTournamentCoordinator } from "../src/tournaments/index.ts";
 import {
   createJsonLineTournamentObservability,
@@ -68,8 +69,6 @@ loadLocalEnvFiles();
 const rootDir = process.cwd();
 const webDir = resolve(rootDir, "src", "web");
 const reportsDir = resolve(rootDir, "reports");
-const draftSessionsDir = resolve(rootDir, "data", "draft-sessions");
-const multiplayerDraftPath = resolve(rootDir, "data", "multiplayer-draft", "global.json");
 const fallbackMultiplayerResumeSecret = randomBytes(32);
 const brotliCompress = promisify(brotliCompressCallback);
 const gzip = promisify(gzipCallback);
@@ -498,9 +497,9 @@ export function createRequestHandler(options = {}) {
     options.trustProxyHeaders ?? Boolean(process.env.RAILWAY_ENVIRONMENT_NAME);
   const loginLimiter = createLoginLimiter();
   const handlerReportsDir = resolve(options.reportsDirectory ?? reportsDir);
-  const workshopDirectory = resolve(
-    options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR ?? join(rootDir, ".cube-workshop"),
-  );
+  const configuredWorkshopDirectory = options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR;
+  const workshopDirectory = resolve(configuredWorkshopDirectory ?? join(rootDir, ".cube-workshop"));
+  const draftStorage = draftStoragePaths(rootDir, configuredWorkshopDirectory);
   const cubeDirectory = createCubeDirectory(rootDir, workshopDirectory);
   const loadCubeContext = (cubeKey) => loadCoachContext(rootDir, cubeKey, cubeDirectory(cubeKey));
   const staticRoots = {
@@ -610,7 +609,9 @@ export function createRequestHandler(options = {}) {
     workshop,
     store:
       options.soloDraftStore ??
-      createFileSoloDraftStore(options.soloSessionsDirectory ?? draftSessionsDir),
+      createFileSoloDraftStore(
+        options.soloSessionsDirectory ?? draftStorage.soloSessionsDirectory,
+      ),
     finalDeckCoach,
     languageModel: soloLanguageModel,
     loadContext: loadCubeContext,
@@ -623,7 +624,9 @@ export function createRequestHandler(options = {}) {
     options.multiplayerCoordinator ??
     createDraftSalons({
       openStore: (salonId) => {
-        const sharedPath = resolve(options.multiplayerDraftPath ?? multiplayerDraftPath);
+        const sharedPath = resolve(
+          options.multiplayerDraftPath ?? draftStorage.multiplayerDraftPath,
+        );
         return createLocalFileMultiplayerDraftStore({
           filePath:
             salonId === "global"
@@ -1203,7 +1206,8 @@ const PORT = parseInt(process.env.PORT || "3000", 10);
 
 if (process.argv[1] && process.argv[1].endsWith("serve-web.mjs")) {
   // Abandoned drafts and unpublished training results are dropped after the TTL.
-  startSoloSessionExpiry(createFileSoloDraftStore(draftSessionsDir), {
+  const { soloSessionsDirectory } = draftStoragePaths(rootDir, process.env.CUBE_WORKSHOP_DIR);
+  startSoloSessionExpiry(createFileSoloDraftStore(soloSessionsDirectory), {
     maxAgeMs: soloSessionTtlMs(process.env),
     intervalMs: 6 * 60 * 60 * 1000,
   });

@@ -14,6 +14,17 @@ Mesures du 22 décembre 2026, sous Windows, sur le cube Titou Tribal.
 | Vitest | 1236 réussis, 3 ignorés |
 | Playwright | 73 réussis, 2 ignorés |
 
+## Redéploiement (26 décembre 2026)
+
+| Vérification | Résultat |
+| --- | --- |
+| Emplacement des fichiers, avec et sans `CUBE_WORKSHOP_DIR` | `tests/unit/storage/draft-storage.test.ts` |
+| Draft Solo, Salon commun et Salon privé repris après un redéploiement, avec un nouveau secret de reprise | `tests/integration/draft-storage-redeploy.test.ts`, en échec avant la correction |
+| Vrai serveur arrêté brutalement puis relancé sur le même dossier | draft Solo et Salon privé retrouvés, rien écrit sous `data/` |
+| Contrôles statiques et données | tous réussis |
+| Vitest | 1329 réussis, 3 ignorés |
+| Playwright | 77 réussis, 3 ignorés, 3 délais dépassés pendant qu’une autre suite tournait sur la machine ; ces 3 tests réussissent relancés seuls |
+
 ## Non vérifié
 
 - Une vraie soirée avec plusieurs personnes, sur des téléphones et des réseaux différents.

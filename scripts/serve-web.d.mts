@@ -23,7 +23,7 @@ export interface CreateRequestHandlerOptions {
   readonly multiplayerDraftPath?: string;
   readonly multiplayerResumeSecret?: string;
   readonly multiplayerNow?: () => string;
-  /** Durable store for in-progress Solo sessions (defaults to data/draft-sessions/). */
+  /** Durable store for in-progress Solo sessions (defaults to draft-sessions/ in the workshop folder, else in data/). */
   readonly soloDraftStore?: SoloDraftStore;
   readonly soloSessionsDirectory?: string;
   readonly dailyPickNow?: () => Date;
@@ -31,6 +31,7 @@ export interface CreateRequestHandlerOptions {
   readonly soloLanguageModel?: CoachLanguageModel | null;
   /** Origins allowed to call the API cross-origin (defaults to CORS_ALLOWED_ORIGINS). */
   readonly corsAllowedOrigins?: string;
+  /** Workshop folder (defaults to CUBE_WORKSHOP_DIR); drafts in progress are kept there too. */
   readonly workshopDirectory?: string;
   /** AI that designs guild cubes; tests get none unless they inject one. */
   readonly cubeCreationAi?: AskAi;
