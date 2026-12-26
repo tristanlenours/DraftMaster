@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 37.0).",
@@ -64,63 +65,243 @@
   "cubeAnalyses": {
     "nico_candyshop": {
       "cubeKey": "nico_candyshop",
-      "fit": "support",
+      "fit": "staple",
       "tier": "B+",
       "archetypes": [
-        "nico:vintage_staple"
+        "nico:vintage_staple",
+        "nico:blink",
+        "nico:boros_aggro"
       ],
       "synergyTags": [
         "prevent-etb",
         "hate-free-spell",
         "hate"
       ],
-      "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "scoreModifier": 4,
+      "analysis": "Soupape de sécurité anti-triche indispensable en Powered Vintage : grâce au Flash, elle punit Réanimation, Sneak Attack, Show and Tell, Flash, Oath of Druids et Natural Order en exilant définitivement le monstre en réponse. En prime, elle transforme Phelia et Flickerwisp en exils définitifs !",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
+        "howToPlay": "Gardez {1}{W} ouvert face à tout deck suspecté de tricher des créatures et lancez Containment Priest en Flash EN RÉPONSE au sort de réanimation ou à l'activation de Sneak Attack : la créature est exilée définitivement au lieu d'entrer en jeu. Attention : son effet est symétrique, ne blinkez pas vos propres créatures tant qu'elle est sur table !",
+        "keySynergies": [
+          {
+            "cardName": "Phelia, Exuberant Shepherd",
+            "synergyType": "Combo Exil Définitif",
+            "description": "Lorsque Phelia attaque et exile une créature adverse, celle-ci tente de revenir en fin de tour sans avoir été lancée : Containment Priest l'exile pour de bon !"
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Combo Exil Définitif",
+            "description": "Cibler une créature adverse avec Flickerwisp quand Containment Priest est en jeu la supprime définitivement du champ de bataille."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal Rapide",
+            "description": "Avec seulement 2 d'endurance, un simple blast à 1 mana en réponse nettoie la voie pour la combo adverse."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Removal Gratuit",
+            "description": "Peut la tuer pour 0 mana avant de lancer une réanimation ou un Natural Order."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal Gratuit",
+            "description": "Un deck Reanimator noir peut tuer Containment Priest pour 0 mana en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimator (Reanimate, Animate Dead, Exhume) : tue la combo sur place en Flash",
+            "Sneak Attack, Show and Tell, Flash, Oath of Druids & Natural Order : exile toute créature non lancée",
+            "Decks Blink / Kiki-Jiki (Restoration Angel) : coupe net les retours d'exil"
+          ],
+          "unfavorable": [
+            "Aggro / Midrange « juste » (Boros, Gruul, Dimir Tempo) : n'est qu'une 2/2 Flash contre des créatures normalement lancées",
+            "Noir / Rouge riche en removals à 0–1 mana (Snuff Out, Lightning Bolt, Fury)"
+          ]
+        },
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "VINTAGE STAPLE",
+            "archetype": "Azorius Blink / Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Synergie explosive d'exil définitif avec Phelia et Flickerwisp + assurance anti-combo."
+          },
+          {
+            "colors": [
+              "W",
+              "R"
+            ],
+            "archetype": "Boros Aggro & Hate",
             "grade": "B+",
             "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "comment": "2/2 Flash qui met la pression tout en verrouillant les combos de triche adverses."
           }
         ]
       },
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     "cedric_cube": {
       "cubeKey": "cedric_cube",
-      "fit": "support",
+      "fit": "staple",
       "tier": "A",
-      "archetypes": [],
+      "archetypes": [
+        "cedric:azorius_blink",
+        "cedric:boros_aggro_equipment"
+      ],
       "synergyTags": [
         "prevent-etb",
         "hate-free-spell",
         "hate"
       ],
-      "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "scoreModifier": 4,
+      "analysis": "Réponse Flash chirurgicale contre les gros moteurs de triche du cube de Cédric (Reanimate, Sneak Attack, Show and Tell, Natural Order, Recurring Nightmare) et partenaire de combo avec Flickerwisp pour exiler définitivement les créatures adverses.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attendez que l'adversaire lance Reanimate, Show and Tell ou active Sneak Attack pour flasher Containment Priest en réponse : la créature part directement en exil. Avec Flickerwisp, ciblez une menace adverse pour la bannir définitivement à l'étape de fin.",
+        "keySynergies": [
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Combo Exil Définitif",
+            "description": "Exile temporairement une créature adverse, qui ne peut jamais revenir tant que Containment Priest est sur le champ de bataille."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "Porteur Flash",
+            "description": "Un corps Flash à 2 manas idéal pour porter Umezawa's Jitte ou une Épée tout en gardant votre mana ouvert."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal à 1 Mana",
+            "description": "2 d'endurance : disparaît facilement avant la résolution de la combo."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal Gratuit",
+            "description": "Gère Containment Priest à 0 mana dans les decks Reanimator noirs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator, Sneak & Show et Natural Order : neutralise totalement leur plan de triche",
+            "Azorius Blink adverse : empêche leurs créatures blinkées de revenir"
+          ],
+          "unfavorable": [
+            "Decks créatures classiques (Gruul Stompy, Selesnya Tokens) qui lancent leurs créatures normalement"
+          ]
+        },
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Transforme Flickerwisp en exil permanent et sécurise les matchups combo."
+          },
+          {
+            "colors": [
+              "W",
+              "R"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Attaquant Flash qui punit les stratégies cimetière et Sneak Attack."
+          }
+        ]
+      },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "staple",
+      "archetypes": [
+        "papayou:blink",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "prevent-etb",
+        "hate-free-spell",
+        "hate"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Double rôle d'élite dans le Papayou Cube : réponse Flash anti-triche contre Réanimator, Sneak & Show, Oath of Druids, Natural Order et Sorin + Vein Ripper, et partenaire d'exil définitif avec Phelia et Parallax Wave.",
+      "pedagogy": {
+        "howToPlay": "Conservez {1}{W} face aux decks combo et flashez-la en réponse à leur sort de triche pour exiler définitivement le monstre. En jeu avec Phelia ou Parallax Wave, chaque créature adverse exilée est perdue à jamais — mais attention à ne pas blinker vos propres créatures !",
+        "keySynergies": [
+          {
+            "cardName": "Phelia, Exuberant Shepherd",
+            "synergyType": "Combo Exil Définitif",
+            "description": "Phelia exile une créature adverse à l'attaque et Containment Priest empêche son retour à l'étape de fin."
+          },
+          {
+            "cardName": "Parallax Wave",
+            "synergyType": "Verrou d'Exil",
+            "description": "Permet d'exiler définitivement jusqu'à 5 créatures adverses sans jamais qu'elles ne reviennent quand Parallax Wave quitte le jeu."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Synergie Humains",
+            "description": "Type Humain qui profite des boosts tribaux tout en bloquant les combos adverses."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal à 1 Mana",
+            "description": "Élimine facilement son corps 2/2 avant de réanimer ou de résoudre Sneak Attack."
+          },
+          {
+            "cardName": "Bitter Triumph",
+            "synergyType": "Removal Noir",
+            "description": "Permet à Réanimator de tuer Containment Priest tout en défaussant sa cible de réanimation !"
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation, Sneak & Show, Oath of Druids, Natural Order & Sorin + Vein Ripper",
+            "Blink / Kiki-Jiki (coupe Restoration Angel)"
+          ],
+          "unfavorable": [
+            "Aggro / Midrange classique lançant ses créatures de la main"
+          ]
+        },
+        "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Blink et Kiki-Jiki",
+            "grade": "A",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Combo dévastatrice d'exil permanent avec Phelia et Parallax Wave."
+          },
           {
             "colors": [
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "A",
+            "archetype": "Humains et taxation",
+            "grade": "A-",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Humain Flash qui ferme la porte à toutes les triches de créatures du cube."
           }
         ]
       },
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "tier": "A-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

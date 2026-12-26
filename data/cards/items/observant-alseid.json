@@ -75,20 +75,69 @@
         "auraify"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Une créature-enchantement polyvalente : 2/2 Vigilance pour 3 mana tôt dans la partie, ou Aura +2/+2 Vigilance en Grâce pour 5 mana passé le Tour Pivot T4-T5. La Grâce élimine le risque classique de 2-pour-1 des Auras puisque Observant Alseid reste sur le champ de bataille comme créature 2/2 si le porteur meurt.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-la au tour 3 si vous avez besoin de présence sur la table ou de déclencher Ethereal Armor tôt, mais gardez-la en main pour son coût de Grâce ({4}{W}) dès que vous avez un porteur évasif (Soltari Trooper, Silhana Ledgewalker, volant) et assez de terrains. N'oubliez pas que c'est un enchantement même en mode créature : elle compte pour Ancestral Mask et Aura Gnarlid.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "bestow_carrier",
+            "description": "Lui octroyer +2/+2 et Vigilance en Grâce crée une menace évasive quasi impossible à tuer ni à courser."
+          },
+          {
+            "cardName": "Ethereal Armor",
+            "synergyType": "enchantment_count",
+            "description": "Compte comme un enchantement même posée en mode créature, gonflant directement le bonus d'Ethereal Armor."
+          },
+          {
+            "cardName": "Soltari Trooper",
+            "synergyType": "bestow_carrier",
+            "description": "Posée en Grâce sur Soltari Trooper, elle crée un attaquant 3/3 (4/4 en attaque) imblocable et laisse un 2/2 s'il meurt."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Compte comme enchantement en jeu et offre un plan B sûr en Grâce pour gonfler vos porteurs sans risquer de 2-pour-1."
+          },
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D+",
+            "archetype": "White Weenie & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 17.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Drop 3 correct qui se transforme en boost de fin de partie résilient sur un volant ou une créature à Ombre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "enchantment_hate",
+            "description": "Étant une créature-enchantement, elle peut être détruite par Disenchant même lorsqu'elle est sur la table en mode créature !"
+          },
+          {
+            "cardName": "Orim's Thunder",
+            "synergyType": "enchantment_hate",
+            "description": "La détruit en tant qu'enchantement et peut même infliger 3 dégâts à une autre de vos créatures si kické."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : la Vigilance et le boost +2/+2 résilient permettent de gagner la course et de bloquer.",
+            "Rakdos Pestilence Attrition : la Grâce résiste très bien aux anti-bêtes ciblés en laissant toujours un corps derrière."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : 5 mana pour la Grâce est souvent trop lent, et un 2/2 pour 3 est léger contre le burn.",
+            "Azorius Fliers & ETB Value : les effets de bounce renvoient le porteur et laissent un simple 2/2 au sol."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

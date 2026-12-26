@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.7).",
@@ -104,23 +105,93 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Custodi Lich est une bombe de grind à 5 manas qui cumule trois impacts immédiats : un corps offensif 4/2, un édit (sacrifice adverse) et surtout la mécanique de Monarchie, redoutable dans un format 1v1. S'il est vulnérable au moindre removal à 1 mana avec ses 2 d'endurance, il laisse néanmoins la couronne sur la table et peut déclencher son édit à nouveau chaque fois que vous reprenez la monarchie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Assurez-vous de pouvoir défendre la monarchie avant de le poser (table vide, bloqueurs en place ou removal en main), car offrir la couronne à un adversaire agressif dès son tour suivant peut vous coûter la partie. Si Custodi Lich reste en jeu et que vous perdez puis reprenez la monarchie en combat, son second déclencheur force à nouveau un sacrifice adverse !",
+        "keySynergies": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "synergy",
+            "description": "Les jetons Esprit volants sont la meilleure garde royale du cube pour défendre ou reprendre la monarchie."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Clignoter Custodi Lich redéclenche la monarchie et force un nouveau sacrifice adverse à chaque retour."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "synergy",
+            "description": "Fournit chaque tour un bloqueur 1/1 contact mortel qui décourage l'adversaire d'attaquer pour vous voler la monarchie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "C+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
             "winrateOrScore": "Score 21.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent moteur de pioche et d'édit soutenu par les jetons (Lingering Souls) pour défendre la couronne."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.7",
+            "comment": "Forte carte de fin de courbe quand vos removals et contres empêchent l'adversaire de reprendre la monarchie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue facilement le corps 4/2 pour 1 mana, ouvrant la voie aux créatures adverses pour dérober la monarchie."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit la pioche supplémentaire de la monarchie à chaque étape de fin et produit un bloqueur/attaquant immédiat."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "threat",
+            "description": "Arrive avec la célérité et ne peut pas être bloquée par les petits jetons, volant quasi automatiquement la monarchie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : une fois résolu sur table vide, la monarchie génère un avantage de cartes que contrôle peine à reprendre en combat.",
+            "Dimir Reanimator & Sneak Attack : l'édit à l'arrivée gère une menace isolée (même avec protection) tout en lançant votre pioche."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Selesnya Tokens : trop de petits attaquants (et de jetons) rendent la défense de la monarchie très risquée.",
+            "Izzet Tempo : créatures évasives et burn léger (Lightning Bolt) reprennent facilement la couronne."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Custodi Lich · CN2 41 · EN.",
+      "tier": "C",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

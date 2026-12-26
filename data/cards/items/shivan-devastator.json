@@ -71,20 +71,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 21.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dragon-Hydre modulable qui comble le principal défaut de l'archétype Dragons : la lourdeur de sa courbe de mana. Grâce au vol et à la célérité, il s'adapte à tous les moments de la partie — bloqueur/attaquant T3-T4 ou énorme finisher T6+ dopé par le ramp. Il déclenche toutes les synergies tribales Dragon à la demande, même pour un coût modeste, ce qui en fait un excellent liant offensif.",
       "pedagogy": {
-        "howToPlay": "Jouez Shivan Devastator sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Évaluez toujours si vous devez le jouer tôt (X=2 ou 3) pour mettre la pression ou déclencher Dragon Tempest, ou attendre un tour pour passer hors de portée de Lightning Bolt (X=4). En présence de réducteurs de coût comme Dragonlord's Servant ou Urza's Incubator, rappelez-vous que la réduction augmente gratuitement la valeur de X !",
+        "keySynergies": [
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "synergie tribale",
+            "description": "Déclenche des dégâts directs à l'arrivée en jeu pour un coût flexible, même quand X est petit."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "déclencheur d'arrivée",
+            "description": "Crée un jeton copie du Dragon ; attention toutefois, le jeton copie entre avec X=0 et meurt aussitôt sauf si un effet augmente son endurance (comme Coat of Arms) — privilégiez plutôt les déclencheurs d'arrivée en jeu comme Terror of the Peaks."
+          },
+          {
+            "cardName": "Dragonlord's Servant",
+            "synergyType": "réduction de coût",
+            "description": "Réduit le coût du sort Dragon de {1}, ce qui ajoute gratuitement un marqueur +1/+1 supplémentaire à Shivan Devastator."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Menace volante rapide qui comble la courbe et scale avec les accélérateurs et Dragon Tempest."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
             "grade": "B-",
             "winrateOrScore": "Score 21.8",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Finisher évasif flexible pour clore une partie qui s'enlise au sol."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fading Hope",
+            "synergyType": "tempo",
+            "description": "Un simple renvoi en main efface tout le mana investi dans X et vous force à repayer l'intégralité du coût."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "anti-bête",
+            "description": "Exile un Shivan Devastator géant pour un seul mana blanc en échange d'un avantage de tempo massif."
+          },
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "tempo",
+            "description": "Le fait arriver engagé, neutralisant complètement sa célérité et son effet de surprise."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : passe au-dessus du mur de créatures au sol avec vol et célérité pour conclure vite.",
+            "Izzet Sorciers Spells & Tempo : une fois X>=4, il échappe au burn rouge et met une horloge aérienne brutale."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : les anges bloqueurs volants et les anti-bêtes blancs à 1 mana le punissent durement.",
+            "Izzet Sorciers Spells & Tempo : un contre-sort (Counterspell, Mana Drain) sur un gros X fait perdre tout votre tour."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

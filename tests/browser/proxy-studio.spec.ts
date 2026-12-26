@@ -129,6 +129,29 @@ test("Studio Scans & Proxies renders dual variants, print picker, FR editor, and
             needsFrenchProxyRender: true,
             score: 280,
           },
+          {
+            scryfallId: "bolt-fr-classic",
+            lang: "fr",
+            setCode: "2x2",
+            setName: "Double Masters 2022",
+            collectorNumber: "117",
+            releasedAt: "2022-07-08",
+            artist: "Christopher Moeller",
+            frame: "2015",
+            frameEffects: [],
+            borderColor: "black",
+            promoTypes: [],
+            fullArt: false,
+            borderless: false,
+            highresImage: true,
+            imageStatus: "highres_scan",
+            treatmentLabel: "Classique FR HD",
+            pngUrl: "https://cards.scryfall.io/png/front/f/r/bolt-fr-classic.png",
+            largeUrl: "https://cards.scryfall.io/large/front/f/r/bolt-fr-classic.jpg",
+            isOfficialFrenchScan: true,
+            needsFrenchProxyRender: false,
+            score: 210,
+          },
         ],
       }),
     });
@@ -190,7 +213,17 @@ test("Studio Scans & Proxies renders dual variants, print picker, FR editor, and
   // Open Print Picker & French Text Editor modal
   await boltTile.locator('button[data-action="picker"]').click();
   await expect(page.locator("#proxy-picker-modal")).toBeVisible();
-  await expect(page.locator(".proxy-print-option")).toHaveCount(1);
+  const options = page.locator(".proxy-print-option");
+  await expect(options).toHaveCount(2);
+  await expect(page.locator(".proxy-print-group")).toHaveText([
+    "Borderless · sans bordure (1)",
+    "Autres éditions (1)",
+  ]);
+  await expect(options.first()).toContainText("SLD #86");
+  await page.locator("#proxy-picker-filter-select").selectOption("borderless");
+  await expect(options).toHaveCount(1);
+  await expect(options).toContainText("SLD #86");
+  await page.locator("#proxy-picker-filter-select").selectOption("all");
   await page.locator("#print-compare").click();
   await expect(page.locator("#quality-list")).toContainText("Conseillé");
   await page.locator("#proxy-picker-tab-french").click();

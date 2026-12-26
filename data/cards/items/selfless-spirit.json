@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Selfless Spirit est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Selfless Spirit est l'assurance-vie par excellence des stratégies tribales blanches : un corps 2/1 vol à 2 manas qui possède le type Clerc et menace en permanence de rendre toute votre armée indestructible. Dans ce cube où Day of Judgment, Bonfire of the Damned et Burn Down the House punissent les boards larges autour du tour 4, il vous autorise à continuer d'attaquer agressivement sans craindre la wrath. Il brille moins face aux exils de masse comme Sunfall.",
       "pedagogy": {
-        "howToPlay": "Jouez Selfless Spirit sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tôt pour mettre la pression dans les airs (2 dégâts par tour) et forcer l'adversaire à brûler un anti-créature sur lui avant de pouvoir jouer sa wrath. N'activez pas son sacrifice trop vite : attendez que le sort de destruction ou les dégâts de combat soient sur la pile, puis sacrifiez-le en réponse pour créer un énorme 2-pour-1 au combat ou annuler un Day of Judgment. Contre un deck blanc, gardez à l'esprit qu'il ne sauve personne contre Sunfall.",
+        "keySynergies": [
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "tribal",
+            "description": "Selfless Spirit est un Clerc qui déclenche le gain de vie de la Valkyrie et protège ensuite toute l'équipe des destructions."
+          },
+          {
+            "cardName": "Serra Paragon",
+            "synergyType": "recursion",
+            "description": "Permet de rejouer Selfless Spirit depuis le cimetière après son sacrifice, verrouillant à nouveau le board contre les wraths."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "tempo",
+            "description": "Un ou deux marqueurs sur un volant 2/1 en font une menace sérieuse que l'adversaire ne peut plus ignorer."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.3",
+            "comment": "Clerc volant peu cher qui protège vos anges clés des wraths et des anti-créatures destructeurs."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "C+",
             "winrateOrScore": "Score 21.3",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Même hors tribu Humain, sa capacité de protection de board reste précieuse contre les decks contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "wrath",
+            "description": "Exile toutes les créatures, contournant complètement l'indestructible offert par Selfless Spirit."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "wrath",
+            "description": "Les marqueurs -X/-X réduisent l'endurance à 0 et tuent les créatures malgré l'indestructible."
+          },
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "removal",
+            "description": "Force le sacrifice prématuré de Selfless Spirit pour 1 mana rouge ou l'exile proprement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Contrôle / Midrange basés sur Day of Judgment, Bonfire of the Damned ou Crux of Fate : neutralise leur principal plan de retour.",
+            "Mardu Vampires Aristocrates & Drain (sans Meathook) : protège vos menaces clés des anti-créatures noirs classiques comme Go for the Throat."
+          ],
+          "unfavorable": [
+            "Decks Blanc Contrôle avec Sunfall et Swords to Plowshares : l'exil rend sa capacité défensive inopérante.",
+            "Rakdos Gobelins Aggro & Burn : un 2/1 est vite forcé au sacrifice par un simple blast ou un ping de Goblin Bombardment."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -119,6 +175,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:equipment"
+      ],
+      "synergyTags": [
+        "protects-all",
+        "protection",
+        "protects-creature"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Stoneforge et équipements. Selfless Spirit · PRCQ 2 · EN.",
+      "tier": "C",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Esprit dévoué",

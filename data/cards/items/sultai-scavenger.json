@@ -75,20 +75,75 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Sultai Scavenger est le petit frère aérien de Gurmag Angler : une 3/3 volante avec Fouille capable d'arriver dès le tour 3 ou 4 pour {1}{B} ou {B} dans les decks qui remplissent vite leur cimetière. Plus modeste que le Poisson 5/5 (et fragile face aux 3 dégâts de Lightning Bolt), il reste un excellent clock évasif pour convertir des cantrips, terrains fetch et défausse en pression aérienne au tour pivot.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Remplissez votre cimetière naturellement durant les tours 1 à 3 (Evolving Wilds, Faithless Looting, cantrips, removal à bas coût) pour le lancer à 2 ou 3 mana et garder du mana ouvert pour un contre ou un removal. Ne videz surtout pas votre cimetière des créatures clés dans un deck Tortured Existence : exilez en priorité terrains, éphémères et rituels. Méfiez-vous des effets de renvoi en main bleus qui vous obligeraient à le relancer à plein tarif sans cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "Enabler",
+            "description": "Envoie trois cartes au cimetière pour un seul mana rouge, permettant un Sultai Scavenger dès le tour 3."
+          },
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "Enabler",
+            "description": "Fixe le mana tout en déposant gratuitement une carte de plus au cimetière pour réduire le coût de Fouille."
+          },
+          {
+            "cardName": "Twisted Abomination",
+            "synergyType": "Enabler",
+            "description": "Son Recyclage de marais tour 2 assure le land drop tout en alimentant directement la Fouille."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "C+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Profite du cyclage et de la défausse, mais surveillez de ne pas exiler les créatures que vous voulez réanimer."
+          },
+          {
+            "colors": [
+              "U",
               "B"
             ],
-            "archetype": "GOLGARI GRAVEYARD",
-            "grade": "F",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Convertit les cantrips et contres bon marché du cimetière en une 3/3 volante à coût réduit qui termine vite la course."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "Tempo",
+            "description": "Renvoyer en main une créature lancée via Fouille après avoir vidé son cimetière est une catastrophe de tempo."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Son endurance de 3 le rend vulnérable au meilleur sort de burn du cube pour un seul mana."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "Anti-créature",
+            "description": "Gère proprement cette créature noire pour 2 mana, alors que Snuff Out et Doom Blade ne peuvent pas la cibler."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy et Green Ramp & Big Bodies : une 3/3 volante bon marché survole les bloqueurs terrestres et met une horloge rapide.",
+            "White Weenie & Equipment : surclasse la plupart des petits volants blancs 2/1 ou 2/2 dans les airs."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Man-o'-War et Mist Raven punissent terriblement le coût investi dans la Fouille.",
+            "Izzet Burn & Spells : meurt sur Lightning Bolt, Incinerate ou Searing Spear malgré l'effort de cimetière."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

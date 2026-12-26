@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Créature Flash punitive ultra-rentable terrorisant tout joueur tentant de piocher.",
@@ -71,6 +72,7 @@
       "tier": "A+",
       "archetypes": [
         "nico:vintage_staple",
+        "nico:wheels_lock",
         "nico:dimir_tempo"
       ],
       "synergyTags": [
@@ -111,21 +113,94 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Orcish Bowmasters est l'une des cartes les plus dominantes de cedric_cube (Tier A+), redéfinissant à elle seule la manière de jouer bleu dans le format. Pour seulement {1}{B} avec le Flash, elle punit brutalement tous les cantrips et moteurs de pioche (Brainstorm, Ponder, Fact or Fiction, Consecrated Sphinx, The One Ring), nettoie les accélérateurs et menaces à 1 d'endurance (Birds of Paradise, Ragavan, Mother of Runes) et pose deux corps pour le prix d'une carte. Elle s'insère dans absolument tous les decks noirs, du Tempo au Sacrifice en passant par Contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez presque toujours {1}{B} ouvert au tour 2 afin de lancer Orcish Bowmasters en réponse à un Brainstorm, un Ponder ou un Fact or Fiction adverse : le déclencheur d'arrivée résout le premier dégât, puis chaque pioche du sort adverse déclenche encore Bowmasters ! Contre Vert ou Boros, n'hésitez pas à le flasher dès la fin du tour 1 ou au tour 2 pour abattre un mana dork ou un Ragavan. N'oubliez pas que le dégât peut cibler les planeswalkers (très nombreux dans ce cube) et que vous pouvez aussi le clignoter avec Ephemerate ou Flickerwisp.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "sacrifice",
+            "description": "Les deux corps à 1 d'endurance (Bowmasters + le jeton Armée 1/1) se transforment facilement en pioche explosive."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Convertit Bowmasters et son jeton Armée en dégâts directs supplémentaires, tout en continuant de punir la pioche adverse."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Faire clignoter Bowmasters en éphémère ajoute deux nouveaux dégâts et fait grossir l'Armée de +2/+2 au total avec le Rebond."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A+",
             "winrateOrScore": "Score 49.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace Flash incontournable qui verrouille la pioche adverse tout en mettant une pression constante."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A+",
+            "winrateOrScore": "Score 49.0",
+            "comment": "Fournit deux corps en éphémère pour Skullclamp et Goblin Bombardment tout en contrôlant le début de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fury",
+            "synergyType": "removal",
+            "description": "Nettoie gratuitement à la fois Orcish Bowmasters et son jeton Armée en une seule résolution."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "sweeper",
+            "description": "Pour X=1 (ou plus si l'Armée a grossi), balaye les deux corps simultanément tout en vous rendant des points de vie."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Élimine proprement le Bowmasters pour un mana blanc avant que vous ne lanciez vos gros sorts de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, Izzet Spells et Simic Ramp dont les cantrips, Fact or Fiction et The One Ring deviennent des pièges mortels.",
+            "Green Ramp et Boros Aggro où le ping en Flash détruit dorks, Ragavan, Thalia et Mother of Runes dès le tour 2."
+          ],
+          "unfavorable": [
+            "Decks midrange lourds sans pioche excessive (Golgari Rock, Gruul Stompy) où deux 1/1 pèsent moins face à de gros corps.",
+            "Decks capables de balayer les petits corps (Pyroclasm, Fury, The Meathook Massacre) sans dépendre des cantrips."
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "draw-hate",
+        "hate",
+        "triggered-ability"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Roues et restriction de pioche. Soutien pour Tempo Dimir. Orcish Bowmasters · LTR 554 · EN.",
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

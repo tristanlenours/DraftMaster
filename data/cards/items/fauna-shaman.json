@@ -105,20 +105,75 @@
         "discard-outlet-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version créature de Survival of the Fittest, Fauna Shaman est un moteur de tutorisation récurrent qui transforme chaque créature superflue de votre main en la réponse exacte ou le finisher dont vous avez besoin tout en remplissant votre cimetière. Dans ce cube riche en créatures utilitaires (Endurance, Reclamation Sage, Skyclave Apparition) et en synergies de cimetière (Vengevine, Reanimate, Recurring Nightmare), elle ouvre des lignes de jeu dévastatrices dès le tour pivot T3.5. Elle reste toutefois nettement plus vulnérable que l'enchantement : elle souffre du mal d'invocation, meurt sur presque tous les removals (2/2) et ne s'active qu'une fois par tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Protégez-la ou jouez-la après avoir forcé un premier removal adverse, car survivre un seul tour suffit souvent à prendre le contrôle de la partie. Activez sa capacité à la fin du tour adverse pour conserver votre mana flexible et cacher la créature tutorisée jusqu'à votre détapage (en évitant aussi la défausse rituelle comme Thoughtseize). Utilisez-la pour défausser Vengevine ou un monstre de réanimation (Griselbrand, Archon of Cruelty) tout en allant chercher une créature bon marché ou Eternal Witness.",
+        "keySynergies": [
+          {
+            "cardName": "Vengevine",
+            "synergyType": "Combo",
+            "description": "Défaussez Vengevine pour aller chercher une petite créature, puis lancez deux créatures bon marché au tour suivant pour ramener Vengevine avec la célérité."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Combo",
+            "description": "Fauna Shaman place exactement le monstre voulu au cimetière (Griselbrand, Archon of Cruelty, Craterhoof) tout en tutorisant la créature sacrifiable."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Synergie",
+            "description": "Permet de défausser une cible colossale dès le tour 3 pour la réanimer dans la foulée tout en remplaçant la carte en main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.1",
+            "comment": "Moteur de boîte à outils et d'alimentation du cimetière qui prépare Vengevine, Recurring Nightmare et Reanimate."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "C+",
             "winrateOrScore": "Score 21.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme un mana dork pioché tard en Craterhoof Behemoth, Primeval Titan ou réponse ciblée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine la 2/2 pour un mana avant qu'elle ne puisse se détaper et activer sa capacité."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-Tuteur",
+            "description": "Lancé en Flash en réponse à l'activation, Opposition Agent contrôle votre recherche et vous fait perdre la créature défaussée pour rien."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate Cimetière",
+            "description": "Exile les créatures que vous défaussez avec Fauna Shaman, coupant toutes vos lignes Vengevine et réanimation tout en offrant la créature à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Selesnya Tokens : si elle survit un tour, elle trouve exactement la créature qui brise le matchup (Carnage Tyrant, Thrun, Reclamation Sage, Craterhoof).",
+            "Golgari Rock : transforme vos pioches faibles en fin de partie en menaces décisives."
+          ],
+          "unfavorable": [
+            "Izzet Spells et Boros Aggro : trop fragile (2/2 avec mal d'invocation) face aux nombreux removals à 1-2 manas (Lightning Bolt, Bonecrusher Giant, Abrade).",
+            "Dimir Tempo : Snuff Out, Orcish Bowmasters + ping ou Opposition Agent la punissent facilement."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Tropical Island est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Tranquil Cove est un terrain bicolore Azorius qui arrive engagé tout en offrant 1 point de vie à l'arrivée. Dans Titou Tribal, le duo Blanc/Bleu n'est pas l'une des huit tribus principales, mais ce terrain soutient les decks 5-Couleurs Légendes, les variantes Jeskai/Azorius Tempo (Teferi, Time Raveler, Errant and Giada, Dragonlord Ojutai) et les decks Anges/Humains qui splashent du bleu pour Kindred Discovery ou des contre-sorts. Le gain de 1 PV peut même déclencher ponctuellement les synergies gain de vie blanches (Exemplar of Light, Righteous Valkyrie, Trelasarra).",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Tropical Island dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Posez Tranquil Cove au tour 1 lorsque votre main ne comporte pas de tour 1 blanc actif (Mother of Runes, Champion of the Parish, Guide of Souls) pour absorber son arrivée engagée. Si vous avez Exemplar of Light ou Ajani, Strength of the Pride en jeu, pensez à la séquence : le 1 PV gagné déclenche Exemplar of Light pour un marqueur +1/+1 et potentiellement une carte piochée ! Évitez de le jouer dans une liste Mono-W Humains purement agressive où chaque tour engagé est trop coûteux.",
+        "keySynergies": [
+          {
+            "cardName": "Exemplar of Light",
+            "synergyType": "Synergie gain de vie",
+            "description": "Le 1 PV gagné à l'arrivée déclenche Exemplar of Light pour lui ajouter un marqueur +1/+1 et piocher une carte."
+          },
+          {
+            "cardName": "Errant and Giada",
+            "synergyType": "Payoff multicolore",
+            "description": "Fixe le coût {1}{W}{U} de ce moteur aérien qui brille dans les decks Anges splash bleu."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Payoff multicolore",
+            "description": "Sécurise les couleurs blanc et bleu pour poser Teferi au tour 3 et verrouiller les contre-sorts adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A+",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixeur secondaire correct pour stabiliser le blanc et le bleu et diversifier les noms de terrains."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Permet un splash bleu (Errant and Giada, Kindred Discovery) tout en ajoutant un micro-déclencheur de gain de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Pression tempo",
+            "description": "Entrer engagé au tour 1 peut vous empêcher de lancer Swords to Plowshares ou Path to Exile dès le premier tour."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Hate terrain",
+            "description": "Cible ce terrain non-base et aggrave la perte de tempo initiale."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Legends & Contrôle : le tempo perdu T1 est facilement amorti dans les matchs orientés valeur.",
+            "Orzhov/Selesnya Midrange : le gain de vie aide dans les courses de dégâts et active vos payoffs blancs."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : ne pas pouvoir lancer un removal blanc T1 contre Goblin Lackey peut être fatal.",
+            "Mono-W Humains Aggro : céder l'initiative en début de partie rend difficile la reprise du board."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +200,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-abu-dual-land",
+        "cycle-dual-land",
+        "dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Tropical Island · OLGC 2019 · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

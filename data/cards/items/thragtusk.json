@@ -40,7 +40,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 26.2).",
@@ -71,21 +72,91 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un pilier intemporel du Cube (Tier B+) dont le coût ultra-souple ({4}{G}) lui permet d'être joué ou splashé dans presque tous les decks midrange, ramp ou blink du format. Il stabilise instantanément contre Boros Aggro et Gruul grâce à ses 5 points de vie à l'arrivée, tout en garantissant un jeton Bête 3/3 dès qu'il quitte le champ de bataille — peu importe qu'il soit détruit, exilé, renvoyé en main ou clignoté ! C'est l'une des cartes les plus difficiles à gérer proprement dans un environnement Midrange Attrition.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à attaquer agressivement avec son corps 5/3 : même s'il s'échange contre une 3/3 ou meurt sur un removal, vous avez déjà gagné 5 points de vie et vous récupérez un jeton 3/3 dans la foulée. Exploitez sa clause « quitte le champ de bataille » (LTB) avec les effets de blink (Ephemerate, Restoration Angel, Flickerwisp) ou Recurring Nightmare : à chaque clignotement, vous créez une 3/3 ET vous regagnez 5 points de vie ! Contre les decks bleus, méfiez-vous surtout des sorts de vol de créature (Treachery, Control Magic) qui le prennent sans le faire quitter le champ de bataille.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Pour un mana blanc, vous créez deux jetons 3/3 et gagnez 10 points de vie supplémentaires sur deux tours grâce au Rebond."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "combo",
+            "description": "Clignote Thragtusk en éphémère (même en réponse à un removal) pour gagner 5 points de vie, créer une 3/3 et poser une 3/4 volante."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "engine",
+            "description": "Sacrifier Thragtusk crée une 3/3, puis le ramener vous fait regagner 5 points de vie : une boucle d'attrition quasi imbattable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
             "winrateOrScore": "Score 26.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Stabilisateur parfait au T3-T4 contre les decks rapides, qui achète le temps nécessaire pour les gros finishers."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.2",
+            "comment": "Splash vert exceptionnel avec Ephemerate, Flickerwisp et Restoration Angel pour une boucle de 5 PV et de 3/3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Treachery",
+            "synergyType": "counter",
+            "description": "Vole Thragtusk sans le faire quitter le champ de bataille, privant son propriétaire du jeton 3/3 et offrant un bloqueur 5/3 au joueur bleu."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Le contrer empêche à la fois les 5 points de vie et le jeton 3/3 tout en offrant 5 manas incolores au tour suivant."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "counter",
+            "description": "Annule totalement le gain de 5 points de vie à l'arrivée, réduisant fortement son impact défensif contre les decks rouges."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : 5 points de vie immédiats plus deux corps (5/3 puis 3/3) cassent totalement le plan de jeu agressif et le burn.",
+            "Orzhov Midrange & Recursion : les removals 1-pour-1 (Vindicate, Swords to Plowshares) génèrent systématiquement du désavantage face à son LTB."
+          ],
+          "unfavorable": [
+            "Azorius Control : les contre-sorts l'empêchent de toucher la table et les sweepers gèrent facilement le corps puis le jeton.",
+            "Dimir Reanimator : 5 points de vie ne suffisent pas à arrêter un Griselbrand ou un Archon of Cruelty au tour 2."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "leaves-trigger-self",
+        "leaves-battlefield-trigger",
+        "triggered-ability"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Thragtusk · M13 193 · EN.",
+      "tier": "B",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

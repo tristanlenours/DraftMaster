@@ -95,12 +95,14 @@ export default {
         support(
           ["finisher"],
           ["payoff", "velocity"],
-          "Avantage de cartes ou menace de fin de partie.",
+          "Avantage de cartes, punition de pioche ou menace de fin de partie.",
           [
             "Sphinx's Revelation",
             "Fact or Fiction",
             "Dig Through Time",
             "Teferi, Time Raveler",
+            "Narset, Parter of Veils",
+            "Hullbreacher",
             "Dragonlord Ojutai",
             "Celestial Colonnade",
             "Shark Typhoon",
@@ -116,7 +118,7 @@ export default {
       description:
         "Créatures à effet d'arrivée rentabilisées plusieurs fois par Ephemerate, Flickerwisp et Restoration Angel.",
       gameplan:
-        "Accumuler des créatures à ETB (Solitude, Palace Jailer, Skyclave Apparition, Mulldrifter) puis les faire clignoter pour enchaîner les 2-pour-1 et garder la monarchie.",
+        "Accumuler des créatures à ETB (Solitude, Palace Jailer, Skyclave Apparition, Mulldrifter) puis les faire clignoter pour enchaîner les 2-pour-1 et garder la monarchie. Containment Priest transforme Flickerwisp en exil définitif sur une créature adverse tout en bloquant Réanimation et Sneak Attack.",
       recommendedCreatureCount: [14, 18],
       recommendedRemovalCount: [4, 7],
       targetPoints: 14,
@@ -157,6 +159,12 @@ export default {
           "Angel of Invention",
           "Whirler Rogue",
         ]),
+        support(
+          [],
+          ["interaction", "combo_piece"],
+          "Exile définitivement les créatures blinkées par Flickerwisp et punit Réanimation, Sneak Attack et Natural Order grâce au Flash.",
+          ["Containment Priest"],
+        ),
       ],
     },
     {
@@ -254,6 +262,7 @@ export default {
           "Creeping Tar Pit",
           "Rankle, Master of Pranks",
           "Ertai Resurrected",
+          "Hullbreacher",
         ]),
         support(["disruption"], ["interaction"], "Interaction à bas coût protégeant l'avance.", [
           "Thoughtseize",
@@ -804,9 +813,13 @@ export default {
           "Kari Zev, Skyship Raider",
           "Hellrider",
           "Éowyn, Fearless Knight",
+          "Containment Priest",
+          "Spirit of the Labyrinth",
         ]),
         support(["reach"], ["interaction", "payoff"], "Dégâts directs ou équipement de finition.", [
           "Batterskull",
+          "Kaldra Compleat",
+          "Skullclamp",
           "Sword of War and Peace",
           "Lightning Bolt",
           "Chain Lightning",

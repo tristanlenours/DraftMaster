@@ -70,20 +70,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Goblin Dark-Dwellers est un haut de courbe orienté valeur pour Rakdos Gobelins et Izzet : un Gobelin 4/4 Menace à 5 manas qui relance gratuitement un éphémère ou rituel de coût 3 ou moins depuis votre cimetière. Dans ce cube, relancer un Kolaghan's Command, une Goblin Grenade, un Flame of Anor ou un simple Lightning Bolt tout en posant une 4/4 difficile à bloquer génère un 2-pour-1 immédiat. Il reste néanmoins exigeant sur la construction de deck (il faut suffisamment de sorts éligibles au cimetière) et un peu lourd pour les versions Gobelins les plus basses en courbe.",
       "pedagogy": {
-        "howToPlay": "Jouez Goblin Dark-Dwellers sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Séquenz vos premiers tours pour avoir au moins un sort à fort impact (MV ≤ 3) au cimetière avant le tour 5. Rappelez-vous que lancer un sort « sans payer son coût de mana » ne dispense pas des coûts additionnels obligatoires : pour relancer Goblin Grenade, vous devrez toujours sacrifier un Gobelin (par exemple un jeton ou Dark-Dwellers lui-même). S'il est révélé par Muxus, Goblin Grandee (MV 5), son déclencheur s'active normalement pour un tour explosif.",
+        "keySynergies": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Cible de valeur",
+            "description": "Cible de choix à 3 manas : relancée gratuitement, elle crée un 3-pour-1 massif tout en récupérant un autre Gobelin du cimetière."
+          },
+          {
+            "cardName": "Goblin Grenade",
+            "synergyType": "Finisher burn",
+            "description": "Relancée gratuitement depuis le cimetière (en sacrifiant un jeton Gobelin), elle inflige 5 dégâts létaux de nulle part."
+          },
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "Triche tribale",
+            "description": "Avec une valeur de mana de 5, Goblin Dark-Dwellers est éligible à l'arrivée gratuite de Muxus pour déclencher un sort bonus."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bon moteur de valeur en courbe haute qui recycle vos blasts et removals tout en étant tutorable par Muxus."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Excellent 2-pour-1 de milieu de partie avec les nombreux sorts à 1–3 manas de l'archétype."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Hate cimetière",
+            "description": "Exile votre meilleur sort du cimetière en réponse au déclencheur d'arrivée, réduisant Dark-Dwellers à une simple 4/4 Menace."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contre la créature à 5 manas sur la pile, vous privant à la fois du corps 4/4 et du sort gratuit."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal efficace",
+            "description": "Gère immédiatement la 4/4 Menace pour 1 mana afin de limiter la pression sur table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain (un 4/4 Menace doublé d'un removal gratuit brise facilement leur attrition)",
+            "Mono-W / Selesnya Humains Aggro (élimine une menace en relançant un blast et bloque très efficacement au sol)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (les contre-sorts punissent fortement une créature à 5 manas)",
+            "Temur/5-Color Dragons Ramp & Bombes (une 4/4 au sol se fait surclasser par les Dragons volants à coût égal)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

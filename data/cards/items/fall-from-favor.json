@@ -71,20 +71,74 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'une des cartes les plus décisives du cube (Tier A-) : pour {2}{U}, elle verrouille la meilleure créature adverse ET vous octroie immédiatement la monarchie, garantissant au minimum une carte piochée dès la fin du tour. Dans un Pauper Cube d'attrition au tour pivot T4-T5, un removal bleu qui vous rapporte une carte par tour gagne la partie seul si vous défendez votre couronne. Le revers est réel : si l'adversaire vous touche en combat et reprend la monarchie, sa créature enchantée se dégage aussitôt à son prochain tour !",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne lancez jamais Fall from Favor si l'adversaire possède un autre attaquant évasif (volant ou Ombre) prêt à vous voler la monarchie dès le tour suivant : éliminez d'abord ses créatures secondaires puis posez l'aura sur son dernier gros attaquant. En Azorius, vous pouvez remonter Fall from Favor avec Kor Skyfisher si l'adversaire vous a pris la couronne afin de reprendre immédiatement la monarchie et verrouiller une nouvelle cible.",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "rejeu-protection-monarchie",
+            "description": "Excellent bloqueur 2/3 volant pour garder la monarchie, et capable de remonter Fall from Favor afin de reprendre la couronne et déplacer le verrou."
+          },
+          {
+            "cardName": "Flood",
+            "synergyType": "protection-monarchie",
+            "description": "Engage les attaquants terrestres adverses avant le combat afin d'empêcher tout vol de la monarchie."
+          },
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "protection-monarchie",
+            "description": "Prévient les blessures de combat adverses deux tours de suite grâce au Flashback, sécurisant vos pioches de monarque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Foyer naturel de la carte : vos volants défendent la couronne et Kor Skyfisher peut même rejouer l'aura."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Les removals noirs et vos bloqueurs/volants protègent efficacement la monarchie une fois prise."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Slayer",
+            "synergyType": "evasion-vol-monarchie",
+            "description": "Créature à Ombre quasi imblocable qui vole la monarchie dès le tour suivant et libère instantanément la créature enchantée."
+          },
+          {
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "anti-enchantement",
+            "description": "Détruit l'aura pour libérer la créature et pose un corps 2/3 capable de contester la couronne."
+          },
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection-vol-monarchie",
+            "description": "Inciblable par Fall from Favor grâce à la protection contre le monocolore et quasi impossible à bloquer pour défendre la monarchie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Gruul Stompy : peu de créatures évasives pour vous reprendre la couronne après avoir verrouillé leur plus gros cogneur.",
+            "Golgari Recursion : l'avantage de cartes continu de la monarchie prend le dessus tant que vous gardez un bloqueur au sol."
+          ],
+          "unfavorable": [
+            "Dimir Evasion & White Weenie : leurs créatures à Ombre et volants peu coûteux volent trop facilement la couronne, libérant aussitôt la créature enchantée."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

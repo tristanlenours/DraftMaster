@@ -75,20 +75,73 @@
         "rescue-permanent"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Fear of Isolation est le moteur de tempo-valeur d'Azorius Bounce : une 2/3 vol pour 2 mana qui transforme son « coût supplémentaire » de renvoi en main en véritable récompense lorsqu'elle remonte un permanent à effet d'arrivée. Son endurance de 3 bloque remarquablement bien les petits attaquants au sol comme dans les airs avant le tour pivot T3.5, tout en réinitialisant vos meilleurs ETB.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Rappelez-vous une règle cruciale de Magic : renvoyer un permanent en main est un coût supplémentaire payé dès le lancement du sort. Si l'adversaire a deux manas bleus ouverts, méfiez-vous d'un contre-sort qui vous ferait perdre à la fois la créature et votre tempo ! En revanche, remonter Cryogen Relic, Thraben Inspector ou Hopeless Nightmare avant de rejouer ce permanent génère un avantage massif dès le tour 2 ou 3. Vous pouvez aussi remonter un terrain engagé si besoin, mais évitez de le faire avant le tour 4.",
+        "keySynergies": [
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "bounce_target",
+            "description": "La remonter pour lancer Fear of Isolation déclenche immédiatement la pioche de départ de la relique, transformant le coût en pioche gratuite."
+          },
+          {
+            "cardName": "Novice Inspector",
+            "synergyType": "etb_value",
+            "description": "Sortie idéale tour 1 Novice Inspector puis tour 2 Fear of Isolation qui le remonte pour rejouer un deuxième jeton Indice."
+          },
+          {
+            "cardName": "Hopeless Nightmare",
+            "synergyType": "etb_value",
+            "description": "Remonter l'enchantement pour le rejouer force une seconde défausse et 2 dégâts supplémentaires dès le tour 2-3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.6",
+            "comment": "Stats excellentes pour 2 mana (2/3 vol) et moteur de bounce dès le tour 2 après un inspecteur ou une relique."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
             "grade": "C+",
             "winrateOrScore": "Score 26.6",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Jouable si vous avez Hopeless Nightmare, Cryogen Relic ou Novice Inspector à remonter pour rentabiliser le coût."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counterplay",
+            "description": "Catastrophe absolue de tempo : contre Fear of Isolation pour {U} après que vous avez déjà payé le coût supplémentaire de renvoi en main."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "cheap_removal",
+            "description": "Élimine proprement cette 2/3 (2+3 = 5) pour un seul mana noir, punissant votre investissement initial."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "enchantment_hate",
+            "description": "En tant que créature-enchantement, Fear of Isolation peut être détruite par le mode anti-enchantement même sans créatures en face."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Selesnya Go-Wide : son corps 2/3 vol bloque tôt les petites créatures et reprend l'initiative aérienne."
+          ],
+          "unfavorable": [
+            "Dimir Control : les contre-sorts peu chers (Spell Snare, Counterspell) punissent durement le coût supplémentaire de renvoi."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

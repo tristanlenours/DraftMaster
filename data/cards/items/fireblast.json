@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
@@ -69,20 +70,74 @@
         "single-english-word-name"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'arme ultime de finition de Red Deck Wins dans ce cube : 4 dégâts à vitesse éphémère pour zéro mana en sacrifiant deux Montagnes, ce qui ramène virtuellement le total de vie adverse de 20 à 16. Autour du tour pivot T4-T5, il permet d'arracher des victoires même totalement engagé, à condition d'évoluer dans un deck très riche en Montagnes basiques.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Gardez-le soigneusement caché jusqu'au coup létal ou jusqu'au moment où il tue une menace qui vous ferait perdre la partie immédiatement : sacrifier deux Montagnes trop tôt détruit votre développement si le jeu se prolonge. Contre bleu, ne payez jamais son coût alternatif tant que l'adversaire a du mana ouvert pour un contre : forcez d'abord ses contres avec un autre sort !",
+        "keySynergies": [
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "Tempo",
+            "description": "Met les premiers dégâts dès le tour 1 pour faire descendre l'adversaire à portée de Fireblast dès le tour 4."
+          },
+          {
+            "cardName": "Keldon Marauders",
+            "synergyType": "Tempo",
+            "description": "Inflige 2 à 5 dégâts quasi garantis au tour 2-3, préparant parfaitement la finition gratuite à 4 dégâts."
+          },
+          {
+            "cardName": "Chain Lightning",
+            "synergyType": "Tempo",
+            "description": "Enchaîner des blasts à 1 mana puis Fireblast gratuit inflige jusqu'à 10 dégâts dans le même tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C",
+            "archetype": "Red Deck Wins",
+            "grade": "A",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Meilleur finisseur gratuit du format, incontournable dans toute base riche en Montagnes."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Reach redoutable si votre base de mana contient au moins 8 à 9 Montagnes basiques."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrer un Fireblast gratuit vous fait perdre le sort ET deux Montagnes — un 3-pour-1 souvent fatal."
+          },
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "Gain de vie",
+            "description": "Ses 4 points de vie gagnés annulent exactement les 4 dégâts de Fireblast."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "Gain de vie",
+            "description": "Le gain de vie massif repousse très vite le joueur adverse hors de portée de Fireblast."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies (achève le joueur par-dessus ses gros bloqueurs terrestres avant qu'il ne stabilise)",
+            "Rakdos Pestilence Attrition (punit directement les dégâts personnels de Sign in Blood, Read the Bones, Snuff Out et Pestilence)"
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value (les contres et le gain de vie de Lone Missionary ou Aven Riftwatcher rendent le sacrifice très risqué)",
+            "Orzhov Extort & Drain (le drain constant maintient l'adversaire hors de la zone létale)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -116,6 +171,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "synergy-mountain",
+        "single-target-instant-sorcery",
+        "single-english-word-name"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative. Fireblast · PD2 26 · EN.",
+      "tier": "D-",
       "metaBonus": 4,
       "metaRole": "support"
     }

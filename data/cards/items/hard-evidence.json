@@ -70,20 +70,75 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Hard Evidence est un pilier défensif et synergique à 1 mana : il pose un Crabe 0/3 qui stoppe net les premiers tours d'aggro tout en créant un jeton Indice pour piocher plus tard. Dans ce cube, un sort non-créature à {U} qui génère à la fois un bloqueur, un artefact et une pioche instantanée coche toutes les cases d'Izzet Sorts, Dimir Draw-Two et des synergies artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez-le dès le tour 1 contre les decks agressifs pour bloquer les 2/1 et 2/2 adverses pendant plusieurs tours, ou attendez le tour 3 si vous voulez déclencher Third Path Iconoclast ou Coruscation Mage. Gardez le jeton Indice en réserve plutôt que de le sacrifier à la va-vite : il sert d'artefact gratuit pour Case of the Filched Falcon ou waterbend, et s'active en fin de tour adverse pour déclencher Mischievous Mystic. Contre contrôle, le Crabe peut même bloquer des jetons ou servir de chair à sacrifice.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "Payoff Draw-Two",
+            "description": "Le jeton Indice stocké au tour 1 se sacrifie à tout moment pour déclencher le Mystic, y compris pendant le tour adverse."
+          },
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "Sort non-créature",
+            "description": "Un seul mana bleu produit deux créatures (0/3 Crabe + 1/1 Soldat) et un jeton Indice !"
+          },
+          {
+            "cardName": "Case of the Filched Falcon",
+            "synergyType": "Synergie artefact",
+            "description": "L'Indice compte pour résoudre l'Affaire et peut ensuite être animé en créature Oiseau 4/4 volante."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B-",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B+",
             "winrateOrScore": "Score 27.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Ralentit aggro dès le tour 1 et stocke une pioche instantanée via l'Indice pour déclencher Mischievous Mystic."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B",
+            "winrateOrScore": "Score 27.5",
+            "comment": "Sort non-créature à 1 mana qui déclenche Iconoclaste/Prouesse tout en fournissant un artefact et un bloqueur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Évasion aérienne",
+            "description": "Vole directement par-dessus le Crabe 0/3, rendant le bloqueur terrestre inutile dans la course."
+          },
+          {
+            "cardName": "Spyglass Siren",
+            "synergyType": "Évasion aérienne",
+            "description": "Ignore complètement le Crabe 0/3 dès le tour 1 et met la pression dans les airs."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "Removal efficace",
+            "description": "Élimine facilement le Crabe 0/3 en flash si l'adversaire veut absolument dégager le sol pour ses attaquants."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant : le Crabe 0/3 encaisse les premiers tours d'attaque pendant que l'Indice assure votre transition en milieu de partie.",
+            "Rakdos Artifacts & Sacrifice : bloque les petits attaquants au sol et vous laisse du temps pour stabiliser."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Bounce Value : le Crabe ne bloque pas les volants, réduisant la carte à un simple Indice à 1 mana.",
+            "Simic Eldrazi Spawn & Ramp : les grosses menaces à piétinement (Glacier Godmaw) traversent facilement un 0/3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

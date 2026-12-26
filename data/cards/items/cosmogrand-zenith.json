@@ -68,20 +68,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A (Score : 31.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cosmogrand Zenith est une bombe midrange/aggro à 3 manas dotée d'un corps très solide (2/4 Humain Soldat qui survit à Lightning Bolt) et d'un moteur explosif dès que vous lancez deux sorts dans le même tour. Choisir entre deux jetons Humains 1/1 ou un marqueur +1/+1 sur toute votre équipe transforme chaque tour « double sort » en swing massif autour du tour pivot T4. C'est une carte de premier choix dans Mono-W / Selesnya Humains, où la courbe basse facilite naturellement le double-spell dès le tour 4.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Construisez votre courbe avec beaucoup de cartes à 1 et 2 manas (Champion of the Parish, Thraben Inspector, Swords to Plowshares, Reprieve) pour déclencher Cosmogrand Zenith dès le tour 4. Sur un board vide ou face à du removal ciblé, choisissez les deux jetons Humains 1/1 pour élargir votre présence ; une fois que vous avez 3+ créatures en jeu, basculez sur le mode marqueurs +1/+1 pour rendre votre armée hors de portée des dégâts directs. Pensez aussi qu'il se déclenche pendant le tour adverse si vous lancez deux éphémères !",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "Cosmogrand Zenith crée deux jetons Humains d'un coup, ajoutant immédiatement deux marqueurs sur le Lieutenant, puis buffe tout le monde le tour suivant."
+          },
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "tribal",
+            "description": "Chaque déclenchement en mode jetons fait grossir le Champion de +2/+2 instantanément."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "engine",
+            "description": "Grâce à son Rebound au début de votre entretien, Ephemerate compte comme votre premier sort gratuit du tour, rendant le second sort trivial à déclencher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "A",
             "winrateOrScore": "Score 31.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Payoff Humain exceptionnel : ses 4 d'endurance résistent aux blasts et son déclencheur inonde ou buffe toute la table."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B+",
+            "winrateOrScore": "Score 31.0",
+            "comment": "Très fort dans les builds bas en courbe capables d'enchaîner petits clercs et éphémères à 1-2 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "hate",
+            "description": "En taxant vos sorts non-créatures, Thalia complique fortement les tours à deux sorts nécessaires pour activer le moteur."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "wrath",
+            "description": "Efface proprement le Zenith, ses jetons et tous les marqueurs +1/+1 accumulés en un seul sort."
+          },
+          {
+            "cardName": "Valorous Stance",
+            "synergyType": "removal",
+            "description": "Ses 4 d'endurance le rendent vulnérable au mode destruction de Valorous Stance pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : son corps 2/4 résiste à Lightning Bolt et sa génération de jetons submerge les anti-créatures unitaires.",
+            "Gruul Loups & Garous Midrange : dominer le board par la largeur puis les marqueurs +1/+1 empêche les loups de reprendre l'avantage au combat."
+          ],
+          "unfavorable": [
+            "Decks Contrôle avec Sunfall ou Day of Judgment : récompense l'accumulation de créatures et de marqueurs, ce qui expose aux wraths.",
+            "Mardu Vampires Aristocrates & Drain : The Meathook Massacre et les anti-créatures noirs (Go for the Throat, Dismember) coupent court à son moteur."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Mother of Runes est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -76,24 +77,77 @@
         "counters"
       ],
       "scoreModifier": 4,
-      "analysis": "Moteur de l'archétype Humains, prend rapidement de la valeur avec les synergies tribales.",
+      "analysis": "Mother of Runes est une carte de puissance légendaire qui règne sur un cube tribal orienté créatures : pour un seul mana, ce Humain Clerc protège vos seigneurs des anti-bêtes ciblés, gagne tous les combats et rend vos attaquants imblocables contre les decks mono- ou bicolores. Sa double appartenance tribale (Humain et Clerc) la rend indispensable dans deux archétypes majeurs, et elle sécurise les tours pivots T3–T4 (Kaalia, Adeline, Lyra). Une fois dégagée, elle force l'adversaire à dépenser deux sorts ou une wrath pour reprendre le contrôle.",
       "keyPairs": [
         "Champion of the Parish",
         "Thalia's Lieutenant"
       ],
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Mother of Runes dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Posez-la au tour 1 pour qu'elle soit opérationnelle dès le tour 2 : ne l'engagez jamais sans raison si l'adversaire a du mana d'anti-bête ouvert. En phase d'attaque, attendez que l'adversaire passe la priorité avant de déclarer les bloqueurs pour donner la protection contre la couleur de son principal bloqueur et infliger des dégâts létaux. Pensez qu'elle peut aussi se protéger elle-même !",
+        "keySynergies": [
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "Protection de combo",
+            "description": "Protège Kaalia de l'anti-bête immédiat puis lui donne la protection contre la couleur des bloqueurs pour déclencher son attaque gratuitement."
+          },
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "Synergie Humains",
+            "description": "Déclenche le compteur Humain et sécurise le Champion contre les removals ciblés et les bloqueurs contact mortel."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Lord tribal",
+            "description": "Grossit la Mother of Runes tout en étant protégé par elle dès le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "HUMANS",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Protège vos menaces clés et rend vos gros Humains imblocables en fin de partie."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A+",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Clerc à 1 mana qui verrouille le board et garantit la survie de vos Anges majeurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Linvala, Keeper of Silence",
+            "synergyType": "Verrouillage de capacités",
+            "description": "Désactive complètement sa capacité activée, la réduisant à une simple 1/1 inoffensive."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath sans ciblage",
+            "description": "Les wraths qui ne ciblent pas et n'infligent pas de dégâts ignorent totalement la protection contre une couleur."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal T1",
+            "description": "Joué au tour 1 quand elle a le mal d'invocation, c'est la fenêtre la plus propre pour s'en débarrasser avant qu'elle ne domine la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : neutralise les anti-bêtes noirs ciblés et passe au travers des bloqueurs à contact mortel.",
+            "Gruul Loups & Garous Midrange : rend les combats impossibles à gagner pour les bêtes rouges/vertes et bloque les sorts de combat."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : sa haute densité de sorts de dégâts à 1 mana permet souvent de tuer Mother T1 ou de forcer un double ciblage.",
+            "5-Color Chromatic Legends & Domain : les créatures multicolores et les wraths globales réduisent l'impact d'une protection monocolore."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -163,6 +217,24 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:equipment",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "type-addition-human",
+        "type-errata-addition",
+        "type-errata"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Stoneforge et équipements, Humains et taxation. Mother of Runes · SLD 296 · EN.",
+      "tier": "A",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Mère des runes",

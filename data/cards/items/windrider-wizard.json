@@ -71,20 +71,63 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sorcier Humain volant à 3 manas qui agit comme un moteur de filtrage continu dans Izzet Sorciers : chaque éphémère, rituel ou autre Sorcier lancé déclenche un loot (piocher puis défausser). Il permet d'éliminer les terrains superflus après le tour pivot T4, de creuser vers Flame of Anor et d'alimenter le cimetière pour Snapcaster Mage ou Lier, Disciple of the Drowned. Ses statistiques 2/2 vol pour 3 manas restent modestes et il ne génère pas de véritable avantage de cartes brut sans synergie cimetière.",
       "pedagogy": {
-        "howToPlay": "Jouez Windrider Wizard sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au tour 3 puis enchaînez vos sorts peu coûteux et vos Sorciers pour lisser totalement votre main à partir du tour 4. La capacité étant optionnelle (« vous pouvez »), n'hésitez pas à refuser le loot si votre main est déjà parfaite ou si vous approchez de la fin de votre bibliothèque. Défaussez en priorité vos terrains excédentaires ou vos éphémères/rituels destinés à être rejoués via Snapcaster Mage ou Lier, Disciple of the Drowned.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Synergie cimetière",
+            "description": "Chaque loot de Windrider Wizard remplit le cimetière en éphémères et rituels prêts à être rejoués avec Flashback."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "Synergie cimetière",
+            "description": "Transforme chaque éphémère ou rituel défaussé par Windrider Wizard en véritable avantage de cartes jouable depuis le cimetière."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Synergie tribale",
+            "description": "Sorcier qui active les deux modes de Flame of Anor tout en déclenchant un loot au moment où vous la lancez."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Bon moteur de sélection volant qui alimente Snapcaster Mage et Lier à chaque sort ou Sorcier joué."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Empêche le loot de Windrider Wizard de piocher pendant votre tour (vous ne devez alors pas activer le « vous pouvez » si vous ne voulez pas défausser pour rien — en fait la règle dit « si vous faites ainsi, défaussez », mais Narset neutralise tout l'intérêt de sa capacité)."
+          },
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "Anti-créature",
+            "description": "Élimine son corps 2/2 pour un seul mana rouge avec Regard 1 avant qu'il ne puisse filtrer votre main."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Anti-créature",
+            "description": "Gère Windrider Wizard tout en tuant un autre Sorcier ou une créature à 1 d'endurance à côté."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange sans vol (Golgari Elfes, Gruul Loups) : ses 2 dégâts volants gratuits et son filtrage constant grignotent bien la partie."
+          ],
+          "unfavorable": [
+            "Orzhov Anges & Temur Dragons : son corps 2/2 est totalement surclassé dans les airs par les anges et dragons."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

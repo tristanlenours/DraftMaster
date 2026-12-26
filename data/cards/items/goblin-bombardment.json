@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Goblin Bombardment est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,61 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C- (Score : 20.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Accélérateur tribal dédié aux Dragons qui fait également le pont avec la tribu Gobelin. Son corps 1/3 bloque efficacement les petits attaquants agressifs des tours 1-2 tout en réduisant le coût de tous vos Dragons (et Changelins !) de {1}, permettant d'enchaîner des bombes T4-T5 un tour plus tôt. Hors deck Dragons, il n'a aucun intérêt réel dans Rakdos Gobelins où son coût de 2 manas pour 1 de force est trop passif.",
       "pedagogy": {
-        "howToPlay": "Jouez Goblin Bombardment sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le dès le tour 2 pour stabiliser le sol contre les 2/1 et 2/2 adverses tout en préparant un Dragon à 4 ou 5 manas un tour plus tôt. Contrairement à un dork classique, sa réduction s'applique à chaque Dragon lancé dans le même tour (par exemple après un Miirym ou avec des Changelins) et n'a pas besoin de s'engager : vous pouvez bloquer ET profiter de la réduction.",
+        "keySynergies": [
+          {
+            "cardName": "Shivan Devastator",
+            "synergyType": "réduction de coût",
+            "description": "La réduction de {1} sur les sorts de Dragon se convertit directement en un marqueur +1/+1 gratuit sur Shivan Devastator."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "accélération",
+            "description": "Permet de lancer Miirym dès le tour 5 (ou tour 4 avec un autre accélérateur) tout en réduisant les Dragons suivants."
+          },
+          {
+            "cardName": "Glorybringer",
+            "synergyType": "accélération",
+            "description": "Accélère ce Dragon dévastateur au tour 4, exactement sur le tour pivot du cube."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
             "winrateOrScore": "Score 20.1",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Excellent bloqueur précoce qui accélère toute votre courbe de Dragons dès le tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "anti-bête",
+            "description": "Son endurance de 3 ne le protège pas contre Bolt, qui coupe net votre accélération pour 1 mana."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "anti-bête",
+            "description": "Retire le réducteur de coût pour 1 mana et retarde toute votre main lourde en Dragons."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : sa 1/3 bloque les jetons 1/1 et petits Gobelins tout en accélérant vos bloqueurs aériens.",
+            "Mono-W / Selesnya Humains Aggro : absorbe les premiers assauts terrestres avant l'arrivée des Dragons."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les anti-bêtes rouges et contre-sorts empêchent de rentabiliser la réduction.",
+            "Mardu Vampires Aristocrates & Drain : les menaces volantes et les anti-bêtes noirs contournent facilement sa 1/3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -145,6 +187,24 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice",
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "free-sacrifice-outlet",
+        "repeatable-sacrifice-outlet",
+        "sacrifice-outlet"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Sacrifice et récursion, Gobelins et jetons. Goblin Bombardment · MH2 279 · EN.",
+      "tier": "C-",
       "metaBonus": 8,
       "metaRole": "key"
     }

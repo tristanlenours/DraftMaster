@@ -77,22 +77,77 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang C+ (Score : 21.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Elenda and Azor est un finisher Esper spectaculaire qui combine évasion (6/6 vol), protection (Parade {2}), pioche massive et création d'armée de Vampires lien de vie. Son double rattachement tribal — Vampire pour tricher via Sorin, Imperious Bloodlord, et Légende multicolore pour les decks 5-Couleurs — lui donne une vraie place dans ce cube. En revanche, son coût strict {3}{W}{U}{B} et sa lenteur intrinsèque (elle demande d'attaquer ou de piocher pour briller) la rendent exigeante en mana et vulnérable aux gestionnaires de zone.",
       "pedagogy": {
-        "howToPlay": "Jouez Elenda and Azor sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Même sans attaquer, déclenchez sa capacité de fin de tour dès votre tour d'arrivée : si vous avez pioché votre carte de tour (ou davantage avec un cantrip), payer 4 PV pour générer des 1/1 lien de vie est souvent immédiatement rentable car ils rembourseront vos PV dès le tour suivant. Associez-la à des sorts de pioche en éphémère pendant le tour adverse : sa capacité se déclenche à CHAQUE étape de fin, y compris celle de l'adversaire ! Gardez à l'esprit que Sorin, Imperious Bloodlord peut la poser gratuitement dès le T3 en ignorant son coût Esper.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "Triche tribale T3",
+            "description": "Son -3 pose gratuitement Elenda and Azor (qui est un Vampire) dès le T3 sans avoir besoin de mana bleu ni de 6 manas."
+          },
+          {
+            "cardName": "Kindred Discovery",
+            "synergyType": "Moteur de pioche tribal",
+            "description": "En nommant Vampire, chaque jeton créé en fin de tour fait piocher une carte, créant une avalanche de cartes et de jetons aux tours suivants."
+          },
+          {
+            "cardName": "Vito, Thorn of the Dusk Rose",
+            "synergyType": "Synergie gain de vie",
+            "description": "Transforme le lien de vie massif des jetons Vampires 1/1 en perte de points de vie directe pour achever l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
+              "W",
               "U",
-              "W"
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Mardu Vampires Aristocrates & Drain (splash Bleu)",
+            "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Cible explosive pour le -3 de Sorin, Imperious Bloodlord, qui inonde ensuite la table de jetons Vampires lien de vie."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Moteur de fin de partie autoporté très puissant si la base de mana fixe facilement Esper et que le deck pioche régulièrement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Sweeper exilant",
+            "description": "Exile Elenda and Azor et toute son armée de jetons en ignorant complètement sa Parade {2}."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate pioche",
+            "description": "Empêche de piocher plus d'une carte par tour, neutralisant la capacité d'attaque d'Elenda and Azor et plafonnant sa production de jetons."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie cette créature légendaire en main pour seulement 2 manas (le coût de la Parade), ruinant votre investissement de 6 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Midrange tribaux (Loups, Vampires, Humains) qui peinent à traverser une 6/6 vol + flot continu de bloqueurs lien de vie.",
+            "Rakdos Gobelins si elle arrive tôt via Sorin, car les jetons lien de vie stabilisent immédiatement les PV."
+          ],
+          "unfavorable": [
+            "Contrôle / Ramp avec sweepers (Sunfall, Day of Judgment) qui contournent la Parade {2} et effacent le board.",
+            "Izzet Sorciers & Tempo, capables de la contrer à 6 manas ou de la bloquer avec Narset."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

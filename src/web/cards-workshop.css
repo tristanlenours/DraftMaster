@@ -1,8 +1,8 @@
 #view-cards {
   --content-width: 2048px;
   --gutter: clamp(12px, 1.6vw, 32px);
-  --gold: #f5c659;
-  --row: #282b32;
+  --gold: var(--accent);
+  --row: var(--bg-card);
 }
 #view-cards [hidden],
 #cards-filters,
@@ -86,21 +86,22 @@
 }
 .cards-tools [aria-pressed="true"],
 #cards-filters[aria-expanded="true"] {
-  background: #382f1d;
-  color: var(--gold);
-  border-color: #a47b28;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .cards-tools .cards-primary,
 .cards-dialog .cards-primary,
 #cards-print {
   background: var(--gold);
   border-color: var(--gold);
-  color: #221a09;
+  color: #191712;
 }
 .cards-tools .cards-primary:hover,
 .cards-dialog .cards-primary:hover,
 #cards-print:hover {
-  background: #ffdb87;
+  background: #e9ddbe;
+  color: var(--accent-ink);
 }
 #cards-draft {
   margin-left: auto;
@@ -129,11 +130,15 @@
 .cards-dialog p,
 #solo-version {
   font-size: 0.84rem;
-  color: #bac6d6;
+  color: #c4ccca;
   line-height: 1.55;
 }
 #cards-status:not(:empty) {
-  width: 100%;
+  flex: 1 1 260px;
+  order: 1;
+}
+#cards-draft {
+  order: 2;
 }
 #view-cards .controls-bar,
 #view-cards .meta-subbar {
@@ -171,7 +176,7 @@
   gap: 0;
   padding: 0;
   overflow: hidden;
-  background: #242932;
+  background: #283632;
 }
 #view-cards .cmc-chip {
   height: 34px;
@@ -179,17 +184,17 @@
   padding-inline: 6px;
   font-size: 0.86rem;
   border-radius: 0;
-  color: #dae0eb;
+  color: #e0e5e4;
 }
 #view-cards .cmc-chip + .cmc-chip {
-  border-left: 1px solid #12151b;
+  border-left: 1px solid #161e1c;
 }
 #view-cards .cmc-chip:hover {
-  background: #3a424e;
+  background: #3a4e49;
 }
 #view-cards .cmc-chip.active {
   background: var(--gold);
-  color: #191817;
+  color: #18201e;
 }
 [data-rarity="common"] {
   --rarity: #dce1ea;
@@ -272,11 +277,11 @@
   cursor: pointer;
 }
 .tribal-chip:hover {
-  border-color: var(--tribe-accent, #8792a2);
+  border-color: var(--tribe-accent, #8c9d99);
   background: var(--bg-card-hover);
 }
 .tribal-chip.active {
-  background: color-mix(in srgb, var(--tribe-accent, var(--gold)) 20%, #1d222b);
+  background: color-mix(in srgb, var(--tribe-accent, var(--gold)) 20%, #222e2b);
   border-color: var(--tribe-accent, var(--gold));
   color: var(--tribe-accent, var(--gold));
 }
@@ -294,9 +299,9 @@
   cursor: pointer;
 }
 .tribal-group-switch button[aria-pressed="true"] {
-  background: #382f1d;
-  color: var(--gold);
-  border-color: #a47b28;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .maybeboard-section + .maybeboard-section {
   margin-top: 26px;
@@ -320,20 +325,20 @@
   color: var(--gold);
 }
 .maybeboard-section-universal .maybeboard-section-header h3 {
-  color: #b7c3d6;
+  color: #c2cbc9;
 }
 .maybeboard-section-header h3 span {
   font-size: 0.76rem;
   padding: 2px 7px;
   border-radius: 999px;
-  background: #232833;
-  color: #dce1ea;
+  background: #283632;
+  color: #e1e5e4;
   font-variant-numeric: tabular-nums;
 }
 .maybeboard-section-header p {
   margin: 0;
   font-size: 0.8rem;
-  color: #9ba7ba;
+  color: #a4b1ae;
 }
 .tribal-columns {
   grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
@@ -382,29 +387,29 @@
 }
 .cube-column {
   min-width: 0;
-  --accent: #ccd2dc;
+  --accent: #d1d7d6;
   scroll-margin-top: 114px;
 }
 .cube-column[data-color="W"] {
-  --accent: #f6e8b8;
+  --accent: #ebe0c3;
 }
 .cube-column[data-color="U"] {
-  --accent: #78bdff;
+  --accent: #9acbdd;
 }
 .cube-column[data-color="B"] {
-  --accent: #b9a2da;
+  --accent: #bcb1cb;
 }
 .cube-column[data-color="R"] {
-  --accent: #ff9281;
+  --accent: #ed9f93;
 }
 .cube-column[data-color="G"] {
-  --accent: #83d7a1;
+  --accent: #8fcba4;
 }
 .cube-column[data-color="MULTI"] {
-  --accent: #f7ce66;
+  --accent: #e9ddbe;
 }
 .cube-column[data-color="LAND"] {
-  --accent: #d9aa81;
+  --accent: #e9ddbe;
 }
 .cube-column h3,
 .cube-column h4 {
@@ -415,10 +420,11 @@
   font: 600 0.85rem/1.2 var(--font-sans);
 }
 .cube-column h3 {
+  font: 600 1.35rem/1 var(--font-display);
   position: sticky;
-  top: 60px;
+  top: 56px;
   z-index: 2;
-  background: color-mix(in srgb, var(--accent) 12%, #1a1e26);
+  background: color-mix(in srgb, var(--accent) 12%, #1e2927);
   color: var(--accent);
   border-top: 2px solid var(--accent);
   border-radius: 5px 5px 0 0;
@@ -431,7 +437,7 @@
   font-variant-numeric: tabular-nums;
 }
 .cube-column h3 span {
-  font-size: 0.78rem;
+  font: 600 0.88rem var(--font-sans);
 }
 #mana-board .mana-svg {
   width: 20px;
@@ -440,9 +446,9 @@
 }
 .cube-column h4 {
   font-size: 0.72rem;
-  color: #b3bdcc;
+  color: #bac5c2;
   min-height: 30px;
-  background: #1a1d24;
+  background: #1e2825;
 }
 .cube-column .mana-copy + h4 {
   margin-top: 8px;
@@ -450,7 +456,9 @@
 .mana-copy {
   display: flex;
   align-items: stretch;
-  margin-top: 2px;
+  margin-top: 3px;
+  border-radius: 3px;
+  overflow: hidden;
   background: var(--row);
   border-left: 3px solid var(--rarity);
 }
@@ -470,8 +478,8 @@
   font-family: inherit;
 }
 .mana-copy .copy-name {
-  font-size: clamp(12px, 0.72vw, 14px);
-  min-height: 27px;
+  font-size: clamp(13px, 0.78vw, 15px);
+  min-height: 34px;
   line-height: 1.26;
   text-align: left;
   padding: 4px 5px;
@@ -484,9 +492,13 @@
 }
 .copy-rarity {
   margin-left: auto;
-  font-size: 0.65rem;
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--rarity);
+  text-shadow: 0 0 3px #0b1412, 0 0 6px #0b1412;
 }
 @media (min-width: 1240px) and (max-width: 1440px) {
   .mana-copy .copy-name {
@@ -505,8 +517,8 @@
   gap: 2px;
 }
 .copy-caption small {
-  color: #b7c3d6;
-  font-size: 0.69rem;
+  color: #c2cbc9;
+  font-size: 0.72rem;
 }
 .mana-copy .copy-cost {
   min-width: 16px;
@@ -529,7 +541,7 @@
 .copy-edit:hover,
 .copy-edit:focus-visible {
   color: var(--gold);
-  background: #494232;
+  background: #344742;
 }
 .mana-copy input {
   width: 16px;
@@ -555,7 +567,7 @@
   padding: 22px;
 }
 .cards-dialog::backdrop {
-  background: #0408109e;
+  background: rgba(7, 11, 13, 0.62);
 }
 .cards-dialog .cards-close {
   float: right;
@@ -618,8 +630,8 @@ body:has(.cards-dialog[open]) {
   font-size: 0.82rem;
 }
 #edition-remove {
-  color: #ffa69b;
-  border-color: #884e4e;
+  color: #f1b1a9;
+  border-color: #805656;
 }
 #edition-choices {
   display: grid;

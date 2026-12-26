@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Broadside Bombardiers est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A+ (Score : 48.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Broadside Bombardiers est l'une des cartes les plus explosives de tout le cube : un Gobelin 2/2 célérité et menace au tour 3 qui convertit n'importe quelle autre créature ou artefact en dégâts directs égaux à 2 plus sa valeur de mana. Dans Rakdos Gobelins, il profite de tous les tuteurs et synergies tribales tout en transformant vos jetons en chocs à 2 dégâts et vos cartes coûteuses (Muxus, créatures volées, gros drops) en foudres létales qui contournent tous les bloqueurs. C'est une menace prioritaire absolue dès le tour 3.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Broadside Bombardiers dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Rappelez-vous que Fanfaronnade (Boast) ne peut s'activer qu'une fois par tour et uniquement si Broadside Bombardiers a attaqué ce tour-ci : déclarez d'abord l'attaque, puis activez la capacité avant les bloqueurs pour éliminer un bloqueur gênant, ou après les dégâts de combat pour tuer l'adversaire. Si l'adversaire lance un antibête en réponse à l'attaque, vous pouvez toujours activer Fanfaronnade en réponse tant que l'attaque a été déclarée.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Matron",
+            "synergyType": "tutor-ammo",
+            "description": "Va chercher Broadside Bombardiers directement dans la bibliothèque, puis sert elle-même de munition à 5 dégâts (2 + CMC 3) au tour suivant."
+          },
+          {
+            "cardName": "Goblin Lackey",
+            "synergyType": "cheater",
+            "description": "Peut poser Broadside Bombardiers gratuitement au tour 2, ou lui offrir un board déjà rempli de Gobelins prêts à être sacrifiés."
+          },
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "tribal-finisher",
+            "description": "Peut révéler Broadside Bombardiers en jeu avec la célérité, et Muxus lui-même (CMC 6) se sacrifie pour un coup de grâce à 8 dégâts directs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A+",
             "winrateOrScore": "Score 48.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Meilleure carte de l'archétype : tutorisable, agressive dès le T3 et capable d'infliger 6 à 8 dégâts hors combat."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "A",
+            "winrateOrScore": "Score 48.0",
+            "comment": "Fournit une portée létale exceptionnelle en sacrifiant vos grosses créatures ou des jetons pour achever l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Broadside Bombardiers pour 1 mana en début de combat avant même qu'il ne puisse attaquer et activer Fanfaronnade."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Gère son corps 2/2 à vitesse d'éphémère dès son arrivée en jeu avant l'étape de déclaration des attaquants."
+          },
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "tempo-hate",
+            "description": "Le fait arriver engagé, neutralisant sa célérité et empêchant toute activation de Fanfaronnade au tour 3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : contourne complètement les bloqueurs aériens et les murs au sol en projetant des dégâts directs à la tête.",
+            "Temur/5-Color Dragons Ramp & Bombes : punit violemment les départs lents et abat les planeswalkers ou l'adversaire avant le tour pivot T5."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : dispose de nombreux antibêtes à 1-2 manas et contre-sorts pour l'empêcher d'attaquer une seule fois.",
+            "Mardu Vampires Aristocrates & Drain : les antibêtes noirs à faible coût (Bloodchief's Thirst, Dismember) et les petits bloqueurs multiples peuvent contenir sa menace."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -149,6 +204,25 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:sacrifice",
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "sacrifice-outlet-artifact",
+        "sacrifice-outlet",
+        "synergy-artifact"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Sacrifice et récursion. Soutien pour Boros agression et initiative, Gobelins et jetons. Broadside Bombardiers · LCC 54 · EN.",
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

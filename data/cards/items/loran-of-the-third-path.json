@@ -46,7 +46,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Loran of the Third Path est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,20 +75,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang F (Score : 16.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Loran of the Third Path est une utilitaire Humaine à 3 manas qui combine une réponse intégrée aux artefacts et enchantements (The Great Henge, Coat of Arms, Kindred Discovery, Oblivion Ring, Dragon Tempest) avec un corps 2/1 vigilance. Dans ce cube tribal où presque chaque archétype s'appuie sur des moteurs artefacts ou enchantements clés autour du tour pivot T4, un Disenchant gratuit attaché à un Humain crée des 2-pour-1 propres. Sa faiblesse reste sa fragilité (2/1) et sa capacité d'engagement symétrique, dangereuse si vous n'êtes pas capable d'en tirer meilleur parti que l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Jouez Loran of the Third Path sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne la posez pas à vide au T3 si vous savez que l'adversaire joue des cibles majeures (Coat of Arms, The Great Henge, Kindred Discovery, Chromatic Lantern, Oblivion Ring) — gardez-la pour punir le moteur clé. N'activez sa capacité de pioche symétrique que lorsque vous êtes en retard de cartes ou que vous avez un moyen de la rendre asymétrique (Narset, Parter of Veils) ou que vous êtes le deck aggro qui convertit mieux une carte supplémentaire en létal. Sa vigilance lui permet d'attaquer puis de s'engager en fin de tour adverse si besoin.",
+        "keySynergies": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "combo",
+            "description": "Transforme la capacité {T} de Loran en pioche strictement unilatérale pendant le tour adverse (après son étape de pioche)."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Clignoter Loran détruit jusqu'à trois artefacts ou enchantements adverses pour 1 mana blanc."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "En tant qu'Humaine, Loran déclenche le Lieutenant et profite de ses marqueurs pour rentabiliser sa vigilance au combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B-",
             "winrateOrScore": "Score 16.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Excellente carte utilitaire Humaine qui détruit les moteurs tribaux adverses tout en nourrissant vos synergies."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
+            "winrateOrScore": "Score 16.0",
+            "comment": "Réponse fiable aux artefacts et enchantements pénibles, très rentable avec les effets de blink blancs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Loran étant légendaire, Karakas peut la renvoyer en main — mais attention, cela vous redonne son déclencheur d'arrivée en jeu ! Karakas punit surtout sa présence offensive."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Son endurance de 1 la rend très facile à éliminer avant qu'elle ne puisse utiliser sa capacité de pioche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Si l'adversaire contrôle Narset, vous ne pouvez plus utiliser la capacité de Loran à votre avantage pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : détruit Chromatic Lantern, Relic of Legends, The Great Henge ou Kindred Discovery en créant un gros 2-pour-1.",
+            "Temur/5-Color Dragons Ramp & Bombes : élimine Dragon Tempest, Dragon's Hoard ou Urza's Incubator avant l'explosion draconique."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : peu de cibles artefacts/enchantements majeures et son corps 2/1 meurt au moindre blast ou jeton.",
+            "Gruul Loups & Garous Midrange : manque parfois de cibles non-créatures prioritaires face aux decks très axés créatures."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -151,6 +207,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Loran of the Third Path · BRO 304 · EN.",
+      "tier": "F",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Loran de la Troisième Voie",

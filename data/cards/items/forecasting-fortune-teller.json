@@ -74,20 +74,74 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Forecasting Fortune Teller est un tour 2 solide et polyvalent : son corps 1/3 ralentit efficacement les sorties agressives au sol, tandis que son jeton Indice garantit de ne jamais perdre en cartes. Dans Titou's Arena Peasant Plus, elle brille particulièrement comme cible de bounce en Azorius et comme source d'artefact/pioche différée pour Dimir Draw-Two.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Déployez-la au tour 2 contre aggro pour bloquer les 2/1 et 1/1 sans mourir, tout en gardant votre jeton Indice intact pour les tours creux. Dans Azorius Bounce, n'hésitez pas à la remonter avec Fear of Isolation ou Shi'ar Soldier : chaque passage en jeu ajoute un nouvel artefact pour vos synergies ou votre pioche en fin de tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Fear of Isolation",
+            "synergyType": "bounce_engine",
+            "description": "Remonter Forecasting Fortune Teller au tour 3 permet de rejouer un deuxième jeton Indice tout en posant une 2/3 vol."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "draw_two_payoff",
+            "description": "Le jeton Indice créé à l'arrivée permet de déclencher la création de Fées 1/1 vol dès le tour suivant pendant le tour adverse."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce_engine",
+            "description": "Peut remonter soit la créature pour recréer un Indice, soit le jeton Indice lui-même pour piocher une carte gratuite avec Kirin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.8",
+            "comment": "Excellente cible de bounce (Fear of Isolation, Sunpearl Kirin) qui accumule les jetons Indice tout en tenant le sol."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
             "grade": "B",
             "winrateOrScore": "Score 28.8",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Bloque les tours 1 agressifs et pose un Indice prêt à déclencher Mischievous Mystic au bon moment."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "cheap_removal",
+            "description": "Sa force/endurance 1/3 (somme 4) tombe pile dans la zone de Cut Down pour un seul mana noir."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "cheap_removal",
+            "description": "L'élimine proprement avec -3/-3 en Flash dès le tour 2 pour dégager la voie aux attaquants."
+          },
+          {
+            "cardName": "Fell",
+            "synergyType": "removal",
+            "description": "Gère facilement son endurance de 3 si elle bloque la progression d'un deck midrange."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro : son endurance de 3 arrête net les jetons 1/1 et les petits attaquants à 2 de force.",
+            "Orzhov Recursion : le jeton Indice vous aide à tenir le rythme dans les parties longues d'attrition."
+          ],
+          "unfavorable": [
+            "Gruul Ramp : une 1/3 au sol devient vite insignifiante face aux créatures 4/4+ qui arrivent dès le tour 3-4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

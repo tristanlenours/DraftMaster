@@ -5,7 +5,7 @@
   "owner": "nico",
   "coachReadiness": {
     "status": "ready",
-    "reason": "Snapshot du 2026-11-18 importé ; 11 archétypes curatés avec briques obligatoires, dont l'axe vert-blanc marqueurs +1/+1 apparu avec la mise à jour."
+    "reason": "Snapshot du 2026-11-18 importé ; 12 archétypes curatés avec briques obligatoires, incluant Roues & Punition de pioche et l'axe vert-blanc marqueurs +1/+1."
   },
   "coverImage": "data/cubes/nico_candyshop/cover.webp",
   "activeSnapshotId": "nico_candyshop@2026-11-18.1",
@@ -30,6 +30,7 @@
   "dominantMechanics": [
     "Power 9 & Fast Mana",
     "Storm & Graveyard Spells",
+    "Wheels & Draw Punishment",
     "Artifact Ramp & Tinker",
     "Reanimator",
     "Sneak Attack / Show and Tell / Flash",
@@ -138,18 +139,18 @@
         "23467047-6dba-4498-b783-1ebc4f74b8c2",
         "9ed9accb-9f0c-40fa-aeea-2d1e1c9d1bd1",
         "370c37f7-2484-40e8-8fd9-c10cf6f5d5f2",
-        "4b033a0a-c1ae-44d7-9662-72cbbfda024b",
+        "13575cf9-65c1-4861-b21e-eb2155e07766",
+        "215c287d-56a5-46da-b49e-8524b6d320a4",
+        "a3da7d5b-2c2b-45fe-b9c5-413b8c8fc0a2",
         "c1d6cce8-085f-42cb-8b0c-b6fbbf88b16a",
         "da3e7d3d-2ca0-40c3-9602-fca37c92f507",
-        "060209fa-4b7d-4e08-bf8b-8759bba5641b",
+        "88bef744-550e-4f33-b1ff-a8ee990ec754",
         "d1a60f44-7696-49ee-91fb-cab5b3102962",
-        "c53ba31a-ba27-4e17-9a92-311acb1cab29",
         "d17d071d-dbee-4d65-8435-137f35cd89ca",
-        "2d56a491-b3eb-4f3e-82ab-981d3036c45d",
-        "f2630b02-fb48-4167-8a47-8284f7d4c484",
         "301d1d8e-d3fc-4010-8b29-4724fa0b31cd",
         "2bd111bb-ce02-414c-b5b7-e0e037d8d96b",
-        "eb7a1f21-a66d-415b-8520-710b44890bb6"
+        "eb7a1f21-a66d-415b-8520-710b44890bb6",
+        "a806f4ee-f48a-46c3-8772-5aaabebe4c7e"
       ],
       "recommendedCreatureCount": [
         8,
@@ -158,6 +159,54 @@
       "recommendedRemovalCount": [
         4,
         7
+      ]
+    },
+    {
+      "id": "nico:wheels_lock",
+      "name": "Roues & Punition de Pioche",
+      "primaryColors": [
+        "U",
+        "B"
+      ],
+      "splashColors": [
+        "R",
+        "G"
+      ],
+      "category": "combo",
+      "description": "Associe une roue (Timetwister, Wheel of Fortune, Time Spiral, Echo of Eons) à un punisseur de pioche (Hullbreacher, Narset, Leovold, Sheoldred, Orcish Bowmasters) pour vider la main adverse ou infliger des dégâts létaux en un tour.",
+      "gameplan": "Poser Hullbreacher ou Orcish Bowmasters avec Flash en réponse à une roue, ou résoudre Narset, Parter of Veils / Leovold avant de lancer Timetwister ou Wheel of Fortune : vous repartez avec 7 cartes (et jusqu'à 7 Trésors avec Hullbreacher) tandis que l'adversaire perd toute sa main.",
+      "keyCards": [
+        "2f533667-e29b-4bec-897a-e7a9eee08314",
+        "ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f",
+        "d5d91377-fd66-4dbe-a092-07f2ea379ca7",
+        "34f34409-326d-4994-a0ea-1a69aa278f03",
+        "ea5103f5-27e0-4eb1-902c-7f34652d6bf3",
+        "c823e687-6311-4c99-974b-fd77d204141a",
+        "a8abd966-de7b-46a3-8ac7-8747ab35653a",
+        "cac55e46-b730-4569-b92c-a4b5922fc20c",
+        "23d3e5fe-3f82-44cf-91a1-6646a12a0255"
+      ],
+      "supportCards": [
+        "eb9c9a34-88a8-4afe-a053-806f6b29834f",
+        "82004860-e589-4e38-8d61-8c0210e4ea39",
+        "ededbdae-d9dc-4206-9335-d7158f2d7700",
+        "fb81f95c-70f8-4eb7-8d15-15d0ae23ec03",
+        "956381ba-6d37-4a8a-846c-bad79222dbee",
+        "ac2173f9-f223-440a-9231-fd98762bdc6f",
+        "70486bee-6ee7-41ea-b834-8caf4699302b",
+        "edd8d1e8-be43-4c38-bb3a-83081fbaf0b5",
+        "5089ec1a-f881-4d55-af14-5d996171203b",
+        "ee6099b0-fb1f-42f1-b862-7708c6e36d05",
+        "2c63e4e1-89d2-4bc6-a232-94e75c4b1c8a",
+        "d5ed1233-df87-4b90-8918-13922ec95249"
+      ],
+      "recommendedCreatureCount": [
+        4,
+        9
+      ],
+      "recommendedRemovalCount": [
+        6,
+        10
       ]
     },
     {
@@ -324,7 +373,7 @@
       ],
       "category": "midrange",
       "description": "Midrange de tempo qui réutilise en boucle les effets d'arrivée de créatures et de planeswalkers pour accumuler un avantage décisif.",
-      "gameplan": "Contester le début de partie avec des créatures polyvalentes (Phelia, Charming Prince, Seasoned Cryomancer), puis enclencher le moteur avec Ephemerate, Flickerwisp, Restoration Angel ou Displacer Kitten pour réutiliser Solitude, Palace Jailer ou Emeritus of Ideation (qui revient préparée et redonne un Ancestral Recall).",
+      "gameplan": "Contester le début de partie avec des créatures polyvalentes (Phelia, Charming Prince, Seasoned Cryomancer), puis enclencher le moteur avec Ephemerate, Flickerwisp, Restoration Angel ou Displacer Kitten pour réutiliser Solitude, Palace Jailer ou Emeritus of Ideation. Avec Containment Priest en jeu, Phelia ou Flickerwisp ciblant une créature adverse l'exilent définitivement.",
       "keyCards": [
         "0fd57894-b917-41c8-a394-360d1d31b236",
         "b23a3d30-6b8e-4aad-890f-db0c3af43ace",
@@ -351,7 +400,8 @@
         "58582fac-4c42-4a1c-9ab1-4a892b500da4",
         "2993dc7d-723d-4a9b-94bd-4bb02a9f7243",
         "24a29be4-5bc2-469b-b2ce-2fb305c3facb",
-        "cbf09050-39d0-463b-96db-9e22011ae0d8"
+        "cbf09050-39d0-463b-96db-9e22011ae0d8",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281"
       ],
       "recommendedCreatureCount": [
         12,
@@ -480,7 +530,7 @@
       ],
       "category": "aggro",
       "description": "Pression ultra-rapide avec les meilleures menaces à 1-3 mana, l'Initiative et le Monarque, et des pièces de hate qui empêchent le combo adverse de répondre.",
-      "gameplan": "Déployer une menace dès le T1 (Ragavan, Ocelot Pride, Guide of Souls), saisir l'Initiative au T2/T3, et empêcher les contre-sorts et le removal instantané pendant les attaques avec Voice of Victory, Jennifer Walters ou Clarion Conqueror ; finir avec Screaming Nemesis, Broadside Bombardiers ou Lightning Bolt.",
+      "gameplan": "Déployer une menace dès le T1 (Ragavan, Ocelot Pride, Guide of Souls), associer Ocelot Pride à Ajani, Nacatl Pariah (dont le 0 du planeswalker devient dévastateur en Boros grâce à un permanent rouge), saisir l'Initiative au T2/T3 et verrouiller les combos adverses avec Containment Priest, Voice of Victory ou Clarion Conqueror.",
       "keyCards": [
         "37108cd4-bbab-4ce3-9ed6-f60e8422e703",
         "b4ce2c8f-a19c-461e-8a2e-0ec2bd3ebca3",
@@ -507,17 +557,18 @@
         "b304ac72-7f40-40de-b8d6-6392909b6029",
         "fcb7c93c-46ab-49b5-a6e0-35d73f3be8f0",
         "cb9994b9-924b-4e10-9075-9cfbec88f2bf",
-        "add02a36-8811-438b-a8e1-f5c8a8146b4e",
         "f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0",
         "c867a778-97ef-4872-b890-b088b96a1281",
         "51d9564b-44fc-4de1-9119-09d7b4089378",
         "dafd2713-d1bc-474b-b390-d2ff20b5375e",
+        "358789f9-7d87-411d-919e-d597da665cbd",
+        "7359e82b-db79-488d-a1d4-75a00f12a4cf",
+        "46b1a169-bc32-47bf-b379-fa0c3d13878f",
+        "8a76a9b9-3127-45fe-b20f-a8f643276281",
         "fbf9f8c5-849f-45d5-8129-5fc683c21a04",
         "dcb9c2a7-ae54-4ddc-a567-640bf4bf4366",
         "4457ed35-7c10-48c8-9776-456485fdf070",
         "b1544f21-7e98-461b-aed5-e748b0168c52",
-        "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
-        "2e467fab-e808-44d3-99bf-e3621baeb7cb",
         "59119143-c0fa-49dd-adf0-e2fd3029c48b",
         "d21a89eb-7c5b-459a-acc7-12b20b13bf79",
         "09a70ae8-3859-4a09-901d-dce063fa3b5f"
@@ -623,7 +674,9 @@
         "38515f89-348b-4cf3-b7bd-1f6fe4ce2fba",
         "0bc2875b-3a5a-4885-86b9-16ab7330ac10",
         "393e5331-4456-4ba3-b410-bb630bb053db",
-        "cfc7cef7-0a95-49f8-970f-abff2cacd82d"
+        "cfc7cef7-0a95-49f8-970f-abff2cacd82d",
+        "cb814e16-acf7-41d5-a357-1323dcc369f3",
+        "79770e65-740a-44c7-bea2-a24e6a722c22"
       ],
       "recommendedCreatureCount": [
         15,
@@ -1318,9 +1371,9 @@
       "oracleId": "46b1a169-bc32-47bf-b379-fa0c3d13878f",
       "tier": "A",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "dack-fayden",
@@ -1428,9 +1481,9 @@
       "oracleId": "2f533667-e29b-4bec-897a-e7a9eee08314",
       "tier": "A",
       "fit": "staple",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "icetill-explorer",
@@ -1478,9 +1531,9 @@
       "oracleId": "d5d91377-fd66-4dbe-a092-07f2ea379ca7",
       "tier": "A",
       "fit": "staple",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "lightning-bolt",
@@ -1838,9 +1891,9 @@
       "oracleId": "8785f42f-87b9-4a0a-89ce-ea423649ba9c",
       "tier": "A-",
       "fit": "support",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 0,
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     {
       "slug": "copperline-gorge",
@@ -2377,10 +2430,10 @@
       "name": "Containment Priest",
       "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
       "tier": "B+",
-      "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "fit": "staple",
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "deathrite-shaman",
@@ -2428,9 +2481,9 @@
       "oracleId": "2e467fab-e808-44d3-99bf-e3621baeb7cb",
       "tier": "B+",
       "fit": "support",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 0,
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     {
       "slug": "esika-s-chariot",
@@ -2668,9 +2721,9 @@
       "oracleId": "13575cf9-65c1-4861-b21e-eb2155e07766",
       "tier": "B+",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "sheoldred-s-edict",
@@ -2788,9 +2841,9 @@
       "oracleId": "88bef744-550e-4f33-b1ff-a8ee990ec754",
       "tier": "B+",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "timetwister",
@@ -2798,9 +2851,9 @@
       "oracleId": "c823e687-6311-4c99-974b-fd77d204141a",
       "tier": "B+",
       "fit": "staple",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "toxic-deluge",
@@ -2908,9 +2961,9 @@
       "oracleId": "4b033a0a-c1ae-44d7-9662-72cbbfda024b",
       "tier": "B",
       "fit": "support",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 0,
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     {
       "slug": "ancient-tomb",
@@ -3427,10 +3480,10 @@
       "name": "Wheel of Fortune",
       "oracleId": "a8abd966-de7b-46a3-8ac7-8747ab35653a",
       "tier": "B",
-      "fit": "support",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "fit": "staple",
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "young-pyromancer",
@@ -3558,9 +3611,9 @@
       "oracleId": "cb814e16-acf7-41d5-a357-1323dcc369f3",
       "tier": "B-",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "fateful-absence",
@@ -4018,9 +4071,9 @@
       "oracleId": "a3da7d5b-2c2b-45fe-b9c5-413b8c8fc0a2",
       "tier": "C+",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "archdruid-s-charm",
@@ -4448,9 +4501,9 @@
       "oracleId": "215c287d-56a5-46da-b49e-8524b6d320a4",
       "tier": "C+",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "tatyova-benthic-druid",
@@ -4778,9 +4831,9 @@
       "oracleId": "060209fa-4b7d-4e08-bf8b-8759bba5641b",
       "tier": "C",
       "fit": "filler",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 0,
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     {
       "slug": "kellan-inquisitive-prodigy",
@@ -4948,9 +5001,9 @@
       "oracleId": "add02a36-8811-438b-a8e1-f5c8a8146b4e",
       "tier": "C",
       "fit": "support",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 0,
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     {
       "slug": "sanguine-evangelist",
@@ -5397,10 +5450,10 @@
       "name": "Narset, Parter of Veils",
       "oracleId": "ab26fbe2-e808-48b9-8d0d-3fbb6c3d554f",
       "tier": "C-",
-      "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "fit": "staple",
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "necron-deathmark",
@@ -5668,9 +5721,9 @@
       "oracleId": "79770e65-740a-44c7-bea2-a24e6a722c22",
       "tier": "C-",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "wrath-of-god",
@@ -5827,10 +5880,10 @@
       "name": "Echo of Eons",
       "oracleId": "23d3e5fe-3f82-44cf-91a1-6646a12a0255",
       "tier": "D+",
-      "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "fit": "staple",
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "elvish-reclaimer",
@@ -5978,9 +6031,9 @@
       "oracleId": "c53ba31a-ba27-4e17-9a92-311acb1cab29",
       "tier": "D+",
       "fit": "filler",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "scoreModifier": 0,
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     {
       "slug": "nahiri-the-harbinger",
@@ -6688,9 +6741,9 @@
       "oracleId": "358789f9-7d87-411d-919e-d597da665cbd",
       "tier": "D",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "territorial-kavu",
@@ -6727,10 +6780,10 @@
       "name": "Time Spiral",
       "oracleId": "cac55e46-b730-4569-b92c-a4b5922fc20c",
       "tier": "D",
-      "fit": "support",
-      "scoreModifier": 4,
-      "metaBonus": 4,
-      "metaRole": "support"
+      "fit": "staple",
+      "scoreModifier": 8,
+      "metaBonus": 8,
+      "metaRole": "key"
     },
     {
       "slug": "torrential-gearhulk",
@@ -7138,9 +7191,9 @@
       "oracleId": "a806f4ee-f48a-46c3-8772-5aaabebe4c7e",
       "tier": "D-",
       "fit": "support",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "monster-manual",
@@ -7618,9 +7671,9 @@
       "oracleId": "7359e82b-db79-488d-a1d4-75a00f12a4cf",
       "tier": "F",
       "fit": "filler",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "krang-utrom-warlord",
@@ -7678,9 +7731,9 @@
       "oracleId": "eb9c9a34-88a8-4afe-a053-806f6b29834f",
       "tier": "F",
       "fit": "filler",
-      "scoreModifier": 0,
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "scoreModifier": 4,
+      "metaBonus": 4,
+      "metaRole": "support"
     },
     {
       "slug": "mine-collapse",

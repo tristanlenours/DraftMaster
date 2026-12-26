@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Chromatic Lantern est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -69,20 +70,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A- (Score : 26.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Chromatic Lantern est la pierre angulaire de 5-Color Chromatic Legends & Domain : pour 3 manas, elle accélère votre courbe vers le tour pivot T4–T5 et résout définitivement tous les problèmes de couleurs en transformant chaque terrain en terrain pentacolore. Dans un cube riche en bombes multicolores exigeantes (Jodah, Atraxa, Niv-Mizzet Reborn, The Ur-Dragon), elle rend jouables des mains autrement impossibles.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Posez-la dès le tour 3 (ou tour 2 avec un elfe de mana) pour débloquer vos sorts à 5 manas au tour 4. Gardez à l'esprit que si votre adversaire joue du rouge ou du vert, perdre la Lanterne sur un anti-artefact peut vous priver de vos couleurs secondaires : continuez donc de chercher vos couleurs clés avec vos fetchlands quand vous le pouvez.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Fixeur 5-Couleurs",
+            "description": "Garantit les cinq couleurs WUBRG dès le tour 4 pour lancer Jodah sur courbe et déclencher sa cascade de légendes."
+          },
+          {
+            "cardName": "Niv-Mizzet Reborn",
+            "synergyType": "Fixeur 5-Couleurs",
+            "description": "Élimine toute friction de mana pour lancer ce Dragon 6/6 WUBRG au tour 4 et piocher 3 à 5 cartes multicolores."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "Ramp & Fixing",
+            "description": "Accélère son arrivée d'un tour tout en assurant les quatre couleurs spécifiques (WUBG) nécessaires à son coût."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A-",
             "winrateOrScore": "Score 26.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Meilleur fixeur de l'archétype : permet de lancer WUBRG dès le tour 4 sans contrainte de base de mana."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Accélère et fixe aisément un splash 4 ou 5 couleurs pour Tiamat, Miirym ou The Ur-Dragon."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact rapide",
+            "description": "Casse la Lanterne pour 2 manas, pouvant priver instantanément un deck 5-couleurs cupide de ses couleurs de splash."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Anti-artefact incontraînable",
+            "description": "Détruit la Lanterne sans pouvoir être contrée et coupe votre accès au mana multicolore."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole votre Lanterne avec son -2, vous privant de votre fixeur tout en offrant à l'adversaire accélération et mana parfait."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : les parties plus lentes laissent le temps de rentabiliser l'accélération et de dépasser les Anges par des bombes pentacolores.",
+            "Mardu Vampires Aristocrates & Drain : peu d'anti-artefacts en noir pur permettent à la Lanterne de rester en jeu toute la partie."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : passer son tour 3 à poser un caillou à mana sans bloquer expose dangereusement vos points de vie.",
+            "Mono-W / Selesnya Humains Aggro : le manque d'impact immédiat au tour 3 peut vous laisser trop en retard sur le board."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -146,6 +206,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "gives-tap-ability",
+        "tap-outlet",
+        "chromatic-lantern"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Chromatic Lantern · MPS 8 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Chromatic Lantern",

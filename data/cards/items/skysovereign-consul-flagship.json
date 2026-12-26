@@ -40,7 +40,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Skysovereign, Consul Flagship est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,69 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Skysovereign, Consul Flagship est un véhicule incolore de milieu de partie offrant 3 dégâts immédiats sur créature ou planeswalker à son arrivée, puis à chaque attaque. Dans ce cube très orienté synergies tribales où le tour pivot T4 voit déjà tomber des seigneurs et des bombes synergiques, son coût de 5 manas et son Pilotage 3 le rendent nettement plus lent et moins explosif que les vrais moteurs tribaux. Il reste un bouche-trou honorable dans un deck manquant d'anti-bêtes ou cherchant une menace aérienne résistante aux rasages de table rituels.",
       "pedagogy": {
-        "howToPlay": "Jouez Skysovereign, Consul Flagship sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez Skysovereign en priorité pour abattre un seigneur clé à 3 d'endurance (Elvish Archdruid, Goblin Warchief, Baral) dès son arrivée, ce qui sécurise sa valeur même s'il est détruit ensuite. Profitez du fait qu'il n'est pas une créature pendant le tour adverse pour échapper aux rasages rituels comme Day of Judgment ou Sunfall, puis pilotez-le avec une créature ayant le mal d'invocation au tour suivant. Évitez de le jouer dans un deck rempli de petites créatures 1/1 où réunir 3 de force pour le piloter vous coûte trop d'attaquants.",
+        "keySynergies": [
+          {
+            "cardName": "Reckless Stormseeker",
+            "synergyType": "enabler",
+            "description": "Offre 3 de force pile pour le piloter ou lui donne la célérité s'il est animé, permettant d'enchaîner 6 dégâts en un tour."
+          },
+          {
+            "cardName": "Day of Judgment",
+            "synergyType": "enabler",
+            "description": "Nettoie le plateau adverse tout en laissant Skysovereign intact, prêt à être piloté par votre prochaine créature."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Les Loups à forte force pilotent facilement le vaisseau, mais le slot à 5 manas est très disputé."
+          },
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "D+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Apporte de l'évasion et du removal répétable, mais souffre de l'absence de synergie Humain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit ce véhicule à 5 manas pour seulement 2 manas en éphémère, avec un énorme gain de tempo."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole définitivement le vaisseau dès le tour suivant, retournant ses 3 dégâts répétables contre vos propres créatures."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "counter",
+            "description": "Détruit Skysovereign tout en générant un 2-pour-1 immédiat (défausse, 2 dégâts ou récursion)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes et Rakdos Gobelins, où chaque salve de 3 dégâts élimine un seigneur ou un producteur de mana essentiel.",
+            "Decks planeswalkers ou midrange lents sans gestion d'artefacts."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons dont les menaces volantes à 5+ d'endurance ignorent les 3 dégâts et dominent le ciel.",
+            "Decks rouges ou Izzet chargés d'Abrade, Kolaghan's Command et Dack Fayden."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -109,6 +159,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Da Vulcha · SLD 1029 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Barrin, Tolarian Archmage est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'un des meilleurs Sorciers de tempo du cube : Barrin, Tolarian Archmage reprend l'effet de Man-o'-War en incluant les planeswalkers, tout en offrant un moteur de pioche récurrent dès qu'un permanent revient dans votre main depuis le champ de bataille. Il brille au tour pivot T3–T4 pour punir les sorties lentes, casser une courbe ou recycler vos propres créatures à effet d'arrivée en jeu. Attention à la règle exacte : renvoyer une créature adverse la met dans la main de l'adversaire, donc Barrin ne vous fait piocher que lorsqu'un permanent revient dans VOTRE main.",
       "pedagogy": {
-        "howToPlay": "Jouez Barrin, Tolarian Archmage sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez son déclencheur offensivement au tour 3 pour renvoyer un bloqueur, un seigneur tribal ou un planeswalker adverse comme Sorin, Imperious Bloodlord, ou défensivement en milieu de partie en renvoyant l'une de vos propres créatures à ETB (Spellseeker, Snapcaster Mage, Aether Channeler) pour déclencher sa pioche en fin de tour. Si vous utilisez Repulse ou Fading Hope sur votre propre créature pour la sauver d'un removal pendant votre tour, Barrin vous récompensera également d'une carte à l'étape de fin.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Moteur de valeur",
+            "description": "Renvoyer votre propre Snapcaster Mage avec Barrin vous fait piocher en fin de tour et vous permet de réutiliser son Flashback."
+          },
+          {
+            "cardName": "Spellseeker",
+            "synergyType": "Moteur de valeur",
+            "description": "Remonter Spellseeker en main déclenche la pioche de Barrin et offre un second tuteur d'éphémère ou rituel au tour suivant."
+          },
+          {
+            "cardName": "Aether Channeler",
+            "synergyType": "Moteur de valeur",
+            "description": "Boucle de valeur puissante : Barrin remonte Aether Channeler pour piocher puis rejouer un de ses trois modes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Excellent tempo T3 sur créature ou planeswalker, et moteur de pioche avec vos propres Sorciers à ETB."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Azorius Blink & Contrôle",
             "grade": "B",
             "winrateOrScore": "Score 23.2",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Recycle à merveille Snapcaster Mage, Spellseeker ou Aether Channeler tout en générant une carte gratuite en fin de tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Barrin étant légendaire, Karakas peut le renvoyer en main gratuitement à chaque tour (attention toutefois à ne pas le laisser déclencher sa propre pioche pendant son tour)."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Élimine facilement son corps 2/2 pour un seul mana avant qu'il ne puisse accumuler de la valeur en fin de tour."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Empêche la capacité de fin de tour de Barrin de vous faire piocher une carte supplémentaire pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur Dragons & Mardu Vampires : renvoie les grosses menaces coûteuses, les jetons ou les planeswalkers clés comme Sorin.",
+            "Orzhov Anges : casse le rythme des anges à 4–5 manas et permet de gagner la course au tempo."
+          ],
+          "unfavorable": [
+            "Decks riches en créatures à fort ETB (Goblin Matron, Muxus, Atraxa) que vous ne voulez pas renvoyer gratuitement dans la main adverse."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -116,6 +171,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Barrin, Tolarian Archmage · M21 348 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

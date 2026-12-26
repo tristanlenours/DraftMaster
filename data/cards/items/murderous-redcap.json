@@ -74,21 +74,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 21.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Immersturm Predator est une carte pont élégante qui porte simultanément les types Vampire et Dragon, lui ouvrant l'accès aux seigneurs et accélérateurs de deux tribus majeures du cube. Au tour pivot T4, ce volant 3/3 grandit à chaque engagement, nettoie les cimetières adverses (punissant Reanimate, Snapcaster Mage ou Lier) et devient quasi impossible à tuer par la destruction tant que vous avez de la chair à sacrifice. Sa limite vient de son départ modeste 3/3 sans célérité, qui le rend dépendant d'autres créatures sur le board pour se protéger.",
       "pedagogy": {
-        "howToPlay": "Jouez Murderous Redcap sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le idéalement avec au moins une autre créature (ou un jeton) déjà sur table afin de pouvoir activer son indestructible en réponse à un anti-bête. Notez que sacrifier une créature pour le rendre indestructible l'engage aussi, ce qui déclenche immédiatement sa capacité d'exil de cimetière et lui met un marqueur +1/+1 — vous pouvez même le faire en fin de tour adverse pour le faire grossir avant d'attaquer. Contre les decks blancs, surveillez les exils qui contournent l'indestructible.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "combo",
+            "description": "Met gratuitement Immersturm Predator en jeu dès le tour 3 grâce à son -3, prenant l'adversaire totalement de vitesse."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "enabler",
+            "description": "Fournit chaque tour un jeton Serpent gratuit à sacrifier pour rendre le Predator indestructible et le faire grossir indéfiniment."
+          },
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "payoff",
+            "description": "Lui donne la célérité pour attaquer et déclencher son marqueur +1/+1 dès son arrivée, tout en infligeant des dégâts directs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "B-",
             "winrateOrScore": "Score 21.9",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Moteur de sacrifice gratuit, menace volante évolutive et anti-cimetière intégré, trichable T3 avec Sorin."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Dragon à 4 manas correct dans une version avec du noir, mais moins explosif que les dragons rouges/verts purs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile le Predator en éphémère, contournant totalement sa capacité d'indestructible."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "hate",
+            "description": "Balaie le board en exilant le Predator et toute sa chair à sacrifice d'un seul coup."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "removal",
+            "description": "Inflige -5/-5 en éphémère, ce qui tue le Predator malgré son indestructible tant qu'il n'a pas accumulé au moins trois marqueurs +1/+1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks à cimetière (Izzet Sorciers avec Snapcaster/Lier, réanimation) dont il grignote les ressources à chaque attaque.",
+            "Midrange rouge/noir reposant sur la destruction et les dégâts directs, incapables de passer outre son indestructible."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges et Humains disposant de nombreux effets d'exil (Swords to Plowshares, Path to Exile, Sunfall)."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

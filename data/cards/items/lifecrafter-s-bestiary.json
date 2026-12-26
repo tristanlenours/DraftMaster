@@ -63,20 +63,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de valeur vert taillé pour les decks riches en créatures (Elfes, Loups, Selesnya Humains) : son Regard 1 à chaque entretien lisse vos pioches dès le T4, et payer {G} sur chaque sort de créature les transforme tous en cantrips. Dans un cube midrange/attrition, c'est une machine à avantage de cartes redoutable une fois stabilisé, bien qu'elle demande un tour d'investissement sans présence sur table.",
       "pedagogy": {
-        "howToPlay": "Jouez Lifecrafter's Bestiary sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Accélérez-le dès le T2 grâce à un dork à 1 mana pour maximiser son impact avant le Tour Pivot T4. Laissez toujours au moins {G} ouvert lorsque vous lancez une créature afin de payer le déclencheur (qui se déclenche au lancement, donc vous piochez même si la créature est contrée !), et utilisez le Regard 1 de l'entretien pour envoyer les terrains excédentaires en dessous.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "ramp",
+            "description": "Permet de poser le Bestiary dès le T2 et fournit le {G} supplémentaire pour piocher sur vos créatures dès le T3."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "engine",
+            "description": "Produit largement assez de mana vert pour payer {G} sur chaque Elfe lancé en chaîne dans le même tour."
+          },
+          {
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "payoff",
+            "description": "Elfe à 1 mana incounterable qui devient un cantrip à 2 manas pour continuer d'alimenter votre main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Avec l'abondance de mana vert des Elfes, chaque petite créature piochée relance immédiatement la chaîne."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Lisse la courbe avec Regard 1 et empêche le deck de s'essouffler contre les decks à nombreux removals."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole Lifecrafter's Bestiary au T3, privant le deck vert de son moteur de pioche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "counter",
+            "description": "Empêche de piocher plus d'une carte par tour, neutralisant totalement la capacité de pioche du Bestiary pendant votre tour."
+          },
+          {
+            "cardName": "Reclamation Sage",
+            "synergyType": "removal",
+            "description": "Détruit l'artefact tout en développant un corps sur le plateau, prenant un net avantage de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle / Izzet Sorciers : le déclencheur de pioche a lieu au lancement de la créature, vous permettant de piocher même face aux contre-sorts.",
+            "Midrange / Attrition (Vampires, Anges) : le flux constant de cartes finit par submerger les échanges 1-pour-1."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Humains Aggro : poser un artefact à 3 manas sans bloquer vous met très en retard à la course aux PV.",
+            "Decks avec gestion d'artefacts (Abrade, Boseiju, Dack Fayden) : sanctionne l'investissement initial."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

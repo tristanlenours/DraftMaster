@@ -170,7 +170,7 @@ export function render17LandsDeckView(containerEl, cards = [], options = {}) {
     { key: "4", label: "4" },
     { key: "5", label: "5" },
     { key: "6+", label: "6+" },
-    { key: "lands", label: "🏔️ Terrains" },
+    { key: "lands", label: "Terrains" },
   ];
 
   const CARD_OFFSET = 34; // Vertical cascade offset in px

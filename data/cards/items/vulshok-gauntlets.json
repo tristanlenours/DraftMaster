@@ -66,20 +66,74 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Équipement de niche au bonus massif (+4/+2) mais au handicap lourd : un coût d'équipement de {3} et la créature équipée ne se dégage plus. Dans un Pauper Cube orienté tempo et attrition autour du T4-T5, cette lenteur le rend généralement trop clunky pour la plupart des decks. Il devient néanmoins redoutable s'il est posé sur une créature avec Vigilance ou un défenseur, ou dans un deck capable de déplacer l'équipement à chaque tour.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "L'astuce clé : une créature avec Vigilance (comme Seraph of Dawn, Topan Freeblade ou Kitsune Blademaster) ne s'engage jamais en attaquant, ce qui annule complètement le malus des Gantelets ! Sinon, utilisez-les pour transformer un bloqueur en mur géant ou déplacez l'équipement sur une autre créature après l'attaque afin que la première se dégage normalement au tour suivant. Ne payez jamais {3} d'équipement face à un removal instantané évident.",
+        "keySynergies": [
+          {
+            "cardName": "Seraph of Dawn",
+            "synergyType": "Contournement Vigilance",
+            "description": "Avec Vol, Lien de vie et Vigilance, le Séraphin devient une 6/6 vol lien de vie qui attaque chaque tour sans jamais s'engager."
+          },
+          {
+            "cardName": "Topan Freeblade",
+            "synergyType": "Contournement Vigilance",
+            "description": "Sa Vigilance ignore le malus et sa Renommée la propulse à des statistiques écrasantes."
+          },
+          {
+            "cardName": "Quirion Ranger",
+            "synergyType": "Dégagement forcé",
+            "description": "Permet de dégager manuellement la créature équipée malgré le verrou des Gantelets."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "F",
+            "archetype": "White Weenie & Equipment",
+            "grade": "D+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Jouable uniquement si vous avez plusieurs créatures avec Vigilance pour contourner le handicap."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "D",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Peut transformer une créature difficile à tuer en mur ou en menace massive, mais souvent trop lent."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "Punition de tempo",
+            "description": "Renvoie la créature équipée en main après votre gros investissement de {3} mana."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "Anti-artefact",
+            "description": "Détruit les Gantelets en combat pour provoquer un échange catastrophique."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "Removal instantané",
+            "description": "Détruit le porteur en réponse à l'équipement pour un énorme gain de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : sur un bloqueur ou une créature avec Vigilance, domine facilement les 3/3 adverses.",
+            "Red Deck Wins : met un porteur hors de portée de Lightning Bolt (+2 en endurance) et stabilise si vous survivez au T4."
+          ],
+          "unfavorable": [
+            "Dimir Evasion & Ninjutsu Tempo : beaucoup trop lent face aux bounces, contres et créatures évasives.",
+            "Azorius Fliers & ETB Value : Man-o'-War et Mist Raven punissent sévèrement le coût d'équipement de {3}."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

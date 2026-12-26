@@ -73,20 +73,72 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Drop à 1 mana de soutien pensé pour empêcher l'adversaire de stabiliser au tour pivot T4-T5 : chaque sort rouge lancé (par n'importe quel joueur) permet de payer {1} pour écarter le meilleur bloqueur adverse et forcer les derniers dégâts. Son corps 1/1 fragile et son besoin de mana libre le rendent toutefois nettement plus situationnel que Jackal Pup et le réservent aux decks rouges très denses en sorts bon marché.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le dans un deck très agressif contenant au moins 12 à 14 sorts rouges à 1-2 mana, afin de lancer un sort rouge en phase principale 1 avec {1} de réserve pour neutraliser un mur clé (Penumbra Spider, Nessian Asp, Wall of Roots) avant d'attaquer. N'oubliez pas que sa capacité se déclenche aussi sur les sorts rouges de votre adversaire, et ne le sacrifiez pas en blocage si son effet d'évasion est votre meilleure voie vers le létal.",
+        "keySynergies": [
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "agression",
+            "description": "Lancer une menace ou un burn rouge avec {1} ouvert permet à Jackal Pup et vos attaquants de passer sans subir de blocage."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "finition",
+            "description": "Même avec un seul mana libre, lancer Fireblast en sacrifiant deux Montagnes déclenche l'Initié pour écarter un dernier bloqueur."
+          },
+          {
+            "cardName": "Keldon Marauders",
+            "synergyType": "agression",
+            "description": "Fait passer la 3/3 temporaire au-delà d'un bloqueur majeur dès le tour 3 avec un seul mana de réserve."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Red Deck Wins",
+            "grade": "C-",
+            "winrateOrScore": "Score 16.4",
+            "comment": "Drop T1 de niche utile pour passer les gros bloqueurs T3-T4, mais fragile et faible en topdeck."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
             "grade": "D",
             "winrateOrScore": "Score 16.4",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Souvent trop peu dense en sorts rouges pour déclencher sa capacité de façon régulière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mogg Fanatic",
+            "synergyType": "removal",
+            "description": "Élimine cette 1/1 sans même dépenser un vrai sort de removal."
+          },
+          {
+            "cardName": "Desert",
+            "synergyType": "terrain",
+            "description": "Empêche Intimidator Initiate d'attaquer (1 d'endurance) et coupe sa pression précoce."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "attrition",
+            "description": "Un seul mana noir rase Intimidator Initiate et l'ensemble des 1/1 rouges d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies et Golgari midrange : contourne un gros bloqueur unique comme Penumbra Spider, Wall of Roots ou Nessian Asp pour voler les derniers points de vie."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition et Izzet Burn & Spells : une 1/1 meurt au moindre ping comme Death Spark, Fireslinger ou Arc Lightning."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

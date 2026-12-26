@@ -68,20 +68,75 @@
         "tuck"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Removal bleu universel et pilier de Dimir Draw-Two : il renvoie n'importe quel permanent non-terrain en deuxième position ou sous la bibliothèque, neutralisant définitivement les menaces récursives sans déclencher de capacité de mort. Grâce à votre pioche naturelle du tour, il coûte au pire {2}{U} pendant votre phase principale, et descend à {1}{U} ou {U} dès que vous piochez une ou deux cartes supplémentaires. Sa limite est sa vitesse de rituel, qui l'empêche de punir les créatures avec célérité ou les synergies Flash pendant le tour adverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Séquencez toujours vos effets de pioche (Brainstorm, Preordain, Deduce, sacrifice d'un Indice) AVANT de lancer Deem Inferior pendant votre phase principale : un Brainstorm en main phase vous fait piocher 3 cartes supplémentaires (4 au total dans le tour) et réduit Deem Inferior à un seul {U} ! Gardez-le en priorité pour les permanents difficiles à gérer en bleu/noir (enchantements comme Oni-Cult Anvil ou Hunter's Talent, ou créatures à forte récursion). Rappelez-vous que mettre une carte en main sans la piocher (comme Stock Up) ne réduit PAS son coût.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "draw_two",
+            "description": "Fait piocher 3 cartes en phase principale, réduisant instantanément Deem Inferior à {U}."
+          },
+          {
+            "cardName": "Deduce",
+            "synergyType": "draw_two",
+            "description": "Pioche une carte et laisse un Indice, garantissant un Deem Inferior à {1}{U} ou {U}."
+          },
+          {
+            "cardName": "Preordain",
+            "synergyType": "draw_two",
+            "description": "Creuse votre deck tout en faisant baisser le coût de Deem Inferior à {1}{U} dans le même tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A-",
             "winrateOrScore": "Score 28.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Coûte souvent {U} ou {1}{U} et gère même les artefacts et enchantements hors de portée du noir."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.1",
+            "comment": "Payoff de pioche qui règle les grosses créatures ou moteurs adverses à bas coût tout en déclenchant vos payoffs de sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre ce rituel clé et vous fait perdre votre tempo de phase principale."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "counter",
+            "description": "Renvoie Deem Inferior en main pour {1}{W}, cassant votre séquençage de pioche du tour."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "hand_disruption",
+            "description": "Peut retirer Deem Inferior de votre main avant que vous n'ayez installé vos moteurs de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : enterre les menaces dans la bibliothèque sans les envoyer au cimetière ni déclencher leurs effets de mort.",
+            "Rakdos Artifacts & Sacrifice : gère proprement Oni-Cult Anvil ou un gros artefact menaçant sans sacrifice rentable possible."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : un removal rituel monocible peine face aux essaims de jetons et aux créatures avec célérité.",
+            "Selesnya Go-Wide & Anthems : peu rentable contre les cartes qui génèrent trois corps d'un coup comme Hop to It."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

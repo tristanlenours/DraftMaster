@@ -37,9 +37,6 @@ test.afterEach(async () => {
 /** One friend on one device. */
 async function openDevice(browser: Browser, errors: string[], width = 1280): Promise<Page> {
   const context = await browser.newContext({ viewport: { width, height: 800 } });
-  await context.addInitScript(() => {
-    localStorage.setItem("lmcdeu_colibri_pub_seen", "true");
-  });
   await context.route("https://**", (route) => route.abort());
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));

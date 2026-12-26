@@ -45,7 +45,7 @@ export function renderLeaderboardTable(entries, tbodyElement, onReviewDeck) {
     tbodyElement.innerHTML = `
       <tr>
         <td colspan="7" class="arcade-empty-cell">
-          🕹️ AUCUN RECORD ENREGISTRÉ POUR LE MOMENT.<br>
+          Aucun record pour le moment.<br>
           Soyez le premier à inscrire votre nom tout en haut du classement !
         </td>
       </tr>
@@ -60,13 +60,13 @@ export function renderLeaderboardTable(entries, tbodyElement, onReviewDeck) {
       let rowHighlightClass = "";
 
       if (rank === 1) {
-        rankBadge = `<span class="arcade-rank-badge rank-gold">👑 #1</span>`;
+        rankBadge = `<span class="arcade-rank-badge rank-gold">#1</span>`;
         rowHighlightClass = "record-row-gold";
       } else if (rank === 2) {
-        rankBadge = `<span class="arcade-rank-badge rank-silver">🥈 #2</span>`;
+        rankBadge = `<span class="arcade-rank-badge rank-silver">#2</span>`;
         rowHighlightClass = "record-row-silver";
       } else if (rank === 3) {
-        rankBadge = `<span class="arcade-rank-badge rank-bronze">🥉 #3</span>`;
+        rankBadge = `<span class="arcade-rank-badge rank-bronze">#3</span>`;
         rowHighlightClass = "record-row-bronze";
       }
 
@@ -84,7 +84,7 @@ export function renderLeaderboardTable(entries, tbodyElement, onReviewDeck) {
           <td class="cell-player">
             <div class="player-info-wrap">
               <span class="player-name">${escapeHtml(entry.playerName)}</span>
-              ${entry.isHomologated ? '<span class="badge-homologated" title="Draft Homologué (Sans Coaching)">🛡️ Homologué</span>' : '<span class="badge-assisted">Accompagné</span>'}
+              ${entry.isHomologated ? '<span class="badge-homologated" title="Draft Homologué (Sans Coaching)">Homologué</span>' : '<span class="badge-assisted">Accompagné</span>'}
             </div>
           </td>
           <td class="cell-score">
@@ -105,7 +105,7 @@ export function renderLeaderboardTable(entries, tbodyElement, onReviewDeck) {
           <td class="cell-actions">
             <div class="record-actions-group">
               <button type="button" class="btn-action-arcade btn-review-deck" data-entry-id="${entry.id}" title="Revoir la composition du deck">
-                🎴 Deck
+                Deck
               </button>
             </div>
           </td>
@@ -216,7 +216,7 @@ export function showLiveToast(record) {
     <img src="${avatarUrl}" alt="${escapeHtml(playerName)}" class="live-toast-avatar" />
     <div class="live-toast-body">
       <div class="live-toast-title">
-        <span>⚡ En Direct : ${escapeHtml(playerName)}</span>
+        <span>En Direct : ${escapeHtml(playerName)}</span>
       </div>
       <div class="live-toast-desc">
         Vient de valider son deck <strong>${escapeHtml(archetype)}</strong> avec un score de <span class="live-toast-score">${String(score)} (Tier ${tier})</span> !
@@ -306,7 +306,7 @@ export function renderPantheonGrid(magiciens, containerElement) {
 
   containerElement.innerHTML = magiciens
     .map((m, idx) => {
-      const rankBadge = idx === 0 ? "👑 #1" : idx === 1 ? "🥈 #2" : idx === 2 ? "🥉 #3" : `#${String(idx + 1)}`;
+      const rankBadge = idx === 0 ? "#1" : idx === 1 ? "#2" : idx === 2 ? "#3" : `#${String(idx + 1)}`;
       const bestScore = m.bestScore ? m.bestScore.toFixed(1) : "-";
       const trophies = m.trophiesCount || 0;
       const drafts = m.totalDrafts || 0;
@@ -339,7 +339,7 @@ export function renderPantheonGrid(magiciens, containerElement) {
             </div>
             <div class="pantheon-stat-item">
               <span class="pantheon-stat-val">${String(trophies)}</span>
-              <span class="pantheon-stat-lbl">Trophées #1 🏆</span>
+              <span class="pantheon-stat-lbl">Trophées #1</span>
             </div>
             <div class="pantheon-stat-item">
               <span class="pantheon-stat-val">${String(drafts)}</span>

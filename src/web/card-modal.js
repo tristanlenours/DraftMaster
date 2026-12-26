@@ -1,11 +1,26 @@
-import {inWorkshop,workshop} from "./cube-workshop.js";
+import { inWorkshop, workshop } from "./cube-workshop.js";
 // Card detail modal: texts, rankings, archetype fit, synergies and cross-cube view.
-import { elements, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, saveFrenchCache, state, toTierCssClass } from "./app-state.js";
+import {
+  elements,
+  escapeHtml,
+  hydrateCardFromFrenchCache,
+  localFrenchCache,
+  saveFrenchCache,
+  state,
+  toTierCssClass,
+} from "./app-state.js";
 import { computeCubeRankings, getCardTier } from "./card-ranking.js";
 import { isMatchingScryfallPrint } from "./card-image.js";
-import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl } from "./card-language.js";
+import {
+  getCardArtUrl,
+  getCardDisplayName,
+  getCardImageFallbackUrl,
+  getCardImageUrl as resolveCardImageUrl,
+} from "./card-language.js";
 import { CUBE_CONFIGS } from "./cube-config.js";
 import { toPowerBarPercentage } from "./power-ranking.js";
+import { stopVoices, voicesSection } from "./pro-voices-view.js";
+import { voicesFor } from "./pro-voices.js";
 
 // Update Modal Rules Text (French / English toggle)
 export function updateModalCardText(card) {
@@ -232,7 +247,7 @@ function configureComparisonPane(pane, status, isCurrent, onSelect) {
   pane.tabIndex = isCurrent ? -1 : 0;
 
   if (status) {
-    status.textContent = isCurrent ? "👁️ Affichée" : "⇄ Voir fiche";
+    status.textContent = isCurrent ? "Affichée" : "⇄ Voir fiche";
     status.className = `pane-status-pill ${isCurrent ? "inspected" : "switchable"}`;
   }
 
@@ -251,7 +266,7 @@ export function openCardModal(card, comparisonOverride) {
   const cardChanged = state.selectedCard?.name !== card.name;
   state.selectedCard = card;
   const cubeKey = state.activeCubeKey;
-  const inCube = inWorkshop(card,cubeKey);
+  const inCube = inWorkshop(card, cubeKey);
   const printLink = document.getElementById("modal-print-link");
   const suggestionPrint = document.getElementById("modal-print-upgrade");
   if (suggestionPrint) suggestionPrint.hidden = true;
@@ -260,18 +275,34 @@ export function openCardModal(card, comparisonOverride) {
     window.dispatchEvent(new CustomEvent("draftmaster-print-card", { detail: target }));
   }
   if (printLink) {
-    printLink.href = "/proxies?" + new URLSearchParams({cube:cubeKey,card:card.name,print:card.oracleId,...(card.workshopPrint?{edition:card.workshopPrint}:{})});
+    printLink.href =
+      "/proxies?" +
+      new URLSearchParams({
+        cube: cubeKey,
+        card: card.name,
+        print: card.oracleId,
+        ...(card.workshopPrint ? { edition: card.workshopPrint } : {}),
+      });
     printLink.onclick = (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       sendCard(card);
     };
   }
-  const swapLink=document.getElementById("modal-swap-link");
-  if(swapLink){
-    swapLink.hidden=inCube||!workshop(cubeKey)?.editable;
-    swapLink.href="/proxies?"+new URLSearchParams({cube:cubeKey,card:card.name,swap:card.oracleId});
+  const swapLink = document.getElementById("modal-swap-link");
+  if (swapLink) {
+    swapLink.hidden = inCube || !workshop(cubeKey)?.editable;
+    swapLink.href =
+      "/proxies?" + new URLSearchParams({ cube: cubeKey, card: card.name, swap: card.oracleId });
   }
+  const art = getCardArtUrl(card);
+  elements.modalBackdrop.style.setProperty("--modal-art", art ? `url("${art}")` : "none");
+  const voices = voicesFor(card.name).map((voice) => ({ voice }));
+  const voicesSlot = document.getElementById("modal-voices");
+  voicesSlot.hidden = voices.length === 0;
+  voicesSlot.replaceChildren(
+    ...(voices.length > 0 ? [voicesSection("Ce qu’en disent les pros", voices)] : []),
+  );
   const analysis = card.cubeAnalyses?.[cubeKey];
   const pedagogy = analysis?.pedagogy;
 
@@ -306,7 +337,7 @@ export function openCardModal(card, comparisonOverride) {
   const cubeDisplayName = CUBE_CONFIGS[cubeKey]?.name || cubeKey;
   elements.modalActiveCubeBadge.textContent = inCube
     ? cubeDisplayName
-    : `💡 Maybeboard IA • ${cubeDisplayName}`;
+    : `Maybeboard IA • ${cubeDisplayName}`;
 
   // Tier & Power Ranking Showcase Box
   const tier = getCardTier(card);
@@ -330,7 +361,7 @@ export function openCardModal(card, comparisonOverride) {
     elements.modalHeroTierLetter.textContent = tier;
   }
   if (elements.modalHeroTierLabel) {
-    elements.modalHeroTierLabel.textContent = `TIER ${tier}`;
+    elements.modalHeroTierLabel.textContent = "Note";
   }
   if (elements.modalHeroPowerScore) {
     elements.modalHeroPowerScore.textContent = Math.round(rankInfo.score);
@@ -372,7 +403,7 @@ export function openCardModal(card, comparisonOverride) {
     } else {
       const role =
         comparisonOverride?.proposal?.metaAddedValue?.strategicRole || "Suggestion Maybeboard IA";
-      elements.modalHeroCubeRole.textContent = `🎯 ${role}`;
+      elements.modalHeroCubeRole.textContent = role;
     }
   }
   if (elements.modalHeroTempoImpact) {
@@ -578,7 +609,7 @@ export function openCardModal(card, comparisonOverride) {
       if (elements.modalUpgradeBenchmarkPill) {
         if (benchmarks.length > 0) {
           elements.modalUpgradeBenchmarkPill.hidden = false;
-          elements.modalUpgradeBenchmarkPill.textContent = `⚡ Vu dans : ${benchmarks.join(", ")}`;
+          elements.modalUpgradeBenchmarkPill.textContent = `Vu dans : ${benchmarks.join(", ")}`;
         } else {
           elements.modalUpgradeBenchmarkPill.hidden = true;
         }
@@ -623,7 +654,7 @@ export function openCardModal(card, comparisonOverride) {
         elements.modalBtnInspectUpgrade.parentElement?.removeAttribute("hidden");
         if (isViewingCube) {
           const suggName = getCardDisplayName(comparison.suggCard, state.cardLanguage);
-          elements.modalBtnInspectUpgrade.innerHTML = `🔍 Consulter la fiche de la remplaçante : <strong>${escapeHtml(suggName)}</strong> ➔`;
+          elements.modalBtnInspectUpgrade.innerHTML = `Consulter la fiche de la remplaçante : <strong>${escapeHtml(suggName)}</strong> ➔`;
           elements.modalBtnInspectUpgrade.onclick = () => {
             openCardModal(comparison.suggCard, comparison);
           };
@@ -674,7 +705,7 @@ export function openCardModal(card, comparisonOverride) {
         elements.modalUpgradeSuggPane.setAttribute("aria-current", "true");
         elements.modalUpgradeSuggPane.tabIndex = -1;
         if (elements.modalUpgradeSuggStatus) {
-          elements.modalUpgradeSuggStatus.textContent = "👁️ Affichée";
+          elements.modalUpgradeSuggStatus.textContent = "Affichée";
           elements.modalUpgradeSuggStatus.className = "pane-status-pill inspected";
         }
         elements.modalUpgradeSuggPane.onclick = null;
@@ -701,11 +732,11 @@ export function openCardModal(card, comparisonOverride) {
       if (elements.modalUpgradeBenchmarkPill) {
         if (benchmarks.length > 0) {
           elements.modalUpgradeBenchmarkPill.hidden = false;
-          elements.modalUpgradeBenchmarkPill.textContent = `⚡ Vu dans : ${benchmarks.join(", ")}`;
+          elements.modalUpgradeBenchmarkPill.textContent = `Vu dans : ${benchmarks.join(", ")}`;
         } else if (typeof mb.edhrecSynergy === "number") {
           elements.modalUpgradeBenchmarkPill.hidden = false;
           const tribeNames = (mb.tribes || []).join(" · ");
-          elements.modalUpgradeBenchmarkPill.textContent = `🧬 ${tribeNames ? `${tribeNames} · ` : ""}EDHREC +${Math.round(mb.edhrecSynergy * 100)} %`;
+          elements.modalUpgradeBenchmarkPill.textContent = `${tribeNames ? `${tribeNames} · ` : ""}EDHREC +${Math.round(mb.edhrecSynergy * 100)} %`;
         } else {
           elements.modalUpgradeBenchmarkPill.hidden = true;
         }
@@ -777,6 +808,9 @@ export function openCardModal(card, comparisonOverride) {
 
   // Key synergies
   renderModalSynergies(card, analysis);
+
+  // Kryptonites & matchups
+  renderModalKryptonites(analysis);
 
   // Cross-cube perspective
   renderModalCrossCube(card);
@@ -854,7 +888,7 @@ function renderModalSynergies(card, analysis) {
       cardEl.className = "synergy-card";
       cardEl.innerHTML = `
         <div class="synergy-card-header">
-          <span class="synergy-partner-name">🔗 ${syn.cardName}</span>
+          <span class="synergy-partner-name">${syn.cardName}</span>
           <span class="synergy-type-tag">${syn.synergyType || "Synergie"}</span>
         </div>
         <p class="synergy-card-desc">${syn.description}</p>
@@ -869,7 +903,7 @@ function renderModalSynergies(card, analysis) {
       cardEl.className = "synergy-card";
       cardEl.innerHTML = `
         <div class="synergy-card-header">
-          <span class="synergy-partner-name">🔗 ${pairName}</span>
+          <span class="synergy-partner-name">${pairName}</span>
           <span class="synergy-type-tag">Association Clé</span>
         </div>
         <p class="synergy-card-desc">Carte clé synergisant naturellement avec ${card.name} dans les parties de ce format.</p>
@@ -881,6 +915,55 @@ function renderModalSynergies(card, analysis) {
   } else {
     elements.modalSynergiesGrid.innerHTML =
       '<p style="color: var(--text-muted); font-size: 0.8rem;">Aucune synergie spécifique renseignée pour ce format.</p>';
+  }
+}
+
+// Render Kryptonites & Matchups
+function renderModalKryptonites(analysis) {
+  if (!elements.modalKryptonitesSection) return;
+  const kryptonites = analysis?.pedagogy?.kryptonites || [];
+  const favorable = analysis?.pedagogy?.matchups?.favorable || [];
+  const unfavorable = analysis?.pedagogy?.matchups?.unfavorable || [];
+
+  const hasMatchups = favorable.length > 0 || unfavorable.length > 0;
+  if (kryptonites.length === 0 && !hasMatchups) {
+    elements.modalKryptonitesSection.hidden = true;
+    return;
+  }
+
+  elements.modalKryptonitesSection.hidden = false;
+
+  if (elements.modalMatchupsBox) {
+    elements.modalMatchupsBox.hidden = !hasMatchups;
+    if (elements.modalMatchupsFavorableWrap && elements.modalMatchupsFavorable) {
+      elements.modalMatchupsFavorableWrap.hidden = favorable.length === 0;
+      elements.modalMatchupsFavorable.innerHTML = favorable
+        .map((line) => `<li>${escapeHtml(line)}</li>`)
+        .join("");
+    }
+    if (elements.modalMatchupsUnfavorableWrap && elements.modalMatchupsUnfavorable) {
+      elements.modalMatchupsUnfavorableWrap.hidden = unfavorable.length === 0;
+      elements.modalMatchupsUnfavorable.innerHTML = unfavorable
+        .map((line) => `<li>${escapeHtml(line)}</li>`)
+        .join("");
+    }
+  }
+
+  if (elements.modalKryptonitesGrid) {
+    elements.modalKryptonitesGrid.innerHTML = "";
+    kryptonites.forEach((item) => {
+      const cardEl = document.createElement("div");
+      cardEl.className = "synergy-card kryptonite-card";
+      cardEl.innerHTML = `
+        <div class="synergy-card-header">
+          <span class="synergy-partner-name">${escapeHtml(item.cardName)}</span>
+          <span class="synergy-type-tag kryptonite-tag">${escapeHtml(item.synergyType || "Kryptonite")}</span>
+        </div>
+        <p class="synergy-card-desc">${escapeHtml(item.description)}</p>
+      `;
+      cardEl.dataset.partnerName = item.cardName;
+      elements.modalKryptonitesGrid.appendChild(cardEl);
+    });
   }
 }
 
@@ -926,6 +1009,9 @@ function renderModalCrossCube(card) {
 
 // Close Modal
 export function closeModal() {
+  stopVoices();
+  document.getElementById("modal-prev-card").hidden = true;
+  document.getElementById("modal-next-card").hidden = true;
   elements.modalBackdrop.classList.remove("is-open");
   elements.modalBackdrop.style.display = "none";
   document.body.style.overflow = "";
@@ -937,11 +1023,11 @@ export function closeModal() {
 export function formatPowerTier(tier) {
   switch (tier) {
     case "powered_vintage":
-      return "⚡ Powered Vintage";
+      return "Powered Vintage";
     case "pauper":
-      return "🛡️ Pauper (100% Communes)";
+      return "Pauper (100% Communes)";
     case "synergy_unpowered":
-      return "👑 Synergie Unpowered";
+      return "Synergie Unpowered";
     default:
       return tier;
   }

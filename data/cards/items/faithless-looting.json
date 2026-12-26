@@ -40,7 +40,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.8).",
@@ -104,20 +105,73 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Le meilleur filtre rouge du cube et un catalyseur majeur de synergies cimetière : pour {R} puis Flashback {2}{R}, il creuse quatre cartes au total tout en alimentant Fouille (Delve), Flashback, Unearth et la récursion. Attention à son coût en cartes (-1 carte en main au premier lancer sans synergie) : sa vraie force est de convertir vos terrains superflus en sorts et vos cartes de cimetière en valeur gratuite.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne le lancez pas automatiquement au tour 1 si votre main est déjà équilibrée : patientez jusqu'à avoir une carte rentable à défausser (Firebolt, Deep Analysis, Moan of the Unhallowed, cible de récursion) ou des terrains excédentaires après le tour pivot. Avec Death Spark dans le deck, posez Death Spark en dessous et une créature directement au-dessus lors de la défausse. Son Flashback à {2}{R} est une assurance de premier ordre contre le mana flood en fin de partie.",
+        "keySynergies": [
+          {
+            "cardName": "Treasure Cruise",
+            "synergyType": "cimetière",
+            "description": "Met immédiatement 3 cartes au cimetière pour {R} tout en creusant vers Treasure Cruise pour une Fouille éclair."
+          },
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "cimetière",
+            "description": "En Rakdos, remplit vite le cimetière pour déployer une 5/5 dès le tour 3 tout en lissant vos pioches."
+          },
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "valeur",
+            "description": "Défausser Deep Analysis (ou Firebolt, Crippling Fatigue) efface totalement le désavantage de cartes initial."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "A",
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A-",
             "winrateOrScore": "Score 22.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Carburant idéal pour Treasure Cruise, Deep Analysis, Firebrand Archer et l'anti-flood tardif."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Active Gurmag Angler, Unearth et Death Spark tout en lissant la main entre removals et menaces."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "attrition",
+            "description": "Face à des decks qui attaquent déjà votre main, le -1 carte de Faithless Looting sans valeur cimetière peut vous essouffler."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "défausse",
+            "description": "Accentue dangereusement la perte de cartes en main si vous avez joué Faithless Looting trop tôt sans Flashback à défausser."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-sort",
+            "description": "Contrer le premier lancer ou le Flashback à 3 mana vous prive de votre lissage de main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups longs midrange et contrôle : élimine le mana flood et alimente Delve, Flashback et récursion."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition riche en défausse (Hymn to Tourach, Blightning) si votre deck ne rentabilise pas les cartes défaussées."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -151,6 +205,24 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:sneak_show"
+      ],
+      "synergyTags": [
+        "loot",
+        "draw",
+        "card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show. Faithless Looting · STA 38 · EN.",
+      "tier": "C+",
       "metaBonus": 4,
       "metaRole": "support"
     }

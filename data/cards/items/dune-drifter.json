@@ -75,21 +75,64 @@
         "recursion"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Véhicule réanimateur conçu pour Orzhov Recursion & ETB Grind qui ramène une créature ou un artefact de coût inférieur ou égal à X depuis votre cimetière tout en laissant un corps 3/3 en jeu. Il s'inscrit dans la logique d'attrition du cube en recyclant vos créatures à ETB (Splitskin Doll, Deep-Cavern Bat, Ruthless Lawbringer) dès le T4-T5. Cependant, son coût total élevé ({X}{W}{B}), son inutilité lorsque votre cimetière est vide et son coût de pilotage (Crew 2) le rendent nettement moins fiable que Hero of the Dunes ou The Mountain-king's Return.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne le jouez presque jamais pour X=0 ou X=1 : attendez d'avoir au moins 4 ou 5 mana (X=2 ou X=3) pour ramener une vraie créature à effet d'arrivée qui rentabilise immédiatement l'investissement et peut ensuite piloter le Véhicule (force 2+). Rappelez-vous qu'il peut aussi ramener un artefact (comme Oni-Cult Anvil ou Glass Casket) si vous jouez Mardu/Esper. Évitez de le garder en main de départ sans moyen de remplir rapidement votre cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Splitskin Doll",
+            "synergyType": "Cible de réanimation et pilote",
+            "description": "Pour 4 mana (X=2), Dune Drifter ramène Splitskin Doll qui pioche une carte et peut piloter le Véhicule 3/3 avec sa force de 2."
+          },
+          {
+            "cardName": "Ruthless Lawbringer",
+            "synergyType": "Cible de réanimation ETB",
+            "description": "Pour 5 mana (X=3), ramène le Lawbringer pour détruire un permanent non-terrain adverse tout en fournissant un pilote 3/2 idéal."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "Cible de réanimation ETB",
+            "description": "Ramener la chauve-souris au T4 (X=2) inspecte à nouveau la main adverse et perturbe son plan de jeu pour un solide 2-pour-1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ORZHOV RECURSION",
-            "grade": "F",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "C-",
             "winrateOrScore": "Score 16.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Réanime vos créatures à ETB ou artefacts clés en milieu de partie tout en laissant un Véhicule 3/3 résistant aux rituels."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Hate cimetière",
+            "description": "Exile votre cimetière en réponse à l'arrivée du Véhicule, annulant complètement la réanimation pour laquelle vous avez payé X."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "Destruction d'artefact",
+            "description": "Détruit facilement ce Véhicule artefact pour 2 mana, annulant sa présence sur le plateau."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "Destruction d'artefact",
+            "description": "Détruit Dune Drifter à son arrivée tout en laissant un corps 2/2 en jeu, punissant l'investissement en mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Grind & Dimir Control : résiste aux rituels anti-créatures tant qu'il n'est pas piloté et génère un 2-pour-1 précieux en fin de partie."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro : beaucoup trop lent à 4-5 mana et souvent bloqué en main si votre cimetière est vide tôt.",
+            "Gruul Ramp : une 3/3 qui demande Crew 2 est vite surclassée par des 4/3 piétinement et des 5/5 dès le T3-T4."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -74,20 +74,73 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Shoreline Looter est l'un des meilleurs tours 2 bleus du cube (Tier A-, Score 31.5) : une créature imblocable qui lisse votre main chaque tour dès le tour 3, remplit votre cimetière pour le seuil (Threshold) puis devient un moteur de pioche pure sans défausse ! Elle brille dans presque tous les decks bleus en déclenchant Mischievous Mystic et en alimentant Sneaky Snacker ou la récursion.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Déployez Shoreline Looter dès le tour 2 pour commencer à filtrer vos terrains excédentaires dès le tour 3. Profitez de la défausse avant Threshold pour envoyer volontairement Sneaky Snacker ou une cible de récursion au cimetière ! Une fois à 7 cartes au cimetière, vous ne défaussez plus du tout : protégez alors le Looter comme votre principale condition de victoire d'attrition. Notez que sa capacité se déclenche aux blessures de combat, donc elle fonctionne même contre une table saturée de bloqueurs.",
+        "keySynergies": [
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "draw_two_enabler",
+            "description": "Chaque attaque du Looter vous fait piocher une deuxième carte durant votre tour, créant une Fée 1/1 vol gratuite à chaque combat."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "discard_enabler",
+            "description": "Défausse Sneaky Snacker gratuitement dès le tour 3 tout en vous rapprochant des 3 pioches nécessaires pour le réanimer."
+          },
+          {
+            "cardName": "Dreadwing Scavenger",
+            "synergyType": "threshold_synergy",
+            "description": "Partage le plan Threshold en Dimir : le Looter accélère le remplissage du cimetière pour activer les deux moteurs ensemble."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A",
+            "winrateOrScore": "Score 31.5",
+            "comment": "Déclenche Mischievous Mystic à chaque attaque imblocable, défausse Sneaky Snacker et passe vite en pioche pure avec Threshold."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
             "grade": "A-",
             "winrateOrScore": "Score 31.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Les cantrips et burns remplissent très vite les 7 cartes du cimetière, transformant le Looter en moteur de pioche gratuit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "cheap_removal",
+            "description": "Tue cette 1/1 pour un seul mana rouge avant qu'elle ne puisse attaquer une seule fois."
+          },
+          {
+            "cardName": "Fungal Infection",
+            "synergyType": "cheap_removal",
+            "description": "L'élimine pour {B} tout en créant un jeton Saproling 1/1, générant un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "graveyard_hate",
+            "description": "Exile votre cimetière tour après tour, vous empêchant d'atteindre les 7 cartes de Threshold pour la pioche pure."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Food & Selesnya Go-Wide : ignore totalement les murs de bloqueurs au sol et creuse l'écart de cartes chaque tour."
+          ],
+          "unfavorable": [
+            "Rakdos Artifacts & Boros Aggro : son corps 1/1 meurt au moindre dégât indirect (Iroh's Demonstration, Grim Bauble, Burst Lightning)."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

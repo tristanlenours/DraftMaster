@@ -65,20 +65,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Générateur de corps emblématique de Rakdos Gobelins : pour 2 manas, il apporte trois Gobelins 1/1 au total (un à l'arrivée, lui-même, puis un dernier à sa mort si vous ne payez pas l'écho). Il ne brille pas par ses statistiques brutes, mais par sa synergie exceptionnelle avec les seigneurs tribaux, Krenko, Mob Boss, Goblin Bombardment, Skirk Prospector et Goblin Grenade. C'est l'un des meilleurs remplisseurs de board du cube avant le tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Roil Eruption sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Dans 90% des cas, ne payez PAS son coût d'écho au tour 3 : laissez-le mourir gratuitement pour obtenir votre deuxième jeton 1/1 et garder votre mana pour jouer un tour 3 fort (Goblin Warchief, Goblin Chieftain). Mieux encore, sacrifiez-le en réponse au déclencheur d'écho à Skirk Prospector, Goblin Bombardment ou Deadly Dispute pour tirer le maximum de valeur de ses trois corps.",
+        "keySynergies": [
+          {
+            "cardName": "Skirk Prospector",
+            "synergyType": "accélération",
+            "description": "Convertit les trois Gobelins produits pour 2 manas en 3 manas rouges immédiats pour accélérer Muxus ou Krenko."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Trois corps pour 2 manas représentent 3 dégâts directs à vitesse d'éphémère dès le tour 3."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "go-wide",
+            "description": "Augmente instantanément votre compteur de Gobelins de +2 (voire +3 si l'écho est payé) avant l'activation de Krenko."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Trois corps Gobelins pour 2 manas : carburant idéal pour Krenko, Skirk Prospector et les seigneurs."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Trois déclencheurs de mort bon marché pour nourrir Goblin Bombardment, Vein Ripper et Deadly Dispute."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "sweeper",
+            "description": "Nettoie tous ses jetons 1/1 pour X=1 tout en faisant gagner des PV à l'adversaire."
+          },
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "anti-cimetière",
+            "description": "Exile Mogg War Marshal s'il meurt, empêchant la création du jeton de mort tout en donnant un Zombie 2/2 à l'adversaire."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "anti-bête multiple",
+            "description": "Élimine deux des jetons à peu de frais et freine l'accumulation de masse critique."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : résiste très bien aux anti-bêtes unitaires en laissant toujours des jetons derrière lui.",
+            "Izzet Sorciers Spells & Tempo : force l'adversaire à dépenser plusieurs réponses ou à subir un débordement large."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : des 1/1 au sol sans seigneur se font bloquer facilement et balayer par Day of Judgment.",
+            "Golgari Elfes Ramp & Swarm : sans seigneur ni sac outlet, des 1/1 se font vite dépasser par des Elfes boostés ou Craterhoof Behemoth."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

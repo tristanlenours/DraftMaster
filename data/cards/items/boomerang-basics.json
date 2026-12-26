@@ -69,20 +69,75 @@
         "bounce"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Boomerang Basics est l'un des sorts bleus les plus polyvalents du cube : pour un seul mana bleu, il renvoie n'importe quel permanent non-terrain (créature, artefact, enchantement, jeton), et si vous ciblez votre propre permanent, il se remplace en piochant une carte ! En tant que Leçon, il nourrit également les synergies Gran-Gran et permet de recycler vos permanents à ETB ou de punir un jeton/un gros permanent adverse au tour pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Évaluez chaque tour si vous avez besoin de tempo (renvoyer une menace, un jeton ou un enchantement adverse) ou de valeur (remonter votre propre Thraben Inspector ou Cryogen Relic pour piocher une carte). Attention au piège classique : comme c'est un rituel, si vous ciblez votre propre créature et que l'adversaire la tue en réponse avec un éphémère, le sort échoue à la résolution et vous ne piochez PAS de carte ! Préférez donc cibler vos artefacts (Cryogen Relic) ou agir quand l'adversaire est tapé.",
+        "keySynergies": [
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "Boucle ETB",
+            "description": "Le remonter pour {U} vous fait piocher immédiatement une carte et vous permet de le rejouer pour un second jeton Indice."
+          },
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "Valeur artefact",
+            "description": "Cible non-créature ultra sûre à remonter : vous piochez sur Boomerang Basics et réutilisez l'effet d'arrivée de la Relique."
+          },
+          {
+            "cardName": "Gran-Gran",
+            "synergyType": "Synergie Leçon",
+            "description": "En tant que Leçon à 1 mana, Boomerang Basics remplit rapidement le cimetière pour activer la réduction de coût de Gran-Gran."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "A",
+            "winrateOrScore": "Score 31.2",
+            "comment": "Recycle vos inspecteurs ou Cryogen Relic tout en piochant une carte pour un seul mana."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
             "grade": "A-",
             "winrateOrScore": "Score 31.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Gère n'importe quel permanent gênant ou déclenche facilement la deuxième carte piochée du tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Punition en réponse",
+            "description": "Lancé en réponse quand vous ciblez votre propre petite créature, Cut Down fait échouer Boomerang Basics et vous prive de la pioche."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Punition en réponse",
+            "description": "Même piège : détruire votre créature ciblée en réponse transforme votre sort de valeur en 2-pour-1 défavorable."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Peut contrer le bounce au moment critique où vous tentiez de vous débarrasser d'un permanent clé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Food, Sacrifice & Graveyard : détruit définitivement un gros jeton animé ou renvoie une créature bourrée de marqueurs +1/+1.",
+            "Gruul Ramp, Fight & Landfall : renvoie une menace à 4-5 mana pour 1 seul mana, créant une fenêtre de tempo énorme."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Bounce Value : renvoyer les créatures adverses à ETB (inspecteurs, Drowner) risque de leur offrir encore plus de valeur.",
+            "Boros Go-Wide Aggro & Valiant : le rythme rituel limite son efficacité contre les créatures à célérité et les jetons multiples."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

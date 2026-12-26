@@ -44,7 +44,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Phyrexian Metamorph est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -79,20 +80,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A- (Score : 27.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Phyrexian Metamorph est l'un des meilleurs flex-slots universels du cube (A-) : pour 3 manas incolores et 2 PV, il rentre dans n'importe quel deck, même sans bleu, pour copier la meilleure créature ou le meilleur artefact de la table. Dans titou_tribal, sa valeur explose car il peut dupliquer un seigneur tribal décisif (Krenko, Elvish Archdruid, Righteous Valkyrie), copier une bombe adverse (Atraxa, Terror of the Peaks) ou encore copier un moteur artefact majeur comme The Great Henge, Roaming Throne ou Coat of Arms. Son seul défaut est de rester un artefact, ce qui l'expose aux anti-artefacts tout en le protégeant de Go for the Throat.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Évaluez toujours si vous devez copier votre propre moteur (ex. un deuxième Elvish Archdruid ou Coat of Arms pour tuer au tour suivant) ou la plus grosse menace adverse pour stabiliser. Attention à la règle des légendes : copier une créature légendaire que vous contrôlez déjà vous forcera à en sacrifier une (utile uniquement pour déclencher un effet d'arrivée comme Atraxa ou un effet de mort comme Keiga, the Tide Star !). Payez les 2 PV sans hésiter si cela vous permet de le jouer un tour plus tôt ou de garder un mana ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "The Great Henge",
+            "synergyType": "synergy",
+            "description": "Copier The Great Henge adverse ou le vôtre pour 3 manas et 2 PV offre un avantage de cartes et de mana délirant."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "combo",
+            "description": "Doubler votre Roaming Throne sur le board triple tous les déclencheurs tribaux de votre armée."
+          },
+          {
+            "cardName": "Keiga, the Tide Star",
+            "synergyType": "combo",
+            "description": "Copier votre propre Keiga déclenche immédiatement la règle des légendes, envoyant la copie au cimetière pour voler définitivement la meilleure créature adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "A",
+            "winrateOrScore": "Score 27.8",
+            "comment": "S'insère dans toutes les couleurs pour 3 manas et 2 PV afin de copier le meilleur seigneur, dragon ou artefact tribal de la table."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "A-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Copie Terror of the Peaks, Miirym ou The Great Henge à prix cassé pour déclencher des tours explosifs dès le T3-T4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "hate",
+            "description": "Comme le Métamorphe reste un artefact en plus de ses autres types, Dack Fayden peut le voler définitivement quel que soit ce qu'il a copié !"
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "hate",
+            "description": "Détruit le Métamorphe pour 2 manas même s'il a copié une créature à 6 d'endurance comme Atraxa ou Vein Ripper."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "hate",
+            "description": "Réponse quasi incontournable à 1-2 manas contre un Métamorphe ayant copié une bombe ou un artefact clé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Temur/5-Color Dragons et 5-Color Legends, où il copie des bombes à 6-8 manas (Atraxa, Terror of the Peaks, The Ur-Dragon) pour seulement 3 manas.",
+            "Contre les decks riches en artefacts moteurs (The Great Henge, Coat of Arms, Roaming Throne) qu'il vole en valeur."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro, où payer 2 PV pour copier une petite créature peut être insuffisant pour stabiliser.",
+            "Contre Izzet Sorciers et decks rouges avec Abrade, Dack Fayden et Kolaghan's Command qui punissent son type artefact."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -156,6 +216,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "copy-artifact",
+        "copy",
+        "color-break"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Phyrexian Metamorph · 2XM 341 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Métamorphe phyrexian",

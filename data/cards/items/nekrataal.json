@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Nekrataal est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -69,20 +70,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Classique créature 2-pour-1 qui détruit une menace non-noire et non-artefact à son arrivée tout en empêchant la régénération (précieux contre Ezuri, Renegade Leader !). Son corps 2/1 initiative bloque efficacement les attaquants rapides et son type Humain lui donne une synergie appréciable en Orzhov/Mardu, malgré un vrai angle mort contre les decks noirs.",
       "pedagogy": {
-        "howToPlay": "Jouez Nekrataal sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au tour 4 pour renverser le tempo face aux decks verts, blancs ou rouges en éliminant un seigneur ou un Dragon clé. Utilisez son initiative pour dissuader les attaques de créatures à 2 d'endurance, et profitez de ses synergies avec le blink pour répéter son effet d'arrivée en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Blink Nekrataal deux fois pour détruire jusqu'à trois créatures non-noires adverses pour 1 mana blanc."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "blink",
+            "description": "Rejoue son déclencheur d'arrivée en jeu en éphémère pour un gros retournement de tempo."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "Profite de son type Humain en Orzhov/Mardu pour grossir et devenir une 3/2 initiative redoutable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Bon removal 2-pour-1 dans un splash Orzhov Humains profitant des synergies de type."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "C",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Utile contre les tribus non-noires mais pénalisé par sa restriction de ciblage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "hate",
+            "description": "Étant noir, il ne peut pas être ciblé et punit sévèrement le corps 2/1 de Nekrataal."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le noir en réponse au déclencheur et fait échouer la destruction."
+          },
+          {
+            "cardName": "Vines of Vastwood",
+            "synergyType": "protection",
+            "description": "Protège la cible verte pour 1 mana et ne laisse qu'une fragile 2/1 pour 4 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm (détruit un seigneur ou un gros Elfe sans possibilité de régénération via Ezuri)",
+            "Gruul Loups & Garous Midrange (élimine un Loup-Garou clé et ralentit la meute)"
+          ],
+          "unfavorable": [
+            "Mardu Vampires Aristocrates & Drain (incapable de cibler les Vampires noirs, souvent carte morte)",
+            "Izzet Sorciers Spells & Tempo (coût {2}{B}{B} vulnérable aux contre-sorts et corps 2/1 fragile)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,21 +157,91 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Nekrataal est un grand classique du Cube : un 2-pour-1 intégré à 4 manas qui élimine une créature tout en laissant un corps 2/1 Initiative pénible à attaquer. Toutefois, dans un environnement moderne où Ravenous Chupacabra existe sans restriction, son incapacité à cibler les créatures noires et les artefacts (Wurmcoil Engine, Baleful Strix, Sheoldred) ainsi que son ciblage obligatoire en font un choix de second rang.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attention à la règle du ciblage obligatoire : si l'adversaire n'a aucune cible légale (seulement des créatures noires, artefacts ou rien) et que vous contrôlez une créature non-noire non-artefact, Nekrataal devra détruire la vôtre ! Utilisez son Initiative pour bloquer les attaquants à 2 d'endurance (Goblin Guide, Ragavan, Adeline sans jeton) tout en menaçant un blink ou une boucle de cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "combo",
+            "description": "Transforme Nekrataal en removal répétable chaque tour contre les decks créatures non-noirs."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "tutor",
+            "description": "Permet d'aller chercher Nekrataal à la demande lorsqu'une menace verte, blanche ou rouge bloque la partie."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "synergy",
+            "description": "Réactive l'effet d'arrivée de Nekrataal pour un second removal gratuit."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Tutorisable via Survival of the Fittest et recyclable par Recurring Nightmare, malgré ses restrictions."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correct dans une coquille blink/midrange pour enchaîner les 2-pour-1 contre les decks non-noirs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Élimine immédiatement le corps 2/1 de Nekrataal avec son ping d'arrivée en jeu."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "hate",
+            "description": "En tant que créature artefact, il est totalement immunisé contre l'effet d'arrivée de Nekrataal."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "hate",
+            "description": "Créature noire hors de portée de la capacité de Nekrataal, qui reste impuissant sur la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Selesnya Tokens : pratiquement toutes leurs menaces sont des cibles légales, et l'Initiative gêne les petits attaquants.",
+            "Green Ramp : élimine les grosses bêtes vertes et les accélérateurs en générant un 2-pour-1."
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp : inutile contre les menaces artefacts (Wurmcoil Engine, Blightsteel Colossus, Myr Battlesphere).",
+            "Orzhov & Dimir Midrange : trop de créatures noires et artefacts (Baleful Strix) réduisent drastiquement ses cibles."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "virtual-legendary",
+        "card-names",
+        "triggered-ability"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Nekrataal · VIS 66 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

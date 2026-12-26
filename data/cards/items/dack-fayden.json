@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Dack Fayden est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -70,21 +71,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 41.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dack Fayden est l'un des meilleurs planeswalkers du cube, capable de renverser complètement une partie dès le tour 3, juste avant le tour pivot T4. Son -2 vole définitivement les artefacts clés du format — de The Great Henge à Coat of Arms en passant par Mana Vault ou Chromatic Lantern — tout en creusant votre deck via son +1 qui filtre votre main et alimente le cimetière pour Snapcaster Mage ou Lier. Sa seule faiblesse est son absence de protection directe contre un board agressif déjà installé.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Dack Fayden dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Évaluez avant tout s'il existe un artefact prioritaire à voler immédiatement au -2 (The Great Henge, Coat of Arms, Mana Vault, Smuggler's Copter) quitte à exposer Dack à 1 marqueur de loyauté. Si aucun artefact n'est menaçant, activez +1 pour filtrer vos terrains en trop et défausser des éphémères/rituels réutilisables au cimetière. Protégez-le contre les créatures rapides ou utilisez-le en cible sur l'adversaire uniquement si vous contrôlez Narset, Parter of Veils pour lui faire défausser deux cartes sans piocher.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Alimentation cimetière",
+            "description": "Le +1 de Dack remplit rapidement le cimetière d'éphémères et rituels que Snapcaster Mage transforme immédiatement en valeur."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Combo",
+            "description": "En ciblant l'adversaire avec le +1 de Dack pendant que Narset est en jeu, l'adversaire ne pioche qu'une carte (ou zéro si c'est son tour) mais doit en défausser deux."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "Alimentation cimetière",
+            "description": "Les sorts défaussés par le +1 de Dack deviennent une seconde main complète grâce au Flashback accordé par Lier."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Moteur de filtrage exceptionnel qui remplit le cimetière pour Snapcaster Mage et Lier tout en punissant les artefacts tribaux adverses."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Lisse les mains multicolores et vole les accélérateurs ou bombes artefacts des autres decks lents."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate pioche",
+            "description": "Réduit le +1 de Dack à une seule pioche pour deux défausses si l'adversaire la contrôle, neutralisant son moteur de filtrage."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal planeswalker",
+            "description": "Achève Dack Fayden s'il descend à 1 de loyauté après un -2 immédiat."
+          },
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Removal planeswalker",
+            "description": "Élimine Dack proprement pour 2 manas quelle que soit sa loyauté accumulée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : vole Chromatic Lantern, Relic of Legends ou The Great Henge et prend un avantage de tempo décisif.",
+            "Decks tribaux à artefacts (Changelins, Elfes, Humains) : dérober Coat of Arms, Herald's Horn ou Urza's Incubator retourne instantanément la partie."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les créatures rapides et brûlures directes punissent un tour 3 sans impact sur le board s'il n'y a pas d'artefact à voler.",
+            "Mono-W / Selesnya Humains Aggro : met trop de pression au sol dès les tours 1-3 pour laisser Dack survivre longtemps."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -150,6 +208,21 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "unique-planeswalker-type",
+        "unique-type-line",
+        "repeatable-crime"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Dack Fayden · MED RA6 · EN.",
+      "tier": "A",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Dack Fayden",

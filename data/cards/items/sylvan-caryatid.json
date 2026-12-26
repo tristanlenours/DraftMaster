@@ -49,7 +49,8 @@
     "updatedAt": "2026-09-15T16:38:14.524Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 30.0).",
@@ -81,21 +82,93 @@
         "mana-dork"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs accélérateurs et fixeurs du cube grâce à sa combinaison unique de Défenseur 0/3, Défense talismanique (Hexproof) et mana de n'importe quelle couleur. Contrairement aux elfes à 1 mana vulnérables à Lightning Bolt ou Orcish Bowmasters, elle garantit presque toujours le saut au tour 3 vers vos menaces à 4 manas (Tour Pivot T3-T4) tout en bloquant les premiers attaquants aggro. C'est un premier choix très sûr pour les decks Ramp et multicolores.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 2 en priorité face aux decks rouges ou noirs pour verrouiller votre mana sans craindre Lightning Bolt, Fatal/Snuff Out ou Swords to Plowshares. N'hésitez pas à l'utiliser comme bloqueur contre les 2/1 et 2/2 dès le tour 2-3, puis engagez-la pendant le tour adverse si vous jouez des éphémères bleus ou noirs. Gardez à l'esprit qu'elle reste une créature verte sacrifiable pour Natural Order dès le tour 3.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Rampe & Sacrifice",
+            "description": "Grâce à Hexproof, Sylvan Caryatid survit quasi systématiquement jusqu'au tour 3-4 pour aider à payer et être sacrifiée sur Natural Order."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Fixage & Protection PW",
+            "description": "Fournit le mana bleu fiable pour poser Oko dès le tour 3 tout en le protégeant des attaquants au sol grâce à son endurance de 3."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Accélération T3",
+            "description": "Accélère et fixe le mana rouge pour déployer Minsc & Boo dès le tour 3, mettant une pression immédiate au tour pivot."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A",
+            "winrateOrScore": "Score 30.0",
+            "comment": "Accélérateur intouchable par les removals ciblés, fixe parfaitement les splashes et nourrit Natural Order."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
             "grade": "A-",
             "winrateOrScore": "Score 30.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sécurise les coûts colorés exigeants et bloque les agressions précoces sans mourir sur un sort ciblé."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper non-ciblé",
+            "description": "Contourne la Défense talismanique en donnant -X/-X à tout le plateau, éliminant la Caryatide dès le tour 3."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "Sacrifice non-ciblé",
+            "description": "Son -2 force le sacrifice sans cibler la créature, punissant une sortie qui repose uniquement sur la Caryatide."
+          },
+          {
+            "cardName": "Council's Judgment",
+            "synergyType": "Exil non-ciblé",
+            "description": "Ne cible pas la créature et permet donc d'exiler Sylvan Caryatid malgré Hexproof."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Stompy (bloque les créatures à 2 de force et ignore totalement le burn ciblé)",
+            "Dimir Tempo & Orzhov Midrange (immunisée à leurs removals ciblés économiques, garantissant l'accès aux menaces T3-T4)"
+          ],
+          "unfavorable": [
+            "Azorius Control (vulnérable aux sweepers globaux comme Wrath of God et n'inflige aucune pression en combat)",
+            "Decks combo rapides (ne perturbe pas Reanimator ou Sneak Attack si vous ne piochez pas votre payoff)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "drawback",
+        "protects-self",
+        "activated-ability"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order. Sylvan Caryatid · PTHS 180★ · EN.",
+      "tier": "B+",
       "metaBonus": 4,
       "metaRole": "support"
     }

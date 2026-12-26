@@ -75,20 +75,75 @@
         "pure-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Payoff dédié aux decks cimetière riches en créatures : avec 3 à 4 créatures au cimetière autour du tour pivot T3–T4, il devient un 4/2 volant pour 3 ou 4 mana qui génère presque toujours un 2-pour-1 (défausse adverse + pioche, puisque la grande majorité des cartes du cube ont une valeur de mana ≤ 3). Sa limite vient de son endurance de 2 et de sa forte dépendance au remplissage préalable du cimetière, sans lequel il reste bloqué en main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Intégrez-le uniquement avec au moins 15 créatures et des moteurs d'auto-meule ou de recyclage (Troll of Khazad-dûm, Malevolent Rumble, Town Greeter) afin de le lancer dès le tour 4. Subtilité de règle très utile : même si l'adversaire n'a plus aucune carte en main, il n'a pas défaussé de carte de valeur de mana ≥ 4, donc vous piochez quand même une carte à son arrivée !",
+        "keySynergies": [
+          {
+            "cardName": "Malevolent Rumble",
+            "synergyType": "Auto-meule",
+            "description": "Remplit le cimetière de créatures dès le tour 2 tout en créant un Rejeton Eldrazi qui permet de poser Hollow Marauder dès le tour 3 ou 4."
+          },
+          {
+            "cardName": "Troll of Khazad-dûm",
+            "synergyType": "Cimetière",
+            "description": "Recyclé au tour 1 pour {1}, il place une créature au cimetière sans ralentir votre courbe, réduisant immédiatement le coût d'Hollow Marauder."
+          },
+          {
+            "cardName": "Town Greeter",
+            "synergyType": "Auto-meule",
+            "description": "Meule quatre cartes au tour 2 tout en sécurisant vos terrains, accélérant rapidement la réduction de coût en créatures."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.3",
+            "comment": "Bon payoff d'attrition dans une liste auto-meule dense en créatures, plus faible dans un build Food pur."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D+",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "C+",
             "winrateOrScore": "Score 23.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Profite des échanges précoces de créatures à ETB pour arriver à coût réduit et creuser l'écart de cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Hate Cimetière",
+            "description": "Grignote les créatures de votre cimetière tour après tour, maintenant Hollow Marauder bloqué à 6 ou 7 mana en main."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Removal",
+            "description": "Avec seulement 2 d'endurance, Hollow Marauder meurt sur n'importe quel burn à 1 mana comme Burst Lightning ou Torch the Tower dès son arrivée."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Hate Cimetière",
+            "description": "Exiler votre cimetière en éphémère rend Hollow Marauder pratiquement injouable jusqu'en toute fin de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Control & Orzhov Grind : sa menace 4/2 volante et son 2-pour-1 (qui pioche même face à une main vide) épuisent les ressources adverses.",
+            "Selesnya & Golgari Midrange : la courbe basse du cube garantit presque toujours la pioche bonus en plus de la défausse."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro : trop lent sans départ auto-meule explosif, et son endurance de 2 tient mal le sol.",
+            "Izzet Noncreature Spells : les burns à 2 dégâts (Burst Lightning, Torch the Tower, Coruscation Mage) l'éliminent avec un fort gain de tempo."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

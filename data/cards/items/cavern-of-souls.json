@@ -41,7 +41,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Cavern of Souls est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -77,20 +78,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A (Score : 34.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cavern of Souls est l'une des cartes maîtresses absolues de Titou's Tribal & Chromatic Cube : dans un environnement centré sur huit grandes tribus et le liant Changelin, elle sert à la fois de terrain pentacolore dégagé sans perte de PV et d'armure anti-contresorts. Elle permet de résoudre en toute sérénité vos seigneurs T2-T3 et vos bombes T4+ (Muxus, Miirym, Jodah, Avacyn, Ezuri) face aux decks bleus. C'est un pick prioritaire quasi universel dès le pack 1 car elle s'insère dans tous les archétypes tribaux du cube.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Choisissez le type de créature qui correspond soit à la majorité de votre courbe multicolore, soit à votre menace de fin de partie que vous ne pouvez pas vous permettre de voir contrée. Attention à la règle d'or : le mana coloré de Cavern of Souls ne paie que les créatures du type nommé (et pas vos éphémères, rituels ni planeswalkers comme Sorin), donc utilisez-la en priorité pour vos créatures afin de garder vos autres terrains pour vos sorts non-créatures. Face à un adversaire bleu, vérifiez toujours d'annoncer explicitement l'utilisation du mana de la Caverne pour rendre le sort incontrable.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "protection_bombe",
+            "description": "Fixe le coût tricolore {3}{G}{U}{R} et garantit que votre moteur Dragon résolve face à Force of Will ou Mana Drain."
+          },
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "protection_bombe",
+            "description": "Empêche un contre-sort de ruiner votre tour décisif T4-T6 sur la plus grosse menace des Gobelins."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "synergie_tribale",
+            "description": "Profitant du type de votre tribu une fois choisi, mais attention : Roaming Throne est un Golem sur la pile, donc Cavern ne le colore que si vous nommez Golem ; privilégiez plutôt vos Changelins ou votre tribu principale comme Jodah, the Unifier (Humain)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A+",
             "winrateOrScore": "Score 34.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Fixe cinq couleurs pour vos dragons multicolores tout en rendant Miirym, Tiamat et The Ur-Dragon impossibles à contrer."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "A+",
+            "winrateOrScore": "Score 34.0",
+            "comment": "Sécurise et colore n'importe quelle tribu du cube, avec un bonus maximal sur les Changelins qui profitent de tous les types nommés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "La réponse la plus propre du cube pour retirer la protection anti-contre et couper le fixing pentacolore."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "destruction_terrain",
+            "description": "Détruit Cavern of Souls en éphémère avant que vous ne puissiez résoudre votre bombe tribale incontournable."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "contournement_regles",
+            "description": "Ne contre pas le sort : renvoie votre créature dans votre main en contournant totalement la clause « ne peut pas être contrecarré »."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Izzet Sorciers Spells & Tempo : neutralise Counterspell, Mana Drain, Force of Will et Essence Scatter sur toute votre armée tribale.",
+            "Contre les decks Contrôle bleus : sécurise vos bombes pivot T4+ sans avoir besoin de tourner autour de mana ouvert."
+          ],
+          "unfavorable": [
+            "Contre les decks équipés de Strip Mine ou Wasteland : un mana-base trop dépendant de Cavern of Souls peut être puni sur ses couleurs."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -125,6 +184,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "restricted-mana",
+        "utility-land",
+        "rainbow-land"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes, Humains et taxation. Cavern of Souls · ZNE 22 · EN.",
+      "tier": "A-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Caverne des âmes",

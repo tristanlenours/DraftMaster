@@ -9,6 +9,7 @@ import {
   normalizeManaCost,
   detectInkPolarity,
   eraseInkInRegion,
+  findCrossingTextEnd,
   findInkColumnRuns,
   fitSingleLine,
   layoutRulesText,
@@ -360,6 +361,27 @@ describe("cluster helpers", () => {
     expect(clampClusterStart(10, 600, { minWidth: 40, maxWidth: 120 })).toBe(480);
     expect(clampClusterStart(590, 600, { minWidth: 40, maxWidth: 120 })).toBe(560);
     expect(clampClusterStart(520, 600, { minWidth: 40, maxWidth: 120 })).toBe(520);
+  });
+
+  it("finds the end of a word crossing the symbol band, never the symbol itself", () => {
+    const band = { from: 60, to: 90, maxGap: 4 };
+    const bar = [150, 40, 30] as const;
+    const end = (ink: (x: number) => boolean, color: readonly number[] = [250, 248, 245]) =>
+      findCrossingTextEnd(
+        makeRegion(120, 20, (x) => ink(x), bar, color),
+        120,
+        20,
+        band,
+      );
+    // Letters up to 70, then a silver symbol from 80 to 110.
+    expect(end((x) => (x >= 40 && x <= 70 && x % 6 < 4) || (x >= 80 && x <= 110))).toBe(69);
+    // A symbol alone, a word that already stops before the band, a coloured symbol.
+    expect(end((x) => x >= 65 && x <= 110)).toBeUndefined();
+    expect(end((x) => x <= 50 || x >= 65)).toBeUndefined();
+    expect(end((x) => x >= 40 && x <= 110)).toBeUndefined();
+    expect(end((x) => x >= 40 && x <= 70, [240, 140, 30])).toBeUndefined();
+    // Black ink may be the outline of a symbol.
+    expect(end((x) => x >= 40 && x <= 70, INK)).toBeUndefined();
   });
 
   it("counts mana symbols in a cost", () => {

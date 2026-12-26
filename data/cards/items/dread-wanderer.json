@@ -72,20 +72,75 @@
         "hand-size-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Accélérateur de mana explosif qui brise le rythme T3-T4 du Cube en permettant des départs dignes du Vintage dès le tour 1 ou 2 (Liliana of the Veil T1, Entomb + Reanimate T1, Ophiomancer T1 ou Sheoldred T2). Son revers est le désavantage de cartes : il ne brille que dans les decks capables de convertir ce bond de tempo en menace ou verrou immédiat.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez toujours le risque d'un 2-pour-1 avant de tout miser sur Dark Ritual face à un adversaire qui joue Bleu (Force of Will, Daze) ou Blanc (Swords to Plowshares). Utilisez-le idéalement pour un sort qui laisse une valeur immédiate (planeswalker, défausse multiple, réanimation d'Archon of Cruelty) ou protégez-le par une défausse ciblée.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "Séquence signature du Cube : Marais + Dark Ritual -> Entomb + Reanimate pour poser Griselbrand ou Archon of Cruelty au tour 1."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "payoff",
+            "description": "Poser Liliana tour 1 détruit la main et le développement de presque tous les decks midrange ou contrôle du format."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "payoff",
+            "description": "Arriver au tour 2 verrouille les decks Bleus et Simic avant qu'ils ne puissent enchaîner leurs cantrips."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Permet le combo Entomb + Reanimate (ou Animate Dead/Exhume) dès le tour 1 avant que l'adversaire n'ait de mana pour contrer."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "D-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent pour poser Liliana of the Veil, Sheoldred ou Grave Titan deux tours trop tôt et verrouiller la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contrer gratuitement le sort accéléré par Dark Ritual inflige une perte de tempo et de cartes souvent irrécupérable."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "counter",
+            "description": "Punit impitoyablement un départ Dark Ritual engagé au tour 1 ou 2."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Élimine pour un seul mana blanc la menace sur laquelle vous avez investi deux cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp et Azorius Control : déploie une menace ou un planeswalker majeur avant que le contrôle ne dispose de ses contres ou sweepers.",
+            "Sneak Attack / Show and Tell : permet de gagner la course de vitesse avec une réanimation ou une défausse T1."
+          ],
+          "unfavorable": [
+            "Dimir Tempo (Daze / Force of Will / Thoughtseize) : la présence de contres gratuits rend l'investissement très risqué.",
+            "Orzhov Midrange : les removals économiques à 1-2 manas punissent le désavantage de cartes naturel de Dark Ritual."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

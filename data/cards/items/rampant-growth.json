@@ -67,20 +67,75 @@
         "tutor-land-basic"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Rampant Growth est un accélérateur de terrain classique, fiable et résilient qui sécurise 4 manas dès le tour 3 pour atteindre vos menaces clés avant le tour pivot T3.5. Moins flexible que Farseek dans un deck tricolore car il ne cherche que des terrains de base, il présente deux avantages propres dans ce cube : il peut aller chercher une Forêt basique (crucial pour Rofellos et Nissa, Who Shakes the World) et le terrain tutorisé est totalement immunisé contre Wasteland. Il reste le choix idéal dans les decks bicolores verts qui veulent une accélération insensible aux pings et aux sweepers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le au tour 2 pour aller chercher le terrain de base de votre couleur secondaire (ou une Forêt basique si vous jouez Rofellos ou Nissa, Who Shakes the World) afin de lancer vos sorts à 4 manas dès le tour 3. Gardez toujours au moins un terrain de base de chaque couleur splashée dans votre deck lors de la construction pour que Rampant Growth reste un fixer fiable. En fin de partie avec Lotus Cobra ou Tireless Tracker, il sert aussi de déclencheur Landfall économique.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "Synergie",
+            "description": "Chercher une Forêt basique augmente directement le mana doublé par Nissa tout en l'accélérant d'un tour."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "Synergie",
+            "description": "Contrairement à Farseek, Rampant Growth peut chercher une Forêt basique, ajoutant directement +1 mana à chaque activation de Rofellos."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Synergie",
+            "description": "Déclenche Landfall pour produire un jeton Indice et convertir un sort de ramp tardif en pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B+",
             "winrateOrScore": "Score 25.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélération durable insensible aux removals, idéale pour sécuriser le tour 3 à 4 manas et alimenter les Forêts."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B",
+            "winrateOrScore": "Score 25.1",
+            "comment": "Corrige le mana rouge en allant chercher une Montagne basique tout en accélérant vers vos 4-drops à célérité."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-Tuteur",
+            "description": "Lancé en Flash en réponse à Rampant Growth, Opposition Agent vole votre terrain de base et vous prive de votre rampe."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contre Rampant Growth au tour 2 pour un mana, détruisant votre courbe de mana."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "Destruction de terrain",
+            "description": "Balaye tous vos terrains accélérés d'un seul coup, annulant l'investissement de début de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Rakdos Sacrifice : contourne totalement les pings et sweepers (Orcish Bowmasters, Fury, Supreme Verdict) qui punissent les mana dorks.",
+            "Wrenn and Six / Wasteland : chercher un terrain de base protège votre mana contre le verrou de Wasteland."
+          ],
+          "unfavorable": [
+            "Dimir Tempo : exposé aux contre-sorts légers (Daze, Spell Pierce, Mana Leak) et à Opposition Agent.",
+            "Boros Aggro : ne met aucun bloqueur sur le plateau au tour 2 face à une sortie rapide."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

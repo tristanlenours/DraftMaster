@@ -69,20 +69,75 @@
         "deprecated-card-types"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Contre-sort de tempo à 1 mana qui punit sévèrement les sorties en courbe des tours 1 à 4, avant que le tour pivot (T4-T5) ne laisse assez de mana libre aux adversaires pour tourner autour. En Dimir Tempo ou Izzet Spells, un seul mana bleu laissé ouvert suffit à briser un tour clé (Cultivate, Pestilence, removal) sans freiner votre propre développement. Sa contrepartie est une forte perte d'efficacité passé le tour 6 si vous ne pouvez pas le recycler.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le agressivement dès les premiers tours sur tout sort adverse lancé en engageant tout son mana, sans attendre une cible de rêve qui arriverait trop tard. En fin de partie, n'hésitez pas à le défausser sur un looter (Looter il-Kor, Merfolk Looter) ou à le garder pour piéger un adversaire lors d'une guerre de contres.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "protection-tempo",
+            "description": "Pour un seul {U} laissé ouvert, Force Spike protège votre Ninja d'un removal adverse et sécurise la pioche de cartes."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "payoff-sorts",
+            "description": "Favorise la transformation de Delver dès le tour 2 et le défend contre les premiers blasts ou removals."
+          },
+          {
+            "cardName": "Looter il-Kor",
+            "synergyType": "filtration",
+            "description": "Permet de recycler Force Spike en milieu ou fin de partie lorsqu'il devient mort face aux nombreux terrains adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Protège un attaquant évasif ou un Ninja dès les premiers tours pour un investissement minimal."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
             "grade": "B",
             "winrateOrScore": "Score 19.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bon outil de tempo précoce qui alimente aussi les payoffs de sorts à bas coût."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "ramp",
+            "description": "L'accélération de mana dès le tour 1 permet à l'adversaire de payer la taxe de {1} beaucoup plus facilement."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Contre Force Spike gratuitement en remontant une Île et retourne immédiatement l'avantage de tempo."
+          },
+          {
+            "cardName": "Utopia Sprawl",
+            "synergyType": "ramp",
+            "description": "Génère un mana supplémentaire très tôt, rendant la taxe de {1} triviale à absorber autour de la courbe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence & Orzhov Extort : ces decks engagent souvent tout leur mana sur leurs sorts clés aux tours 2 à 4.",
+            "Azorius Fliers : punit un Mulldrifter évoqué, un Kor Skyfisher ou un removal joué en courbe tendue."
+          ],
+          "unfavorable": [
+            "Green Ramp : les elfes et sorts d'accélération donnent trop vite le mana supplémentaire nécessaire pour payer {1}.",
+            "Golgari Recursion : les parties longues finissent par rendre Force Spike inutile une fois les terrains accumulés."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

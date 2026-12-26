@@ -69,21 +69,63 @@
         "cycle-mkm-draft-signpost"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Contre-sort hybride de tempo qui récompense les decks Simic capables de maintenir une grosse créature sur le plateau : pour {U}{G}, il contre un sort sauf si l'adversaire paie la plus grande force parmi vos créatures, tout en pouvant gonfler une créature avec X marqueurs +1/+1. Sa limite majeure est d'être inutilisable sans créature alliée à cibler, ce qui le rend plus situationnel que Mana Leak.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Gardez à l'esprit la règle cruciale : vous DEVEZ avoir une créature légale à cibler pour lancer Repulsive Mutation (même pour X=0), et si l'adversaire tue cette créature en réponse, le sort entier échoue à se résoudre ! Utilisez-le donc de préférence lorsque vous avez déjà une menace de force 3+ en jeu, ou en investissant X >= 2 pour protéger votre tour pivot.",
+        "keySynergies": [
+          {
+            "cardName": "Brawn, Amadeus Cho",
+            "synergyType": "enabler",
+            "description": "Une fois Brawn boosté, Repulsive Mutation devient un contre-sort quasi-dur pour seulement deux manas tout en le protégeant."
+          },
+          {
+            "cardName": "Eldrazi Repurposer",
+            "synergyType": "enabler",
+            "description": "Les Rejetons Eldrazi fournissent du mana surprise à vitesse éphémère pour augmenter X et rendre la taxe impayable."
+          },
+          {
+            "cardName": "Glacier Godmaw",
+            "synergyType": "enabler",
+            "description": "Avec une grosse menace Simic en jeu, même X=0 impose une taxe écrasante sur le sort adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC TEMPO RAMP",
-            "grade": "D-",
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "C+",
             "winrateOrScore": "Score 19.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Protège une menace accélérée (Glacier Godmaw, Brawn) tout en grossissant le board avec le mana excédentaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fell",
+            "synergyType": "counter",
+            "description": "Détruit votre seule créature avant que vous ne puissiez contrer, ou répond à Repulsive Mutation si elle est ciblée en éphémère."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "counter",
+            "description": "En réponse à Repulsive Mutation sur une petite créature, tuer la cible fait fizzle entièrement le contre-sort."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counter",
+            "description": "Comme sa valeur de mana sur la pile reste 2 si X=0 (et qu'un contre-sort à 2 manas comme Counterspell gère tout X), il est vulnérable aux guerres de contres."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Gruul Ramp et Orzhov Midrange, où contrer un sort clé à 4+ manas tout en ajoutant des marqueurs +1/+1 fait basculer la partie."
+          ],
+          "unfavorable": [
+            "Contre Dimir Contrôle et Rakdos Sacrifice, dont les anti-bêtes en éphémère (Bitter Triumph, Nowhere to Run) peuvent faire échouer le sort en tuant la cible."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

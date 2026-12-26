@@ -49,7 +49,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 33.0).",
@@ -113,21 +114,93 @@
         "non-mana-ability-mana"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Lotus Cobra est l'un des accélérateurs les plus explosifs du cube : avec la présence des 10 fetchlands et de Prismatic Vista, une seule pose de fetchland au tour 3 génère 2 manas de n'importe quelle couleur en plus du terrain cherché, vous propulsant à 5 manas dès le tour 3 (avant le tour pivot T3.5). Cette explosion de mana permet des tours 3 dévastateurs dans Gruul Stompy comme dans Green Ramp ou 4-5 couleurs, tout en attaquant pour 2 dégâts. Son corps 2/1 la rend cependant très fragile face aux pings et aux removals bon marché.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne craquez pas vos fetchlands inutilement au tour 2 : gardez un fetchland en main pour le tour 3 afin de poser Lotus Cobra T2, puis jouer le fetchland T3 (+1 mana), le sacrifier (+1 mana) et engager vos trois terrains pour disposer de 5 manas au total ! Pensez aussi que Lotus Cobra produit du mana de N'IMPORTE QUELLE couleur, ce qui facilite grandement les splashes ambitieux. Contre un adversaire avec du mana ouvert pour un removal instantané, attendez parfois le tour 3 pour poser Cobra + fetchland dans la même fenêtre de priorité afin de garantir au moins 2 manas avant qu'elle ne meure.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "Combo",
+            "description": "Un seul fetchland déclenche Landfall deux fois (à son arrivée puis à celle du terrain cherché), générant 2 manas gratuits de n'importe quelle couleur."
+          },
+          {
+            "cardName": "Sakura-Tribe Elder",
+            "synergyType": "Synergie",
+            "description": "Sacrifier Sakura-Tribe Elder ajoute un déclencheur Landfall supplémentaire, même pendant le tour adverse pour payer un contre-sort ou un éphémère."
+          },
+          {
+            "cardName": "Primeval Titan",
+            "synergyType": "Synergie",
+            "description": "L'arrivée en jeu de Primeval Titan génère immédiatement 2 manas via Lotus Cobra, permettant d'enchaîner un autre sort dans le même tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A-",
             "winrateOrScore": "Score 33.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme chaque fetchland en mini Black Lotus pour lancer Primeval Titan, Uro, Natural Order ou Hydroid Krasis dès le tour 3."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A-",
+            "winrateOrScore": "Score 33.0",
+            "comment": "Accélère vers Minsc & Boo, Glorybringer ou Questing Beast dès le tour 3 tout en mettant une pression de 2/1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping",
+            "description": "Détruit Lotus Cobra (2/1) en éphémère avant même que vous ne puissiez profiter de vos fetchlands au tour suivant."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping",
+            "description": "Le +1 de Wrenn and Six élimine Lotus Cobra gratuitement dès le tour 2."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine Lotus Cobra et un mana dork d'un seul sort pour un mana rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : permet des sorties explosives à 5 manas au tour 3 qui débordent leurs réponses.",
+            "Green Ramp miroirs : gagne la course à l'accélération dès que vous avez des fetchlands."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice et Gruul Stompy : extrêmement vulnérable à Orcish Bowmasters, Wrenn and Six, Lightning Bolt et Fury.",
+            "Izzet Spells : Electrolyze, Forked Bolt et Fire // Ice l'éliminent souvent en générant du card advantage."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "refund",
+        "non-mana-ability-mana"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre. Lotus Cobra · ZNR 307 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

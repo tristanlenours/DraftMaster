@@ -46,7 +46,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Hallowed Fountain est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -72,20 +73,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 43.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Shockland Azorius (Plaine Île) de premier plan, tutorable par la majorité des fetchlands du cube et indispensable pour stabiliser blanc et bleu dès les tours 1 à 4 autour du tour pivot. Il permet aux decks contrôle, Tempo et 5-Couleurs d'entrer dégagé au moment critique tout en activant les checklands grâce à ses deux types de terrain de base.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Hallowed Fountain dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Allez la chercher engagée en fin de tour adverse avec un fetchland dès que vous n'avez pas besoin du mana immédiatement pour économiser 2 PV. Ne payez les 2 PV que pour respecter votre courbe T1-T4 (lancer Swords to Plowshares T1, Counterspell T2 ou Teferi T3), et comptez-la comme Plaine et Île pour faire entrer vos checklands dégagés.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "fetch",
+            "description": "Tutore directement Hallowed Fountain à vitesse éphémère pour fixer blanc et bleu sans casser votre tempo."
+          },
+          {
+            "cardName": "Glacial Fortress",
+            "synergyType": "land_synergy",
+            "description": "Ses types Plaine et Île garantissent que Glacial Fortress entre dégagée dès le tour 2."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "fixing",
+            "description": "Sécurise le mana {1}{W}{U} dès le tour 3 pour verrouiller les contre-sorts et éphémères adverses avant le tour pivot."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixeur fetchable indispensable pour lancer les bombes multicolores et débloquer les terrains checklands."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Permet un splash blanc propre pour Swords to Plowshares, Teferi ou Reprieve sans ralentir la courbe."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "land_hate",
+            "description": "Terrain non-base destructible gratuitement, une punition particulièrement lourde si vous venez de payer 2 PV."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "burn",
+            "description": "Rend le paiement de 2 PV très dangereux face à la pression directe des decks rouges."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "land_hate",
+            "description": "Détruit votre fixeur double couleur à vitesse éphémère pour perturber votre accès au bleu ou au blanc."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Archétypes midrange et 5-Couleurs (fixer fetchable parfait qui fluidifie les sorties sans perte de tempo)",
+            "Decks contrôle lents où les 2 PV investis sont négligeables face à la stabilité du mana"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (payer 2 PV accélère la portée létale de Goblin Grenade et Lightning Bolt)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -161,21 +220,84 @@
         "peasant_plus"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Shockland Azorius (Plaine Île) qui offre la meilleure fixation {W}/{U} du cube en arrivant dégagé dès le tour 1 contre 2 PV. Azorius Fliers & Bounce Value adore enchaîner un tour 1 blanc (Thraben Inspector, Novice Inspector) puis un tour 2 bleu ou bicolore (Counterspell, Sunpearl Kirin), ce que seul un biland dégagé garantit avec constance. Grâce à son type Île, il est aussi directement tutorisable par Lórien Revealed.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Faites-le arriver engagé si vous n'avez pas de jeu au tour 1 ou si vous pouvez dépenser votre mana autrement, surtout face à Boros ou Rakdos. Payez les 2 PV dès que cela vous permet de tenir Counterspell ou Reprieve ouvert au tour 2, ou de déployer un inspecteur tour 1 suivi d'un Nurturing Pixie. Gardez à l'esprit qu'il ne compte pas comme un terrain de base pour Ossification.",
+        "keySynergies": [
+          {
+            "cardName": "Lórien Revealed",
+            "synergyType": "Tutor",
+            "description": "Le recyclage d'Île de Lórien Revealed va chercher Hallowed Fountain pour fixer à la fois le bleu et le blanc dès le tour 1."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Enabler",
+            "description": "Assure l'accès à {U}{U} au tour 2 tout en permettant de jouer des créatures blanches au tour 1."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Enabler",
+            "description": "Garantit la fluidité {W}/{U} nécessaire pour jouer des permanents à ETB puis les remonter en flash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Permet d'enchaîner inspecteur tour 1, contre-sort ou volant flash tour 2 sans aucune perte de tempo."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Ouvre facilement un splash blanc pour Thraben Charm, Reprieve ou Sunpearl Kirin via Lórien Revealed."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Improvised Club",
+            "synergyType": "Counterplay",
+            "description": "Les 4 dégâts directs de Rakdos punissent fortement les joueurs qui paient trop de PV sur leurs shocklands."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Counterplay",
+            "description": "Payer 2 PV au tour 1 ou 2 réduit votre marge de survie face aux dégâts directs inévitables d'Arabella."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups de tempo et contrôle (Dimir, Izzet, Simic) où jouer sur courbe et tenir un contre au tour 2 est décisif."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro et Rakdos Burn où chaque point de vie payé compte dans la course finale."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-rav-shockland",
+        "shockland",
+        "life-payment"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Hallowed Fountain · EXP 6 · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

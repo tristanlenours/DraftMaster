@@ -36,7 +36,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.9).",
@@ -67,23 +68,95 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Farseek est la meilleure rampe rituelle à 2 manas du cube grâce à la présence complète des bilands originaux, shocklands et triomes : il peut aller chercher n'importe quel terrain portant le type Plaine, Île, Marais ou Montagne (y compris Tropical Island, Bayou, Taiga, Savannah ou les Triomes). Contrairement aux mana dorks fragiles aux pings, l'accélération par terrain de Farseek est durable et vous permet de stabiliser des bases de mana 3 à 5 couleurs avant le tour pivot T3.5. Sa limite est qu'il ne peut pas aller chercher une Forêt basique et que le terrain arrive engagé.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Pendant le draft, priorisez au moins un ou deux bilands, shocklands ou triomes non-basiques pour démultiplier la valeur de Farseek. Au tour 2, allez chercher en priorité un Triome (qui arrive de toute façon engagé !) ou un biland/shockland qui corrige vos deux couleurs secondaires tout en gardant un accès au vert. Si vous jouez contre un deck avec Wasteland, envisagez de chercher un terrain de base (Île, Marais, Montagne ou Plaine) pour sécuriser votre mana de façon indestructible.",
+        "keySynergies": [
+          {
+            "cardName": "Zagoth Triome",
+            "synergyType": "Fixer",
+            "description": "Farseek cherche directement Zagoth Triome (qui porte les types Île et Marais) sans pénalité supplémentaire puisqu'il entre déjà engagé, fixant trois couleurs d'un coup."
+          },
+          {
+            "cardName": "Tropical Island",
+            "synergyType": "Fixer",
+            "description": "Etant une Île, Tropical Island est tutorisable par Farseek pour fixer simultanément le bleu et le vert."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "Synergie",
+            "description": "Combiné à un terrain posé normalement, Farseek déclenche Landfall une seconde fois pour exploser en mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B+",
             "winrateOrScore": "Score 24.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe parfaitement le bleu (et un éventuel splash) en allant chercher Tropical Island, Breeding Pool ou un Triome tout en accélérant vers 4 manas au tour 3."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.9",
+            "comment": "Sécurise {B}{B} ou un splash rouge/blanc via Bayou, Overgrown Tomb ou Indatha/Zagoth Triome dès le tour 2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-Tuteur",
+            "description": "Lancé en Flash en réponse à Farseek, Opposition Agent vous vole votre bibliothèque et exile le terrain choisi pour l'adversaire !"
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit immédiatement le biland ou le Triome non-basique que vous venez de tutoriser."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contre Farseek pour un seul mana bleu au tour 2, faisant perdre votre tour d'accélération."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : l'accélération par terrain échappe aux sweepers et aux removals qui déciment les mana dorks.",
+            "Decks 3-4 couleurs : stabilise sans effort les coûts exigeants (comme Uro, Oko, Minsc & Boo ou Nicol Bolas)."
+          ],
+          "unfavorable": [
+            "Dimir Tempo : très exposé à Spell Pierce, Daze, Mana Leak et au piège d'Opposition Agent.",
+            "Boros Aggro : passer le tour 2 sans bloquer ni gérer de menace laisse le champ libre aux départs rapides."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "tutor-land-swamp",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Farseek · TSR 363 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

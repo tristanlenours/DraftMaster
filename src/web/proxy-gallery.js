@@ -163,9 +163,11 @@ export function createGallery({
               ? "Classique"
               : historical(v)
                 ? "Historique · " + v.releasedAt.slice(0, 4)
-                : collector(v)
-                  ? "Collector"
-                  : "Alternative";
+                : v.borderless
+                  ? "Borderless"
+                  : collector(v)
+                    ? "Collector"
+                    : "Alternative";
       const title = v.setCode.toUpperCase() + " #" + (v.collectorNumber || "—");
       choice.querySelector("strong").textContent = (chosen ? "✓ " : "") + label;
       edition.textContent =

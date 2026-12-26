@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.7).",
@@ -101,21 +102,84 @@
         "reanimate-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de réanimation à 2 manas sans condition d'Aura ni perte de vie, Exhume est le troisième pilier de Dimir Reanimator pour poser un monstre dès le T2, bien avant le tour pivot T3-T4. Parce qu'il ne cible pas et ne laisse aucun enchantement vulnérable en jeu, il résiste aux anti-enchantements qui punissent Animate Dead et Dance of the Dead. Son effet symétrique devient toutefois dangereux en milieu de partie si l'adversaire a déjà une grosse créature au cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Cherchez à lancer Exhume le plus tôt possible (T1 avec Dark Ritual ou T2 après Entomb/Faithless Looting) tant que l'adversaire n'a aucune créature dans son cimetière. Si l'adversaire joue aussi des créatures menaçantes, privilégiez une cible qui domine largement ce qu'il peut ramener (Archon of Cruelty force le sacrifice immédiat de la créature adverse !). Attention : si l'adversaire vide votre cimetière en réponse, Exhume se résoudra quand même et lui offrira gratuitement sa créature.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "Combo",
+            "description": "Envoie votre monstre au cimetière T1 pour un Exhume T2 unilatéral avant que l'adversaire n'ait de créature morte."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Cible",
+            "description": "Même si l'adversaire réanime une créature via Exhume, l'ETB d'Archon l'oblige aussitôt à la sacrifier !"
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Cible",
+            "description": "Ramener Griselbrand sans payer de vie (contrairement à Reanimate) vous laisse tous vos PV pour piocher 7 ou 14 cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
             "winrateOrScore": "Score 23.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Explosif aux tours 1-2 quand le cimetière adverse est vide, sans la fragilité d'une Aura."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Lancé en Flash en réponse à Exhume, il exile votre monstre réanimé de façon permanente."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Anti-cimetière",
+            "description": "Empêche vos cartes défaussées ou envoyées par Entomb d'atteindre le cimetière, bloquant complètement Exhume."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "Anti-cimetière",
+            "description": "Remélange votre cimetière en réponse à Exhume, pouvant même laisser l'adversaire réanimer seul une de ses créatures."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control et Izzet Spells qui jouent peu de créatures pertinentes à réanimer en face",
+            "Contre Gruul Haste et Boros Aggro quand vous posez Griselbrand ou Archon au tour 2"
+          ],
+          "unfavorable": [
+            "Contre les miroirs Reanimator ou Golgari Survival où l'adversaire profite aussi de la symétrie d'Exhume",
+            "Contre Azorius Blink armé de Containment Priest, Solitude et Swords to Plowshares"
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "reanimate-creature"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Exhume · JMP 230 · EN.",
+      "tier": "B-",
       "metaBonus": 8,
       "metaRole": "key"
     }

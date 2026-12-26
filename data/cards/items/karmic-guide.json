@@ -47,7 +47,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Karmic Guide est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,20 +75,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Karmic Guide est le principal moteur de réanimation tribale d'Orzhov/Mono-W Anges & Clercs, arrivant juste après le tour pivot (T5) pour ramener gratuitement n'importe quelle créature du cimetière — y compris une bombe comme Avacyn, Angel of Hope ou Atraxa, Grand Unifier. Sa protection contre le noir est décisive dans ce cube : elle échappe à tout l'arsenal d'anti-bêtes noirs et bloque sans crainte les créatures de Mardu Vampires. Son coût d'Écho ({3}{W}{W}) la rend toutefois lourde à maintenir en jeu sans moyen de la clignoter ou de la rentabiliser immédiatement par sa cible.",
       "pedagogy": {
-        "howToPlay": "Jouez Karmic Guide sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne la lancez jamais sur un cimetière vide : alimentez d'abord votre cimetière via les échanges de début de partie ou une défausse/tuteur, puis utilisez son déclencheur d'arrivée en jeu pour générer un avantage immédiat. Ne vous sentez pas obligé de payer son coût d'Écho au tour suivant si la créature réanimée suffit à dominer la table ; mieux encore, clignotez-la avec Ephemerate en réponse au déclencheur d'Écho pour esquiver le sacrifice et réanimer une deuxième créature. Attention à ne pas tenter de la cibler avec Restoration Angel, car Karmic Guide est un Ange et n'est donc pas une cible légale.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "tutor",
+            "description": "Place directement une bombe comme Avacyn, Angel of Hope ou Atraxa, Grand Unifier au cimetière pour la réanimer dès le tour 5 avec Karmic Guide."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Clignote Karmic Guide en réponse au déclencheur d'Écho pour éviter le sacrifice, déclencher une seconde réanimation immédiate puis une troisième au tour suivant grâce au Rebond."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "engine",
+            "description": "En nommant Ange, double le déclencheur d'arrivée en jeu de Karmic Guide pour ramener deux créatures du cimetière d'un seul coup."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Réanime vos anges et clercs clés tout en déclenchant les synergies tribales ; excellente résistance face aux decks noirs."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Outil de valeur solide en fin de partie pour récupérer une légende détruite ou défaussée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile en éphémère les créatures clés de votre cimetière en réponse au déclencheur d'arrivée en jeu, réduisant Karmic Guide à une 2/2 à 5 manas avec Écho."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "hate",
+            "description": "Peut exiler la créature ciblée dans votre cimetière à vitesse d'éphémère pour faire échouer la réanimation tout en gagnant 2 points de vie."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "removal",
+            "description": "Contourne la protection contre le noir et exile simultanément Karmic Guide ainsi que la créature réanimée, coupant toute récursion future."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : la protection contre le noir immunise Karmic Guide contre leurs anti-bêtes ciblés et leurs bloqueurs volants noirs.",
+            "Matchups midrange d'attrition : son effet 2-pour-1 (corps volant + créature réanimée) renverse les parties longues où les cimetières sont bien remplis."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : se faire contrer un sort à 5 manas laisse une fenêtre de tempo très difficile à rattraper.",
+            "Rakdos Gobelins Aggro & Burn : trop lente à 5 manas si vous êtes déjà sous pression létale au tour 4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -154,6 +213,24 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "drawback",
+        "virtual-french-vanilla",
+        "flavors-of-vanilla"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Anges et résurrection. Soutien pour Blink et Kiki-Jiki. Karmic Guide · J12 4 · EN.",
+      "tier": "C-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Guide karmique",

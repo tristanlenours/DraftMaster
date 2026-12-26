@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.1).",
@@ -69,21 +70,91 @@
         "castable-from-nonhand"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Search for Tomorrow est l'un des rares accélérateurs à 1 mana du cube qui résiste totalement aux removals de créatures (Lightning Bolt, Orcish Bowmasters, Wrath of God). Suspendu au tour 1 pour {G}, il arrive en jeu au tour 3 en posant un terrain de base dégagé, vous propulsant directement à 4 manas dès le tour pivot T3 pour lancer Natural Order, Esika's Chariot ou un planeswalker. Son principal défaut est d'être une pioche molle en milieu de partie (3 manas en rituel) et de ne pas offrir de corps à sacrifier pour Natural Order.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "L'objectif prioritaire est de le suspendre au tour 1 : au début de votre entretien du tour 3, le dernier marqueur temps disparaît et vous lancez gratuitement le sort avant votre phase principale, avec le terrain qui arrive dégagé ! Pensez à garder une variété de terrains de base si vous splashez une couleur, car il ne peut pas chercher de bilands. En milieu de partie, payez les 3 manas uniquement si vous devez absolument franchir un palier décisif ou déclencher un effet Toucheterre.",
+        "keySynergies": [
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "Accélération explosive",
+            "description": "Suspendu T1 puis Lotus Cobra T2 vous donne 6 manas disponibles dès le tour 3 grâce au terrain dégagé et au déclencheur Toucheterre."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Synergie Toucheterre",
+            "description": "Un déclencheur Toucheterre garanti qui arrive dégagé pour payer ou préparer immédiatement vos indices."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Courbe de mana",
+            "description": "Assure les 4 manas au tour 3 tout en laissant vos créatures vertes intactes pour servir de sacrifice."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Accélération fiable et imperturbable vers les tours 3-4 à 4 manas, fixe aussi un splash bleu ou troisième couleur."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet d'enchaîner directement sur une menace à 4 manas au tour 3 sans craindre un removal T1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou de règles",
+            "description": "Sa capacité statique vous empêche de lancer Search for Tomorrow depuis la suspension à votre entretien : le sort reste bloqué définitivement en exil !"
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en réponse à la résolution du sort (ou à la sortie de suspension), il vous vole le terrain de base."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Le sort étant lancé à la fin de la suspension, il peut être contré normalement, faisant perdre deux tours d'attente."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : une rampe sur terrains impossible à punir par un sweeper ou un anti-créature T1.",
+            "Izzet Spells & Tempo : esquive Forked Bolt et Lightning Bolt qui déciment les mana dorks habituels."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack : ne met aucune pression et arrive trop lentement face à un combo T2.",
+            "Boros Aggro : ne bloque pas les attaquants T1-T2 contrairement à un Wall of Roots ou un mana dork."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "castable-from-exile",
+        "unexile",
+        "castable-from-nonhand"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Search for Tomorrow · IMA 185 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

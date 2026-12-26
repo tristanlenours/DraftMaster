@@ -104,20 +104,75 @@
         "trigger-from-graveyard"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur absolu de Dimir Reanimator et l'un des meilleurs tuteurs à 1 mana de tout le Cube. Sa vitesse d'éphémère permet de placer Griselbrand ou Archon of Cruelty au cimetière à l'étape de fin adverse pour contourner les contre-sorts et les effets de cimetière au rituel, mais il sert aussi de boîte à outils (Vengevine, Lingering Souls, Strip Mine pour Wrenn and Six).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez presque toujours Entomb à l'étape de fin adverse plutôt qu'à votre tour principal, afin de garder votre mana libre et de forcer l'adversaire à réagir avant votre détap. Choisissez votre cible selon le matchup : Archon of Cruelty contre midrange/aggro (et pour esquiver les removals non-noirs), Griselbrand contre contrôle/combo.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Le duo le plus explosif du Cube : un monstre colossal en jeu dès le tour 2 (ou tour 1 avec Dark Ritual)."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "payoff",
+            "description": "Cible universelle par excellence : impact immédiat à l'ETB, gain de vie, défausse, sacrifice et pioche."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "payoff",
+            "description": "Pioche 7 à 14 cartes dès son arrivée en jeu pour submerger n'importe quel adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "U"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "D+",
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
             "winrateOrScore": "Score 19.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pièce maîtresse qui garantit l'accès immédiat à votre meilleur monstre dès le tour 1-2."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B",
+            "winrateOrScore": "Score 19.5",
+            "comment": "Tuteur utilitaire fort si vous jouez Recurring Nightmare, Vengevine ou Wrenn and Six + Strip Mine."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "counter",
+            "description": "Lancé en Flash en réponse à Entomb, il détourne totalement votre recherche et vous prive de votre monstre."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Arrive en Flash en réponse au sort de réanimation pour exiler le monstre que vous venez de tutoriser."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Dévore la créature envoyée au cimetière avant que vous ne puissiez la réanimer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Gruul Stompy et Boros Aggro : peu capables de gérer un monstre réanimé au tour 2 avant leur tour pivot.",
+            "Azorius Control : la vitesse d'éphémère permet de tourner autour des contres et de frapper sous la garde."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange et Azorius Blink : forte densité de hate cimetière, d'exil à bas coût (Swords to Plowshares) et de Containment Priest.",
+            "Dimir Tempo : combinant Dauthi Voidwalker, Opposition Agent et contres gratuits, il punit la séquence en deux cartes."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

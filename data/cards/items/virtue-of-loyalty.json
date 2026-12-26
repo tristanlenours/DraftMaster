@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Virtue of Loyalty est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Virtue of Loyalty offre une flexibilité idéale pour le rythme midrange du cube : son Aventure en éphémère à 2 manas stabilise le début de partie avec un Chevalier 2/2 vigilance, puis son côté Enchantement à 5 manas transforme n'importe quel board modeste en armée exponentielle. Le dégagement de fin de tour est redoutable dans un format de combats de créatures, permettant d'attaquer sans jamais baisser sa garde contre les contre-attaques tribales. Son principal défaut est que le jeton Chevalier ne partage pas les types Humain ou Ange, limitant sa synergie tribale directe avant le T5.",
       "pedagogy": {
-        "howToPlay": "Jouez Virtue of Loyalty sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez presque toujours l'Aventure (Ardenvale Fealty) à la fin du tour 2 adverse ou en bloqueur surprise, ce qui vous laisse du mana ouvert pour un anti-créature en éphémère. Une fois l'enchantement posé au T5, attaquez agressivement avec toute votre équipe : le déclencheur de fin de tour redressera vos créatures avec un compteur +1/+1 supplémentaire pour bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Génération de jetons",
+            "description": "Génère chaque tour un jeton Humain qui reçoit immédiatement un compteur +1/+1 et se dégage en fin de tour pour défendre."
+          },
+          {
+            "cardName": "Sanctuary Warden",
+            "synergyType": "Synergie compteurs",
+            "description": "Les compteurs +1/+1 distribués à chaque fin de tour fournissent un carburant inépuisable à retirer pour piocher et créer des jetons sans sacrifier les compteurs bouclier de l'Ange."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "Synergie créatures",
+            "description": "Profite de l'arrivée du jeton Chevalier puis transforme les créatures renforcées par l'enchantement en menaces aériennes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
             "winrateOrScore": "Score 21.2",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Lisse la courbe au T2 en éphémère puis rend votre armée imbattable en combat dès le T5 grâce aux compteurs +1/+1 et au dégagement."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Excellent plan de milieu de partie pour gagner les courses aux dégâts et alimenter les synergies de compteurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit l'enchantement à 5 manas en éphémère et de manière quasi incontraire dès son arrivée."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Gestion de masse",
+            "description": "Exile toute l'armée gonflée par les compteurs, laissant l'enchantement vide sur la table."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contre l'enchantement à 5 manas pour 2 manas après son exil d'Aventure."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Rakdos Gobelins : le dégagement de fin de tour brise complètement la course aux dégâts en vous permettant d'attaquer et de bloquer chaque tour.",
+            "Midrange créatures (Golgari Elfes, Vampires) : l'accumulation passive de compteurs +1/+1 finit par dominer tous les échanges de combat."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : peu sensible aux combats terrestres et capable de contrer l'enchantement à 5 manas.",
+            "5-Color Chromatic Legends & Domain : peut passer par-dessus un plan de croissance progressive avec des bombes plus massives ou une colère."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -116,6 +172,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "castable-from-exile",
+        "unexile",
+        "castable-from-nonhand"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Virtue of Loyalty · WOE 277 · EN.",
+      "tier": "C",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

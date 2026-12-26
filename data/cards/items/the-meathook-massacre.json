@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "The Meathook Massacre est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'une des meilleures armes du cube contre les armées tribales larges (Gobelins, Elfes, Humains) ET un moteur de drain permanent pour les decks Aristocrates. Son -X/-X contourne à la fois l'indestructible (Avacyn, Selfless Spirit) et la régénération (Ezuri, Mad Auntie), ce qui en fait un wrath d'une fiabilité exceptionnelle au tour pivot T4-T5. Une fois posé, cet enchantement légendaire reste en jeu pour convertir chaque mort de créature en écart de points de vie décisif.",
       "pedagogy": {
-        "howToPlay": "Jouez The Meathook Massacre sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ajustez X avec précision : contre Elfes ou Gobelins, X=2 ou X=3 suffit souvent dès le T4-T5 pour raser le board adverse et regagner 4 à 6 PV. Dans un deck Aristocrates, n'hésitez pas à la lancer pour X=0 (juste {B}{B}) afin d'installer son effet de drain avant d'enchaîner vos sacrifices. Notez que ses deux capacités déclenchées s'appliquent déjà aux créatures qui meurent lors de son propre déclencheur d'arrivée en jeu !",
+        "keySynergies": [
+          {
+            "cardName": "Jadar, Ghoulcaller of Nephalia",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Produit un jeton Zombie chaque tour qui meurt automatiquement pour déclencher le drain de Meathook sans effort."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Aristocrates / Drain",
+            "description": "Transforme chaque créature de votre board en 2 dégâts directs (1 du Bombardment + 1 du Meathook) impossibles à bloquer."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Combo drain",
+            "description": "Empile les déclencheurs de perte de PV : chaque créature qui meurt coûte désormais 3 PV à l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A",
             "winrateOrScore": "Score 23.4",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "À la fois balayage modulable et moteur de drain permanent qui conclut les parties."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.4",
+            "comment": "Stabilise la table contre les essaims tribaux tout en regagnant de précieux PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit l'enchantement pour un coût minimal sans pouvoir être contré, coupant le moteur de drain permanent."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "Anti-enchantement",
+            "description": "Élimine l'enchantement en éphémère en réponse à son déclencheur d'arrivée en jeu pour priver le joueur noir des gains/pertes de PV lors du balayage."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Neutralise l'investissement massif de mana (X+2) pour seulement 2 manas bleus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn et Golgari Elfes Ramp & Swarm : rase leurs essaims pour X=2/3 tout en remontant hors de portée de lethal.",
+            "Mono-W / Selesnya Humains Aggro : contourne Selfless Spirit et nettoie les créatures avant que les marqueurs +1/+1 ne débordent."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : les Dragons à 5-6 d'endurance demandent un X prohibitif (7-8 manas).",
+            "Izzet Sorciers Spells & Tempo : peu de créatures à balayer et forte densité de contre-sorts."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -130,21 +190,93 @@
         "lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "The Meathook Massacre combine deux rôles cruciaux dans cedric_cube : un sweeper modulable qui contourne l'indestructible et la protection (en donnant -X/-X), et un enchantement de drain permanent façon Blood Artist qui reste sur le plateau. Il excelle particulièrement dans Rakdos Sacrifice (où chaque jeton sacrifié draine l'adversaire) et dans les decks midrange/contrôle noirs qui veulent stabiliser contre Selesnya Tokens, Boros Aggro ou Green Ramp tout en regagnant de précieux points de vie. Son coût ({X}{B}{B}) le rend néanmoins plus cher qu'un Toxic Deluge ou une Damnation dès que les créatures adverses dépassent 3 d'endurance.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans un deck Sacrifice, n'hésitez pas à lancer The Meathook Massacre pour X=0 (seulement {B}{B}) au tour 2 ou 3 afin d'activer le drain sur chaque sacrifice, ou pour X=1 afin de tuer les jetons et mana dorks tout en gardant vos propres créatures à 2+ d'endurance. Règle clé : comme il donne -X/-X sans cibler, il tue True-Name Nemesis, Selfless Spirit (même sacrifié) et le Germe de Kaldra Compleat (pour X=5). Attention cependant : sa valeur de mana sur le champ de bataille est toujours 2 (X vaut 0 en jeu), ce qui le rend vulnérable à Abrupt Decay.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Chaque créature sacrifiée inflige 1 dégât de Bombardment + 1 perte de vie de Meathook, doublant la vitesse du létal."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "engine",
+            "description": "Génère un Serpent à chaque entretien pour alimenter en continu le drain de The Meathook Massacre."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "sacrifice",
+            "description": "Offre un corps récursif gratuit qui draine l'adversaire à chaque mort dans les boucles de sacrifice."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.4",
+            "comment": "Moteur de drain permanent redoutable (même lancé pour X=0 à 2 manas) et bouton de secours contre les plateaux larges."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
             "winrateOrScore": "Score 23.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sweeper modulable qui gagne énormément de points de vie et punit les échanges dans la guerre d'usure."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "removal",
+            "description": "La valeur de mana de The Meathook Massacre en jeu étant de 2, Abrupt Decay le détruit sans pouvoir être contré."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counterplay",
+            "description": "Contre et exile facilement un Meathook Massacre lancé pour beaucoup de mana, brisant votre stabilisation."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement dès son arrivée tout en laissant un corps sur le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens, Boros Aggro et Green Ramp (dorks) où X=1 ou X=2 balaye le plateau tout en vous rendant 5 à 10 points de vie.",
+            "Matchups d'attrition où le drain permanent empêche l'adversaire de stabiliser et punit chaque blocage."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack où les monstres à 7+ d'endurance (Griselbrand, Archon, Emrakul) sont hors de portée de X.",
+            "Azorius Control sans créatures qui contre le sort ou ignore largement le côté sweeper."
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "removal-toughness",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Sacrifice et récursion. The Meathook Massacre · MID 348 · EN.",
+      "tier": "B-",
       "metaBonus": 8,
       "metaRole": "key"
     }

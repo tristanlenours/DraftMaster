@@ -72,20 +72,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur de tour 2 explosif pour Boros Go-Wide et les decks blancs à courbe ultra-basse : chaque tour où vous lancez deux sorts, il produit un jeton Esprit 1/1 vol gratuit. Dès le tour pivot T3-T4, enchaîner deux sorts à 1 ou 2 mana (burn, inspecteurs, baubles, bounce) inonde le ciel et déclenche en cascade vos payoffs d'arrivée comme Arabella ou Shocking Sharpshooter. Sans courbe basse dense, il reste une simple 2/2 vulnérable aux removals à 1 mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Si vous jouez contre un deck rouge ou noir avec du mana ouvert, envisagez d'attendre le tour 3 pour poser Clarion Spirit suivi immédiatement d'un sort à 1 mana (ou d'un Mishra's Bauble au tour 2 !) afin de garantir au moins un jeton Esprit 1/1 vol même s'il est tué aussitôt. Comptez bien vos sorts avant de les lancer : Clarion Spirit doit être déjà en jeu avant le lancement du deuxième sort.",
+        "keySynergies": [
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "Double sort gratuit",
+            "description": "Sort à 0 mana qui déclenche Clarion Spirit dès le tour 2 pour obtenir un Esprit 1/1 vol immédiat."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Payoff Go-Wide",
+            "description": "Chaque Esprit 1/1 vol augmente les dégâts directs et le gain de PV d'Arabella tout en attaquant dans les airs."
+          },
+          {
+            "cardName": "Shocking Sharpshooter",
+            "synergyType": "Dégâts d'arrivée",
+            "description": "Chaque Esprit 1/1 créé inflige 1 dégât supplémentaire à l'adversaire dès son arrivée."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
             "grade": "B+",
             "winrateOrScore": "Score 30.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Payoff de tour 2 redoutable qui multiplie les volants 1/1 pour Arabella et Shocking Sharpshooter."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B",
+            "winrateOrScore": "Score 30.9",
+            "comment": "Les tours 1 à bounce et cantrips bleus déclenchent facilement un Esprit 1/1 vol chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Burn 1 mana",
+            "description": "L'élimine pour {R} dès son arrivée au tour 2 avant que vous ne puissiez enchaîner deux sorts."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "Contre-sort CMC 2",
+            "description": "Contre proprement ce moteur clé à 2 mana pour un seul mana bleu."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal 1 mana",
+            "description": "Le gère en éphémère pour {B} avec un avantage de tempo net."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : les Esprits 1/1 vol gratuits débordent leurs bloqueurs au sol et épuisent leurs anti-créatures ciblés.",
+            "Selesnya Go-Wide & Anthems : prend le contrôle du ciel dans un affrontement souvent bloqué au sol."
+          ],
+          "unfavorable": [
+            "Rakdos Artifacts & Sacrifice : leur densité d'anti-créatures bon marché (Torch the Tower, Cut Down, Nowhere to Run) tue souvent Clarion Spirit avant qu'il ne produise.",
+            "Izzet Noncreature Spells & Artifacts : le burn bon marché l'empêche de s'installer durablement."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

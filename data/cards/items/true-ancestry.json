@@ -70,20 +70,75 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "True Ancestry est un outil de grind très flexible qui combine Regrowth limité aux permanents et création d'un jeton Indice pour seulement deux mana. Dans un cube midrange où presque chaque deck accumule des permanents clés au cimetière (créatures à ETB, terrains fetchés, Sagas ou artefacts), elle transforme un tour calme en solide 2-pour-1 tout en créant un jeton artefact synergique. Elle reste lente avant le tour pivot et ne sert pas de défense directe contre l'agression pure.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Évitez de la lancer à vide au tour 2 sauf urgence pour un jeton : attendez d'avoir un permanent à fort impact au cimetière (créature à ETB, Saga sacrifiée ou terrain MDFC). Attention à la règle de ciblage : si vous choisissez une cible au cimetière et que l'adversaire l'exile en réponse, tout le sort échoue et vous ne créez même pas l'Indice — alors que choisir « jusqu'à une cible » (zéro cible) garantit le jeton si vous jouez autour d'une haine cimetière visible.",
+        "keySynergies": [
+          {
+            "cardName": "Town Greeter",
+            "synergyType": "enableur",
+            "description": "Remplit rapidement le cimetière de permanents variés dès le tour 2 pour garantir une cible premium à True Ancestry."
+          },
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "payoff",
+            "description": "La création du jeton Indice déclenche Rosie Cotton pour placer un marqueur +1/+1 gratuit en plus de la récursion."
+          },
+          {
+            "cardName": "Tough Cookie",
+            "synergyType": "moteur",
+            "description": "Convertit le jeton Indice en attaquant 4/4 si vous n'avez pas besoin de payer deux mana pour piocher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C-",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B-",
             "winrateOrScore": "Score 24.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Récupère votre meilleur permanent meulé tout en laissant un jeton artefact utile au sacrifice et au card advantage."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "C+",
+            "winrateOrScore": "Score 24.7",
+            "comment": "Crée un jeton Indice déclenchant Rosie Cotton ou Quina tout en recyclant une menace ou une Saga."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "anti-cimetière",
+            "description": "En exilant le cimetière en réponse, elle fait contrecarrer True Ancestry par absence de cible légale, privant aussi du jeton Indice."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "anti-cimetière",
+            "description": "Peut s'engager en réponse pour exiler la carte ciblée au cimetière et ruiner complètement la résolution du sort."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "contre-sort",
+            "description": "Contre net pour un seul mana bleu ce sort à valeur de mana 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Contrôle et Orzhov Grind, où récupérer sa meilleure menace tout en créant un Indice fait gagner la guerre d'attrition.",
+            "Contre Gruul Midrange, où recycler un bloqueur ou un permanent de removal stabilise le milieu de partie."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro, où dépenser deux mana en rituel sans toucher le plateau au tour 2-3 est trop lent.",
+            "Contre Azorius Fliers, qui punit sévèrement les tours de mise en place sans interaction contre les volants."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

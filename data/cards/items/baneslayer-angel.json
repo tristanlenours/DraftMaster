@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Baneslayer Angel est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -76,24 +77,79 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Excellente pièce de l'archétype Anges, capitalise sur les synergies de gain de vie et le vol.",
+      "analysis": "Baneslayer Angel est la quintessence de la bombe midrange T5 (5/5 vol, initiative, lien de vie) avec une mention spéciale dans Titou Tribal : sa protection contre les Dragons en fait la kryptonite absolue de l'archétype Temur/5-Color Dragons ! Elle retourne à elle seule n'importe quelle course de dégâts (swing de 10 PV par attaque) et bloque impunément Terror of the Peaks, Glorybringer, Dragonlord Atarka ou The Ur-Dragon. Sa faiblesse reste celle d'une créature à 5 manas sans effet d'arrivée en jeu : un anti-bête à 1 ou 2 manas génère un gros retard de tempo.",
       "keyPairs": [
         "Righteous Valkyrie",
         "Restoration Angel"
       ],
       "pedagogy": {
-        "howToPlay": "Jouez Baneslayer Angel sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Avant de la poser au T5 face à un deck réactif, essayez d'aspirer les anti-bêtes adverses avec vos menaces T3-T4 (Righteous Valkyrie, Adeline, Exemplar of Light) ou protégez-la avec Mother of Runes / Selfless Spirit. Contre Dragons, n'oubliez pas que sa protection l'empêche d'être ciblée, blessée ou bloquée par les Dragons — y compris par les déclencheurs de Terror of the Peaks ou le vol de Dragonlord Silumgar ! Elle peut donc bloquer un énorme Dragon sans prendre le moindre dégât tout en vous faisant gagner 5 PV.",
+        "keySynergies": [
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "Combo",
+            "description": "Pose gratuitement Baneslayer Angel engagée et attaquante dès le tour 4 pour un swing immédiat de 10 points de vie."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Synergie tribale",
+            "description": "Son endurance de 5 fait gagner 5 PV dès son arrivée en jeu, activant souvent le bonus +2/+2 global dans la foulée."
+          },
+          {
+            "cardName": "Exemplar of Light",
+            "synergyType": "Moteur",
+            "description": "Le lien de vie de Baneslayer Angel garantit un déclencheur de marqueur +1/+1 et une pioche à chaque combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ANGELS",
-            "grade": "B-",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
             "winrateOrScore": "Score 22.1",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Finisseur tribal incontournable qui déclenche 5 PV sur Righteous Valkyrie et domine toute course aérienne."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius / Jeskai Contrôle & Tempo",
+            "grade": "B",
+            "winrateOrScore": "Score 22.1",
+            "comment": "Condition de victoire stabilisatrice qui ferme la porte aux decks aggro et Dragons une fois la table contrôlée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "L'exile pour 1 mana sans qu'elle ait eu le moindre impact immédiat, créant un retard de tempo brutal."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal",
+            "description": "Détruit proprement cette menace à 5 manas pour 2 manas en éphémère (elle n'a pas la protection contre le noir)."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Removal",
+            "description": "Inflige exactement 5 dégâts pour l'abattre en éphémère tout en piochant 2 cartes avec un Sorcier."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : sa protection contre les Dragons la rend littéralement invincible face aux menaces et déclencheurs de la tribu.",
+            "Rakdos Gobelins Aggro & Burn : survit aux blasts classiques (5 d'endurance) et son lien de vie + initiative met fin à la partie en deux tours."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : coûte 5 manas en rituel sans effet ETB, cible rêvée des contre-sorts et de Flame of Anor.",
+            "Mardu Vampires Aristocrates & Drain : les nombreux anti-bêtes noirs bon marché (Go for the Throat, Doom Blade, Bloodchief's Thirst) la gèrent à profit."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -128,6 +184,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "unique-protection",
+        "repeatable-lifegain",
+        "lifegain"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Baneslayer Angel · M11 7 · EN.",
+      "tier": "C",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Ange pourfendeur",

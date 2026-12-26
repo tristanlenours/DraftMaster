@@ -72,20 +72,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Double seigneur hybride du cube : il renforce les Humains sur sa face recto avant de devenir un moteur de jetons Loups 2/2 et un seigneur +1/+1 pour toute la meute au verso. Dans un cube au rythme midrange_attrition où le Tour Pivot est T4, le retourner dès le tour 3 permet de submerger le plateau avant que l'adversaire ne stabilise. Sa principale faiblesse reste son corps 1/1 vulnérable tant qu'il n'est pas transformé et son ancien déclencheur de transformation, sensible aux doubles sorts adverses.",
       "pedagogy": {
-        "howToPlay": "Jouez Mayor of Avabruck sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au tour 2 puis passez volontairement votre tour 3 sans lancer de sort si vous disposez d'éphémères ou d'effets activés pour le retourner en Howlpack Alpha. Attention : il n'utilise pas Jour/Nuit, mais vérifie le nombre de sorts lancés au tour précédent ; sécurisez son verso avec Immerwolf ou forcez sa transformation via Tovolar, Dire Overlord. Ne bloquez jamais avec sa face 1/1 si vous pouvez le protéger jusqu'à son retournement.",
+        "keySynergies": [
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "moteur",
+            "description": "Force la transformation de Mayor of Avabruck dès que vous contrôlez trois Loups ou Loups-Garous et vous fait piocher sur les jetons Loups générés."
+          },
+          {
+            "cardName": "Immerwolf",
+            "synergyType": "tribal",
+            "description": "Cumule un second bonus +1/+1 sur la meute et empêche définitivement Howlpack Alpha de redevenir Humain."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "tribal",
+            "description": "Profite de la face recto Humaine pour grossir immédiatement et rentabilise Mayor of Avabruck dans un shell Selesnya Humains."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B+",
             "winrateOrScore": "Score 20.2",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Seigneur clé et générateur de jetons Loups explosif dès qu'il passe au verso."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Seigneur Humain à 2 manas très correct, même si sa transformation casse parfois la synergie Humains."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Élimine facilement sa face 1/1 tout en tuant un autre accélérateur ou jeton pour un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Gère instantanément Mayor of Avabruck aussi bien sur sa face 1/1 que sur sa face 3/3 avant qu'il ne produise des jetons."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "sweeper",
+            "description": "Exile toute la meute de Loups et les seigneurs accumulés en un seul sort, annihilant l'investissement sur le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent et Ramp 5-Couleurs : les adversaires qui passent leurs premiers tours à fixer leur mana offrent des transformations gratuites.",
+            "Matchups d'attrition : un jeton Loup 3/3 gratuit chaque tour finit par déborder les défenses à cible unique."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro : joue souvent deux sorts par tour et tue la face 1/1 avant qu'elle ne se retourne.",
+            "Izzet Sorciers Spells : enchaîne les sorts peu chers en éphémère, empêchant la transformation et gérant le corps 1/1 au burn."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

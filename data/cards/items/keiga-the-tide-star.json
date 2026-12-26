@@ -71,20 +71,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B+ (Score : 24.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Keiga, the Tide Star est un Dragon légendaire 5/5 vol à 6 manas qui pose un dilemme cauchemardesque à l'adversaire : encaisser 5 dégâts aériens par tour ou la tuer et vous offrir définitivement sa meilleure créature. Dans Temur/5-Color Dragons, elle profite des accélérateurs (Sarkhan, Dragonlord's Servant) et crée des interactions redoutables avec les clones (Phyrexian Metamorph) ou les moteurs de sacrifice qui déclenchent son vol de créature à la demande. Sa faiblesse majeure dans titou_tribal réside dans la densité de removals d'exil (Swords to Plowshares, Path to Exile, Sunfall) et Karakas qui contournent sa capacité de mort.",
       "pedagogy": {
-        "howToPlay": "Jouez Keiga, the Tide Star sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Attaquez agressivement avec Keiga : l'adversaire ne peut pas l'échanger en combat contre un autre Dragon ou Ange sans perdre une deuxième créature. Si vous avez un clone (Phyrexian Metamorph, Stunt Double, Glasspool Mimic) en main, copiez votre propre Keiga : la règle des légendes vous fait immédiatement mettre l'une des deux au cimetière (ce qui compte comme mourir !) et vous volez définitivement la meilleure créature adverse. Face au blanc, gardez si possible un contre ou un moteur de sacrifice (Goblin Bombardment) pour éviter de la voir exilée sans déclencheur.",
+        "keySynergies": [
+          {
+            "cardName": "Phyrexian Metamorph",
+            "synergyType": "combo",
+            "description": "Copier votre propre Keiga pour 3 manas et 2 PV tue la copie via la règle des légendes et déclenche immédiatement le vol permanent d'une créature adverse."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "combo",
+            "description": "Crée un jeton non-légendaire de Keiga à son arrivée : deux 5/5 vol dont chacune vole une créature adverse en mourant !"
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "synergy",
+            "description": "Permet de sacrifier Keiga en réponse à un Swords to Plowshares ou un Karakas pour garantir le vol de la meilleure menace adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "B+",
             "winrateOrScore": "Score 24.1",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Dragon bleu solide qui dissuade les removals de destruction et s'associe à merveille avec Miirym et les clones."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
+            "winrateOrScore": "Score 24.1",
+            "comment": "Grosse menace légendaire qui stabilise la table et retourne les duels de bombes grâce à son déclencheur de mort."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "hate",
+            "description": "Exile Keiga pour 1 mana sans jamais déclencher sa capacité de mort, la neutralisant proprement."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Renvoie Keiga gratuitement en main à chaque tour sans la tuer, rendant cet investissement de 6 manas inutilisable."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "hate",
+            "description": "Exile Keiga ainsi que tout le plateau sans déclencher le vol de créature."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Gruul Loups, Golgari Elfes et Mardu Vampires (sans exil), qui peinent à gérer une 5/5 vol sans lui offrir une grosse créature en mourant.",
+            "Contre Temur Dragons, où elle dissuade totalement les combats aériens et les dégâts directs."
+          ],
+          "unfavorable": [
+            "Contre Orzhov/Mono-W Anges et Humains jouant Swords to Plowshares, Path to Exile, Sunfall et Karakas.",
+            "Contre Rakdos Gobelins Aggro, où une créature à 6 manas arrive souvent trop tard et ne vole qu'un petit Gobelin."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -68,20 +68,64 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang C- (Score : 19.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Goblin Warchief est le catalyseur d'explosivité de Rakdos Gobelins : au tour 3, il réduit de {1} le coût de tous vos sorts de Gobelins et donne la célérité à toute la tribu. Il débloque des tours 4 dévastateurs (Krenko activé immédiatement, Muxus lancé un tour plus tôt, ou double déploiement de Gobelins agressifs) qui dépassent le rythme normal du cube. Contrairement à Goblin Chieftain, il n'augmente pas la force ni l'endurance, laissant votre armée plus vulnérable aux dégâts de zone.",
       "pedagogy": {
-        "howToPlay": "Jouez Goblin Warchief sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Exploitez la réduction de coût en gardant vos Gobelins coûteux pour le tour 4 afin de les enchaîner avec la célérité. Parce que son corps 2/2 est fragile, évitez de l'envoyer dans un blocage défavorable si sa présence vous permet de jouer Muxus ou plusieurs Gobelins dès le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "tribal-combo",
+            "description": "Réduit Krenko à 3 manas et lui donne la célérité pour activer sa création de jetons dès le tour où il touche la table."
+          },
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "cost-reduction",
+            "description": "Permet de lancer Muxus dès le tour 5 (ou T4 avec Skirk Prospector) et rend immédiatement attaquante toute la vague de Gobelins révélée."
+          },
+          {
+            "cardName": "Krenko, Tin Street Kingpin",
+            "synergyType": "haste-enabler",
+            "description": "Lui offre la célérité pour déclencher son marqueur +1/+1 et sa ponte de jetons dès son arrivée, avant un antibête rituel."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
             "winrateOrScore": "Score 19.3",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Accélérateur de mana et source de célérité indispensable pour exploser au tour pivot T4 avec Krenko ou Muxus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Détruit Warchief (2/2) pour 1 mana en réponse à vos projets de tour 4, brisant votre courbe et votre célérité."
+          },
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "removal",
+            "description": "Le gère au moindre coût dès son tour d'arrivée avant qu'il ne réduise le coût d'un seul Gobelin."
+          },
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "tempo-hate",
+            "description": "Fait arriver tous vos Gobelins engagés, annulant totalement la moitié célérité de Goblin Warchief."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : l'accélération et la célérité permettent de conclure avant que les gros Dragons n'entrent en jeu.",
+            "5-Color Chromatic Legends & Domain : prend de vitesse les manabases multicolores lentes grâce à un déploiement explosif T4."
+          ],
+          "unfavorable": [
+            "Mardu Vampires Aristocrates & Drain : les nombreux antibêtes bon marché éliminent Warchief avant qu'il ne rentabilise sa réduction de coût.",
+            "Izzet Sorciers Spells & Tempo : son endurance de 2 le rend très exposé aux burns instantanés et aux contre-sorts."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

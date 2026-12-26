@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
@@ -106,23 +107,95 @@
         "sacrifice-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tireless Tracker est l'un des meilleurs moteurs d'avantage de cartes verts dans un environnement midrange d'attrition où chaque échange compte. Elle transforme vos terrains de milieu et fin de partie en indices piochables tout en grossissant jusqu'à devenir une menace imposante au combat. À 3 manas pour 3/2, elle exige toutefois un peu de temps ou un terrain joué immédiatement au tour 4 pour ne pas se faire punir par un removal à 1 mana sans avoir généré de valeur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre un deck disposant de removals rapides (Lightning Bolt, Swords to Plowshares, Snuff Out), attendez idéalement le tour 4 pour poser Tireless Tracker puis jouer votre terrain du tour immédiatement : vous gardez la priorité après sa résolution et garantissez au moins un Indice (deux avec un fetchland !). Sacrifiez vos Indices en fin de tour adverse pour garder votre mana ouvert ou créer des surprises en combat grâce aux marqueurs +1/+1. Ne négligez pas le fait que les Indices sont des artefacts, utiles avec Urza ou pour résister aux sweepers de créatures.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "Double Toucheterre",
+            "description": "Chaque fetchland déclenche deux fois Toucheterre (à son arrivée puis en allant chercher un terrain), créant deux Indices d'un coup."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Moteur de valeur",
+            "description": "Récupère un fetchland du cimetière à chaque tour pour générer deux Indices par tour et submerger l'adversaire de cartes."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie artefact",
+            "description": "Transforme tous vos jetons Indice en sources de mana bleu avant même que vous ne les sacrifiiez pour piocher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier d'attrition qui gagne les guerres de ressources et se combine parfaitement avec les fetchlands et Wrenn and Six."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Convertit vos nombreux terrains et sorts de rampe en un flot continu de cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-pioche",
+            "description": "Punit sévèrement chaque Indice sacrifié en infligeant des dégâts (et peut tuer Tracker elle-même) tout en faisant grossir l'Armée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Tue la 3/2 pour un seul mana si vous la jouez au tour 3 sans terrain disponible derrière."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Vous empêche de piocher avec vos Indices pendant votre tour si vous avez déjà pioché votre carte du tour (vous forçant à les craquer pendant le tour adverse)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : ses Indices restent en jeu après un sweeper et assurent un avantage de cartes décisif en partie longue.",
+            "Golgari Rock : domine les duels d'usure en transformant chaque pioche de terrain morte en carte fraîche et en marqueur +1/+1."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : payer 2 manas pour piocher est souvent trop lent face à une pression agressive T1-T3.",
+            "Dimir Tempo & Disruption : Orcish Bowmasters et Sheoldred, the Apocalypse punissent directement l'utilisation des Indices."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "your-sacrifice-matters",
+        "sacrifice-matters"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Temur toucheterre. Tireless Tracker · SLD 1094 · EN.",
+      "tier": "C-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

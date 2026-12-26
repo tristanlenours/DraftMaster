@@ -70,20 +70,66 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D+ (Score : 19.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "High-Society Hunter est un moteur de pioche et une menace volante 5/3 pour le haut de courbe de Mardu Vampires Aristocrates. Sa force réside dans sa capacité à piocher dès que N'IMPORTE QUELLE autre créature non-jeton meurt (de votre côté comme de celui de l'adversaire), transformant chaque échange ou anti-bête en avantage de cartes. En revanche, son coût de 5 manas pour seulement 3 d'endurance la rend vulnérable aux dégâts directs si elle n'est pas trichée tôt.",
       "pedagogy": {
-        "howToPlay": "Jouez High-Society Hunter sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la idéalement au tour 3 via Sorin, Imperious Bloodlord, ou attendez d'avoir un anti-bête ou un moteur de sacrifice prêt pour garantir au moins une pioche immédiate. Attention à la subtilité de règles : vous pouvez sacrifier un jeton à l'attaque pour mettre un marqueur +1/+1 dessus, mais seules les créatures NON-JETONS qui meurent vous font piocher. Contre rouge, méfiez-vous de son endurance de 3 avant d'attaquer sans protection.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "combo",
+            "description": "Met gratuitement cette Vampire 5/3 vol en jeu au tour 3, évitant totalement la lenteur de son coût de 5 manas."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Permet de sacrifier vos créatures non-jetons à vitesse d'éphémère en réponse aux anti-bêtes pour piocher et infliger des dégâts."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "payoff",
+            "description": "Cumule pioche et drain de 2 PV à chaque mort de créature non-jeton, verrouillant toute bataille d'attrition."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C+",
             "winrateOrScore": "Score 19.1",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Moteur de pioche volant sur le type Vampire, redoutable quand elle est posée T3 via Sorin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Son endurance de 3 l'expose à mourir pour 1 seul mana rouge avant même d'avoir pu attaquer."
+          },
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "hate",
+            "description": "Exile les créatures non-jetons adverses qui meurent, empêchant tout déclenchement de pioche côté adverse."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile la menace pour 1 mana blanc sans laisser de trigger de mort sur la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : les échanges prolongés de créatures non-jetons vous abreuvent de cartes.",
+            "Gruul Loups & Garous Midrange : le vol passe au-dessus de la meute et punit chaque trade au sol."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro : ses créatures sont souvent des jetons (aucune pioche) et son burn à 3 dégâts la tue instantanément.",
+            "Izzet Sorciers Spells & Tempo : contre-sorts et brûlures efficaces punissent une 5/3 à 5 manas."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

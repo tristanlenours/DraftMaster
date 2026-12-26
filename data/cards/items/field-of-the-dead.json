@@ -61,20 +61,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A- (Score : 25.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Field of the Dead est la condition de victoire inévitable de 5-Color Chromatic Legends & Domain et des decks ramp lents : une fois sept terrains de noms différents en jeu, chaque terrain posé génère gratuitement une armée de Zombies 2/2 impossible à contrer. Dans Titou's Tribal & Chromatic Cube, la richesse en Triomes, bilands, shocklands, checklands, Vivid lands et fetchlands rend le seuil des sept noms étonnamment facile à atteindre vers les tours 5 à 7. C'est l'arme ultime pour écraser les decks contrôle et midrange dans les parties d'attrition.",
       "pedagogy": {
-        "howToPlay": "Jouez Field of the Dead sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Construisez consciemment votre base de mana en maximisant les noms différents (variez vos terrains de base et privilégiez un exemplaire de chaque biland/Triome/fetchland). Conservez vos fetchlands comme Flooded Strand ou Fabled Passage une fois proche des sept terrains : un seul fetchland déclenche deux Zombies (ou quatre si vous avez deux triggers avec un ramp) et vous pouvez l'activer en fin de tour adverse pour contourner les sweepers rituels. Ne gardez pas une main lente avec Field of the Dead comme terrain principal contre un deck aggro.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "double_declencheur",
+            "description": "Chaque fetchland posé après le seuil crée deux Zombies 2/2 dans le même tour (un à son arrivée, un à l'arrivée du terrain cherché)."
+          },
+          {
+            "cardName": "Cultivate",
+            "synergyType": "ramp_terrains",
+            "description": "Accélère directement vers les sept terrains différents tout en mettant un terrain en jeu et un autre en main pour enchaîner les Zombies."
+          },
+          {
+            "cardName": "Fastbond",
+            "synergyType": "explosion_terrains",
+            "description": "Permet de déverser plusieurs terrains de noms différents en un seul tour pour inonder instantanément la table de Zombies 2/2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A+",
+            "winrateOrScore": "Score 25.3",
+            "comment": "Condition de victoire incontrable et gratuite grâce à la diversité naturelle des terrains pentacolores du deck."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "A-",
             "winrateOrScore": "Score 25.3",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Excellente alternative de fin de partie dans les versions ramp à forte variété de terrains non-base."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "La réponse directe la plus propre pour détruire Field of the Dead avant qu'il ne prenne le contrôle absolu de la partie."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "destruction_terrain",
+            "description": "Détruit Field of the Dead en éphémère de façon quasi incontrable et stoppe net le flux de jetons."
+          },
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "vitesse_aggro",
+            "description": "Les sorties explosives de Rakdos Gobelins ferment la partie autour du tour 4-5, bien avant que Field of the Dead n'atteigne sept terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Izzet Sorciers et Contrôle Bleu : ne peut pas être contré et génère une pression infinie qui épuise les contre-sorts et les anti-bêtes.",
+            "Contre Mardu Vampires et Orzhov Anges Midrange : gagne la guerre d'attrition sur le long terme grâce à un flux gratuit de bloqueurs et d'attaquants."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro et Mono-W Humains Aggro : un terrain incolore qui arrive engagé est un handicap lourd quand la partie se joue avant le tour 5."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

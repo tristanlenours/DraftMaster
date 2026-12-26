@@ -73,20 +73,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Faceless Butcher est l'un des meilleurs tours 4 de tout Huge's Pauper Cube : il exile pratiquement n'importe quelle créature sur le tour pivot (y compris noire, artefact ou colosse comme Ulamog's Crusher), laisse un bloqueur 2/3 et apporte deux symboles noirs pour Gray Merchant of Asphodel. Parce que ses deux capacités déclenchées (ETB d'exil et LTB de retour) sont séparées dans les règles Magic, il débloque en plus un célèbre trick d'exil définitif avec un bounce ou un sacrifice en éphémère. Son principal risque est de rendre sa cible à l'adversaire (et de redéclencher un ETB !) s'il meurt vite.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Exploitez le célèbre trick de pile : lancez Faceless Butcher, mettez sa capacité d'exil sur la pile, puis répondez avec un bounce en éphémère (Deputy of Acquittals, Blink of an Eye, Capsize) pour le retirer du champ de bataille ; la capacité de retour se résout d'abord (ne ramenant rien), puis la cible est exilée DÉFINITIVEMENT ! Sans ce trick, évitez d'exiler une créature à gros ETB (Mulldrifter, Gray Merchant) si l'adversaire a du removal facile sur un 2/3. Ne bloquez jamais de manière imprudente avec lui tant qu'il retient une bombe adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "Combo",
+            "description": "Joué avec Flash en réponse à l'ETB du Butcher, il le remonte en main pour exiler définitivement la créature adverse et rejouer le Butcher."
+          },
+          {
+            "cardName": "Blink of an Eye",
+            "synergyType": "Combo",
+            "description": "Remonte Faceless Butcher en réponse à son déclencheur d'arrivée pour transformer l'exil en suppression permanente."
+          },
+          {
+            "cardName": "Gray Merchant of Asphodel",
+            "synergyType": "Dévotion noire",
+            "description": "Profite des deux symboles noirs sur la table tout en ayant retiré le principal bloqueur adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Gestion universelle d'une menace majeure au tour 4 avec deux pips noirs et un corps défensif."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "A+",
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "S'associe aux bounce/blink éphémères ou à l'attrition pour éliminer les pires menaces du cube."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn anti-créature",
+            "description": "Tue le 2/3 pour un seul mana et rend immédiatement sa créature à l'adversaire."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "Anti-créature",
+            "description": "Libère la créature exilée en éphémère pour deux manas, créant un gros retournement de combat."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "ETB punitif",
+            "description": "Cible piégée : si Faceless Butcher meurt ensuite, l'adversaire re-pioche deux cartes gratuitement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : exile Ulamog's Crusher, Blastoderm (une fois ciblable ? Non, Blastoderm a Linceul) ou Walker of the Grove et les gros thons verts sans laisser de récursion.",
+            "Selesnya Auras & Hexproof : exile un porteur d'Auras non-hexproof comme Aura Gnarlid en envoyant toutes ses Auras au cimetière définitivement."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : les blasts à 3 dégâts (Lightning Bolt, Incinerate) libèrent immédiatement la créature exilée.",
+            "Azorius Fliers & ETB Value : beaucoup de cibles ont des ETB que l'adversaire sera ravi de redéclencher si le Butcher meurt."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -46,7 +46,8 @@
     "updatedAt": "2026-09-15T16:38:14.524Z"
   },
   "presentInCubes": [
-    "hugues_pauper"
+    "hugues_pauper",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 25.0).",
@@ -78,21 +79,92 @@
         "mana-increaser"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Rancor est l'aura emblématique du Pauper : +2/+0 et le piétinement pour {G}, avec une récursion automatique qui contourne le défaut historique des auras (le risque de 2-pour-1). Dans ce cube centré sur les échanges de créatures, transformer n'importe quel petit corps en menace incontournable rend la défense au sol quasi impossible dès le tour 2–3.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez Rancor en priorité quand l'adversaire est engagé ou sur une créature protégée : rappel de règle crucial, si l'adversaire tue votre créature en réponse à l'incantation de Rancor, l'aura est contrée par les règles et va au cimetière depuis la pile, donc elle NE revient PAS en main ! Une fois en jeu, attaquez agressivement pour forcer des échanges que vous gagnez toujours en valeur.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "porteur",
+            "description": "Sa Défense talismanique empêche l'adversaire de tuer la cible en réponse et crée une menace quasi imblocable."
+          },
+          {
+            "cardName": "Aura Gnarlid",
+            "synergyType": "porteur",
+            "description": "Reçoit un double bonus (+3/+1 au total) grâce à sa capacité statique et devient très difficile à bloquer."
+          },
+          {
+            "cardName": "Ethereal Armor",
+            "synergyType": "combo",
+            "description": "Rancor reste durablement en jeu pour gonfler le compteur d'enchantements tout en donnant le piétinement au porteur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Gruul Stompy",
             "grade": "A",
             "winrateOrScore": "Score 25.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Meilleure carte de soutien de l'archétype : empêche l'adversaire de chump-bloquer et revient sans fin sur la menace suivante."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "A",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Apporte le piétinement indispensable aux porteurs Hexproof tout en gonflant Ethereal Armor et Ancestral Mask."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "punition",
+            "description": "Tuer la créature ciblée en réponse à Rancor sur la pile envoie définitivement Rancor au cimetière sans qu'il revienne en main."
+          },
+          {
+            "cardName": "Syncopate",
+            "synergyType": "contre",
+            "description": "Contre et exile Rancor pour toujours, empêchant sa boucle de récursion."
+          },
+          {
+            "cardName": "Oblivion Ring",
+            "synergyType": "anti-enchantement",
+            "description": "Exile Rancor directement depuis le champ de bataille sans déclencher sa capacité de retour en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie et Golgari Recursion : le piétinement annule la défense à base de petits bloqueurs (Doomed Traveler, Saprobiontes de Sprout Swarm).",
+            "Orzhov Extort et Rakdos Pestilence : même si vos créatures meurent, Rancor revient en main et maintient une pression constante."
+          ],
+          "unfavorable": [
+            "Dimir Evasion : les contre-sorts (Counterspell, Syncopate) et les anti-créatures gratuits en réponse (Snuff Out) peuvent éliminer Rancor définitivement."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "uninspired",
+        "synergy-forest",
+        "mana-increaser"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order. Utopia Sprawl · PLST DIS-99 · EN.",
+      "tier": "B",
       "metaBonus": 4,
       "metaRole": "support"
     }

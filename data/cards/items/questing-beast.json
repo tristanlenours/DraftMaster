@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 26.0).",
@@ -109,23 +110,93 @@
         "hate"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs tueurs de planeswalkers et briseurs de blocages du cube : pour 4 manas, il arrive avec la célérité dès le Tour Pivot T3 (via un dork) et punit immédiatement les 46 planeswalkers du format. Son blocage impossible par les créatures de force 2 ou moins neutralise les bloqueurs utilitaires emblématiques du cube (Baleful Strix, Ophiomancer, jetons) tout en laissant la vigilance disponible en défense avec le contact mortel. C'est une menace de premier plan dans Gruul Stompy qui ne demande aucune synergie pour dominer le milieu de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez directement le joueur adverse même lorsqu'un planeswalker menace la table : Questing Beast infligera ses 4 dégâts au joueur ET 4 dégâts au planeswalker ciblé, ce qui rentabilise chaque phase de combat. Profitez de la vigilance pour laisser un bloqueur 4/4 contact mortel dissuasif face aux attaquants adverses. N'oubliez pas que sa capacité empêche toute prévention de dégâts de combat (utile contre Maze of Ith qui ne retire que la créature du combat, mais bloque les effets de prévention).",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "engine",
+            "description": "Permet de poser Questing Beast dès le tour 3 pour punir un planeswalker adverse ou mettre la pression avant que Contrôle ne se stabilise."
+          },
+          {
+            "cardName": "Embercleave",
+            "synergyType": "combo",
+            "description": "La combinaison contact mortel + piétinement ne nécessite d'assigner qu'un seul dégât par bloqueur, infligeant massivement des dégâts au joueur et à son planeswalker."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "synergy",
+            "description": "Le piétinement couplé au contact mortel transforme chaque attaque en un cauchemar mathématique pour le défenseur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Payoff T3 idéal après un accélérateur : met une pression immédiate et détruit les planeswalkers adverses."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
             "grade": "B+",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace polyvalente qui stabilise la défense grâce à vigilance + contact mortel tout en mettant la pression."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile proprement en éphémère avant les dégâts de combat pour seulement un mana blanc."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "counter",
+            "description": "Peut être évoqué gratuitement en Flash pour exiler Questing Beast dès son arrivée sur le champ de bataille."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "counter",
+            "description": "Le détruit pour 0 mana avant qu'il ne touche le joueur ou un planeswalker."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : traverse les petits bloqueurs, punit les 46 planeswalkers du cube (Teferi, Jace) et exige une réponse en éphémère.",
+            "Selesnya Tokens & Anthems : les jetons 1/1 et 2/2 ne peuvent tout simplement pas le bloquer."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : entre Snuff Out, Fatal Push/Heartless Act et les contre-sorts économiques, son investissement à 4 manas est souvent sanctionné.",
+            "Sneak Attack / Show and Tell : une 4/4 ne rivalise pas avec un monstre posé gratuitement au T3."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "daunt",
+        "green-effect",
+        "power-matters"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Questing Beast · ELD 171 · EN.",
+      "tier": "B",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

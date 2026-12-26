@@ -74,20 +74,74 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Finisseur vert ultra-résilient pensé pour l'attrition du cube : évoqué pour {4}{G} juste après le tour pivot, il laisse un jeton 4/4 tout en envoyant un 7/7 au cimetière pour la récursion, et lancé pour 8 mana il impose deux menaces majeures successives. Subtilité de règles capitale : sa capacité se déclenche dès qu'il QUITTE LE CHAMP DE BATAILLE, si bien que l'exil (Journey to Nowhere, Unmake) et le bounce (Man-o'-War) créent malgré tout le jeton 4/4 !",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "En Évocation ({4}{G}), répondez au déclencheur de sacrifice avec Deputy of Acquittals (Flash) ou un bounce à vous pour le remonter en main : vous créez quand même le jeton 4/4 et gardez la carte à rejouer ! En version 8 mana, cette 7/7 force deux vraies réponses adverses, car ni Snuff Out, ni Unmake, ni Man-o'-War n'évitent le 4/4. Contre Bleu, méfiez-vous surtout des contre-sorts, seuls capables de couper entièrement le déclencheur.",
+        "keySynergies": [
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "combo",
+            "description": "Lancé en Flash en réponse au sacrifice de l'Évocation, il remonte Walker of the Grove en main tout en créant le jeton 4/4."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "récursion",
+            "description": "Évoquer le Marcheur pour {4}{G} donne un 4/4 et le met au cimetière, prêt à être remonté pour {B} en boucle."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "accélération",
+            "description": "Permet d'évoquer un 4/4 dès le tour 4 ou d'atteindre les 8 mana du 7/7 en milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C-",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "L'Évocation l'envoie directement au cimetière pour générer une chaîne infinie de 4/4 avec Tortured Existence ou Gravedigger."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "B",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Finisseur modulable 5/8 mana qui punit les removals et les bounces grâce à son jeton 4/4 garanti."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre-sort",
+            "description": "Le contrer sur la pile empêche son arrivée sur le champ de bataille et donc la création du jeton 4/4."
+          },
+          {
+            "cardName": "Exclude",
+            "synergyType": "contre-sort",
+            "description": "Coupe totalement le jeton 4/4 tout en piochant une carte contre un sort à 5 ou 8 mana."
+          },
+          {
+            "cardName": "Pillory of the Sleepless",
+            "synergyType": "contrôle",
+            "description": "Neutralise le 7/7 en le laissant sur le champ de bataille, sans jamais déclencher le jeton 4/4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition et Azorius Fliers sans contre : un 7/7 qui laisse un 4/4 même face à Snuff Out, Unmake ou Man-o'-War brise le plan 1-pour-1 adverse."
+          ],
+          "unfavorable": [
+            "Dimir Evasion & Ninjutsu Tempo : les contres (Counterspell, Mana Leak, Exclude) bloquent le jeton et punissent un coût de 5-8 mana.",
+            "Orzhov Extort & Drain : Pillory of the Sleepless et Pacifism le désactivent sans le faire quitter la table."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

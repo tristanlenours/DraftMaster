@@ -41,7 +41,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ascendant Packleader est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,20 +69,64 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 15.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ascendant Packleader est un tour 1 agressif dédié à Gruul Loups & Garous qui démarre 2/1 et grossit à chaque sort de coût 4 ou plus lancé. C'est malheureusement l'un des maillons les plus faibles du cube (Tier F) : contrairement aux dorks verts qui accélèrent vers le tour pivot T4, une 2/1 sans évasion ni capacité tribale active est très fragile face aux pings et ne se rentabilise que si votre sortie enchaîne les gros sorts sans encombre.",
       "pedagogy": {
-        "howToPlay": "Jouez Ascendant Packleader sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Si vous l'incluez pour densifier vos tours 1 Loups, jouez-le au tour 1 pour attaquer tôt et déclencher Tovolar, Dire Overlord dès le tour 3. En milieu de partie, n'oubliez pas qu'il arrive directement en jeu comme 3/2 si vous contrôlez déjà un permanent de coût 4 ou plus (comme Huntmaster of the Fells ou Nightpack Ambusher). Évitez de le garder dans une main sans courbe à 4 manas ou face à un deck plein de dégâts à 1 point.",
+        "keySynergies": [
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "tribal",
+            "description": "En tant que Loup à 1 mana, Packleader permet de piocher dès l'arrivée de Tovolar au tour 3."
+          },
+          {
+            "cardName": "Nightpack Ambusher",
+            "synergyType": "tribal",
+            "description": "Loup à 4 manas qui déclenche son marqueur +1/+1 tout en lui donnant +1/+1 supplémentaire."
+          },
+          {
+            "cardName": "Huntmaster of the Fells",
+            "synergyType": "curve",
+            "description": "Sort clé à 4 manas de l'archétype qui fait grossir Packleader à son lancement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "D-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Tour 1 jouable pour activer la pioche de Tovolar tôt, mais très remplaçable par des accélérateurs ou des loups plus solides."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Sa faible endurance de 1 l'expose à disparaître en dommage collatéral pour un 2-pour-1 facile."
+          },
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "removal",
+            "description": "Le tue pour 1 mana depuis un slot de terrain et l'exile proprement."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "removal",
+            "description": "Punit impitoyablement toutes les créatures à 1 d'endurance dès le début de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends lent : met une petite pression précoce si l'adversaire joue des terrains engagés T1-T2."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro : les bloqueurs jetons et pings rouges rendent une 2/1 très vite obsolète.",
+            "Mardu Vampires & Izzet Sorciers : trop fragile et sans valeur à l'arrivée face aux anti-bêtes efficaces."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -99,21 +144,90 @@
         "cast-trigger-you"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ascendant Packleader est une 2/1 pour {G} pensée pour les courbes agressives vertes qui enchaînent sur des menaces à 4 manas ou plus (Questing Beast, Minsc & Boo, Esika's Chariot). Dans un cube Vintage Non-Powered où le tour 1 vert est dominé par les accélérateurs de mana et Hexdrinker, il reste toutefois très en retrait car il n'apporte ni mana, ni évasion, ni résilience.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez que dans un deck agressif possédant une forte densité de sorts à 4 manas ou plus, et posez-le au tour 1 pour gratter les premiers points de vie avant les bloqueurs. Si vous le piochez en milieu de partie alors que vous contrôlez déjà un permanent à 4 manas, il arrive directement comme une 3/2 pour un seul mana vert.",
+        "keySynergies": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Payoff",
+            "description": "Menace à 4 manas avec célérité qui place immédiatement un marqueur +1/+1 sur Packleader en maintenant la pression."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Payoff",
+            "description": "Planeswalker à 4 manas qui déclenche Packleader tout en offrant une pression écrasante."
+          },
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "Payoff",
+            "description": "Permanent à 4 manas qui fait grossir Packleader et lui permet d'équiper facilement le véhicule."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "D+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Attaquant T1 de remplissage qui grossit grâce aux menaces à 4 manas, mais loin du niveau des mana dorks."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "D",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Jouable en courbe agressive avec Hero of Bladehold et Gideon, sans être prioritaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal",
+            "description": "Tue immédiatement Packleader tant qu'il n'a pas reçu de marqueur, pour un énorme tempo négatif."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Removal",
+            "description": "Son -1 élimine la 2/1 dès le tour 2 avant qu'elle ne puisse grossir."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Gère facilement Packleader même après plusieurs marqueurs +1/+1 pour un seul mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (met une petite pression T1 qui force une réponse avant les tours 4-5)"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy (dominé au combat par les créatures plus grosses et vulnérable à Wrenn and Six)",
+            "Dimir Tempo & Disruption (facilement géré par Orcish Bowmasters ou bloqué par Baleful Strix)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "high-mana-value-matters",
+        "mana-value-matters",
+        "cast-trigger-you"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Ascendant Packleader · DBL 453 · EN.",
+      "tier": "F",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

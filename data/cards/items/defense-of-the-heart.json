@@ -36,7 +36,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.7).",
@@ -67,23 +68,95 @@
         "cycle-ulg-sleeping-enchantment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Defense of the Heart est une arme de combo-contrôle redoutable à 4 manas qui punit violemment tous les decks créatures du cube (Selesnya Tokens, Boros Aggro, Gruul Stompy, Green Ramp). Si l'adversaire contrôle au moins trois créatures à votre entretien, elle se sacrifie pour poser directement en jeu vos deux plus gros monstres (Emrakul, Griselbrand, Craterhoof Behemoth, Archon of Cruelty), gagnant généralement la partie sur-le-champ. Sa limite majeure est qu'elle dépend entièrement du plateau adverse : contre un deck Contrôle ou Combo avec peu de créatures, elle reste un enchantement mort.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la dès le tour 3-4 contre un deck créatures pour forcer l'adversaire dans un dilemme impossible : soit il arrête de développer son plateau à 2 créatures (vous offrant un temps précieux pour stabiliser), soit il déclenche votre victoire instantanée. Construisez toujours votre deck avec au moins une paire gagnante sur le coup (par exemple Emrakul + Griselbrand, ou Craterhoof Behemoth + Avenger of Zendikar si vous avez déjà des créatures). Contre un adversaire blanc ou noir, méfiez-vous des réponses en Flash (Containment Priest, Opposition Agent) avant de tout miser sur son déclencheur.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "Cible combo",
+            "description": "L'une des cibles les plus létales : même sans le tour supplémentaire (qui exige de la lancer), une 15/15 vol annihilation 6 posée gratuitement au tour 4-5 est quasi ingérable."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Cible combo",
+            "description": "Posé gratuitement avec Emrakul ou Archon of Cruelty, il vous permet immédiatement de piocher 7 à 14 cartes pour verrouiller la partie."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Finisher combo",
+            "description": "Associé à Avenger of Zendikar ou Hornet Queen, il termine la partie en une seule phase d'attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B+",
             "winrateOrScore": "Score 25.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace de victoire instantanée qui verrouille les decks créatures et rentabilise vos gros finishers verts ou Eldrazi."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B-",
+            "winrateOrScore": "Score 25.7",
+            "comment": "Punition dévastatrice dans les matchs miroirs de créatures pour aller chercher Craterhoof Behemoth et un producteur de jetons."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Lancée en Flash en réponse au déclencheur d'entretien, elle exile définitivement vos deux monstres tutorisés alors que Defense of the Heart s'est déjà sacrifiée !"
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en réponse, il vous vole vos deux plus grosses créatures du deck."
+          },
+          {
+            "cardName": "Assassin's Trophy",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit l'enchantement en éphémère à l'étape de fin ou avant l'entretien pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens, Boros Aggro et Rakdos Sacrifice : ces decks ont besoin de 3+ créatures pour gagner et se retrouvent paralysés par l'enchantement.",
+            "Green Ramp & Natural Order : les multiples mana dorks déclenchent Defense of the Heart presque automatiquement."
+          ],
+          "unfavorable": [
+            "Azorius Control : joue très peu de créatures et dispose de contre-sorts ou de Teferi, Time Raveler pour l'ignorer complètement.",
+            "Dimir Reanimator et Sneak Attack : ne pose souvent qu'un seul monstre géant, ne déclenchant jamais Defense of the Heart."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "tutor-creature",
+        "tutor",
+        "cycle-ulg-sleeping-enchantment"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order. Defense of the Heart · WOT 80 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

@@ -38,7 +38,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.0).",
@@ -102,20 +103,74 @@
         "cantrip"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Le meilleur cantrip du cube (Tier A+) et un pilier absolu de régularité pour tous les decks bleus. Pour un seul mana, il sécurise vos sorties avant le tour pivot T4-T5 (trouver le bon terrain ou la bonne réponse), organise le dessus de votre bibliothèque pour Delver of Secrets et nourrit sans effort la Fouille et les payoffs de sorts. Sa seule vraie limite est de ne pas affecter directement le board face à une sortie aggro explosive.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Résistez au réflexe de mélanger systématiquement : si une carte parmi les trois est exactement ce qu'il vous faut, prenez-la et utilisez éventuellement Evolving Wilds ou Terramorphic Expanse plus tard pour évacuer les deux autres. Avec Delver of Secrets sur table, placez un éphémère ou rituel en 2e position afin de garantir sa transformation au prochain entretien.",
+        "keySynergies": [
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "manipulation-bibliotheque",
+            "description": "Prépare l'ordre des trois cartes du dessus pour retourner Delver en 3/2 volant dès le tour 2."
+          },
+          {
+            "cardName": "Treasure Cruise",
+            "synergyType": "carburant-cimetiere",
+            "description": "Remplit le cimetière pour un mana tout en creusant jusqu'à quatre cartes pour trouver votre recharge."
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "payoff-sorts",
+            "description": "Déclenche un point de dégât gratuit tout en remplaçant la carte et en optimisant vos prochains tours."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Izzet Burn & Spells",
             "grade": "A+",
             "winrateOrScore": "Score 29.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur de consistance numéro un qui alimente Delver, Firebrand Archer et Treasure Cruise."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Pauper Staples and Goodstuff",
+            "grade": "A+",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Auto-inclusion absolue dans tout deck bleu du cube pour stabiliser mana et pioches."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Contre gratuitement un Ponder tour 1 sur la pioche et peut dérailler une main gardée à un seul terrain."
+          },
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "disruption-bibliotheque",
+            "description": "Replace une carte de votre main sur le dessus de la bibliothèque et casse la séquence préparée par Ponder."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "defausse",
+            "description": "Anéantit la sélection de main construite par Ponder en vous arrachant deux cartes au hasard dès le tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence & Orzhov Extort : dans les guerres d'attrition, la qualité supérieure des pioches fait toute la différence.",
+            "Azorius Fliers & Golgari Recursion : permet de creuser précisément vers vos réponses clés (contres, anti-enchantements)."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & White Weenie : sur la pioche, dépenser ses premiers tours à cantriper sans poser de bloqueur peut coûter trop de points de vie."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -149,6 +204,24 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sneak_show",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cantrip"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Ponder · SLP 19 · EN.",
+      "tier": "B+",
       "metaBonus": 4,
       "metaRole": "support"
     }

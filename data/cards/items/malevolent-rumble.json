@@ -65,20 +65,65 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 42.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Leaf-Crowned Visionary combine le rôle de seigneur (+1/+1 aux autres Elfes) et de moteur de pioche récursif dans un corps à 2 manas, ce qui en fait une pièce de choix pour Golgari Elfes. Là où les decks tribaux s'essoufflent souvent après le tour pivot T4, payer {G} à chaque sort d'Elfe lancé transforme vos petits dorks en cantrips et alimente un snowball imparable. Son double coût vert {G}{G} et sa fragile endurance de 1 exigent cependant une base de mana solide et un bon timing.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Malevolent Rumble dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Si vous suspectez un anti-bête à 1 mana (Play with Fire, Lightning Bolt), attendez d'avoir du mana disponible au tour 3–4 pour lancer Leaf-Crowned Visionary suivi d'un Elfe à 1 mana et piocher immédiatement une carte. La capacité se déclenche au lancement (cast), donc vous piochez même si l'Elfe suivant est contré. Priorisez sa survie en ne la lançant pas en attaque suicidaire.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "enabler",
+            "description": "Fournit tout le mana vert nécessaire pour payer le {G} de pioche sur chaque Elfe que vous enchaînez."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "synergy",
+            "description": "Les Elfes à 1 mana deviennent des créatures 2/2 qui se remplacent pour seulement 2 manas au total."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "combo",
+            "description": "Permet de vider votre main d'Elfes tout en piochant continuellement pour trouver Craterhoof Behemoth ou Ezuri."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A+",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "B+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Seigneur et moteur de pioche à 2 manas qui résout le problème d'essoufflement de la tribu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "counter",
+            "description": "Avec 1 seul point d'endurance, elle meurt sur le moindre burn à 1 mana avant de rentabiliser sa pioche."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "counter",
+            "description": "X=1 tue Visionary immédiatement, retirant son bonus +1/+1 et exposant le reste de votre plateau."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "counter",
+            "description": "Empêche d'enchaîner plusieurs pioches par tour avec sa capacité déclenchée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent (Anges, 5-Color) : son moteur de pioche vous permet de reconstruire instantanément après les échanges.",
+            "Izzet Sorciers : sa pioche au lancement génère de la valeur même à travers les contre-sorts."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : trop fragile face aux pings et dégâts directs bon marché.",
+            "Mardu Vampires Aristocrates : The Meathook Massacre et les anti-bêtes noirs la neutralisent facilement."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -126,20 +171,75 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "La meilleure carte verte du cube : pour {1}{G}, elle connecte absolument tous les moteurs verts du format en un seul sort ! Elle creuse 4 cartes pour sélectionner n'importe quel permanent (terrain inclus), alimente le cimetière de 3 cartes pour Golgari/Délire/Hollow Marauder, et crée un Rejeton Eldrazi 0/1 qui vous propulse directement à 4 mana dès le tour pivot (T3) tout en déclenchant les synergies de jetons et de sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Lancez-la au tour 2 sans hésiter : elle garantit votre 3e terrain si votre main est courte, ou va chercher votre meilleure menace à 4 mana que vous poserez aussitôt au tour 3 en sacrifiant le Rejeton. Ne sous-estimez pas les usages secondaires du Rejeton 0/1 : il peut chump-bloquer (et être sacrifié après blocage si besoin), valider les trois créatures de Dundoolin Weaver, déclencher Rosie Cotton ou payer Deadly Dispute.",
+        "keySynergies": [
+          {
+            "cardName": "Archfiend of Sorrows",
+            "synergyType": "Auto-meule",
+            "description": "Envoie le démon au cimetière tout en créant le Rejeton Eldrazi qui permet de l'Exhumer dès le tour 4 !"
+          },
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "Jetons",
+            "description": "Créer le jeton Rejeton Eldrazi déclenche Rosie Cotton pour poser un marqueur +1/+1 gratuit pendant que vous sélectionnez votre meilleur permanent."
+          },
+          {
+            "cardName": "Hollow Marauder",
+            "synergyType": "Cimetière",
+            "description": "Alimente simultanément la réduction de coût en créatures au cimetière et le mana via le Rejeton pour poser un 4/2 volant dès le tour 3 ou 4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
             "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Moteur suprême du deck : auto-meule, sélection de permanents, sacrifice et accélération vers le tour 3."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "A+",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Génère un Rejeton Eldrazi dès le tour 2 tout en trouvant vos payoffs de ramp ou vos terrains clés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "Contre",
+            "description": "Contrer le meilleur tour 2 vert du cube pour un seul {U} vous prive simultanément de la sélection, de la meule et du Rejeton."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "Contre",
+            "description": "Contrer Malevolent Rumble au tour 2 ou 3 empêche votre sortie fluide et vous prive de votre avance au tour pivot."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Hate Cimetière",
+            "description": "Nettoie les cartes clés envoyées au cimetière si vous comptiez les exploiter pour la récursion ou Délire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Contrôle (Orzhov, Golgari, Gruul) : sélection de permanent + carburant cimetière + rampe T3 dans une carte à 2 mana crée un avantage structurel immédiat.",
+            "Boros Aggro : le jeton 0/1 absorbe une attaque tout en vous aidant à toucher votre bloqueur ou votre 3e terrain."
+          ],
+          "unfavorable": [
+            "Dimir Tempo avec contre-sorts précoces : Spell Snare et Mana Leak au tour 2 restent la seule vraie façon de vous empêcher d'encaisser la valeur.",
+            "Aucun véritable mauvais matchup : la carte est un premier pick universel dans presque tout deck vert."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

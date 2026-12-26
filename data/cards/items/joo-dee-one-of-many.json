@@ -75,20 +75,75 @@
         "exponential"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur de sacrifice et de clonage unique dans le cube, Joo Dee, One of Many transforme chaque artefact ou créature jetable en une nouvelle copie 2/2 d'elle-même accompagnée d'un Surveil 1, pour seulement {B} par tour. Si l'adversaire la laisse se dégager au tour pivot T3-T4 dans un deck Rakdos Artifacts ou Golgari Food, les copies se multiplient de façon exponentielle tout en déclenchant en continu Oni-Cult Anvil, Marionette Apprentice et Ravenous Squirrel. Elle souffre uniquement de son mal d'invocation et de son profil 2/2 vulnérable aux anti-bêtes à un mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-la tour 2 puis activez-la dès le tour 3 en phase principale (activation rituel uniquement) en sacrifiant un jeton Food, Indice, Trésor, Construct ou Shambling Ghast : vous gardez la nouvelle copie 2/2, qui pourra elle aussi s'activer au tour suivant ! Même sans autre carburant, activer Joo Dee pour sacrifier la copie fraîchement créée reste utile pour déclencher Surveil 1, une arrivée en jeu et une mort de créature (Marionette Apprentice, Morbid Opportunist). Ne l'envoyez pas dans un mauvais blocage avant d'avoir lancé la multiplication.",
+        "keySynergies": [
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "payoff",
+            "description": "Chaque activation crée une copie et sacrifie un permanent, drainant l'adversaire tout en agrandissant votre armée de 2/2."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "engine",
+            "description": "Sacrifier un jeton artefact à Joo Dee déclenche Anvil pour créer un nouveau Construct qui nourrira la prochaine copie."
+          },
+          {
+            "cardName": "Ravenous Squirrel",
+            "synergyType": "payoff",
+            "description": "Chaque activation de Joo Dee sacrifie un artefact ou une créature, posant des marqueurs +1/+1 en continu sur l'Écureuil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B-",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
             "winrateOrScore": "Score 27.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Sacrifie les Constructs, Trésors et artefacts jetables pour bâtir une armée exponentielle de 2/2 tout en filtrant vos pioches."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B",
+            "winrateOrScore": "Score 27.3",
+            "comment": "Convertit les jetons Food en 2/2, alimente le cimetière via Surveil 1 et fait exploser Ravenous Squirrel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Grim Bauble",
+            "synergyType": "removal",
+            "description": "Élimine la 2/2 pour un mana avant qu'elle ne puisse se dégager et créer sa première copie."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "Réponse instantanée à un mana qui coupe le moteur avant le début de la multiplication."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Tue Joo Dee (force + endurance = 4) pour un seul mana noir avant qu'elle ne s'active."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control (si elle se dégage ne serait-ce qu'une fois, ses copies 2/2 et son Surveil 1 débordent les anti-bêtes 1-pour-1)",
+            "Orzhov Recursion & ETB Grind (domine la bataille d'attrition en convertissant chaque petit jeton en menace 2/2)"
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant (corps 2/2 lent qui meurt facilement sur les anti-bêtes à un mana avant de s'activer)",
+            "Rakdos Artifacts & Sacrifice (le miroir dispose de nombreux anti-bêtes bon marché comme Grim Bauble et Torch the Tower)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -70,20 +70,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Carte de rang A dans ce cube, Grim Bauble combine un anti-bête à un mana (-2/-2) qui nettoie la quasi-totalité des tours 1 et 2 adverses avec un permanent artefact résiduel à très haute synergie. Il alimente simultanément les moteurs Rakdos (Oni-Cult Anvil, Marionette Apprentice, Deadly Dispute) et les boucles de rebond Azorius/Orzhov/Dimir (Sunpearl Kirin, Nurturing Pixie) qui le recyclent en anti-bête répétable. Sa capacité de sacrifice à {2}{B} pour Surveil 2 évite qu'il ne devienne inutile en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le tôt pour abattre une menace clé à 2 d'endurance (Tough Cookie, Nurturing Pixie, Coruscation Mage, Deep-Cavern Bat), puis conservez l'artefact en jeu pour vos moteurs. Ne vous pressez pas d'activer le Surveil 2 pour {2}{B} : le Bauble vaut bien plus sacrifié à Oni-Cult Anvil ou remonté en main par Sunpearl Kirin. Pensez que l'effet -2/-2 est une capacité déclenchée d'arrivée en jeu (vitesse rituel), vulnérable aux tricks instantanés adverses.",
+        "keySynergies": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce",
+            "description": "Remonte Grim Bauble avec le Flash pour rejouer son effet -2/-2 au tour suivant tout en installant une pression aérienne."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "engine",
+            "description": "Sacrifie le Grim Bauble déjà rentabilisé pour drainer 1 PV et créer un jeton Construct 1/1."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "bounce",
+            "description": "Remonte Grim Bauble pour {W}, transforme Pixie en 3/3 vol et recharge votre anti-bête à un mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Rakdos Artifacts & Sacrifice",
             "grade": "A",
             "winrateOrScore": "Score 33.6",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Anti-bête tour 1 qui laisse un artefact sur table pour Oni-Cult Anvil, Deadly Dispute et Cranial Ram."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "A-",
+            "winrateOrScore": "Score 33.6",
+            "comment": "Devient un anti-bête répétable dès qu'il est remonté par Nurturing Pixie ou Sunpearl Kirin, ou réanimé par Hero of the Dunes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Plumecreed Escort",
+            "synergyType": "protection",
+            "description": "Donne Défense talismanique à la cible en réponse à la capacité d'arrivée en jeu, neutralisant totalement le -2/-2."
+          },
+          {
+            "cardName": "Monstrous Rage",
+            "synergyType": "counter",
+            "description": "Augmente l'endurance de la cible de +2 à vitesse d'éphémère, lui permettant de survivre au -2/-2."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "hate",
+            "description": "Détruit le Bauble résiduel avant qu'il ne soit remonté ou sacrifié tout en posant une 2/2 sur le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant (élimine presque tous les tours 1-2 pour un mana en laissant un artefact utile)",
+            "Azorius Fliers & Bounce Value (tue Nurturing Pixie, Sunpearl Kirin et Floodpits Drowner avant qu'ils ne créent une boucle)"
+          ],
+          "unfavorable": [
+            "Simic Eldrazi Spawn & Ramp (insuffisant contre les créatures à 3+ d'endurance dès le tour pivot T3-T4)",
+            "Gruul Ramp, Fight & Landfall (les menaces à forte endurance résistent aisément au -2/-2)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

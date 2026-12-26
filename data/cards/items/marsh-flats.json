@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Marsh Flats est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 43.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Fetchland premium du cube, Marsh Flats dépasse largement le seul duo blanc/noir grâce à la présence conjointe des bilands originaux (Scrubland, Badlands, Underground Sea, Bayou, Savannah, Tundra, Plateau), des shocklands et des Triomes. Elle fixe jusqu'à cinq couleurs sans ralentir votre Tour Pivot T4, alimente le cimetière dès le T1 pour Deathrite Shaman ou la récursion, et offre un double déclencheur Landfall. C'est une pièce maîtresse de presque tous les decks touchant au blanc ou au noir, et un premier choix naturel en draft pour rester ouvert.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Marsh Flats dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Conservez Marsh Flats non sacrifiée jusqu'à la fin du tour adverse pour aller chercher un Triome engagé sans perdre de tempo, ou cherchez un biland/shockland détapé en réponse si vous avez besoin de mana immédiat. Planifiez votre recherche selon vos doubles coûts colorés des tours 2 et 3 (Sorin, Imperious Bloodlord, Adeline, Kaalia). Contre un deck agressif rouge, privilégiez un biland ou un terrain de base plutôt qu'un shockland détapé à 3 PV cumulés.",
+        "keySynergies": [
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Carburant cimetière",
+            "description": "Exiler Marsh Flats du cimetière accélère votre mana dès le tour 2 dans n'importe quelle couleur, transformant le chaman en accélérateur de premier plan."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "Récursion de terrain",
+            "description": "Permet de rejouer Marsh Flats chaque tour pour garantir tous vos land drops, épurer votre bibliothèque et fixer toutes vos couleurs."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "Double Landfall",
+            "description": "Chaque Marsh Flats génère deux déclencheurs Landfall (à son arrivée puis à celle du terrain cherché), produisant immédiatement 2 jetons Trésor ou Nourriture."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixe parfaitement le noyau noir/blanc/rouge via Scrubland, Badlands, Blood Crypt, Godless Shrine ou Savai Triome."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Sécurise les doubles coûts blancs et noirs tout en ouvrant facilement un splash de troisième couleur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Si le fetch esquive la destruction en se sacrifiant, le biland ou Triome non-base qu'il va chercher reste exposé à Wasteland dès le tour suivant."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut détruire le terrain clé (biland ou Triome) récupéré par Marsh Flats pour vous couper d'une couleur essentielle."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression aux PV",
+            "description": "Rend la perte de PV cumulée (fetch + shockland détapé) particulièrement douloureuse dans une course contre rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Multicolores et Midrange (Mardu Vampires, Orzhov Anges, 5-Color Legends), où l'accès aux bilands détapés comme aux Triomes maximise la stabilité dès le T1.",
+            "Izzet Sorciers et Contrôle, où fetcher un Triome en fin de tour adverse optimise chaque mana sans sacrifier le tempo."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, si vous êtes contraint de payer 1 PV pour le fetch puis 2 PV pour un shockland détapé afin de tenir la courbe.",
+            "Stratégies avec destruction de terrains (Wasteland, Strip Mine), qui vous forcent parfois à chercher un terrain de base plutôt qu'un Triome."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +197,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "tutor-land-swamp",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Marsh Flats · EXP 21 · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

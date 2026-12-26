@@ -60,20 +60,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 31.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Fixeur universel d'une flexibilité remarquable, Multiversal Passage comble exactement la couleur manquante de votre main à son arrivée, avec le choix entre payer 2 PV pour la jouer dégagée ou 0 PV engagée. Dans ce cube, son grand atout par rapport à un terrain pentacolore classique est qu'elle acquiert réellement le type de terrain de base choisi : elle débloque les checklands (Dragonskull Summit, Rootbound Crag, etc.) et apporte un nom de terrain unique pour Field of the Dead, sans jamais infliger de perte de PV récurrente après le tour où elle arrive.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Choisissez le type de terrain de base qui comble à la fois vos doubles coûts colorés à venir et la condition de vos checklands en main (ex. Montagne pour Dragonskull Summit, Forêt pour Sunpetal Grove). Ne payez les 2 PV que si vous avez une utilisation immédiate de ce mana pendant le tour ; sinon, posez-la engagée gratuitement (notamment au T1 sans drop à 1) pour préserver vos points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "Nom de terrain unique",
+            "description": "Fournit un nom de terrain unique supplémentaire pour atteindre le seuil des 7 terrains différents tout en fixant exactement la couleur qui vous manque."
+          },
+          {
+            "cardName": "Dragonskull Summit",
+            "synergyType": "Type de terrain de base",
+            "description": "En choisissant Marais ou Montagne à l'entrée de Multiversal Passage, vos checklands (Dragonskull Summit, Glacial Fortress, Rootbound Crag, etc.) arrivent dégagés."
+          },
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Fixage pentacolore",
+            "description": "Permet de combler précisément la cinquième couleur manquante et d'arriver dégagée pour lancer Jodah ou Atraxa au tour voulu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A",
             "winrateOrScore": "Score 31.1",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Fixeur modulable de premier choix qui comble toujours la couleur manquante et aide Field of the Dead."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A-",
+            "winrateOrScore": "Score 31.1",
+            "comment": "Sécurise le mana vert T1 pour le ramp ou le bleu/rouge T3–T5 pour Miirym et les dragons sans perte de PV récurrente."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Même en acquérant un type de terrain de base, Multiversal Passage reste un terrain non-base et peut être détruite par Wasteland."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit immédiatement ce fixeur polyvalent et peut vous couper de votre unique source d'une couleur de splash."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression aux PV",
+            "description": "Rend les 2 PV nécessaires pour la jouer dégagée très punitifs face à la pression continue des decks rouges."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks tricolores et 5-Color Chromatic Legends, où sa souplesse totale garantit la bonne couleur au moment du Tour Pivot T4.",
+            "Decks Midrange (Mardu Vampires, Orzhov Anges, Gruul Loups) qui peuvent la poser engagée au T1 gratuitement sans perdre la course."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, où payer 2 PV pour rester dans la courbe accélère directement l'horloge adverse.",
+            "Mono-W / Selesnya Humains Aggro, qui punit aussi bien la perte de tempo (si engagée) que la perte de 2 PV."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

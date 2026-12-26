@@ -69,20 +69,73 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Cryogen Relic est un moteur de pioche déguisé pour les decks Azorius Bounce : elle fait piocher à son arrivée ET lorsqu'elle quitte le champ de bataille, ce qui inclut le renvoi en main ! Bien que son coût initial et sa lenteur la rendent faible hors synergie, elle devient une véritable usine à cartes dans un cube où Sunpearl Kirin, Nurturing Pixie et Fear of Isolation recyclent vos permanents dès le tour 2-3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez Cryogen Relic au tour 2 pour piocher, puis renvoyez-la en main avec Nurturing Pixie, Sunpearl Kirin ou Fear of Isolation : sa capacité déclenchée en quittant le champ de bataille vous offre une carte gratuite avant même de la rejouer ! Si vous affrontez un deck agressif, utilisez son sacrifice pour {1}{U} en combat (après déclaration d'attaque) afin de poser un marqueur étourdissement sur un gros attaquant engagé tout en piochant.",
+        "keySynergies": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce_engine",
+            "description": "Remonte Cryogen Relic avec Flash : vous piochez sur son départ du jeu, puis à nouveau en la reposant, tout en déployant un volant 3/2."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "bounce_engine",
+            "description": "Pour un seul mana blanc, transforme Cryogen Relic en moteur de pioche répétable dès le tour 3."
+          },
+          {
+            "cardName": "Fear of Isolation",
+            "synergyType": "cost_offset",
+            "description": "Renvoyer Cryogen Relic en coût supplémentaire fait piocher une carte et annule totalement le désavantage de tempo du coût de renvoi."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Cible de bounce rêvée : remonter la relique fait piocher une carte, puis la rejouer en fait piocher une deuxième."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "C+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Sort non-créature et artefact jetable qui se recycle tout en nourrissant Third Path Iconoclast ou le sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counterplay",
+            "description": "La contre sur la pile pour {U}, vous privant à la fois de la pioche d'arrivée et de celle de départ."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "hand_disruption",
+            "description": "Retire la relique de votre main avant qu'elle ne puisse générer la moindre pioche ou synergie de bounce."
+          },
+          {
+            "cardName": "Remand",
+            "synergyType": "tempo_counter",
+            "description": "Retarde le moteur d'un tour tout en piochant, punissant l'investissement de mana sans impact immédiat sur la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & Dimir Control : le flot continu de cartes enterre les decks d'attrition qui échangent un-pour-un."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro : dépenser 2 mana au tour 2 sans bloquer laisse le champ libre aux sorties rapides d'Arabella ou Heartfire Hero."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

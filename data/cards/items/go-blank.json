@@ -63,20 +63,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D+ (Score : 18.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sort de défausse à 3 manas qui combine l'effet classique d'un Mind Rot avec un exil complet du cimetière adverse — un bonus crucial dans ce cube. Alors qu'un simple sort de défausse à 3 manas est parfois lent autour du tour pivot T4, la capacité de Go Blank à effacer instantanément les cibles de Snapcaster Mage, Lier, Reanimate, Unburial Rites ou Tenacious Underdog lui donne une vraie valeur stratégique. Elle reste toutefois faible en topdeck tardif et peu adaptée contre les decks aggro qui vident leur main rapidement.",
       "pedagogy": {
-        "howToPlay": "Jouez Go Blank sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Lancez Go Blank au tour 3 ou 4, quand l'adversaire a encore au moins deux cartes en main et commence à alimenter son cimetière. Contre Izzet Sorciers ou un deck Réanimation, attendez le moment où une carte clé (Flame of Anor, une grosse créature défaussée ou Tenacious Underdog) est déjà au cimetière afin d'obtenir un véritable 3-pour-1. Contre Gobelins ou Humains, privilégiez vos créatures et removals au tour 3 plutôt que de dépenser tout votre mana dans une défausse.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion de sorts",
+            "description": "Permet de relancer Go Blank en milieu de partie pour vider les dernières cartes adverses et nettoyer à nouveau le cimetière."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Disruption de main",
+            "description": "Retire la menace la plus urgente au tour 1 avant que Go Blank ne vide les ressources restantes et n'exile la carte déjà défaussée."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C+",
             "winrateOrScore": "Score 18.8",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Bonne option de disruption contre les decks contrôle, réanimation et Sorciers."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C",
+            "winrateOrScore": "Score 18.8",
+            "comment": "Utilitaire de contrôle efficace pour neutraliser le cimetière et les ressources adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Échange 2 manas contre 3 et protège à la fois la main et le cimetière du joueur bleu."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Punit durement un tap-out au tour 3 pour un seul mana bleu."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "Tempo / Contre-sort",
+            "description": "Renvoie Go Blank en main tout en piochant une carte, cassant complètement le rythme du tour 3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo : détruit leur main ET neutralise Snapcaster Mage et Lier, Disciple of the Drowned.",
+            "5-Color Chromatic Legends et decks Réanimation (Reanimate, Unburial Rites, Kethis) : supprime leurs ressources et leurs cibles de cimetière."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : dépenser 3 manas sans affecter le champ de bataille vous expose à une défaite rapide.",
+            "Mono-W / Selesnya Humains Aggro : la courbe basse vide leur main avant que Go Blank ne soit rentable."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "ninja-of-the-deep-hours",
   "name": "Ninja of the Deep Hours",
-  "oracleId": "22222222-bbbb-4000-8000-000000000001",
+  "oracleId": "1f3c2b00-0000-4ae1-9650-9553accac52e",
   "manaCost": "{3}{U}",
   "cmc": 4,
   "colors": [
@@ -66,26 +66,33 @@
       "cubeKey": "hugues_pauper",
       "fit": "build_around",
       "tier": "C-",
-      "archetypes": [],
+      "archetypes": [
+        "hugues:dimir_ninja_tempo"
+      ],
       "synergyTags": [
         "ninjutsu",
         "etb_reuse",
         "card_draw"
       ],
-      "scoreModifier": 0,
-      "analysis": "La signature du Pauper Tempo : posé pour 2 manas sur une créature non bloquée, il pioche immédiatement et remet en main Faerie Seer ou Thraben Inspector pour rejouer leur effet.",
+      "scoreModifier": 8,
+      "analysis": "Moteur de pioche emblématique de Dimir Ninjutsu & Ombre, Ninja of the Deep Hours transforme n'importe quelle petite menace évasive T1 en flux de cartes continu dès le T2, bien avant le tour pivot T4.5. Dans un cube sans planeswalkers où chaque 2-pour-1 pèse lourd, son corps 2/2 reste fragile mais son potentiel snowball décide des parties dès qu'il connecte deux fois.",
       "pedagogy": {
-        "howToPlay": "Attendez que l'adversaire déclare 'aucun bloqueur' avant d'annoncer le Ninjutsu. Remontez toujours une créature avec un effet d'arrivée en jeu bénéfique (Faerie Seer, Thraben Inspector). Gardez ensuite 1 ou 2 manas ouverts pour protéger le Ninja avec Counterspell ou Spell Pierce.",
+        "howToPlay": "Activez Ninjutsu {1}{U} après la déclaration des bloqueurs sur une créature non bloquée (vol ou ombre) afin de piocher immédiatement et de remonter une créature à ETB en main. Gardez ensuite Daze, Mana Leak ou un removal léger pour punir la réponse adverse et protéger le moteur. Évitez de le lancer au coût normal de {3}{U} sauf en fin de partie sur table vide.",
         "keySynergies": [
           {
             "cardName": "Faerie Seer",
-            "synergyType": "Moteur Perpétuel",
-            "description": "Créature vol T1 qui permet le Ninjutsu T2 puis se relance pour Scry 2 !"
+            "synergyType": "Enabler",
+            "description": "Vol T1 qui permet un Ninjutsu dès le T2 tout en réutilisant Scry 2 à chaque boucle."
           },
           {
-            "cardName": "Snuff Out",
-            "synergyType": "Protection Gratuite",
-            "description": "Permet de tuer un bloqueur adverse sans dépenser de mana avant d'attaquer."
+            "cardName": "Dauthi Slayer",
+            "synergyType": "Enabler",
+            "description": "L'ombre garantit un passage sans bloqueur pour déclencher Ninjutsu de façon fiable."
+          },
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "Blink/Rejeu",
+            "description": "Remonté en main par Ninjutsu, il génère un nouvel Indice pour maximiser la valeur en Azorius/Esper."
           }
         ],
         "archetypeFit": [
@@ -94,19 +101,56 @@
               "U",
               "B"
             ],
-            "archetype": "Dimir Ninjas",
-            "grade": "S",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "A-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Le cœur stratégique de l'archétype le plus compétitif du format."
+            "comment": "Payoff central de l'archétype : convertit l'évasion T1-T2 en avantage de cartes décisif."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Excellent sur Faerie Seer ou Thraben Inspector pour rejouer leurs ETB tout en piochant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine le Ninja dès son arrivée en jeu avant l'étape des dégâts de combat pour un mana."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "Removal",
+            "description": "Tue le 2/2 en éphémère après Ninjutsu pour couper net la pioche à coût minimal."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Sweeper",
+            "description": "Nettoie à la fois le Ninja et ses petits enablers évasifs sans avoir besoin de cibler."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : punit les sorties lentes sans bloqueurs aériens ni removals T2.",
+            "Rakdos Pestilence Attrition : l'avantage de cartes précoce force le contrôle à dépenser ses ressources dans l'urgence."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : la densité de burn à 1 mana tue le Ninja avant qu'il ne pioche.",
+            "Azorius Fliers & ETB Value : les bloqueurs volants (Kor Skyfisher, Stormfront Pegasus) ferment facilement les attaques."
+          ]
+        }
       },
       "keyPairs": [
         "Counterspell",
         "Snuff Out"
       ],
-      "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   },
   "frenchName": "Ninja des heures noires",

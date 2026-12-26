@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Snapcaster Mage est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -75,20 +76,75 @@
         "spellslinger"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A (Score : 36.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Pilier absolu d'Izzet Sorciers et meilleure carte bleue de tempo du cube : Snapcaster Mage combine un corps de Sorcier avec Flash et un 2-pour-1 immédiat dès le tour pivot T4. Il rejoue vos meilleurs removals, cantrips ou Flame of Anor tout en activant les synergies tribales Humains et Sorciers. Sa seule limite est sa dépendance à un cimetière déjà alimenté et à un coût de mana suffisant pour lancer le sort ciblé dans le même tour.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Gardez toujours du mana ouvert pour le lancer en fin de tour adverse ou en réponse à une menace, ce qui maximise l'effet de surprise et permet aussi de bloquer un attaquant à 1 ou 2 d'endurance. Dans Izzet Sorciers, flashez-le avant de résoudre Flame of Anor afin de choisir deux modes immédiatement. N'oubliez pas que la capacité de flashback expire à la fin du tour : vérifiez bien votre mana disponible avant de cibler le sort.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Combo tribale",
+            "description": "Snapcaster Mage arrive en Flash pour activer le bonus Sorcier, puis redonne le flashback à Flame of Anor pour un 4-pour-1 dévastateur."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink / Valeur",
+            "description": "Rebondir Snapcaster Mage deux fois en deux tours permet de rejouer deux sorts clés du cimetière pour un seul mana blanc."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Tempo / Burn",
+            "description": "Rejouer Lightning Bolt pour 3 manas totaux en Flash élimine un seigneur tribal ou conclut la partie directement aux points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Meilleur Sorcier du cube : active Flame of Anor avec Flash et double l'impact de tous vos éphémères et rituels."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Azorius / Bant Blink & Contrôle",
             "grade": "A",
             "winrateOrScore": "Score 36.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Cible de choix pour Ephemerate et Barrin afin de recycler Swords to Plowshares ou Counterspell."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Haine de cimetière",
+            "description": "Exile l'éphémère ou le rituel ciblé dans le cimetière en réponse au déclencheur d'arrivée en jeu de Snapcaster Mage."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Haine de cimetière",
+            "description": "Peut exiler en vitesse éphémère le sort visé dans le cimetière tout en infligeant 2 dégâts à son contrôleur."
+          },
+          {
+            "cardName": "Go Blank",
+            "synergyType": "Haine de cimetière",
+            "description": "Vide votre main et exile l'intégralité de votre cimetière, privant Snapcaster Mage de toute cible utile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins & Mono-W Humains : recycle les removals à bas coût (Lightning Bolt, Swords to Plowshares) tout en offrant un bloqueur surprise en Flash.",
+            "Contrôle & Miroir Izzet : génère un avantage de cartes décisif en rejouant Counterspell ou Expressive Iteration."
+          ],
+          "unfavorable": [
+            "Golgari / Mardu avec haine de cimetière (Deathrite Shaman, Unlicensed Hearse) : son déclencheur peut être neutralisé facilement.",
+            "Decks à gros permanents non-gérables par burn (Temur Dragons) si votre cimetière ne contient que des dégâts directs."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -159,6 +215,21 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "triggered-ability",
+        "synergy-instant",
+        "invitational-card"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Snapcaster Mage · PPRO 2016 · EN.",
+      "tier": "A-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Mage lancevif",

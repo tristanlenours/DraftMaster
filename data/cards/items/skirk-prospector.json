@@ -69,20 +69,59 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D+ (Score : 19.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Accélérateur explosif dédié à Rakdos Gobelins : il transforme chaque Gobelin ou jeton 1/1 en mana rouge immédiat, permettant de tricher la courbe et de déployer Muxus, Goblin Grandee ou Krenko, Mob Boss dès le tour 3 ou 4. En parallèle, c'est un moteur de sacrifice gratuit à vitesse d'éphémère qui protège vos déclencheurs de mort contre l'exil et nourrit les synergies aristocrates. Seul et sans armée de Gobelins, il reste une 1/1 fragile à faible impact individuel.",
       "pedagogy": {
-        "howToPlay": "Jouez Skirk Prospector sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne sacrifiez vos Gobelins que pour un saut de tempo décisif (Muxus T4, Krenko + activation, ou un seigneur donnant la célérité) ou en réponse à un anti-bête/exil (Swords to Plowshares, Sunfall) pour sauver de la valeur. Avec Mogg War Marshal, sacrifiez le Marshal à l'entretien avant son écho pour transformer une carte à 2 manas en 3 manas rouges.",
+        "keySynergies": [
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "accélération",
+            "description": "Skirk Prospector permet de lancer Muxus dès le tour 3-4 en sacrifiant 2 ou 3 Gobelins bon marché."
+          },
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "génération de mana",
+            "description": "Génère trois corps Gobelins pour 2 manas, convertibles en 3 manas rouges immédiats via Skirk Prospector."
+          },
+          {
+            "cardName": "Pashalik Mons",
+            "synergyType": "sacrifice",
+            "description": "Chaque Gobelin sacrifié pour du mana inflige en plus 1 dégât à n'importe quelle cible grâce à Pashalik Mons."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
             "winrateOrScore": "Score 19.0",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Moteur de ramp explosif et sac outlet gratuit pour propulser Muxus et Krenko avant le tour pivot."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "anti-bête multiple",
+            "description": "Nettoie Skirk Prospector et un autre Gobelin en un seul sort, coupant net l'accélération."
+          },
+          {
+            "cardName": "Linvala, Keeper of Silence",
+            "synergyType": "remplacement",
+            "description": "Empêche d'activer la capacité de sacrifice (qui est une capacité activée non-mana ? Non : c'est une capacité de mana, mais attention ! Linvala ne bloque PAS les capacités de mana ; préférez donc un vrai counter comme The Meathook Massacre qui nettoie le board)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : permet de prendre de vitesse les decks ramp lents avec un Muxus T3-T4.",
+            "5-Color Chromatic Legends & Domain : punit les mains lentes à base de Triomes engagés par des sorties explosives."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : en miroir ou face aux petits burns, sa 1/1 meurt facilement sur un dégât résiduel.",
+            "Orzhov/Mono-W Anges & Clercs : sacrifier son board pour accélérer expose à un énorme désavantage de cartes face à Day of Judgment ou Sunfall."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

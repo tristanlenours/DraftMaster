@@ -78,20 +78,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 18.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Crib Swap est un anti-créature d'exil en éphémère à 3 manas qui sert de « liant universel » dans ce cube grâce à son type Kindred Instant doté du Changelin : il possède tous les types de créature dans toutes les zones (bibliothèque, main, pile, cimetière). L'exil est précieux au tour pivot T4 pour neutraliser définitivement les menaces indestructibles (Avacyn, Angel of Hope), la régénération d'Ezuri ou les déclencheurs de mort (Keiga, the Tide Star) et la réanimation (Reanimate). En contrepartie, son coût de {2}{W} est lourd et son inconvénient est amplifié dans un cube tribal : le jeton 1/1 offert à l'adversaire possède lui aussi le Changelin et profite de tous ses seigneurs.",
       "pedagogy": {
-        "howToPlay": "Jouez Crib Swap sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Réservez Crib Swap aux menaces majeures qui contournent la destruction classique (Avacyn, créatures récursives ou à effet de mort) plutôt qu'aux petites créatures tribales. Exploitez son statut de sort de tous les types pour le chercher avec un tuteur tribal (comme Goblin Matron) ou réduire son coût avant de le lancer en fin de tour. Évitez autant que possible de le jouer quand l'adversaire contrôle déjà plusieurs seigneurs, un Coat of Arms ou une synergie qui rentabilise immédiatement le jeton 1/1 Changelin (comme activer le mode Sorcier de Flame of Anor).",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Matron",
+            "synergyType": "tutor",
+            "description": "Parce que Crib Swap est un Kindred Instant avec Changelin, c'est une carte de Gobelin dans la bibliothèque : Goblin Matron peut le tutoriser dans un deck Mardu/Boros pour obtenir un exil en éphémère à la demande."
+          },
+          {
+            "cardName": "Herald's Horn",
+            "synergyType": "cost-reduction",
+            "description": "La réduction de coût de Herald's Horn s'applique à tous les sorts du type choisi (et pas uniquement aux créatures), ramenant Crib Swap à {1}{W} quelle que soit votre tribu."
+          },
+          {
+            "cardName": "Leaf-Crowned Visionary",
+            "synergyType": "engine",
+            "description": "Lancer Crib Swap compte comme lancer un sort d'Elfe, permettant de payer {G} pour piocher une carte et transformer cet exil en cantrip dans un deck Selesnya/Abzan Elfes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "C",
             "winrateOrScore": "Score 18.3",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Exil en éphémère tutorisable et réductible par les synergies tribales, mais le jeton Changelin donné à l'adversaire exige un bon timing."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Réponse d'exil utile contre les bombes indestructibles ou récursives, même s'il reste nettement moins efficace que Swords to Plowshares ou Path to Exile."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Coat of Arms",
+            "synergyType": "counter",
+            "description": "Le jeton 1/1 Changelin que vous offrez à l'adversaire partage un type de créature avec absolument toutes les créatures en jeu, pouvant devenir un monstre gigantesque sous Coat of Arms."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Crib Swap étant un sort non-créature, Thalia augmente son coût à {3}{W}, le rendant bien trop lent pour suivre le rythme du tour pivot T4."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Payer 3 manas pour un sort non-créature expose Crib Swap à un contre-sort à 1 mana comme Spell Pierce, créant une perte de tempo sévère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : l'exil en éphémère contourne l'indestructible d'Avacyn, Angel of Hope et prive Serra Paragon ou Karmic Guide de leurs cibles au cimetière.",
+            "Temur/5-Color Dragons Ramp & Bombes : neutralise proprement les gros Dragons (dont Keiga, the Tide Star sans déclencher sa mort), alors que le jeton 1/1 offert pèse peu dans un deck ramp."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn et Golgari Elfes Ramp & Swarm : donner un jeton 1/1 Changelin à une tribu riche en seigneurs (Goblin Chieftain, Elvish Archdruid, Ezuri) maintient leur masse critique sur table.",
+            "Izzet Sorciers Spells & Tempo : coûteux face aux contre-sorts (Counterspell, Spell Pierce), et le jeton Changelin laissé en jeu reste un Sorcier qui active les deux modes de Flame of Anor."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

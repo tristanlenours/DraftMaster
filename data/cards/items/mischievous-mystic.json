@@ -75,20 +75,73 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Mischievous Mystic est la pierre angulaire absolue de l'archétype Dimir Draw-Two (Tier A, Score 39.1) : pour 2 mana, ce volant 2/1 génère une armée de Fées 1/1 vol dès que vous piochez une deuxième carte dans un tour — y compris pendant le tour adverse ! Si elle survit ne serait-ce que deux cycles autour du tour pivot T3.5, elle submerge n'importe quel adversaire dans les airs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne jetez pas Mischievous Mystic à l'aveugle au tour 2 contre un deck plein d'antibêtes à 1 mana (Cut Down, Burst Lightning) si vous pouvez la poser au tour 3 avec un Brainstorm, un jeton Indice déjà en jeu ou une protection en main pour garantir au moins une Fée immédiate. L'astuce gagnante : essayez de piocher deux cartes pendant votre tour ET deux cartes pendant le tour adverse (via Deduce, Brainstorm ou deux Indices) pour produire jusqu'à deux Fées par cycle complet !",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "draw_two_enabler",
+            "description": "Pioche trois cartes pour un seul mana bleu en éphémère, déclenchant Mischievous Mystic à coup sûr pendant votre tour ou celui de l'adversaire."
+          },
+          {
+            "cardName": "Deduce",
+            "synergyType": "draw_two_enabler",
+            "description": "Pioche immédiate plus un jeton Indice : déclenche Mischievous Mystic à la demande à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Shoreline Looter",
+            "synergyType": "repeatable_draw",
+            "description": "Chaque attaque imblocable du Looter vous fait piocher une deuxième carte durant votre tour, créant une Fée 1/1 vol gratuitement chaque tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "A",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A+",
             "winrateOrScore": "Score 39.1",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Payoff n°1 de l'archétype : transforme chaque Brainstorm, Deduce et jeton Indice en menace aérienne."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "A-",
+            "winrateOrScore": "Score 39.1",
+            "comment": "Très forte aux côtés des cantrips (Brainstorm, Preordain, Expressive Iteration) pour inonder le ciel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "cheap_removal",
+            "description": "L'élimine pour un seul mana rouge dès son arrivée avant qu'elle ne produise la moindre Fée."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "cheap_removal",
+            "description": "Réponse instantanée à 1 mana noir (2+1 = 3) qui coupe le moteur avant qu'il ne s'emballe."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "cheap_removal",
+            "description": "La détruit avec -3/-3 en Flash en ignorant même une protection Hexproof de Plumecreed Escort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Food & Orzhov Recursion : les decks sans volants ni burns bon marché se font déborder très vite par l'essaim de Fées."
+          ],
+          "unfavorable": [
+            "Rakdos Artifacts & Boros Aggro : regorgent d'antibêtes à 1-2 mana (Burst Lightning, Torch the Tower, Cut Down, Grim Bauble) pour la punir immédiatement."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

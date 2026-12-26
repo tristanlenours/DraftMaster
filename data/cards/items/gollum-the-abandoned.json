@@ -73,20 +73,75 @@
         "sacrifice-outlet"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Créature légendaire d'attrition à deux manas, Gollum the Abandoned combine trois fonctions rares sur une seule carte : une pression immédiate (2/2 + 2 PV perdus dès son arrivée), une haine de cimetière intégrée en main deck contre Orzhov, Golgari et Sneaky Snacker, et une récursion infinie alimentée par vos artefacts ou créatures sacrifiables. Son incapacité à bloquer l'exclut des plans purement défensifs, mais en Rakdos Artifacts et Golgari Sacrifice il transforme les parties qui dépassent le tour pivot T3-T4 en horloge inévitable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le tour 2 pour imposer une horloge rapide, ou patientez d'un tour si votre adversaire s'apprête à mettre Sneaky Snacker ou une grosse cible de récursion au cimetière. Une fois échangé en attaque ou sacrifié à Deadly Dispute ou Oni-Cult Anvil, payez {2} et sacrifiez un jeton (Food, Construct, Indice) en rituel pour le reprendre en main et relancer le drain de 2 PV + exil. N'oubliez pas qu'il ne peut jamais bloquer : attaquez sans compter quand vous êtes en course.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "engine",
+            "description": "Produit des Constructs 1/1 à sacrifier pour reprendre Gollum en main, transformant chaque cycle de 4 manas en 2 PV perdus inévitables."
+          },
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "payoff",
+            "description": "Ajoute une perte de PV supplémentaire chaque fois que Gollum ou le permanent sacrifié pour le racheter quitte le jeu."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce",
+            "description": "En Orzhov/Esper agressif, remonter Gollum avec le Flash permet de rejouer le drain de 2 PV et l'exil de cimetière sans le sacrifier."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C-",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B",
             "winrateOrScore": "Score 24.4",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Draine 2 PV à chaque passage et se rachète facilement en sacrifiant un Construct, Trésor ou artefact jetable."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B-",
+            "winrateOrScore": "Score 24.4",
+            "comment": "Exile les cibles adverses tout en convertissant vos jetons Food superflus en drain répétable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "removal",
+            "description": "Tue la 2/2 et l'exile en remplacement, coupant définitivement sa capacité de retour depuis le cimetière."
+          },
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "removal",
+            "description": "Exile Gollum pour un mana sans jamais l'envoyer au cimetière."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile Gollum depuis votre cimetière avant que vous ne puissiez le reprendre en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind (exile leurs meilleures cibles de cimetière à répétition tout en drainant leurs PV)",
+            "Dimir Draw-Two & Control (punit Sneaky Snacker et maintient une horloge inévitable grâce à sa récursion)"
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant (son incapacité à bloquer en fait un poids mort dès que vous êtes sur la défensive)",
+            "Selesnya Go-Wide & Anthems (ne peut pas défendre contre un plateau large et sa boucle à 4 manas est trop lente en course)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

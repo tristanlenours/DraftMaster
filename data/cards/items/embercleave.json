@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Embercleave est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -69,20 +70,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Embercleave est le finisher de combat ultime des decks aggro et midrange rouges du cube : grâce au Flash et à sa réduction de coût par créature attaquante, elle arrive souvent pour {R}{R} dès le tour pivot T4 pour infliger une double initiative + piétinement fatale. Dans un cube tribal où les armées s'étalent vite (Gobelins, Loups, Humains), elle punit impitoyablement les bloqueurs et transforme n'importe quel gros attaquant en coup de grâce. Elle perd de sa superbe si votre plateau est vide ou si l'adversaire garde un removal instantané en main.",
       "pedagogy": {
-        "howToPlay": "Jouez Embercleave sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Attendez toujours l'étape de déclaration des bloqueurs pour lancer Embercleave : vous voyez exactement quel attaquant est non bloqué ou quel bloqueur vous pouvez écraser grâce à la double initiative et au piétinement. N'hésitez pas à attaquer avec des jetons sacrifiables uniquement pour réduire son coût de lancement jusqu'à {R}{R}. Évitez de la jouer à l'aveugle sur votre unique menace si l'adversaire a du mana blanc, noir ou rouge ouvert pour un removal instantané qui vous ferait perdre le combat.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Porteur & Réducteur",
+            "description": "Crée un attaquant supplémentaire en attaquant (réduisant Embercleave de 2 à elle seule) et possède une force énorme pour la double initiative."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "Essaim attaquant",
+            "description": "Produit des jetons attaquants chaque tour pour lancer Embercleave à bas coût et profite de son boost de force massif."
+          },
+          {
+            "cardName": "Reckless Stormseeker",
+            "synergyType": "Pression rapide",
+            "description": "Donne célérité et bonus de force pour déclencher un létal éclair dès le tour 4 avec Embercleave."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Les nombreux attaquants Gobelins la réduisent très vite à {R}{R} pour un létal surprise au T4."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Double initiative et piétinement sur un Loup-Garou massif closent la partie sur une seule attaque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole directement Embercleave avec son -2 et retourne votre meilleur équipement contre vous."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Hate artefact",
+            "description": "Détruit Embercleave à vitesse d'éphémère pendant le combat pour provoquer un échange désastreux."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal instantané",
+            "description": "Exile le porteur ciblé en réponse à l'attachement ou avant les dégâts de combat pour seulement 1 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm (le piétinement et la double initiative pulvérisent les petits bloqueurs chump-block)",
+            "Temur/5-Color Dragons Ramp & Bombes (conclut la partie au T4 avant que les gros Dragons ne stabilisent)"
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs (removals instantanés comme Swords to Plowshares et bloqueurs volants/lien de vie)",
+            "Izzet Sorciers Spells & Tempo (contre-sorts et Fading Hope punissent la tentative d'all-in au combat)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -118,6 +174,24 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:equipment",
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "gives-trample",
+        "combat-trick",
+        "triggered-ability"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Stoneforge et équipements, Gobelins et jetons. Embercleave · ELD 120 · EN.",
+      "tier": "C-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Taillebraise",

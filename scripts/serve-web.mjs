@@ -30,6 +30,9 @@ import { loadCoachContext } from "../src/cubes/coach-context.ts";
 import { CardCatalog } from "../src/cards/card-catalog.ts";
 import { MasterCardsIndex } from "../src/cards/master-cards-index.ts";
 import { toCardEvaluationInput } from "../src/cards/evaluation-input.ts";
+import { createDailyPick } from "../src/daily-pick/daily-pick.ts";
+import { createPublishedCubes } from "../src/daily-pick/cubes.ts";
+import { createDailyPickHttpHandler } from "../src/daily-pick/http-handler.ts";
 import { createDeckLabHttpHandler } from "../src/deck-lab/http-handler.ts";
 import { createPlayableCubes } from "../src/cube-workshop/playable-cube.ts";
 import { createWorkshopStore } from "../src/cube-workshop/store.ts";
@@ -545,17 +548,15 @@ export function createRequestHandler(options = {}) {
     if (!multiplayerArenaMetadata.has(cubeKey)) {
       multiplayerArenaMetadata.set(
         cubeKey,
-        readFile(join(cubeDirectory(cubeKey), "cubecobra-raw.json"), "utf8").then(
-          (text) => {
-            const raw = JSON.parse(text);
-            return new Map(
-              (raw.cards?.mainboard ?? []).flatMap((entry) => {
-                const details = entry.details;
-                return details?.oracle_id ? [[details.oracle_id, details]] : [];
-              }),
-            );
-          },
-        ),
+        readFile(join(cubeDirectory(cubeKey), "cubecobra-raw.json"), "utf8").then((text) => {
+          const raw = JSON.parse(text);
+          return new Map(
+            (raw.cards?.mainboard ?? []).flatMap((entry) => {
+              const details = entry.details;
+              return details?.oracle_id ? [[details.oracle_id, details]] : [];
+            }),
+          );
+        }),
       );
     }
     return multiplayerArenaMetadata.get(cubeKey);
@@ -590,6 +591,16 @@ export function createRequestHandler(options = {}) {
   const guildCubesHandler = createGuildCubesHttpHandler({
     cubes: guildCubes,
     allowChanges: authRequired,
+  });
+  const dailyPickHandler = createDailyPickHttpHandler({
+    dailyPick: createDailyPick({
+      directory: join(workshopDirectory, "daily-picks"),
+      ...createPublishedCubes(rootDir, async (oracleId) =>
+        Boolean((await loadMultiplayerCatalog()).getCardByOracleId(oracleId)),
+      ),
+      now: options.dailyPickNow ?? (() => new Date()),
+    }),
+    canRecord: authRequired,
   });
   const playableCubes = createPlayableCubes({
     workshop,
@@ -1020,6 +1031,9 @@ export function createRequestHandler(options = {}) {
       return;
     }
     if (await guildCubesHandler(req, res)) {
+      return;
+    }
+    if (await dailyPickHandler(req, res)) {
       return;
     }
     if (await proxyScansHandler(req, res)) {

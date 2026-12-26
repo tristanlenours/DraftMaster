@@ -26,6 +26,7 @@ describe("Cube Upgrade Advisor & AI Maybeboard Integration", () => {
     "nico_candyshop",
     "hugues_pauper",
     "cedric_cube",
+    "papayou_cube",
     "titou_arena_peasant_plus",
   ];
 

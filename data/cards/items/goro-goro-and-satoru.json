@@ -73,22 +73,63 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D- (Score : 17.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Kolaghan, the Storm's Fury est un finisseur Dragon agressif dont le Dash à {3}{B}{R} permet de frapper par surprise pour 5 dégâts volants tout en esquivant les rituels d'anti-bêtes et les rasages de plateau (Day of Judgment, Sunfall). Dans un deck Dragons, son déclencheur donne +1/+0 à toute votre armée pour chaque Dragon attaquant, ce qui transforme une table de deux ou trois dragons en attaque létale immédiate dès le tour 5. Hors synergie Dragons ou sans autres créatures attaquantes, elle reste toutefois un simple attaquant volant à 5 manas un peu linéaire.",
       "pedagogy": {
-        "howToPlay": "Jouez Goro-Goro and Satoru sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez majoritairement son coût de Dash ({3}{B}{R}) plutôt que de la lancer normalement : elle gagne la célérité, déclenche son bonus de +1/+0 dès le tour 5 et revient à l'abri en main contre les rituels adverses. Lancez-la normalement uniquement lorsque vous avez besoin d'un bloqueur 4/5 volant pour stabiliser ou si vous voulez garder votre mana disponible au tour suivant pour poser un second gros Dragon. N'oubliez pas que le bonus +1/+0 s'applique à TOUTES vos créatures, pas seulement aux Dragons, et se cumule pour chaque Dragon attaquant.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "combo",
+            "description": "Chaque fois que vous jouez Kolaghan en Dash, Miirym crée une copie jeton permanente de Kolaghan qui reste sur table et cumule les bonus d'attaque."
+          },
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "payoff",
+            "description": "Inflige des dégâts directs à chaque retour en Dash de Kolaghan, transformant chaque tour en burn répétable."
+          },
+          {
+            "cardName": "Sarkhan, Fireblood",
+            "synergyType": "ramp",
+            "description": "Accélère Kolaghan dès le tour 4 tout en fixant ses deux couleurs exigeantes ({B}{R})."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
-              "R",
-              "U"
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
             "winrateOrScore": "Score 17.0",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Finisseur explosif avec Dash qui démultiplie les dégâts des autres Dragons et esquive les rasages de table en rituel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile définitivement Kolaghan en éphémère lorsqu'elle attaque en Dash, privant le joueur de sa récursion."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Renvoie gratuitement Kolaghan en main avant qu'elle n'inflige ses dégâts de combat."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Neutralise pour 2 manas un sort à 5 manas, offrant un gain de tempo décisif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks contrôle reposant sur des rasages en rituel (Sunfall, Day of Judgment), impuissants face au Dash répété."
+          ],
+          "unfavorable": [
+            "Orzhov Anges et decks blancs avec bloqueurs volants et exils en éphémère qui punissent le Dash."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

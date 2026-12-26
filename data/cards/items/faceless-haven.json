@@ -69,20 +69,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Faceless Haven est un manland Changelin 4/3 vigilance à l'énorme potentiel dans un cube tribal, puisqu'une fois animé il possède tous les types de créature et reçoit les bonus de tous vos seigneurs (Gobelins, Elfes, Loups, Anges, Humains, Dragons, Vampires ou Sorciers). Attention toutefois à sa contrainte réelle : son activation coûte {S}{S}{S} (trois manas neigeux), ce qui la réserve aux decks mono-colores ou bicolores qui ont accès aux terrains de base neigeux à la station de terrains (et/ou Coldsteel Heart) et qui peuvent se permettre un terrain incolore. Quand la condition neigeuse est réunie, c'est une menace anti-sweeper redoutable dès le Tour Pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Faceless Haven sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Avant même de drafter Faceless Haven haut, vérifiez que votre base de mana comporte suffisamment de sources neigeuses (terrains de base neigeux ou Coldsteel Heart) pour réunir {S}{S}{S} de façon fiable dès le tour 4. Profitez de la vigilance pour attaquer tout en gardant un bloqueur 4/3 ou pour la réengager afin de payer un autre sort en seconde phase principale. Comme pour tout manland, évitez de l'animer dans un Lightning Bolt ou un anti-bête à 1 mana ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "Coldsteel Heart",
+            "synergyType": "mana_neigeux",
+            "description": "Artefact neigeux qui accélère votre mana tout en produisant un mana neigeux {S} pour aider à activer Faceless Haven plus vite."
+          },
+          {
+            "cardName": "Coat of Arms",
+            "synergyType": "synergie_tribale",
+            "description": "Possédant tous les types de créature une fois animé, Faceless Haven reçoit un bonus massif aux côtés de n'importe quelle tribu."
+          },
+          {
+            "cardName": "Goblin Chieftain",
+            "synergyType": "synergie_tribale",
+            "description": "Dans un pack rouge neigeux, donne célérité et +1/+1 à ce Gobelin 5/4 vigilance qui contourne les sweepers adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.1",
+            "comment": "En mono-blanc avec basiques neigeux, devient un Humain 4/3 vigilance qui résiste à Day of Judgment et grossit avec vos seigneurs."
+          },
+          {
+            "colors": [
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "B",
             "winrateOrScore": "Score 23.1",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Dans une version majoritairement mono-rouge neigeuse, profite de Goblin Chieftain et frappe très fort après un sweeper."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal_tempo",
+            "description": "Avec 3 d'endurance une fois animé, Faceless Haven tombe sur un simple Lightning Bolt pour 1 mana en créant un gros retard de tempo."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "Détruit Faceless Haven en tant que terrain non-base, que ce soit avant ou pendant son activation."
+          },
+          {
+            "cardName": "Path to Exile",
+            "synergyType": "removal_tempo",
+            "description": "Exile le 4/3 pour un mana blanc au moment où vous engagez trois sources neigeuses pour l'animer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks Contrôle à sweepers (Day of Judgment, Sunfall) : frappe pour 4+ chaque tour sans jamais être touché par les rituels anti-créatures.",
+            "Contre les decks Midrange qui échangent ressource pour ressource : un 4/3 vigilance gratuit issu d'un slot de terrain fait basculer la course."
+          ],
+          "unfavorable": [
+            "Contre Izzet Sorciers et Rakdos Burn : son endurance de 3 l'expose à Lightning Bolt, Abrade et Flame of Anor dès son animation.",
+            "Contre les bases de mana tricolores/5-couleurs : trop difficile à activer sans une forte densité de terrains neigeux."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -38,7 +38,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
@@ -69,20 +70,75 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Créature d'attrition incolore exemplaire qui coche toutes les cases du format Pauper : elle gagne 2 points de vie à l'arrivée, bloque un attaquant 2/2 et pioche une carte en mourant. Elle ne gagne pas la partie seule, mais elle achète exactement le temps et le 2-pour-1 dont ont besoin les decks midrange et contrôle pour franchir le tour pivot T4-T5 contre aggro. En bonus, son statut d'artefact et ses deux déclencheurs créent des synergies naturelles avec le rejeu et la récursion.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 3 contre les decks agressifs et cherchez activement à l'échanger au combat contre une 2/1 ou une 2/2 afin de déclencher la pioche rapidement. Évitez de le laisser sur la table face à un exil (Journey to Nowhere, Unmake) si vous avez une occasion de le sacrifier ou de l'échanger en combat. Avec Kor Skyfisher, vous pouvez le remonter pour regagner 2 points de vie contre burn, même si le laisser mourir reste votre priorité pour piocher.",
+        "keySynergies": [
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Boucle de récursion",
+            "description": "Permet de le ramener sans fin du cimetière pour générer un flux constant de points de vie et de pioches."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "Récursion peu chère",
+            "description": "Le réanime pour {B} afin de regagner 2 points de vie et remettre un bloqueur cantrip en jeu."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Rejeu ETB",
+            "description": "Peut le remonter en main pour répéter le gain de 2 points de vie face à Red Deck Wins."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bloqueur parfait contre aggro qui peut être rejoué par Kor Skyfisher pour regagner 2 points de vie."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Cible excellente à recycler avec Tortured Existence ou Unearth pour boucler gain de vie et pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Exil",
+            "description": "L'exile proprement et vous prive de la pioche à la mort."
+          },
+          {
+            "cardName": "Oblivion Ring",
+            "synergyType": "Exil",
+            "description": "Neutralise le Renard sans jamais déclencher son déclencheur de mort."
+          },
+          {
+            "cardName": "Pillory of the Sleepless",
+            "synergyType": "Neutralisation",
+            "description": "L'empêche de bloquer et de mourir au combat tout en annulant le gain de vie initial."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : absorbe 2 dégâts à l'arrivée, bloque un attaquant et vous rend une carte.",
+            "White Weenie & Equipment : freine la sortie terrestre et garantit un échange positif."
+          ],
+          "unfavorable": [
+            "Green Ramp & Big Bodies : une 2/2 met trop peu de pression pour empêcher le ramp de dérouler.",
+            "Azorius Fliers & ETB Value : les volants passent par-dessus sans avoir à déclencher sa pioche."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -115,6 +171,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "pure-draw",
+        "draw",
+        "card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Filigree Familiar · CMR 308 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

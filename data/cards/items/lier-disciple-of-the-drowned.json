@@ -75,20 +75,78 @@
         "flashback"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A (Score : 39.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Lier, Disciple of the Drowned est l'un des moteurs de valeur les plus puissants du cube (Tier A) et le sommet de courbe rêvé d'Izzet Sorciers. En donnant le Flashback à tous les éphémères et rituels de votre cimetière et en rendant tous les sorts impossibles à contrer, il transforme instantanément votre cimetière en une seconde main massive dès le T5. Sa règle « Spells can't be countered » est toutefois symétrique : elle désactive vos propres contre-sorts tant que Lier est sur table, ce qui demande un deckbuilding orienté burn, bounce et pioche plutôt que contre-sorts purs.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Lier, Disciple of the Drowned dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Posez Lier idéalement au T6+ pour pouvoir rejouer immédiatement un sort à 1-2 manas (Lightning Bolt, Preordain, Swords to Plowshares, Fading Hope) avant que l'adversaire ne puisse le tuer. N'oubliez pas que vos contre-sorts ne fonctionnent plus quand Lier est en jeu, mais les sorts de renvoi de sort comme Venser, Shaper Savant ou Reprieve fonctionnent toujours ! Attention aussi au deckbuilding : privilégiez les removals, le burn et la pioche plutôt qu'un excès de Counterspells si Lier est votre plan A.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "combo",
+            "description": "Lier est un Sorcier et lui donne Flashback : vous pouvez lancer Flame of Anor deux fois pour infliger 10 dégâts et piocher 4 cartes !"
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "engine",
+            "description": "Déclenche une pioche supplémentaire sur chaque sort rejoué en Flashback, créant une boucle de card advantage imbattable."
+          },
+          {
+            "cardName": "Expressive Iteration",
+            "synergyType": "engine",
+            "description": "Rejouable depuis le cimetière pour 2 manas, générant encore plus de cartes et de terrains sans jamais manquer de souffle."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A+",
             "winrateOrScore": "Score 39.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Sorcier légendaire qui rejoue Flame of Anor, Lightning Bolt et Expressive Iteration à l'infini depuis le cimetière."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 39.0",
+            "comment": "Moteur de récursion de sorts colossal dans les versions riches en removals, ramp et pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Renvoie Lier gratuitement en main avant que vous n'ayez la priorité au tour suivant pour rentabiliser le cimetière."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Vide méthodiquement votre cimetière de ses meilleurs sorts, coupant tout le carburant de Lier."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "hate",
+            "description": "L'exile pour 1 mana en éphémère (attention, Lier rend le Swords incounterable aussi !)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle Bleu et Izzet Sorciers axé contre-sorts, dont tous les Counterspells deviennent morts dès que Lier touche le board.",
+            "Contre Mardu Vampires et Gruul Loups, où rejouer vos removals et votre burn depuis le cimetière détruit toute leur pression."
+          ],
+          "unfavorable": [
+            "Contre les decks blancs jouant Karakas ou les decks noirs/artefacts avec Unlicensed Hearse et Deathrite Shaman.",
+            "Contre les sorties explosives de Temur Dragons ou Gobelins si vous ne pouvez pas stabiliser avant le T5."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

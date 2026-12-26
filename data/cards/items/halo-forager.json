@@ -74,21 +74,73 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Créature volante de valeur en milieu et fin de partie pour les decks Dimir, Esper ou Grixis riches en éphémères et rituels peu coûteux. Contrairement aux 3-drops de tempo, Halo Forager n'est pas destinée à être jouée nue au T3 : son véritable rôle intervient au T5-T6, lorsqu'elle permet de relancer gratuitement un removal (Cut Down, Fell, Burst Lightning) ou un cantrip depuis N'IMPORTE QUEL cimetière tout en ajoutant 3 de force volante. Sa fragilité (3/1) et son absence de flash la rendent toutefois plus lente et situationnelle que les meilleurs moteurs du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Résistez à la tentation de la jouer au T3 sans payer {X} sauf si vous devez absolument exercer une pression aérienne immédiate. Avant de la lancer au T5+, inspectez aussi le cimetière ADVERSE : voler un Fell, un Burst Lightning ou un Deduce adverse tout en posant une 3/1 vol crée un renversement majeur. Notez que le coût total est {1}{U}{B} + {X} : planifiez votre mana à l'avance et n'oubliez pas que le sort relancé sera exilé ensuite.",
+        "keySynergies": [
+          {
+            "cardName": "Deduce",
+            "synergyType": "Cible de flashback",
+            "description": "Pour 5 mana au total (X=2), vous posez une 3/1 vol, piochez une carte et créez un Indice en un seul coup."
+          },
+          {
+            "cardName": "Fell",
+            "synergyType": "Cible de flashback",
+            "description": "Pour 5 mana au total (X=2), Halo Forager devient un Ravenous Chupacabra volant 3/1 en rejouant un Fell depuis l'un des deux cimetières."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Bounce récursif",
+            "description": "Remonter Halo Forager en main avec Kirin permet de rejouer un second sort depuis un cimetière et de protéger son corps fragile 3/1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 22.7",
+            "comment": "Excellent 2-pour-1 au T5+ en rejouant Deduce, Fell ou Brainstorm depuis l'un des deux cimetières."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "DIMIR CONTROL",
-            "grade": "D+",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "C",
             "winrateOrScore": "Score 22.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "En splash noir (Esper), se combine très bien avec Sunpearl Kirin pour réutiliser plusieurs fois son effet d'arrivée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Hate cimetière",
+            "description": "Exile le cimetière ciblé en réponse à son arrivée, vous laissant avec une simple 3/1 pour 3 mana."
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "Removal léger",
+            "description": "Son endurance de 1 la rend vulnérable au moindre dégât à 1 mana rouge."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "Anti-endurance 1",
+            "description": "Inflige 1 dégât à toutes vos créatures, balayant Halo Forager en dommage collatéral sans même la cibler."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Grind & Dimir Control : les cimetières se remplissent d'excellents removals et piocheurs à relancer pour un avantage de cartes décisif."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro : trop lente à 5+ mana et son corps 3/1 meurt au moindre jeton ou ping."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

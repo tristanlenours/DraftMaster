@@ -44,7 +44,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.0).",
@@ -76,23 +77,93 @@
         "power-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un cogneur vert très agressif (5/4 pour 4) conçu pour convertir les sorties vertes rapides en kills explosifs au Tour Pivot T3-T4. Dès qu'une autre créature de force 3 ou plus partage le plateau (ou un équipement/buff), Formidable donne la célérité à Surrak dès son arrivée, puis à tous vos gros thons suivants comme Craterhoof ou Inferno Titan. Moins polyvalent que Questing Beast, il brille dans les courbes Gruul et Mono-Vert qui veulent punir les decks lents avant leurs sweepers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Comptez votre force totale avant de le lancer : Surrak contribue déjà à 5 sur les 8 nécessaires pour Formidable, il suffit donc de 3 de force sur table (par exemple un tour 2-3 agressif ou deux créatures) pour qu'il gagne lui-même la célérité au début du combat. S'il reste en jeu, vos menaces suivantes (Elder Gargaroth, Primeval Titan, Grave Titan) attaqueront immédiatement le tour où elles arrivent. Attention à sa fragilité à 4 d'endurance face aux dégâts directs rouges ou aux bloqueurs à 4 de force.",
+        "keySynergies": [
+          {
+            "cardName": "Strangleroot Geist",
+            "synergyType": "synergy",
+            "description": "Arrive tôt avec 2 ou 3 de force (avec Survivance) pour activer Formidable dès le tour où Surrak touche la table."
+          },
+          {
+            "cardName": "Primeval Titan",
+            "synergyType": "payoff",
+            "description": "Recevoir la célérité grâce à Surrak permet de déclencher deux fois la recherche de terrains dès le tour d'arrivée du Titan."
+          },
+          {
+            "cardName": "Elder Gargaroth",
+            "synergyType": "payoff",
+            "description": "Compense le principal défaut du Gargaroth en le faisant attaquer immédiatement pour déclencher sa valeur dès le tour 5."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Excellent T3-T4 qui s'auto-donne la célérité ou accélère les menaces suivantes à 5-6 manas."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B-",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Donne la célérité aux gros finishers verts qui manquent normalement d'impact immédiat."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "counter",
+            "description": "Ses 4 d'endurance le laissent exactement à portée de ce removal rouge à un mana, offrant un énorme gain de tempo."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile avant le début de la phase de combat, empêchant le déclencheur de Formidable de se résoudre."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "counter",
+            "description": "Peut le tuer gratuitement en Évocation (4 dégâts) avant même que Formidable ne donne la célérité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : oblige Contrôle à avoir un removal en éphémère au lieu de compter sur un sweeper au tour suivant.",
+            "Green Ramp & Natural Order : punit les sorties purement rampantes en infligeant 5 dégâts rapides dès le T3-T4."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : un corps 5/4 sans vigilance ni gain de vie s'échange mal contre une nuée de créatures avec initiative ou burn.",
+            "Dimir Tempo & Disruption : les removals noirs ciblés à 0-2 manas neutralisent facilement le déclencheur de Formidable."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "formidable",
+        "power-matters-total",
+        "power-matters"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Surrak, the Hunt Caller · DTK 210 · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

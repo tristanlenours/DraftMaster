@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Arc Trail est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,69 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C+ (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Rituel de tempo conçu sur mesure pour un cube tribal riche en créatures à 1 et 2 d'endurance. Pour 2 manas, il réalise régulièrement un 2-pour-1 dévastateur aux tours 2-3 contre Elfes, Gobelins et Humains, en tuant un tour 2 et un dork/jeton d'un seul coup. Sa limite est d'être un rituel plafonné à 2 et 1 dégâts, ce qui le rend beaucoup moins percutant une fois les gros corps T4+ installés.",
       "pedagogy": {
-        "howToPlay": "Jouez Arc Trail sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Patientez un tour si nécessaire pour sécuriser deux vraies cibles (ex. un Llanowar Elves et un Elvish Archdruid, ou deux Gobelins) plutôt que d'envoyer le 1 dégât aux PV par défaut. Il sert aussi à achever une créature de 4 ou 5 d'endurance après un blocage, ou à casser un jeton/planeswalker affaibli.",
+        "keySynergies": [
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "moteur de pioche",
+            "description": "Transforme déjà un potentiel 2-pour-1 en 3-pour-1 net grâce à la carte piochée."
+          },
+          {
+            "cardName": "Goblin Electromancer",
+            "synergyType": "réduction de coût",
+            "description": "Permet de lancer Arc Trail pour un seul mana rouge et de doubler vos sorts au tour 3."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "recursivité",
+            "description": "Donne le flashback à Arc Trail pour nettoyer une deuxième vague de créatures tribales."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Excellent nettoyeur de début de partie en miroir tribal et pour déblayer les petits bloqueurs."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "C+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Bon 2-pour-1 précoce contre les decks larges qui rentabilise les moteurs de rituels."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "protection",
+            "description": "Sauve simultanément les deux créatures ciblées et retourne complètement l'échange de cartes."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Retarde Arc Trail au tour 3, laissant le temps aux Humains de grossir hors de portée de 2 dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : cible de rêve avec de nombreux Elfes à 1 ou 2 d'endurance dès les premiers tours.",
+            "Rakdos Gobelins Aggro & Burn : brise les sorties larges en tuant deux Gobelins d'un seul coup."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : presque aucune cible rentable une fois les dragons en jeu.",
+            "Orzhov/Mono-W Anges & Clercs : les anges et clercs buffés dépassent rapidement les seuils de 1 et 2 dégâts."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -110,6 +160,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "multi-removal",
+        "removal",
+        "multiple-targets"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Arc Trail · DDN 23 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

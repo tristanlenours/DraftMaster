@@ -67,20 +67,75 @@
         "tutor-to-hand"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Removal inconditionnel à {B} touchant aussi bien les créatures que les 46 planeswalkers du Cube. Son coût supplémentaire (sacrifier une créature ou défausser une carte) se transforme en véritable atout stratégique dans Dimir Reanimator pour mettre un monstre au cimetière, ou dans Rakdos Sacrifice pour rentabiliser un jeton ou une menace récursive.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Privilégiez toujours le mode qui génère de la synergie (défausser une cible de réanimation, Lingering Souls ou sacrifier un jeton) plutôt qu'un 2-pour-1 sec. Soyez très prudent face au mana bleu ouvert : le sacrifice ou la défausse est un coût supplémentaire payé dès le lancement, donc un contre-sort vous coûte deux cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "enabler",
+            "description": "Défausser Griselbrand pour payer Bone Shards nettoie le plateau et prépare une réanimation dès le tour suivant."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "engine",
+            "description": "Corps gratuit à sacrifier qui revient immédiatement au prochain terrain posé."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "engine",
+            "description": "Fournit un jeton Serpent 1/1 à chaque entretien pour payer le coût de sacrifice sans jamais perdre de ressource."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A-",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme un jeton ou un Bloodghast en destruction inconditionnelle de créature ou planeswalker pour {B}."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Double emploi brillant : défausse Griselbrand ou Archon of Cruelty tout en éliminant un gêneur dès le tour 1-2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Un seul mana bleu suffit à contrer Bone Shards après que vous avez déjà payé la défausse ou le sacrifice, infligeant un 2-pour-1 brutal."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Punit durement le coût supplémentaire déjà payé au lancement."
+          },
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "counter",
+            "description": "Le Germe équipé est indestructible et ignore totalement la destruction de Bone Shards."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Superfriends et Golgari Rock : élimine n'importe quel planeswalker ou gros bloqueur pour {B}.",
+            "Green Ramp : punit un monstre rampé tout en gardant votre mana libre pour développer votre propre plan au tour pivot."
+          ],
+          "unfavorable": [
+            "Dimir Tempo et Azorius Control avec contres ouverts : le risque de se faire contrer après avoir payé le coût supplémentaire est majeur.",
+            "Boros Aggro : sans moteur de sacrifice, perdre deux cartes pour tuer une seule petite menace épuise vite votre main."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

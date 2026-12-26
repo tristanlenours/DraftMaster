@@ -35,7 +35,7 @@ export function openDeckReviewModal(entry) {
           await navigator.clipboard.writeText(shareUrl);
           copyBtn.innerHTML = "<span>✅ Lien Copié !</span>";
           setTimeout(() => {
-            if (copyBtn) copyBtn.innerHTML = "<span>📋 Copier le Lien</span>";
+            if (copyBtn) copyBtn.innerHTML = "<span>Copier le Lien</span>";
           }, 2500);
         } catch {
           prompt("Copiez ce lien pour partager le deck :", shareUrl);
@@ -60,35 +60,35 @@ export function openDeckReviewModal(entry) {
       <div class="seat-radar-grid" style="margin-bottom: 0;">
         <div class="radar-bar-item">
           <div class="rbi-header">
-            <span class="rbi-label">⚡ Puissance Brute</span>
+            <span class="rbi-label">Puissance Brute</span>
             <span class="rbi-val">${radar.power}/100 <small class="axis-tier-badge grade-${(radarTiers.power || "B").toLowerCase()}">${radarTiers.power || "B"}</small></span>
           </div>
           <div class="rbi-track"><div class="rbi-fill fill-power" style="width: ${radar.power}%;"></div></div>
         </div>
         <div class="radar-bar-item">
           <div class="rbi-header">
-            <span class="rbi-label">🔄 Synergie & Thème</span>
+            <span class="rbi-label">Synergie & Thème</span>
             <span class="rbi-val">${radar.synergy}/100 <small class="axis-tier-badge grade-${(radarTiers.synergy || "B").toLowerCase()}">${radarTiers.synergy || "B"}</small></span>
           </div>
           <div class="rbi-track"><div class="rbi-fill fill-synergy" style="width: ${radar.synergy}%;"></div></div>
         </div>
         <div class="radar-bar-item">
           <div class="rbi-header">
-            <span class="rbi-label">📈 Courbe de Mana</span>
+            <span class="rbi-label">Courbe de Mana</span>
             <span class="rbi-val">${radar.curve}/100 <small class="axis-tier-badge grade-${(radarTiers.curve || "B").toLowerCase()}">${radarTiers.curve || "B"}</small></span>
           </div>
           <div class="rbi-track"><div class="rbi-fill fill-curve" style="width: ${radar.curve}%;"></div></div>
         </div>
         <div class="radar-bar-item">
           <div class="rbi-header">
-            <span class="rbi-label">💧 Base de Mana</span>
+            <span class="rbi-label">Base de Mana</span>
             <span class="rbi-val">${radar.mana}/100 <small class="axis-tier-badge grade-${(radarTiers.mana || "B").toLowerCase()}">${radarTiers.mana || "B"}</small></span>
           </div>
           <div class="rbi-track"><div class="rbi-fill fill-mana" style="width: ${radar.mana}%;"></div></div>
         </div>
         <div class="radar-bar-item">
           <div class="rbi-header">
-            <span class="rbi-label">🛡️ Interaction & Retraits</span>
+            <span class="rbi-label">Interaction & Retraits</span>
             <span class="rbi-val">${radar.interaction}/100 <small class="axis-tier-badge grade-${(radarTiers.interaction || "B").toLowerCase()}">${radarTiers.interaction || "B"}</small></span>
           </div>
           <div class="rbi-track"><div class="rbi-fill fill-interaction" style="width: ${radar.interaction}%;"></div></div>

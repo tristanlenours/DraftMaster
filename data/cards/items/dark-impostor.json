@@ -68,20 +68,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Vampire à 3 manas conçu comme un puits de mana de fin de partie capable d'exiler répétitivement des menaces et de voler leurs capacités activées (comme Krenko, Ezuri ou Mother of Runes). Cependant, son coût d'activation de {4}{B}{B} (6 manas !) est extrêmement lent face au tour pivot T4 de ce cube, et son corps 2/2 de base n'a aucun impact immédiat en arrivant en jeu. Il ne se justifie que dans un deck noir très contrôle/big mana ou en complément tribal de fin de courbe quand les parties s'éternisent.",
       "pedagogy": {
-        "howToPlay": "Jouez Dark Impostor sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne vous attendez pas à le rentabiliser au tour 3 : voyez-le soit comme un bloqueur/Vampire de remplissage en début de partie, soit comme une menace de late game à poser quand vous avez déjà 6+ manas ou une protection. Si vous parvenez à activer sa capacité, ciblez en priorité les créatures indestructibles (Avacyn) ou dotées de capacités activées puissantes (Krenko, Mob Boss, Ezuri, Renegade Leader, Kalitas). Attention : s'il quitte le champ de bataille et revient, il perd toutes les capacités précédemment volées.",
+        "keySynergies": [
+          {
+            "cardName": "Black Market Connections",
+            "synergyType": "Rampe / Fixage",
+            "description": "Les Trésors générés chaque tour aident à atteindre beaucoup plus vite les 6 manas nécessaires à la première activation."
+          },
+          {
+            "cardName": "Urborg, Tomb of Yawgmoth",
+            "synergyType": "Fixage de mana",
+            "description": "Garantit facilement le double mana noir {B}{B} requis pour activer Dark Impostor plusieurs fois dans un deck multicolore."
+          },
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "Synergie tribale",
+            "description": "Peut gonfler la 2/2 avec un marqueur +1/+1 pour l'aider à survivre aux petits sorts de dégâts en attendant d'avoir 6 manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Vampire trop lent en moyenne, mais redoutable en mana sink si la partie s'enlise."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "D",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "La rampe verte permet d'atteindre les 6 manas plus tôt, mais le double noir d'activation reste contraignant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal efficace",
+            "description": "La détruit pour 1 mana en réponse à sa première activation à 6 manas (même si l'exil se résout, vous perdez le moteur et ses capacités volées)."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil efficace",
+            "description": "L'exile proprement pour 1 mana avant qu'elle ne puisse jamais atteindre son potentiel de fin de partie."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal efficace",
+            "description": "Élimine ce Vampire non-artefact à 2 manas avec un énorme gain de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : si elle survit en fin de partie, son exil répétable gère les bombes légendaires et indestructibles.",
+            "Orzhov/Mono-W Anges & Clercs : l'exil contourne Avacyn, Angel of Hope et punit les parties longues qui s'enlisent."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : une 2/2 pour 3 manas est bien trop lente et meurt avant d'arriver à 6 manas.",
+            "Mono-W / Selesnya Humains Aggro : vous serez débordé bien avant d'avoir 6 manas libres pour activer sa capacité."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

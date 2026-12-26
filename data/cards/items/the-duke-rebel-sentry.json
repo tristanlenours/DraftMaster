@@ -75,20 +75,75 @@
         "activated-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Gardien à 1 mana inspiré de Mother of Runes, essentiel pour protéger les moteurs fragiles du cube (Arabella, Clarion Spirit, Rosie Cotton, Mischievous Mystic) au moment critique du tour pivot T3-T4. En déplaçant son marqueur +1/+1 sur un allié tout en lui conférant Défense talismanique jusqu'à la fin du tour, il annule un anti-créature adverse tout en boostant durablement votre menace. Sa limite est de n'avoir qu'une seule charge par défaut et d'être vulnérable avant de perdre son mal d'invocation.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le tour 1 pour qu'il soit dégagé dès le tour 2 au moment où vous déployez votre créature clé. Gardez-le toujours dégagé pendant le tour adverse pour répondre à un removal — sauf si retirer le marqueur pendant votre attaque suffit à rendre un blocage désastreux. Avec Rosie Cotton, remettez un nouveau marqueur +1/+1 sur The Duke pour réarmer sa protection.",
+        "keySynergies": [
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "Recharge de marqueurs",
+            "description": "Chaque jeton créé permet de replacer un marqueur +1/+1 sur The Duke pour réutiliser sa Défense talismanique à l'infini."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Protection de payoff",
+            "description": "Protège Arabella contre les removals ciblés ; même avec un marqueur +1/+1, sa force passe à 2 et continue de compter pour son propre effet."
+          },
+          {
+            "cardName": "Clarion Spirit",
+            "synergyType": "Protection de payoff",
+            "description": "Assure la survie de Clarion Spirit au tour 2 afin de déclencher sereinement vos doubles sorts dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
             "grade": "B-",
             "winrateOrScore": "Score 27.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Protège Arabella ou Clarion Spirit des removals tout en les renforçant durablement."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "B-",
+            "winrateOrScore": "Score 27.3",
+            "comment": "Sécurise vos payoffs d'arrivée et se recharge à l'infini avec Rosie Cotton."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "Anti-Hexproof",
+            "description": "Ignore complètement la Défense talismanique et tue The Duke (1/2) ou la créature qu'il tente de protéger."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Burn 1 mana",
+            "description": "Le tue dès le tour 1 pour {R} pendant qu'il a encore le mal d'invocation (endurance 2 avec son marqueur)."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal 1 mana",
+            "description": "Élimine The Duke (1/2) pour {B} avant qu'il ne puisse protéger vos menaces clés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : force l'adversaire à dépenser deux anti-créatures ciblés pour gérer une seule menace clé.",
+            "Gruul Ramp, Fight & Landfall : annule les sorts de combat ciblés comme Stump Stomp ou Hunter's Talent en réponse."
+          ],
+          "unfavorable": [
+            "Orzhov Recursion & ETB Grind : les effets de sacrifice comme Accursed Marauder et Nowhere to Run contournent la Défense talismanique.",
+            "Rakdos Artifacts & Sacrifice : dispose d'assez de removals à 1 mana pour tuer The Duke dès le tour 1 avant qu'il ne s'active."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

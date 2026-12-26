@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
@@ -107,21 +108,93 @@
         "titan-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Grave Titan est le finisseur midrange noir par excellence : dès son arrivée, il met 10 de force répartis sur trois corps (dont une 6/6 Contact mortel), ce qui le rend presque impossible à gérer proprement en un-pour-un. S'il est surclassé par Archon of Cruelty ou Griselbrand en pure réanimation rapide, il a l'immense avantage d'être très facilement lançable à 6 manas dans un deck Midrange, Ramp ou Sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à attaquer dès que possible : le Contact mortel dissuade les gros bloqueurs et chaque attaque ajoute quatre de force sur la table même si le Titan est bloqué. Si vous jouez contre un deck Contrôle à sweepers, gardez si possible une menace en réserve au lieu d'étendre d'autres créatures à côté de lui, car Grave Titan suffit seul à gagner.",
+        "keySynergies": [
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Combo",
+            "description": "Sacrifiez l'un des deux jetons Zombie pour remonter Recurring Nightmare et boucler Grave Titan : armée infinie pour {2}{B} par cycle."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Payoff",
+            "description": "Convertit chaque paire de Zombies générée en dégâts directs sur l'adversaire ou ses planeswalkers."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Accélération",
+            "description": "Le poser au T2 met 10 de force en jeu pour un seul mana et met une pression immédiate difficile à contenir."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Cible secondaire fiable, excellente car elle reste lançable à la main si la réanimation échoue."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisseur autonome qui domine la guerre d'usure et submerge les removals ciblés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "Nettoie le Titan et tous ses jetons Zombie d'un seul coup pour seulement trois manas."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Sweeper",
+            "description": "Imparable, il rase intégralement le plateau généré par le Titan sans laisser de résidu."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile le Titan pour un seul mana blanc avant qu'il ne puisse attaquer, limitant les dégâts aux deux Zombies initiaux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Disruption (les removals ciblés laissent deux Zombies et peinent à absorber la pression)",
+            "Golgari Rock & Survival (submerge les échanges un-pour-un grâce à la génération continue de jetons)"
+          ],
+          "unfavorable": [
+            "Azorius Control (exposé aux sweepers globaux comme Supreme Verdict et aux contre-sorts à 6 manas)",
+            "Sneak Attack / Show and Tell (trop lent pour rivaliser avec Emrakul ou Griselbrand au T3)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "cycle-m11-titan",
+        "cycle",
+        "titan-trigger"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Grave Titan · M12 98 · EN.",
+      "tier": "C",
       "metaBonus": 4,
       "metaRole": "support"
     }

@@ -75,20 +75,70 @@
         "landfall"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Un 2/3 Vigilance pour 4 mana qui grossit durablement grâce au Toucheterre (+1/+1 par terrain posé). Dans ce cube midrange où le Tour Pivot est T4-T5, Prowling Felidar arrive un peu petit mais peut rapidement devenir un 4/5 ou 5/6 Vigilance dominant si vous l'alimentez avec des fetchlands ou des sorts de ramp verts.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Attendez autant que possible d'avoir un terrain en main au tour 5 (ou un fetchland comme Evolving Wilds sur table) avant de le jouer afin qu'il devienne immédiatement un 3/4 hors de portée de Lightning Bolt. Gardez vos sorts de recherche de terrain (Harrow, Sakura-Tribe Elder) pour déclencher plusieurs marqueurs +1/+1 en combat en éphémère.",
+        "keySynergies": [
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "landfall_enabler",
+            "description": "Offre deux déclencheurs de Toucheterre en un tour (dont un en éphémère en combat) pour le gonfler à 4/5."
+          },
+          {
+            "cardName": "Harrow",
+            "synergyType": "landfall_enabler",
+            "description": "Met deux terrains en jeu en éphémère, lui donnant instantanément +2/+2 en plein combat."
+          },
+          {
+            "cardName": "Cultivate",
+            "synergyType": "landfall_enabler",
+            "description": "Garantit des déclencheurs de Toucheterre réguliers pour transformer le Felidar en véritable mur 5/6 Vigilance."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "F",
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "C-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Splashable en Selesnya/Bant Ramp où Cultivate, Harrow et les fetchlands le font grossir très vite."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Pauper Staples and Goodstuff",
+            "grade": "C-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Menace midrange correcte qui profite des terrains doubles et des effets de recherche de terrain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "cheap_removal",
+            "description": "Le détruit dès son arrivée au tour 4 pour un seul mana avant qu'il ne gagne son premier marqueur."
+          },
+          {
+            "cardName": "Doom Blade",
+            "synergyType": "removal",
+            "description": "Annule tout l'investissement de marqueurs +1/+1 accumulés en un seul sort à 2 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : une fois passé 4/5 Vigilance, il domine la phase de combat au sol tout en attaquant.",
+            "Red Deck Wins : s'il survit au tour de son arrivée, son endurance croissante et sa Vigilance ferment la porte au sol."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : trop lent et vulnérable aux removals noirs directs.",
+            "Azorius Fliers & ETB Value : les effets de bounce (Man-o'-War, Capsize) effacent tous ses marqueurs +1/+1."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -73,21 +73,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang D+ (Score : 19.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Double pont tribal Vampire et Dragon, Immersturm Predator sert de moteur de sacrifice gratuit au tour pivot (T4) tout en assurant une pression aérienne croissante et un contrôle répétable des cimetières. Sa capacité à devenir indestructible à vitesse d'éphémère le rend très pénible à gérer dans un cube centré sur les combats de créatures, même si son coût bicolore et son gabarit initial 3/3 le rendent vulnérable sans autre créature à sacrifier.",
       "pedagogy": {
-        "howToPlay": "Jouez Immersturm Predator sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne le jouez pas à vide si l'adversaire a du mana ouvert pour un anti-bête : conservez toujours une petite créature ou un jeton sur table pour activer son indestructibilité en réponse. Pensez au séquençage de l'engagement : sacrifier une créature alors qu'il est dégagé le fait s'engager et déclenche son marqueur +1/+1 (même si les cimetières sont vides grâce au « jusqu'à une » cible), mais l'activer alors qu'il est déjà engagé ne redéclenche pas le marqueur. Gardez aussi en tête qu'exiler une carte clé du cimetière adverse en réponse à Snapcaster Mage ou Reanimate peut retourner la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "enabler",
+            "description": "Le -3 de Sorin pose gratuitement Immersturm Predator dès le tour 3 grâce à son type Vampire, et son +1 lui offre lien de vie et contact mortel pour dominer la course."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "combo",
+            "description": "Immersturm Predator fournit un moteur de sacrifice gratuit à vitesse d'éphémère qui déclenche à volonté le drain de 2 PV de Vein Ripper tout en grossissant."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "enabler",
+            "description": "Produit un jeton Serpent gratuit à chaque entretien pour alimenter l'indestructibilité et les marqueurs d'Immersturm Predator sans jamais sacrifier vos vraies menaces."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A-",
             "winrateOrScore": "Score 19.1",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Moteur de sacrifice gratuit, menace volante évolutive et hate cimetière : un pilier du plan Aristocrates, posable dès le T3 via Sorin."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.1",
+            "comment": "Dragon résilient intéressant en splash noir pour gêner les cimetières, mais moins explosif sans flux régulier de jetons à sacrifier."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exil pour un mana contourne totalement l'indestructibilité et règle le problème avant même que le Predator ne s'engage ou ne grossisse."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "counter",
+            "description": "Exile l'ensemble du champ de bataille, ignorant l'indestructibilité tout en balayant la chair à sacrifice qui l'entoure."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "counter",
+            "description": "Le malus -5/-5 tue un Immersturm Predator 3/3 ou 4/4 à travers son indestructibilité, même si vous sacrifiez une créature en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo (U/R) : son exil de cimetière répétable prive Snapcaster Mage et Lier, Disciple of the Drowned de leurs cibles tout en imposant une horloge volante difficile à bloquer.",
+            "Midrange basé sur la destruction (Rakdos / Golgari) : son indestructibilité gratuite à vitesse d'éphémère rend Go for the Throat, Dreadbore et Day of Judgment inefficaces tant que vous avez de la chair à sacrifice."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs et contrôles Blancs : l'exil ciblé (Swords to Plowshares, Path to Exile) et de masse (Sunfall) ignorent complètement sa protection.",
+            "Rakdos Gobelins Aggro & Burn : une 3/3 pour 4 manas arrive tard face à une sortie explosive, et sacrifier des bloqueurs pour la sauver vous expose aux dégâts directs."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

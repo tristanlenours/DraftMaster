@@ -47,7 +47,8 @@
     "nico_candyshop",
     "hugues_pauper",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Thraben Inspector est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,20 +75,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A (Score : 32.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Thraben Inspector est le couteau suisse par excellence du blanc dans Titou Tribal : un Humain 1/2 pour {W} qui remplace immédiatement sa carte via un jeton Indice. Sa force réside dans sa fluidité absolue : il déclenche vos synergies Humains au tour 1, bloque efficacement les 1/1 agressives (Gobelins, Elfes), pilote les véhicules et recycle son Indice dans les tours creux autour du tour pivot T4. Il ne gagne pas la partie seul, mais il lisse toutes vos sorties sans jamais être une mauvaise pioche.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Jouez-le au tour 1 mais ne sacrifiez pas l'Indice trop tôt : privilégiez toujours le déploiement de votre courbe de créatures aux tours 2 et 3, puis craquez l'Indice en fin de tour adverse quand vous avez 2 manas inutilisés. En début de partie, son corps 1/2 est idéal pour stopper les jetons 1/1 ou piloter un Smuggler's Copter dès le tour 2.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Lord tribal",
+            "description": "Fait grossir ce 1/2 en menace respectable tout en profitant d'un Humain qui ne coûte aucune carte."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "Pilote de véhicule",
+            "description": "Pilote le Copter dès le tour 2 tout en laissant un jeton Indice en réserve pour piocher plus tard."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Synergie ETB",
+            "description": "Clignote l'Inspecteur deux fois pour générer deux Indices supplémentaires et noyer l'adversaire en cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
             "winrateOrScore": "Score 32.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Tour 1 ultra-fiable qui nourrit les compteurs Humains et évite l'essoufflement en milieu de partie."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B+",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Excellent bloqueur précoce qui se recycle et amortit le rythme en attendant vos Anges."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal 2-pour-1",
+            "description": "Élimine le 1/2 facilement tout en détruisant un autre drop 1 sur le board."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate pioche",
+            "description": "Vous empêche de sacrifier votre Indice pendant votre tour après votre pioche normale (il faut alors le craquer pendant le tour adverse)."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Wrath -X/-X",
+            "description": "Balaie l'Inspecteur et le reste de votre petit board Humains tout en soignant l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : bloque les 1/1 précoces et offre un second souffle de pioche après les échanges.",
+            "Mardu Vampires Aristocrates & Drain : maintient le flux de cartes face aux decks d'attrition qui cherchent à vider votre main."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : met très peu de pression offensive seule, laissant le temps aux rampes de s'installer.",
+            "5-Color Chromatic Legends & Domain : son impact sur table est vite dépassé par la taille des légendes multicolores."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -139,20 +193,74 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Swift Justice est un trick de combat à 1 mana qui combine +1/+0, Initiative et Lien de vie : dans un cube où chaque phase de combat et chaque point de vie comptent, il renverse complètement une course contre aggro. Moins polyvalent qu'un removal pur, il récompense les decks White Weenie ou Selesnya qui imposent de nombreux combats serrés autour du tour pivot T4.5.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Attendez la déclaration des bloqueurs (ou des attaquants adverses) pour le lancer en surprise : l'Initiative tue le bloqueur sans subir de dégâts, et le Lien de vie stabilise votre total de vie. Évitez de le lancer sur une créature face à du mana rouge ou noir ouvert si un removal instantané vous exposerait à un 2-pour-1. Sur un attaquant à 4+ de force, il peut aussi servir simplement à regagner 5+ points de vie en course.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "Porteur",
+            "description": "Grâce à Hexproof, vous ne risquez aucun removal instantané en réponse à Swift Justice."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "Synergie",
+            "description": "Augmente la force de votre créature pour maximiser à la fois l'Initiative et le gain de points de vie."
+          },
+          {
+            "cardName": "Daring Skyjek",
+            "synergyType": "Synergie",
+            "description": "Transforme sa fragile endurance de 1 en force : 4/1 Initiative Lien de vie gagne presque tout combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "A+",
+            "archetype": "White Weenie & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 32.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Gagne un combat crucial tout en offrant un swing de points de vie précieux contre Red Deck Wins."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C+",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Sur une grosse créature enchantée, le Lien de vie rend la course immédiatement ingagnable pour l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Lancé en réponse à Swift Justice sur une créature à ≤3 d'endurance, inflige un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Doom Blade",
+            "synergyType": "Removal",
+            "description": "Détruit la créature ciblée en réponse avant la résolution du trick de combat."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "Removal",
+            "description": "Réduit la créature en réponse et peut la tuer avant les dégâts d'initiative."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : le swing de Lien de vie + gain de combat casse directement les calculs de burn.",
+            "Gruul Stompy : l'Initiative punit les grosses créatures vert-rouge qui bloquent ou attaquent sans protection."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : peu de combats de créatures et beaucoup de removals instantanés pour punir.",
+            "Dimir Evasion & Ninjutsu Tempo : difficile à rentabiliser contre des créatures évasives et des contres."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -203,21 +311,94 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "L'un des meilleurs tours 1 de tout le format Peasant et un véritable couteau suisse dans ce cube. Son corps 1/2 bloque les départs rapides dès le tour 1 pendant que son jeton Indice connecte simultanément Azorius Bounce, Dimir/Azorius Draw-Two, Rakdos/Mardu Artefacts et Boros Go-Wide. Il ne gagne pas la partie seul, mais garantit fluidité, tempo et avantage en cartes de l'ouverture jusqu'au tour pivot et au-delà.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Déployez-le en priorité au tour 1 plutôt qu'un autre drop à 1 mana si vous avez Nurturing Pixie ou un moteur d'artefacts en main. Conservez l'Indice pour les tours où vous passez avec du mana ouvert en éphémère, ou sacrifiez-le pour déclencher un effet « deuxième carte piochée » pendant le tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "Combo T1-T2 Bounce",
+            "description": "Remonte Thraben Inspector dès le tour 2 pour obtenir une 2/2 vol et générer un deuxième Indice."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Moteur Bounce Flash",
+            "description": "Peut remonter l'Inspecteur pour refaire un Indice, ou remonter le jeton Indice en Flash pour piocher gratuitement."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Carburant Artefact",
+            "description": "Le jeton Indice sert de carburant gratuit à sacrifier pour lancer la boucle de Constructs et de drains."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
             "grade": "A-",
             "winrateOrScore": "Score 32.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Meilleur tour 1 de l'archétype pour enchaîner sur Nurturing Pixie ou Sunpearl Kirin."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B+",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Corps à 1 mana pour Arabella plus un Indice qui empêche de manquer de carburant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Savor",
+            "synergyType": "Removal à valeur équivalente",
+            "description": "Tue la 1/2 en éphémère tout en créant une Food, annulant l'avantage en cartes de l'Indice."
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "Burn 1 mana",
+            "description": "Élimine le bloqueur pour 1 mana en éphémère sans perdre de rythme."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal 1 mana",
+            "description": "Gère l'Inspecteur pour {B} s'il devient gênant en blocage ou boosté par des marqueurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant : bloque efficacement les 1/1 dès le tour 1 tout en générant une carte supplémentaire.",
+            "Orzhov Recursion & ETB Grind : l'Indice gratuit fait la différence dans les longues parties d'échanges."
+          ],
+          "unfavorable": [
+            "Gruul Ramp, Fight & Landfall : n'exerce aucune pression et se fait rapidement dépasser par les créatures à 4+ mana.",
+            "Simic Eldrazi Spawn & Ramp : trop défensif pour punir un plan de ramp vers les gros Eldrazi."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "pure-draw",
+        "draw",
+        "card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki, Humains et taxation. Thraben Inspector · PRCQ 3 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Badlands est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 43.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Arid Mesa est l'un des dix fetchlands qui constituent la colonne vertébrale de la base de mana du cube : en allant chercher une Montagne ou une Plaine, il fixe en réalité toutes les couleurs grâce aux bilands originaux (Plateau, Sacred Foundry, Badlands, Taiga, Savannah, Tundra) et aux Triomes (Savai Triome, Raugrin Triome, Jetmir's Garden). Son rôle est capital dans un environnement multicolore et chromatique où stabiliser 3 à 5 couleurs avant le tour pivot T4 détermine la régularité du deck. Il alimente aussi gratuitement le cimetière pour Deathrite Shaman, Crucible of Worlds et la récursion, tout en permettant de mélanger la bibliothèque.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Badlands dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Arid Mesa afin de garder vos informations cachées et de choisir entre un Triome engagé (si vous n'avez pas besoin du mana immédiatement) ou un biland/terrain de base dégagé. Si vous jouez contre un deck agressif (Gobelins, Humains), privilégiez les bilands originaux (Plateau, Scrubland, Badlands) ou les terrains de base pour économiser les 2 PV des shocklands. Pensez à le craquer après un Brainstorm/Preordain ou avec Crucible of Worlds pour optimiser vos pioches et sécuriser vos land drops.",
+        "keySynergies": [
+          {
+            "cardName": "Savai Triome",
+            "synergyType": "enabler",
+            "description": "Va chercher directement ce Triome (Plaine/Marais/Montagne) en fin de tour adverse pour fixer trois couleurs d'un coup."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "enabler",
+            "description": "Alimente immédiatement le cimetière en terrain dès le tour 1 pour permettre au Shaman de produire du mana au tour 2."
+          },
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "payoff",
+            "description": "Permet d'aller chercher des terrains aux noms différents (biland, Triome, basique) pour atteindre plus vite les sept noms distincts et créer deux zombies en un tour."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Tuteure les Triomes et bilands pour activer le Domaine et fixer les cinq couleurs dès le tour 1."
+          },
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixe parfaitement les couleurs Blanc/Noir/Rouge via Godless Shrine, Scrubland ou Savai Triome."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "counter",
+            "description": "Un Deathrite Shaman adverse dévore votre Arid Mesa au cimetière pour accélérer gratuitement son propre mana dès le tour 2."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Punit le biland ou le Triome non-base que vous venez tout juste d'aller chercher."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "counter",
+            "description": "Rend coûteux le point de vie du fetch (et les 2 PV éventuels d'un shockland) dans les courses aux points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les matchups pour les decks multicolores (3 à 5 couleurs), en éliminant les sorties color-screwed."
+          ],
+          "unfavorable": [
+            "Matchups ultra-agressifs (Rakdos Gobelins) uniquement si vous devez enchaîner fetch + shockland pour 3 PV."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +202,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cycle-abu-dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Badlands · OLGC 2016NA · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

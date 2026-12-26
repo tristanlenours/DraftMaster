@@ -23,6 +23,7 @@ const PUBLISHED_CUBES: readonly string[] = [
   "titou_tribal",
   "titou_arena_peasant_plus",
   "cedric_cube",
+  "papayou_cube",
   "nico_candyshop",
   "hugues_pauper",
 ];

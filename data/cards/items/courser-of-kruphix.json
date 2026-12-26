@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 25.8).",
@@ -108,23 +109,93 @@
         "unique-type-line"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier de valeur midrange en vert qui combine un corps défensif 2/4 (hors de portée de Lightning Bolt), un gain de vie régulier et un avantage de cartes continu en jouant les terrains du dessus de la bibliothèque. Dans un cube orienté midrange/attrition avec de nombreux fetchlands, Courser of Kruphix stabilise la partie autour du tour pivot T3-T4 tout en lissant vos pioches sur la durée. Son seul bémol est de révéler vos pioches à l'adversaire et d'être vulnérable aux removals d'enchantements.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si vous jouez Courser au tour 3 et n'avez pas encore posé de terrain, posez Courser AVANT votre terrain pour gagner 1 point de vie — ou même jouer un terrain directement du dessus de votre bibliothèque. Conservez vos fetchlands pour mélanger votre bibliothèque lorsque la carte révélée au-dessus ne vous intéresse pas (un terrain superflu ou un mana dork en fin de partie), et déclenchez ainsi deux fois le Toucheterre pour 2 points de vie. Pensez que l'adversaire voit vos réponses : adaptez votre jeu sans bluffer ce qu'il connaît déjà.",
+        "keySynergies": [
+          {
+            "cardName": "Sylvan Library",
+            "synergyType": "Moteur de sélection & Vie",
+            "description": "Courser rembourse les points de vie payés à la Bibliothèque et retire les terrains du dessus du deck pour améliorer la sélection."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "Toucheterre & Mélange",
+            "description": "Chaque fetchland déclenche deux gains de vie et permet de mélanger la bibliothèque si la carte révélée au-dessus est mauvaise."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Boucle de terrains",
+            "description": "Permet de remonter et rejouer un fetchland chaque tour pour un flux constant de points de vie et de mélanges gratuits."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.8",
+            "comment": "Moteur de valeur et de stabilisation parfait dans les guerres d'usure, synergique avec fetchlands et Sylvan Library."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B+",
             "winrateOrScore": "Score 25.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Garantit les land drops et freine aggro tout en nettoyant le dessus du deck pour trouver vos payoffs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Removal économique",
+            "description": "Élimine Courser of Kruphix de façon incontrable pour 2 manas malgré son endurance de 4."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "Hate enchantement",
+            "description": "Comme Courser est une créature-enchantement, Loran la détruit immédiatement dès son arrivée en jeu pour un 2-pour-1 net."
+          },
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "Burn 4 dégâts",
+            "description": "Inflige exactement 4 blessures pour un mana rouge, gérant Courser à fort avantage de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Stompy (un 2/4 qui gagne 1 à 2 points de vie par tour et résiste à Lightning Bolt ferme la porte à aggro)",
+            "Orzhov Midrange & Azorius Control (génère des cartes gratuites chaque tour via les terrains du dessus du deck)"
+          ],
+          "unfavorable": [
+            "Reanimator & Sneak Attack (n'offre aucune interaction contre un monstre triché au tour 2-3 et révèle si vous avez une réponse)",
+            "Selesnya & Golgari (riches en réponses aux enchantements comme Loran, Reclamation Sage, Knight of Autumn et Abrupt Decay)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "unique-type-line"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Courser of Kruphix · TSR 359 · EN.",
+      "tier": "B",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

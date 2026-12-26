@@ -36,7 +36,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Strip Mine est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 41.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Strip Mine est l'une des cartes les plus punitives du cube : elle détruit N'IMPORTE QUEL terrain, y compris un terrain de base, sans coût de mana ni restriction. Dans un cube rempli de terrains utilitaires surpuissants (Gaea's Cradle, Karakas, Cavern of Souls, Field of the Dead, Ancient Tomb, Library of Alexandria) et de bases 5-Couleurs gourmandes en Triomes, Strip Mine sert autant d'assurance anti-moteur que d'outil de lock mana dévastateur dès les premiers tours. Son seul prix est de ne produire que du mana incolore tant qu'elle reste en jeu.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Strip Mine dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Ne sacrifiez pas Strip Mine machinalement au tour 1 sauf si vous coupez l'unique couleur d'un adversaire qui a gardé une main lente ; gardez-la souvent en réserve pour punir un Gaea's Cradle, un Karakas, un Cavern of Souls ou un Triome critique. Dans un deck aggro, activez-la en entretien adverse une fois votre pression installée pour l'empêcher de lancer Sunfall ou Day of Judgment au tour 4. Avec Crucible of Worlds en jeu, verrouillez totalement la base de mana adverse tour après tour.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "Combo / Lock",
+            "description": "Permet de rejouer Strip Mine depuis le cimetière chaque tour pour détruire systématiquement tous les terrains adverses."
+          },
+          {
+            "cardName": "Fastbond",
+            "synergyType": "Combo / Lock",
+            "description": "Combiné à Crucible of Worlds, autorise plusieurs destructions de terrains dans le même tour contre quelques PV."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Synergie cimetière",
+            "description": "Exile ensuite le terrain détruit (ou Strip Mine) depuis le cimetière pour accélérer votre propre mana dès le tour 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A+",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Tranche un terrain clé après une sortie T1-T2 pour empêcher l'adversaire d'atteindre ses sweepers T4."
+          },
+          {
+            "colors": [
+              "G",
+              "B"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Excellente réponse aux terrains adverses tout en se combinant avec Crucible of Worlds ou Fastbond."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "Récursion terrain",
+            "description": "Chez l'adversaire, annule la perte de terrain en lui permettant de rejouer immédiatement le terrain détruit."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "Résilience mana",
+            "description": "Les mana dorks d'Elfes permettent à l'adversaire de continuer à produire du mana même après la destruction d'un terrain."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Résilience mana",
+            "description": "Génère tellement de mana via les créatures qu'il rend la destruction d'un terrain nettement moins handicapante."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain : punit sévèrement les bases multicolores dépendantes des Triomes et détruit Field of the Dead.",
+            "Temur/5-Color Dragons Ramp & Bombes : retarde les sorties coûteuses et supprime Haven of the Spirit Dragon ou Ancient Tomb."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm : les dorks T1-T2 absorbent le choc de la perte d'un terrain si vous ne ciblez pas Gaea's Cradle.",
+            "Decks bicolores exigeants en double mana coloré (quand vous la jouez) : le mana incolore peut gêner vos propres coûts {W}{W} ou {R}{R}."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -143,6 +199,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands"
+      ],
+      "synergyTags": [
+        "misnomer",
+        "card-names",
+        "utility-land"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre. Strip Mine · ZNE 28 · EN.",
+      "tier": "A",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Mine des morts-terrains",

@@ -466,7 +466,7 @@ export class SoloDraftController {
     this.stopTimer();
     this.timerInterval = setInterval(() => {
       const elapsed = Math.round((Date.now() - this.startTimestamp) / 1000);
-      const text = `⏱️ ${formatDuration(elapsed)}`;
+      const text = `${formatDuration(elapsed)}`;
       if (this.dom.arenaTimer) this.dom.arenaTimer.textContent = text;
       if (this.dom.deckTimer) this.dom.deckTimer.textContent = text;
     }, 1000);
@@ -496,7 +496,7 @@ export class SoloDraftController {
     }
 
     if (this.dom.arenaHomologatedBadge) {
-      this.dom.arenaHomologatedBadge.textContent = "🛡️ Homologué";
+      this.dom.arenaHomologatedBadge.textContent = "Homologué";
       this.dom.arenaHomologatedBadge.className = "hud-pill pill-homologated";
     }
 
@@ -608,7 +608,7 @@ export class SoloDraftController {
       alert(`Erreur : ${err.message}`);
     } finally {
       this.dom.startBtn.disabled = false;
-      this.dom.startBtn.textContent = "Lancer le Draft Solo 🚀";
+      this.dom.startBtn.textContent = "Lancer le draft solo";
     }
   }
 
@@ -632,7 +632,7 @@ export class SoloDraftController {
         session.nextBoosterFromBotName ||
         (session.direction === "right" ? "Voisin de Droite" : "Voisin de Gauche") ||
         "TitouBot";
-      this.dom.hudDirection.textContent = `🥛 Nourri au bon lait de : ${feederName}`;
+      this.dom.hudDirection.textContent = `Nourri au bon lait de : ${feederName}`;
     }
     if (this.dom.hudPlayerBadge) this.dom.hudPlayerBadge.textContent = session.playerName;
 
@@ -641,10 +641,10 @@ export class SoloDraftController {
 
     if (this.dom.coachAdviceBtn) {
       if (session.packNumber >= 2 && session.pickNumber === 1) {
-        this.dom.coachAdviceBtn.innerHTML = `<span>📊 Bilan Pack ${session.packNumber} & Conseil IA ✨</span>`;
+        this.dom.coachAdviceBtn.innerHTML = `<span>Bilan Pack ${session.packNumber} & Conseil IA ✨</span>`;
         this.dom.coachAdviceBtn.classList.add("btn-coach-review-highlight");
       } else {
-        this.dom.coachAdviceBtn.innerHTML = "<span>💡 Conseil IA</span>";
+        this.dom.coachAdviceBtn.innerHTML = "<span>Conseil IA</span>";
         this.dom.coachAdviceBtn.classList.remove("btn-coach-review-highlight");
       }
     }
@@ -688,10 +688,10 @@ export class SoloDraftController {
     }
     if (this.dom.arenaHomologatedBadge) {
       if (session.isHomologated === false) {
-        this.dom.arenaHomologatedBadge.textContent = this.workshopRevision ? "Entraînement · liste v"+this.workshopRevision : "🎓 Entraînement (Conseil IA)";
+        this.dom.arenaHomologatedBadge.textContent = this.workshopRevision ? "Entraînement · liste v"+this.workshopRevision : "Entraînement (Conseil IA)";
         this.dom.arenaHomologatedBadge.className = "hud-pill pill-training";
       } else {
-        this.dom.arenaHomologatedBadge.textContent = "🛡️ Homologué";
+        this.dom.arenaHomologatedBadge.textContent = "Homologué";
         this.dom.arenaHomologatedBadge.className = "hud-pill pill-homologated";
       }
     }
@@ -766,7 +766,7 @@ export class SoloDraftController {
         if (this.dom.coachAdviceContent) {
           this.dom.coachAdviceContent.innerHTML = `
             <div class="coach-advice-loading" style="padding: 1.25rem; color: #94a3b8; text-align: center; font-style: italic;">
-              🧠 Analyse du nouveau booster par le coach IA en cours...
+              Analyse du nouveau booster par le coach IA en cours...
             </div>
           `;
         }
@@ -783,7 +783,7 @@ export class SoloDraftController {
     const btn = this.dom.coachAdviceBtn;
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = "<span>Analyse en cours... 🧠</span>";
+      btn.innerHTML = "<span>Analyse en cours...</span>";
     }
 
     if (this.adviceAbortController) {
@@ -810,7 +810,7 @@ export class SoloDraftController {
       if (this.packNumber !== currentPack || this.pickNumber !== currentPick) return;
 
       if (this.dom.arenaHomologatedBadge) {
-        this.dom.arenaHomologatedBadge.textContent = "🎓 Entraînement (Conseil IA)";
+        this.dom.arenaHomologatedBadge.textContent = "Entraînement (Conseil IA)";
         this.dom.arenaHomologatedBadge.className = "hud-pill pill-training";
       }
 
@@ -826,9 +826,9 @@ export class SoloDraftController {
       if (currentReqId === this.adviceRequestId && btn) {
         btn.disabled = false;
         if (this.packNumber >= 2 && this.pickNumber === 1) {
-          btn.innerHTML = `<span>📊 Bilan Pack ${this.packNumber} & Conseil IA ✨</span>`;
+          btn.innerHTML = `<span>Bilan Pack ${this.packNumber} & Conseil IA ✨</span>`;
         } else {
-          btn.innerHTML = "<span>💡 Conseil IA</span>";
+          btn.innerHTML = "<span>Conseil IA</span>";
         }
       }
     }
@@ -875,7 +875,7 @@ export class SoloDraftController {
       .map(
         (alt) => `
         <div class="coach-alt-item">
-          <span class="coach-alt-name">🔄 ${escapeHtml(alt.name)}</span>
+          <span class="coach-alt-name">${escapeHtml(alt.name)}</span>
           <span class="coach-alt-reason">— ${escapeHtml(alt.reason)}</span>
         </div>
       `,
@@ -892,14 +892,14 @@ export class SoloDraftController {
       packReviewHtml = `
         <div class="coach-pack-review">
           <div class="coach-review-header">
-            <span class="coach-review-badge">📊 Bilan Début de Tour (Pack ${pr.packNumber})</span>
+            <span class="coach-review-badge">Bilan Début de Tour (Pack ${pr.packNumber})</span>
             <span class="coach-review-archetype">${escapeHtml(pr.archetypeLabel)}</span>
           </div>
           <div class="coach-review-summary">${escapeHtml(pr.poolSummary)}</div>
 
           <div class="coach-review-grid">
             <div class="coach-review-card">
-              <div class="coach-review-card-title">📉 Courbe de Mana</div>
+              <div class="coach-review-card-title">Courbe de Mana</div>
               <div class="coach-review-card-text">${escapeHtml(pr.curveAnalysis)}</div>
               <div class="coach-curve-pills">
                 <span class="curve-pill">1: <strong>${pr.curveStats.oneDrops}</strong></span>
@@ -911,7 +911,7 @@ export class SoloDraftController {
             </div>
 
             <div class="coach-review-card">
-              <div class="coach-review-card-title">⚡ Fixeurs & Terrains</div>
+              <div class="coach-review-card-title">Fixeurs & Terrains</div>
               <div class="coach-review-card-text">${escapeHtml(pr.fixingAnalysis)}</div>
               <div class="coach-fixing-pill ${pr.fixingStats?.isProportionGood ? "fixing-good" : "fixing-warning"}">
                 ${pr.fixingStats?.isProportionGood ? "✅ Manabase saine" : "⚠️ Manabase à surveiller"} (${pr.fixingStats?.fixersCount || 0} fixeur(s) — Cible : ${escapeHtml(pr.fixingStats?.targetRecommendation || "")})
@@ -920,7 +920,7 @@ export class SoloDraftController {
           </div>
 
           <div class="coach-review-priorities">
-            <div class="coach-review-subtitle">🎯 Ce qu'il faut prioriser dans ce pack :</div>
+            <div class="coach-review-subtitle">Ce qu'il faut prioriser dans ce pack :</div>
             <ul class="coach-review-priorities-list">
               ${prioritiesList}
             </ul>
@@ -938,8 +938,8 @@ export class SoloDraftController {
       ${packReviewHtml}
       <div class="coach-advice-top-pick">
         <div class="coach-top-pick-title" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-          <span>⭐ Recommandation Prioritaire : <strong>${escapeHtml(advice.topPickName)}</strong></span>
-          <span style="font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 9999px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd; font-weight: 700;">${escapeHtml(advice.provider === "engine" ? "⚙️ Moteur Déterministe" : advice.provider || "Coach IA")}</span>
+          <span>Recommandation Prioritaire : <strong>${escapeHtml(advice.topPickName)}</strong></span>
+          <span style="font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 9999px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd; font-weight: 700;">${escapeHtml(advice.provider === "engine" ? "Moteur Déterministe" : advice.provider || "Coach IA")}</span>
         </div>
         <div class="coach-top-pick-reason">${escapeHtml(advice.reason)}</div>
       </div>
@@ -1245,7 +1245,7 @@ export class SoloDraftController {
     const btn = this.dom.deckAiRecommendBtn;
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = "<span>Analyse en cours... 🧠</span>";
+      btn.innerHTML = "<span>Analyse en cours...</span>";
     }
 
     try {
@@ -1266,7 +1266,7 @@ export class SoloDraftController {
     } finally {
       if (btn) {
         btn.disabled = false;
-        btn.innerHTML = "<span>🧙 Pré-construire avec l'IA</span>";
+        btn.innerHTML = "<span>Pré-construire avec l'IA</span>";
       }
     }
   }
@@ -1481,7 +1481,7 @@ export class SoloDraftController {
     if (nameEl) nameEl.textContent = getCardDisplayName(card, this.cardLanguage);
 
     const cmcEl = document.getElementById("ci-card-cmc-badge");
-    if (cmcEl) cmcEl.textContent = card.isLand ? "🏔️ Terrain" : `⚡ CMC ${String(card.cmc ?? 0)}`;
+    if (cmcEl) cmcEl.textContent = card.isLand ? "Terrain" : `CMC ${String(card.cmc ?? 0)}`;
 
     const typeEl = document.getElementById("ci-card-type");
     if (typeEl) typeEl.textContent = card.typeLine || (card.types || []).join(" ");
@@ -1517,10 +1517,10 @@ export class SoloDraftController {
         tags.push(`<span class="ci-tag-pill ci-tag-synergy">✨ ${escapeHtml(synergy.label)}</span>`);
       }
       if (card.power !== undefined && card.toughness !== undefined) {
-        tags.push(`<span class="ci-tag-pill ci-tag-pt">⚔️ ${card.power}/${card.toughness}</span>`);
+        tags.push(`<span class="ci-tag-pill ci-tag-pt">${card.power}/${card.toughness}</span>`);
       }
       if (card.staticScore) {
-        tags.push(`<span class="ci-tag-pill ci-tag-score">⭐ Score : ${String(card.staticScore)}</span>`);
+        tags.push(`<span class="ci-tag-pill ci-tag-score">Score : ${String(card.staticScore)}</span>`);
       }
       tagsEl.innerHTML = tags.join("");
     }
@@ -1557,8 +1557,8 @@ export class SoloDraftController {
       const isPublish = Boolean(document.getElementById("publish-to-leaderboard-toggle")?.checked);
       if (totalCount === 40) {
         this.dom.validateDeckBtn.innerHTML = isPublish
-          ? "<span>🏆 Valider et Inscrire au Mur des Records (40/40)</span>"
-          : "<span>⚡ Évaluer mon Deck (Mode Entraînement) (40/40)</span>";
+          ? "<span>Valider et Inscrire au Mur des Records (40/40)</span>"
+          : "<span>Évaluer mon Deck (Mode Entraînement) (40/40)</span>";
       } else if (totalCount < 40) {
         this.dom.validateDeckBtn.innerHTML = `<span>Ajoutez ${String(40 - totalCount)} carte(s) pour valider</span>`;
       } else {
@@ -1599,13 +1599,13 @@ export class SoloDraftController {
     if (this.dom.maindeckContainer) {
       const maxCol = Math.max(1, ...Object.values(curveGroups).map((g) => g.length));
       const colLabels = [
-        { key: 0, title: "🏔️ Terrains / 0", isLand: true },
-        { key: 1, title: "⚡ 1", isLand: false },
-        { key: 2, title: "⚡ 2", isLand: false },
-        { key: 3, title: "⚡ 3", isLand: false },
-        { key: 4, title: "⚡ 4", isLand: false },
-        { key: 5, title: "⚡ 5", isLand: false },
-        { key: 6, title: "⚡ 6+", isLand: false },
+        { key: 0, title: "Terrains / 0", isLand: true },
+        { key: 1, title: "1", isLand: false },
+        { key: 2, title: "2", isLand: false },
+        { key: 3, title: "3", isLand: false },
+        { key: 4, title: "4", isLand: false },
+        { key: 5, title: "5", isLand: false },
+        { key: 6, title: "6+", isLand: false },
       ];
 
       this.dom.maindeckContainer.innerHTML = colLabels
@@ -1925,7 +1925,7 @@ export class SoloDraftController {
       if (publishTrainingBtn && !this.workshopRevision) {
         publishTrainingBtn.style.display = "inline-flex";
         publishTrainingBtn.disabled = false;
-        publishTrainingBtn.innerHTML = "<span>🏆 Inscrire ce score au Mur des Records !</span>";
+        publishTrainingBtn.innerHTML = "<span>Inscrire ce score au Mur des Records !</span>";
         publishTrainingBtn.onclick = async () => {
           publishTrainingBtn.disabled = true;
           publishTrainingBtn.textContent = "Inscription en cours...";
@@ -1949,11 +1949,11 @@ export class SoloDraftController {
             if (this.dom.resultHighScoreBanner && pubData.result.isNewHighScore) {
               this.dom.resultHighScoreBanner.hidden = false;
             }
-            alert("🏆 Félicitations ! Votre score est officiellement inscrit au Mur des Records.");
+            alert("Félicitations ! Votre score est officiellement inscrit au Mur des Records.");
           } catch (pubErr) {
             alert(`Erreur : ${pubErr.message}`);
             publishTrainingBtn.disabled = false;
-            publishTrainingBtn.innerHTML = "<span>🏆 Inscrire ce score au Mur des Records !</span>";
+            publishTrainingBtn.innerHTML = "<span>Inscrire ce score au Mur des Records !</span>";
           }
         };
       }
@@ -2090,7 +2090,7 @@ export class SoloDraftController {
                   </div>
                   <span class="seat-card-tier-pill ${tierCss}">TIER ${seatTier}</span>
                 </div>
-                <div class="seat-card-archetype">🎭 ${escapeHtml(arch)}</div>
+                <div class="seat-card-archetype">${escapeHtml(arch)}</div>
                 <div class="seat-card-axes-mini">
                   <div class="mini-axis-col" title="Puissance">
                     <span class="mini-axis-label">PWR</span>
@@ -2114,7 +2114,7 @@ export class SoloDraftController {
                   </div>
                 </div>
                 <button type="button" class="btn-inspect-deck" data-seat-id="${seat.seatId}">
-                  <span>🔍 Inspecter le Deck (40 Cartes)</span>
+                  <span>Inspecter le Deck (40 Cartes)</span>
                 </button>
               </div>
             `;
@@ -2271,35 +2271,35 @@ export function openDeckShowcaseModal(resultOrDeck) {
     <div class="seat-radar-grid">
       <div class="radar-bar-item">
         <div class="rbi-header">
-          <span class="rbi-label">⚡ Puissance Brute</span>
+          <span class="rbi-label">Puissance Brute</span>
           <span class="rbi-val">${radar.power}/100 <small class="axis-tier-badge grade-${(radarTiers.power || "B").toLowerCase()}">${radarTiers.power || "B"}</small></span>
         </div>
         <div class="rbi-track"><div class="rbi-fill fill-power" style="width: ${radar.power}%;"></div></div>
       </div>
       <div class="radar-bar-item">
         <div class="rbi-header">
-          <span class="rbi-label">🔄 Synergie & Thème</span>
+          <span class="rbi-label">Synergie & Thème</span>
           <span class="rbi-val">${radar.synergy}/100 <small class="axis-tier-badge grade-${(radarTiers.synergy || "B").toLowerCase()}">${radarTiers.synergy || "B"}</small></span>
         </div>
         <div class="rbi-track"><div class="rbi-fill fill-synergy" style="width: ${radar.synergy}%;"></div></div>
       </div>
       <div class="radar-bar-item">
         <div class="rbi-header">
-          <span class="rbi-label">📈 Courbe de Mana</span>
+          <span class="rbi-label">Courbe de Mana</span>
           <span class="rbi-val">${radar.curve}/100 <small class="axis-tier-badge grade-${(radarTiers.curve || "B").toLowerCase()}">${radarTiers.curve || "B"}</small></span>
         </div>
         <div class="rbi-track"><div class="rbi-fill fill-curve" style="width: ${radar.curve}%;"></div></div>
       </div>
       <div class="radar-bar-item">
         <div class="rbi-header">
-          <span class="rbi-label">💧 Base de Mana</span>
+          <span class="rbi-label">Base de Mana</span>
           <span class="rbi-val">${radar.mana}/100 <small class="axis-tier-badge grade-${(radarTiers.mana || "B").toLowerCase()}">${radarTiers.mana || "B"}</small></span>
         </div>
         <div class="rbi-track"><div class="rbi-fill fill-mana" style="width: ${radar.mana}%;"></div></div>
       </div>
       <div class="radar-bar-item">
         <div class="rbi-header">
-          <span class="rbi-label">🛡️ Interaction & Retraits</span>
+          <span class="rbi-label">Interaction & Retraits</span>
           <span class="rbi-val">${radar.interaction}/100 <small class="axis-tier-badge grade-${(radarTiers.interaction || "B").toLowerCase()}">${radarTiers.interaction || "B"}</small></span>
         </div>
         <div class="rbi-track"><div class="rbi-fill fill-interaction" style="width: ${radar.interaction}%;"></div></div>
@@ -2326,10 +2326,10 @@ export function openDeckShowcaseModal(resultOrDeck) {
 
     <div class="deck-share-actions" style="margin-bottom: 1rem;">
       <a href="${whatsappUrl}" target="_blank" rel="noopener" class="btn-share-social btn-share-whatsapp">
-        <span>💬 Partager sur WhatsApp</span>
+        <span>Partager sur WhatsApp</span>
       </a>
       <button type="button" class="btn-share-social btn-share-copy" id="btn-copy-deck-link">
-        <span>📋 Copier le Lien Unique</span>
+        <span>Copier le Lien Unique</span>
       </button>
     </div>
 
@@ -2362,7 +2362,7 @@ export function openDeckShowcaseModal(resultOrDeck) {
       await navigator.clipboard.writeText(shareUrl);
       copyBtn.innerHTML = "<span>✅ Lien Copié !</span>";
       setTimeout(() => {
-        if (copyBtn) copyBtn.innerHTML = "<span>📋 Copier le Lien Unique</span>";
+        if (copyBtn) copyBtn.innerHTML = "<span>Copier le Lien Unique</span>";
       }, 3000);
     } catch {
       prompt("Copiez ce lien pour partager :", shareUrl);

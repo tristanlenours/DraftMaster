@@ -71,20 +71,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Vampire Lacerator est une 2/2 à un mana purement agressive dont la perte de vie obligatoire à l'entretien s'arrête dès que l'adversaire descend à 10 points de vie ou moins. Dans Huge's Pauper Cube, où les decks noirs penchent davantage vers l'attrition et le contrôle que vers le mono-noir aggro, son malus est souvent dangereux si la partie s'enlise avant le tour pivot.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Déploie-le impérativement au tour 1 dans une sortie agressive soutenue par des removals à bas coût ou des équipements afin d'amener vite l'adversaire à 10 points de vie. Si l'adversaire stabilise au-dessus de 10 points de vie, cherche activement un échange au combat ou un sacrifice pour arrêter l'hémorragie de points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "équipement",
+            "description": "Fait frapper Vampire Lacerator à 4 dès le tour 2, permettant d'atteindre rapidement le seuil des 10 points de vie adverses."
+          },
+          {
+            "cardName": "Mardu Skullhunter",
+            "synergyType": "tempo",
+            "description": "L'attaque au tour 2 débloque Raid de Mardu Skullhunter pour presser à la fois les points de vie et la main adverse."
+          },
+          {
+            "cardName": "Blightning",
+            "synergyType": "tempo",
+            "description": "Retire 3 points de vie directs pour franchir rapidement la barre des 10 points de vie et désactiver le malus d'entretien."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "D-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Seulement viable dans une déclinaison Rakdos agressive avec du burn pour forcer vite le passage sous 10 points de vie."
+          },
+          {
+            "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "F",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "D",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Peut ouvrir une courbe très rapide, mais manque d'évasion par rapport à Faerie Seer ou Dauthi Horror."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "gain de vie",
+            "description": "Les 4 points de vie gagnés repoussent fortement le seuil des 10 points de vie et Lone Missionary échange ensuite au combat."
+          },
+          {
+            "cardName": "Aven Riftwatcher",
+            "synergyType": "gain de vie",
+            "description": "Gagne 4 points de vie sur sa durée de vie et bloque efficacement tout en laissant le malus de Vampire Lacerator actif."
+          },
+          {
+            "cardName": "Firebolt",
+            "synergyType": "removal",
+            "description": "Élimine Vampire Lacerator pour un mana dès le tour 1 et conserve un Flashback pour la suite."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : exploite les premiers tours dédiés à la rampe pour descendre l'adversaire sous les 10 points de vie.",
+            "Dimir Evasion & Ninjutsu Tempo : met la pression sur une base de mana et des cartes comme Daze ou Snuff Out qui coûtent souvent des points de vie."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : perdre 1 point de vie par tour sans pouvoir arrêter le déclencheur offre des dégâts gratuits au deck burn.",
+            "Orzhov Extort & Drain : le gain de vie constant d'Extorsion empêche de passer sous les 10 points de vie et retourne la carte contre toi."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

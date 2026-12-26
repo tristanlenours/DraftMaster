@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.6).",
@@ -109,21 +110,93 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Rankle, Master of Pranks est une menace 3/3 Vol Célérité à 4 manas qui frappe dès le tour pivot pour punir les planeswalkers et imposer une guerre d'attrition asymétrique. Ses trois modes modulaires au choix (défausse, pioche/perte de vie, sacrifice) s'adaptent à chaque état de table : il excelle dans les decks disposant de chair à canon récursive ou de cartes à rentabiliser au cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vous n'êtes jamais obligé de choisir tous les modes : contre contrôle, sélectionnez uniquement la défausse si vous avez moins de cartes en main ; contre une grosse menace unique (Reanimator, Sneak Attack), choisissez uniquement le sacrifice si vous avez un jeton à sacrifier. Pensez à vider votre main avant d'attaquer pour rendre la défausse asymétrique, et ne choisissez pas le mode pioche si l'adversaire contrôle Orcish Bowmasters ou Sheoldred.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "combo",
+            "description": "Fournit un jeton Serpent 1/1 à chaque entretien pour payer le mode sacrifice de Rankle sans jamais perdre de vraie créature."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "synergy",
+            "description": "Peut être défaussé ou sacrifié aux triggers de Rankle puis ramené gratuitement sur le prochain terrain."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "combo",
+            "description": "Rend le mode pioche de Rankle totalement asymétrique en punissant l'adversaire d'un ping et d'un marqueur Amass à chaque attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "B-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
             "winrateOrScore": "Score 22.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Horloge aérienne à célérité qui détruit les planeswalkers et vide la main contrôle."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.6",
+            "comment": "Ses modes défausse et sacrifice sont presque unilatéraux avec Bloodghast, Gravecrawler et Ophiomancer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine Rankle avant qu'il n'inflige ses dégâts de combat et ne déclenche le moindre effet."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Rankle pour 1 mana en réponse à sa déclaration d'attaquant, annulant son impact immédiat."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "hate",
+            "description": "Un bloqueur aérien contact mortel à 2 manas qui empêche Rankle de connecter et de déclencher ses capacités."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Superfriends : la célérité + vol punit les planeswalkers et la défausse répétée vide leurs mains.",
+            "Dimir Reanimator : le mode sacrifice contourne la protection ou le Linceul d'un monstre unique sur la table."
+          ],
+          "unfavorable": [
+            "Selesnya Tokens & Boros Aggro : le mode sacrifice est faible face aux jetons et la course de dégâts est difficile pour une 3/3.",
+            "Azorius Blink : beaucoup de bloqueurs volants (Flickerwisp, Restoration Angel) et de corps jetables."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Rankle, Master of Pranks · ELD 101 · EN.",
+      "tier": "C+",
       "metaBonus": 4,
       "metaRole": "support"
     }

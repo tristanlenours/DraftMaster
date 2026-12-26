@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Serra Paragon est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A- (Score : 27.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Serra Paragon est l'une des meilleures cartes blanches du cube (Tier A-), un véritable moteur de valeur au T4 sur un corps 3/4 vol qui résiste à Lightning Bolt. Pouvoir rejouer un terrain ou un permanent à coût ≤3 depuis le cimetière chaque tour — en gagnant en prime 2 PV quand il retourne au cimetière — transforme chaque échange précoce, chaque fetchland et chaque créature sacrifiée en avantage de cartes inépuisable. Elle excelle aussi bien dans Anges & Clercs que dans Humains ou Mardu Aristocrates.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Lorsque vous jouez Serra Paragon avec 5+ manas disponibles (ou un terrain dans le cimetière), rejouez immédiatement un permanent ou un fetchland avant de passer la priorité pour rentabiliser la carte même si elle se fait tuer juste après. Attention : le permanent rejoué gagne une capacité qui l'exile et vous fait gagner 2 PV s'il est mis au cimetière depuis le champ de bataille (un fetchland ou un Selfless Spirit sacrifié ne pourra donc être réutilisé qu'une seule fois, mais vous offrira 2 PV bonus !). Priorisez le retour de créatures de protection (Mother of Runes, Selfless Spirit) pour verrouiller la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection",
+            "description": "Rejouez Selfless Spirit depuis le cimetière pour protéger immédiatement Serra Paragon contre les sweepers et anti-bêtes tout en gagnant 2 PV."
+          },
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "Moteur",
+            "description": "Garantit vos land drops chaque tour depuis le cimetière tout en offrant 2 PV bonus à son sacrifice (même principe avec Strip Mine ou Wasteland)."
+          },
+          {
+            "cardName": "Exemplar of Light",
+            "synergyType": "Moteur",
+            "description": "Le gain de 2 PV déclenché quand un permanent rejoué quitte le plateau nourrit Exemplar of Light en marqueurs +1/+1 et en pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Ange 3/4 vol qui réanime vos Clercs, Righteous Valkyrie ou terrains tout en déclenchant des gains de 2 PV."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "A-",
             "winrateOrScore": "Score 27.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Courbe haute d'attrition imparable qui relance Mother of Runes, Thalia's Lieutenant ou Adeline depuis le cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Hate cimetière",
+            "description": "Exile les meilleures cibles de votre cimetière en éphémère, privant Serra Paragon de tout carburant."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Hate cimetière",
+            "description": "Grignote les terrains et créatures de votre cimetière pour 1 mana afin de couper la récursion de Serra Paragon."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile Serra Paragon pour 1 mana dès son arrivée avant qu'elle ne puisse dominer l'attrition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : rend les échanges un-pour-un et la défausse noire totalement perdants en recyclant chaque permanent tombé.",
+            "Rakdos Gobelins Aggro & Burn : bloque efficacement par les airs (3/4), rejoue vos bloqueurs morts et vous fait regagner 2 PV par trade."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : réanimer des permanents à coût ≤3 peut manquer d'impact immédiat face à des bombes T5-T6 volantes.",
+            "5-Color Chromatic Legends & Domain : vulnérable aux exils de masse (Sunfall) qui ne mettent pas vos créatures au cimetière."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -149,6 +205,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "death-trigger"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Serra Paragon · DMU 32 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Parangon de Serra",

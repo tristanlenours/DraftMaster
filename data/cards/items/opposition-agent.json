@@ -74,20 +74,75 @@
         "rules-nightmare"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Punition ultime dans un cube Vintage Non-Powered truffé de fetchlands, tuteurs (Demonic Tutor, Entomb, Tinker, Natural Order, Green Sun's Zenith, Stoneforge Mystic) et sorts de ramp vert. Pour {2}{B} en Flash, intercepter un simple fetchland crée un 2-pour-1 massif : vous détruisez la ressource adverse, volez un terrain jouable et laissez un corps 3/2 en jeu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez {2}{B} ouvert dès le tour 3 dès qu'un adversaire laisse un fetchland sur table ou menace de jouer Tinker, Natural Order, Stoneforge Mystic ou un tuteur. Lancez-le en réponse sur la pile : vous consultez toute sa main et sa bibliothèque, choisissez la meilleure carte légale pour la recherche, et pouvez la jouer même si Opposition Agent meurt ensuite.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Information",
+            "description": "Révèle les tuteurs en main adverse (Tinker, Natural Order, Stoneforge Mystic) pour savoir exactement quand garder {2}{B} ouvert."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "Tempo / Surprise",
+            "description": "Permet de tendre l'embuscade dès le tour 1 ou 2 sur le premier fetchland adverse quand il ne s'y attend absolument pas."
+          },
+          {
+            "cardName": "Path to Exile",
+            "synergyType": "Synergie forcée",
+            "description": "Force l'adversaire à renoncer au terrain de base compensatoire sous peine de vous offrir gratuitement un terrain de sa bibliothèque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Menace Flash idéale pour le jeu mana-ouvert qui démolit les tuteurs et fetchlands du cube."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Perturbateur puissant qui punit le ramp vert, Stoneforge Mystic et les bases de mana multicolores."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Anti-Flash",
+            "description": "Sa capacité statique interdit totalement de lancer Opposition Agent en Flash en réponse à une recherche."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre-sort",
+            "description": "Protège un Tinker, Natural Order ou Demonic Tutor décisif contre l'embuscade en Flash."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Tue le 3/2 avant le tour suivant pour débloquer les recherches ultérieures (même si les cartes déjà exilées restent jouables)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order / Tinker / Dimir Reanimator (punit violemment Cultivate, Farseek, Natural Order, Green Sun's Zenith, Tinker et Entomb)",
+            "Decks multicolores à fetchlands (transforme un fetchland en Strip Mine + vol de terrain + créature 3/2)"
+          ],
+          "unfavorable": [
+            "Boros Aggro / Mono-Red sans tuteurs (si l'adversaire ne cherche pas dans sa bibliothèque, il reste un simple 3/2 Flash pour 3 manas)",
+            "Azorius Control avec Teferi, Time Raveler (Teferi neutralise complètement son effet de surprise en Flash)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

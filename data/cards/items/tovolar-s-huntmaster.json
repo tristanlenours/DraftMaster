@@ -46,7 +46,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Tovolar's Huntmaster est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,23 +74,91 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B+ (Score : 23.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Steel Seraph est un Ange artefact modulaire grâce au Prototype : jouable dès le tour 3 en 3/3 Vol pour {1}{W}{W} ou plus tard en 5/4 Vol pour 6 manas incolores. Dans Orzhov/Mono-W Anges & Clercs, il sert de courbe basse tribale qui active les synergies Anges tôt tout en donnant Lien de vie, Vol ou Vigilance à n'importe quelle créature au début du combat. Son profil de créature artefact le rend toutefois vulnérable aux anti-artefacts bon marché et sa version Prototype 3/3 tombe facilement sous les anti-bêtes rouges.",
       "pedagogy": {
-        "howToPlay": "Jouez Tovolar's Huntmaster sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Dans 80 % des parties, lancez Steel Seraph en Prototype au tour 3 pour immédiatement octroyer Lien de vie ou Vol à votre créature du tour 2 au début du combat. Contre les decks agressifs (Gobelins, Humains), privilégiez systématiquement Lien de vie pour stabiliser vos PV et activer vos synergies de gain de vie (Righteous Valkyrie, Exemplar of Light). Si vous avez un effet de blink comme Ephemerate ou Restoration Angel, clignoter une Steel Seraph lancée en Prototype la fait revenir dans sa forme complète 5/4 incolore !",
+        "keySynergies": [
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "tribal",
+            "description": "Steel Seraph compte comme un Ange pour gagner des PV à l'arrivée et son don de Lien de vie aide à atteindre rapidement les 27 PV."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Blink une Steel Seraph lancée en Prototype (3/3) la fait revenir en jeu en version complète 5/4 tout en la protégeant."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "enabler",
+            "description": "Fait grossir rapidement Steel Seraph ou une autre créature qui profite ensuite du Vol et du Lien de vie offerts chaque tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
             "winrateOrScore": "Score 23.9",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Ange jouable au tour 3 qui donne le Lien de vie pour déclencher les seuils de PV des Clercs et de Righteous Valkyrie."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C-",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Apporte Vol ou Lien de vie à un gros Humain boosté, même s'il ne partage pas le type Humain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit Steel Seraph en tant qu'artefact pour 2 manas, qu'elle ait été lancée en Prototype ou pour 6 manas."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Élimine proprement la version Prototype 3/3 pour 1 mana avant même qu'elle ne puisse attaquer."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "counter",
+            "description": "Gère l'Ange artefact tout en infligeant 2 dégâts ou en faisant défausser une carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks agressifs au sol (Humains, Loups) qui souffrent du Lien de vie et du blocage aérien dès le tour 3.",
+            "Courses aux dégâts où donner Lien de vie à une créature boostée retourne la partie."
+          ],
+          "unfavorable": [
+            "Decks rouges et Izzet riches en Abrade, Lightning Bolt et anti-artefacts qui punissent son double type.",
+            "Temur Dragons dont les volants surpassent largement une 3/3 ou 5/4."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "typal-lupine",
+        "typal-werewolf",
+        "typal-creature"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Tovolar's Huntmaster · MID 306 · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Maître-chasseur de Tovolar // Chef de meute de Tovolar",

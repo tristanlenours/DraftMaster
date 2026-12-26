@@ -50,7 +50,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Zacama, Primal Calamity est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -77,22 +78,66 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C- (Score : 19.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Zacama, Primal Calamity est l'ultime payoff de rampe de fin de partie pour 5-Color Chromatic Legends & Domain : un colosse 9/9 portée, vigilance, piétinement qui, s'il a été lancé, dégage tous vos terrains à son arrivée ! Une fois résolue, elle vous laisse 9+ manas disponibles pour nettoyer immédiatement le plateau adverse (3 dégâts par {2}{R}), briser tous ses artefacts/enchantements tribaux ({2}{G}) ou regagner des paquets de PV ({2}{W}). Son coût colossal de 9 manas la réserve strictement aux decks capables de ramper fort en terrains et de stabiliser Naya.",
       "pedagogy": {
-        "howToPlay": "Jouez Zacama, Primal Calamity sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Point de règles crucial : le dégagement de tous les terrains ne se déclenche QUE si vous avez LANCÉ Zacama (if you cast it) ; si vous la trichez en jeu via Reanimate ou Finale of Devastation, vos terrains ne se dégagent pas ! Une fois ses terrains dégagés, utilisez prioritairement ses capacités activées en réponse à un anti-bête adverse afin d'extraire immédiatement 2 à 3 effets (tuer des créatures, casser Coat of Arms/The Great Henge ou gagner 6–9 PV) même si Zacama meurt. Grâce à Vigilance et Portée, elle attaque pour 9 piétinement tout en bloquant ensuite n'importe quel Dragon ou Ange adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Rampe explosive sur terrain",
+            "description": "Permet d'atteindre 9 manas très tôt, et se dégage à l'arrivée de Zacama pour fournir une quantité absurde de mana vert pour ses activations."
+          },
+          {
+            "cardName": "Chromatic Lantern",
+            "synergyType": "Fixation chromatique",
+            "description": "Garantit que tous vos terrains dégagés par Zacama produisent librement du rouge, du vert et du blanc pour enchaîner ses trois capacités."
+          },
+          {
+            "cardName": "Cultivate",
+            "synergyType": "Rampe de terrains",
+            "description": "Accélère le nombre de terrains en jeu (ce qui maximise le mana dégagé par Zacama) tout en fixant ses couleurs Naya."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G",
               "R",
+              "G",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B-",
             "winrateOrScore": "Score 19.6",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Condition de victoire quasi imparable si lancée à la loyale, mais lourde et risquée en main de départ."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort dévastateur",
+            "description": "Contre un sort à 9 manas pour 2 manas : le déclencheur de dégagement n'a jamais lieu et vous perdez tout votre tour."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie Zacama en main gratuitement (attention toutefois : si elle a déjà dégagé vos terrains, vous pouvez activer ses capacités en réponse !)."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal ultra-efficace",
+            "description": "Exile cette 9/9 pour un seul mana blanc avant qu'elle ne puisse attaquer, même si vous gagnez 9 PV."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks tribaux au sol ou aériens (Anges, Dragons, Gobelins, Elfes) qui se font raser le board par ses activations dès le tour où elle arrive.",
+            "Matchups midrange lents sans contre-sorts, où elle résout et gagne quasiment sur le champ."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers & Contrôle Bleu, où un simple contre-sort à 2 manas punit violemment un investissement de 9 manas.",
+            "Decks Aggro rapides (Gobelins, Humains), capables de vous tuer bien avant le tour où vous atteignez 9 manas."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -127,6 +172,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Zacama, Primal Calamity · CMM 691 · EN.",
+      "tier": "D",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Zacama, Calamité primordiale",

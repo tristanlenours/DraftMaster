@@ -77,20 +77,74 @@
         "drawback"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Keldon Marauders est un classique absolu de Red Deck Wins en Pauper : pour deux manas, il garantit presque toujours 2 points de dégâts directs (1 à l'arrivée, 1 au départ) tout en offrant une 3/3 menaçante pour une attaque décisive au tour 3. Même si l'adversaire le tue immédiatement ou le bloque avec un jeton, vous avez déjà converti votre tour 2 en dégâts directs et consommé une ressource adverse. Il fonctionne en outre remarquablement bien avec les effets de rebond ou de récursion du cube qui réinitialisent ses marqueurs temps.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez Keldon Marauders dès le tour 2 pour attaquer au tour 3 avec une 3/3 qu'aucun bloqueur précoce ne veut affronter ; il se sacrifiera à votre entretien du tour 4 en infligeant son second dégât. Si vous jouez Horned Kavu, Kor Skyfisher ou Deputy of Acquittals, attaquez avec les Marauders au tour 3 puis renvoyez-les en main : vous déclenchez le dégât de sortie ET pourrez les rejouer pour encaisser un nouveau cycle de dégâts. Notez qu'un exil comme Journey to Nowhere déclenche quand même son effet de départ du champ de bataille.",
+        "keySynergies": [
+          {
+            "cardName": "Horned Kavu",
+            "synergyType": "combo",
+            "description": "Remonte Keldon Marauders en main après son attaque tour 3, déclenchant le dégât de sortie tout en vous permettant de le rejouer."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "moteur",
+            "description": "En Boros, renvoie Keldon Marauders avant son sacrifice pour recycler ses déclenchements d'entrée et de sortie."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "recursion",
+            "description": "Réanime Keldon Marauders pour un seul mana noir pour 2 dégâts directs garantis et une nouvelle attaque 3/3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C",
+            "archetype": "Red Deck Wins",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "2 dégâts quasi garantis et souvent 5 dégâts pour deux manas : rendement idéal en burn agressif."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Met une pression immédiate tour 2-3 et synergie remarquablement avec Horned Kavu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "lifegain",
+            "description": "Les 4 points de vie gagnés compensent largement les dégâts temporaires de Keldon Marauders et bloquent son unique attaque."
+          },
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "blocker",
+            "description": "Fournit des jetons 1/1 jetables qui absorbent l'unique phase d'attaque des Marauders avant leur sacrifice automatique."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "blocker",
+            "description": "Bloque gratuitement la 3/3 pendant son seul tour d'attaque sans perdre de carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value : inflige 2 à 5 dégâts avant qu'Azorius ne puisse poser des bloqueurs rentables.",
+            "Izzet Burn & Spells : rentable même s'il est géré immédiatement, car il inflige ses 2 dégâts et consomme un sort."
+          ],
+          "unfavorable": [
+            "Orzhov Extort & Drain : les gains de vie répétés neutralisent sa rafale éphémère sans laisser de menace durable.",
+            "White Weenie & Equipment : les petites créatures jetables et Aven Riftwatcher réduisent son impact à un simple Choc."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

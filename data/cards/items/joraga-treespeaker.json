@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.6).",
@@ -108,23 +109,95 @@
         "typal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Joraga Treespeaker est le mana dork le plus explosif du cube pour Green Ramp : posé T1 et monté niveau 1 au T2, il génère {G}{G} immédiatement, remboursant son coût de montée de niveau le tour même avant de vous propulser à 5 manas dès le tour 3. Contrairement aux elfes classiques, il permet d'atteindre directement les finishers à 5-6 manas avant le tour pivot T3.5. Son principal risque est le tempo perdu si l'adversaire le détruit en réponse à son activation de montée de niveau.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la tour 1, puis au tour 2 payez {1}{G} pour la passer niveau 1 et engagez-la aussitôt pour {G}{G} afin de jouer un sort à 2 manas dans la foulée. Ne tentez pas de monter au niveau 5 sauf situation de mana excédentaire avec plusieurs autres elfes en jeu. Contre un adversaire qui garde du mana rouge ou noir ouvert au tour 2, méfiez-vous du piège : s'il la tue en réponse au Level Up (qui est un rituel), vous perdez votre tour 2 entier.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Accélération",
+            "description": "Permet de lancer Natural Order dès le tour 3 tout en conservant assez de mana, ou de servir elle-même de créature verte à sacrifier."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Finisher",
+            "description": "L'apport de deux manas verts par tour rapproche drastiquement le lancement naturel de Craterhoof Behemoth ou de gros Hydroid Krasis."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Synergie",
+            "description": "En tant qu'elfe à 1 mana, elle augmente le compteur de créatures pour Gaea's Cradle et bénéficie du niveau 5 aux côtés d'autres elfes comme Llanowar Elves."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A-",
             "winrateOrScore": "Score 29.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Génère deux manas dès le T2, idéal pour accélérer vers Primeval Titan, Natural Order ou Hydroid Krasis."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 29.6",
+            "comment": "Accélère massivement vers les menaces à 4-5 manas, même si l'absence de mana rouge limite un peu le fixing."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Tuer Joraga Treespeaker en réponse à son activation de Level Up au tour 2 inflige une perte de tempo catastrophique."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping",
+            "description": "L'élimine en éphémère tant qu'elle est 1/1 au niveau 0, y compris en réponse au Level Up."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping",
+            "description": "Détruit la 1/1 au niveau 0 avant qu'elle ne puisse devenir 1/2 et produire du mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et decks Ramp miroirs : produire 5 manas au tour 3 submerge les decks lents avant leurs sweepers.",
+            "Sneak Attack / Show and Tell : accélère suffisamment vite pour déployer vos menaces ou tuteurs avant la mise en place de leur combo."
+          ],
+          "unfavorable": [
+            "Izzet Spells et Boros Aggro : les removals instantanés à 1 mana punissent sévèrement l'investissement de {1}{G} du Level Up.",
+            "Dimir Tempo : Snuff Out, Orcish Bowmasters et Daze brisent facilement son séquençage T1-T2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "typal-elf",
+        "typal-creature",
+        "typal"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Ramp et Natural Order. Joraga Treespeaker · ROE 190 · EN.",
+      "tier": "B+",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

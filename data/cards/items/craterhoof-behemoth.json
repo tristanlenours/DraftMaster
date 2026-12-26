@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Craterhoof Behemoth est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Le finisher ultime des decks verts go-wide du cube. Dès que vous contrôlez 4 à 5 créatures (dorks, Elfes ou Loups), son arrivée ajoute +25 à +40 dégâts létaux avec piétinement et célérité, concluant instantanément n'importe quelle partie bloquée. Malgré son coût de 8 manas, Elvish Archdruid, Gaea's Cradle et les tuteurs verts permettent de le déployer dès le tour 4 ou 5.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Calculez votre létal exact avant de le lancer : avec N créatures (Craterhoof inclus), chaque attaquant gagne +N/+N et piétinement. Privilégiez son tuteurage via Green Sun's Zenith ou Finale of Devastation, et protégez votre tour décisif contre les contre-sorts bleus à l'aide d'Allosaurus Shepherd ou Cavern of Souls.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Moteur de mana",
+            "description": "Produit facilement les 8 manas nécessaires dès le tour 4 tout en ajoutant un corps au calcul de X."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Explosion de mana",
+            "description": "Finance son coût massif sur un board large et permet même de le tutorer dans le même tour."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "Tuteur de finisher",
+            "description": "Va chercher directement le Béhémoth dans la bibliothèque dès que vous atteignez 9 manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A",
             "winrateOrScore": "Score 23.0",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Condition de victoire numéro un pour convertir le ramp et les jetons en kill instantané."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Finisher redoutable si le deck conserve une bonne densité de dorks et de créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre-sort gratuit",
+            "description": "Contre gratuitement votre sort à 8 manas même lorsque l'adversaire est engagé."
+          },
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "Hate célérité",
+            "description": "Fait arriver Craterhoof engagé malgré sa célérité, amputant souvent le tour de kill de 10+ dégâts."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath d'exil",
+            "description": "Nettoie votre armée juste avant le tour de Craterhoof, le réduisant à une simple 6/6 célérité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs (le piétinement massif écrase les bloqueurs et le gain de vie accumulé)",
+            "Mardu Vampires Aristocrates & Drain (conclut en un seul tour avant que le drain progressif ne verrouille la partie)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (très exposé aux contre-sorts à 2 manas sur un sort à 8 manas)",
+            "Rakdos Gobelins Aggro & Burn (trop lourd en main de départ si vous ne survivez pas aux premiers tours)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -148,6 +205,23 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "quadratic",
+        "toughness-boost-to-all",
+        "triggered-ability"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Ramp et Natural Order. Craterhoof Behemoth · MM3 122 · EN.",
+      "tier": "B-",
       "metaBonus": 8,
       "metaRole": "key"
     }

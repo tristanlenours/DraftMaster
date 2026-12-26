@@ -75,20 +75,73 @@
         "spellslinger"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B (Score : 22.6) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de pioche emblématique d'Izzet Sorciers au tour pivot T4 : grâce à sa capacité Magecraft, Archmage Emeritus vous fait piocher une carte sur chaque éphémère ou rituel lancé ou copié. S'il survit ne serait-ce qu'un tour, vos cantrips (Preordain, Consider), removals (Lightning Bolt, Abrade) et contre-sorts se transforment en un raz-de-marée d'avantage de cartes impossible à rattraper. Sa limite principale est son corps 2/2 très fragile pour 4 manas, qui en fait une cible prioritaire immédiate.",
       "pedagogy": {
-        "howToPlay": "Jouez Archmage Emeritus sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Évitez autant que possible de le poser à poil au tour 4 face à un adversaire qui garde du mana ouvert : attendez souvent le tour 5 pour le poser avec un sort gratuit ou à 1 mana (Lightning Bolt, Preordain, Spell Pierce, Swords to Plowshares) afin d'encaisser au moins une pioche garantie, voire de le protéger. Rappelez-vous que sa capacité se déclenche dès le LANCER du sort : même si votre sort est contré, vous piochez quand même la carte. En fin de partie, surveillez la taille de votre bibliothèque car sa pioche est obligatoire.",
+        "keySynergies": [
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Combo tribale",
+            "description": "Archmage Emeritus active le mode Sorcier de Flame of Anor et vous fait piocher une carte supplémentaire au lancer — jusqu'à 3 cartes piochées d'un coup !"
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Moteur de pioche",
+            "description": "Chaque sort rejoué avec Flashback déclenche à nouveau Magecraft pour doubler votre flot de cartes."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "Moteur de pioche",
+            "description": "Permet d'enchaîner les sorts depuis le cimetière tout en piochant une carte sur chacun d'eux."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.6",
+            "comment": "Pièce maîtresse de l'archétype : transforme chaque sort en avantage de cartes massif et active Flame of Anor."
+          },
+          {
+            "colors": [
+              "U",
+              "W"
+            ],
+            "archetype": "Contrôle Bleu / Jeskai Spells",
             "grade": "B",
             "winrateOrScore": "Score 22.6",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Finit rapidement la partie à l'attrition dès qu'il est protégé par des contre-sorts ou Ephemerate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Neutralise complètement la capacité Magecraft pendant votre tour en vous empêchant de piocher plus d'une carte."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Élimine Archmage Emeritus (2/2) pour 1 mana avant qu'il ne puisse prendre le contrôle de la partie."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Anti-créature",
+            "description": "Réponse propre à 1 mana qui punit un Archmage Emeritus posé sans protection au tour 4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Contrôle (Mardu Vampires, 5-Color Legends) : dès qu'il reste un tour sur table, l'avantage de cartes devient insurmontable."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Mono-W Humains : poser une 2/2 pour 4 manas qui n'affecte pas le plateau immédiatement est très risqué sous pression."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

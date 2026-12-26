@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Cyclonic Rift est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,70 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 31.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cyclonic Rift est l'un des meilleurs retournements asymétriques du cube : pour {1}{U}, il offre une soupape de sécurité contre n'importe quel permanent non-terrain gênant (Coat of Arms, The Great Henge, Sorin, un bloqueur), et en surcharge pour {6}{U} à la fin du tour adverse, il balaie tout le champ de bataille ennemi sans toucher au vôtre. Dans un cube tribal qui empile seigneurs, jetons, marqueurs +1/+1 et créatures indestructibles (Avacyn), la surcharge ne cible pas — contournant ainsi Défense talismanique, Parade et Indestructible — et ouvre la voie à une attaque létale immédiate. Sa limite est le coût de 7 manas de la surcharge contre les decks très rapides.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Utilisez le mode à 2 manas sans complexe pour empêcher une défaite immédiate ou casser une combo (par exemple renvoyer Coat of Arms pendant les bloqueurs ou Dragon Tempest avant un Dragon). Dès que vous approchez des 7 manas, conservez Cyclonic Rift pour la fin du tour adverse afin de frapper dans une table totalement vide à votre tour. Rappelez-vous que la surcharge ne cible pas : elle renvoie Vein Ripper sans payer sa parade et Avacyn malgré Indestructible.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Rampe / Tempo",
+            "description": "Le mana incolore produit en contrant un sort T4-T5 permet de lancer Cyclonic Rift en surcharge dès le tour suivant."
+          },
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de coût",
+            "description": "Réduit le coût du rebond à {U} et la surcharge à {5}{U}, accélérant d'un tour le retournement de partie."
+          },
+          {
+            "cardName": "Galazeth Prismari",
+            "synergyType": "Rampe",
+            "description": "Les jetons Trésor et artefacts engagés pour lancer des éphémères aident à atteindre rapidement les 7 manas de la surcharge."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "A",
             "winrateOrScore": "Score 31.1",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "La rampe permet d'atteindre les 7 manas de surcharge rapidement pour vider la table et tuer dans les airs."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 31.1",
+            "comment": "Très utile tôt comme rebond universel sur un enchantement ou artefact, puis comme finisseur imparable en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contrer une surcharge à 7 manas pour un seul mana bleu est un désastre de tempo irrécupérable."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock tempo",
+            "description": "Force à lancer la surcharge en rituel durant votre tour, laissant l'adversaire se redéployer si vous ne tuez pas immédiatement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : contourne Indestructible d'Avacyn et détruit tous les jetons Anges accumulés en un seul sort.",
+            "Golgari Elfes Ramp & Swarm : renvoie toute la meute d'Elfes et les seigneurs en main avant qu'Ezuri ne puisse conclure."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les parties se décident souvent avant que vous n'atteigniez 7 manas, et les Gobelins rejouent vite leur main."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -144,6 +195,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "removal-bounce",
+        "blue-effect"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Cyclonic Rift · 2XM 339 · EN.",
+      "tier": "B+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

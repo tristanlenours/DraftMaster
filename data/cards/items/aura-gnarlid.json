@@ -72,20 +72,65 @@
         "ethereal-armor"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Payoff spécialisé pour Selesnya Auras qui rend les petits bloqueurs du format (elfes, jetons, créatures utilitaires) incapables de l'arrêter dès que quelques Auras sont en jeu. Comme Ancestral Mask, il compte les Auras des deux joueurs (Pacifism, Dead Weight, Pillory of the Sleepless, Utopia Sprawl), mais son absence de protection intrinsèque le laisse nettement en retrait de Silhana Ledgewalker.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Évitez de le poser tour 3 sur une table vide face à du mana rouge ou noir dégagé : attendez qu'une Aura soit déjà en jeu (Utopia Sprawl, Rancor, Ethereal Armor) pour qu'il arrive au moins 3/3 ou 4/4, ou gardez Gods Willing / Vines of Vastwood pour encaisser le premier removal. Une fois à 4 ou 5 de force, sa clause d'évasion empêche la quasi-totalité des créatures du cube de le bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Rancor",
+            "synergyType": "synergie",
+            "description": "Lui donne +3/+1 au total grâce à son propre bonus, le passant à 5/3 Piétinement quasi imblocable dès le tour 4."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "porteur",
+            "description": "Le propulse en 5/5 Piétinement avec gain de vie et évasion face à presque tout le champ de bataille."
+          },
+          {
+            "cardName": "Totem-Guide Hartebeest",
+            "synergyType": "tuteur",
+            "description": "Tuteurise l'Aura décisive pour déclencher son grossissement et rendre ses attaques imblocables."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D",
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Porteur et payoff secondaire correct avec assez d'Auras et de protection, mais vulnérable au removal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Doom Blade",
+            "synergyType": "removal",
+            "description": "Contrairement à Silhana Ledgewalker, le Gnarlid n'a pas Hexproof et s'expose à un 2-pour-1 ou 3-pour-1 brutal."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le tue instantanément en 2/2 en réponse à la première Aura que vous tentez de poser dessus."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "bounce",
+            "description": "Le remonte en main et envoie toutes ses Auras non-récursives directement au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie & Equipment : dès qu'il atteint 4 de force, les petites créatures blanches ne peuvent plus du tout le bloquer.",
+            "Green Ramp & Big Bodies : peu de removals directs et les bloqueurs 1/1 ou 2/2 sont incapables de l'intercepter."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : sa fragilité face au spot removal noir et rouge rend le plan Voltron très risqué.",
+            "Dimir Evasion & Ninjutsu Tempo : Snuff Out, Cast Down et les effets de bounce punissent sévèrement l'empilement d'Auras."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

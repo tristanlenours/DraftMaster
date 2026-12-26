@@ -77,20 +77,75 @@
         "evasion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Menace 2/1 résiliente qui punit spécifiquement les nombreux decks noirs du cube (Rakdos Pestilence, Orzhov Extort, Golgari, Dimir) grâce à la Traversée des marais et à la Régénération pour {G}. Contre les decks sans Marais, sa force de 2 et son endurance de 1 exigent de monopoliser un mana vert chaque tour, ce qui limite son impact autour du tour pivot T4-T5.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Conservez toujours un mana vert dégagé en phase de combat et en fin de tour pour régénérer en réponse aux dégâts létaux ou à une destruction (n'oubliez pas que la Régénération engage la créature et la retire du combat). Face à un adversaire jouant des Marais, équipez-le vite d'une Aura ou de Bonesplitter pour imposer une horloge imblocable.",
+        "keySynergies": [
+          {
+            "cardName": "Rancor",
+            "synergyType": "porteur",
+            "description": "Transforme le serpent en 4/1 Piétinement imblocable face aux decks noirs, protégé par sa Régénération."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "porteur",
+            "description": "Double son horloge à 4/1 pour un seul mana sur un corps difficile à détruire au combat."
+          },
+          {
+            "cardName": "Elephant Guide",
+            "synergyType": "porteur",
+            "description": "Crée une menace 5/4 régénérable qui punit l'adversaire de toute tentative d'échange ou de destruction."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D-",
+            "archetype": "Gruul Stompy",
+            "grade": "C-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Très fort contre les decks noirs et porteur résilient pour Rancor, mais dépendant du matchup."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Porteur d'Auras secondaire correct grâce à sa Régénération contre les removals de destruction."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disfigure",
+            "synergyType": "anti-régénération",
+            "description": "Réduire son endurance à 0 via -2/-2 l'envoie au cimetière sans que la Régénération puisse le sauver."
+          },
+          {
+            "cardName": "Incinerate",
+            "synergyType": "anti-régénération",
+            "description": "Inflige 3 dégâts en interdisant explicitement la Régénération."
+          },
+          {
+            "cardName": "Terminate",
+            "synergyType": "anti-régénération",
+            "description": "Le détruit net sans aucune possibilité d'activer la Régénération."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : la Traversée des marais passe outre tous les bloqueurs et force un removal d'exil ou -X/-X.",
+            "Rakdos Pestilence Attrition : ignore les bloqueurs et peut régénérer face à Pestilence ou Crypt Rats si vous avez du mana vert libre."
+          ],
+          "unfavorable": [
+            "White Weenie & Equipment : aucun Marais en face et très vulnérable aux créatures à Initiative et à Journey to Nowhere.",
+            "Red Deck Wins : meurt sur Incinerate ou vous force à bloquer {G} chaque tour sans arrêter les attaques rapides."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -73,21 +73,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C- (Score : 20.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sprite Dragon est une menace aérienne rapide à 2 manas qui fait le pont entre Izzet Tempo/Sorciers et l'archétype Dragons. Grâce à la célérité et au vol, il met la pression dès le tour 2 avant le tour pivot T4, puis grossit de façon permanente à chaque sort non-créature lancé. Son principal défaut est son corps initial de 1/1, très fragile tant qu'il n'a pas accumulé au moins deux marqueurs +1/+1.",
       "pedagogy": {
-        "howToPlay": "Jouez Sprite Dragon sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tour 2 pour attaquer immédiatement si l'adversaire est engagé, ou attendez le tour 3 afin de garder 1 mana ouvert pour un cantrip ou un éphémère de protection qui le fait passer hors de portée de 1 ou 2 dégâts. Privilégiez les sorts en éphémère pendant le combat pour punir un bloqueur volant et maximiser ses marqueurs +1/+1. Évitez de l'exposer tour 2 face à un deck rouge ou noir ayant mana ouvert si vous n'avez aucun moyen de le faire grossir.",
+        "keySynergies": [
+          {
+            "cardName": "Preordain",
+            "synergyType": "Moteur de croissance",
+            "description": "Cantrip à 1 mana qui fait grossir Sprite Dragon de +1/+1 dès le tour 3 tout en creusant vers d'autres sorts non-créatures."
+          },
+          {
+            "cardName": "Expressive Iteration",
+            "synergyType": "Card advantage",
+            "description": "Génère du card advantage tout en déclenchant le marqueur +1/+1, maintenant la pression aérienne en milieu de partie."
+          },
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "Synergie tribale",
+            "description": "Sprite Dragon étant un Dragon à 2 manas, il déclenche Dragon Tempest tôt pour un point de dégât gratuit avant même d'attaquer."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 20.1",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Excellente menace rapide nourrie par les cantrips, contres et brûlures du deck, même sans le type Sorcier."
+          },
+          {
+            "colors": [
+              "U",
+              "R",
+              "G"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.1",
+            "comment": "Bon Dragon à bas coût pour déclencher Dragon Tempest ou Miirym tôt, mais manque de densité de sorts non-créatures en ramp pur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal ciblé",
+            "description": "L'élimine net au tour 2 pour 1 mana avant qu'il n'ait pu accumuler trois marqueurs +1/+1."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal ciblé",
+            "description": "Exile Sprite Dragon pour 1 mana quelle que soit la taille qu'il a atteinte après plusieurs sorts."
+          },
+          {
+            "cardName": "Play with Fire",
+            "synergyType": "Removal ciblé",
+            "description": "Punit sa fragilité initiale (1/1) dès son arrivée ou en réponse au premier sort non-créature."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : survole facilement la masse de créatures au sol et conclut avant qu'Ezuri ou Craterhoof ne stabilisent.",
+            "5-Color Chromatic Legends & Domain : punit les sorties lentes à base de Triomes et force des réponses immédiates dès le tour 2."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les multiples brûlures à bas coût l'éliminent facilement et la course aux points de vie tourne vite à l'avantage des Gobelins.",
+            "Orzhov/Mono-W Anges & Clercs : les bloqueurs volants plus imposants et le gain de vie neutralisent sa pression aérienne."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

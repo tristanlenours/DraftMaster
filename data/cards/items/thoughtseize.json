@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Thoughtseize est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Thoughtseize est la meilleure carte d'interaction préventive noire du cube : pour {B} et 2 PV, elle retire absolument n'importe quelle carte non-terrain de la main adverse tout en vous offrant une information parfaite pour planifier vos 3 premiers tours. Dans Titou Tribal, où les synergies clés se cristallisent autour du T3-T4 (Sorin, Miirym, Muxus, Sunfall, Coat of Arms), casser la pièce maîtresse adverse avant qu'elle ne touche la table est décisif.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Thoughtseize dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Au T1, ne retirez pas toujours la carte la plus chère : prenez souvent le maillon qui casse la courbe adverse (un dork Elfe si la main manque de terrains, un seigneur T2, ou le removal/contre-sort qui menace votre propre T3). Souvenez-vous que Thoughtseize cible « un joueur » : dans un deck Réanimator, vous pouvez exceptionnellement vous cibler vous-même pour défausser une bombe en vue d'un Reanimate T2 ! Contre Gobelins aggro, pesez bien le coût des 2 PV.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Thoughtseize peut soit retirer une bombe adverse pour la voler ensuite avec Reanimate, soit vous cibler vous-même pour envoyer votre propre monstre au cimetière."
+          },
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "enabler",
+            "description": "Retire au T1-T2 le contre-sort ou l'exil adverse qui empêcherait Sorin de tricher Vein Ripper au T3."
+          },
+          {
+            "cardName": "Knight of the Ebon Legion",
+            "synergyType": "synergie",
+            "description": "Les 2 PV perdus facilitent l'atteinte du seuil de 4 PV perdus dans le tour pour déclencher un compteur +1/+1 sur le Chevalier."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Protège vos combos Sorin/Vein Ripper et désamorce les wraths ou bombes adverses dès le T1."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Acheter du temps T1 en retirant la menace ou l'accélérateur clé de l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "punition",
+            "description": "Si vous défaussez une grosse créature à un adversaire qui joue noir, vous lui offrez parfois une cible prête à être réanimée au tour suivant."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "punition",
+            "description": "Dans les matchs agressifs rouges, les 2 PV perdus sur Thoughtseize accélèrent votre défaite face à une horloge implacable."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "contre",
+            "description": "Contre Thoughtseize au T1 pour un seul mana bleu et protège la main réactive d'Izzet Sorciers."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur Dragons, 5-Color Legends & Combos tribaux : démantèle les mains qui reposent sur un accélérateur clé ou une bombe unique (Kaalia, Sorin, Miirym).",
+            "Izzet Sorciers : retire Flame of Anor, Archmage Emeritus ou le contre-sort qui bloquait votre jeu."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les menaces sont redondantes et perdre 2 PV au T1 aide l'adversaire dans sa course aux dégâts.",
+            "Golgari Elfes en topdeck : une fois les mains vidées, Thoughtseize devient une pioche morte en fin de partie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -89,6 +149,7 @@
       "tier": "A",
       "archetypes": [
         "nico:vintage_staple",
+        "nico:wheels_lock",
         "nico:dimir_tempo"
       ],
       "synergyTags": [
@@ -131,21 +192,94 @@
         "thoughtseize"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le sort à 1 mana le plus puissant de tout le Cube (A+, Score 46) et le cœur de Dimir Reanimator. Il brise complètement le tour pivot T3.5 en posant Griselbrand ou Archon of Cruelty dès le tour 1-2, tout en restant une carte de valeur absurde dans n'importe quel deck noir pour voler une créature morte dans le cimetière adverse ou ramener votre propre Solitude/Grief évoquée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En Réanimator, protégez votre tour de combo par Thoughtseize ou Duress si l'adversaire a du mana bleu ou blanc ouvert (Containment Priest, Swords to Plowshares, contre-sort). Surveillez vos points de vie contre aggro : réanimer une créature à 8 manas vous coûte 8 points de vie, privilégiez donc Archon of Cruelty (qui en regagne 3) ou Griselbrand (lien de vie) plutôt qu'un monstre sans défense.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "Combo déterministe pour {B}{B} qui met en jeu le meilleur monstre de votre deck dès le tour 2."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "payoff",
+            "description": "Coûte 8 points de vie mais en regagne immédiatement 3 tout en ravageant la main et le plateau adverses."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "payoff",
+            "description": "Son lien de vie compense les 8 points de vie perdus et vous permet de piocher 7 cartes immédiatement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Reanimator",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur principal de l'archétype : 1 mana pour poser la plus grosse menace du jeu dès le tour 1-2."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Même sans gros monstres dédiés, réanimer une menace adverse défaussée par Thoughtseize ou tuée au combat pour {B} est dévastateur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Interaction brutale : en Flash, elle remplace l'arrivée en jeu par un exil définitif, mais vous perdez QUAND MÊME les points de vie égaux à la valeur de mana !"
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Exile la créature ciblée en réponse, faisant échouer Reanimate (et vous évitant au moins la perte de vie)."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Élimine le monstre pour {W} après que vous avez payé 7-8 points de vie, même si vous récupérez des points de vie via l'exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Gruul Stompy et Golgari Rock : très peu de réponses propres à un Griselbrand ou Archon posé au tour 2.",
+            "Azorius Control : arrive sous la courbe des sweepers et des contres lents si soutenu par de la défausse."
+          ],
+          "unfavorable": [
+            "Boros Aggro : la perte de 7-8 points de vie vous met directement à portée de Lightning Bolt et Fireblast si la cible ne stabilise pas.",
+            "Azorius Blink : Containment Priest, Swords to Plowshares et Solitude punissent sévèrement le plan de réanimation."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo",
+        "papayou:depths"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "life-payment",
+        "thoughtseize"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Tempo Dimir, Golgari Dark Depths. Thoughtseize · SLD 1117 · EN.",
+      "tier": "A+",
       "metaBonus": 4,
       "metaRole": "support"
     }

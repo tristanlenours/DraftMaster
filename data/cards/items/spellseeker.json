@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Spellseeker est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A- (Score : 27.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'un des meilleurs tuteurs créatures du cube : Spellseeker arrive au tour 3 comme Humain Sorcier tout en allant chercher n'importe quel éphémère ou rituel de coût 2 ou moins (Swords to Plowshares, Lightning Bolt, Counterspell, Ephemerate, Expressive Iteration, Reanimate, Demonic-like utility). Contrairement à Solve the Equation, elle laisse un corps tribal sur la table qui active Flame of Anor et peut être blinké ou renvoyé en main pour enchaîner les tuteurs. Son corps 1/1 est fragile, mais sa valeur est déjà encaissée dès la résolution de sa capacité.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Si vous avez Ephemerate dans votre deck, allez le chercher en priorité avec Spellseeker : vous pourrez ensuite clignoter Spellseeker pour tutoriser deux autres sorts à 2 manas ou moins (un removal comme Swords to Plowshares et un contre-sort comme Counterspell). Dans un deck Izzet, cherchez Expressive Iteration pour l'avantage de cartes, Lightning Bolt pour tuer un seigneur ou Mana Drain pour prendre le contrôle du tour pivot T4. N'hésitez pas à chump-bloquer avec son corps 1/1 une fois sa valeur extraite, sauf si vous avez besoin d'un Sorcier en jeu pour Flame of Anor.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo / Valeur",
+            "description": "Combo emblématique : Spellseeker va chercher Ephemerate, qui la fait clignoter deux fois pour tutoriser deux sorts supplémentaires."
+          },
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "Moteur de valeur",
+            "description": "Renvoie Spellseeker dans votre main pour piocher en fin de tour et réutiliser son tuteur au tour suivant."
+          },
+          {
+            "cardName": "Expressive Iteration",
+            "synergyType": "Tuteur / Valeur",
+            "description": "Cible privilégiée à 2 manas dans Izzet pour convertir le tuteur en un énorme avantage de cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Sorcier premium qui va chercher Lightning Bolt, Counterspell ou Expressive Iteration tout en préparant Flame of Anor."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & Contrôle",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Chaîne dévastatrice avec Ephemerate : un seul Spellseeker peut aller chercher Ephemerate puis deux autres sorts !"
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "Anti-créature",
+            "description": "Élimine son corps 1/1 pour un seul mana rouge en l'exilant, empêchant de la réutiliser via blink ou réanimation."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Bloque Spellseeker avant qu'elle n'entre en jeu, empêchant à la fois le corps Sorcier et le tuteur."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Comme la carte tutorisée est révélée, l'adversaire peut immédiatement la retirer de votre main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les archétypes tribaux : va chercher la réponse exacte au matchup (Swords to Plowshares, Lightning Bolt, Counterspell, Mana Drain).",
+            "Midrange & Contrôle : son 2-pour-1 immédiat et ses boucles de blink prennent rapidement le dessus à l'attrition."
+          ],
+          "unfavorable": [
+            "Sorties explosives de Rakdos Gobelins : un corps 1/1 pour 3 manas ne freine pas seul une vague de jetons si le sort tutorisé ne nettoie pas le plateau."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -147,6 +202,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "tutor-mv",
+        "tutor"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Roues et restriction de pioche. Spellseeker · CMM 635 · EN.",
+      "tier": "B",
       "metaBonus": 4,
       "metaRole": "support"
     }

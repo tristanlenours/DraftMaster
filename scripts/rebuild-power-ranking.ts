@@ -129,7 +129,7 @@ const arenaGrades = new Map(
 
 const detailsByOracleId = new Map<string, CubeCardDetails>();
 const detailsByName = new Map<string, CubeCardDetails>();
-for (const cubeKey of ["titou_tribal", "nico_candyshop", "hugues_pauper", "cedric_cube"]) {
+for (const cubeKey of ["titou_tribal", "papayou_cube", "nico_candyshop", "hugues_pauper", "cedric_cube"]) {
   const raw = readJson<{ cards?: { mainboard?: CubeCard[] } }>(
     `data/cubes/${cubeKey}/cubecobra-raw.json`,
   );

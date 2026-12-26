@@ -73,20 +73,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Chittering Rats est l'un des meilleurs tempo-attrition du Pauper : au tour 3, renvoyer une carte de la main adverse sur le dessus de sa bibliothèque lui vole littéralement sa prochaine pioche, tout en laissant un corps 2/2 et deux symboles noirs pour Gray Merchant of Asphodel. Il freine brutalement le développement adverse juste avant le tour pivot T4-T5 et devient un véritable verrou s'il est rejoué ou réanimé. Son coût {1}{B}{B} demande toutefois une base de mana bien orientée noir.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Jouez-le idéalement quand l'adversaire a déjà peu de cartes en main afin qu'il ne puisse pas simplement cacher un terrain inutile sur le dessus de sa bibliothèque. Si vous disposez de Kor Skyfisher ou Tortured Existence, rejouez-le chaque tour dès que la main adverse est vide pour l'empêcher de piocher de nouvelles réponses. Contre les decks bleus, méfiez-vous des cantrips ou fetchlands qui lui permettent de mélanger la carte remise sur le dessus.",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Moteur Blink/Rejeu",
+            "description": "Remonte Chittering Rats en main pour rejouer son effet et verrouiller complètement les pioches adverses."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Récursion",
+            "description": "En fin de partie, boucler Chittering Rats depuis le cimetière bloque l'adversaire sur la même carte tour après tour."
+          },
+          {
+            "cardName": "Gray Merchant of Asphodel",
+            "synergyType": "Dévotion noire",
+            "description": "Ses deux symboles noirs amplifient directement le drain final de Gray Merchant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "B+",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Excellent avec Kor Skyfisher et Deputy of Acquittals pour verrouiller la pioche adverse tout en alimentant Gray Merchant."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Ralentit l'adversaire tour 3, nourrit la dévotion noire et profite de la récursion noire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "Mélange de bibliothèque",
+            "description": "Permet à l'adversaire de mélanger sa bibliothèque pour se débarrasser de la carte faible remise sur le dessus."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "Cantrip de mélange",
+            "description": "Offre une option de mélange immédiate pour effacer l'effet de verrouillage sur la pioche."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Punit un sort à {1}{B}{B} en empêchant l'effet d'arrivée et en prenant l'avantage de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : ralentit d'un tour l'accès aux sorts d'accélération ou aux gros finishers sans moyen simple de mélanger.",
+            "Selesnya Auras & Hexproof : gêne la recherche des bonnes pièces (porteur + Aura) et offre un bloqueur précoce."
+          ],
+          "unfavorable": [
+            "Izzet Burn & Spells : les cantrips (Ponder, Preordain) et les sorts bon marché minimisent l'impact du top-deck imposé.",
+            "White Weenie & Equipment : un corps 2/2 pour trois manas peut sembler lent si l'adversaire a déjà vidé sa main sur la table."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   CARD_LANGUAGE_STORAGE_KEY,
   DEFAULT_CARD_LANGUAGE,
+  getCardArtUrl,
   getCardDisplayName,
   getCardImageFallbackUrl,
   getCardImageUrl,
+  getCardThumbUrl,
   readCardLanguage,
   writeCardLanguage,
 } from "../../../src/web/card-language.js";
@@ -52,5 +54,22 @@ describe("global card language", () => {
     expect(getCardImageUrl(card, "FR")).toBe("https://cards.scryfall.io/fr.jpg");
     expect(getCardImageUrl(card, "FR", true)).toBe("https://cards.scryfall.io/fr-large.jpg");
     expect(getCardImageFallbackUrl(card, "FR")).toBe("https://cards.scryfall.io/fr.jpg");
+  });
+
+  it("requests a small scan for card lists and the bare illustration for covers", () => {
+    const base = "https://cards.scryfall.io";
+    const listed = {
+      name: "Opt",
+      imageUrl: `${base}/normal/front/a/b/ab.jpg`,
+      image: { artCropUrl: `${base}/art_crop/front/a/b/ab.jpg` },
+    };
+
+    expect(getCardThumbUrl(listed)).toBe(`${base}/small/front/a/b/ab.jpg`);
+    expect(getCardArtUrl(listed)).toBe(`${base}/art_crop/front/a/b/ab.jpg`);
+  });
+
+  it("has no thumbnail or illustration for a card without a usable source", () => {
+    expect(getCardThumbUrl({ name: "Carte maison", imageUrl: "/custom.png" })).toBeNull();
+    expect(getCardArtUrl({ name: "Carte maison" })).toBeNull();
   });
 });

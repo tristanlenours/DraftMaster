@@ -73,20 +73,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Souvent sous-estimée comme simple Aura +1/+1, Snake Umbra cache deux armes puissantes dans ce cube : l'Armure d'umbra protège le porteur contre une destruction ou des dégâts létaux, et sa pioche se déclenche sur N'IMPORTE QUEL dégât infligé à un adversaire — pas uniquement les dégâts de combat ! Elle brille ainsi autant sur les créatures Hexproof/évasives qu'en véritable moteur de pioche sur les pingers du cube.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-la en priorité sur un pinger (Fireslinger, Vulshok Sorcerer, ou une créature équipée de Viridian Longbow) ou sur Firebrand Archer : chaque ping sur l'adversaire vous fait piocher une carte sans même risquer le combat ! À défaut, attachez-la à Silhana Ledgewalker, Looter il-Kor ou Dauthi Slayer pour transformer chaque attaque imblocable en moteur de pioche protégé contre la destruction.",
+        "keySynergies": [
+          {
+            "cardName": "Fireslinger",
+            "synergyType": "combo",
+            "description": "Chaque activation pour 1 dégât sur l'adversaire déclenche Snake Umbra et vous fait piocher une carte chaque tour !"
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "combo",
+            "description": "Transforme chaque sort non-créature lancé en cantrip qui inflige 1 dégât à l'adversaire et pioche une carte."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "porteur",
+            "description": "L'Armure d'umbra sauve la créature Hexproof même contre Pestilence ou Crypt Rats tout en piochant à chaque attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Moteur de pioche et bouclier anti-sweeper très appréciable sur Silhana Ledgewalker."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "SIMIC RAMP VALUE",
-            "grade": "F",
+            "archetype": "Gruul Stompy",
+            "grade": "C",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Combo redoutable en valeur avec Fireslinger, Vulshok Sorcerer ou Firebrand Archer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "exil",
+            "description": "L'Armure d'umbra ne protège que contre la destruction, pas contre l'exil : vous perdez le porteur et l'Aura."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "bounce",
+            "description": "Remonter le porteur en main contourne totalement l'Armure d'umbra et envoie Snake Umbra au cimetière."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "anti-enchantement",
+            "description": "Détruit directement l'Aura même si elle est attachée à Silhana Ledgewalker."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : sur un porteur Hexproof ou un pinger, le flux continu de pioche submerge le deck d'attrition.",
+            "Rakdos Pestilence Attrition : l'Armure d'umbra protège même votre créature d'une activation létale de Pestilence ou Crypt Rats."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : Man-o'-War, Mist Raven, Blink of an Eye et Journey to Nowhere contournent tous l'Armure d'umbra.",
+            "Red Deck Wins : lente à 3 manas et le burn éphémère en réponse au lancement sur un porteur non-Hexproof crée un 2-pour-1 immédiat."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

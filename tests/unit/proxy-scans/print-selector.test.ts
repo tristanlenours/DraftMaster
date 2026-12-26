@@ -129,6 +129,35 @@ describe("proxy-scans print selector", () => {
     expect(selection.french.source).toBe("official_scryfall_fr");
   });
 
+  it("offers an HD English borderless scan next to its low-definition French twin only", () => {
+    const twins = (number: string, frenchHighres: boolean) =>
+      (["en", "fr"] as const).map((lang) =>
+        makePrint({
+          id: `${lang}-${number}`,
+          lang,
+          set: "mh2",
+          collector_number: number,
+          border_color: "borderless",
+          highres_image: lang === "en" || frenchHighres,
+          image_status: lang === "en" || frenchHighres ? "highres_scan" : "lowres",
+        }),
+      );
+
+    const { candidates } = selectBestProxyVariants(
+      [...twins("315", false), ...twins("316", true)],
+      {
+        oracleId: "4457ed35-7c10-48c8-9776-456485fdf070",
+        slug: "lightning-bolt",
+        name: "Lightning Bolt",
+        typeLine: "Instant",
+        oracleText: "Lightning Bolt deals 3 damage to any target.",
+      },
+    );
+
+    expect(candidates.map((c) => c.scryfallId).sort()).toEqual(["en-315", "fr-315", "fr-316"]);
+    expect(candidates.every((c) => c.borderless)).toBe(true);
+  });
+
   it("never lets a secondary adventure/split face hijack an iconic single card", () => {
     const fakeAdventure = makePrint({
       id: "hijack-1",

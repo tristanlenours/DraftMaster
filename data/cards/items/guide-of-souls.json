@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Guide of Souls est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Guide of Souls est sans conteste le meilleur tour 1 blanc du cube : pour un seul mana, ce Humain Clerc cumule gain de vie, génération d'énergie et transformation permanente de vos attaquants en Anges volants +2/+2. Dans Titou Tribal, il fait le pont parfait entre Humains Aggro et Anges & Clercs : il active les seuils de PV de Righteous Valkyrie et crée des créatures de type Ange dès le tour 3, bien avant le tour pivot. Si l'adversaire ne le tue pas immédiatement, il snowball la partie tout seul.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Guide of Souls dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Déployez-le au tour 1 et enchaînez les créatures bon marché ou les générateurs de jetons pour atteindre 3 compteurs d'énergie dès le tour 2 ou 3. Utilisez les 3 énergies pour propulser dans les airs une menace qui profite déjà des attaques (Adeline, Luminarch Aspirant) ou un bloqueur qui ne passe plus au sol. Protégez-le en priorité absolue face aux decks rouges et noirs.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Moteur à énergie",
+            "description": "Chaque jeton Humain créé à l'attaque donne 1 PV et 1 énergie, permettant de booster Adeline en Ange volant quasiment tous les tours."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Synergie Anges & PV",
+            "description": "Le gain de vie continu atteint vite les 27 PV et transformer vos créatures en Anges déclenche à nouveau la Valkyrie."
+          },
+          {
+            "cardName": "Ranger of Eos",
+            "synergyType": "Tuteur",
+            "description": "Tutorise Guide of Souls avec un autre drop 1 pour relancer immédiatement le moteur à énergie et PV."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Moteur absolu de l'archétype : gagne des PV, fait voler vos Clercs et les transforme en Anges pour vos lords."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Transforme n'importe quel petit Humain en menace aérienne ingérable dès le tour 3 tout en gagnant la course aux PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal rapide",
+            "description": "Élimine ce 1/2 au tour 1 avant qu'il ne puisse accumuler de l'énergie ou donner le vol à un attaquant."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal 2-pour-1",
+            "description": "Punit une sortie rapide en tuant Guide of Souls et un autre drop 1 simultanément."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath exilante",
+            "description": "Exile le plateau entier et efface tous les compteurs +1/+1 et vol distribués par Guide of Souls."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : le gain de vie passif brise le plan burn pendant que vos créatures volantes dominent la course.",
+            "Gruul Loups & Garous Midrange : les créatures vertes/rouges manquent de bloqueurs aériens contre des attaquants transformés en Anges."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : la densité de dégâts directs bon marché (Lightning Bolt, Play with Fire) l'empêche souvent de survivre un tour.",
+            "Contrôle Blanc / Orzhov : les wraths comme Sunfall et The Meathook Massacre punissent le déploiement nécessaire à l'énergie."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -103,6 +157,24 @@
       "scoreModifier": 4,
       "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
       "tier": "A",
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros",
+        "papayou:humans"
+      ],
+      "synergyTags": [
+        "reflexive-trigger",
+        "triggered-ability",
+        "counter-fuel-energy"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative, Humains et taxation. Guide of Souls · MH3 29 · EN.",
+      "tier": "A+",
       "metaBonus": 4,
       "metaRole": "support"
     }

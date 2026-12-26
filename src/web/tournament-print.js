@@ -4,8 +4,13 @@
  */
 export function decksToPrint(cube, decks) {
   const editions = new Map();
-  if (cube?.payload?.source?.provider === "DraftMaster") {
-    for (const card of cube.payload.cards) {
+  const sourceCards = cube?.payload?.cards ?? [];
+  // A published deck identifies cards by Oracle id. Only singleton lists have an
+  // unambiguous printing for each entry.
+  const pinned = sourceCards.every((card) => card.lang && card.doubleFaced !== undefined)
+    && new Set(sourceCards.map((card) => card.oracleId)).size === sourceCards.length;
+  if (cube?.payload?.source?.provider === "DraftMaster" || pinned) {
+    for (const card of sourceCards) {
       editions.set(card.oracleId, [...(editions.get(card.oracleId) ?? []), card]);
     }
   }

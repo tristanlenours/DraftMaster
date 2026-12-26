@@ -48,7 +48,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Spara's Headquarters est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Spara's Headquarters est le Triome Bant (Vert/Blanc/Bleu) du cube, tutorisable par huit fetchlands grâce à ses types Forêt, Plaine et Île. Bien que son arrivée engagée le rende moins attrayant pour les sorties purement agressives, il offre une excellente stabilisation tricolore aux decks 5-Couleurs Légendes, Humains/Elfes splashés bleu ou Bant Midrange, avec un Recyclage à {3} bienvenu en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Jouez Spara's Headquarters sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au tour 1 uniquement si vous n'avez pas de dork vert (Llanowar Elves, Noble Hierarch) ou de menace T1 à jouer ; sinon, allez le chercher en fin de tour adverse via un fetchland pour absorber son entrée engagée. En milieu ou fin de partie, recyclez-le pour {3} en fin de tour adverse dès que vous avez assez de mana.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "Fetchland",
+            "description": "Va chercher Spara's Headquarters en fin de tour adverse pour débloquer instantanément vert, blanc et bleu."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "Fixation",
+            "description": "Fournit trois des quatre couleurs exigées pour lancer Atraxa en une seule carte."
+          },
+          {
+            "cardName": "Aragorn, the Uniter",
+            "synergyType": "Fixation",
+            "description": "Couvre trois des quatre couleurs d'Aragorn et multiplie vos déclencheurs de sorts multicolores."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
             "winrateOrScore": "Score 18.0",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Fixe trois couleurs essentielles sur un seul fetchland pour déployer Atraxa, Aragorn et Jodah."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "R",
+              "G"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Stabilise le vert/bleu tout en ouvrant le blanc pour les bombes multicolores, avec recyclage tardif."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit trois couleurs de mana d'un coup et peut bloquer vos bombes Bant ou 5-Couleurs."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Punit sévèrement la perte de tempo d'un terrain engagé en le détruisant immédiatement."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Tempo",
+            "description": "Exploite tout retard de développement causé par un terrain arrivant engagé aux tours 1-2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups Midrange et 5-Couleurs où la fixation tricolore et le recyclage en fin de partie surpassent le coût de tempo."
+          ],
+          "unfavorable": [
+            "Archétypes Aggro rapides (Rakdos Gobelins, Humains Aggro) où rater un mana T1-T2 coûte très cher."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -150,6 +209,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "unique-type-line",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Spara's Headquarters · SNC 293 · EN.",
+      "tier": "D-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Quartier général de Spara",

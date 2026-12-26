@@ -72,20 +72,75 @@
         "card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Saga blanche pilier d'Orzhov Recursion & ETB Grind : elle filtre la main tout en chargeant le cimetière et en créant un jeton Soldat 1/1 au chapitre I, puis réanime gratuitement n'importe quelle créature de valeur de mana ≤ 3 au chapitre II avant de poser un marqueur +1/+1 au chapitre III. Elle incarne parfaitement le plan d'attrition du cube en générant de la présence sur table, de la récursion et des synergies ETB sur une seule carte à 3 mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Au chapitre I (Recruit), défaussez une carte non-terrain — idéalement une créature à fort ETB de valeur de mana ≤ 3 (Annex Sentry, Deep-Cavern Bat, Bloodtithe Harvester, Rosie Cotton) — afin d'obtenir le Soldat 1/1 ET de garantir une cible premium pour le chapitre II au tour suivant. En Azorius ou Orzhov avec Sunpearl Kirin, remonter la Saga en main après la résolution du chapitre II vous permet de recommencer toute la boucle de réanimation !",
+        "keySynergies": [
+          {
+            "cardName": "Annex Sentry",
+            "synergyType": "engine",
+            "description": "Défaussé au chapitre I ou mort au combat, il revient gratuitement au chapitre II pour exiler une nouvelle menace adverse."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "engine",
+            "description": "Remonte la Saga en main après le chapitre II pour relancer la boucle de pioche, jeton et réanimation."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "enabler",
+            "description": "Défaussé gratuitement au chapitre I pour créer un Soldat 1/1, puis ramené par le chapitre II ou simplement par vos pioches."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.7",
+            "comment": "Moteur central de l'archétype : défausse une cible au chapitre I et la réanime gratuitement au chapitre II."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
             "grade": "B-",
             "winrateOrScore": "Score 27.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Recycle vos meilleures créatures à ETB ≤ 3 mana et peut être remontée par Sunpearl Kirin avant le chapitre III."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Double punition : il peut soit détruire la Saga avant le chapitre II, soit exiler votre cimetière en réponse au trigger du chapitre II."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile votre meilleure créature du cimetière entre le chapitre I et le chapitre II, sabotant la réanimation."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement dès le chapitre I, coupant net la réanimation promise au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Control et Orzhov miroir, où la valeur étalée sur trois tours (jeton + réanimation + marqueur) gagne la bataille de cartes.",
+            "Rakdos Sacrifice, contre lequel réanimer une créature à ETB tout en produisant un bloqueur 1/1 stabilise parfaitement le milieu de partie."
+          ],
+          "unfavorable": [
+            "Selesnya et les decks blancs/verts jouant Thraben Charm, Armored Scrapgorger ou Witch Enchanter.",
+            "Boros Aggro, où payer 3 mana pour un simple 1/1 au tour 3 peut être trop lent si la pression adverse est déjà critique."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

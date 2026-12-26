@@ -50,7 +50,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Zagoth Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -75,20 +76,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Zagoth Triome est le Triome Sultai (Marais Forêt Île), l'un des meilleurs terrains du cube pour 5-Couleurs Légendes/Domaine et les decks Sultai/Temur ramp qui visent Atraxa, Grand Unifier ou Field of the Dead. Grâce à ses trois types de terrains de base, il est tutorisable par la majorité des fetchlands du cube, ce qui permet de fixer trois couleurs clés pour le Tour Pivot T4 sans sacrifier de cartes. Son recyclage à {3} évite l'enlisement en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Allez le chercher en fin de tour adverse avec Misty Rainforest, Verdant Catacombs ou Polluted Delta afin de ne pas subir son entrée engagée pendant votre propre tour. Si vous l'avez en main de départ avec un dork à 1 mana comme Llanowar Elves, posez d'abord un terrain dégagé T1 pour le dork, puis glissez Zagoth Triome au tour 2 ou 3. En fin de partie, si vous avez déjà assez de mana, recyclez-le à vitesse d'éphémère pour trouver un finisher.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "tutor",
+            "description": "Tutorise Zagoth Triome en fin de tour adverse pour ouvrir instantanément le noir en plus du vert et du bleu."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "enabler",
+            "description": "Fournit trois des quatre couleurs colorées d'Atraxa sur un seul terrain fetchable."
+          },
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "synergy",
+            "description": "Contribue au décompte des 7 terrains de noms différents tout en stabilisant les couleurs du deck."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
             "winrateOrScore": "Score 23.0",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Fixeur majeur qui débloque trois couleurs essentielles pour Atraxa, Jodah et le ramp vert-bleu."
+          },
+          {
+            "colors": [
+              "G",
+              "B",
+              "U"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Excellente option pour un splash bleu léger (Edric, contre-sorts ou pioche) avec recyclage intégré."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Casser Zagoth Triome peut priver simultanément votre deck de ses trois couleurs les plus importantes."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Élimine ce fixeur premium et ralentit votre accès au Tour Pivot T4."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "tempo",
+            "description": "Les départs rouges ultra-agressifs punissent un terrain engagé qui retarde vos bloqueurs ou anti-bêtes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups lents et d'attrition (5C Légendes, Orzhov Anges, Mardu Vampires) où la stabilité et le recyclage font la différence."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins et Mono-W Humains si vous devez le poser engagé depuis votre main aux tours 1-2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -152,6 +210,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "unique-type-line",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Zagoth Triome · IKO 313 · EN.",
+      "tier": "C+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Triome de Zagoth",

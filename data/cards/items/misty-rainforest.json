@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Misty Rainforest est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Fetchland Simic de tout premier plan, Misty Rainforest est l'un des meilleurs fixeurs du cube : en cherchant une Forêt ou une Île parmi les bilands (Tropical Island, Bayou, Taiga, Savannah, Underground Sea, Volcanic Island, Tundra), shocklands et Triomes (Ketria Triome, Zagoth Triome, etc.), elle stabilise aussi bien Temur Dragons et 5-Color Legends que Golgari Elfes, Gruul Loups ou Izzet Sorciers. Elle fluidifie votre accélération T1–T3 vers le Tour Pivot T4 tout en alimentant le cimetière et en doublant les déclencheurs Landfall.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Misty Rainforest dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Misty Rainforest et aller chercher un Triome engagé (Ketria Triome ou Zagoth Triome) sans perte de tempo, ou cherchez Tropical Island / Breeding Pool détapé pour poser un dork T1 ou garder Counterspell ouvert. Exploitez également le mélange de bibliothèque qu'elle offre pour rafraîchir le dessus de votre deck avec Realmwalker ou Nissa, Steward of Elements.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Resurgent Animist",
+            "synergyType": "Double Landfall",
+            "description": "Un seul fetchland déclenche Landfall deux fois dans le même tour, générant 2 manas de n'importe quelle couleur et révélant immédiatement un Elfe ou Élémental de votre bibliothèque."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Carburant cimetière",
+            "description": "Place immédiatement un terrain au cimetière dès le tour 1 pour produire du mana de n'importe quelle couleur au tour 2."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "Double Landfall",
+            "description": "Transforme Misty Rainforest en double générateur de Trésors ou de Nourriture pour accélérer vers vos dragons et bombes multicolores."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixe vert, bleu et rouge via Ketria Triome, Tropical Island, Taiga ou Volcanic Island pour enchaîner ramp et Miirym."
+          },
+          {
+            "colors": [
+              "G",
+              "B"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Sécurise le mana vert T1 pour vos dorks, alimente Deathrite Shaman et déclenche doublement Nissa, Resurgent Animist."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Menace le biland ou Triome non-base que Misty Rainforest va chercher, vous forçant parfois à vous rabattre sur une Forêt ou Île de base."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut détruire votre source verte ou bleue récupérée après le fetch, ralentissant votre développement T1–T3."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression aux PV",
+            "description": "Punit la perte de PV cumulée (fetch + shockland détapé) dans les parties serrées contre les decks agressifs rouges."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons et 5-Color Legends, où elle va chercher Ketria Triome, Zagoth Triome ou Tropical Island pour fixer trois à cinq couleurs sans effort.",
+            "Golgari Elfes et Gruul Loups avec Landfall (Nissa, Resurgent Animist, Tireless Provisioner), où elle double la valeur de votre tour."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, où combiner le 1 PV du fetch avec un shockland détapé réduit dangereusement votre marge de survie.",
+            "Stratégies de déni de mana (Wasteland, Strip Mine) qui ciblent directement le terrain non-base récupéré."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -142,6 +199,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "tutor-land-island",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Misty Rainforest · EXP 25 · EN.",
+      "tier": "A+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Forêt pluviale embrumée",

@@ -75,20 +75,75 @@
         "impulse-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Town Greeter joue le rôle classique de l'enabler tour 2 en Golgari : il sécurise vos land drops jusqu'au tour pivot (T3-T4) tout en meulant quatre cartes pour alimenter le cimetière. Le bonus de 2 PV lié au sous-type Town est quasi inexistant dans ce cube sans terrains Town, mais son corps 1/1 jetable suffit à bloquer un attaquant précoce ou à être sacrifié. Attention aux règles : les terrains recto-verso (MDFC) comme Bridgeworks Battle ou Fell the Profane ne sont pas des cartes de terrain dans le cimetière et ne peuvent donc pas être récupérés.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez-le dès le tour 2 pour fluidifier votre courbe et choisir le terrain manquant parmi les quatre cartes meulées (en privilégiant une couleur de splash ou une Landscape). Ne conservez pas une main à un terrain en misant tout sur lui, car rater sur quatre cartes reste possible ; en revanche, servez-vous ensuite de son corps 1/1 comme bloqueur gratuit ou matériel de sacrifice pour Deadly Dispute ou Agatha's Champion.",
+        "keySynergies": [
+          {
+            "cardName": "Stubborn Burrowfiend",
+            "synergyType": "enableur",
+            "description": "Meule jusqu'à trois ou quatre cartes au tour 2, faisant immédiatement grossir la force/endurance du Burrowfiend."
+          },
+          {
+            "cardName": "Feed the Cycle",
+            "synergyType": "enableur",
+            "description": "Remplit le cimetière de trois cartes jetables pour payer le coût de Forage et lancer Feed the Cycle pour deux mana."
+          },
+          {
+            "cardName": "Honest Rutstein",
+            "synergyType": "récursion",
+            "description": "Met directement des créatures clés au cimetière pour qu'Honest Rutstein les remonte en main au tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "C+",
+            "winrateOrScore": "Score 23.5",
+            "comment": "Remplit le cimetière dès le tour 2 pour la récursion et le forage tout en assurant la mana."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
             "grade": "D+",
             "winrateOrScore": "Score 23.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Fixeur correct pour lisser les sorties vers les menaces à 5 mana si vous manquez de ramp."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "anti-cimetière",
+            "description": "Exile votre cimetière en éphémère, annulant toute la valeur de meule générée par Town Greeter."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "anti-cimetière",
+            "description": "Mange progressivement les meilleures cartes meulées tout en accélérant le mana adverse."
+          },
+          {
+            "cardName": "Fungal Infection",
+            "synergyType": "anti-créature",
+            "description": "Tue le 1/1 pour un mana noir tout en offrant un jeton 1/1 gratuit à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Contrôle et Orzhov Grind, où sécuriser ses terrains et remplir le cimetière crée un avantage de cartes durable.",
+            "Contre Boros Aggro dans la mesure où il absorbe une attaque au sol après avoir remplacé sa carte par un terrain."
+          ],
+          "unfavorable": [
+            "Contre Azorius Fliers, car un corps 1/1 sans portée n'oppose aucune résistance aux volants qui clôturent au tour pivot.",
+            "Contre Golgari ou Blanc équipés d'anti-cimetière main deck qui neutralisent sa meule."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

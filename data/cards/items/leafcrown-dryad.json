@@ -76,20 +76,75 @@
         "cycle"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Créature-enchantement polyvalente qui remplit deux rôles clés dans ce cube : bloqueur 2/2 Portée dès le tour 2 contre les nombreux volants (Azorius, Dimir), et Aura de Grâce à {3}{G} qui évite le 2-pour-1 autour du tour pivot T4-T5. Son double type Enchantement et Créature en fait une pièce discrète mais précieuse pour Selesnya Auras.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-la tour 2 si vous devez contenir un départ aérien (Faerie Seer, Stormfront Pegasus, Leonin Skyhunter) ou gonfler un Ancestral Mask. Dans les parties plus lentes, conservez-la en main pour la lancer en Grâce ({3}{G}) sur Silhana Ledgewalker ou Aura Gnarlid : si le porteur meurt, la Dryade reste sur la table en 2/2 Portée.",
+        "keySynergies": [
+          {
+            "cardName": "Ancestral Mask",
+            "synergyType": "synergie",
+            "description": "Même posée comme créature tour 2, son type Enchantement ajoute +2/+2 permanents au Masque."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "porteur",
+            "description": "Lancée en Grâce tour 4, transforme la Ledgewalker en 3/3 Hexproof quasi imblocable et capable de bloquer les volants."
+          },
+          {
+            "cardName": "Ethereal Armor",
+            "synergyType": "payoff",
+            "description": "Alimente le compteur d'enchantements dès le tour 2 sans exposer de carte au 2-pour-1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D-",
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Compte comme enchantement dès le T2 et offre une Aura anti-2-pour-1 au tour 4."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Bloqueur anti-vol correct en début de partie mais impact limité en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "anti-enchantement",
+            "description": "Son type Enchantement la rend vulnérable aux anti-enchantements même lorsqu'elle est jouée comme simple créature 2/2."
+          },
+          {
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "anti-enchantement",
+            "description": "La détruit à l'arrivée en jeu même en mode créature pour un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "3 dégâts éliminent net son corps 2/2 en début de partie avant qu'elle ne stabilise les airs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value : sa Portée bloque Kor Skyfisher, Mulldrifter et Stormfront Pegasus dès le début de partie.",
+            "Dimir Evasion & Ninjutsu Tempo : intercepte Faerie Seer et freine les lignes de Ninjutsu aériennes."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : un corps 2/2 sans effet d'arrivée se fait vite dépasser par l'attrition et Pestilence.",
+            "Gruul Stompy : ses statistiques 2/2 sont trop modestes face aux créatures 3/3 et à Rancor."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

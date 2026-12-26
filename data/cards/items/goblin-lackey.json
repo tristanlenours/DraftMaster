@@ -70,20 +70,65 @@
         "ramp"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A (Score : 35.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "La carte la plus explosive de Rakdos Gobelins et l'un des départs les plus redoutés du cube. S'il connecte au tour 2, il pose gratuitement Muxus, Goblin Grandee (6 manas) ou Krenko, Mob Boss (4 manas) depuis votre main, brisant totalement le tour pivot T4. Même s'il perd de sa valeur pioché tard, sa seule présence tour 1 force l'adversaire à dépenser immédiatement sa réponse.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Gardez les mains combinant Goblin Lackey, un gros Gobelin (Muxus, Krenko, Goblin Warchief) et un anti-créature peu coûteux (Lightning Bolt, Abrade) pour dégager un éventuel bloqueur T1. Notez que le Gobelin mis en jeu arrive pendant l'étape de dégâts de combat : il n'attaque pas ce tour-ci, mais déclenche aussitôt ses effets d'arrivée comme Muxus.",
+        "keySynergies": [
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "Combo de triche T2",
+            "description": "Posé gratuitement T2 pour révéler 6 cartes et inonder instantanément le plateau de Gobelins."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "Combo de triche T2",
+            "description": "Triché dès le tour 2 pour commencer à doubler votre armée de Gobelins au tour 3."
+          },
+          {
+            "cardName": "Goblin Warchief",
+            "synergyType": "Accélérateur & Célérité",
+            "description": "Posé T2 pour réduire le coût de vos prochains Gobelins et donner la célérité à toute l'équipe."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A",
             "winrateOrScore": "Score 35.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Meilleur départ T1 du deck : une seule connexion T2 suffit souvent à plier la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn rapide",
+            "description": "L'élimine immédiatement T1 avant qu'il ne puisse attaquer au tour 2."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Bloqueur T1 & Protection",
+            "description": "Bloqueur T1 qui intercepte Lackey et peut ensuite se protéger en boucle."
+          },
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "Anti-créature T1",
+            "description": "Le tue et l'exile pour 1 mana en éphémère avant qu'il ne connecte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes (peu de bloqueurs ou d'anti-créatures T1, ouvrant la voie à une connexion T2)",
+            "5-Color Chromatic Legends & Domain (les Triomes arrivant engagés laissent souvent Lackey frapper librement T2)"
+          ],
+          "unfavorable": [
+            "Mono-W / Selesnya Humains Aggro (abondance de créatures T1 capables de le bloquer sans perte de tempo)",
+            "Mardu Vampires Aristocrates & Drain (entre Vampire of the Dire Moon et les anti-créatures à 1-2 manas, il passe rarement)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

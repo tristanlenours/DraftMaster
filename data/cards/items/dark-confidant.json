@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.0).",
@@ -105,23 +106,93 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de pioche légendaire à 2 manas, Dark Confidant convertit vos points de vie en une carte supplémentaire chaque tour dès le T3, prenant le dessus dans les batailles d'usure du cube. Détail de règles crucial : il révèle et met la carte en main sans la piocher, ce qui contourne totalement Orcish Bowmasters, Narset, Parter of Veils et Sheoldred, the Apocalypse ! En revanche, son corps 2/1 très fragile et son coût en points de vie exigent une courbe basse et le rendent risqué dans les decks Reanimator ou lourds.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez que dans un deck à courbe de mana basse (CMC moyen autour de 2-2,5) pour éviter de vous infliger des claques mortelles. Si vous craignez un removal à 1 mana, dégagez d'abord le chemin avec Thoughtseize ou Duress au tour 1 avant de poser Dark Confidant au tour 2. N'hésitez pas à l'échanger au combat en fin de partie si vos points de vie deviennent critiques.",
+        "keySynergies": [
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "Moteur",
+            "description": "Réorganise le dessus de votre bibliothèque avant l'entretien pour limiter la perte de vie et choisir votre révélation."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Synergie",
+            "description": "Permet de replacer un terrain ou un sort peu coûteux sur le dessus avant l'entretien de Dark Confidant."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Récursion",
+            "description": "Ramène Dark Confidant du cimetière tout en récompensant naturellement une courbe basse qui minimise les pertes de PV."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B",
             "winrateOrScore": "Score 20.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Génère un avantage continu à bas coût tout en esquivant les punisseurs de pioche du cube."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.0",
+            "comment": "Très fort dans une liste à courbe basse (Lurrus, défausse, removals à 1-2 manas)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "L'élimine pour un seul mana avant même qu'il ne puisse déclencher une première fois son entretien."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal",
+            "description": "Bien qu'il ne déclenche pas sur la capacité de Bob, son dégât d'arrivée en jeu tue immédiatement son corps à 1 d'endurance."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Removal",
+            "description": "Son -1 élimine proprement Dark Confidant au tour 2 sans dépenser de carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control et Orzhov Midrange où chaque tour de survie creuse un écart décisif en cartes",
+            "Contre les decks bleus jouant Narset ou Hullbreacher puisque sa capacité ne fait pas piocher"
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Gruul Haste où la perte de points de vie combinée au corps 2/1 devient vite un handicap",
+            "Contre les decks rouges chargés de pings et de burn léger (Lightning Bolt, Forked Bolt, Wrenn and Six)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "repeatable-impulse",
+        "repeatable-card-advantage",
+        "card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Dark Confidant · 2XM 342 · EN.",
+      "tier": "D+",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

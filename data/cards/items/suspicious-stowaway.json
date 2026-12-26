@@ -49,7 +49,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Suspicious Stowaway est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -77,20 +78,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Suspicious Stowaway est un moteur de sélection et de pioche imblocable au tour 2 qui s'insère naturellement dans les decks bleus tempo comme en splash dans Loups-Garous. Une fois la nuit tombée autour du tour 3–4, il passe d'un simple looter à un piocheur pur imblocable qui enterre les decks midrange dans les parties d'attrition du cube.",
       "pedagogy": {
-        "howToPlay": "Jouez Suspicious Stowaway sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le tour 2 puis passez volontairement votre tour 3 avec du mana ouvert (contre-sorts ou éphémères) afin de déclencher la nuit sans perdre de tempo. Sur sa face jour, profitez du loot pour filtrer vos terrains excédentaires ou alimenter le cimetière, tout en gardant à l'esprit que deux sorts adverses pendant son tour ramèneront le jour.",
+        "keySynergies": [
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "Seigneur & Cycle Nuit",
+            "description": "Force la nuit dès votre entretien si vous contrôlez trois Loups/Garous et vous fait piocher une carte supplémentaire lorsque le Stowaway inflige ses dégâts imblocables."
+          },
+          {
+            "cardName": "The Celestus",
+            "synergyType": "Contrôle Jour/Nuit",
+            "description": "Permet de faire basculer le cycle vers la nuit à la demande pour transformer le Stowaway en piocheur pur sans sauter votre tour."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Synergie Tribale Humains",
+            "description": "Profite du type Humain sur sa face jour pour recevoir des marqueurs +1/+1 et frapper plus fort de manière imblocable dans un build Bant/Azorius Humains."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Gruul Loups & Garous Midrange",
             "grade": "B",
             "winrateOrScore": "Score 23.7",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Excellent en splash Temur Loups-Garous où la mécanique jour/nuit est activement exploitée."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.7",
+            "comment": "Génère un avantage de cartes régulier tout en permettant de laisser du mana ouvert pour vos éphémères et déclencher la nuit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn rapide",
+            "description": "Élimine aussi bien la face 1/1 que la face 2/1 pour 1 mana avant qu'il ne puisse connecter."
+          },
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Removal multi-cibles",
+            "description": "Nettoie le Stowaway et une autre petite créature en un seul sort, infligeant un lourd 2-pour-1."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Pression & Cycle Jour",
+            "description": "Les decks agressifs bas en courbe comme Humains lancent aisément deux sorts par tour, empêchant la nuit de s'installer durablement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : contourne complètement les bloqueurs au sol et aériens pour accumuler un avantage de cartes décisif.",
+            "5-Color Chromatic Legends & Domain : profite des tours lents adverses (un seul gros sort par tour) pour maintenir la nuit et piocher sans fin."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : sa faible endurance (1) le rend très vulnérable au burn direct et la course aux PV ne lui est pas favorable.",
+            "Mono-W / Selesnya Humains Aggro : multiplie les sorts peu coûteux, faisant constamment revenir le jour et gagnant la course de dégâts."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -156,6 +213,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Tempo Dimir. Suspicious Stowaway · MID 288 · EN.",
+      "tier": "B-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Clandestine suspecte // Loup-garou de mer",

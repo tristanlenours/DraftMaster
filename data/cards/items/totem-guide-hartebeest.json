@@ -72,20 +72,75 @@
         "tutor"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Le tuteur à Auras emblématique du cube : un corps défensif 2/5 pour 5 mana qui va chercher n'importe quelle Aura de votre deck dès son arrivée. Passé le Tour Pivot T4-T5, il transforme votre bibliothèque en boîte à outils capable de trouver au choix un finisseur (Armadillo Cloak, Ancestral Mask, Rancor) ou un removal (Faith's Fetters, Bound in Gold, Pillory of the Sleepless).",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Construisez votre deck avec au moins 3 à 4 Auras variées (offensives et défensives) pour maximiser sa boîte à outils. En avance sur la table, cherchez Armadillo Cloak ou Ancestral Mask ; en retard, cherchez Faith's Fetters ou Bound in Gold pour stabiliser. Son endurance de 5 bloque efficacement au sol pendant que vous préparez le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "aura_target",
+            "description": "La cible offensive et défensive numéro un à tutoriser pour fermer la partie sur un porteur évasif."
+          },
+          {
+            "cardName": "Faith's Fetters",
+            "synergyType": "aura_target",
+            "description": "Permet d'utiliser Totem-Guide Hartebeest comme tuteur de removal universel + 4 PV quand vous êtes derrière."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "etb_bounce",
+            "description": "Remonte l'Antilope en main en fin de partie pour aller chercher une deuxième Aura décisive dans votre deck."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D",
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "B+",
             "winrateOrScore": "Score 16.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Tuteur clé qui trouve Armadillo Cloak ou Ancestral Mask pour finir la partie tout en posant un solide bloqueur 2/5."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 16.8",
+            "comment": "Dans un shell avec Faith's Fetters, Pacifism ou Lawmage's Binding, il génère un 2-pour-1 répétable avec Kor Skyfisher."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Exclude",
+            "synergyType": "counterspell",
+            "description": "Contre ce drop 5 en piochant une carte, vous privant à la fois du bloqueur 2/5 et du tuteur d'Aura."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "discard",
+            "description": "Vous oblige à révéler l'Aura tutorisée, qui risque ensuite d'être défaussée avant que vous ne puissiez la lancer."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "removal",
+            "description": "Élimine son corps 2/5 pour 2 mana, même si le card advantage du tuteur est déjà acquis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy : son endurance de 5 bloque très bien au sol pendant que l'Aura tutorisée (Faith's Fetters ou Armadillo Cloak) renverse la partie.",
+            "Orzhov Extort & Drain : génère un 2-pour-1 solide qui tient très bien la distance dans les parties longues."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : 5 mana est souvent trop lent si vous n'avez pas déjà stabilisé la table avant.",
+            "Dimir Evasion & Ninjutsu Tempo : un sort à 5 mana est une cible facile pour Mana Leak, Counterspell ou Exclude."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

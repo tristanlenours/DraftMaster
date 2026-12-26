@@ -77,21 +77,64 @@
         "repeatable-lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Stabilisateur défensif et condition de victoire autonome au T3 pour Dimir Draw-Two & Control. Son corps 2/4 lien de vie encaisse les assauts des decks agressifs tout en échappant aux removals à 2-3 dégâts (Cut Down échoue car 2+4=6, Nowhere to Run échoue à -3/-3). Dès que vous piochez une deuxième carte dans un tour, elle génère un jeton Esprit 1/1 virtuellement imblocable (qui ne peut être bloqué que par d'autres Esprits), offrant une horloge inévitable dans les parties d'attrition.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-la au T3 pour bloquer les créatures agressives et regagner des PV, puis activez son déclencheur aussi bien pendant votre tour que pendant le tour adverse grâce aux éphémères (Deduce, Brainstorm) et aux jetons Indice. Rappelez-vous que les Esprits 1/1 ne peuvent pas bloquer les non-Esprits : ne comptez pas sur eux pour défendre, utilisez-les pour attaquer chaque tour sans crainte de blocage. Ne la jouez que si votre deck contient une densité suffisante de pioche (au moins 7-8 sources).",
+        "keySynergies": [
+          {
+            "cardName": "Deduce",
+            "synergyType": "Pioche instantanée",
+            "description": "Pioche deux cartes en deux temps (le sort puis l'Indice), déclenchant deux fois la création d'Esprits, y compris pendant le tour adverse."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Pioche instantanée",
+            "description": "Pour un seul mana bleu en éphémère, déclenche immédiatement un Esprit pendant le tour adverse tout en filtrant votre main."
+          },
+          {
+            "cardName": "Shoreline Looter",
+            "synergyType": "Moteur de pioche",
+            "description": "Son loot à chaque attaque déclenche un Esprit 1/1 par tour sans dépenser la moindre carte ou mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR CONTROL",
-            "grade": "D",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B-",
             "winrateOrScore": "Score 21.4",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Excellent mur 2/4 lien de vie contre aggro qui convertit vos cantrips et Indices en armée d'Esprits imblocables."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fell",
+            "synergyType": "Removal inconditionnel",
+            "description": "Contournant son endurance de 4 qui résiste à Cut Down et Nowhere to Run, Fell l'élimine proprement pour 2 mana."
+          },
+          {
+            "cardName": "Bitter Triumph",
+            "synergyType": "Removal inconditionnel",
+            "description": "Réponse instantanée à 2 mana qui détruit proprement cette 2/4 avant qu'elle ne commence à produire des Esprits."
+          },
+          {
+            "cardName": "Obliterating Bolt",
+            "synergyType": "Removal rouge à 4 dégâts",
+            "description": "Inflige exactement 4 dégâts et exile la créature, offrant une réponse rouge propre à son endurance élevée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Rakdos Aggro : une 2/4 lien de vie stoppe net les petites créatures et fait gagner un temps précieux pour stabiliser.",
+            "Golgari Food & Selesnya Go-Wide : ses Esprits 1/1 ignorent complètement les bloqueurs terrestres pour gagner les parties bloquées."
+          ],
+          "unfavorable": [
+            "Dimir Control & Orzhov Grind : vulnérable aux removals inconditionnels noirs (Fell, Bitter Triumph) et lente si vous manquez d'enablers de pioche."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

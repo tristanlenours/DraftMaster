@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Rip Apart est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,21 +68,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B- (Score : 21.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Boros Charm est un éphémère à 2 manas d'une efficacité redoutable dans les decks agressifs et tribaux blanc-rouge. Il répond simultanément à deux besoins majeurs du cube autour du tour pivot T4 : protéger toute votre armée tribale contre un board wipe (Day of Judgment, Burn Down the House) grâce à l'indestructible, ou conclure la partie par surprise avec 4 dégâts directs ou la double initiative sur une créature gonflée. Sa seule faiblesse est qu'il ne gère pas les créatures adverses (seulement joueurs ou planeswalkers).",
       "pedagogy": {
-        "howToPlay": "Jouez Rip Apart sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Face aux decks contrôle blancs ou rouges (Day of Judgment, Bonfire of the Damned), gardez {R}{W} ouvert à partir du tour 4 plutôt que de vider entièrement votre main sur table. En phase d'attaque, utilisez la double initiative sur votre plus grosse créature non bloquée (ou dotée du piétinement) pour infliger 8 à 12 dégâts inattendus. Enfin, n'oubliez pas que les 4 dégâts peuvent aussi cibler un planeswalker clé comme Dack Fayden ou Sorin, Imperious Bloodlord.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Finisher combat",
+            "description": "Donner la double initiative à une Adeline souvent 5/4 ou 6/4 inflige 10 à 12 dégâts en une seule attaque, tout en la protégeant des wraths."
+          },
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "Protection et burst",
+            "description": "Protège toute l'armée d'Humains accumulée et transforme un Champion gonflé en attaque létale avec la double initiative."
+          },
+          {
+            "cardName": "Embercleave",
+            "synergyType": "Redondance agressive",
+            "description": "Dans un deck aggro Boros, l'un sert de protection anti-wrath ou de burn final tandis que l'autre assure le kill de combat, rendant les deux plans impossibles à bloquer ensemble."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
             "winrateOrScore": "Score 21.8",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Assurance anti-wrath indispensable pour une armée d'Humains et finisher létal sur un Champion of the Parish ou une Adeline."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Splash blanc très rentable pour 4 dégâts directs à 2 manas et la protection contre les sweepers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Board wipe exilant",
+            "description": "Exile toutes les créatures sans détruire : le mode indestructible de Boros Charm est totalement impuissant contre Sunfall !"
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Anti-sort",
+            "description": "Contre Boros Charm pour 1 mana en plein tour de wrath ou au moment du burn final."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Anti-sort",
+            "description": "Annule la protection anti-wrath ou le burst final en un seul échange."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks contrôle à wraths de destruction (Day of Judgment, Crux of Fate) : retourne complètement le tour pivot adverse en un blowout décisif.",
+            "Decks midrange lents sans gain de vie : les 4 dégâts directs et la double initiative ferment la porte avant leur stabilisation."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : le gain de vie constant annule l'impact des 4 dégâts directs et Sunfall contourne l'indestructible.",
+            "Izzet Sorciers Spells & Tempo : les contre-sorts punissent la tentative de protection ou de burst."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -143,6 +198,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "abrade",
+        "red-effect"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Rip Apart · STX 225 · EN.",
+      "tier": "C",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

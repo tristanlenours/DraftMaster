@@ -68,20 +68,75 @@
         "removal"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Pestilence est la carte-signature de Huge's Pauper Cube : un enchantement tour 4 qui combine nettoyeur de table répétable (ignorant la défense talismanique de Silhana Ledgewalker) et condition de victoire directe aux points de vie. Dès le tour pivot T4-T5, il transforme chaque Marais dégagé en menace permanente contre les decks rapides ou larges, et crée le verrou légendaire du Pauper dès qu'il accompagne Guardian of the Guildpact. Sa contrainte majeure est de maintenir au moins une créature en jeu à l'étape de fin et de rester devant aux points de vie.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne posez pas Pestilence sur une table vide sans créature, car il se sacrifierait automatiquement à l'étape de fin ; gardez une créature à 3+ d'endurance (Thorn of the Black Rose) ou Guardian of the Guildpact pour le maintenir en vie. Activez-le autant que possible en fin de tour adverse ou en réponse à des Auras/équipements, en gardant toujours le compte des dégâts sur les deux joueurs. Construisez une base de mana très riche en sources noires et intégrez du gain de vie (Gray Merchant, Lone Missionary) pour achever l'adversaire sans risque.",
+        "keySynergies": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "Combo",
+            "description": "Le verrou Pauper : sa protection contre le monocolore l'immunise à Pestilence, maintenant l'enchantement en jeu indéfiniment."
+          },
+          {
+            "cardName": "Gray Merchant of Asphodel",
+            "synergyType": "Gain de vie",
+            "description": "Profite des deux symboles noirs de Pestilence pour drainer massivement et vous mettre hors de portée de vos propres activations."
+          },
+          {
+            "cardName": "Thorn of the Black Rose",
+            "synergyType": "Synergie Monarchie",
+            "description": "Son endurance de 3 survit à deux activations par tour pour nettoyer les volants adverses et protéger la monarchie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C+",
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Le meilleur foyer du cube grâce au verrou Guardian of the Guildpact et aux gains de vie blancs/noirs."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Carte pilier de l'archétype, idéale avec Gray Merchant et les créatures robustes à 3+ d'endurance."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit votre moteur central pour deux manas dès son arrivée en jeu."
+          },
+          {
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "Anti-enchantement",
+            "description": "Brise Pestilence tout en posant une menace 2/3 qui force un échange défavorable."
+          },
+          {
+            "cardName": "Qasali Pridemage",
+            "synergyType": "Anti-enchantement",
+            "description": "Réponse en éphémère sur la table qui vous empêche de rentabiliser Pestilence sur la durée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie & Equipment : nettoie totalement les créatures blanches et verrouille la table dès le tour 4.",
+            "Selesnya Auras & Hexproof : tue Silhana Ledgewalker sans la cibler avant que les Auras ne la rendent hors de portée."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : les dégâts symétriques aux joueurs peuvent vous tuer avant que vous ne stabilisiez si vous manquez de gain de vie.",
+            "Green Ramp & Big Bodies : les très grosses créatures (Ulamog's Crusher) et les anti-enchantements verts (Wickerbough Elder) le mettent en difficulté."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

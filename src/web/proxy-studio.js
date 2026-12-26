@@ -706,7 +706,7 @@ function renderProxyGrid() {
             data-action="picker"
             title="Choisir un autre print Scryfall ou éditer le texte français"
           >
-            🎨 Prints
+            Prints
           </button>
           <button
             type="button"
@@ -1391,6 +1391,7 @@ function renderPickerCandidates() {
     )
       return false;
     if (proxyState.pickerFilter === "fr") return cand.lang === "fr";
+    if (proxyState.pickerFilter === "borderless") return cand.borderless;
     if (proxyState.pickerFilter === "alt") {
       return (
         cand.borderless ||
@@ -1426,7 +1427,19 @@ function renderPickerCandidates() {
     (advised.highresImage ? " · HD déclarée" : " · définition inconnue") +
     ". Comparez les fichiers pour vérifier la netteté.";
   listEl.append(recommendation);
-  for (const cand of [advised, ...filtered.filter((c) => c !== advised)]) {
+  const ordered = [advised, ...filtered.filter((c) => c !== advised)];
+  const borderless = ordered.filter((c) => c.borderless);
+  const others = ordered.filter((c) => !c.borderless);
+  const grouped = borderless.length > 0 && others.length > 0;
+  for (const cand of [...borderless, ...others]) {
+    if (grouped && (cand === borderless[0] || cand === others[0])) {
+      const heading = document.createElement("h3");
+      heading.className = "proxy-print-group";
+      heading.textContent = cand.borderless
+        ? `Borderless · sans bordure (${borderless.length})`
+        : `Autres éditions (${others.length})`;
+      listEl.append(heading);
+    }
     const isClassic = entry.classic?.scryfallId === cand.scryfallId;
     const isOriginal = entry.original?.scryfallId === cand.scryfallId;
     const item = document.createElement("div");
@@ -2099,7 +2112,7 @@ function bindProxyStudioEvents() {
     updateBasketTray();
     const printBtn = document.getElementById("proxy-btn-print-sheets");
     if (printBtn) {
-      printBtn.textContent = `🖨️ Planches ${e.target.selectedOptions[0].textContent} (PDF)`;
+      printBtn.textContent = `Planches ${e.target.selectedOptions[0].textContent} (PDF)`;
     }
   });
   document.getElementById("proxy-opt-bleed")?.addEventListener("change", (e) => {

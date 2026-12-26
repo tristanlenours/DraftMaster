@@ -69,20 +69,74 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Sort de renvoi universel sur tout permanent non-terrain dont la Prédiction (Foretell) lisse le tempo : payer {2} sur un tour calme met la carte à l'abri de la défausse noire et ne demande plus qu'un seul {U} au tour décisif. Dans Huge's Pauper Cube, cette flexibilité sert surtout à punir une aura (Armadillo Cloak, Ancestral Mask) ou à dégager un bloqueur pour un mana tout en développant le board. Contrairement à Blink of an Eye ou Repeal, il reste toutefois un pur échange de tempo qui vous coûte une carte.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez Foretell au tour 2 quand vous n'avez pas de menace pressante à poser, particulièrement contre Noir pour protéger la carte d'Hymn to Tourach ou Blightning. Une fois exilé face cachée, un simple {U} laissé ouvert menace de casser une aura en réponse ou de sauver votre propre Mulldrifter d'un removal.",
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo-evasion",
+            "description": "Une fois la Prédiction payée, {U} suffit pour écarter un bloqueur tout en laissant {1}{U} pour Ninjutsu."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "protection-etb",
+            "description": "Sauve votre créature à ETB d'un removal adverse pour un seul mana bleu et permet de rejouer sa pioche."
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "payoff-sorts",
+            "description": "Un éphémère à {U} une fois prédit qui déclenche facilement vos payoffs de sorts lors d'un tour explosif."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Préparé au tour 2, il libère la voie à un Ninja pour un seul {U} au tour 3."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
             "grade": "C",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Interaction bon marché une fois exilée, utile contre les auras et enchantements que le rouge ne gère pas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Protection contre le monocolore : impossible à cibler par Depart the Realm."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "hexproof",
+            "description": "Sa Défense talismanique empêche de cibler le porteur, réduisant l'impact du renvoi contre Selesnya Auras."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Contre facilement un Depart the Realm lancé pour {U} lorsque vous jouez serré en mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Auras : punit les auras en réponse pour un seul {U} une fois la Prédiction préparée.",
+            "Rakdos Pestilence : le Foretell échappe à Hymn to Tourach et Blightning, et le sort renvoie Pestilence en fin de tour."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : dépenser une carte pour remonter une créature à ETB (Man-o'-War, Sea Gate Oracle) vous met derrière en attrition."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

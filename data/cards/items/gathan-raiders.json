@@ -76,20 +76,74 @@
         "hand-size-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Carte caméléon redoutable de ce cube : jouée face cachée au tour 3 en 2/2 pour {3} (donc splashable dans n'importe quelle couleur), elle se retourne gratuitement en 3/3 — ou en énorme 5/5 si votre main est vide grâce à Acharnement — au tour pivot T4 en défaussant une carte. Elle brille autant comme thon agressif en Gruul/RDW que comme moteur de défausse gratuit pour les synergies cimetière.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Lancez-la presque toujours en Mue au tour 3 pour économiser du mana et garder la surprise, puis retournez-la en combat en défaussant un terrain superflu ou une carte à Flashback/Récursion. Règle clé : retourner une Mue face visible est une action spéciale qui ne passe PAS par la pile — si vous défaussez votre dernière carte, elle devient immédiatement 5/5 et l'adversaire ne peut pas répondre avec un Lightning Bolt pendant qu'elle est encore 2/2 !",
+        "keySynergies": [
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "Combo",
+            "description": "Défaussez Deep Analysis pour payer la Mue puis lancez son Flashback pour piocher 2 cartes sans perdre de card advantage."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Enabler",
+            "description": "Permet de défausser gratuitement une grosse créature en jeu pour l'alimenter ensuite via la récursion noire."
+          },
+          {
+            "cardName": "Firebolt",
+            "synergyType": "Combo",
+            "description": "Défausser un blast à Flashback annule complètement le coût en carte de la Mue."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Vide vite sa main pour déchaîner une 5/5 dès le tour 4 sans contrainte de couleur au tour 3."
+          },
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "B-",
+            "archetype": "Red Deck Wins",
+            "grade": "B",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Thon de tour 4 qui échappe aux blasts rouges et rentabilise les terrains en trop en main."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Doom Blade",
+            "synergyType": "Removal",
+            "description": "Détruit indifféremment la Mue 2/2 ou la 5/5 pour 2 mana sans se soucier de son endurance."
+          },
+          {
+            "cardName": "Cast Down",
+            "synergyType": "Removal",
+            "description": "Gère proprement la 5/5 pour deux mana malgré Acharnement."
+          },
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Removal",
+            "description": "Exile définitivement la menace pour 2 mana blancs, annulant votre investissement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Burn & Spells (en 5/5 dès le tour 4, elle échappe à tous les blasts rouges à 3-4 dégâts)",
+            "Rakdos Pestilence Attrition (punit la défausse adverse comme Hymn to Tourach ou Chittering Rats en activant Acharnement plus vite)"
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value (les volants passent au-dessus et Man-o'-War la renvoie en main en annulant la Mue)",
+            "Orzhov Extort & Drain (Pillory of the Sleepless ou Pacifism neutralisent son gros corps pour 2-3 mana)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "hugues_pauper"
+    "hugues_pauper",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 18.1).",
@@ -69,21 +70,91 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Un petit bloqueur incolore qui excelle dans le jeu d'attrition du cube en garantissant quasiment toujours un 2-pour-1 contre les decks agressifs. En bloquant une créature à 1 d'endurance puis en infligeant 2 dégâts à une autre (ou en achevant une 3/3 en combat), il ralentit brutalement White Weenie et Red Deck Wins avant le tour pivot. Sa nature d'artefact et son déclencheur de mort lui ouvrent aussi des synergies propres avec la récursion noire.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez-le avant tout comme un paratonnerre défensif : bloquez une 2/1 pour la tuer au combat et dirigez les 2 dégâts de mort sur une seconde menace adverse (ou bloquez une 3/3 pour l'achever avec les 2 dégâts). Ne le lancez pas à l'attaque sans raison contre un deck ayant des créatures à 2 d'endurance, et méfiez-vous des sorts d'exil qui court-circuitent sa capacité. En fin de partie, il peut aussi envoyer les 2 derniers dégâts directement au visage adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Boucle de récursion",
+            "description": "Permet de boucler le Myr depuis le cimetière pour infliger 2 dégâts répétés à la table ou à l'adversaire."
+          },
+          {
+            "cardName": "Tragic Slip",
+            "synergyType": "Déclencheur Morbide",
+            "description": "Sa mort déclenche automatiquement Morbide, transformant Tragic Slip en -13/-13 pour tuer n'importe quel géant."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "Récursion peu chère",
+            "description": "Le ramène du cimetière pour un seul mana noir afin de répéter l'échange favorable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "G"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Excellent à recycler avec Tortured Existence ou Gravedigger pour grignoter le board ou les points de vie."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
             "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Aide à tenir les premiers tours contre aggro et s'active naturellement sous Pestilence."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Exil",
+            "description": "L'exile proprement sans jamais déclencher les 2 dégâts de mort."
+          },
+          {
+            "cardName": "Man-o'-War",
+            "synergyType": "Bounce tempo",
+            "description": "Le renvoie en main pour faire perdre du tempo sans déclencher son effet."
+          },
+          {
+            "cardName": "Pillory of the Sleepless",
+            "synergyType": "Neutralisation",
+            "description": "Neutralise le bloqueur tout en vous drainant sans le tuer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie & Equipment : réalise très souvent des 2-pour-1 contre les créatures à 1 et 2 d'endurance.",
+            "Red Deck Wins : bloque un attaquant T1-T2 et élimine un second attaquant en mourant."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : les volants l'ignorent et les bounces évitent son déclencheur de mort.",
+            "Green Ramp & Big Bodies : 2 dégâts et un corps 1/1 pèsent peu face aux grosses créatures vertes."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "death-trigger-self",
+        "death-trigger",
+        "triggered-ability"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Perilous Myr · A25 227 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Cultivate est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.5) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cultivate est la colonne vertébrale du mana vert pour les archétypes 5-Color Chromatic Legends & Domain et Temur Dragons dans ce cube. Lancé au T3 (ou T2 après un dork), il fixe deux couleurs manquantes à la fois, garantit le quatrième terrain en main et vous propulse directement à 5 manas dès le tour pivot T4 pour déployer vos bombes multicolores. Sa limite est purement de tempo : passer son tour 3 sans affecter le plateau peut coûter cher contre les départs fulgurants de Gobelins ou Humains.",
       "pedagogy": {
-        "howToPlay": "Jouez Cultivate sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Assurez-vous d'inclure au moins un terrain de base de chaque couleur splashée dans votre deck pour maximiser la valeur de fixation de Cultivate. Mettez en jeu engagé la couleur dont vous avez besoin au tour suivant et gardez en main celle qui complète un double coût coloré ou un landfall ultérieur. Contre un deck bleu avec mana ouvert, vérifiez si vous pouvez absorber un contre-sort avant d'investir tout votre tour 3.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "Mana Fixing",
+            "description": "Cultivate sécurise les couleurs WUBRG indispensables pour lancer Jodah dès le tour 4 et lancer la cascade de légendes."
+          },
+          {
+            "cardName": "Niv-Mizzet Reborn",
+            "synergyType": "Mana Fixing",
+            "description": "Fournit deux des cinq couleurs nécessaires et accélère l'arrivée de Niv-Mizzet pour recharger votre main."
+          },
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "Land Synergy",
+            "description": "En allant chercher des terrains de base de noms différents, Cultivate accélère le seuil des 7 terrains distincts tout en déclenchant des jetons Zombie en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
             "winrateOrScore": "Score 23.5",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Fixeur et accélérateur de premier choix pour stabiliser 5 couleurs et atteindre T4-T5 sans manquer de land drop."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.5",
+            "comment": "Permet d'enchaîner directement sur les Dragons à 5-6 manas dès le tour 4-5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Counterspell",
+            "description": "Contrer Cultivate au T3 fait perdre tout un tour de tempo au deck ramp et l'empêche de fixer ses couleurs."
+          },
+          {
+            "cardName": "Remand",
+            "synergyType": "Counterspell",
+            "description": "Renvoie Cultivate en main tout en piochant, brisant totalement la courbe de mana du deck multicolore."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Tax / Hate",
+            "description": "Repousse Cultivate à 4 manas, ce qui est souvent trop lent face à la pression d'un départ Humains Aggro."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : le rythme midrange laisse le temps de résoudre Cultivate et de passer par-dessus avec des bombes à 5-7 manas.",
+            "Orzhov/Mono-W Anges & Clercs : la courbe plus lente d'Anges permet de ramper en sécurité vers des menaces supérieures."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : consacrer son tour 3 à ramper sans bloqueur ouvre grand la porte à une sortie létale T4.",
+            "Mono-W / Selesnya Humains Aggro : la pression rapide et la taxe de Thalia punissent sévèrement un tour 3 passif."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -99,20 +159,75 @@
         "land-ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "L'archétype même du ramp Pauper : il vous fait sauter directement de 3 à 5 manas au tour 4 (enjambant le tour pivot T4.5), fixe jusqu'à deux couleurs de splash et garantit un 2-pour-1 en terrains. Son seul compromis est de ne poser aucun bloqueur au tour 3, ce qui exige de jouer des créatures défensives ou du gain de vie en début de courbe contre aggro.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez engagé sur le champ de bataille le terrain de la couleur indispensable à votre tour 4, et conservez en main la couleur secondaire (ou un terrain pour nourrir Wild Mongrel ou déclencher Landfall). Si vous ouvrez avec un elfe tour 1 (Llanowar Elves, Arbor Elf, Elvish Mystic), lancer Cultivate dès le tour 2 vous ouvre des tours 3 dévastateurs à 5 manas (Mulldrifter, Walker of the Grove).",
+        "keySynergies": [
+          {
+            "cardName": "Ulamog's Crusher",
+            "synergyType": "payoff",
+            "description": "Accélère de deux tours l'arrivée du colosse à 8 manas tout en garantissant des land drops ininterrompus."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "payoff",
+            "description": "Permet de le lancer pour son coût complet de 5 manas dès le tour 4 et de submerger l'adversaire de card advantage."
+          },
+          {
+            "cardName": "Grazing Gladehart",
+            "synergyType": "synergie",
+            "description": "Fournit un terrain directement en jeu et le suivant en main pour déclencher deux fois Landfall et stabiliser vos points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Green Ramp & Big Bodies",
             "grade": "A",
             "winrateOrScore": "Score 23.5",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur de ramp et de fixation incontournable qui vous propulse du tour 3 au tour 5."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "B",
+            "winrateOrScore": "Score 23.5",
+            "comment": "Très utile pour fixer un splash et financer les boucles de récursion gourmandes en mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "contre",
+            "description": "Contrer votre rituel à 3 manas au tour 3 brise complètement votre plan de développement."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre",
+            "description": "Punition brutale si vous vous engagez totalement tour 3 sans laisser un mana disponible."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "pression",
+            "description": "Les départs agressifs T1-T2 de Red Deck Wins punissent lourdement un tour 3 passé sans poser de bloqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : vous donne une avance décisive de mana et de ressources dans un duel lent où vos gros finisseurs dominent.",
+            "Rakdos Pestilence Attrition : l'avantage de terrains et l'arrivée rapide de menaces à 5+ d'endurance mettent Pestilence en grande difficulté."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : passer le tour 3 sans interagir avec la table peut coûter 6 à 8 points de vie irrattrapables.",
+            "Dimir Evasion & Ninjutsu Tempo : cible idéale pour Daze ou Mana Leak pendant qu'un Ninja pioche déjà chaque tour."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -130,21 +245,91 @@
         "land-ramp"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort d'accélération et de fixage classique qui transforme votre tour 3 en accès garanti à 5 manas au tour 4 tout en assurant votre terrain suivant en main. Dans ce cube de niveau vintage non-powered où le tour pivot se situe en T3-T4, Cultivate reste solide dans les decks Ramp tricolores ou gourmands en terrains de base, car il résiste aux sweepers de créatures qui punissent les mana dorks. Il est cependant plus lent que les accélérateurs à 1-2 manas et vous laisse exposé durant votre tour 3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Idéalement, jouez Cultivate au tour 2 après un mana dork de tour 1 afin de sauter directement à 5 manas au tour 3 et devancer le tour pivot du cube. Choisissez avec soin quel terrain de base entre engagé sur le champ de bataille (celui de votre couleur manquante ou du double coût à venir) et lequel reste en main. Ne gardez jamais une main lente dont la seule action des trois premiers tours est Cultivate contre Boros, Gruul ou Dimir Tempo.",
+        "keySynergies": [
+          {
+            "cardName": "Primeval Titan",
+            "synergyType": "Rampe vers finisher",
+            "description": "Cultivate vous propulse vers les 6 manas nécessaires au Titan tout en garantissant de ne jamais manquer un land drop."
+          },
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "Rampe & Forêts",
+            "description": "Accélère vers Nissa dès le tour 4 et va chercher une Forêt de base supplémentaire qui produira double mana vert."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Synergie Toucheterre",
+            "description": "Le terrain mis en jeu déclenche immédiatement un jeton Indice et le terrain en main garantit un second Indice au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 23.5",
+            "comment": "Rampe fiable et insensible aux removals de créatures, fixe facilement un splash bleu ou troisième couleur."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
             "winrateOrScore": "Score 23.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correct dans les versions plus lourdes orientées terrains, mais souvent trop lent face aux decks tempo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "En réponse à Cultivate, l'adversaire prend votre contrôle durant la recherche et exile vos deux terrains de base à son profit."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort & Tempo",
+            "description": "Contrer un sort de rampe à 3 manas fait perdre tout votre tour 3 sans rien développer sur le plateau."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe non-créature",
+            "description": "Retarde Cultivate au tour 4, ce qui le rend beaucoup trop lent face à la pression d'un deck blanc agressif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Orzhov Midrange (la rampe de terrains ignore les sweepers et removals de créatures)",
+            "Decks 3-4 couleurs lents (stabilise parfaitement la base de mana et accélère vers vos menaces supérieures)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy (dépenser le tour 3 sans bloquer ni tuer une créature est très punitif)",
+            "Dimir Tempo & Izzet Spells (facilement puni par Daze, Mana Leak, Counterspell ou Opposition Agent)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "land-ramp"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Cultivate · SLD 246 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

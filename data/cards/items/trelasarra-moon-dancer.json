@@ -73,21 +73,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Trelasarra jette un pont entre deux tribus du cube — Elfes et Clercs — en transformant chaque occurrence de gain de points de vie en marqueur +1/+1 et en Regard 1. Dans un deck Selesnya ou Abzan orienté gain de vie (Soul Warden, Guide of Souls, Righteous Valkyrie), elle grossit rapidement dès les tours 2-3 tout en filtrant vos pioches pour trouver vos anges au tour pivot T4. Sans moteurs de gain de vie répétés, elle reste en revanche une 2/2 bicolore sans évasion trop modeste.",
       "pedagogy": {
-        "howToPlay": "Jouez Trelasarra, Moon Dancer sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Associez-la impérativement à des déclencheurs de gain de vie fréquents et distincts (Soul Warden, Guide of Souls, Exemplar of Light) plutôt qu'à un unique gros gain de vie, car chaque occurrence séparée ajoute un marqueur et un Regard 1. Utilisez les Regards pour écarter vos terrains excédentaires et creuser vers vos anges ou vos protections (Mother of Runes). Évitez de l'exposer au combat tant qu'elle est encore 2/2 ou 3/3 face au burn : laissez-la passer 4/4 avant d'attaquer.",
+        "keySynergies": [
+          {
+            "cardName": "Soul Warden",
+            "synergyType": "Moteur de lifegain",
+            "description": "Chaque créature qui arrive en jeu déclenche un gain de vie séparé, offrant +1/+1 et Regard 1 en boucle à Trelasarra."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "Lifegain & Évasion",
+            "description": "Fournit des gains de vie répétés et donne le vol via l'énergie à une Trelasarra géante qui manquait d'évasion."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Synergie Anges & Clercs",
+            "description": "En tant que Clerc, Trelasarra déclenche le gain de vie de la Valkyrie et profite ensuite du +2/+2 global au seuil de PV."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C",
+            "winrateOrScore": "Score 17.3",
+            "comment": "Clerc rentable dans un splash Vert si vous avez plusieurs sources répétables de gain de PV."
+          },
           {
             "colors": [
               "G",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "D+",
             "winrateOrScore": "Score 17.3",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Elfe légendaire jouable en splash Blanc mais trop dépendante du lifegain pour briller en Elfes pur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal rapide",
+            "description": "L'élimine facilement au tour 2 avant qu'elle n'ait eu le temps d'accumuler des marqueurs +1/+1."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie gratuitement cette créature légendaire en main et efface tous les marqueurs +1/+1 accumulés."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-lifegain",
+            "description": "Interdit tout gain de points de vie, désactivant totalement la capacité de Trelasarra."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn (couplée à Soul Warden ou Guide of Souls, elle grossit vite et stabilise les PV)",
+            "Gruul Loups & Garous Midrange (dépasse rapidement les créatures terrestres adverses en taille)"
+          ],
+          "unfavorable": [
+            "Mardu Vampires Aristocrates & Drain (les removals noirs directs comme Go for the Throat punissent une menace sans évasion)",
+            "Izzet Sorciers Spells & Tempo (le burn précoce et les renvois en main réinitialisent facilement ses marqueurs)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

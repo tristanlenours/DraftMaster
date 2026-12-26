@@ -71,24 +71,69 @@
         "counters"
       ],
       "scoreModifier": 4,
-      "analysis": "Moteur de l'archétype Humains, prend rapidement de la valeur avec les synergies tribales.",
+      "analysis": "Carte pivot qui justifie le splash noir de Rakdos Gobelins Aggro & Burn en combinant trois corps Gobelins pour 4 manas et un moteur de sacrifice gratuit et instantané. Elle convertit l'ensemble de votre armée de Gobelins en drain de points de vie imparable, permettant de plier la partie même lorsque le sol est totalement bloqué par des Anges ou des Loups-Garous.",
       "keyPairs": [
         "Champion of the Parish",
         "Thalia's Lieutenant"
       ],
       "pedagogy": {
-        "howToPlay": "Jouez Sling-Gang Lieutenant sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le après avoir accumulé une masse critique de Gobelins (ou révélez-le via Muxus, Goblin Grandee) pour menacer un létal instantané sans même attaquer. Gardez toujours la possibilité de sacrifier vos Gobelins en réponse à un balayage de board ou à des blocages défavorables afin de convertir chaque créature en drain.",
+        "keySynergies": [
+          {
+            "cardName": "Muxus, Goblin Grandee",
+            "synergyType": "combo",
+            "description": "Peut le poser en jeu avec plusieurs autres Gobelins pour achever l'adversaire instantanément au drain."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "combo",
+            "description": "Multiplie les jetons Gobelins que le Lieutenant convertit immédiatement en perte de vie létale."
+          },
+          {
+            "cardName": "Pashalik Mons",
+            "synergyType": "sacrifice",
+            "description": "Chaque Gobelin sacrifié inflige 1 dégât supplémentaire en plus du drain de 1 PV du Lieutenant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "B"
             ],
-            "archetype": "HUMANS",
-            "grade": "D",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
             "winrateOrScore": "Score 18.4",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Finisseur Rakdos incontournable qui offre une portée hors combat aux armées de Gobelins."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue le corps 1/1 en réponse au déclencheur d'arrivée en jeu, avant que les deux jetons ne puissent être sacrifiés."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "removal",
+            "description": "Rase le Lieutenant 1/1 et ses deux jetons d'un seul coup pour X=1."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "removal",
+            "description": "Exile toute votre armée si vous n'avez pas assez de Gobelins pour tuer en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs (contourne les bloqueurs aériens et le lien de vie en finissant au drain instantané)",
+            "Gruul Loups & Garous Midrange (ignore les gros bloqueurs au sol pour convertir les jetons en dégâts directs)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (coût de 4 manas vulnérable aux contre-sorts et pings sur son corps 1/1)",
+            "Mardu Vampires Aristocrates & Drain (Kalitas exile le Lieutenant et ses anti-bêtes cassent le moteur de sacrifice)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

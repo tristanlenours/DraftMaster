@@ -700,6 +700,11 @@ ${serializedReport}
     }
 
     function onImageError(img) {
+      // A pinned scan must never fall back to another edition by name.
+      if (img.src.startsWith('https://cards.scryfall.io/')) {
+        img.onerror = null;
+        return;
+      }
       if (!img.dataset.retried) {
         img.dataset.retried = '1';
         const currentSrc = img.getAttribute('src') || '';
@@ -777,7 +782,7 @@ ${serializedReport}
         let cardsHtml = '';
         sortedCards.forEach((card, rIdx) => {
           const fallbackUrl = 'https://api.scryfall.com/cards/named?format=image&exact=' + encodeURIComponent(card.name);
-          const imgSrc = card.localImagePath || fallbackUrl;
+          const imgSrc = card.workshopPrint ? card.imageUrl : card.localImagePath || fallbackUrl;
 
           cardsHtml += \`
             <div class="card-item \${card.isBomb ? 'is-bomb' : ''}" title="\${escapeHtml(card.name)} (\${card.typeLine})">

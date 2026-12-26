@@ -102,20 +102,75 @@
         "graveyard-order-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Corpse Dance est la version répétable de Shallow Grave : pour {2}{B} en éphémère, elle ramène la créature du dessus de votre cimetière avec la célérité jusqu'à la fin du tour, et son Rappel ({2}, soit 5 manas au total) permet de la récupérer en main à chaque résolution ! Dans cedric_cube, elle brille dans deux registres : en Dimir Reanimator comme moteur instantané capable de tromper le déclencheur de remélange d'Emrakul ou d'Ulamog (et de frapper immédiatement avec Griselbrand ou Archon of Cruelty), et en combo avec un moteur de sacrifice (Goblin Bombardment, Falkenrath Aristocrat) pour sacrifier le monstre avant l'exil et recommencer tous les tours. Son coût de 3 manas la rend légèrement plus lente que Shallow Grave mais bien plus dangereuse sur la durée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Comme pour Shallow Grave, ne changez jamais l'ordre de votre cimetière : Corpse Dance réanime strictement la créature la plus haute. Avec Emrakul, the Aeons Torn ou Ulamog, the Infinite Gyre, lancez Corpse Dance en réponse à leur déclencheur de remélange pour attaquer immédiatement avec Annihilator ! L'astuce de pro avec le Rappel ({4}{B}) : si vous contrôlez un moteur de sacrifice (Goblin Bombardment, Falkenrath Aristocrat, Plaguecrafter), sacrifiez la créature réanimée avant la fin du tour ; elle retourne au-dessus du cimetière au lieu d'être exilée, prête à revenir au tour suivant !",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "Place instantanément Emrakul, Griselbrand ou Archon of Cruelty au sommet du cimetière juste avant Corpse Dance."
+          },
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "combo",
+            "description": "Réanimer Emrakul en réponse à son déclencheur de remélange inflige 15 dégâts volants et Annihilator 6 par surprise."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Permet de sacrifier la créature avant l'étape de fin pour éviter son exil et boucler chaque tour avec le Rappel."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "C+",
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réanimation instantanée avec célérité qui exploite les Eldrazi et devient récursive à 5 manas avec le Rappel."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Avec un moteur de sacrifice, forme une boucle imparable qui réutilise un ETB ou un attaquant célérité chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse, elle exile immédiatement la créature qui devait arriver en jeu."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Empêche toute créature de rejoindre le cimetière, rendant Corpse Dance totalement inutilisable."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile la créature réanimée avant qu'elle n'attaque (et avant qu'elle ne puisse être sacrifiée pour la boucle)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks ramp et midrange lents (Simic, Golgari, Selesnya) démunis face à un monstre célérité en éphémère ou une boucle de Rappel.",
+            "Matchups d'attrition où la boucle Corpse Dance + sacrifice avec Archon of Cruelty ou Grave Titan est impossible à suivre."
+          ],
+          "unfavorable": [
+            "Azorius Control/Blink armés de Containment Priest, Swords to Plowshares et contre-sorts efficaces.",
+            "Decks jouant Endurance, Scavenging Ooze ou Dauthi Voidwalker qui cassent l'ordre ou vident le cimetière en éphémère."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

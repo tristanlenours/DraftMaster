@@ -71,20 +71,75 @@
         "castable-from-nonhand"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Eusocial Engineering est un moteur Landfall de rang A- qui domine les parties longues grâce à sa mécanique de Warp ({1}{G}). Jouée en Warp tôt juste avant de poser un terrain (idéalement un fetch ou une Landscape), elle produit un ou deux Robots 2/2 artefacts dès le tour 2-3 puis s'exile en sécurité hors de portée de la défausse et des anti-enchantements, avant de revenir définitivement au tour 5 pour submerger le plateau. Les jetons étant à la fois des artefacts et des créatures 2/2, elle connecte Landfall, Go-Wide et synergies artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Séquencez toujours votre Warp {1}{G} AVANT de jouer votre terrain du tour — idéalement au tour 2 ou 3 avec Fabled Passage ou une Landscape (Bountiful Landscape, Sheltering Landscape) pour obtenir deux Robots 2/2 immédiatement ! Une fois exilée à l'étape de fin, elle reste intouchable jusqu'au tour 5 où vous la lancez depuis l'exil avant votre land drop. Point de règle important : même lancée en Warp pour {1}{G}, sa valeur de mana sur la pile reste 5 — Spell Snare ne peut donc PAS la contrer !",
+        "keySynergies": [
+          {
+            "cardName": "Fabled Passage",
+            "synergyType": "combo",
+            "description": "Déclenche deux fois le Landfall dans le même tour (deux Robots 2/2), transformant le Warp {1}{G} en sortie explosive."
+          },
+          {
+            "cardName": "Sutina, Speaker of the Tajuru",
+            "synergyType": "combo",
+            "description": "Pose un terrain à l'arrivée puis remonte un terrain à chaque attaque pour garantir un Robot 2/2 chaque tour."
+          },
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "payoff",
+            "description": "Chaque Robot 2/2 créé par un terrain déclenche Rosie Cotton pour poser un marqueur +1/+1 sur votre armée."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Gruul Ramp, Fight & Landfall",
+            "grade": "A",
+            "winrateOrScore": "Score 31.6",
+            "comment": "Explose avec les Landscapes, Sutina et Summon: Fenrir pour générer une armée de Robots 2/2."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
             "grade": "A-",
             "winrateOrScore": "Score 31.6",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Produit des jetons 2/2 à la chaîne qui déclenchent Rosie Cotton et les payoffs de jetons."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "anti-enchantement",
+            "description": "Détruit l'enchantement en éphémère dès son arrivée, avant que vous ne puissiez poser votre terrain et déclencher Landfall."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "anti-enchantement",
+            "description": "Détruit proprement Eusocial Engineering une fois posée définitivement au tour 5 tout en laissant un corps 2/2 sur le plateau."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre-sort",
+            "description": "Contre l'enchantement aussi bien lors du Warp que lors du lancement depuis l'exil à 5 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Contrôle et Orzhov Grind, car le Warp met la carte à l'abri de la défausse en exil et la production infinie de 2/2 épuise tous les removals.",
+            "Contre Gruul et Golgari Midrange, débordés dès qu'elle génère 2 ou 3 Robots gratuits."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro, qui peut clore la partie avant le tour 5 si vous ne disposez pas de fetch/Landscape pour rentabiliser le Warp tôt.",
+            "Contre Azorius Fliers, capable de voler au-dessus des Robots 2/2 ou de détruire l'enchantement avec Witch Enchanter."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

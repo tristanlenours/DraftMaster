@@ -43,7 +43,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Steel Seraph est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,21 +71,95 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D (Score : 18.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Duplicant est un anti-bête incolore de 6 manas qui exile une créature non-jeton et en copie la force, l'endurance et les types de créature. Dans ce cube rempli de bombes indestructibles ou récursives (Avacyn, Vein Ripper, Dragons légendaires), son exil incolore offre une porte de sortie aux couleurs manquant d'exil comme le Vert ou le Rouge. Cependant, son coût de 6 manas est très lourd face au tour pivot T4 du cube, et il souffre face aux armées de jetons qu'il ne peut même pas cibler.",
       "pedagogy": {
-        "howToPlay": "Jouez Steel Seraph sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Réservez Duplicant pour les menaces majeures non-jetons difficiles à gérer (Avacyn, Angel of Hope, Atraxa, Grand Unifier ou un gros Dragon) afin de rentabiliser vos 6 manas par un vrai 2-pour-1. Attention aux règles : Duplicant copie la force, l'endurance et les types de la carte exilée, mais PAS ses capacités (pas de Vol ni d'Indestructible), et il ne peut pas cibler de jetons. Si vous jouez Blanc ou Bleu, combinez-le avec des effets de blink (Ephemerate, Restoration Angel) pour exiler plusieurs créatures adverses.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Permet d'exiler une seconde créature adverse en éphémère puis une troisième au rebond, transformant Duplicant en machine à exiler."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "enabler",
+            "description": "Blink Duplicant en éphémère pour exiler une nouvelle menace adverse tout en laissant un bloqueur volant."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "ramp",
+            "description": "Accélère son arrivée au tour 4 ou 5, le rendant enfin compétitif face au tour pivot du cube."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "C-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Réponse incolore utile en ramp ou blink contre une grosse bombe, mais trop lente dans la plupart des decks."
+          },
+          {
+            "colors": [
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "D+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Peut être accéléré tôt grâce au mana des Elfes pour exiler une menace problématique que le Vert gère mal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit cet artefact de 6 manas pour seulement 2 manas, même s'il a copié les statistiques d'une 8/8."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "counter",
+            "description": "Élimine Duplicant en tant qu'artefact tout en générant de la valeur supplémentaire."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre un investissement de 6 manas pour seulement 2 manas, créant une perte de tempo souvent fatale."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons et 5-Color Chromatic Legends, qui déploient de grosses créatures non-jetons chères idéales à exiler et copier.",
+            "Orzhov Anges où l'exil contourne l'indestructibilité d'Avacyn."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins et decks à jetons, où Duplicant ne peut même pas cibler les jetons et arrive bien trop tard.",
+            "Izzet Sorciers qui le contre facilement ou le renvoie en main avec Fading Hope / Repulse."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "gives-flying",
+        "gives-evasion",
+        "gains-lifelink"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Steel Seraph · PBRO 38p · EN.",
+      "tier": "D-",
       "metaBonus": 4,
       "metaRole": "support"
     }

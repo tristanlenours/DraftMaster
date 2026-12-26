@@ -41,7 +41,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Gaea's Cradle est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -69,20 +70,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A (Score : 39.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Gaea's Cradle est l'une des cartes les plus explosives de tout Titou's Tribal & Chromatic Cube : dans un environnement où Golgari Elfes, Mono-W/Selesnya Humains et Gruul Loups empilent rapidement trois à six créatures, ce terrain légendaire produit couramment 4 à 10 manas verts dès le tour 3 ou 4. Elle propulse les decks verts bien au-delà de la courbe normale du Tour Pivot T4 pour conclure brutalement sur Craterhoof Behemoth, Finale of Devastation ou plusieurs activations d'Ezuri, Renegade Leader. Sa seule faiblesse est qu'elle ne produit aucun mana sur un plateau vide.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Gaea's Cradle dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Ne gardez jamais une main où Gaea's Cradle est votre unique source verte sans autre terrain pour lancer votre créature tour 1, car elle ne produit pas de mana sans créature en jeu. Séquençez vos créatures à bas coût avant d'engager Cradle afin de maximiser le mana généré dans le même tour. Face à un adversaire blanc ou noir susceptible de jouer un sweeper (Day of Judgment, Sunfall), convertissez son mana en pioche ou en kill immédiat plutôt que de tout sur-investir à vide.",
+        "keySynergies": [
+          {
+            "cardName": "Ezuri, Renegade Leader",
+            "synergyType": "mana_sink",
+            "description": "Chaque activation à {2}{G}{G}{G} donne +3/+3 et piétinement à tous vos Elfes ; Gaea's Cradle permet souvent deux ou trois activations létales dès T4."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "finisher_ramp",
+            "description": "Permet de résoudre le finisher ultime dès le tour 3 ou 4 avec suffisamment de créatures pour infliger 30+ dégâts piétinement."
+          },
+          {
+            "cardName": "Finale of Devastation",
+            "synergyType": "mana_sink",
+            "description": "Fournit facilement X = 10+ dès le milieu de partie pour tuteuriser une créature et donner +10/+10 et célérité à toute votre armée."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A+",
             "winrateOrScore": "Score 39.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Moteur de mana absolu de l'archétype : transforme une nuée d'Elfes T1-T3 en kill immédiat sur Ezuri ou Craterhoof."
+          },
+          {
+            "colors": [
+              "G",
+              "R"
+            ],
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "A-",
+            "winrateOrScore": "Score 39.0",
+            "comment": "Rentabilise les générateurs de jetons Loups (Huntmaster, Tovolar's Huntmaster) pour déployer toute votre main en un tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "Détruit Gaea's Cradle immédiatement avant qu'elle ne produise un tour de mana décisif."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "destruction_terrain",
+            "description": "Élimine Gaea's Cradle en éphémère de manière quasi incontrable pour couper l'explosion de mana adverse."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "sweeper",
+            "description": "Exile toutes vos créatures (contournant même la régénération d'Ezuri), réduisant Gaea's Cradle à zéro mana produit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks Midrange et Ramp sans sweeper : vous prenez deux à trois tours d'avance en mana et submergez la table dès T4.",
+            "Contre Izzet Sorciers : permet de lancer plusieurs menaces par tour et de submerger leurs contre-sorts."
+          ],
+          "unfavorable": [
+            "Contre Orzhov/Mono-W Contrôle avec Sunfall et Day of Judgment : si votre board est rasé, Cradle devient un terrain mort jusqu'à la reconstruction."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -149,6 +204,21 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "ramp",
+        "adds-multiple-mana",
+        "namesake-spell"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Gaea's Cradle · JGP 3 · EN.",
+      "tier": "A-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Berceau de Gaia",

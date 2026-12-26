@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Sulfuric Vortex est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,64 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sulfuric Vortex est une horloge imparable au tour 3 et l'arme anti-gain de vie ultime du cube. Il inflige 2 dégâts à chaque joueur à son entretien et interdit totalement tout gain de points de vie, court-circuitant intégralement les plans de jeu d'Orzhov Anges & Clercs et de Mardu Vampires. Même si son effet est symétrique, un deck rouge agressif l'exploite pour verrouiller la partie dès que l'adversaire descend sous les 10 PV.",
       "pedagogy": {
-        "howToPlay": "Jouez Sulfuric Vortex sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez Sulfuric Vortex dès que vous avez pris l'initiative aux points de vie ou face à un deck qui repose sur le lien de vie (Anges, Vampires) : il transforme chaque tour supplémentaire en victoire inévitable. N'oubliez pas que l'adversaire prend toujours les 2 dégâts avant vous, ce qui vous donne l'avantage mathématique dans une course serrée.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "aggro-pressure",
+            "description": "Creuse l'écart de points de vie dès les tours 1-2 pour que les dégâts symétriques du Vortex soient toujours largement à votre avantage."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "burn-reach",
+            "description": "Se combine aux 2 dégâts automatiques par tour pour achever l'adversaire sans jamais avoir besoin de passer les bloqueurs."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "burn-reach",
+            "description": "Ajoute une pression directe fulgurante qui rend l'horloge du Vortex totalement impossible à rattraper sans gain de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Verrouille les matchs contre le gain de vie et garantit les derniers points de dégâts malgré les bloqueurs ou sweepers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disenchant",
+            "synergyType": "enchantment-hate",
+            "description": "Détruit l'enchantement à vitesse d'éphémère pour 2 manas, permettant aux decks blancs de reprendre leur gain de vie."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "enchantment-hate",
+            "description": "Gère Sulfuric Vortex de façon quasiment incontrable depuis la main via sa capacité Canalisation."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantment-hate",
+            "description": "Détruit Sulfuric Vortex dès son arrivée en jeu tout en laissant un corps Humain sur le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov/Mono-W Anges & Clercs : neutralise intégralement le lien de vie, Soul Warden et les seuils de PV de Righteous Valkyrie.",
+            "Mardu Vampires Aristocrates & Drain : coupe le drain de vie de Sorin, Kalitas et Vampire Nighthawk tout en mettant une horloge létale."
+          ],
+          "unfavorable": [
+            "Mono-W / Selesnya Humains Aggro : si vous êtes derrière dans la course aux points de vie, les 2 dégâts que vous subissez à chaque entretien peuvent vous tuer le premier.",
+            "Gruul Loups & Garous Midrange : un tour 3 qui ne bloque pas laisse les gros Loups prendre l'avantage à la course aux PV."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -144,6 +189,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "burn-player",
+        "burn",
+        "triggered-ability"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative. Sulfuric Vortex · EMA 150 · EN.",
+      "tier": "F",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Vortex sulfureux",

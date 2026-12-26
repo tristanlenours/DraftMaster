@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 32.4).",
@@ -106,21 +107,91 @@
         "evasion"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Hexdrinker est l'un des rares tours 1 verts qui restent terrifiants du premier au dernier tour : 2/1 pour {G}, il devient dès le niveau 3 une 4/4 Protection contre les éphémères (immunisée à Swords to Plowshares, Lightning Bolt et Fatal Push/Snuff Out), puis au niveau 8 une 6/6 Protection contre tout quasiment impossible à gérer. Il brille aussi bien dans les sorties agressives que comme débouché de mana infini pour Green Ramp.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attention au timing de la Montée de niveau (uniquement en rituel) : ne montez pas Hexdrinker de niveau 0 à 2 devant un mana rouge ou blanc ouvert si vous ne pouvez pas atteindre le niveau 3 dans le même tour, car l'adversaire le tuera en réponse à votre activation ! Utilisez vos accélérateurs (Birds of Paradise, Rofellos) pour sauter directement au palier 3 (4/4 protection contre les éphémères) ou 8 (6/6 protection contre tout).",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "Accélération",
+            "description": "Permet de poser Hexdrinker puis de le monter rapidement au niveau 3 dès le tour 2-3 avant que les bloqueurs n'arrivent."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "Accélération",
+            "description": "Produit assez de mana vert pour propulser Hexdrinker jusqu'au niveau 8 (6/6 Protection contre tout) en un seul tour."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Accélération",
+            "description": "Convertit votre présence sur le plateau en une montée immédiate au niveau 8 qui ferme la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A",
+            "winrateOrScore": "Score 32.4",
+            "comment": "Menace T1 autonome qui devient très vite ingérable par les removals instantanés adverses."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A-",
             "winrateOrScore": "Score 32.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent débouché pour le mana de Rofellos ou Gaea's Cradle afin d'atteindre le niveau 8 en un tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Sweeper",
+            "description": "Sort de rituel qui ne cible pas : il détruit Hexdrinker même au niveau 8 (Protection contre tout)."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "Removal",
+            "description": "Son -2 force le sacrifice sans cibler la créature, contournant aussi bien le niveau 3 que le niveau 8."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal",
+            "description": "Lancé en Flash en réponse à vos premières activations de niveau, il tue Hexdrinker tant qu'il est encore 2/1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Spells & Tempo (au niveau 3, la protection contre les éphémères neutralise presque tout leur burn et bounce)",
+            "Dimir Tempo & Disruption (une fois niveau 3, devient très difficile à tuer hors édits de sacrifice)"
+          ],
+          "unfavorable": [
+            "Azorius Control (les sweepers globaux comme Supreme Verdict et Wrath of God ignorent la protection)",
+            "Orzhov Midrange & Recursion (les effets de sacrifice comme Liliana of the Veil et Sheoldred's Edict passent outre la protection)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "gains-protection",
+        "protects-self",
+        "evasion"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Hexdrinker · MH1 168 · EN.",
+      "tier": "A-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

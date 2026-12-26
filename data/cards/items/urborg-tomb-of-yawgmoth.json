@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Urborg, Tomb of Yawgmoth est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -62,20 +63,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Urborg, Tomb of Yawgmoth transforme TOUS les terrains en jeu en Marais en plus de leurs autres types, fixant instantanément vos coûts noirs exigeants (Hymn to Tourach, Vampire Nighthawk, Kalitas, Vein Ripper) tout en permettant à vos terrains incolores (Ancient Tomb, Strip Mine, Mutavault, Gaea's Cradle) de produire {B}. Dans Titou Tribal, son score reste modeste car le cube ne comporte ni Cabal Coffers ni de véritables payoffs « nombre de Marais », et son effet symétrique fixe gratuitement le mana noir de votre adversaire ! Attention aux règles : tant qu'elle est dans votre bibliothèque, Urborg n'a PAS le type Marais et ne peut donc pas être cherchée par un fetchland.",
       "pedagogy": {
-        "howToPlay": "Jouez Urborg, Tomb of Yawgmoth sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Exploitez l'interaction règles majeure d'Urborg avec vos terrains utilitaires : Ancient Tomb peut désormais produire {B} SANS vous infliger 2 dégâts, et Gaea's Cradle peut produire {B} même sur un board vide ! Ne posez pas Urborg machinalement au tour 1 contre un adversaire qui joue noir (Vampires, Golgari, 5-Couleurs) si vous avez un autre terrain en main, sous peine de fixer sa propre base de mana gratuitement. Si vous avez un fetchland (comme Polluted Delta ou Verdant Catacombs), Urborg permet aussi de l'engager pour {B} sans avoir à le sacrifier si vous voulez temporiser.",
+        "keySynergies": [
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Synergie règles / Terrain",
+            "description": "Grâce à Urborg, Ancient Tomb devient aussi un Marais et peut s'engager pour {B} sans vous infliger 2 dégâts quand vous n'avez pas besoin de {C}{C}."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Synergie règles / Terrain",
+            "description": "Urborg permet à Gaea's Cradle de produire {B} même après un sweeper quand vous contrôlez zéro créature."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "Fixing noir",
+            "description": "Garantit {B}{B} au tour 2 même avec des terrains utilitaires ou des terrains d'une autre couleur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Lisse les doubles et triples coûts {B} et permet à Ancient Tomb ou Mutavault de produire du mana noir."
+          },
+          {
+            "colors": [
+              "G",
+              "B"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Permet à Gaea's Cradle de produire {B} même avec zéro créature en jeu, tout en fixant le splash noir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Hate terrain",
+            "description": "Détruit Urborg en tant que terrain non-base, coupant d'un coup la source noire de tous vos autres terrains."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Hate terrain",
+            "description": "Supprime Urborg et peut piéger vos cartes à double mana noir ({B}{B}) en main."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Effet symétrique",
+            "description": "Contre un adversaire Vampires ou Golgari, poser Urborg fixe gratuitement son propre mana noir pour lancer ses bombes {B}{B}{B} !"
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks sans noir (Mono-W Humains, Gruul Loups, Temur Dragons) : son effet symétrique n'apporte aucun avantage de couleur à l'adversaire.",
+            "Matchups d'attrition où vos terrains utilitaires (Ancient Tomb, Mutavault, Karakas) deviennent des sources noires supplémentaires."
+          ],
+          "unfavorable": [
+            "Mardu Vampires / Golgari Elfes / 5-Color Legends : vous offrez involontairement une fixation noire parfaite à votre adversaire.",
+            "Decks jouant Wasteland / Strip Mine : perdre Urborg peut désactiver soudainement tout votre accès au noir."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -108,6 +165,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "land-conversion",
+        "type-change",
+        "universal-type-change"
+      ],
+      "scoreModifier": 0,
+      "analysis": "The Dead Marshes · LTC 405 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

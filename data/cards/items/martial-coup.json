@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Martial Coup est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D+ (Score : 19.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Martial Coup est une wrath blanche de fin de partie qui résout le problème majeur des jeux contrôle dans ce cube tribal : nettoyer les armées larges tout en reprenant immédiatement l'initiative avec une escouade de jetons Soldats 1/1. Cependant, son coût de 7 manas (X=5) pour détruire le board arrive bien après le tour pivot T4, ce qui le rend trop lent face aux sorties explosives d'Elfes ou de Gobelins sans accélération ou gestion précoce. En mode défensif (X=2 ou 3), il sert surtout de bloqueurs d'urgence.",
       "pedagogy": {
-        "howToPlay": "Jouez Martial Coup sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne le gardez en main de départ que si vous avez déjà des interactions tôt (Swords to Plowshares, gain de vie ou ramp) pour survivre jusqu'au T7. N'hésitez pas à le lancer pour X=2 ou X=3 contre aggro si ces bloqueurs vous font gagner les deux tours nécessaires pour stabiliser. Contre bleu, forcez d'abord les contres avant de vous engager à 7 manas en rituel.",
+        "keySynergies": [
+          {
+            "cardName": "Chromatic Lantern",
+            "synergyType": "ramp",
+            "description": "Accélère l'accès aux 7 manas nécessaires pour le mode wrath (X=5) tout en fixant le double blanc."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "engine",
+            "description": "Les gains de vie massifs d'Orzhov/Mono-W vous achètent le temps nécessaire pour atteindre X=5."
+          },
+          {
+            "cardName": "Coat of Arms",
+            "synergyType": "pump",
+            "description": "Si vous résolvez Martial Coup à X=5 avec Coat of Arms en jeu, vos cinq Soldats deviennent immédiatement des 5/5 pour conclure."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C-",
             "winrateOrScore": "Score 19.2",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Wrath de secours utile dans les builds lents capables de gagner des PV pour atteindre 7 manas."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C",
+            "winrateOrScore": "Score 19.2",
+            "comment": "L'accélération chromatique permet de lancer X=5 plus tôt pour punir les armées tribales."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Punit sévèrement un sort en rituel à 7 manas pour seulement 2 manas bleus."
+          },
+          {
+            "cardName": "Disdainful Stroke",
+            "synergyType": "counter",
+            "description": "Neutralise aisément tout Martial Coup lancé pour X=2 ou plus (coût de mana 4+)."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "protection",
+            "description": "Rend toute l'armée adverse indestructible en réponse à Martial Coup, transformant votre wrath à 7 manas en catastrophe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange : punit les sorties midrange qui sur-étendent sur le board sans contre-sorts.",
+            "Golgari Elfes Ramp & Swarm (en late game) : balaye la masse d'Elfes si vous parvenez à survivre jusqu'à 7 manas."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : impossible à résoudre facilement face à une batterie de contre-sorts.",
+            "Rakdos Gobelins Aggro & Burn : beaucoup trop lent face à la vitesse et aux dégâts directs de Gobelins."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -112,6 +171,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "multiple-bodies",
+        "sweeper",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Martial Coup · V14 9 · EN.",
+      "tier": "D",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Coup d'état militaire",

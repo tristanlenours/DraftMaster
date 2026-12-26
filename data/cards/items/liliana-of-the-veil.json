@@ -40,7 +40,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.0).",
@@ -105,21 +106,94 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier incontournable du jeu d'attrition dans ce cube au rythme midrange_attrition : au tour 3, son -2 élimine immédiatement une menace solitaire (même protégée par Défense talismanique ou Protection comme True-Name Nemesis), puis son +1 verrouille la partie en vidant les mains. Elle sert également de moteur de défausse résilient pour Dimir Reanimator et Golgari Survival.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez le -2 à son arrivée pour tuer une menace isolée (ou un monstre réanimé), puis enchaînez avec le +1 lorsque votre deck exploite mieux le cimetière ou les topdecks que l'adversaire. Évitez de la déployer face à un plateau large de jetons (Lingering Souls, Bitterblossom) qui annulent son -2 et la détruisent au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Défausse / Réanimation",
+            "description": "Le +1 place Griselbrand ou Archon of Cruelty au cimetière tout en forçant l'adversaire à défausser ses réponses."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Défausse asymétrique",
+            "description": "Défausser une menace récursive au +1 transforme un effet symétrique en pur avantage de cartes."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Défausse asymétrique",
+            "description": "Défausser Lingering Souls puis le lancer en Flashback rentabilise le +1 tout en protégeant Liliana dans les airs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Moteur d'attrition de premier plan qui profite du cimetière et étouffe les decks lents."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
             "grade": "B+",
             "winrateOrScore": "Score 27.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Défausseur fiable pour vos monstres tout en dépouillant l'adversaire de ses contres et hatebears."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Go-wide / Jetons",
+            "description": "Les multiples jetons Esprits volants rendent le -2 inefficace et attaquent facilement Liliana pour la détruire."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Célérité / Anti-Planeswalker",
+            "description": "Punit immédiatement Liliana grâce à la célérité et aux dégâts redirigés sur les planeswalkers."
+          },
+          {
+            "cardName": "Obstinate Baloth",
+            "synergyType": "Anti-Défausse",
+            "description": "Punition ultime contre le +1 : le Baloth arrive gratuitement en jeu avec 4 PV et écrase Liliana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Combos (vide la main de contre-sorts ou de pièces de combo et contourne Protection/Hexproof avec son -2)",
+            "Decks à menaces isolées (gère True-Name Nemesis, Geist of Saint Traft, Thrun ou un monstre réanimé)"
+          ],
+          "unfavorable": [
+            "Selesnya Tokens / Boros Aggro large (les jetons et créatures à 1 mana absorbent le -2 et la submergent)",
+            "Gruul Haste (les menaces à célérité comme Questing Beast ou Minsc & Boo l'éliminent avant qu'elle ne verrouille la partie)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "opponent-chooses",
+        "sweeper",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Réanimation, Anges et résurrection. Liliana of the Veil · PUMA U10 · EN.",
+      "tier": "B",
       "metaBonus": 4,
       "metaRole": "support"
     }

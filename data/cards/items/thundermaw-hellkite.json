@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Thundermaw Hellkite est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Terror of the Peaks est l'une des bombes les plus redoutées du Titou Tribal Cube : un Dragon 5/4 vol qui transforme chaque créature suivante en véritable mitrailleuse à dégâts directs tout en taxant les removals adverses de 3 points de vie. Dans un cube orienté créatures et synergies tribales (Dragons, Ramp, Kaalia), le laisser en vie un seul tour entraîne presque toujours la mort immédiate de l'adversaire hors combat. Sa seule vraie faiblesse est qu'il n'a pas d'impact immédiat sur le plateau le tour où il arrive seul, ce qui pousse à le protéger ou le tricher en jeu.",
       "pedagogy": {
-        "howToPlay": "Jouez Thundermaw Hellkite sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Si vous le jouez honnêtement au tour 4 ou 5, privilégiez un plateau où vous pouvez enchaîner des créatures dès le tour suivant — ou mieux, posez-le sur une table où Miirym ou Kaalia est déjà prêt à l'exploiter. Souvenez-vous que la taxe de 3 points de vie ne s'applique qu'aux sorts qui ciblent Terror of the Peaks : elle ne taxe ni les contre-sorts (qui ciblent le sort sur la pile, mais attention : la capacité ne fonctionne que sur le champ de bataille !), ni les wraths, ni les capacités activées. Pensez à cibler les créatures ou planeswalkers gênants avant d'envoyer les dégâts au visage.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "Combo létal",
+            "description": "Combo emblématique du cube : Miirym copie Terror of the Peaks (puis chaque Dragon suivant), déclenchant 15 à 30 dégâts directs instantanément."
+          },
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "Triche en jeu",
+            "description": "Pose Terror of the Peaks gratuitement en attaquant dès le tour 4, contournant son coût de 5 manas."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "Multiplicateur",
+            "description": "En nommant Dragon, Roaming Throne double chaque déclencheur de dégâts de Terror of the Peaks."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Finisher de premier plan et pièce maîtresse du combo explosif avec Miirym et Roaming Throne."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Convertit chaque grosse légende multicolore posée ensuite en dégâts directs massifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath sans ciblage",
+            "description": "Exile Terror of the Peaks sans le cibler, contournant totalement sa taxe de 3 points de vie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "L'arrête sur la pile pour 2 manas sans avoir à payer les 3 points de vie (la taxe n'est active qu'en jeu)."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal efficace",
+            "description": "Malgré le coût de 3 points de vie, payer 1 mana pour l'exiler avant qu'il ne déclenche reste un échange gagnant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm (mitraille tous les seigneurs et l'adversaire dès que vous posez vos créatures)",
+            "Gruul Loups & Garous Midrange (peine à gérer un 5/4 vol qui taxe ses rares removals et domine la table)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (contre facilement un sort à 5 manas avant qu'il ne touche la table)",
+            "Orzhov/Mono-W Anges & Clercs (dispose de wraths et d'exils peu coûteux, et regagne aisément les 3 PV de la taxe)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -120,6 +180,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Thundermaw Hellkite · IMA 149 · EN.",
+      "tier": "C-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Escouflenfer foudregueule",

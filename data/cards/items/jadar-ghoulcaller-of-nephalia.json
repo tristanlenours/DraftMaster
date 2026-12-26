@@ -66,20 +66,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C+ (Score : 21.7) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de jetons discret mais remarquablement polyvalent grâce à ses deux types tribaux — Humain et Sorcier — et à sa capacité à générer gratuitement de la chair à sacrifice chaque tour. Au tour 2, il prépare le tour pivot T4 en alimentant les moteurs d'aristocrates (Vraan, Vein Ripper, The Meathook Massacre) tout en comptant pour Champion of the Parish ou Flame of Anor. Son corps 1/1 très fragile et l'impossibilité de bloquer avec le jeton Zombie (décomposition) le rendent toutefois vulnérable face à une agression directe.",
       "pedagogy": {
-        "howToPlay": "Jouez Jadar, Ghoulcaller of Nephalia sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez Jadar au tour 2 afin de générer votre premier Zombie 2/2 dès votre étape de fin, puis attaquez ou sacrifiez ce jeton avant votre prochaine étape de fin pour en recréer un immédiatement. Attention : Jadar ne vérifie que la présence d'une créature avec la décomposition au début de votre étape de fin ; si vous conservez le jeton sans attaquer ni le sacrifier, vous ne produisez rien de nouveau. Protégez-le des pings et ne le bloquez jamais à la légère.",
+        "keySynergies": [
+          {
+            "cardName": "Vraan, Executioner Thane",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Sacrifier le jeton Zombie (ou le laisser mourir après son attaque avec décomposition) déclenche gratuitement le drain de 2 PV de Vraan chaque tour."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "Sacrifice / Pioche",
+            "description": "Convertit le jeton gratuit en deux cartes et un Trésor, tout en libérant le déclencheur de Jadar pour le tour suivant."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Aristocrates / Drain",
+            "description": "Chaque jeton Zombie qui meurt en fin de combat ou via sacrifice inflige 1 dégât supplémentaire à l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.7",
+            "comment": "Fournit un corps sacrifiable gratuit à chaque tour sans dépenser de mana."
+          },
+          {
+            "colors": [
+              "U",
+              "R",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "C+",
             "winrateOrScore": "Score 21.7",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Splash noir intéressant : active Flame of Anor dès le T2 tout en mettant la pression."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spikefield Hazard",
+            "synergyType": "Removal efficace",
+            "description": "Élimine et exile Jadar (1/1) pour 1 mana rouge avant même qu'il n'atteigne l'étape de fin."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Jadar étant légendaire, Karakas le renvoie gratuitement en main à volonté et casse son moteur de jetons."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Ping répétable",
+            "description": "En face, 1 dégât suffit à abattre Jadar instantanément dès son arrivée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires et decks midrange lents : la génération continue de 2/2 met une pression constante et alimente l'attrition.",
+            "5-Color Chromatic Legends : applique une horloge régulière tout en générant de la valeur sur des échanges défavorables."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les jetons Zombie ne peuvent pas bloquer et Jadar meurt sur le moindre sort de dégâts.",
+            "Gruul Loups & Garous Midrange : des créatures massives qui ignorent des 2/2 incapables de bloquer."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

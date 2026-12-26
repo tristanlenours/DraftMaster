@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Duress est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 37.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Duress est un outil de disruption chirurgical à 1 mana qui protège vos plans décisifs autour du tour pivot T4 (triche Sorin/Kaalia, combos tribaux) en retirant contre-sorts, removals ou wraths. Dans un cube aussi dense en créatures que Titou Tribal, il est nettement plus situationnel que Thoughtseize et peut manquer sa cible contre les mains purement tribales de Gobelins ou d'Elfes.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Évitez de le lancer machinalement au T1 contre un deck créature si vous n'avez pas encore de menace à protéger : attendez souvent le T2 ou le T3, juste avant votre tour clé (Sorin, Reanimate, Coat of Arms, Sunfall), pour maximiser vos chances de toucher un sort non-créature décisif. En revanche, contre Izzet Sorciers ou 5-Color Ramp, lancez-le dès le T1 pour briser leur plan de pioche ou leur fixation.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "enabler",
+            "description": "Duress au T1-T2 retire le contre-sort ou le removal qui empêcherait Sorin de poser gratuitement Vein Ripper au T3."
+          },
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "enabler",
+            "description": "Nettoie la main adverse de ses removals éphémères avant le T4 afin que Kaalia survive jusqu'à sa première phase d'attaque."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "moteur",
+            "description": "Permet de relancer Duress en milieu de partie pour vérifier la main adverse et sécuriser votre finisher tribal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B+",
             "winrateOrScore": "Score 37.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Dégage la voie avant Sorin T3 ou Kaalia T4 en retirant removals et contre-sorts."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Excellent en Grixis Spells pour gagner les guerres de contre-sorts et retirer les moteurs adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "contre",
+            "description": "Annule en grande partie l'impact de Duress en permettant à l'adversaire de relancer avec flashback l'éphémère ou le rituel défaussé."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "hate",
+            "description": "Les decks tribaux qui jouent majoritairement des créatures incantables sous Cavern of Souls laissent très peu de cibles légales à Duress."
+          },
+          {
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "hate",
+            "description": "Dans Golgari Elfes, la densité extrême de créatures rend Duress souvent inutile, laissant l'adversaire dérouler son plan sans encombre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers & Contrôle Bleu : touche presque toujours une cible majeure (Flame of Anor, Counterspell, Force of Will, Memory Deluge).",
+            "5-Color Chromatic Legends & Ramp : retire les fixeurs clés, wraths (Sunfall) ou moteurs non-créatures (The Great Henge, Coat of Arms)."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Golgari Elfes : forte probabilité de voir une main 100 % créatures et de faire un 0-pour-1.",
+            "Mono-W / Selesnya Humains : très peu de sorts non-créatures à cibler, perte de tempo coûteuse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -128,23 +186,84 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Drop à 1 mana récursif de second rang pour Rakdos Sacrifice et les jeux noirs agressifs. Son arrivée engagée et sa récursion coûteuse ({2}{B}, uniquement au rituel avec au plus une carte en main) le placent en dessous des standards du tour pivot T3.5, mais son type Zombie en fait un partenaire utile pour activer Gravecrawler et nourrir les moteurs de sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le tour 1 pour rentabiliser son arrivée engagée et videz votre main agressivement afin d'atteindre la condition d'une carte ou moins en main. Utilisez-le en priorité comme carburant pour Skullclamp, Goblin Bombardment ou comme Zombie de soutien pour Gravecrawler plutôt que comme attaquant isolé.",
+        "keySynergies": [
+          {
+            "cardName": "Gravecrawler",
+            "synergyType": "enabler",
+            "description": "Dread Wanderer est un Zombie, ce qui débloque la capacité de relancer Gravecrawler depuis le cimetière."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Son endurance de 1 permet de piocher 2 cartes pour {1} dès son entrée en jeu."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Transforme chaque retour du cimetière en dégât direct et permet de le sacrifier avant un exil adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Chaire à sacrifice secondaire et activateur de Gravecrawler, à ne jouer que si vous avez des outlets de sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Tue ce 2/1 gratuitement dès son arrivée tout en créant un bloqueur."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Exile Dread Wanderer du cimetière avant que vous ne puissiez payer {2}{B}."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Empêche définitivement le passage au cimetière et annule son unique point fort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : revient après les sweepers une fois votre main vidée pour maintenir une pression constante."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : entrer engagé le rend trop lent dans les courses de dégâts et les échanges précoces.",
+            "Dimir Tempo : puni sans effort par Orcish Bowmasters et Baleful Strix."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:depths"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "single-english-word-name",
+        "card-names"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Golgari Dark Depths. Duress · STA 29 · EN.",
+      "tier": "A-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Duress",

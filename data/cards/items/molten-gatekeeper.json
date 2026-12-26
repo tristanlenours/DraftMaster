@@ -75,20 +75,75 @@
         "temporary-reanimation"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Molten Gatekeeper est une pièce maîtresse des decks go-wide rouges et Rakdos : il punit l'adversaire de 1 dégât à chaque créature qui arrive sous votre contrôle, transformant vos producteurs de jetons en dégâts directs impossibles à bloquer. Son type artefact synergise avec Rakdos/Izzet, et son Exhumation à {R} lui offre une seconde vie explosive pour achever l'adversaire au tour 4 ou 5 même après un removal.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez-le au tour 3 juste avant vos sorts de jetons (Heroic Reinforcements, Hop to It) pour maximiser les déclenchements, plutôt que d'étaler vos jetons avant lui. S'il meurt ou est défaussé, gardez son Exhumation ({R}, rituel) pour le tour décisif où vous déployez plusieurs corps afin d'infliger une rafale de dégâts plus 2 dégâts avec la Célérité. Attention : l'Exhumation l'exile en fin de tour, ne la déclenchez donc pas dans le vide.",
+        "keySynergies": [
+          {
+            "cardName": "Heroic Reinforcements",
+            "synergyType": "Finisher Go-Wide",
+            "description": "Crée deux jetons Soldats qui infligent 2 dégâts immédiats via Gatekeeper avant même l'attaque boostée avec la célérité."
+          },
+          {
+            "cardName": "Hop to It",
+            "synergyType": "Producteur de jetons",
+            "description": "Trois Lapins d'un coup représentent 3 dégâts directs gratuits dès la résolution du sort."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Moteur artefact",
+            "description": "Chaque jeton Construct généré par l'Enclume déclenche Gatekeeper, ajoutant un point de dégât supplémentaire par tour en plus du drain."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "A-",
+            "winrateOrScore": "Score 28.0",
+            "comment": "Transforme chaque producteur de jetons en burn direct et finit la partie grâce à l'Exhumation."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
             "winrateOrScore": "Score 28.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Créature artefact qui déclenche sur chaque Construct d'Oni-Cult Anvil et revient du cimetière pour {R}."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Hate cimetière",
+            "description": "Peut exiler le cimetière en réponse pour supprimer définitivement sa capacité d'Exhumation."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal efficace",
+            "description": "Sa somme force + endurance vaut 5 : Cut Down l'élimine pour un seul mana avant l'arrivée de vos jetons."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "Hate artefact",
+            "description": "Étant une créature artefact, il est vulnérable aux anti-artefacts modaux joués en main deck dans ce cube."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Go-Wide & Anthems : contourne les embouteillages au sol en infligeant les derniers PV directement.",
+            "Golgari Food, Sacrifice & Graveyard : met la pression sur les PV et revient du cimetière malgré l'attrition."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Bounce Value : les effets de bounce ou d'exil (Annex Sentry) empêchent l'Exhumation et cassent le tempo.",
+            "Dimir Draw-Two & Control : les contre-sorts et removals peu chers neutralisent son impact avant que vos jetons ne s'enchaînent."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

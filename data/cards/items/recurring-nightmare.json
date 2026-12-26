@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
@@ -101,23 +102,97 @@
         "repeatable-sacrifice-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des moteurs de valeur et de réanimation les plus infâmes de Magic : parce que renvoyer l'enchantement en main fait partie du COÛT d'activation, l'adversaire ne peut pratiquement jamais le détruire sur le champ de bataille. Même s'il demande une construction dédiée (créatures jetables et cibles au cimetière), il rend les decks midrange et contrôle quasi impossibles à battre dès le tour 4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dès que Recurring Nightmare se résout, vous conservez la priorité : activez-le IMMÉDIATEMENT (l'activation coûte 0 mana !) avant que l'adversaire ne puisse lancer un anti-enchantement. Alternez deux créatures à ETB (Thragtusk, Eternal Witness, Mulldrifter, Shriekmaw) ou sacrifiez un jeton d'Ophiomancer pour réanimer vos monstres en boucle à chaque tour.",
+        "keySynergies": [
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Combo / Tuteur",
+            "description": "Le duo légendaire du cube : Survival place vos meilleures créatures au cimetière pendant que Recurring Nightmare les ramène en jeu pour 3 manas."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "Chair à sacrifice",
+            "description": "Génère un Serpent 1/1 à chaque entretien pour alimenter Recurring Nightmare sans jamais perdre de vraie créature."
+          },
+          {
+            "cardName": "Thragtusk",
+            "synergyType": "Boucle ETB / Sacrifice",
+            "description": "Laisse une Bête 3/3 en étant sacrifié et redonne 5 PV en revenant, formant une boucle d'attrition virtuellement imbattable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "D",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pièce maîtresse de l'archétype avec Survival of the Fittest et les créatures à ETB."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Plan de réanimation très résilient qui punit les removals et profite des petites créatures utilitaires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Triche",
+            "description": "Lancé en Flash en réponse à l'activation, il exile la créature réanimée après que vous avez déjà payé le sacrifice."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate cimetière",
+            "description": "Exile la cible du cimetière en réponse à l'activation, faisant pétarder la réanimation tout en vous ayant fait sacrifier votre créature."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrer Recurring Nightmare sur la pile lorsqu'il est relancé reste le moyen le plus propre de s'en débarrasser définitivement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Orzhov Midrange / Golgari Rock (imbattable en guerre d'usure une fois le moteur lancé et virtuellement immunisé aux anti-enchantements en jeu)",
+            "Decks Midrange sans hate cimetière (les boucles d'ETB submergent n'importe quel plan équitable)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo / Contrôle bleu (Counterspell, Force of Negation et Daze l'interceptent sur la pile)",
+            "Boros Aggro rapide / Decks à hate cimetière (Dauthi Voidwalker, Scavenging Ooze et Containment Priest coupent net le moteur)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:sacrifice",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "bounce-self",
+        "bounce",
+        "repeatable-sacrifice-outlet"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Sacrifice et récursion. Soutien pour Réanimation, Anges et résurrection. Recurring Nightmare · EXO 72 · EN.",
+      "tier": "D-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

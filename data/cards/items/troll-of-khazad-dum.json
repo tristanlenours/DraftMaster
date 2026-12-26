@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 36.0).",
@@ -109,21 +110,91 @@
         "tutor-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "L'une des meilleures cartes du cube : un terrain déguisé dans un slot de sort qui stabilise la manabase dès le tour 1 via Recyclage de marais ({1}) en allant chercher un shockland noir (Overgrown Tomb, Watery Grave, Blood Crypt ou Godless Shrine), tout en alimentant gratuitement le cimetière. Passé le tour pivot (T3–T4), sa carcasse 6/5 qui exige trois bloqueurs conclut les batailles d'attrition Peasant en deux attaques.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Recyclez-le au tour 1 ou 2 pour fixer vos couleurs sans ralentir votre courbe et sécuriser des mains à deux terrains. En milieu de partie, conservez-le en main si votre mana est déjà en place pour le poser au tour 6, ou utilisez-le tôt comme carburant de cimetière avant de le récupérer avec Honest Rutstein ou Back for Seconds.",
+        "keySynergies": [
+          {
+            "cardName": "Overgrown Tomb",
+            "synergyType": "Fixation",
+            "description": "Le recyclage de marais va chercher n'importe quel biland Marais du cube (Overgrown Tomb, Godless Shrine, Watery Grave, Blood Crypt) pour un seul mana générique."
+          },
+          {
+            "cardName": "Hollow Marauder",
+            "synergyType": "Cimetière",
+            "description": "Envoyé au cimetière dès le tour 1 pour {1}, le Troll réduit immédiatement le coût d'Hollow Marauder et alimente le seuil de créatures pour Feed the Cycle ou Chupacabra Echo."
+          },
+          {
+            "cardName": "Honest Rutstein",
+            "synergyType": "Récursion",
+            "description": "Une fois recyclé en début de partie, le Troll est facilement ramené en main par Honest Rutstein puis rejoué à coût réduit ({4}{B}) comme finisseur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "A+",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Fixe le mana dès le tour 1, remplit le cimetière gratuitement et revient comme finisseur imparable."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Orzhov Recursion & ETB Grind",
             "grade": "A",
             "winrateOrScore": "Score 36.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Sécurise Godless Shrine au tour 1 et offre une condition de victoire lourde dans les matchs d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fell",
+            "synergyType": "Removal",
+            "description": "Un anti-bête noir à 2 mana détruit net cette menace à 6 mana sans subir sa restriction de blocage."
+          },
+          {
+            "cardName": "Accursed Marauder",
+            "synergyType": "Sacrifice",
+            "description": "Si le Troll est votre seule menace majeure en fin de partie, un sacrifice forcé contourne à la fois son endurance de 5 et son évasion."
+          },
+          {
+            "cardName": "Floodpits Drowner",
+            "synergyType": "Tempo",
+            "description": "L'engager avec un marqueur étourdissement puis le remélanger dans la bibliothèque neutralise une créature à 6 mana pour un investissement minime."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari & Orzhov Midrange : son corps 6/5 nécessitant trois bloqueurs écrase les duels d'attrition tout en garantissant le fixing T1.",
+            "Dimir Control : le recyclage à {1} passe sous les contre-sorts et assure les drops de terrains sans perte de tempo."
+          ],
+          "unfavorable": [
+            "Boros & Selesnya Go-Wide : des armées de jetons peuvent réunir trois bloqueurs ou vous tuer avant le tour 6.",
+            "Azorius Fliers & Bounce : les effets de renvoi en main (Floodpits Drowner, Reprieve) punissent lourdement son coût de 6 mana."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cheaper-than-mv",
+        "tutor-land-swamp",
+        "tutor-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Troll of Khazad-dûm · LTR 111 · EN.",
+      "tier": "A-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

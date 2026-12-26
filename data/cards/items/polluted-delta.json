@@ -37,7 +37,8 @@
     "titou_tribal",
     "nico_candyshop",
     "cedric_cube",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Polluted Delta est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -63,20 +64,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Polluted Delta est l'un des piliers absolus de la manabase du cube : grâce aux bilands originaux, shocklands et Triomes, il accède potentiellement aux 5 couleurs dès le tour 1. Au-delà de la fixation, il alimente le cimetière (pour Deathrite Shaman ou le retournement de Jace) et déclenche deux fois les effets de Toucheterre autour du tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Polluted Delta dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Polluted Delta afin de masquer vos couleurs et de pouvoir aller chercher un shockland ou un Triome engagé sans perdre de tempo. Si vous jouez contre un deck avec Wasteland, allez chercher une Île ou un Marais de base dès que votre manabase vous le permet.",
+        "keySynergies": [
+          {
+            "cardName": "Underground Sea",
+            "synergyType": "Fixation",
+            "description": "Cible directe idéale pour obtenir bleu et noir dégagés sans payer 2 PV supplémentaires."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "Moteur",
+            "description": "Permet de rejouer Polluted Delta chaque tour depuis le cimetière pour garantir tous vos land drops et épurer le deck."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Moteur",
+            "description": "Transforme le fetchland au cimetière en rampe de mana de n'importe quelle couleur dès le tour 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Accède aux Triomes et bilands clés pour stabiliser 4 à 5 couleurs sans effort."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Va chercher Île, Volcanic Island, Steam Vents ou Raugrin Triome tout en remplissant le cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Hate cimetière",
+            "description": "Un Deathrite Shaman adverse profite de votre Polluted Delta au cimetière pour se ramper gratuitement en mana."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Bien que vous puissiez sacrifier Delta en réponse, Wasteland punit le biland ou Triome non-base que vous allez chercher."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression PV",
+            "description": "Cumulé aux 1 PV du fetchland et aux éventuels 2 PV d'un shockland, la perte de vie devient vite critique."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups Midrange et Contrôle où la flexibilité de chercher un Triome engagé en fin de tour ou un terrain de base anti-Wasteland fait toute la différence."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, où payer 1 PV (voire 3 PV avec un shockland) raccourcit dangereusement votre horloge."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +197,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "tutor-land-swamp",
+        "tutor-land",
+        "tutor"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Polluted Delta · EXP 17 · EN.",
+      "tier": "A+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

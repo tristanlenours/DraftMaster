@@ -72,20 +72,74 @@
         "type-errata"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Man-o'-War est la référence absolue du tempo en Pauper : pour {2}{U}, il renvoie une créature adverse en main tout en posant une 2/2, créant un renversement massif autour du Tour Pivot. Dans Huge's Pauper Cube, il devient un véritable moteur de valeur répétable dès qu'il est associé à Kor Skyfisher, Deputy of Acquittals ou Ninja of the Deep Hours.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ciblez en priorité les créatures chères, les jetons (qui disparaissent définitivement), les créatures enchantées (Selesnya Auras) ou les créatures à Écho. Rappel de règles essentiel : sa capacité n'est PAS facultative (« may » n'est pas présent) ; si le board est vide, Man-o'-War devra se renvoyer lui-même en main ! Vous pouvez aussi l'utiliser volontairement pour remonter votre propre Mulldrifter ou Sea Gate Oracle.",
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "combo",
+            "description": "Remonte Man-o'-War en main pour rejouer le bounce à chaque tour et empêcher l'adversaire de stabiliser."
+          },
+          {
+            "cardName": "Deputy of Acquittals",
+            "synergyType": "combo",
+            "description": "Sauve Man-o'-War d'un anti-créature en Flash et recharge immédiatement son effet de renvoi."
+          },
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo",
+            "description": "Man-o'-War dégage le passage puis peut être remonté par Ninjutsu pour être relancé au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Cible de rejeu de premier choix qui verrouille le tempo adverse en boucle avec Kor Skyfisher et Deputy of Acquittals."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Dégage un bloqueur pour Ninja of the Deep Hours et se fait lui-même remonter par Ninjutsu pour recommencer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "punition",
+            "description": "Renvoyer un Mulldrifter adverse lui offre simplement deux cartes supplémentaires à piocher."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "immunité",
+            "description": "Sa Défense talismanique l'immunise totalement contre la capacité ciblée de Man-o'-War."
+          },
+          {
+            "cardName": "Exclude",
+            "synergyType": "contre",
+            "description": "Contre Man-o'-War et pioche une carte, punissant durement ce sort à 3 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Auras et Gruul Stompy : renvoie les créatures boostées (hors Hexproof) en envoyant Elephant Guide ou Armadillo Cloak au cimetière.",
+            "Green Ramp : punit lourdement les grosses menaces chères comme Ulamog's Crusher ou Walker of the Grove."
+          ],
+          "unfavorable": [
+            "Azorius Fliers (miroir) : la majorité des créatures adverses (Sea Gate Oracle, Mulldrifter, Lone Missionary) ont des effets d'arrivée que vous ne voulez pas réactiver."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

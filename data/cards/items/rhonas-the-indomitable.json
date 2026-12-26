@@ -73,20 +73,75 @@
         "drawback"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Rhonas the Indomitable offre un corps 5/5 indestructible contact mortel dès le tour 3, pensé pour dominer les combats midrange autour du tour pivot T3.5. Sa contrainte d'avoir une autre créature de force 4 ou plus le rend toutefois exigeant en construction et vulnérable aux decks riches en removals qui l'isolent sur le plateau. Même inactif, sa capacité activée à {2}{G} (+2/+0 et piétinement) reste un excellent débouché de mana qui peut d'ailleurs débloquer Rhonas lui-même en boostant une créature de force 2 !",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'oubliez pas la subtilité clé : si vous contrôlez une créature de force 2 ou 3, vous pouvez activer la capacité de Rhonas avant de déclarer les attaquants (ou les bloqueurs) pour la monter à 4+ de force, ce qui réveille instantanément Rhonas pour le combat. Évitez de le poser dans un deck composé uniquement de petits accélérateurs et de jetons sans moyen d'atteindre 4 de force. Protégez plutôt vos autres menaces que Rhonas lui-même, car il survit déjà à la majorité des destructions et des sweepers.",
+        "keySynergies": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Activateur",
+            "description": "Une 4/4 célérité qui réveille Rhonas dès le tour 4 et devient une 6/4 piétinement contact mortel quasi imblocable avec son boost."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "Activateur",
+            "description": "Donne +2/+0 à n'importe quelle créature à 2 de force pour activer Rhonas à moindre coût et de façon récurrente."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "Tuteur",
+            "description": "Permet d'aller chercher Rhonas au moment exact où votre plateau dispose déjà d'une créature à 4 de force."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "D+",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B-",
             "winrateOrScore": "Score 19.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "S'active naturellement aux côtés de Questing Beast, Glorybringer et des menaces à grosse force."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.8",
+            "comment": "Indestructible très pénible à bloquer et bon mana sink pour donner le piétinement aux finishers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "L'exil contourne totalement l'indestructibilité pour un seul mana blanc."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Neutralisation",
+            "description": "Le +1 transforme Rhonas en simple Élan 3/3 sans capacités, lui retirant indestructibilité et contact mortel."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "La réduction d'endurance (-5/-5) envoie une créature indestructible directement au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy et Golgari Midrange : bloque et domine toutes les menaces terrestres qui ne peuvent pas passer outre son indestructibilité.",
+            "Decks à base de burn (Boros/Rakdos) : totalement immunisé aux dégâts directs rouges et aux sweepers à dégâts."
+          ],
+          "unfavorable": [
+            "Azorius Control : l'exil (Swords to Plowshares, Solitude, Teferi) et les bloqueurs isolés rendent Rhonas souvent inerte.",
+            "Dimir Tempo & Disruption : un seul removal sur sa créature partenaire suffit à désactiver Rhonas pendant plusieurs tours."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

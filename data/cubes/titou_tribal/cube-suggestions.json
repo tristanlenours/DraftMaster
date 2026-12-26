@@ -3,13 +3,13 @@
   "engineVersion": "cube-upgrade-advisor@9",
   "cubeKey": "titou_tribal",
   "snapshotId": "titou_tribal@2026-02-24.1",
-  "generatedAt": "2026-12-15T18:12:39.413Z",
+  "generatedAt": "2026-12-26T10:53:02.285Z",
   "sourceProvenance": {
-    "generatedAt": "2026-12-15T18:12:39.413Z",
+    "generatedAt": "2026-12-26T10:53:02.285Z",
     "catalog": {
       "id": "data/cards/master-cards.json",
       "version": "master-catalog@1",
-      "sha256": "6bd10e9f8f68e9287c2efdaac7ab86853c7c9c3b46b96d03a3b5bc5aae1f443b",
+      "sha256": "395f8ade8ebedc96ff5fcd39c5f6d3db83c39da9ad622e7d50749b8465e66d48",
       "license": "Mixed upstream terms; see docs/research/card-data-audit-2026-09-06.md",
       "method": "Deterministic merge of versioned local card items and power scores"
     },
@@ -41,24 +41,84 @@
     }
   },
   "sourceCoverage": {
-    "catalogCards": 2412,
-    "availableCandidates": 1870,
+    "catalogCards": 2560,
+    "availableCandidates": 2018,
     "benchmarkCards": 540,
-    "benchmarkCardsInCatalog": 193,
-    "missingBenchmarkCards": 347,
-    "benchmarkCoveragePercentage": 36
+    "benchmarkCardsInCatalog": 205,
+    "missingBenchmarkCards": 335,
+    "benchmarkCoveragePercentage": 38
   },
   "stats": {
-    "totalUpgrades": 39,
+    "totalUpgrades": 41,
     "totalMaybeboard": 80,
     "tribalMaybeboardCount": 65,
     "universalMaybeboardCount": 15,
-    "recentUpgradesCount": 20,
-    "benchmarkMatchesCount": 5,
-    "recentMaybeboardCount": 40,
+    "recentUpgradesCount": 17,
+    "benchmarkMatchesCount": 8,
+    "recentMaybeboardCount": 37,
     "directReplacementMaybeboardCount": 26
   },
   "upgrades": {
+    "Act of Treason": {
+      "targetCard": {
+        "oracleId": "9d08af23-9f4a-4097-9abc-3b17475ab744",
+        "name": "Act of Treason",
+        "score": 15,
+        "tier": "F",
+        "cmc": 3,
+        "typeLine": "Sorcery",
+        "imageUrl": "https://cards.scryfall.io/normal/front/a/1/a1a9d323-fb40-411b-a0e7-64024bc6ba58.jpg?1783913318",
+        "frenchName": "Acte de trahison",
+        "frenchImageUrl": "https://cards.scryfall.io/normal/front/8/3/8389d24c-86e8-4fff-83ac-a02ae1af5735.jpg?1782806070",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 2009,
+        "set": "M10",
+        "isRecent": false
+      },
+      "suggestedCard": {
+        "oracleId": "a8abd966-de7b-46a3-8ac7-8747ab35653a",
+        "name": "Wheel of Fortune",
+        "score": 31,
+        "tier": "A",
+        "cmc": 3,
+        "typeLine": "Sorcery",
+        "imageUrl": "https://assets.cubecobra.com/cardimages/a8a47aa2-7274-465a-865b-68fe47d4fa81/normal.webp",
+        "colors": [
+          "R"
+        ],
+        "releaseYear": 1993,
+        "set": "G10",
+        "isRecent": false
+      },
+      "swapType": "strict_upgrade",
+      "scoreDelta": 16,
+      "reason": "Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+16 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Gruul Loups & Garous Midrange (+16 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Gruul Loups & Garous Midrange"
+        ],
+        "strategicRole": "Générateur de Card Advantage Actif",
+        "releaseContext": "Référence confirmée (1993)"
+      },
+      "releaseYear": 1993,
+      "isRecent": false,
+      "rankingScore": 32,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 31
+        },
+        {
+          "key": "mana_efficiency",
+          "points": 1
+        }
+      ]
+    },
     "Baleful Mastery": {
       "targetCard": {
         "oracleId": "adfcdadd-ddda-477b-8e72-0cae2430fb63",
@@ -78,45 +138,52 @@
         "isRecent": false
       },
       "suggestedCard": {
-        "oracleId": "324824cb-f938-401c-b9b5-d8908b431ef0",
-        "name": "Snuff Out",
-        "score": 40,
-        "tier": "A",
-        "cmc": 4,
+        "oracleId": "03df6a57-37c9-46d3-83b3-4a6240100714",
+        "name": "Hero's Downfall",
+        "score": 29.8,
+        "tier": "A-",
+        "cmc": 3,
         "typeLine": "Instant",
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Snuff%20Out&format=image",
-        "frenchName": "Dégommage",
+        "imageUrl": "https://cards.scryfall.io/normal/front/1/0/10cedc6d-075a-4f9b-a858-e2c29809ee33.jpg?1783909027",
         "colors": [
           "B"
         ],
-        "releaseYear": 1999,
-        "set": "MMQ",
+        "releaseYear": 2013,
+        "set": "CP2",
         "isRecent": false
       },
       "swapType": "strict_upgrade",
-      "scoreDelta": 26,
-      "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+26 pts).",
+      "scoreDelta": 15.8,
+      "reason": "Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+15.8 pts).",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+26 pts).",
+        "summary": "Accélère le tempo de la curve (3 vs 4 mana) tout en renforçant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+15.8 pts).",
         "affectedArchetypes": [
           "Rakdos Gobelins Aggro & Burn",
           "Mardu Vampires Aristocrates & Drain",
           "Golgari Elfes Ramp & Swarm"
         ],
         "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "Référence confirmée (1999)"
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2013)"
       },
-      "releaseYear": 1999,
+      "releaseYear": 2013,
       "isRecent": false,
-      "rankingScore": 41,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 47.8,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 40
+          "points": 29.8
         },
         {
           "key": "mana_efficiency",
-          "points": 1
+          "points": 3
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 15
         }
       ]
     },
@@ -372,6 +439,66 @@
         {
           "key": "peer_benchmark",
           "points": 15
+        }
+      ]
+    },
+    "Cast Out": {
+      "targetCard": {
+        "oracleId": "f90b00f6-36e0-4988-9409-57297483a952",
+        "name": "Cast Out",
+        "score": 18.1,
+        "tier": "D",
+        "cmc": 4,
+        "typeLine": "Enchantment",
+        "imageUrl": "https://cards.scryfall.io/normal/front/4/b/4b491874-4be1-496a-bf04-abe1f5af4482.jpg?1783909633",
+        "frenchName": "Proscription",
+        "frenchImageUrl": "https://cards.scryfall.io/normal/front/d/3/d3109e1f-8bbb-451a-acd1-b3c93b5a7fe9.jpg?1782776312",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2017,
+        "set": "C20",
+        "isRecent": false
+      },
+      "suggestedCard": {
+        "oracleId": "0accfb04-bc8b-4cab-997a-2337ac42db8f",
+        "name": "Parallax Wave",
+        "score": 46,
+        "tier": "A+",
+        "cmc": 4,
+        "typeLine": "Enchantment",
+        "imageUrl": "https://cards.scryfall.io/normal/front/c/e/cef789e8-e4cc-4f61-bc15-debc2487777f.jpg?1783945841",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2000,
+        "set": "NEM",
+        "isRecent": false
+      },
+      "swapType": "strict_upgrade",
+      "scoreDelta": 27.9,
+      "reason": "Même coût de mana (4), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+27.9 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+27.9 pts).",
+        "affectedArchetypes": [
+          "Mardu Vampires Aristocrates & Drain",
+          "Orzhov/Mono-W Anges & Clercs",
+          "Mono-W / Selesnya Humains Aggro"
+        ],
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "releaseContext": "Référence confirmée (2000)"
+      },
+      "releaseYear": 2000,
+      "isRecent": false,
+      "rankingScore": 47,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 46
+        },
+        {
+          "key": "mana_efficiency",
+          "points": 1
         }
       ]
     },
@@ -1719,48 +1846,45 @@
         "isRecent": false
       },
       "suggestedCard": {
-        "oracleId": "188a3f61-3f7c-450d-8ee7-e12ad13b86c6",
-        "name": "Gnashing of Teeth",
-        "score": 27.9,
-        "tier": "A-",
-        "cmc": 3,
-        "typeLine": "Sorcery",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/5d485d70-c7b9-40a4-9089-5e7f1c2b9213/normal.webp",
+        "oracleId": "324824cb-f938-401c-b9b5-d8908b431ef0",
+        "name": "Snuff Out",
+        "score": 40,
+        "tier": "A",
+        "cmc": 4,
+        "typeLine": "Instant",
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Snuff%20Out&format=image",
+        "frenchName": "Dégommage",
         "colors": [
           "B"
         ],
-        "releaseYear": 2026,
-        "set": "HOB",
-        "isRecent": true
+        "releaseYear": 1999,
+        "set": "MMQ",
+        "isRecent": false
       },
-      "swapType": "versatile_alternative",
-      "scoreDelta": 8.4,
-      "reason": "Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+8.4 pts).",
+      "swapType": "strict_upgrade",
+      "scoreDelta": 20.5,
+      "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+20.5 pts).",
       "metaAddedValue": {
-        "summary": "Accélère le tempo de la curve (3 vs 4 mana) tout en renforçant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+8.4 pts).",
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+20.5 pts).",
         "affectedArchetypes": [
           "Rakdos Gobelins Aggro & Burn",
           "Mardu Vampires Aristocrates & Drain",
           "Golgari Elfes Ramp & Swarm"
         ],
         "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2026) — Veille active [HOB]"
+        "releaseContext": "Référence confirmée (1999)"
       },
-      "releaseYear": 2026,
-      "isRecent": true,
-      "rankingScore": 36.9,
+      "releaseYear": 1999,
+      "isRecent": false,
+      "rankingScore": 41,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 27.9
+          "points": 40
         },
         {
           "key": "mana_efficiency",
-          "points": 3
-        },
-        {
-          "key": "recent_release",
-          "points": 6
+          "points": 1
         }
       ]
     },
@@ -1963,48 +2087,52 @@
         "isRecent": false
       },
       "suggestedCard": {
-        "oracleId": "053a69d8-2b5e-4f14-8b02-ca405891dc4a",
-        "name": "Fell the Profane",
-        "score": 33.8,
-        "tier": "A",
+        "oracleId": "38ddbe0b-07ef-4cdf-ad6c-cd8b8ba6d206",
+        "name": "Vraska's Contempt",
+        "score": 25.6,
+        "tier": "A-",
         "cmc": 4,
         "typeLine": "Instant",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/a3cb782d-c459-468d-9779-9b5669abc337/normal.webp",
+        "imageUrl": "https://cards.scryfall.io/normal/front/b/d/bd7550dd-dfc5-43cd-a117-1244ee3086a8.jpg?1783935752",
         "colors": [
           "B"
         ],
-        "releaseYear": 2024,
-        "set": "MH3",
-        "isRecent": true
+        "releaseYear": 2017,
+        "set": "PXLN",
+        "isRecent": false
       },
-      "swapType": "strict_upgrade",
-      "scoreDelta": 15.5,
-      "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+15.5 pts).",
+      "swapType": "versatile_alternative",
+      "scoreDelta": 7.3,
+      "reason": "Même coût de mana (4), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+7.3 pts).",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+15.5 pts).",
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+7.3 pts).",
         "affectedArchetypes": [
           "Rakdos Gobelins Aggro & Burn",
           "Mardu Vampires Aristocrates & Drain",
           "Golgari Elfes Ramp & Swarm"
         ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2017)"
       },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "rankingScore": 40.8,
+      "releaseYear": 2017,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 41.6,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 33.8
+          "points": 25.6
         },
         {
           "key": "mana_efficiency",
           "points": 1
         },
         {
-          "key": "recent_release",
-          "points": 6
+          "key": "peer_benchmark",
+          "points": 15
         }
       ]
     },
@@ -2215,48 +2343,52 @@
         "isRecent": false
       },
       "suggestedCard": {
-        "oracleId": "8f968470-ce00-43a3-95f5-2e3fe987be19",
-        "name": "Fell",
-        "score": 39.9,
+        "oracleId": "16437a83-be52-44cd-a768-a767c9347eb2",
+        "name": "Fatal Push",
+        "score": 41,
         "tier": "A",
-        "cmc": 2,
-        "typeLine": "Sorcery",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/c96ac326-de44-470b-a592-a4c2a052c091/normal.webp",
+        "cmc": 1,
+        "typeLine": "Instant",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/6/06f7cc6d-c26c-466d-9659-90902f6b3559.jpg?1783917757",
         "colors": [
           "B"
         ],
-        "releaseYear": 2024,
-        "set": "BLB",
-        "isRecent": true
+        "releaseYear": 2017,
+        "set": "AER",
+        "isRecent": false
       },
-      "swapType": "versatile_alternative",
-      "scoreDelta": 20.2,
-      "reason": "Un mana de plus (2 vs 1), compensé par un gain d'impact net (+20.2 pts) qui justifie le décalage de curve.",
+      "swapType": "strict_upgrade",
+      "scoreDelta": 21.3,
+      "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+21.3 pts).",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+20.2 pts).",
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+21.3 pts).",
         "affectedArchetypes": [
           "Rakdos Gobelins Aggro & Burn",
           "Mardu Vampires Aristocrates & Drain",
           "Golgari Elfes Ramp & Swarm"
         ],
         "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [BLB]"
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2017)"
       },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "rankingScore": 41.9,
+      "releaseYear": 2017,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 57,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 39.9
+          "points": 41
         },
         {
           "key": "mana_efficiency",
-          "points": -4
+          "points": 1
         },
         {
-          "key": "recent_release",
-          "points": 6
+          "key": "peer_benchmark",
+          "points": 15
         }
       ]
     },
@@ -5085,6 +5217,70 @@
     },
     {
       "card": {
+        "oracleId": "f3e23d5e-bd88-4e7c-a3fb-db2a8cb05b22",
+        "name": "Gisela, the Broken Blade",
+        "score": 26,
+        "tier": "A-",
+        "cmc": 4,
+        "typeLine": "Legendary Creature — Angel Horror",
+        "imageUrl": "https://cards.scryfall.io/normal/front/c/7/c75c035a-7da9-4b36-982d-fca8220b1797.jpg?1783937515",
+        "colors": [
+          "W"
+        ],
+        "releaseYear": 2016,
+        "set": "EMN",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_angels"
+      ],
+      "role": "archetype_payoff",
+      "section": "tribal",
+      "tribes": [
+        "Angel"
+      ],
+      "edhrecSynergy": 0.406,
+      "rationale": "Carte tribale Anges (synergie EDHREC +41 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
+      "metaAddedValue": {
+        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+26 pts).",
+        "affectedArchetypes": [
+          "Orzhov/Mono-W Anges & Clercs"
+        ],
+        "strategicRole": "Pression Aggro & Présence sur Table Efficace",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2016)"
+      },
+      "releaseYear": 2016,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "rankingScore": 77.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 26
+        },
+        {
+          "key": "archetype_match",
+          "points": 4
+        },
+        {
+          "key": "tribal_coherence",
+          "points": 20
+        },
+        {
+          "key": "edhrec_tribal_synergy",
+          "points": 13.8
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
         "oracleId": "ac8952c9-bd30-48cd-b964-7e6271f9cbc8",
         "name": "Sephara, Sky's Blade",
         "score": 19.9,
@@ -6047,64 +6243,6 @@
     },
     {
       "card": {
-        "oracleId": "66f9f325-5e8e-4ebf-b5b3-c6410d80f2c5",
-        "name": "Gisela, Blade of Goldnight",
-        "score": 19.9,
-        "tier": "C-",
-        "cmc": 7,
-        "typeLine": "Legendary Creature — Angel",
-        "imageUrl": "https://cards.scryfall.io/normal/front/9/0/900b8908-ba51-472e-ab7a-43bd07f90577.jpg?1783912978",
-        "colors": [
-          "R",
-          "W"
-        ],
-        "releaseYear": 2012,
-        "set": "AVR",
-        "isRecent": false
-      },
-      "archetypes": [
-        "titou:tribal_angels"
-      ],
-      "role": "archetype_payoff",
-      "section": "tribal",
-      "tribes": [
-        "Angel"
-      ],
-      "edhrecSynergy": 0.702,
-      "rationale": "Carte tribale Anges (synergie EDHREC +70 % en Commander), jouable même en splash grâce au fixing multicolore du cube.",
-      "metaAddedValue": {
-        "summary": "Offre un body plus compétitif et un impact immédiat sur le board pour dynamiser les archétypes Orzhov/Mono-W Anges & Clercs (+19.9 pts).",
-        "affectedArchetypes": [
-          "Orzhov/Mono-W Anges & Clercs"
-        ],
-        "strategicRole": "Menace Déterminante de Fin de Partie",
-        "benchmarkPresence": "EDHREC Tribal (+70 % synergie)",
-        "releaseContext": "Référence confirmée (2012)"
-      },
-      "releaseYear": 2012,
-      "isRecent": false,
-      "rankingScore": 73.8,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 19.9
-        },
-        {
-          "key": "archetype_match",
-          "points": 4
-        },
-        {
-          "key": "tribal_coherence",
-          "points": 20
-        },
-        {
-          "key": "edhrec_tribal_synergy",
-          "points": 29.9
-        }
-      ]
-    },
-    {
-      "card": {
         "oracleId": "726cd041-5d0b-436c-bced-9335f56c0b0d",
         "name": "Kyler, Sigardian Emissary",
         "score": 19.9,
@@ -6785,6 +6923,79 @@
     },
     {
       "card": {
+        "oracleId": "16437a83-be52-44cd-a768-a767c9347eb2",
+        "name": "Fatal Push",
+        "score": 41,
+        "tier": "A",
+        "cmc": 1,
+        "typeLine": "Instant",
+        "imageUrl": "https://cards.scryfall.io/normal/front/0/6/06f7cc6d-c26c-466d-9659-90902f6b3559.jpg?1783917757",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2017,
+        "set": "AER",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_angels",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "premium_interaction",
+      "section": "universal",
+      "rationale": "Proposée en remplacement poste pour poste de Tragic Slip (+21.3 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+21.3 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+41 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2017)"
+      },
+      "releaseYear": 2017,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "replacesCards": [
+        {
+          "name": "Tragic Slip",
+          "frenchName": "Fatale glissade",
+          "score": 19.7,
+          "tier": "C-",
+          "scoreDelta": 21.3,
+          "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+21.3 pts)."
+        }
+      ],
+      "rankingScore": 97,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 41
+        },
+        {
+          "key": "direct_replacement",
+          "points": 30
+        },
+        {
+          "key": "archetype_match",
+          "points": 12
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
+        }
+      ]
+    },
+    {
+      "card": {
         "oracleId": "3c22e031-4804-4c31-bd3c-c3f29d456b34",
         "name": "Fiery Confluence",
         "score": 40,
@@ -6932,58 +7143,57 @@
     },
     {
       "card": {
-        "oracleId": "8f968470-ce00-43a3-95f5-2e3fe987be19",
-        "name": "Fell",
-        "score": 39.9,
-        "tier": "A",
-        "cmc": 2,
-        "typeLine": "Sorcery",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/c96ac326-de44-470b-a592-a4c2a052c091/normal.webp",
+        "oracleId": "0accfb04-bc8b-4cab-997a-2337ac42db8f",
+        "name": "Parallax Wave",
+        "score": 46,
+        "tier": "A+",
+        "cmc": 4,
+        "typeLine": "Enchantment",
+        "imageUrl": "https://cards.scryfall.io/normal/front/c/e/cef789e8-e4cc-4f61-bc15-debc2487777f.jpg?1783945841",
         "colors": [
-          "B"
+          "W"
         ],
-        "releaseYear": 2024,
-        "set": "BLB",
-        "isRecent": true
+        "releaseYear": 2000,
+        "set": "NEM",
+        "isRecent": false
       },
       "archetypes": [
-        "titou:tribal_goblins",
         "titou:tribal_vampires",
-        "titou:tribal_elves",
         "titou:tribal_angels",
+        "titou:tribal_humans",
         "titou:chromatic_legends",
         "titou:tribal_glue"
       ],
-      "role": "premium_interaction",
+      "role": "staple",
       "section": "universal",
-      "rationale": "Proposée en remplacement poste pour poste de Tragic Slip (+20.2 pts). Un mana de plus (2 vs 1), compensé par un gain d'impact net (+20.2 pts) qui justifie le décalage de curve.",
+      "rationale": "Proposée en remplacement poste pour poste de Cast Out (+27.9 pts). Même coût de mana (4), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+27.9 pts).",
       "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+39.9 pts).",
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Mardu Vampires Aristocrates & Drain & Orzhov/Mono-W Anges & Clercs & Mono-W / Selesnya Humains Aggro (+46 pts).",
         "affectedArchetypes": [
-          "Rakdos Gobelins Aggro & Burn",
           "Mardu Vampires Aristocrates & Drain",
-          "Golgari Elfes Ramp & Swarm"
+          "Orzhov/Mono-W Anges & Clercs",
+          "Mono-W / Selesnya Humains Aggro"
         ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [BLB]"
+        "strategicRole": "Polyvalence Stratégique & Impact Supérieur",
+        "releaseContext": "Référence confirmée (2000)"
       },
-      "releaseYear": 2024,
-      "isRecent": true,
+      "releaseYear": 2000,
+      "isRecent": false,
       "replacesCards": [
         {
-          "name": "Tragic Slip",
-          "frenchName": "Fatale glissade",
-          "score": 19.7,
-          "tier": "C-",
-          "scoreDelta": 20.2,
-          "reason": "Un mana de plus (2 vs 1), compensé par un gain d'impact net (+20.2 pts) qui justifie le décalage de curve."
+          "name": "Cast Out",
+          "frenchName": "Proscription",
+          "score": 18.1,
+          "tier": "D",
+          "scoreDelta": 27.9,
+          "reason": "Même coût de mana (4), mais offre une polyvalence, des statistiques et un impact de jeu nettement supérieurs (+27.9 pts)."
         }
       ],
-      "rankingScore": 87.9,
+      "rankingScore": 88,
       "rankingFactors": [
         {
           "key": "power",
-          "points": 39.9
+          "points": 46
         },
         {
           "key": "direct_replacement",
@@ -6992,10 +7202,6 @@
         {
           "key": "archetype_match",
           "points": 12
-        },
-        {
-          "key": "recent_release",
-          "points": 6
         }
       ]
     },
@@ -7139,6 +7345,79 @@
         {
           "key": "recent_release",
           "points": 6
+        }
+      ]
+    },
+    {
+      "card": {
+        "oracleId": "03df6a57-37c9-46d3-83b3-4a6240100714",
+        "name": "Hero's Downfall",
+        "score": 29.8,
+        "tier": "A-",
+        "cmc": 3,
+        "typeLine": "Instant",
+        "imageUrl": "https://cards.scryfall.io/normal/front/1/0/10cedc6d-075a-4f9b-a858-e2c29809ee33.jpg?1783909027",
+        "colors": [
+          "B"
+        ],
+        "releaseYear": 2013,
+        "set": "CP2",
+        "isRecent": false
+      },
+      "archetypes": [
+        "titou:tribal_goblins",
+        "titou:tribal_vampires",
+        "titou:tribal_elves",
+        "titou:tribal_angels",
+        "titou:chromatic_legends",
+        "titou:tribal_glue"
+      ],
+      "role": "premium_interaction",
+      "section": "universal",
+      "rationale": "Proposée en remplacement poste pour poste de Baleful Mastery (+15.8 pts). Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+15.8 pts).",
+      "metaAddedValue": {
+        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+29.8 pts).",
+        "affectedArchetypes": [
+          "Rakdos Gobelins Aggro & Burn",
+          "Mardu Vampires Aristocrates & Drain",
+          "Golgari Elfes Ramp & Swarm"
+        ],
+        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
+        "benchmarkPresence": "Vu dans Tribal Synergy Cube",
+        "releaseContext": "Référence confirmée (2013)"
+      },
+      "releaseYear": 2013,
+      "isRecent": false,
+      "benchmarkCubes": [
+        "Tribal Synergy Cube"
+      ],
+      "replacesCards": [
+        {
+          "name": "Baleful Mastery",
+          "frenchName": "Maîtrise sinistre",
+          "score": 14,
+          "tier": "F",
+          "scoreDelta": 15.8,
+          "reason": "Coût de mana plus agressif (3 vs 4) permettant d'accélérer le tempo et d'optimiser la curve (+15.8 pts)."
+        }
+      ],
+      "rankingScore": 85.8,
+      "rankingFactors": [
+        {
+          "key": "power",
+          "points": 29.8
+        },
+        {
+          "key": "direct_replacement",
+          "points": 30
+        },
+        {
+          "key": "archetype_match",
+          "points": 12
+        },
+        {
+          "key": "peer_benchmark",
+          "points": 14
         }
       ]
     },
@@ -7503,7 +7782,7 @@
       ],
       "role": "premium_interaction",
       "section": "universal",
-      "rationale": "Proposée en remplacement poste pour poste de Baleful Mastery (+26 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+26 pts).",
+      "rationale": "Proposée en remplacement poste pour poste de Pile On (+20.5 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+20.5 pts).",
       "metaAddedValue": {
         "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+40 pts).",
         "affectedArchetypes": [
@@ -7518,12 +7797,12 @@
       "isRecent": false,
       "replacesCards": [
         {
-          "name": "Baleful Mastery",
-          "frenchName": "Maîtrise sinistre",
-          "score": 14,
-          "tier": "F",
-          "scoreDelta": 26,
-          "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+26 pts)."
+          "name": "Pile On",
+          "frenchName": "Accumulation",
+          "score": 19.5,
+          "tier": "C-",
+          "scoreDelta": 20.5,
+          "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+20.5 pts)."
         }
       ],
       "rankingScore": 82,
@@ -7539,75 +7818,6 @@
         {
           "key": "archetype_match",
           "points": 12
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "053a69d8-2b5e-4f14-8b02-ca405891dc4a",
-        "name": "Fell the Profane",
-        "score": 33.8,
-        "tier": "A",
-        "cmc": 4,
-        "typeLine": "Instant",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/a3cb782d-c459-468d-9779-9b5669abc337/normal.webp",
-        "colors": [
-          "B"
-        ],
-        "releaseYear": 2024,
-        "set": "MH3",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_goblins",
-        "titou:tribal_vampires",
-        "titou:tribal_elves",
-        "titou:tribal_angels",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "premium_interaction",
-      "section": "universal",
-      "rationale": "Proposée en remplacement poste pour poste de Sever the Bloodline (+15.5 pts). Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+15.5 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Rakdos Gobelins Aggro & Burn & Mardu Vampires Aristocrates & Drain & Golgari Elfes Ramp & Swarm (+33.8 pts).",
-        "affectedArchetypes": [
-          "Rakdos Gobelins Aggro & Burn",
-          "Mardu Vampires Aristocrates & Drain",
-          "Golgari Elfes Ramp & Swarm"
-        ],
-        "strategicRole": "Interaction & Retrait Premium Inconditionnel",
-        "releaseContext": "✨ Nouveauté (2024) — Veille active [MH3]"
-      },
-      "releaseYear": 2024,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Sever the Bloodline",
-          "frenchName": "Interrompre la lignée",
-          "score": 18.3,
-          "tier": "D",
-          "scoreDelta": 15.5,
-          "reason": "Gestion beaucoup plus polyvalente, inconditionnelle et fiable pour le même coût de mana (+15.5 pts)."
-        }
-      ],
-      "rankingScore": 81.8,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 33.8
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "recent_release",
-          "points": 6
         }
       ]
     },
@@ -7745,73 +7955,6 @@
         {
           "key": "archetype_match",
           "points": 12
-        }
-      ]
-    },
-    {
-      "card": {
-        "oracleId": "acd881eb-f3b4-4174-9fc2-e3c7c213886b",
-        "name": "Boomerang Basics",
-        "score": 31.2,
-        "tier": "A",
-        "cmc": 1,
-        "typeLine": "Sorcery — Lesson",
-        "imageUrl": "https://assets.cubecobra.com/cardimages/17ab958a-abc6-472e-ad6a-97c731d89c74/normal.webp",
-        "colors": [
-          "U"
-        ],
-        "releaseYear": 2025,
-        "set": "TLA",
-        "isRecent": true
-      },
-      "archetypes": [
-        "titou:tribal_dragons",
-        "titou:tribal_wizards",
-        "titou:chromatic_legends",
-        "titou:tribal_glue"
-      ],
-      "role": "staple",
-      "section": "universal",
-      "rationale": "Proposée en remplacement poste pour poste de Fading Hope (+13.1 pts). Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+13.1 pts).",
-      "metaAddedValue": {
-        "summary": "Apporte une flexibilité tactique et une efficacité accrue en optimisant les archétypes Temur/5-Color Dragons Ramp & Bombes & Izzet Sorciers Spells & Tempo & 5-Color Chromatic Legends & Domain (+31.2 pts).",
-        "affectedArchetypes": [
-          "Temur/5-Color Dragons Ramp & Bombes",
-          "Izzet Sorciers Spells & Tempo",
-          "5-Color Chromatic Legends & Domain"
-        ],
-        "strategicRole": "Générateur de Card Advantage Actif",
-        "releaseContext": "✨ Nouveauté (2025) — Veille active [TLA]"
-      },
-      "releaseYear": 2025,
-      "isRecent": true,
-      "replacesCards": [
-        {
-          "name": "Fading Hope",
-          "frenchName": "Espoir volatilisé",
-          "score": 18.1,
-          "tier": "D",
-          "scoreDelta": 13.1,
-          "reason": "Moteur de card advantage et de récurrence moderne, remplaçant un effet ponctuel dépassé (+13.1 pts)."
-        }
-      ],
-      "rankingScore": 79.2,
-      "rankingFactors": [
-        {
-          "key": "power",
-          "points": 31.2
-        },
-        {
-          "key": "direct_replacement",
-          "points": 30
-        },
-        {
-          "key": "archetype_match",
-          "points": 12
-        },
-        {
-          "key": "recent_release",
-          "points": 6
         }
       ]
     }

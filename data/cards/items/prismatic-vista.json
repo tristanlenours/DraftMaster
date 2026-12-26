@@ -36,7 +36,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Prismatic Vista est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -61,20 +62,72 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 32.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Prismatic Vista est un fixeur universel exceptionnel qui trouve n'importe lequel des cinq terrains de base dégagé dès le tour 1. Son immense atout dans ce cube est d'immuniser totalement la couleur recherchée contre Wasteland tout en offrant les mêmes synergies cimetière et Toucheterre qu'un fetchland classique.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Gardez Prismatic Vista non sacrifiée jusqu'au moment où vous avez besoin du mana ou en fin de tour adverse, afin de choisir exactement le terrain de base manquant selon votre pioche. Pensez à vérifier lors de la construction du deck que vous avez bien au moins un terrain de base de chaque couleur splashée.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "Moteur",
+            "description": "Crée un moteur infini de terrains de base depuis le cimetière tout en réduisant les risques de mana flood."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "Moteur",
+            "description": "Déclenche deux fois la création de jetons Trésor ou Nourriture en un seul tour grâce au double Toucheterre."
+          },
+          {
+            "cardName": "Nissa, Resurgent Animist",
+            "synergyType": "Moteur",
+            "description": "Double le mana généré par Toucheterre et déclenche immédiatement sa capacité de tuteur Elfe/Élémentaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A",
             "winrateOrScore": "Score 32.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Fixe n'importe quelle couleur manquante dégagée tout en protégeant votre manabase de Wasteland."
+          },
+          {
+            "colors": [
+              "U",
+              "R",
+              "G"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A-",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Garantit le bon terrain de base pour lancer vos accélérateurs verts T1-T2 puis vos bombes multicolores."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Contrairement à Wasteland, Strip Mine détruit même le terrain de base que Prismatic Vista est allée chercher."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Hate cimetière",
+            "description": "Un chaman adverse exploite votre Prismatic Vista au cimetière pour accélérer son propre mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups jouant Wasteland ou Boseiju, Who Endures, car le terrain de base récupéré reste intouchable par ces cartes."
+          ],
+          "unfavorable": [
+            "Decks agressifs ultra-rapides (Rakdos Gobelins) où le point de vie payé s'ajoute à la pression initiale."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +193,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands"
+      ],
+      "synergyTags": [
+        "activated-ability",
+        "fetchland",
+        "tutor-land-to-battlefield"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre. Prismatic Vista · ZNE 27 · EN.",
+      "tier": "A-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Vue prismatique",

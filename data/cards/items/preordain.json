@@ -43,7 +43,8 @@
     "hugues_pauper",
     "cedric_cube",
     "titou_arena_peasant_plus",
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Cantrip ultra-régulier offrant une sélection de 3 cartes profondes.",
@@ -70,20 +71,72 @@
         "archetype:titou:tribal_wizards:velocity"
       ],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 26.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Preordain est l'un des meilleurs cantrips du cube : pour {U}, regarder 2 cartes avant de piocher fiabilise vos sorties T1-T3, lisse vos couleurs dans un format riche en tribus multicolores et évite les inondations ou pénuries de terrains autour du tour pivot T4. Dans Izzet Sorciers, il alimente simultanément le cimetière, les déclencheurs de sorts et la recherche des pièces clés comme Flame of Anor. Il n'a pratiquement aucun défaut hormis sa vitesse de rituel.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Lancez Preordain au tour 1 si vous cherchez un terrain ou un tour 2 précis, sinon conservez-le pour un tour où vous profitez d'un déclencheur de sort (Sprite Dragon, Archmage Emeritus, Smoldering Egg). Soyez discipliné sur le regard 2 : envoyez systématiquement au-dessous toute carte redondante ou trop chère pour votre courbe actuelle. En fin de partie, il permet de creuser jusqu'à 3 cartes de profondeur pour trouver un anti-bête ou un finisseur.",
+        "keySynergies": [
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche",
+            "description": "Transforme Preordain en « regard 2, piochez 2 cartes » pour un seul mana bleu."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "Tempo",
+            "description": "Permet d'organiser le dessus de la bibliothèque pour garantir la transformation de Delver dès l'entretien suivant."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Offre une cible peu coûteuse et toujours utile au cimetière pour filtrer vos pioches en milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 26.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Cantrip premium qui fiabilise le ratio terrains/sorts et déclenche tous les moteurs de sorts pour un mana."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Stabilise les mains multicolores dès le tour 1 et creuse vers les bombes ou fixeurs manquants."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate pioche",
+            "description": "Comme Preordain est un rituel lancé durant votre tour après votre pioche normale, Narset vous empêche complètement de piocher la carte."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe",
+            "description": "Double son coût de mana, réduisant drastiquement son efficacité de cantrip bon marché en début de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo (miroir) : améliore la qualité des mains et creuse plus vite vers les menaces et contre-sorts clés.",
+            "5-Color Chromatic Legends & Domain : aide à trouver rapidement vos contre-sorts ou réponses ciblées avant les bombes T4-T5."
+          ],
+          "unfavorable": [
+            "Mono-W / Selesnya Humains Aggro : ne met aucune pression ni bloqueur sur table si vous devez dépenser votre premier tour à filtrer face à Thalia."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,21 +155,74 @@
         "cantrip"
       ],
       "scoreModifier": 8,
-      "analysis": "Le meilleur cantrip inconditionnel en Pauper où les fetchlands sont absents. Scry 2 garantit de trouver ses terrains ou ses réponses clés.",
+      "analysis": "Deuxième meilleur cantrip du cube juste derrière Ponder, et souvent encore plus propre en milieu de partie grâce à Regard 2 qui écarte immédiatement deux terrains morts sans hasard de mélange. Il lisse les sorties bicolores avant le tour pivot T4-T5, augmente la fiabilité d'Augur of Bolas et alimente les cartes à Fouille comme Gurmag Angler ou Treasure Cruise. Indispensable dans presque chaque deck bleu.",
       "pedagogy": {
-        "howToPlay": "Ne le lancez pas machinalement au tour 1 si vous n'avez pas de plan précis. Gardez-le pour le tour 2 ou 3 afin de savoir exactement quelle carte vous cherchez à creuser avec Scry 2.",
-        "keySynergies": [],
+        "howToPlay": "Envoyez sans hésiter au-dessous toute carte inadaptée au matchup actuel (terrain excédentaire après le tour 4 ou petit contre tardif) afin de piocher une carte fraîche. Si vous avez déjà un jeu tour 1, garder Preordain pour le tour 2 ou 3 vous permet de scrier avec une bien meilleure connaissance du plan adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "payoff-sorts",
+            "description": "Sort à 1 mana qui inflige 1 dégât à l'adversaire tout en lissant vos deux prochains tours."
+          },
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "carburant-cimetiere",
+            "description": "Envoie une carte au cimetière pour réduire son coût de Fouille tout en aidant à le trouver plus tôt."
+          },
+          {
+            "cardName": "Augur of Bolas",
+            "synergyType": "densite-sorts",
+            "description": "Densifie le nombre d'éphémères/rituels du deck pour garantir un hit sur Augur tout en filtrant le dessus."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "All Blue Decks",
+            "archetype": "Izzet Burn & Spells",
             "grade": "A",
             "winrateOrScore": "Score 26.0",
-            "comment": "Régularise les départs et lisse la courbe de mana."
+            "comment": "Cantrip d'élite qui filtre vos pioches, remplit le cimetière et déclenche les payoffs de sorts."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "A",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Trouve vos menaces évasives, vos contres et vos terrains sans jamais vous faire perdre de carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force Spike",
+            "synergyType": "contre-tempo",
+            "description": "Punit un Preordain joué tôt en engageant tout son mana et crée une perte de tempo nette."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Contre Preordain pour zéro mana en début de partie, surtout punitif contre une main légère en terrains."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "defausse",
+            "description": "Détruit l'avantage de qualité de main gagné via Regard 2 en défaussant deux cartes au hasard."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Golgari Recursion : évite les séries de terrains morts dans les matchs lents d'attrition.",
+            "Azorius Fliers & Rakdos Pestilence : aide à trouver vos contres et réponses spécifiques autour du tour pivot."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : enchaîner des cantrips sans interagir avec les attaquants T1-T2 expose à une défaite rapide."
+          ]
+        }
       },
       "keyPairs": [
         "Counterspell"
@@ -202,21 +308,94 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Preordain est le cantrip bleu le plus fiable du cube : contrairement à Brainstorm, il n'exige aucun effet de mélange pour être excellent dès le tour 1. Regard 2 puis piocher 1 vous permet d'écarter deux terrains excédentaires ou deux cartes trop lentes, stabilisant votre courbe vers le tour pivot T3-T4 tout en alimentant les payoffs de sorts non-créature d'Izzet et Dimir.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Au tour 1, utilisez Preordain pour sécuriser votre 2e ou 3e terrain ou trouver votre moteur T2 ; n'hésitez pas à envoyer les deux cartes vues en dessous si aucune ne répond à votre besoin immédiat. En milieu de partie avec un payoff en jeu (Third Path Iconoclast, Dragon's Rage Channeler), gardez Preordain pour le lancer en même temps afin de maximiser les déclenchements. Rappelez-vous qu'il est rituel : il ne déclenche pas Draw-Two pendant le tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "Sort non-créature",
+            "description": "Génère un jeton Soldat artefact tout en creusant de 3 cartes pour trouver le prochain sort non-créature."
+          },
+          {
+            "cardName": "Coruscation Mage",
+            "synergyType": "Payoff sorts",
+            "description": "Inflige 1 dégât à l'adversaire pour un mana bleu tout en filtrant votre pioche vers d'autres burns."
+          },
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "Filtrage cimetière",
+            "description": "Surveil 1 avant le Regard 2 de Preordain permet de voir jusqu'à 4 cartes et de remplir le cimetière pour Délire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C",
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B+",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Cantrip idéal pour déclencher Third Path Iconoclast, Coruscation Mage et Dragon's Rage Channeler."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Lisse les mains de contrôle et trouve exactement le removal ou contre-sort nécessaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Heartfire Hero",
+            "synergyType": "Pression aggro",
+            "description": "La vitesse explosive de Boros punit les mains qui dépensent leurs premiers tours à lancer des cantrips sans bloquer."
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "Perturbation main",
+            "description": "Vole la carte clé que vous venez tout juste de sélectionner et piocher avec Preordain."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "Contre-tempo",
+            "description": "Casse votre tempo en renvoyant Preordain en main tout en permettant à l'adversaire de piocher."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : trouve les bonnes réponses et lisse vos land drops dans les parties longues.",
+            "Orzhov Recursion & ETB Grind : vous aide à ne jamais manquer d'action ni de terrains clés."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : ne ralentit pas le board adverse, vous forçant à avoir des removals tôt.",
+            "Rakdos Artifacts & Sacrifice : filtrer sans interagir laisse le temps à Oni-Cult Anvil de s'installer."
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sneak_show",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cantrip"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Preordain · SLD 186 · EN.",
+      "tier": "B",
       "metaBonus": 4,
       "metaRole": "support"
     }

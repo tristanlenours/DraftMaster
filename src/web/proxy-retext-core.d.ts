@@ -153,6 +153,16 @@ export function clampClusterStart(
   width: number,
   band: { readonly minWidth: number; readonly maxWidth: number },
 ): number;
+export function findCrossingTextEnd(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  options: {
+    readonly from: number;
+    readonly to: number;
+    readonly maxGap: number;
+  },
+): number | undefined;
 export function countManaSymbols(manaCost: string): number;
 export function normalizeManaCost(manaCost: unknown): string | undefined;
 export const M15_LAYOUT_EDGES: readonly number[];

@@ -48,7 +48,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Ketria Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D+ (Score : 19.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ketria Triome est la pierre angulaire de la manabase pour Temur/5-Color Dragons et 5-Color Chromatic Legends & Domain. Grâce à ses trois types de terrains de base (Forêt, Île, Montagne), il est tutorisable par la majorité des fetchlands du cube pour fixer trois couleurs d'un seul coup avant le tour pivot T4. Son arrivée engagée freine les sorties agressives, mais sa capacité de recyclage pour {3} le rend utile même pioché en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Jouez Ketria Triome sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Allez chercher Ketria Triome avec un fetchland à la fin du tour adverse (T1 ou T2) pour absorber son arrivée engagée sans perdre votre tempo. Si vous l'avez en main de départ, posez-le au tour 1 quand vous n'avez pas de tour 1 décisif, afin de disposer de toutes vos couleurs dégagées aux tours 2 à 4. En fin de partie avec suffisamment de mana, recyclez-le en éphémère à la fin du tour adverse pour creuser vers vos Dragons ou bombes.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "tutor",
+            "description": "Permet d'aller chercher Ketria Triome directement en fin de tour adverse pour débloquer l'accès simultané au vert, bleu et rouge."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "payoff",
+            "description": "Fournit à lui seul n'importe laquelle des trois couleurs exigées par le coût {3}{G}{U}{R} du dragon moteur de l'archétype."
+          },
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "engine",
+            "description": "Ajoute un nom de terrain distinct pour atteindre le seuil des 7 terrains tout en stabilisant trois couleurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A-",
             "winrateOrScore": "Score 19.0",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Fixe exactement les trois couleurs de Miirym, Sentinel Wyrm et se cherche sur fetchland en fin de tour adverse."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
+            "winrateOrScore": "Score 19.0",
+            "comment": "Couvre trois couleurs d'un coup, compte comme nom unique pour Field of the Dead et se recycle en late game."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "removal",
+            "description": "Détruit ce terrain non-base tricolore et peut priver un deck gourmand de deux couleurs critiques simultanément."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "removal",
+            "description": "Punit directement le tour investi dans un terrain engagé en le détruisant immédiatement."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "tempo",
+            "description": "Exploite le retard de tempo imposé par un terrain qui arrive engagé aux premiers tours pour mettre une pression létale."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups Midrange et Contrôle lents : le tour perdu à l'arrivée engagée est indolore, tandis que le fixing tricolore et le recyclage dominent la guerre d'attrition."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro et Mono-W Humains : arriver engagé au T1-T2 expose à prendre un retard de board difficile à rattraper."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -150,6 +208,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "unique-type-line",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Ketria Triome · IKO 310 · EN.",
+      "tier": "D",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Triome de Ketria",

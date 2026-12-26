@@ -236,8 +236,9 @@ if (nextCatalogFingerprint !== previousCatalogFingerprint) {
 const masterSerialized = JSON.stringify(masterData, null, 2) + "\n";
 console.log(`✅ Indexed the master catalog (generatedAt ${masterData.generatedAt})`);
 
-// 5. Build Unified cube.json for each of the 3 community cubes
+// 5. Build Unified cube.json for each community cube
 const cubeConfigs = [
+  { key: "papayou_cube", dir: "data/cubes/papayou_cube" },
   {
     key: "nico_candyshop",
     dir: "data/cubes/nico_candyshop",
@@ -502,10 +503,10 @@ for (const cfg of cubeConfigs) {
     cardCount: meta.cardCount,
     powerTier: meta.powerTier,
     pacing: meta.pacing,
-    description: cfg.description,
+    description: cfg.description ?? meta.description,
     fundamentalTurn: meta.fundamentalTurn,
     technicalAxes: meta.technicalAxes,
-    philosophy: cfg.philosophy,
+    philosophy: cfg.philosophy ?? meta.philosophy,
     dominantMechanics: meta.dominantMechanics,
     fixingDensityPercentage: meta.fixingDensityPercentage,
     archetypes: meta.archetypes,

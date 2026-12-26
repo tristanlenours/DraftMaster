@@ -42,7 +42,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Angelic Destiny est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,27 +73,96 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Excellente pièce de l'archétype Anges, capitalise sur les synergies de gain de vie et le vol.",
+      "analysis": "Angelic Destiny est une Aura explosive au T4 qui transforme n'importe quelle petite créature (Humain, Clerc ou porteur évasif) en une énorme menace volante avec l'initiative, tout en lui donnant le type Ange pour les synergies tribales. Sa clause de retour en main à la mort de la créature enchantée atténue le risque classique de 2-pour-1 des Auras, mais sa lenteur à 4 manas et sa vulnérabilité aux exils en font une carte risquée (Tier D+) dans un cube riche en interactions efficaces. Elle brille surtout comme finisseur de tempo dans un deck blanc agressif capable de protéger son porteur.",
       "keyPairs": [
         "Righteous Valkyrie",
         "Restoration Angel"
       ],
       "pedagogy": {
-        "howToPlay": "Jouez Angelic Destiny sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne lancez jamais Angelic Destiny à l'aveugle dans du mana ouvert bleu, blanc ou noir : si l'adversaire tue ou exile la créature en réponse, vous perdez l'Aura sans la récupérer ! Posez-la en priorité sur une créature déjà protégée (Mother of Runes, Selfless Spirit) ou quand l'adversaire est tapé. N'oubliez pas que si la créature enchantée est exilée ou renvoyée en main, elle ne meurt pas et l'Aura reste au cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donne la protection à la créature ciblée pour empêcher un 2-pour-1 en réponse, puis la rend imblocable pour infliger des dégâts létaux."
+          },
+          {
+            "cardName": "Lyra Dawnbringer",
+            "synergyType": "Synergie tribale",
+            "description": "La créature enchantée devenant un Ange, elle reçoit automatiquement +1/+1 et le lien de vie grâce à Lyra."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection",
+            "description": "Protège le porteur contre les sorts de destruction et les sweepers, forçant l'adversaire à trouver un exil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "ANGELS",
-            "grade": "D+",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "C+",
             "winrateOrScore": "Score 19.2",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Convertit un petit Clerc en véritable Ange 5/5+ vol/initiative qui profite de Lyra et Righteous Valkyrie."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Finisseur percutant sur un Humain protégé par Mother of Runes, mais exposé aux anti-bêtes en réponse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile le porteur en réponse (2-pour-1 sec) ou même après résolution sans déclencher le retour en main d'Angelic Destiny."
+          },
+          {
+            "cardName": "Fading Hope",
+            "synergyType": "Bounce",
+            "description": "Renvoie le porteur en main pour 1 mana, envoyant Angelic Destiny directement au cimetière pour un swing de tempo dévastateur."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "Hate enchantement",
+            "description": "Détruit directement l'Aura en éphémère de façon quasi incontestable sans que la créature ne meure."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange : le vol combiné à l'initiative rend le porteur quasiment impossible à bloquer ou gérer au combat par les bêtes vertes/rouges.",
+            "Golgari Elfes Ramp & Swarm : survole le tapis de créatures au sol et conclut la partie avant que le ramp adverse ne prenne le dessus."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : contre-sorts et bounces bon marché punissent sévèrement un investissement de 4 manas sur une Aura.",
+            "Orzhov/Mono-W Anges & Clercs : les exils à 1 mana (Swords to Plowshares, Path to Exile) neutralisent complètement sa récursion."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "gives-flying",
+        "gives-evasion",
+        "enlarge"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Angelic Destiny · M12 3 · EN.",
+      "tier": "D",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Destinée angélique",

@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Vraska, Golgari Queen est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -68,21 +69,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C (Score : 20.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Vraska, Golgari Queen est un planeswalker d'attrition chirurgical au Tour Pivot T4 : son -3 élimine immédiatement n'importe quel permanent non-terrain de coût 3 ou moins — soit la quasi-totalité des seigneurs tribaux (Elvish Archdruid, Goblin Warchief, Thalia's Lieutenant, Mayor of Avabruck), des moteurs (Dragon Tempest, Black Market Connections) et des créatures agressives du cube. Une fois le terrain stabilisé, son +2 recycle vos terrains excédentaires ou jetons en pioche et en PV tout en montant vite à 6 de loyauté. Elle souffre surtout face aux decks aériens rapides ou aux menaces à coût élevé (4+) que son -3 ne peut pas toucher.",
       "pedagogy": {
-        "howToPlay": "Jouez Vraska, Golgari Queen sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez son -3 dès son arrivée uniquement si la cible menace de la tuer immédiatement ou domine la table ; sinon, montez-la à 6 de loyauté avec son +2 en sacrifiant un terrain inutile ou un jeton pour la rendre presque impossible à tuer en combat. Son ultime (-9) arrive plus vite qu'on ne le croit : un seul bloqueur oublié ou un jeton évasif met instantanément fin à la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Fournit gratuitement un jeton Serpent 1/1 à chaque entretien pour alimenter le +2 de Vraska (pioche + 1 PV) sans jamais réduire votre présence sur table."
+          },
+          {
+            "cardName": "Jadar, Ghoulcaller of Nephalia",
+            "synergyType": "Carburant jetons",
+            "description": "Crée chaque tour un jeton Zombie avec décomposition, chair à canon idéale à sacrifier sur le +2 de Vraska."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "Synergie sacrifice",
+            "description": "Sacrifier une créature avec le +2 de Vraska déclenche le drain de 2 PV de Vein Ripper en bonus de la pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "B",
             "winrateOrScore": "Score 20.2",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Moteur d'attrition polyvalent qui recycle vos dorks ou terrains en fin de partie et élimine les seigneurs adverses."
+          },
+          {
+            "colors": [
+              "B",
+              "G",
+              "R"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Excellente en splash vert (Jund/Abzan) grâce à son moteur de sacrifice gratuit qui nourrit vos synergies Aristocrates."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Glorybringer",
+            "synergyType": "Pression aérienne rapide",
+            "description": "Attaque immédiatement dans les airs avec la célérité pour éliminer Vraska dès le tour où elle utilise son -3."
+          },
+          {
+            "cardName": "Assassin's Trophy",
+            "synergyType": "Anti-planeswalker",
+            "description": "Détruit Vraska proprement en éphémère pour 2 manas quelle que soit sa loyauté."
+          },
+          {
+            "cardName": "Glissa Sunslayer",
+            "synergyType": "Retrait de compteurs",
+            "description": "Si elle connecte en combat, elle retire jusqu'à 3 marqueurs loyauté et peut achever Vraska instantanément."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-W Humains & Rakdos Gobelins : son -3 détruit leurs seigneurs et menaces clés (Adeline, Krenko, Goblin Rabblemaster) puis le +2 stabilise vos PV.",
+            "Golgari Elfes & Gruul Loups : gère facilement Elvish Archdruid, Ezuri, Tovolar ou Immerwolf."
+          ],
+          "unfavorable": [
+            "Temur Dragons & Orzhov Anges : la majorité de leurs bombes coûtent 4+ manas (hors portée du -3) et volent par-dessus vos bloqueurs.",
+            "5-Color Chromatic Legends & Domain : les menaces à 5+ manas ignorent totalement son -3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -118,6 +174,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "sacrifice-outlet-universal",
+        "sacrifice-outlet-planeswalker",
+        "sacrifice-outlet"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Vraska, Golgari Queen · MED GR8 · EN.",
+      "tier": "C-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Vraska, reine des Golgari",

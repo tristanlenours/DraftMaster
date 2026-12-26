@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 40.0).",
@@ -61,7 +62,8 @@
       "tier": "A-",
       "archetypes": [
         "nico:vintage_staple",
-        "nico:storm_combo"
+        "nico:storm_combo",
+        "nico:wheels_lock"
       ],
       "synergyTags": [
         "tutor-to-top",
@@ -100,23 +102,96 @@
         "library-manipulation"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tuteur universel en éphémère à 1 mana, Vampiric Tutor est l'un des meilleurs stabilisateurs de combo et de réponses du cube dans un format de 720 cartes à forte variance. Il sacrifie une carte et 2 points de vie pour garantir la pièce manquante avant le tour pivot T3-T4 (Reanimate, Sneak Attack, Tinker ou un sweeper). Sa vitesse d'éphémère permet de l'insérer en fin de tour adverse sans exposer la carte cherchée à une défausse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le à l'étape de fin adverse juste avant votre tour afin de piocher immédiatement la carte et d'esquiver Thoughtseize ou Hymn to Tourach. En début de partie, n'hésitez pas à chercher un terrain clé ou un accélérateur si votre main bloque. Gardez en tête le désavantage de carte : cherchez une carte à fort impact (combo ou 2-pour-1) plutôt qu'un simple échange 1-pour-1.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "Combo",
+            "description": "Permet d'assembler la boucle Réanimator dès le T1-T2 en allant chercher la moitié manquante du combo."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Synergie",
+            "description": "Place Terminus sur le dessus de la bibliothèque en fin de tour adverse pour le lancer en Miracle pour {W} à votre étape de pioche."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "Moteur",
+            "description": "Piocher immédiatement la carte tutorisée en éphémère grâce à la capacité de la Toupie, même pendant le tour adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Assemble Entomb, Reanimate ou une cible dès le T1-T2 pour tuer avant le tour pivot."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Donne accès à la réponse exacte (sweeper, removal, planeswalker) selon le matchup."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en Flash en réponse, Opposition Agent vole complètement la recherche et vous fait perdre 2 points de vie pour rien."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre",
+            "description": "Contre le tuteur pour un seul mana bleu si vous le lancez T1-T2 en vous engageant à fond."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Si vous tutorisez trop tôt pendant votre tour, la défausse adverse vous retire la carte dès qu'elle arrive en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks combo ou linéaires où trouver une hate card ou boucler plus vite décide la partie",
+            "Contre Azorius Control en fin de tour pour forcer un contre ou préparer une menace imparable"
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Gruul Haste où perdre 2 PV et une carte sans affecter le plateau coûte cher en tempo",
+            "Contre Dimir Tempo équipé de contre-sorts légers et d'Opposition Agent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:depths",
+        "papayou:wheels"
+      ],
+      "synergyTags": [
+        "tutor-to-top",
+        "top-deck-manipulation",
+        "library-manipulation"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Golgari Dark Depths, Roues et restriction de pioche. Vampiric Tutor · CMR 656 · EN.",
+      "tier": "A-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

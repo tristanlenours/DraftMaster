@@ -72,20 +72,68 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang D+ (Score : 18.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Sorcier Humain à 2 manas conçu comme un moteur de sélection de cartes retardé qui creuse de 4 cartes pour trouver vos pièces tribales ou vos réponses avant le tour pivot T4. Son arrivée engagée le rend lent en défense, mais sa capacité de départ du champ de bataille le transforme en excellente cible de blink, de renvoi en main ou de sacrifice. Dans ce cube, il brille surtout comme maillon utilitaire dans Izzet Sorciers ou un deck Azorius Blink.",
       "pedagogy": {
-        "howToPlay": "Jouez Watcher for Tomorrow sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-le au tour 2 pour préparer votre tour pivot en cachant votre meilleure carte (un terrain manquant, un contre-sort ou une bombe). Comme il arrive engagé, évitez de compter sur lui pour bloquer au tour 2 ; ensuite, cherchez à le faire quitter le champ de bataille volontairement via blink, bounce ou échange en combat pour récupérer immédiatement la carte exilée. Attention : la carte est mise en main et non piochée, ce qui contourne Narset, Parter of Veils.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink / Valeur",
+            "description": "Le faire clignoter vous donne immédiatement la carte exilée et déclenche un nouveau Hideaway 4, deux fois grâce au Rebond."
+          },
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "Moteur de valeur",
+            "description": "Renvoyer Watcher for Tomorrow en main déclenche la récupération de la carte exilée, la pioche de fin de tour de Barrin et permet de le rejouer."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink / Valeur",
+            "description": "Permet de récupérer la carte cachée en vitesse éphémère tout en réinitialisant Hideaway 4 pour creuser encore plus loin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.9",
+            "comment": "Bon Sorcier T2 pour activer Flame of Anor et filtrer le deck, mais son arrivée engagée pénalise le tempo."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Azorius Blink & Humains",
+            "grade": "C+",
             "winrateOrScore": "Score 18.9",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Devient un vrai moteur de pioche récursif avec Ephemerate, Restoration Angel et Barrin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Pression rapide",
+            "description": "Punit sévèrement le fait que Watcher for Tomorrow arrive engagé au tour 2 sans pouvoir bloquer l'agression précoce."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "L'empêche d'entrer sur le champ de bataille, supprimant totalement son effet Hideaway 4 et son apport en cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent (Mardu Vampires, 5-Color Legends) : vous laisse le temps de digger 4 cartes et de rentabiliser sa mort ou son blink."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Mono-W Humains : un 2/1 qui arrive engagé au tour 2 concède trop de tempo face aux sorties rapides."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

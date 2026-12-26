@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Force of Will est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -66,20 +67,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 45.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Force of Will est la carte de sécurité suprême du cube (A+), seule capable de stopper à 0 mana les sorties les plus explosives de titou_tribal : Sorin + Vein Ripper au T3, Goblin Lackey au T1/T2, Kaalia of the Vast ou une Gaea's Cradle suivie de Craterhoof. Elle permet aux decks bleus de se taper à blanc pour poser leurs propres moteurs (Archmage Emeritus, Kindred Discovery, Jace) tout en restant protégés contre une combo létale. Son coût en card disadvantage (2-pour-1) oblige toutefois à la réserver aux menaces qui vous tuent ou verrouillent la partie, jamais aux petits sorts interchangeables.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Force of Will dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Assurez-vous d'avoir au moins 14 à 16 autres cartes bleues dans votre deck pour pouvoir payer son coût alternatif de manière fiable. Ne l'utilisez en mode gratuit que sur des cartes à fort impact (Sorin T3, Muxus, Sunfall, Miirym, The Great Henge) ou pour forcer la résolution de votre propre finisher ; contre un deck midrange lent, n'hésitez pas à attendre le T5 pour la lancer pour son coût de mana et éviter le 2-pour-1. Méfiez-vous des decks jouant Cavern of Souls : vérifiez le mana utilisé avant de vous reposer sur Force of Will.",
+        "keySynergies": [
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "engine",
+            "description": "Compense immédiatement le card disadvantage de Force of Will en vous faisant piocher une carte gratuite au lancement."
+          },
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "synergy",
+            "description": "Sert à la fois de carte bleue à exiler en cas d'urgence et de moteur pour reconstruire votre main après un 2-pour-1."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "synergy",
+            "description": "Bleue (donc exilable si besoin) et génératrice de card advantage massif pour effacer le coût de Force of Will."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Indispensable pour protéger vos moteurs de pioche et stopper les triches adverses tout en développant votre propre tempo."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Permet de vous engager à fond pour ramper ou poser vos légendes tout en gardant un filet de sécurité gratuit (à condition d'avoir assez de cartes bleues)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "hate",
+            "description": "Rend les créatures tribales adverses incounterables, neutralisant Force of Will face aux finishers tribaux."
+          },
+          {
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "hate",
+            "description": "Protège tous les sorts verts (Craterhoof, Finale of Devastation, Elfes) contre Force of Will dès le T1."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Empêche totalement de lancer Force of Will en réponse pendant le tour adverse s'il touche le board."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Mardu Vampires (Sorin T3) et Temur/5-Color Dragons (Kaalia, Miirym, Dragon Tempest), où contrer la pièce maîtresse à 0 mana fait dérailler le deck.",
+            "Contre les decks Contrôle ou Midrange qui comptent sur un sweeper (Sunfall, Day of Judgment) pour nettoyer votre board."
+          ],
+          "unfavorable": [
+            "Contre Golgari Elfes avec Allosaurus Shepherd et contre les decks go-wide (Gobelins, Humains) où perdre 2 cartes contre une menace parmi dix vous épuise vite.",
+            "Contre les sorties Cavern of Souls qui contournent les contres."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -90,6 +149,7 @@
       "tier": "A+",
       "archetypes": [
         "nico:vintage_staple",
+        "nico:wheels_lock",
         "nico:dimir_tempo"
       ],
       "synergyTags": [
@@ -147,6 +207,24 @@
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:azorius",
+        "papayou:tempo"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "synergy-blue",
+        "alternate-cost-life"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Contrôle Azorius, Tempo Dimir. Force of Will · 2XM 340 · EN.",
+      "tier": "A+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Force de volonté",

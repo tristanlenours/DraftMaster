@@ -71,20 +71,75 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Under the Skin est un 2-pour-1 vert solide au tour pivot : elle pose un corps 2/2 face cachée (Manifest dread), alimente le cimetière et remonte immédiatement un permanent du cimetière dans votre main. Sa mécanique cache un énorme avantage de règles : l'effet de récupération ne cible PAS (« renvoyez une carte de permanent »), ce qui vous permet de reprendre la carte tout juste envoyée au cimetière par Manifest dread sans que l'adversaire puisse la viser en réponse après votre choix. Elle est un peu lente si votre deck contient trop de sorts non-permanents, car la 2/2 ne pourra jamais se retourner.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Sur les deux cartes regardées par Manifest dread, mettez au cimetière le permanent que vous voulez absolument récupérer en main (un terrain manquant, une créature à ETB ou une Saga) et manifestez l'autre en 2/2 — surtout si c'est une grosse créature sans effet d'arrivée à retourner plus tard en surprise ! En Simic ou Selesnya, vous pouvez même remonter en main une créature manifestée avec Stickytongue Sentinel pour la lancer normalement et profiter de son ETB.",
+        "keySynergies": [
+          {
+            "cardName": "Town Greeter",
+            "synergyType": "enableur",
+            "description": "Prépare le cimetière dès le tour 2 afin qu'Under the Skin dispose d'un large choix de permanents à récupérer dès le tour 3."
+          },
+          {
+            "cardName": "Stickytongue Sentinel",
+            "synergyType": "synergie rebond",
+            "description": "Permet de remonter en main un permanent non-créature ou une créature à ETB manifestée face cachée afin de le jouer pour son plein effet."
+          },
+          {
+            "cardName": "Honest Rutstein",
+            "synergyType": "récursion",
+            "description": "Profite du cimetière rempli par Manifest dread et peut être récupéré à son tour pour créer une boucle d'attrition en Golgari."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B",
+            "winrateOrScore": "Score 26.3",
+            "comment": "Creuse le deck, remplit le cimetière, pose une 2/2 et récupère le meilleur permanent pour un excellent 2-pour-1."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
             "grade": "C+",
             "winrateOrScore": "Score 26.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Bon outil de valeur qui synergise avec les effets de rebond sur la créature manifestée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "anti-cimetière",
+            "description": "Lancée en réponse avant la résolution d'Under the Skin, elle vide le cimetière préalable et limite votre choix à la seule carte meulée par Manifest dread."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre-sort",
+            "description": "Contre proprement ce rituel à 3 mana pour un 1-pour-1 très favorable au contrôle."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "anti-cimetière",
+            "description": "Rogne votre cimetière tour après tour pour réduire la qualité des permanents disponibles."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Grind et Dimir Contrôle (hors contre-sorts), où un 2-pour-1 qui pose une menace et reprend votre meilleure carte domine l'attrition.",
+            "Contre Gruul Midrange, où le corps 2/2 absorbe une attaque tout en sécurisant votre menace du tour 4-5."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro, où payer 3 mana pour une simple 2/2 sans interaction peut laisser l'adversaire prendre trop d'avance.",
+            "Contre Azorius Tempo/Flash, qui contre le rituel ou passe au-dessus de la 2/2 dans les airs."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

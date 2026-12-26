@@ -43,7 +43,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.4).",
@@ -74,23 +75,95 @@
         "trigger-from-graveyard"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sinkhole est une relique emblématique du Vintage Cube : détruire n'importe quel terrain pour {B}{B} dès le tour 2 (ou tour 1 sur Dark Ritual). Dans cedric_cube, où le tour pivot est T3.5 et où les decks tricolores, les bilands, Ancient Tomb et Gaea's Cradle abondent, un Sinkhole sur le play peut complètement paralyser le développement adverse et le priver d'une couleur clé. En revanche, son double coût noir est exigeant et c'est un très mauvais topdeck en fin de partie si votre deck ne met pas une pression immédiate pour capitaliser sur le retard de mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Sinkhole brille quand vous êtes sur le play et que vous avez un plan de pression rapide ou d'autres cartes de déni de mana (Strip Mine, Wasteland, Thalia). Ciblez en priorité les terrains produisant plusieurs manas (Ancient Tomb, Gaea's Cradle), les terrains-créatures (Celestial Colonnade, Creeping Tar Pit) ou l'unique source d'une couleur clé adverse. N'hésitez pas à le sortir au sideboard lorsque vous êtes sur la draw contre un deck aggro à courbe très basse qui n'a besoin que de deux terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "ramp",
+            "description": "Permet un Sinkhole tour 1 sur le play (ou Sinkhole + menace/défausse), asphyxiant instantanément la main adverse."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "denial",
+            "description": "Empiler Sinkhole et Wasteland coupe totalement les decks bicolores et tricolores de leur mana au tour pivot."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "denial",
+            "description": "Crée un véritable plan Land Destruction capable de verrouiller l'adversaire à un ou deux terrains."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C",
             "winrateOrScore": "Score 20.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Très fort sur le play pour asphyxier le mana adverse derrière une menace tôt et des contre-sorts."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C",
+            "winrateOrScore": "Score 20.4",
+            "comment": "Brille dans un plan de déni de ressources combiné à Wasteland, Strip Mine et de la défausse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "counterplay",
+            "description": "Récupère immédiatement le terrain détruit depuis le cimetière chaque tour, annulant totalement l'effet de Sinkhole."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "counterplay",
+            "description": "Les accélérateurs créatures verts (et mana rocks artefacts) permettent à l'adversaire de jouer normalement malgré la perte d'un terrain."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "counterplay",
+            "description": "Punit sévèrement un Sinkhole tap-out au tour 2 en protégeant le terrain ciblé pour 0 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks tricolores, Azorius Control et Sneak Attack / Ramp dépendants d'Ancient Tomb, Gaea's Cradle ou d'un double mana précis.",
+            "Parties sur le play où retarder l'adversaire d'un tour empêche son sweeper T4 (Supreme Verdict, Wrath of God)."
+          ],
+          "unfavorable": [
+            "Green Ramp (mana dorks) et Tinker/Artifact Ramp (Monolithes, Signets/Mana Vault) qui produisent du mana hors terrains.",
+            "Boros Aggro sur la draw qui déroule ses menaces à 1 mana sans jamais manquer de terrains."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "drawback",
+        "more-expensive-than-mv",
+        "trigger-from-graveyard"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Skyclave Shade · ZNR 298 · EN.",
+      "tier": "C-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

@@ -65,20 +65,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang F (Score : 16.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Descent of the Dragons est un sort de fin de partie spectaculaire (6 manas) pensé pour transformer vos propres petites créatures (jetons Gobelins, Elfes, dorks) en une escadrille de Dragons 4/4 volants. Il peut aussi dépanner en détruisant une créature adverse trop dangereuse (comme Avacyn non-indestructible ou un seigneur clé) au prix d'offrir un 4/4 vol à l'adversaire. Son coût élevé de 6 manas et sa dépendance à un plateau déjà fourni le rendent cependant situationnel sans ses synergies clés.",
       "pedagogy": {
-        "howToPlay": "Jouez Descent of the Dragons sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ciblez prioritairement vos propres créatures à faible valeur (jetons 1/1, mana dorks obsolètes) pour convertir un board faible en escadrille aérienne écrasante. Avec Dragon Tempest en jeu, comptez bien : tous les Dragons arrivent en même temps, donc si vous créez 4 Dragons, chacun déclenche 4 dégâts (16 dégâts directs immédiats !). Attention : si une créature ciblée est indestructible (ou sauvée en réponse), elle n'est pas détruite et ne génère donc pas de Dragon.",
+        "keySynergies": [
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "Combo létal",
+            "description": "Combo létal instantané : transformer 4 ou 5 petites créatures en Dragons déclenche une avalanche de dégâts directs qui tue sur place."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "Carburant de jetons",
+            "description": "Fournit une masse de jetons Gobelins 1/1 à métamorphoser en armée de Dragons 4/4 volants."
+          },
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "Dégâts à l'arrivée",
+            "description": "En laissant Terror of the Peaks intact, chaque Dragon 4/4 créé inflige 4 dégâts à n'importe quelle cible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G",
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C+",
             "winrateOrScore": "Score 16.2",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Convertit vos dorks de début de partie en armée de Dragons 4/4, et tue sur place avec Dragon Tempest."
+          },
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C-",
+            "winrateOrScore": "Score 16.2",
+            "comment": "Finisher alternatif qui transforme vos jetons 1/1 en Dragons 4/4 volants si la partie s'allonge."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Annule un rituel à 6 manas pour 2 manas, vous faisant perdre un tour entier."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath",
+            "description": "Exile toute votre nouvelle armée de Dragons 4/4 avant même qu'elle ne puisse attaquer."
+          },
+          {
+            "cardName": "Cyclonic Rift",
+            "synergyType": "Bounce de masse",
+            "description": "En surcharge, renvoie tous les jetons Dragon en main (ce qui les fait disparaître définitivement)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange (peine à répondre à une nuée soudaine de 3 à 5 Dragons 4/4 volants)",
+            "Golgari Elfes Ramp & Swarm (se fait survoler par une escadrille de 4/4 si la partie atteint 6 manas)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (contre facilement un rituel à 6 manas)",
+            "Rakdos Gobelins Aggro & Burn (trop rapide pour vous laisser atteindre 6 manas tranquillement)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

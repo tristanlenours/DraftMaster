@@ -70,20 +70,73 @@
         "cycle"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Protect the Negotiators est un contre-sort conditionnel taillé pour les decks créatures bleus (Azorius Fliers, Simic Spawn, Izzet Tokens) qui taxe de {1} par créature contrôlée. Son Kicker {W} la rend particulièrement maligne dans Azorius : en créant un jeton Soldat 1/1 à la résolution AVANT le calcul de la taxe, elle garantit au minimum une taxe de {1} même sur une table vide tout en ajoutant un bloqueur surprise.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Règle importante : si vous payez le Kicker {W}, le jeton Soldat 1/1 arrive sur le champ de bataille avant que l'adversaire n'ait à payer la taxe, donc il compte dans le total ! Même si l'adversaire paie la taxe, vous gardez votre Soldat 1/1. Méfiez-vous toutefois de lancer ce sort avec seulement 1 ou 2 créatures si l'adversaire a un antibête en éphémère qui pourrait réduire votre nombre de créatures en réponse et rendre la taxe payable.",
+        "keySynergies": [
+          {
+            "cardName": "Eldrazi Repurposer",
+            "synergyType": "go_wide_enabler",
+            "description": "Génère des corps supplémentaires (Rejetons Eldrazi) qui gonflent immédiatement la taxe de Protect the Negotiators."
+          },
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "token_generator",
+            "description": "Déclenche la création d'un jeton Soldat dès le lancement du contre-sort, augmentant la taxe de {1} supplémentaire avant sa résolution."
+          },
+          {
+            "cardName": "Clarion Spirit",
+            "synergyType": "go_wide_enabler",
+            "description": "Multiplie rapidement les jetons Esprit 1/1 vol en Azorius pour transformer la taxe en contre-sort absolu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B-",
             "winrateOrScore": "Score 24.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Le Kicker {W} crée un Soldat 1/1 qui augmente la taxe d'un cran et protège votre flotte aérienne."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "C+",
+            "winrateOrScore": "Score 24.7",
+            "comment": "Avec les Rejetons Eldrazi sur table, la taxe grimpe très vite à {4} ou {5} dès le tour 3-4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "sweeper",
+            "description": "Nettoie vos jetons 1/1 pour réduire brutalement votre nombre de créatures et rendre la taxe facilement payable."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "counterplay",
+            "description": "Contre Protect the Negotiators pour {U} même si vous avez payé le Kicker {W}, car sa valeur de mana reste 2 !"
+          },
+          {
+            "cardName": "Deep-Cavern Bat",
+            "synergyType": "hand_disruption",
+            "description": "La retire de votre main avant que vous n'ayez développé suffisamment de créatures pour la rentabiliser."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Ramp & Orzhov Recursion : une fois 3-4 créatures en jeu, elle contre fiablement leurs sorts clés à 4+ mana."
+          ],
+          "unfavorable": [
+            "Dimir Control & Rakdos Sacrifice : peu de créatures survivent face à leurs nombreux antibêtes, réduisant la taxe à peau de chagrin."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

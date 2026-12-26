@@ -44,7 +44,8 @@
     "updatedAt": "2026-06-18T19:47:53.024Z"
   },
   "presentInCubes": [
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Créature bicolore 2-en-1 ultra-agressive se transformant en arpenteur rouge surpuissant.",
@@ -77,21 +78,144 @@
         "sweeper-one-sided"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Bombe absolue à 2 manas (3 de force sur deux corps) qui punit tout blocage ou removal sur un Chat en se transformant en planeswalker dévastateur. Jouable en Mono-Blanc, il passe dans une autre dimension en Boros : contrôler un permanent rouge débloque les dégâts directs de son 0 !",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
+        "howToPlay": "Déployez Ajani au tour 2 : l'adversaire est coincé entre prendre des dégâts ou tuer le Chat 2/1 et déclencher sa transformation en planeswalker ! En Boros, veillez à contrôler un autre permanent rouge (Goblin Bombardment, Ragavan, Fable of the Mirror-Breaker, Broadside Bombardiers...) avant d'activer son 0 pour infliger des blessures égales à votre nombre de créatures à n'importe quelle cible. Avec Ocelot Pride, ses jetons Chat se multiplient chaque tour.",
+        "keySynergies": [
+          {
+            "cardName": "Ocelot Pride",
+            "synergyType": "Explosion Jetons",
+            "description": "Ocelot Pride duplique le Chat 2/1 d'Ajani dès le tour où vous gagnez des PV (et c'est aussi un Chat qui déclenche la transformation d'Ajani s'il meurt !)."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice + Permanent Rouge",
+            "description": "Permet de sacrifier le Chat 2/1 à volonté pour transformer Ajani instantanément, tout en fournissant le permanent rouge requis pour son 0 !"
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "Sacrifice + Permanent Rouge",
+            "description": "Fournit un permanent rouge et un outlet de sacrifice agressif pour retourner Ajani sur commande."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-X/1",
+            "description": "Tuer Ajani avant le Chat évite sa transformation ; attention à ne pas tuer le Chat 2/1 en premier !"
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper Rapide",
+            "description": "Nettoie Ajani et son Chat simultanément : Ajani meurt en même temps et ne peut pas se transformer."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Removal Multi-Cibles",
+            "description": "Inflige 2 à Ajani et 1 au Chat simultanément, empêchant la transformation en planeswalker."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Midrange & Contrôle basés sur les removals 1-pour-1 : impossible à gérer proprement sans 2-pour-1",
+            "Mirrors Aggro : bloque, attaque large et son 0 en Boros mitraille toute la table adverse"
+          ],
+          "unfavorable": [
+            "Sweepers précoces (Toxic Deluge, Wrath of God, Fury) qui éliminent Ajani et ses Chats simultanément"
+          ]
+        },
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "R"
+            ],
+            "archetype": "Boros Aggro & Initiative",
+            "grade": "A+",
+            "winrateOrScore": "Score 49.0",
+            "comment": "Maison idéale : un permanent rouge rend le 0 du planeswalker absolument létal."
+          },
           {
             "colors": [
               "W"
             ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A+",
+            "archetype": "Mono-White / Blink",
+            "grade": "A",
             "winrateOrScore": "Score 49.0",
-            "comment": "Alignement Vintage compétitif."
+            "comment": "Reste excellent sans rouge grâce aux 2 corps pour 2 manas et aux jetons Chat continus."
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "staple",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "reflexive-trigger",
+        "triggered-ability",
+        "sweeper-one-sided"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Le meilleur tour 2 agressif du cube : arrive avec un Chat 2/1, se transforme en planeswalker dès qu'un Chat meurt et explose littéralement en Boros dès qu'un permanent rouge active les dégâts directs de son 0.",
+      "pedagogy": {
+        "howToPlay": "Associez-le à des permanents rouges (Ragavan, Goblin Rabblemaster, Fable of the Mirror-Breaker, Broadside Bombardiers, Goblin Bombardment) pour débloquer la seconde partie du 0 d'Ajani, Nacatl Avenger. Avec Ocelot Pride, vous dédoublez vos Chats chaque fin de tour et multipliez la taille de son 0.",
+        "keySynergies": [
+          {
+            "cardName": "Ocelot Pride",
+            "synergyType": "Explosion Jetons",
+            "description": "Chat T1 qui déclenche la transformation d'Ajani en mourant et duplique les jetons Chat à chaque fin de tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice + Permanent Rouge",
+            "description": "Transforme Ajani à la demande en sacrifiant son Chat et active aussitôt son 0 grâce au permanent rouge."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "Gain de Vie & Énergie",
+            "description": "Gagne 2 PV dès l'arrivée d'Ajani + son Chat (déclenchant Ocelot Pride !) et donne le vol pour finir."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper Rapide",
+            "description": "Élimine Ajani et son jeton en même temps sans jamais laisser le planeswalker entrer."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Removal Multi-Cibles",
+            "description": "Répartit ses 4 dégâts sur Ajani et le Chat simultanément."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius & Midrange : punit les removals ciblés et impose une pression double dès le T2",
+            "Aggro adverse : le 0 en Boros nettoie les créatures adverses tout en produisant des bloqueurs"
+          ],
+          "unfavorable": [
+            "Sweepers précoces (Toxic Deluge, Supreme Verdict) et Fury"
+          ]
+        },
+        "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "R"
+            ],
+            "archetype": "Boros agression et initiative",
+            "grade": "A+",
+            "winrateOrScore": "Score 49.0",
+            "comment": "Explose en Boros grâce aux permanents rouges qui boostent son planeswalker."
+          }
+        ]
+      },
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

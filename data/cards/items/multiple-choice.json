@@ -65,20 +65,72 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B (Score : 23.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Multiple Choice est un couteau suisse bleu remarquablement adapté au rythme midrange d'attrition du cube : il recycle tôt (X=1), gère une menace au tour 3 (X=2), stabilise la table au tour 4 (X=3) et renverse la partie à partir de 5 manas (X=4) en cumulant les trois modes. Son mode X=2 choisit un joueur sans cibler la créature, ce qui contourne proprement la défense talismanique et la parade de menaces comme Vein Ripper ou Avabruck Caretaker. Sa lenteur de rituel reste sa principale faiblesse face aux sorties explosives.",
       "pedagogy": {
-        "howToPlay": "Jouez Multiple Choice sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "N'hésitez pas à le lancer pour X=1 au tour 2 afin d'éviter un manque de terrains, mais gardez-le dès que possible pour X=4 (5 manas) où le swing de tempo et de cartes devient décisif. Avec Baral ou Goblin Electromancer en jeu, vous payez un mana de moins pour le même X, débloquant le mode complet dès le tour 4. Contre une menace protégée par Parade ou Défense talismanique seule sur le board, le mode X=2 force l'adversaire à la remonter sans payer de taxe.",
+        "keySynergies": [
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de coût",
+            "description": "Réduit le coût total de {1}, permettant d'accéder au mode complet (X=4) pour seulement {3}{U} dès le tour pivot."
+          },
+          {
+            "cardName": "Up the Beanstalk",
+            "synergyType": "Moteur de pioche",
+            "description": "Lorsque lancé avec X égal à 4 ou plus, sa valeur de mana sur la pile atteint 5+ et déclenche une pioche supplémentaire."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Rampe / Tempo",
+            "description": "Le mana incolore généré par Mana Drain finance aisément un Multiple Choice à X=4 dès le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Sort modulable qui profite des réducteurs de coût et offre un énorme pic de valeur à 5 manas."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "B",
             "winrateOrScore": "Score 23.2",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Excellente carte d'attrition à mana modulable qui brille dans les parties longues et déclenche Up the Beanstalk dès X=4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Punit sévèrement un Multiple Choice lancé à fond pour 5 manas, laissant le lanceur tapé sans rien obtenir."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe",
+            "description": "Alourdit chaque palier de {1}, retardant le mode complet jusqu'au tour 6 et étouffant votre tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : le mode X=2 contourne la parade de Vein Ripper et le mode X=4 stabilise parfaitement contre l'attrition.",
+            "Gruul Loups & Garous Midrange : un 4/4 plus un rebond et une pioche retournent la course de milieu de partie."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : sa vitesse de rituel est trop lente contre une nuée de petits jetons où le rebond X=2 perd son impact."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -75,21 +75,74 @@
         "repeatable-lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Pièce maîtresse explosive de Boros Go-Wide : à chaque attaque, Arabella inflige X dégâts à l'adversaire et vous fait gagner X PV avant même la déclaration des bloqueurs, où X est votre nombre de créatures de force <= 2. Son endurance de 3 la protège des petits pings et son statut de créature-artefact lui ouvre des synergies supplémentaires, faisant d'elle une condition de victoire redoutable dès le tour 3-4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Déployez d'abord vos producteurs de jetons (Mechanized Ninja Cavalry, Hop to It, Dalkovan Packbeasts) et attaquez avec Arabella même si elle doit mourir au blocage : son déclenchement passe sur la pile dès qu'elle est déclarée attaquante, infligeant ses dégâts avant les bloqueurs ! Attention au piège classique : n'utilisez pas vos sorts de pump de masse (Heroic Reinforcements, Rally the Monastery) ou vos anthems AVANT de résoudre son déclenchement si cela fait passer vos créatures au-dessus de 2 de force.",
+        "keySynergies": [
+          {
+            "cardName": "Heroic Reinforcements",
+            "synergyType": "combo",
+            "description": "Pose deux Soldats 1/1 (attention : ils passent 2/2 ce tour-ci, donc toujours <= 2 de force !) et donne la célérité à Arabella pour un drain massif immédiat."
+          },
+          {
+            "cardName": "Mechanized Ninja Cavalry",
+            "synergyType": "enabler",
+            "description": "Met rapidement plusieurs petits corps de force <= 2 sur la table pour gonfler le drain d'Arabella dès le tour 3."
+          },
+          {
+            "cardName": "Hop to It",
+            "synergyType": "combo",
+            "description": "Ajoute trois Lapins 1/1 d'un coup, augmentant immédiatement de 3 le drain d'Arabella à chaque attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R",
               "W"
             ],
-            "archetype": "BOROS GAME OBJECTS",
-            "grade": "C",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "A-",
             "winrateOrScore": "Score 25.6",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Finisseur emblématique de l'archétype : punit les boards bloqués en drainant 4 à 7 PV par attaque."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "B",
+            "winrateOrScore": "Score 25.6",
+            "comment": "Excellent splash rouge en Naya Go-Wide avec Hop to It et A Killer Among Us tant que vos jetons restent à force <= 2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "counter",
+            "description": "Son corps 1/3 (somme 4) est immédiatement éliminé par Cut Down avant sa première attaque."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "counter",
+            "description": "Tue Arabella pour deux manas en éphémère avant même qu'elle ne puisse être déclarée attaquante."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "counter",
+            "description": "Arabella étant une créature-artefact, elle est vulnérable aux anti-artefacts modaux omniprésents dans ce cube."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Selesnya, Golgari et Gruul, où son drain avant bloqueurs tue l'adversaire même derrière un mur de grosses créatures.",
+            "Contre Boros miroir, car le gain de PV simultané rend toute course impossible pour l'adversaire."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Sacrifice et Dimir Contrôle, qui cumulent anti-bêtes peu coûteux (Cut Down, Fell, Torch the Tower) et anti-artefacts pour la supprimer à vue."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

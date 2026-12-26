@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 36.0).",
@@ -101,21 +102,93 @@
         "tutor"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Natural Order est l'un des piliers majeurs du cube (Tier A) et définit à lui seul l'archétype Green Ramp & Natural Order : dès le tour 3 (grâce à un mana dork T1), il convertit une simple 1/1 verte en Craterhoof Behemoth, Progenitus ou Woodfall Primus directement depuis la bibliothèque. C'est la réponse verte à Sneak Attack et Reanimate, capable de tuer sur-le-champ au tour pivot T3-T4. Son seul véritable point faible est son coût additionnel de sacrifice, qui transforme tout contre-sort ou Containment Priest adverse en un 2-pour-1 douloureux.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vérifiez toujours votre densité de créatures vertes sacrifiables (minimum 8 à 10, incluant mana dorks, Wall of Roots, Wood Elves ou jetons verts) et jouez au moins 2 cibles distinctes pour ne pas rester bloqué si vous en piochez une. Choisissez votre cible selon le plateau : Craterhoof Behemoth si vous avez 3+ créatures pour tuer dans le tour, Progenitus contre un deck sans sweeper, ou Woodfall Primus pour casser un terrain/planeswalker et laisser un monstre Persistant. Contre bleu ou blanc avec mana ouvert, essayez d'attirer le contre-sort ou Containment Priest avant de sacrifier votre créature.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Cible létale",
+            "description": "La cible létale par excellence : avec 2-3 autres créatures, Natural Order devient un kill instantané au tour 3 ou 4."
+          },
+          {
+            "cardName": "Progenitus",
+            "synergyType": "Cible imparable",
+            "description": "Une 10/10 protection contre tout quasiment impossible à bloquer ou cibler, qui tue en deux attaques dès le tour 4."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "Rampe & Sacrifice",
+            "description": "Sert à la fois d'accélérateur au tour 1 pour lancer Natural Order au tour 3 et de créature verte à sacrifier."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A+",
             "winrateOrScore": "Score 36.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Carte maîtresse absolue : avec 5+ accélérateurs verts et 2-3 cibles (Craterhoof, Progenitus, Woodfall Primus), elle ferme la partie dès le T3-T4."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "A-",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Transforme n'importe quel jeton vert (Chat d'Esika's Chariot, Bête de Garruk) en Craterhoof Behemoth létal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Lancée en Flash en réponse, elle exile définitivement le monstre tutorisé alors que vous avez déjà sacrifié votre créature."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre-sort gratuit",
+            "description": "Le sacrifice étant un coût additionnel payé au lancement, un contre-sort inflige un 2-pour-1 brutal même quand vous pensez l'adversaire tapé."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en réponse, il vous vole votre Craterhoof Behemoth ou Progenitus après votre sacrifice."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy, Boros Aggro et Golgari Rock : peu de contre-sorts ou de réponses propres à Progenitus ou à un kill T4 de Craterhoof.",
+            "Selesnya Tokens : dépasse largement la course de plateau adverse en un seul sort."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo : les contre-sorts (Force of Will, Counterspell, Mana Drain) et Containment Priest punissent sévèrement le coût de sacrifice.",
+            "Azorius Blink & ETB Value : Containment Priest en Flash est le pire cauchemar du sort."
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "tutor-creature-green",
+        "tutor-creature",
+        "tutor"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Ramp et Natural Order. Natural Order · G10 2 · EN.",
+      "tier": "A-",
       "metaBonus": 8,
       "metaRole": "key"
     }

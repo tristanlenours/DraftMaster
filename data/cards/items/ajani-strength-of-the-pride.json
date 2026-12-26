@@ -65,20 +65,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B+ (Score : 23.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Ajani, Strength of the Pride est un planeswalker T4 parfaitement taillé pour le rythme midrange_attrition du cube : il stabilise contre aggro avec son +1, crée des menaces évolutives avec son -2 et menace un sweep asymétrique définitif via son 0. Sa présence donne un vrai plan de fin de partie aux decks blancs orientés gain de vie ou go-wide (Anges, Clercs, Humains) sans nécessiter de tribu spécifique. Il reste toutefois vulnérable s'il arrive sur un plateau vide où il ne peut ni gagner beaucoup de PV ni protéger sa loyauté.",
       "pedagogy": {
-        "howToPlay": "Jouez Ajani, Strength of the Pride sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Si vous avez déjà des créatures en jeu, commencez souvent par -2 pour créer un Ajani's Pridemate 2/2 qui protège Ajani et grossira au tour suivant avec le +1. Ne forcez pas le 0 (seuil de 35 PV) si l'adversaire peut vous tuer Ajani entre-temps ; utilisez-le plutôt comme une menace psychologique qui oblige l'adversaire à attaquer Ajani plutôt que vos PV. Contre les decks à artefacts/créatures larges, gardez un déclencheur de gain de vie en main pour activer le 0 par surprise dès le tour où vous passez 35 PV.",
+        "keySynergies": [
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "Combo",
+            "description": "Propulse rapidement votre total de PV au-delà de 35 pour activer le 0 d'Ajani, qui rase alors toutes les créatures et artefacts adverses."
+          },
+          {
+            "cardName": "Soul Warden",
+            "synergyType": "Moteur",
+            "description": "Chaque jeton Pridemate créé déclenche Soul Warden et entre immédiatement comme une 3/3 tout en faisant grimper vos PV vers le seuil du 0."
+          },
+          {
+            "cardName": "Exemplar of Light",
+            "synergyType": "Moteur",
+            "description": "Le +1 d'Ajani garantit un déclencheur de gain de vie gratuit chaque tour pour faire grossir Exemplar of Light et piocher une carte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.8",
+            "comment": "Double synergie parfaite : ses Pridemates grossissent sur chaque Ange et son 0 est réellement atteignable dès le T5-T6."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
             "grade": "B+",
             "winrateOrScore": "Score 23.8",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Excellente courbe haute T4 qui punit les bloqueurs en élargissant la table et en offrant un énorme tampon de PV."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Vampire Hexmage",
+            "synergyType": "Hate planeswalker",
+            "description": "Se sacrifie pour retirer tous les marqueurs loyauté d'Ajani en éphémère, l'éliminant net pour 2 manas."
+          },
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Removal",
+            "description": "Détruit Ajani pour 2 manas en échange positif de tempo dès le tour suivant son arrivée."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-gain de vie",
+            "description": "Neutralise le +1, empêche les jetons Pridemate de grossir et verrouille définitivement l'accès à la capacité 0."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : le +1 sur une table même modeste hors de portée du burn et le -2 fournit des bloqueurs qui grandissent vite.",
+            "Golgari Elfes Ramp & Swarm : le 0 qui exile toutes les créatures et artefacts adverses retourne complètement les plateaux d'Elfes, même sous Ezuri."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : coûte 4 manas en rituel (cible facile de contre-sorts) et peine à se rentabiliser sans plateau établi.",
+            "Temur/5-Color Dragons Ramp & Bombes : les gros Dragons volants peuvent tuer Ajani en une seule attaque par les airs avant qu'il ne prenne de l'ampleur."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

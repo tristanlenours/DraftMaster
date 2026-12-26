@@ -40,7 +40,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.2).",
@@ -104,23 +105,95 @@
         "drawback"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur d'attrition emblématique du cube, Bitterblossom transforme 2 manas au T2 en un flot ininterrompu de jetons 1/1 vol qui saturent les défenses de contrôle et alimentent les synergies de sacrifice. Dans un environnement midrange_attrition à 46 planeswalkers, des bloqueurs et attaquants volants gratuits chaque tour dictent le combat dès le T3-T4. Sa limite majeure est la perte obligatoire d'un point de vie par tour, qui peut vous tuer contre l'aggro rouge.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Bitterblossom dès le tour 2 contre Contrôle ou Midrange pour prendre une avance irrémédiable en ressources avant que les contre-sorts ne s'installent. En revanche, contre Boros Aggro ou Burn, évitez de le poser si vos points de vie sont déjà sous pression sans moyen de gagner de la vie ou de le sacrifier. Utilisez vos jetons volants pour grignoter les planeswalkers adverses plutôt que de simplement chump-bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur",
+            "description": "Transforme chaque jeton 1/1 gratuit en 2 cartes piochées par tour pour seulement {1}, un moteur de pioche dévastateur."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Moteur",
+            "description": "Convertit chaque Fée en 1 dégât direct pour nettoyer les petites créatures, finir les planeswalkers ou achever l'adversaire."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "Équipement",
+            "description": "Les jetons volants offrent un flux inépuisable de porteurs évasifs pour connecter l'équipement chaque tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A",
+            "winrateOrScore": "Score 29.2",
+            "comment": "Fournit chaque tour un corps gratuit pour Goblin Bombardment, Skullclamp ou Falkenrath Aristocrat."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A-",
             "winrateOrScore": "Score 29.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Domine les guerres d'usure, protège vos planeswalkers et porte les équipements à merveille."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "Punition",
+            "description": "En nommant Fée, Plague Engineer tue instantanément chaque jeton à son arrivée tout en vous laissant perdre 1 PV par tour."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Punition",
+            "description": "Accélère brutalement la saignée de points de vie tout en vous empêchant de vous soigner pour survivre."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Anti-enchantement",
+            "description": "Retire l'enchantement pour 2 manas de manière incontrable avant qu'il ne génère de la valeur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control et Orzhov Midrange qui peinent à gérer un générateur de menaces continu à 2 manas",
+            "Contre Dimir Tempo dont les removals 1-pour-1 sont débordés par les jetons volants"
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Gruul Haste qui exploitent votre perte de points de vie pour vous achever au burn",
+            "Contre Dimir Reanimator et Sneak Attack qui ignorent complètement des jetons 1/1 vol"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "deal-with-the-devil",
+        "black-effect",
+        "drawback"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Sacrifice et récursion. Bitterblossom · WOT 72 · EN.",
+      "tier": "B+",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

@@ -68,20 +68,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Stunt Double est un clone purement créature qui compense son coût de 4 manas (sans réduction phyrexiane et sans capacité à copier un artefact) par le Flash. Dans un cube tribal orienté combat au Tour Pivot, arriver en éphémère permet de tendre une embuscade à un attaquant, de copier un bloqueur massif ou de dupliquer une bombe adverse en fin de tour pour attaquer le premier. Il reste toutefois en dessous de Phyrexian Metamorph (tier D) car il nécessite du bleu, coûte 4 manas pleins et ne fait rien sur un plateau vide.",
       "pedagogy": {
-        "howToPlay": "Jouez Stunt Double sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Gardez 4 manas ouverts au tour adverse pour représenter un contre-sort ou Memory Deluge, puis jouez Stunt Double soit pendant la déclaration des attaquants pour tendre un piège de combat, soit en fin de tour pour copier une créature sans mal d'invocation à votre tour. N'oubliez pas que le choix de la créature copiée se fait à la résolution sans cibler : l'adversaire ne peut pas vous empêcher de copier une créature avec Défense talismanique ou Parade (comme Vein Ripper !), mais il peut tuer sa propre créature en réponse si c'est la seule sur table.",
+        "keySynergies": [
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "synergy",
+            "description": "Arriver en Flash comme copie de Terror of the Peaks inflige 5 dégâts immédiats et prépare un tour suivant létal."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "synergy",
+            "description": "Copier Atraxa en fin de tour adverse remplit votre main de 4-5 cartes et place une 7/7 prête à attaquer."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "combo",
+            "description": "Si vous contrôlez Miirym et copiez un autre Dragon avec Stunt Double, Miirym crée en plus un jeton supplémentaire de ce Dragon !"
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Copie en Flash un Dragon massif (Terror of the Peaks, Glorybringer) pour surprendre en combat ou doubler les déclencheurs."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "C",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Permet de jouer en instant-speed en gardant son mana ouvert pour un contre, puis de copier la meilleure créature du board en fin de tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Désactive totalement le Flash de Stunt Double, le réduisant à un clone très médiocre à 4 manas en rituel."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "hate",
+            "description": "Punit lourdement un investissement de 4 manas en fin de tour pour seulement 2 manas."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "hate",
+            "description": "Élimine pour 1 mana la créature copiée (ou la seule cible valide sur table en réponse si nécessaire)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Temur/5-Color Dragons et Orzhov Anges, qui posent de grosses créatures individuelles rentables à copier en Flash.",
+            "Contre Mardu Vampires (Vein Ripper, Kalitas), car la copie contourne la Parade de Vein Ripper."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins et Golgari Elfes go-wide, où copier une créature 1/1 ou 2/2 pour 4 manas est un désastre de tempo.",
+            "Contre Contrôle Bleu/Azorius avec Teferi, Time Raveler et peu de créatures sur table."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

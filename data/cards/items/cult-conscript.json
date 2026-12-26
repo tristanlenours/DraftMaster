@@ -74,20 +74,75 @@
         "recursion-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Menace agressive récursive à un mana, Cult Conscript nourrit les moteurs de sacrifice Rakdos et les plans d'attrition Orzhov bien au-delà du tour pivot T3-T4. Son arrivée engagée limite son rôle défensif, mais sa capacité à revenir du cimetière à vitesse d'éphémère pour {1}{B} dès qu'une créature non-Squelette meurt sous votre contrôle en fait un carburant inépuisable. Dans un cube Peasant sans bombes mythiques, cette persistance use lentement les decks contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le tour 1 pour attaquer dès le tour 2, puis sacrifiez-le sans hésiter à un moteur ou échangez-le au combat. Gardez {1}{B} ouvert pendant le tour adverse : dès qu'un jeton non-Squelette ou une autre de vos créatures meurt (au blocage ou en sacrifice), ramenez Cult Conscript en fin de tour pour attaquer aussitôt. Attention au piège classique : sacrifier Cult Conscript seul ne débloque pas son propre retour puisqu'il est Squelette.",
+        "keySynergies": [
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "engine",
+            "description": "Crée un jeton Servo non-Squelette dont la mort débloque le retour du Conscript tout en drainant l'adversaire à chaque sacrifice."
+          },
+          {
+            "cardName": "Accursed Marauder",
+            "synergyType": "enabler",
+            "description": "Zombie Guerrier (non-Squelette) qui se sacrifie à son arrivée et permet immédiatement de ramener Cult Conscript du cimetière."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "engine",
+            "description": "Les jetons Construct 1/1 créés et sacrifiés par l'Anvil sont des non-Squelettes qui activent à répétition le retour du Conscript."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 25.5",
+            "comment": "Chair à sacrifice récursive qui revient à chaque mort de jeton Construct ou Servo."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C",
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B",
             "winrateOrScore": "Score 25.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Pression précoce facile à ramener après un échange ou un Accursed Marauder."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "removal",
+            "description": "Inflige 2 dégâts et exile Cult Conscript au lieu de le laisser mourir, coupant définitivement sa récursion."
+          },
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile Cult Conscript depuis le cimetière avant que vous ne puissiez activer sa capacité de retour."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Nettoie tout le cimetière à vitesse d'éphémère pour supprimer définitivement la menace récursive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control (les anti-bêtes destructeurs 1-pour-1 ne s'en débarrassent jamais vraiment)",
+            "Orzhov Recursion & ETB Grind (excellent attaquant récursif qui survit aux échanges d'attrition)"
+          ],
+          "unfavorable": [
+            "Selesnya Go-Wide & Anthems (arrive engagé, incapable de bloquer les vagues de jetons)",
+            "Azorius Fliers & Bounce Value (ignoré par les volants et ralenti par les rebonds)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

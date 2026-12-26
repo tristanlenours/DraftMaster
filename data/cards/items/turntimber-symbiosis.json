@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Turntimber Symbiosis est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B+ (Score : 23.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Terrain modal (MDFC) incontournable de tous les decks verts du cube, Turntimber Symbiosis transforme un simple emplacement de terrain en véritable moteur de fin de partie dans les archétypes ramp. Grâce à l'accélération massive d'Elfes ou de Dragons, atteindre 7 manas dès le tour pivot T4–T5 permet de creuser 7 cartes pour mettre directement en jeu une bombe colossale sans la lancer, ou de gonfler un seigneur à 3 manas ou moins de trois marqueurs +1/+1. Sa seule faiblesse est le risque de manquer de créatures si votre deck est trop riche en sorts non-créatures, ainsi que le coût de 3 PV pour arriver dégagée.",
       "pedagogy": {
-        "howToPlay": "Jouez Turntimber Symbiosis sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Utilisez-la sans hésiter comme terrain engagé au tour 1 ou dans un tour creux si vous n'avez pas de dork à jouer, afin de préserver vos 3 PV. Dès que votre base de mana est stabilisée, conservez-la en main : sa capacité à mettre une créature en jeu sans la lancer déclenche tous les effets d'arrivée en jeu (ETB) et contourne les contre-sorts ciblant les créatures (comme Essence Scatter). Attention toutefois aux créatures dont l'effet demande d'être lancée (cast), qui ne se déclencheront pas ici.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Accélérateur",
+            "description": "Génère l'explosion de mana vert nécessaire pour lancer le rituel dès le tour 4 et convertir un terrain en menace décisive."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Finisseur",
+            "description": "Cible ultime parmi les 7 cartes du dessus : arrive directement en jeu sur un board d'Elfes ou de Loups pour conclure la partie dans la foulée."
+          },
+          {
+            "cardName": "Dragonlord Atarka",
+            "synergyType": "Cible ramp",
+            "description": "Son effet d'arrivée en jeu se déclenche pleinement via Turntimber Symbiosis, nettoyant le board adverse tout en posant une 8/8 vol piétinement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A",
             "winrateOrScore": "Score 23.9",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "L'accélération d'Elfes rend les 7 manas triviaux dès T4, permettant de trouver Craterhoof Behemoth ou de poser un seigneur boosté +3/+3."
+          },
+          {
+            "colors": [
+              "G",
+              "R",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Sécurise la source verte en début de partie tout en offrant un accès direct aux dragons géants parmi les 7 premières cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disdainful Stroke",
+            "synergyType": "Contre-sort",
+            "description": "Contre ce rituel à 7 manas pour seulement 2 manas, créant une perte de tempo massive en réponse à votre tour clé."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Anti-terrain",
+            "description": "Punit directement la face terrain non-basique si vous avez dû la poser tôt pour fixer votre mana vert."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Défausse la carte tant qu'elle est en main (où sa face principale est un rituel), vous privant à la fois d'une source de mana et de votre menace tardive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups midrange d'attrition (Vampires, Anges, Loups-Garous) : transforme vos pioches tardives de terrains en bombes décisives et surclasse l'adversaire au topdeck.",
+            "Decks riches en anti-créatures ciblés : creuser 7 cartes pour reposer immédiatement une menace majeure (ou une créature 3 manas boostée +3/+3) épuise leurs réponses."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : le rituel à 7 manas est une cible idéale pour les contre-sorts bleus qui ruinent votre tour principal.",
+            "Rakdos Gobelins Aggro & Burn : payer 3 PV pour obtenir du mana vert dégagé tôt joue directement le jeu du plan burn adverse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,6 +196,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-znr-boltland",
+        "boltland",
+        "conditional-tapland"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Turntimber Symbiosis · ZNR 215 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

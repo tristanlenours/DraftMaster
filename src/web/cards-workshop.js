@@ -559,8 +559,8 @@ function renderTribalBar(cube, maybe, redraw) {
   sectionGroup.setAttribute("aria-label", "Filtrer par catégorie de suggestion");
   const sections = [
     { key: "ALL", label: "Toutes", count: allSuggestions.length },
-    { key: "tribal", label: "🧬 Tribales", count: tribalSuggestions.length },
-    { key: "universal", label: "🌐 Universelles", count: universalCount },
+    { key: "tribal", label: "Tribales", count: tribalSuggestions.length },
+    { key: "universal", label: "Universelles", count: universalCount },
   ];
   for (const sec of sections) {
     const btn = button("", () => {
@@ -654,7 +654,7 @@ function renderTribalBoard(board, cards, edit, createItem) {
     const header = document.createElement("div");
     header.className = "maybeboard-section-header";
     header.innerHTML =
-      "<h3>🧬 Cartes tribales <span>" +
+      "<h3>Cartes tribales <span>" +
       tribalCards.length +
       "</span></h3><p>Meilleures cartes classées par impact tribal, toutes couleurs confondues (splashes et ponts inter-tribus inclus).</p>";
     section.append(header);
@@ -744,7 +744,7 @@ function renderTribalBoard(board, cards, edit, createItem) {
     const header = document.createElement("div");
     header.className = "maybeboard-section-header";
     header.innerHTML =
-      "<h3>🌐 Cartes universelles &amp; remplacements <span>" +
+      "<h3>Cartes universelles &amp; remplacements <span>" +
       universalCards.length +
       "</span></h3><p>Mises à part : interactions, moteurs et remplacements génériques hors-tribu.</p>";
     section.append(header);

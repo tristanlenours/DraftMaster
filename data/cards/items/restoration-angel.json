@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Restoration Angel est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -75,24 +76,79 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Excellente pièce de l'archétype Anges, capitalise sur les synergies de gain de vie et le vol.",
+      "analysis": "Restoration Angel est une pièce de tempo et de valeur intemporelle au T4 : Flash, Vol et un corps 3/4 qui résiste à Lightning Bolt, doublés d'un blink gratuit sur une de vos créatures non-Ange. Dans ce cube, elle joue simultanément trois rôles : sauver un seigneur tribal d'un anti-bête, tendre une embuscade fatale en combat et réutiliser un puissant effet d'arrivée en jeu (Ranger of Eos, Thalia's Lieutenant, Snapcaster Mage, Loran). Sa seule restriction à ne jamais oublier est qu'elle ne peut PAS cibler un autre Ange (ni Atraxa, ni Inspiring Overseer, ni Karmic Guide).",
       "keyPairs": [
         "Righteous Valkyrie",
         "Restoration Angel"
       ],
       "pedagogy": {
-        "howToPlay": "Jouez Restoration Angel sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Passez votre tour 4 avec 4 manas ouverts pour conserver toute la flexibilité du Flash : sauvez une créature ciblée par un removal (la créature qui revient est un nouvel objet, le sort adverse échoue !), dégagez un bloqueur surprise ou réutilisez un ETB en fin de tour adverse. N'oubliez pas que le blink remet les marqueurs +1/+1 à zéro : évitez de clignoter un Champion of the Parish ou un Exemplar of Light déjà gonflé, sauf pour le sauver d'une mort certaine. Vérifiez toujours que la cible n'est pas un Ange (y compris un Changelin, qui EST un Ange !).",
+        "keySynergies": [
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Combo",
+            "description": "Clignoter Thalia's Lieutenant en combat distribue un nouveau marqueur +1/+1 à tous vos Humains pour retourner les échanges."
+          },
+          {
+            "cardName": "Ranger of Eos",
+            "synergyType": "Combo",
+            "description": "Réutiliser l'ETB de Ranger of Eos en fin de tour adverse vous offre deux tuteurs gratuits supplémentaires pour un énorme avantage de cartes."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Combo",
+            "description": "Redonne le flashback à un second éphémère ou rituel du cimetière tout en déployant un bloqueur 3/4 vol en Flash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ANGELS",
-            "grade": "B-",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B+",
             "winrateOrScore": "Score 22.3",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Ange Flash de tempo qui protège vos Clercs clés et synergise avec Righteous Valkyrie et Lyra."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius / Jeskai Contrôle & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Colonne vertébrale des decks Flash/Blink avec Snapcaster Mage, Aether Channeler et Ranger of Eos."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Anti-Flash",
+            "description": "Supprime l'atout majeur du Flash en vous empêchant de la lancer pendant le tour adverse ou en réponse à un anti-bête."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal",
+            "description": "Gère son corps 3/4 pour 2 manas en éphémère malgré sa résistance aux blasts à 3 dégâts."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Removal",
+            "description": "Inflige 5 dégâts pour éliminer proprement son endurance de 4 tout en générant du card advantage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : embusque un attaquant en Flash, survit à Lightning Bolt et renverse la course dès le T4.",
+            "Mardu Vampires Aristocrates & Drain : fait fizzler les anti-bêtes ciblés noirs en éphémère et génère un 2-pour-1 immédiat."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : un 3/4 vol se fait rapidement dominer dans les airs par les Dragons 5/5+ dès le T5.",
+            "5-Color Chromatic Legends & Domain : manque de portée seul si vous n'avez pas de gros ETB non-Ange à rentabiliser."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -159,6 +215,24 @@
           }
         ]
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "virtual-french-vanilla",
+        "flavors-of-vanilla"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Blink et Kiki-Jiki. Soutien pour Anges et résurrection. Restoration Angel · SLD 1380 · EN.",
+      "tier": "C",
       "metaBonus": 8,
       "metaRole": "key"
     }

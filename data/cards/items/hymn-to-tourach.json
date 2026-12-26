@@ -41,7 +41,8 @@
     "titou_tribal",
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Hymn to Tourach est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -66,20 +67,76 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B+ (Score : 24.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Défausse brutale à deux manas qui punit les mains lentes et les stratégies dépendantes d'une courbe précise autour du tour pivot T4. Dans un cube tribal où les joueurs assemblent des combinaisons seigneur + moteur (comme Sorin + Vein Ripper ou Miirym + Dragon Tempest), retirer deux cartes au hasard peut détruire un plan de jeu entier ou priver l'adversaire de ses terrains dès le tour 2. Sa double exigence {B}{B} et sa faible valeur en fin de partie (quand les mains sont vides) limitent toutefois son impact si elle est piochée tard.",
       "pedagogy": {
-        "howToPlay": "Jouez Hymn to Tourach sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Lancez-la idéalement au tour 2 ou 3, avant que l'adversaire n'ait déployé ses cartes clés ou posé ses terrains. Contre Bleu (Izzet Sorciers), essayez d'attirer un contre-sort avec une menace T1 ou d'attendre que l'adversaire soit engagé pour ne pas subir un échange défavorable contre Spell Pierce. Évitez de la garder en main trop longtemps : chaque tour qui passe augmente la probabilité que l'adversaire vide sa main.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion de sorts",
+            "description": "Permet de relancer Hymn to Tourach depuis le cimetière en milieu de partie pour vider définitivement la main adverse."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Disruption de main",
+            "description": "Enchaîner Thoughtseize T1 puis Hymn to Tourach T2 démantèle intégralement la main adverse avant même le tour pivot."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "Récursion de sorts",
+            "description": "Offre le flashback à Hymn to Tourach tout en la rendant impossible à contrer dans un shell Dimir/Grixis contrôle."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A-",
             "winrateOrScore": "Score 24.0",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Brise les mains adverses avant de verrouiller la table avec Sorin ou Kalitas."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Épuisant pour les decks lents, mais exige une base de mana très noire au T2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contre Hymn to Tourach pour un seul mana bleu dès le tour 2, infligeant une perte de tempo majeure."
+          },
+          {
+            "cardName": "Tenacious Underdog",
+            "synergyType": "Résilience cimetière",
+            "description": "Être défaussé au hasard ne le gêne presque pas puisqu'il revient du cimetière via son coût de Blitz."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Punition cimetière",
+            "description": "Si Hymn to Tourach défausse par malchance une grosse menace adverse, Reanimate la transforme en avantage immédiat pour 1 mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes et 5-Color Chromatic Legends : retire leurs accélérateurs ou leurs terrains clés et retarde leurs bombes.",
+            "Izzet Sorciers Spells & Tempo : prive le deck de sa masse critique de sorts et de réponses."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : vide sa main trop vite pour que la défausse soit rentable après le tour 3.",
+            "Mono-W / Selesnya Humains Aggro : courbe très basse qui s'installe avant que la perte de cartes ne pèse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -130,20 +187,75 @@
         "hand-disruption"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Hymn to Tourach est la carte de défausse la plus brutale du cube : retirer deux cartes au hasard dès le tour 2 pour {B}{B} génère un 2-pour-1 immédiat et peut priver l'adversaire de son troisième terrain avant le Tour Pivot. Dans un format Pauper fondé sur les ressources et l'attrition, cet écart de cartes précoce est souvent irrémédiable, malgré l'exigence de double mana noir.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Lancez Hymn to Tourach le plus tôt possible (tour 2 ou 3) quand l'adversaire n'a pas encore pu jouer ses menaces ni protéger sa main, afin de maximiser les chances de toucher un terrain clé ou un anti-créature. En milieu de partie, attendez que l'adversaire n'ait plus que 2 ou 3 cartes pour lui raser sa main au tour pivot, et méfiez-vous des deux manas ouverts contre les decks bleus.",
+        "keySynergies": [
+          {
+            "cardName": "Chittering Rats",
+            "synergyType": "attrition",
+            "description": "Enchaîner Hymn au tour 2 puis Chittering Rats au tour 3 verrouille complètement le développement de l'adversaire."
+          },
+          {
+            "cardName": "Blightning",
+            "synergyType": "attrition",
+            "description": "Combine défausse précoce et pression sur la main pour vider l'adversaire de toutes ses ressources dès le tour 3."
+          },
+          {
+            "cardName": "Thorn of the Black Rose",
+            "synergyType": "moteur",
+            "description": "Vider la main adverse empêche de reprendre la monarchie facilement, transformant le tour 4 en victoire quasi assurée."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Rakdos Pestilence Attrition",
             "grade": "A",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Pièce maîtresse du plan d'attrition qui vide la main adverse avant d'installer Pestilence ou Thorn of the Black Rose."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Retire les réponses adverses dès le tour 2 pour laisser Ninja of the Deep Hours et les créatures à ombre dérouler."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Daze",
+            "synergyType": "contre",
+            "description": "Contre gratuitement Hymn to Tourach au tour 2 quand le joueur noir se tap-out sur {B}{B}."
+          },
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "punition",
+            "description": "Se faire défausser Deep Analysis au hasard offre à l'adversaire un Flashback à {1}{U} très rentable."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "résilience",
+            "description": "Transforme le cimetière rempli par Hymn en deuxième main, annulant l'essentiel du désavantage de cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers et Green Ramp : détruit les mains lentes qui gardent peu de terrains ou des sorts chers avant le Tour Pivot.",
+            "Selesnya Auras : brise la synergie porteur + auras en retirant aléatoirement la moitié du plan de jeu."
+          ],
+          "unfavorable": [
+            "Golgari Recursion & Tortured Existence : remplir le cimetière adverse alimente directement Gravedigger, Grim Harvest et Tortured Existence.",
+            "Red Deck Wins : vide sa main très vite, rendant Hymn médiocre au topdeck dès le tour 4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -162,23 +274,93 @@
         "hand-disruption"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Classique brutal de la perturbation noire, Hymn to Tourach inflige un 2-pour-1 sec au tour 2 en défaussant deux cartes au hasard — y compris des terrains ! Sur le play, un Hymn T2 peut asphyxier définitivement la manabase ou briser un combo avant même le tour pivot T3-T4. Son coût strict {B}{B} et sa faiblesse en topdeck tardif lorsque l'adversaire a vidé sa main expliquent toutefois sa volatilité.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le le plus tôt possible (T1 via Dark Ritual ou T2) quand la main adverse est pleine et contient des terrains critiques ou des pièces de combo. Contre un deck à synergies cimetière (Dimir Reanimator, Golgari Survival), réfléchissez avant de le jouer à l'aveugle : défausser involontairement Griselbrand ou Vengevine peut aider l'adversaire ! Associez-le à une menace précoce pour clore la partie avant que l'adversaire ne se refasse au topdeck.",
+        "keySynergies": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Combo",
+            "description": "Exile les deux cartes défaussées au hasard avec des marqueurs vide pour vous permettre de lancer la meilleure gratuitement."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "Accélération",
+            "description": "Hymn to Tourach au tour 1 sur le play est l'une des ouvertures les plus punitives du cube."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "Synergie",
+            "description": "Enchaîne Hymn T2 puis Liliana T3 pour vider intégralement la main adverse dès le début de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Détruit les mains de départ lentes et combo, particulièrement redoutable sur le play."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "B",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent outil d'attrition au tour 2 si la manabase supporte sereinement {B}{B}."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Obstinate Baloth",
+            "synergyType": "Punition",
+            "description": "S'il est touché au hasard par Hymn to Tourach, il arrive gratuitement en jeu avec 4 points de vie !"
+          },
+          {
+            "cardName": "Loxodon Smiter",
+            "synergyType": "Punition",
+            "description": "Arrive directement sur le champ de bataille gratuitement si la défausse aléatoire tombe dessus."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre",
+            "description": "Contre efficacement le sort au tour 2 pour un seul mana bleu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control, Sneak Attack et Tinker qui conservent des mains pleines de cartes coûteuses ou de pièces de combo",
+            "Contre les decks multicolores gourmands en terrains qu'un double discard aléatoire peut bloquer définitivement"
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Rakdos Sacrifice qui vident vite leur main ou profitent du cimetière (Bloodghast)",
+            "Contre Dimir Reanimator si vous n'avez pas d'anti-cimetière en jeu avant de les faire défausser"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "random-discard",
+        "hand-disruption"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Hymn to Tourach · FEM 38b · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Hymn to Tourach",

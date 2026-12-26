@@ -70,20 +70,79 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.5) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Up the Beanstalk est un moteur de pioche redoutable pour les archétypes ramp, Dragons et 5-Color du cube : elle se remplace immédiatement à son arrivée au tour 2, puis transforme chaque bombe à coût 5 ou plus (Atraxa, The Great Henge, Dragonlord Atarka, Sunfall) en véritable source de card advantage. Dans un format d'attrition midrange qui culmine autour des tours 4 à 6, accumuler 2 à 4 cartes gratuites sur la durée assure une victoire inévitable. Elle n'a toutefois aucune place dans les decks tribaux agressifs à courbe basse.",
       "pedagogy": {
-        "howToPlay": "Jouez Werewolf Pack Leader sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la dès le tour 2 pour sécuriser votre prochain terrain grâce au cantrip immédiat, sans jamais perdre en carte même si l'adversaire la détruit ensuite. Exploitez au maximum les sorts à coût de mana 5+ mais lancés pour moins cher (Force of Will, The Great Henge, Gix's Command ou sorts réduits par Dragonlord's Servant) : la capacité vérifie la valeur de mana imprimée sur la carte, pas le mana réellement payé ! La pioche se déclenche au lancement (cast), donc même un sort contré vous fait piocher.",
+        "keySynergies": [
+          {
+            "cardName": "The Great Henge",
+            "synergyType": "combo",
+            "description": "Sa valeur de mana est de 9 même si vous ne payez que 2 ou 3 manas : elle déclenche Up the Beanstalk dès son lancement."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "combo",
+            "description": "Lancer Force of Will gratuitement (valeur de mana 5) déclenche Up the Beanstalk et compense la carte exilée !"
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "payoff",
+            "description": "Déclenche une pioche supplémentaire au lancement avant même de révéler le haut de votre bibliothèque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
             "winrateOrScore": "Score 21.5",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Moteur de pioche peu coûteux qui rentabilise chaque légende, wrath ou sort à réduction de coût."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.5",
+            "comment": "Fait piocher sur presque tous vos Dragons clés dès que vous commencez à les enchaîner."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "counter",
+            "description": "Sa capacité statique bloque complètement toutes les pioches supplémentaires déclenchées pendant votre tour."
+          },
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "counter",
+            "description": "Détruit l'enchantement avant que vos sorts à 5+ manas ne commencent à pleuvoir."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "counter",
+            "description": "Élimine le moteur de pioche à bas coût avant le tour pivot T4–T5."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange et Contrôle lent (Vampires, Anges, Izzet) : vous submergez l'adversaire de cartes même à travers ses contre-sorts.",
+            "Mirrors de Ramp/5-Color : le joueur qui installe Up the Beanstalk gagne presque toujours la guerre de ressources."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins & Mono-W Humains : dépenser votre tour 2 sans affecter le plateau peut coûter très cher en points de vie.",
+            "Decks avec Narset, Parter of Veils : éteint la moitié du texte de la carte."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

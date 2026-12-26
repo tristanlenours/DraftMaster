@@ -74,20 +74,74 @@
         "cycle-ala-c-1-drop"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Wild Nacatl est potentiellement la meilleure créature à 1 mana du cube (3/3 pour {G}), mais son plafond dépend directement de votre base de mana dans un Pauper Cube dépourvu de terrains bilands à types de base. Même en simple 2/2 dans Gruul Stompy ou Selesnya, elle offre une pression très efficace avant le Tour Pivot.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Priorisez les fetchlands de terrains de base (Evolving Wilds, Terramorphic Expanse) et Civic Wayfinder si vous voulez atteindre le statut 3/3 en Naya, mais ne sabotez pas votre courbe pour un troisième type de terrain : une 2/2 tour 2 dans un bicolore Gruul ou Selesnya est déjà excellente. Jouez Forêt tour 1 puis Montagne ou Plaine tour 2 pour attaquer immédiatement à 2 de force.",
+        "keySynergies": [
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "fixeur",
+            "description": "Va chercher la Plaine ou la Montagne de base manquante pour activer le plein potentiel 3/3 de Wild Nacatl."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "porteur",
+            "description": "Transforme une Wild Nacatl 2/2 ou 3/3 en monstre 4/2 ou 5/3 piétinement dès le tour 2."
+          },
+          {
+            "cardName": "Kird Ape",
+            "synergyType": "tempo",
+            "description": "Partage exactement les mêmes exigences de terrains (Forêt + Montagne) pour former un départ Gruul explosif."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Gruul Stompy",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.5",
+            "comment": "Facilement 2/2 pour {G} dès le tour 2, elle surclasse la plupart des drops tour 1 du cube."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
             "grade": "C+",
             "winrateOrScore": "Score 18.5",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "2/2 solide pour {G} qui porte très bien Rancor ou Armadillo Cloak, avec un bonus 3/3 si vous splashez une Montagne."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "anti-créature",
+            "description": "Élimine Wild Nacatl même à sa taille maximale (3/3) pour un seul mana rouge."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "anti-créature",
+            "description": "La tue proprement dès le tour 1 ou 2 tant qu'elle n'a pas atteint 3/3."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "anti-créature",
+            "description": "Supprime la menace gratuitement sans laisser le joueur aggro capitaliser sur son avance de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers et Green Ramp : met une pression immédiate qui force des échanges défavorables avant le Tour Pivot.",
+            "White Weenie : une 2/2 ou 3/3 pour un mana bloque ou domine les attaquants 2/1 blancs."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence : la densité de removals pas chers (Disfigure, Vendetta, Flame Slash) neutralise rapidement le départ aggro."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

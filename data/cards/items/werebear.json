@@ -79,20 +79,75 @@
         "type-errata"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Accélérateur à deux manas qui corrige le défaut classique des elfes de mana : au lieu de devenir une pioche morte après le tour pivot T4.5, le Seuil (7 cartes au cimetière) le transforme en un puissant 4/4 pour deux manas. Il crée ainsi un pont naturel entre ramp précoce et menace midrange dans Golgari, Gruul et Simic.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez-le pour accélérer du tour 2 au tour 4 pendant que vos fetchs (Evolving Wilds, Terramorphic Expanse), Sakura-Tribe Elder, cantrips et échanges remplissent votre cimetière. Attention si vous jouez des cartes à Fouille (Gurmag Angler, Hooting Mandrills, Treasure Cruise) : vérifiez que vous gardez au moins 7 cartes au cimetière après avoir exilé vos cartes afin de ne pas désactiver votre 4/4 en plein combat.",
+        "keySynergies": [
+          {
+            "cardName": "Sakura-Tribe Elder",
+            "synergyType": "moteur",
+            "description": "S'envoie volontairement au cimetière tout en rampant, accélérant à la fois votre courbe et le Seuil 7."
+          },
+          {
+            "cardName": "Wild Mongrel",
+            "synergyType": "moteur",
+            "description": "Permet de défausser des cartes excédentaires à vitesse d'éphémère pour activer le Seuil par surprise en combat."
+          },
+          {
+            "cardName": "Krosan Tusker",
+            "synergyType": "synergie",
+            "description": "Se cycle pour mettre une carte au cimetière, piocher et fixer le mana tout en rapprochant le Seuil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Golgari Recursion & Tortured Existence",
             "grade": "A",
             "winrateOrScore": "Score 22.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Le cimetière se remplit vite et naturellement : rampe T2 puis 4/4 dominant au tour 4-5."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.9",
+            "comment": "Excellent mana dork qui reste une menace pertinente une fois la phase de ramp achevée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le détruit facilement tant qu'il est 1/1 avant le Seuil pour casser votre accélération."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "Punit son corps 1/1 dès le tour 2 pour un seul mana rouge."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "removal",
+            "description": "Élimine l'accélérateur tôt pour {B} avant que le cimetière ne puisse activer son bonus +3/+3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : les échanges longs remplissent rapidement le cimetière et un 4/4 pour deux manas domine le sol.",
+            "Green Ramp & Big Bodies : rampe au même rythme que les elfes tout en devenant un vrai combattant 4/4 en milieu de partie."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : souvent tué en 1/1 au burn dès son arrivée avant de pouvoir ramper ou atteindre le Seuil.",
+            "Rakdos Pestilence Attrition : vulnérable aux pings et à Pestilence ou Crypt Rats tant que le Seuil n'est pas actif."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

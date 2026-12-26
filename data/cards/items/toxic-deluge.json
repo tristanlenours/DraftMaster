@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 37.0).",
@@ -100,23 +101,93 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le meilleur sweeper noir du cube : pour 3 manas dès le tour pivot (T3), Toxic Deluge nettoie n'importe quel board tout en contournant l'indestructible (Kaldra Compleat, Selfless Spirit) et la protection (True-Name Nemesis). Sa modularité permet même de calibrer X pour épargner vos propres menaces à forte endurance, au prix d'une ressource précieuse contre aggro : vos points de vie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Calibrez X au plus juste pour tuer les menaces adverses tout en sauvant vos propres créatures (ou pour préserver votre total de vie contre Boros/Gruul). Attention face aux decks bleus : les points de vie sont payés comme coût supplémentaire au lancement, donc un contre-sort vous fait perdre la vie sans résoudre le nettoyage — testez le mana ouvert ou jouez Thoughtseize avant.",
+        "keySynergies": [
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "combo",
+            "description": "À X=3 ou moins, Toxic Deluge rase le board adverse tout en laissant Kalitas en vie, ce qui transforme chaque créature non-jeton adverse détruite en jeton Zombie 2/2."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "synergy",
+            "description": "Ses 5 d'endurance lui permettent de survivre à un Deluge à X=4, tandis que son gain de vie compense immédiatement le coût payé pour nettoyer la table."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "enabler",
+            "description": "Retire le contre-sort bleu adverse avant de lancer Toxic Deluge pour éviter de payer des points de vie dans le vide."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A+",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Reset T3 modulable qui laisse vos planeswalkers et créatures à grosse endurance intacts."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Filet de sécurité imbattable contre les départs explosifs Go-Wide ou Gruul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre Toxic Deluge gratuitement en laissant le lanceur amputé des points de vie déjà payés en coût supplémentaire."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Punit sévèrement un Deluge ambitieux en faisant perdre le tempo, la carte et les points de vie payés."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "hate",
+            "description": "Met votre total de vie sous pression constante et empêche de regagner les points sacrifiés dans Toxic Deluge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Selesnya Tokens : balaie les départs larges dès le T3, y compris à travers Selfless Spirit ou Mother of Runes.",
+            "Azorius & Bant Midrange : passe outre True-Name Nemesis et l'indestructible de Kaldra Compleat."
+          ],
+          "unfavorable": [
+            "Azorius Control & Izzet Tempo : les contre-sorts punissent brutalement le paiement de vie en coût supplémentaire.",
+            "Sneak Attack / Show and Tell : peu de créatures à gérer et les monstres à 7–15 d'endurance coûtent trop cher en vie."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "removal-toughness",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Toxic Deluge · 2XM 345 · EN.",
+      "tier": "A-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

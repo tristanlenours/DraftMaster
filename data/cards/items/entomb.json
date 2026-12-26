@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Entomb est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 42.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Entomb est le meilleur tuteur cimetière du format, transformant n'importe quelle bombe du cube en menace réanimable dès le tour 2, bien avant le tour pivot T4. À vitesse d'éphémère pour un seul mana noir, il donne au pack Réanimator (Reanimate, Unburial Rites) une régularité redoutable tout en restant flexible pour chercher une carte flashback ou récursive en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Entomb dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Lancez toujours Entomb à la fin du tour adverse juste avant votre tour de réanimation, afin de cacher votre cible et d'esquiver la hate cimetière à vitesse de rituel ou la défausse. Choisissez votre cible selon le matchup : Atraxa, Grand Unifier pour recharger votre main contre contrôle, Avacyn, Angel of Hope contre les wraths et le combat, ou Vein Ripper contre les decks créatures. N'oubliez pas qu'Entomb cherche n'importe quelle carte (pas seulement une créature), y compris Unburial Rites ou un sort pour Snapcaster Mage.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Le combo classique T1 Entomb -> T2 Reanimate met immédiatement en jeu la plus grosse bombe de votre deck pour 2 manas au total."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "cible",
+            "description": "Cible prioritaire d'Entomb : une fois réanimée au T2, elle remplit votre main de 4 à 5 cartes et verrouille le board avec 7/7 vol, lien de vie et contact mortel."
+          },
+          {
+            "cardName": "Unburial Rites",
+            "synergyType": "combo",
+            "description": "Entomb peut chercher soit la créature à réanimer, soit directement Unburial Rites pour le lancer en flashback depuis le cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Enabler ultime pour tricher Atraxa, Vein Ripper ou Avacyn dès le T2 avec Reanimate."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A-",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Permet de tutoriser la bombe légendaire exacte adaptée au matchup avant de la réanimer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile instantanément la créature tutorisée par Entomb en réponse à votre sort de réanimation, neutralisant tout le plan."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "hate",
+            "description": "Exile la créature du cimetière à vitesse d'éphémère pour 1 mana noir, transformant Entomb en perte sèche de carte."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "contre",
+            "description": "Contre Entomb dès le T1 pour un seul mana bleu et empêche la mise en place du combo rapide."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur Dragons & 5-Color Ramp : réanimer une bombe T2-T3 prend totalement de vitesse leur courbe de ramp.",
+            "Golgari Elfes & Gruul Loups : peu d'interaction cimetière et aucune réponse facile à une Atraxa ou Avacyn T2."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers : les contre-sorts (Force of Will, Counterspell, Spell Pierce) brisent facilement la séquence Entomb + réanimation.",
+            "Decks avec hate cimetière & Karakas : Deathrite Shaman, Unlicensed Hearse et Karakas punissent fortement le plan all-in sur une créature légendaire."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -129,21 +189,94 @@
         "tutor-to-graveyard"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Disruption de main de premier plan dans un Cube peuplé de 46 planeswalkers, de combos basés sur des sorts (Reanimate, Show and Tell, Sneak Attack, Tinker, Natural Order) et de contre-sorts bleus. Sans aucune perte de points de vie, elle sécurise vos tours pivots T2-T4 tout en vous offrant une information parfaite sur la main adverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la lancez pas automatiquement au tour 1 si vous jouez combo : attendez parfois le tour juste avant votre sort clé (Reanimate, Show and Tell, planeswalker) pour empêcher l'adversaire de piocher une nouvelle réponse. Contre les decks très riches en créatures (Boros, Gruul), n'hésitez pas à la remplacer en réserve si vous avez des removals supplémentaires.",
+        "keySynergies": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "combo",
+            "description": "Le sort non-créature défaussé (planeswalker, Tinker, Show and Tell) part en exil avec un marqueur Vide et peut être lancé gratuitement."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Double la pression sur la main adverse pour verrouiller complètement un deck Contrôle ou Combo."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Sort à 1 mana qui crée un jeton Élémental tout en retirant le sweeper ou le removal qui menaçait votre moteur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Déblaye les contre-sorts ou removals adverses au tour 1 sans affaiblir vos points de vie."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Retire Force of Will, Counterspell ou Swords to Plowshares juste avant de lancer votre réanimation."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "counter",
+            "description": "Lancé en réponse, Brainstorm cache les deux meilleurs sorts non-créatures sur le dessus de la bibliothèque."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "counter",
+            "description": "Symbolise les decks aggro bourrés de créatures où Duress risque de faire chou blanc."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Taxe Duress à {1}{B} et incarne une pression créature contre laquelle Duress n'a pas de prise directe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, Sneak Attack / Show and Tell, Tinker et Dimir Reanimator : cible systématiquement le cœur du plan adverse.",
+            "Superfriends / Decks à Planeswalkers : retire les 46 planeswalkers du Cube pour un seul mana avant qu'ils ne touchent la table."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : trop de créatures dans la main adverse, avec un vrai risque de manquer sa cible.",
+            "Selesnya Tokens : peu de sorts non-créatures critiques par rapport à la densité de créatures."
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "tutor-to-graveyard"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Entomb · PD3 14 · EN.",
+      "tier": "A",
       "metaBonus": 8,
       "metaRole": "key"
     }

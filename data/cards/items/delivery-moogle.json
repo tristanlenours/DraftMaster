@@ -74,20 +74,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Tuteur volant 3/2 pour 4 mana qui va chercher dans votre bibliothèque ET/OU votre cimetière n'importe quelle carte d'artefact de valeur de mana ≤ 2. Dans ce cube densément peuplé d'artefacts utilitaires et de moteurs (Portable Hole, Spring-Loaded Sawblades, Oni-Cult Anvil, Cryogen Relic, Citizen's Crowbar, Mishra's Bauble), Delivery Moogle agit comme une boîte à outils volante qui stabilise le milieu de partie et génère un pur 2-pour-1.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Pensez dès le draft à inclure au moins 3 à 4 cibles variées de valeur de mana ≤ 2 (un removal comme Portable Hole ou Spring-Loaded Sawblades, un moteur de pioche comme Cryogen Relic ou Mishra's Bauble, un anti-artefact comme Citizen's Crowbar) pour transformer Delivery Moogle en vrai tuteur modal. Rappelez-vous qu'il peut aussi récupérer une carte déjà passée au cimetière (par exemple une Citizen's Crowbar sacrifiée ou un Scrapwork Mutt), ce qui évite même de mélanger votre bibliothèque si vous ne cherchez que dans le cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "payoff",
+            "description": "Cible de tuteur idéale à 1 mana pour exiler immédiatement un moteur ou un jeton adverse au même tour ou au tour suivant."
+          },
+          {
+            "cardName": "Spring-Loaded Sawblades",
+            "synergyType": "payoff",
+            "description": "Transforme Delivery Moogle en tuteur pour un anti-créature à Flash à 5 dégâts qui finira par devenir une 5/5."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "enabler",
+            "description": "Dans un deck Mardu/Orzhov Artefacts, Delivery Moogle garantit de trouver ou de récupérer votre moteur principal du cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
             "winrateOrScore": "Score 27.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Tutorise Cryogen Relic, Portable Hole ou Spring-Loaded Sawblades tout en posant une 3/2 volante."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Récupère les artefacts clés depuis le cimetière ou le deck et nourrit les boucles d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Avec 3+2 = 5, Cut Down élimine le corps volant pour {B}, même si l'artefact tutorisé vous assure déjà un 2-pour-1."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "Tue la 3/2 pour un seul mana rouge dès son arrivée, limitant la pression aérienne."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "counter",
+            "description": "Renvoie Delivery Moogle en main pour 2 mana avant la résolution du tuteur, cassant complètement le tour 4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion, Golgari Food et Dimir Control, où le card advantage garanti et l'accès à la bonne réponse (Portable Hole, Citizen's Crowbar, Cryogen Relic) pèsent lourd en partie longue.",
+            "Rakdos Artifacts, où tutoriser Citizen's Crowbar ou Portable Hole neutralise directement Oni-Cult Anvil."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro, où investir 4 mana au tour 4 pour une 3/2 et un sort à jouer au tour suivant peut être trop lent si vous êtes déjà sous pression.",
+            "Izzet Spells, qui élimine facilement le corps à 2 d'endurance avec un burn mineur et punit la perte de tempo."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

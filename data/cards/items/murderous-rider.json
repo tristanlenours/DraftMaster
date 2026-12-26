@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.4).",
@@ -106,21 +107,91 @@
         "bottom-deck-manipulation"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs 2-pour-1 polyvalents du noir dans un cube comptant 46 planeswalkers : sa partie Aventure (Swift End) détruit en éphémère n'importe quelle créature ou planeswalker sans restriction, puis le corps 2/3 Lien de vie revient de l'exil pour regagner les 2 points de vie perdus. Seul son coût {1}{B}{B} demande une base de mana rigoureuse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez presque toujours Swift End en éphémère avant de jouer la créature depuis l'exil afin de sécuriser le 2-pour-1. Attention à une règle cruciale : si la cible de Swift End devient illégale en réponse (blink ou protection), le sort est contré par les règles et Murderous Rider va au cimetière sans être exilé, vous privant définitivement du corps 2/3.",
+        "keySynergies": [
+          {
+            "cardName": "Gravecrawler",
+            "synergyType": "Tribal Zombie",
+            "description": "Murderous Rider est un Zombie, activant la récursion de Gravecrawler tout en fournissant un removal polyvalent."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "Stabilisation PV",
+            "description": "Le corps 2/3 Lien de vie compense efficacement la perte de points de vie cumulée de Bitterblossom et de Swift End."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Équipement",
+            "description": "Le 2/3 Lien de vie devient un excellent porteur d'équipement capable de verrouiller la course aux points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
             "winrateOrScore": "Score 24.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Removal inconditionnel créature/planeswalker doublé d'un corps lien de vie taillé pour l'attrition."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.4",
+            "comment": "Réponse polyvalente aux planeswalkers qui stabilise ensuite les points de vie contre aggro."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donner la protection contre le noir en réponse fait pétarder Swift End et envoie Murderous Rider au cimetière sans accès à la créature."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink",
+            "description": "Faire clignoter la cible de Swift End annule le sort et vous prive totalement du corps 2/3 en exil."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrer Swift End pour 2 manas génère un avantage de tempo tout en empêchant l'exil en Aventure."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Superfriends (gère en éphémère n'importe lequel des 46 planeswalkers du cube avant une deuxième activation)",
+            "Boros Aggro / Midrange (élimine une menace clé puis le 2/3 lien de vie stabilise la course aux PV)"
+          ],
+          "unfavorable": [
+            "Azorius Blink (Ephemerate et Restoration Angel peuvent faire pétarder Swift End et ruiner le 2-pour-1)",
+            "Decks à menaces indestructibles ou Protection (ne gère ni le jeton de Kaldra Compleat, ni True-Name Nemesis, ni Emrakul)"
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "restock-to-bottom",
+        "bottom-deck-manipulation"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Murderous Rider · ELD 287 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

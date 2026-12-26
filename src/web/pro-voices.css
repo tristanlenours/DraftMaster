@@ -1,0 +1,109 @@
+/* Voices of the pros: in the Pick panel and in card sheets */
+.voices {
+  display: grid;
+  gap: 10px;
+}
+
+.voices[hidden] {
+  display: none;
+}
+
+.voices h3 {
+  font-size: 1rem;
+}
+
+.voices ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.voice {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.voice-head {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.voice-head b {
+  color: var(--text-primary);
+}
+
+.voice-stance {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+[data-stance="for"] .voice-stance {
+  border-color: var(--grade-a-plus);
+  color: var(--grade-a-plus);
+}
+
+.voice-say {
+  max-width: 62ch;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.voice-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.voice-listen {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 0.88rem var(--font-sans);
+  cursor: pointer;
+}
+
+.voice-listen[hidden] {
+  display: none;
+}
+
+.voice-source {
+  padding: 8px 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  text-underline-offset: 3px;
+}
+
+.voice-source:hover {
+  color: var(--text-primary);
+}
+
+.voice-video {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
+.voices-note {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}

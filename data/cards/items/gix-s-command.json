@@ -38,7 +38,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Gix's Command est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -63,21 +64,88 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Gix's Command est un couteau suisse noir à 5 manas taillé pour le rythme midrange_attrition du cube : il combine au choix gestion de masse contre les petites tribus (force ≤ 2), sacrifice ciblant la plus grosse menace adverse, récursion 2-pour-1 ou gain de PV pour stabiliser. Sa limite est son coût de 5 manas en rituel, un cran après le tour pivot T4, ce qui demande d'avoir survécu à l'ouverture adverse pour en tirer un vrai 3-pour-1.",
       "pedagogy": {
-        "howToPlay": "Jouez Gix's Command sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Les modes s'exécutent dans l'ordre imprimé sur la carte : vous pouvez donc booster l'une de vos créatures de +2/+2 (mode 1) pour qu'elle dépasse 2 de force et survive au balayage des forces ≤ 2 (mode 2) ! De même, le balayage des petites créatures nettoie les bloqueurs/fodder avant de forcer l'adversaire à sacrifier sa plus grosse menace (mode 4), ce qui contourne Indestructible et la Parade de Vein Ripper. En fin de partie, remontez vos deux meilleurs seigneurs ou bombes tout en gagnant des PV.",
+        "keySynergies": [
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "engine",
+            "description": "Chaque créature adverse de force ≤ 2 détruite ou sacrifiée par Gix's Command est exilée et génère autant de jetons Zombie 2/2."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "payoff",
+            "description": "Le mode balayage force ≤ 2 couplé au sacrifice déclenche une avalanche de drains de 2 PV, tout en pouvant être remonté du cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 18.3",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Excellente flexibilité entre mini-colère contre les tokens, récursion de Vampires et sacrifice pour déclencher le drain."
+          },
+          {
+            "colors": [
+              "B",
+              "G",
+              "W"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Récupère vos légendes clés au cimetière tout en gérant la plus grosse bombe adverse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Neutralise facilement un rituel à 5 manas pour un investissement minimal."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax",
+            "description": "Repousse le lancement au tour 6, souvent bien trop tard contre une courbe agressive d'Humains."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Vide votre cimetière en réponse pour couper l'accès au mode de récursion de deux créatures."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes & Rakdos Gobelins : le mode force ≤ 2 décime les dorks et jetons tout en vous soignant ou en remontant vos créatures.",
+            "Temur/5-Color Dragons : le mode sacrifice contourne les protections et élimine proprement une bombe isolée."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts punissent lourdement un rituel coûteux.",
+            "Gruul Loups & Garous Midrange : leurs créatures transformées dépassent vite 2 de force et résistent au balayage."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "hate-low-power",
+        "hate",
+        "cycle-bro-command"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Gix's Command · BRO 97 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

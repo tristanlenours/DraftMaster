@@ -69,20 +69,72 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Cousine anti-contrôle de Fireball : elle ne divise pas ses dégâts, mais taxe de {2} tout sort qui la cible sur la pile, la rendant pratiquement incounterable face à Counterspell, Mana Leak, Daze ou Syncopate en fin de partie. Dans un cube où Bleu occupe une place centrale (Azorius, Dimir, Izzet, Simic), c'est l'un des finisseurs rouges les plus sûrs après le tour pivot T4-T5.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Utilisez-la en milieu de partie comme removal modulable uniquement face à une menace critique (Thorn of the Black Rose, Seraph of Dawn), mais gardez sa vraie vocation en tête : achever un adversaire à 5-8 points de vie sans craindre les contres bleus. Comptez le mana adverse en intégrant la taxe de {2} (Counterspell coûte {2}{U}{U}, Mana Leak {3}{U}, Daze demande {2} en plus de l'Île) pour savoir exactement quand votre Torche est 100 % garantie de résoudre.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "accélération",
+            "description": "En Gruul ou Temur, les accélérateurs gonflent vite X pour tuer l'adversaire d'un seul coup quasi incounterable."
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "synergie",
+            "description": "Grignote les points de vie adverses pour abaisser le seuil létal de Kaervek's Torch de plusieurs tours."
+          },
+          {
+            "cardName": "Mind Stone",
+            "synergyType": "accélération",
+            "description": "Fournit un mana supplémentaire pour maximiser X dans les decks contrôle Izzet ou Rakdos."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Finisseur de contrôle redoutable dans les miroirs bleus grâce à sa quasi-immunité aux contres."
+          },
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Red Deck Wins",
             "grade": "B+",
             "winrateOrScore": "Score 20.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Portée imparable qui punit les decks bleus stabilisés à 5-6 points de vie avec un contre en main."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "prévention",
+            "description": "Ne cible PAS la Torche sur la pile : il contourne donc totalement la taxe de {2} et prévient tous les dégâts, y compris en Flashback."
+          },
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "gain de vie",
+            "description": "Repousse l'adversaire de 4 points de vie hors de portée létale, exigeant 4 mana supplémentaires."
+          },
+          {
+            "cardName": "Gods Willing",
+            "synergyType": "protection",
+            "description": "Si vous visez une créature, Gods Willing cible la créature (pas la Torche), contourne la taxe de {2} et annule votre sort X."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Burn & Spells, Dimir Evasion & Ninjutsu Tempo et Azorius Fliers : la taxe de {2} neutralise Counterspell, Mana Leak et Daze en fin de partie."
+          ],
+          "unfavorable": [
+            "Orzhov Extort & Drain et White Weenie avec Prismatic Strands : les gains de vie répétés et Prismatic Strands contournent sa protection sans jamais la cibler."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

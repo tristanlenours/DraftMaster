@@ -60,20 +60,78 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 29.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Moteur de pioche légendaire au coût d'opportunité minimal sur le papier, Library of Alexandria transforme les parties d'attrition midrange de ce cube en victoire inéluctable dès qu'elle s'active deux ou trois fois avant le Tour Pivot T4. Elle brille dans les stratégies réactives (Izzet Sorciers, 5-Color Legends) capables de maintenir 7 cartes en main tout en répondant au board. Sa vraie limite dans ce cube tribal est double : elle ne produit que de l'incolore {C} dans des manabases colorées exigeantes, et elle vous punit si vous jouez lentement face aux départs explosifs de Gobelins ou d'Humains.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Privilégiez la pioche (jouer en second) si votre main d'ouverture contient Library of Alexandria : vous passez à 8 cartes, la posez T1 pour redescendre à 7 et piochez immédiatement. Activez-la à votre entretien (avant la pioche du tour) quand vous avez 7 cartes en main, ou pendant le tour adverse si vous jouez à vitesse d'éphémère. Contre Gobelins ou Humains, n'hésitez pas à sacrifier la condition des 7 cartes pour déployer vos bloqueurs et vos anti-bêtes à temps.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "Récursion & Protection",
+            "description": "Permet de rejouer Library of Alexandria depuis le cimetière après une destruction de terrain et de poser vos terrains du cimetière sans réduire votre taille de main."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche",
+            "description": "Dans Izzet Sorciers, la pioche bonus sur chaque éphémère ou rituel vous maintient naturellement à 7 cartes pour réactiver la Bibliothèque en milieu de partie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Tempo & Réactivité",
+            "description": "Jouer à vitesse d'éphémère vous permet de passer le tour à 7 cartes et d'activer la Bibliothèque en fin de tour adverse si aucun sort ne mérite d'être contré."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 29.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Les éphémères, contres et moteurs de pioche maintiennent facilement 7 cartes en main pour rentabiliser la Bibliothèque."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Moteur d'attrition redoutable pour trouver vos fixeurs et bombes, malgré le coût d'un terrain incolore."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit instantanément ce terrain non-base sans coûter de mana, coupant net le moteur de pioche dès les premiers tours."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Neutralise Library of Alexandria gratuitement avant qu'elle ne puisse générer un avantage de cartes décisif."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Verrou de pioche",
+            "description": "Vous empêche de piocher plus d'une carte par tour pendant votre propre tour, bloquant l'activation de la Bibliothèque après votre pioche normale."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain et decks Midrange lents, où l'avantage de cartes gratuit T1–T4 enterre l'adversaire dans la guerre d'attrition.",
+            "Miroirs Izzet Sorciers et 5-Color Legends, où accumuler cartes et terrains sans dépenser de mana fait basculer la partie."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn, qui punit sévèrement toute main lente qui garde 7 cartes sans déployer de présence T1–T3.",
+            "Mono-W / Selesnya Humains Aggro, dont la pression dès le T1 vous force à dépenser vos cartes et vous sort de la fenêtre des 7 cartes."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

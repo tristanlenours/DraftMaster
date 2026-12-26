@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.0).",
@@ -98,21 +99,91 @@
         "full-refund"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Channel est une carte de combo explosif héritée du Vintage qui permet, même sans Power 9, de lancer un monstre incolore colossal dès le tour 2 (Emrakul, Ulamog, Kozilek, Karn Liberated, Ugin ou Blightsteel Colossus) en convertissant vos points de vie en mana incolore. Dans ce cube, elle brise totalement le rythme du tour pivot T3.5 lorsqu'elle est entourée de suffisamment de cibles incolores et d'une base de mana garantissant {G}{G}. En revanche, c'est une carte à haut risque : sans gros payoff incolore en main, ou face à du burn/contre-sorts, elle reste morte ou suicidaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne drafter Channel que si vous disposez d'au moins 3 à 4 énormes sorts incolores (Eldrazi, Ugin, Karn, Blightsteel Colossus, Wurmcoil Engine) et d'une base de mana capable de produire {G}{G} dès le tour 2. Souvenez-vous que vous payez les points de vie seulement après la résolution de Channel : si l'adversaire contre Channel, vous ne perdez pas de vie ; mais s'il laisse Channel se résoudre puis contre votre Eldrazi (hors Emrakul, the Aeons Torn qui est incontestable), vous risquez de tomber très bas en vie pour rien ! Contre rouge, gardez au moins 5-7 points de vie de marge contre Lightning Bolt et Fireblast.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "Combo",
+            "description": "En payant 15 points de vie au tour 2, vous LANCEZ réellement Emrakul (incontournable par les contre-sorts) et gagnez le tour supplémentaire pour achever la partie immédiatement."
+          },
+          {
+            "cardName": "Ulamog, the Ceaseless Hunger",
+            "synergyType": "Combo",
+            "description": "Pour 10 points de vie dès le tour 2, Ulamog exile deux permanents adverses (souvent ses deux terrains !) au lancement, verrouillant instantanément la partie."
+          },
+          {
+            "cardName": "Karn Liberated",
+            "synergyType": "Combo",
+            "description": "Pour seulement 7 points de vie, Karn arrive au tour 2, exile un terrain adverse et laisse une marge de vie très confortable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.0",
+            "comment": "Offre une sortie gratuite tour 2-3 vers les Eldrazi, Ugin ou Karn, soutenue par les tuteurs et contre-sorts bleus."
+          },
+          {
+            "colors": [
+              "U",
               "G"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
-            "grade": "D+",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B-",
             "winrateOrScore": "Score 19.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Complète parfaitement un pack d'artefacts incolores (Blightsteel Colossus, Wurmcoil Engine, Myr Battlesphere, Karn)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrer Channel (ou le payoff non-Emrakul lancé juste après) ruine complètement le plan de jeu."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn",
+            "description": "Punit sévèrement la perte massive de points de vie : tomber à 3-5 PV sur Channel vous expose à mourir instantanément sur du burn."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Retire Channel ou le monstre incolore dès le tour 1 avant que la combo ne puisse se déclencher."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp et Selesnya Tokens : peu de contre-sorts ou de burn pour punir un Eldrazi ou un Ugin posé tour 2-3.",
+            "Golgari Rock : incapable de répondre à Emrakul ou Ulamog lancé au tour 2 avant d'avoir assemblé son mana."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : la pression rapide sur vos points de vie et le burn (Lightning Bolt, Fireblast) rendent le paiement de vie extrêmement dangereux.",
+            "Azorius Control et Dimir Tempo : les contre-sorts gratuits (Force of Will, Force of Negation, Daze) et la défausse rendent la combo risquée."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "special-action"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Channel · STA 50 · EN.",
+      "tier": "D",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

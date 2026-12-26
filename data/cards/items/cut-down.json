@@ -68,20 +68,75 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Meilleur anti-bête de tempo à un mana du cube, Cut Down punit précisément la courbe basse du format autour du tour pivot T3-T4. Dans ce Peasant Plus où presque tous les moteurs clés ont une somme force + endurance ≤ 5 (Mischievous Mystic, Arabella, Abandoned Doll, Rosie Cotton of South Lane, Tough Cookie, Sunpearl Kirin), il assure un énorme gain de tempo dès le tour 1. Sa seule vraie limite apparaît en fin de partie face aux gros thons Simic ou Gruul.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Jouez-le proactivement entre les tours 1 et 3, ou en réponse directe à un sort de boost (Monstrous Rage) ou un déclencheur de marqueur +1/+1 (Rosie Cotton of South Lane, Ravenous Squirrel) : si la somme force + endurance dépasse 5 à la résolution, Cut Down échoue. En Dimir, gardez {B} ouvert pour jouer deux sorts dans le même tour et sécuriser le contrôle du tour 2. Évitez de le garder en main trop longtemps contre Gruul ou Simic sous peine de le voir devenir mort.",
+        "keySynergies": [
+          {
+            "cardName": "Halo Forager",
+            "synergyType": "recursion",
+            "description": "Permet de relancer Cut Down depuis le cimetière pour seulement {1}, créant un énorme renversement de tempo."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "tempo",
+            "description": "Un anti-bête à {B} libère le mana nécessaire pour piocher deux cartes dans le même cycle de tour."
+          },
+          {
+            "cardName": "Morbid Opportunist",
+            "synergyType": "payoff",
+            "description": "Convertit un anti-bête à un mana pendant le tour adverse en pioche gratuite immédiate."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C-",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A-",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Permet de répondre à un moteur T2-T3 pour un seul mana tout en gardant de la pioche instantanée ouverte."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Stabilise les débuts de partie contre Boros et Azorius avant que la récursion ne prenne le relais."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Monstrous Rage",
+            "synergyType": "counter",
+            "description": "Donne +3/+1 plus le rôle Monstre (+1/+1) à vitesse d'éphémère, faisant passer la cible au-dessus du seuil de 5 et fizzler Cut Down."
+          },
+          {
+            "cardName": "Tyvar's Stand",
+            "synergyType": "protection",
+            "description": "Confère Défense talismanique ou gonfle force et endurance pour un mana vert, neutralisant Cut Down."
+          },
+          {
+            "cardName": "Plumecreed Escort",
+            "synergyType": "protection",
+            "description": "Confère Défense talismanique avec le Flash, rendant la cible illégale à la résolution."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Go-Wide Aggro & Valiant (tue Heartfire Hero, Arabella et presque toute la courbe T1-T3 en gain de mana)",
+            "Azorius Fliers & Bounce Value (élimine Sunpearl Kirin et Nurturing Pixie à vitesse d'éphémère)"
+          ],
+          "unfavorable": [
+            "Simic Eldrazi Spawn & Ramp (inefficace contre les finishers massifs comme Glacier Godmaw ou Spinewoods Armadillo)",
+            "Gruul Ramp, Fight & Landfall (souvent bloqué dès que les menaces à 4+ mana à forte endurance arrivent)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -72,7 +72,6 @@ test("de la liste physique au tournoi, puis aux decks imprimés en français", a
 
     await page.addInitScript(
       ({ resumeToken, participantId }) => {
-        localStorage.setItem("lmcdeu_colibri_pub_seen", "true");
         if (sessionStorage.getItem("seated")) return;
         sessionStorage.setItem("seated", "true");
         localStorage.setItem("draftmaster_multiplayer_resume_token", resumeToken);

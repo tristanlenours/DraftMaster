@@ -49,7 +49,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Archangel Avacyn est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -76,20 +77,73 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang B (Score : 23.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Archangel Avacyn est à la fois une menace aérienne 4/4 Flash/Vigilance de premier plan pour Orzhov/Mono-W Anges et un piège tactique redoutable au tour 5. Dans un cube où les échanges en combat et les rasages de table décident souvent de la partie, donner l'indestructibilité en éphémère à toute son armée retourne complètement la dynamique. Sa face transformée (Avacyn, the Purifier) inflige 3 dégâts à chaque autre créature et adversaire, ce qui peut balayer les armées d'Elfes ou de Gobelins mais demande de maîtriser le timing pour ne pas décimer vos propres Clercs.",
       "pedagogy": {
-        "howToPlay": "Jouez Archangel Avacyn sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Gardez toujours 5 manas ouverts lorsque vous l'avez en main : lancez-la en réponse à un blocage défavorable ou à un rasage basé sur la destruction comme Day of Judgment. Si vous voulez déclencher sa transformation de manière contrôlée, sacrifiez un non-Ange (comme Selfless Spirit ou un jeton) pendant le tour adverse afin qu'elle se retourne à votre entretien. Attention : si vous avez des petites créatures fragiles (endurance 3 ou moins), évitez de laisser mourir un non-Ange avant de pouvoir encaisser les 3 dégâts symétriques.",
+        "keySynergies": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "combo",
+            "description": "Se sacrifie gratuitement pour déclencher la transformation d'Avacyn tout en rendant vos autres créatures indestructibles face aux 3 dégâts d'Avacyn, the Purifier."
+          },
+          {
+            "cardName": "Righteous Valkyrie",
+            "synergyType": "tribal",
+            "description": "Fait gagner 4 PV à l'arrivée d'Avacyn et son bonus +2/+2 aide vos créatures à survivre à la transformation."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "enabler",
+            "description": "Fournit chaque tour un jeton Serpent non-Ange facile à sacrifier ou bloquer pour déclencher la face retournée à volonté."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
             "winrateOrScore": "Score 23.2",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Ange phare qui protège votre plateau contre les anti-bêtes et punit les attaques imprudentes."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Excellent haut de courbe en Flash pour sauvegarder vos Humains face à un Day of Judgment."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "counter",
+            "description": "Renvoie cette créature légendaire en main gratuitement, neutralisant sa présence et réinitialisant sa transformation."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile Avacyn pour 1 mana en réponse à son arrivée ou sa transformation, contournant son indestructibilité."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre Avacyn sur la pile et laisse l'adversaire subir le rasage de table ou le mauvais blocage qu'il comptait punir."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins et Golgari Elfes, dont les armées à faible endurance sont décimées par les 3 dégâts de sa face transformée.",
+            "Decks midrange cherchant des échanges en combat ou jouant Day of Judgment."
+          ],
+          "unfavorable": [
+            "Decks blancs avec Karakas, Swords to Plowshares ou Sunfall qui ignorent l'indestructibilité.",
+            "Izzet Sorciers avec contre-sorts ouverts capables de punir un tour 5 passé sans rien jouer."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -155,6 +209,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Archangel Avacyn · SLD 1156 · EN.",
+      "tier": "B-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Archange Avacyn // Avacyn, la purificatrice",

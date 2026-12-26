@@ -67,20 +67,65 @@
         "deprecated-mechanics"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Shallow Grave est le sort de réanimation le plus explosif du cube en vitesse d'éphémère : pour {1}{B}, il ramène la créature du dessus de votre cimetière avec la célérité avant de l'exiler à la prochaine étape de fin. Cette vitesse d'éphémère ouvre deux lignes dévastatrices propres à cedric_cube : attaquer dès le tour 2 avec Griselbrand (7 PV + 14 cartes piochées) ou Archon of Cruelty (double déclencheur ETB + attaque), et surtout réanimer Emrakul, the Aeons Torn ou Ulamog, the Infinite Gyre en réponse à leur propre déclencheur de remélange ! En contrepartie, c'est un sort tout-ou-rien qui exige une gestion rigoureuse de l'ordre du cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Règle Magic essentielle : lorsque Shallow Grave est dans votre deck, ne réorganisez jamais l'ordre de votre cimetière, car il réanime uniquement la créature la plus haute. Avec Emrakul, the Aeons Torn ou Ulamog, the Infinite Gyre, défaussez-le (ou utilisez Entomb) puis lancez Shallow Grave en réponse au déclencheur qui remélange le cimetière : vous attaquez immédiatement avec Annihilator ! Évitez de lancer Shallow Grave à la fin du tour adverse si vous voulez attaquer, car la créature serait exilée à l'étape de fin en cours ; lancez-le pendant votre tour (ou en bloquant par surprise).",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "En éphémère, place exactement la bonne créature tout en haut du cimetière juste avant Shallow Grave."
+          },
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "combo",
+            "description": "Shallow Grave répond au déclencheur de remélange d'Emrakul pour infliger 15 dégâts volants et Annihilator 6 dès le tour 2."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "payoff",
+            "description": "La célérité permet d'attaquer pour 7 Lien de vie et de piocher 14 cartes dans le même tour avant son exil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Dimir Reanimator",
             "grade": "A-",
             "winrateOrScore": "Score 28.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet des sorties T2 léthales avec célérité et exploite les Eldrazi en réponse à leur déclencheur de remélange."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Flashée en réponse, elle exile la créature avant même qu'elle ne touche le champ de bataille."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "En éphémère avant l'étape des attaquants, elle empêche l'attaque de Griselbrand ou Archon et fait de Shallow Grave un 2-pour-1 défavorable."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counterplay",
+            "description": "Contre facilement la fenêtre combo tout-ou-rien dès les tout premiers tours."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks ramp et midrange lents (Simic, Golgari, Selesnya) incapables d'interagir en éphémère au tour 2-3.",
+            "Matchups de course où un seul tour de Griselbrand ou d'Emrakul avec célérité plie la partie sur-le-champ."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo dotés de contre-sorts peu chers, Containment Priest et Swords to Plowshares.",
+            "Decks avec hate cimetière instantanée (Endurance, Scavenging Ooze, Dauthi Voidwalker)."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

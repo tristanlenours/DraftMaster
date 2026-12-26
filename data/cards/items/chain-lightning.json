@@ -38,7 +38,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 38.0).",
@@ -61,15 +62,14 @@
       "fit": "support",
       "tier": "A-",
       "archetypes": [
-        "nico:vintage_staple",
-        "nico:boros_aggro"
+        "nico:vintage_staple"
       ],
       "synergyTags": [
         "single-target-instant-sorcery",
         "lightning-bolt-redux",
         "chain-spell"
       ],
-      "scoreModifier": 4,
+      "scoreModifier": 0,
       "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
       "pedagogy": {
         "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
@@ -85,8 +85,8 @@
           }
         ]
       },
-      "metaBonus": 4,
-      "metaRole": "support"
+      "metaBonus": 0,
+      "metaRole": "neutral"
     },
     "hugues_pauper": {
       "cubeKey": "hugues_pauper",
@@ -104,20 +104,74 @@
         "chain-spell"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Quasi-clone de Lightning Bolt en rituel, Chain Lightning offre l'un des meilleurs rendements mana du cube : 3 dégâts à n'importe quelle cible pour {R}. Avant et autour du tour pivot T4-T5, il dégage presque toute créature jusqu'au tour 3 ou pousse les dégâts décisifs au visage, ses seules limites étant sa vitesse de rituel et sa clause de copie à {R}{R}.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Contre un adversaire sans mana rouge, ignorez la clause de copie et jouez-le librement pour maximiser votre tempo. En revanche, face à un joueur Rouge ayant {R}{R} ouverts, ne le lancez jamais imprudemment dans sa tête ou sur sa créature : il pourrait payer {R}{R} pour renvoyer 3 dégâts dans votre meilleure menace (ou vous achever) ! Attendez qu'il soit tap-out, ou n'ayez aucune créature à perdre avant de déclencher l'échange.",
+        "keySynergies": [
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "synergie",
+            "description": "Inflige 4 dégâts totaux pour un seul mana rouge dans un plan burn/tempo."
+          },
+          {
+            "cardName": "Izzet Chronarch",
+            "synergyType": "récursion",
+            "description": "Remonter un blast à 3 dégâts pour {R} double votre portée de finition au tour 5-6."
+          },
+          {
+            "cardName": "Treasure Cruise",
+            "synergyType": "valeur",
+            "description": "Sort à 1 mana ultra-rentable qui alimente vite la Fouille de Treasure Cruise pour recharger en burn."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Red Deck Wins",
             "grade": "A+",
             "winrateOrScore": "Score 38.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Deuxième Lightning Bolt du cube : rentabilité mana inégalée pour ouvrir le board ou finir l'adversaire."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A+",
+            "winrateOrScore": "Score 38.0",
+            "comment": "Meilleur rapport dégâts/mana pour alimenter les synergies sorts et charger Treasure Cruise."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "gain de vie",
+            "description": "Annule plus qu'un Chain Lightning complet grâce à ses 4 points de vie tout en posant un bloqueur 2/1."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-sort",
+            "description": "En tant que rituel, Chain Lightning s'expose plus facilement au contre gratuit si vous engagez tout votre mana."
+          },
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "prévention",
+            "description": "Prévient l'intégralité des dégâts rouges pour le tour, y compris gratuitement depuis le cimetière via Flashback."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies et White Weenie : détruit elfes et menaces clés pour 1 mana en créant un avantage de tempo massif.",
+            "Azorius Fliers & ETB Value : abat Kor Skyfisher, Mulldrifter et Mist Raven pour {R}."
+          ],
+          "unfavorable": [
+            "Red Deck Wins miroir : la clause de copie à {R}{R} peut se retourner brutalement contre vous si vous manquez de prudence.",
+            "Orzhov Extort & Drain : les gains de vie de Lone Missionary, Gray Merchant et Extorsion amortissent les 3 dégâts."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -152,6 +206,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "lightning-bolt-redux",
+        "chain-spell"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative. Chain Lightning · PD2 16 · EN.",
+      "tier": "A-",
       "metaBonus": 4,
       "metaRole": "support"
     }

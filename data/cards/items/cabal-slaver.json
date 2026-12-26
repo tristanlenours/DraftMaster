@@ -69,20 +69,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 15.4) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Cabal Slaver est une carte de niche pensée comme pont entre le splash noir de Rakdos Gobelins et les types Humain/Clerc du cube, transformant chaque attaque de Gobelin non bloquée en défausse adverse. Arrivant au tour 3 juste avant le tour pivot T4, elle souffre toutefois d'un corps 2/1 extrêmement fragile, ne fait rien seule et ne porte même pas le type Gobelin pour profiter de vos seigneurs tribaux. Dans un environnement aussi explosif, c'est une pièce très faible (« win-more ») qui ne se justifie que si votre deck regorge déjà de jetons Gobelins ou de Changelins évasifs.",
       "pedagogy": {
-        "howToPlay": "Jouez Cabal Slaver sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne posez jamais Cabal Slaver sur un plateau vide au tour 3 : déployez d'abord des Gobelins à bas coût ou un Changelin aux tours 1–2 afin de déclencher la défausse dès le tour où il arrive en jeu, avant que l'adversaire ne puisse le tuer. Gardez-le hors du combat comme un simple enchantement statique et ne forcez pas un splash noir uniquement pour lui si votre base de mana Rakdos n'est pas déjà très stable.",
+        "keySynergies": [
+          {
+            "cardName": "Changeling Outcast",
+            "synergyType": "evasion",
+            "description": "Imblocable pour 1 mana et comptant comme un Gobelin grâce au Changeling, il garantit un déclencheur de défausse chaque tour dès l'arrivée de Cabal Slaver."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "token_engine",
+            "description": "Produit un jeton Gobelin par tour qui attaque immédiatement, mettant l'adversaire sous pression constante entre sacrifier ses bloqueurs ou perdre sa main."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "token_engine",
+            "description": "Inonde le champ de bataille de jetons Gobelins ; même une poignée d'attaquants qui passent les bloqueurs suffisent à vider intégralement la main adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "D",
+            "winrateOrScore": "Score 15.4",
+            "comment": "Seul archétype capable de déclencher son effet de manière fiable, mais son corps 2/1 fragile pour 3 manas et l'absence du type Gobelin en font un choix très situationnel."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
             "grade": "F",
             "winrateOrScore": "Score 15.4",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Malgré son type Clerc, sa capacité est totalement inerte sans Gobelins ni Changelins ; ne le jouez pas dans cet archétype."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "removal",
+            "description": "Inflige 2 blessures à Cabal Slaver (2/1) et 1 blessure à un jeton ou un Gobelin à 1 d'endurance, vous infligeant un 2-pour-1 dévastateur dès le tour 2–3."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "sweeper",
+            "description": "Même lancé pour X = 1, il balaie simultanément Cabal Slaver et tous vos jetons Gobelins 1/1 tout en regagnant des points de vie."
+          },
+          {
+            "cardName": "Authority of the Consuls",
+            "synergyType": "tempo_hate",
+            "description": "Fait arriver tous vos Gobelins engagés et offre un tampon de points de vie, cassant le rythme nécessaire pour connecter avant que l'adversaire ne stabilise."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo et 5-Color Chromatic Legends : vider leur main dès les tours 3–4 prive ces decks réactifs de leurs contre-sorts, piocheurs et bombes de fin de partie.",
+            "Temur/5-Color Dragons Ramp & Bombes : contre leurs premiers tours de rampe pauvres en bloqueurs au sol, quelques attaques de Gobelins suffisent à défausser leurs Dragons avant qu'ils ne puissent les lancer."
+          ],
+          "unfavorable": [
+            "Mono-W / Selesnya Humains Aggro et Golgari Elfes Ramp & Swarm : leurs nombreux bloqueurs bon marché empêchent vos Gobelins de passer et punissent durement le tempo perdu sur un 2/1 pour 3 manas.",
+            "Orzhov/Mono-W Anges & Clercs : leurs créatures défensives et leur gain de vie verrouillent le sol pendant que leurs menaces volantes dominent les airs sans que Cabal Slaver puisse peser sur la course."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

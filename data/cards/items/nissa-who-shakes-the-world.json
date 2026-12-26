@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.0).",
@@ -105,23 +106,93 @@
         "cycle-war-gatewatch"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des moteurs de mana et des finishers les plus dominants du cube (Tier A-), véritable pilier de Green Ramp & Natural Order. Dès son arrivée au tour 3-4 (grâce aux dorks), elle double le mana de toutes vos Forêts (y compris les bilands, shocklands et triomes de type Forêt !), dégage un terrain pour en faire une 3/3 vigilance célérité et monte à 6 de loyauté — ce qui la rend presque impossible à tuer au combat. Elle ferme la partie toute seule en trois tours tout en propulsant vos Hydroid Krasis, Craterhoof Behemoth ou Ugin au tour suivant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Maximisez le nombre de terrains de type Forêt dans votre deck (Forêts de base, Tropical Island, Bayou, Breeding Pool, Overgrown Tomb, Triomes verts) pour exploiter son passif. Le tour où vous la posez, animez une Forêt avec son +1 pour la dégager : vous récupérez immédiatement {G}{G} (grâce au passif) pour lancer un sort ou garder Counterspell/removal ouvert, tout en ayant un bloqueur 3/3 vigilance ! Évitez d'animer tous vos terrains contre un deck blanc ou noir qui joue Wrath of God ou Toxic Deluge : animez-en un ou deux à la fois pour ne pas perdre toute votre base de mana sur un sweeper.",
+        "keySynergies": [
+          {
+            "cardName": "Hydroid Krasis",
+            "synergyType": "payoff",
+            "description": "Le mana doublé des Forêts permet de lancer un Krasis géant (X=6 ou plus) dès le tour suivant pour piocher et gagner des points de vie."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "payoff",
+            "description": "Nissa fournit à la fois le mana pour le lancer rapidement et des terrains-créatures supplémentaires pour amplifier le bonus létal."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "payoff",
+            "description": "Convertit directement l'explosion de mana de Nissa en dégâts directs létaux hors phase de combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A+",
+            "winrateOrScore": "Score 31.0",
+            "comment": "Carte maîtresse de l'archétype : double le mana vert, protège sa propre loyauté et tue rapidement."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
             "grade": "A-",
             "winrateOrScore": "Score 31.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher de premier ordre dans les bases de mana riches en Forêts (Bayou, Overgrown Tomb)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "counter",
+            "description": "Détruit tous les terrains que vous avez animés en créatures, transformant un sweeper classique en véritable Armageddon partiel."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "counter",
+            "description": "Élimine Nissa pour 2 manas en éphémère malgré sa haute loyauté de 6."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "counter",
+            "description": "Gère proprement Nissa pour 3 manas avant qu'elle ne puisse doubler votre mana au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : sa loyauté de 6, ses 3/3 célérité et son explosion de mana débordent les contres et les removals ciblés.",
+            "Orzhov Midrange & Recursion : génère une 3/3 vigilance chaque tour et double la mana, écrasant les échanges 1-pour-1."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : à 5 manas, elle arrive trop tard si l'adversaire a déjà posé Griselbrand ou Archon of Cruelty au T2.",
+            "Izzet Spells & Tempo : les contre-sorts à 2 manas (Counterspell, Remand, Mana Drain) punissent fortement un sort à 5 manas."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "untapper-land",
+        "untapper",
+        "cycle-war-gatewatch"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Nissa, Who Shakes the World · SLD 518 · EN.",
+      "tier": "B+",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

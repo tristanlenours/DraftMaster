@@ -96,20 +96,75 @@
         "peek-library"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Un véritable couteau suisse à 0 mana qui relie au moins quatre archétypes majeurs du cube. Elle déclenche gratuitement les payoffs de sorts non-créature (Third Path Iconoclast, Coruscation Mage), nourrit Rakdos Artefacts & Sacrifice (Oni-Cult Anvil, Marionette Apprentice), alimente la « deuxième carte piochée » (Mischievous Mystic) au tour suivant et remplit le cimetière en type artefact pour Dragon's Rage Channeler. Son seul défaut est sa pioche différée qui peut masquer le contenu de votre main de départ et ralentir légèrement la réaction immédiate.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Sacrifiez-la pendant le tour adverse pour piocher à votre prochain entretien : combinée à votre étape de pioche normale, vous piochez automatiquement 2 cartes durant votre tour sans dépenser de mana, déclenchant Mischievous Mystic ! Inversement, si vous jouez avec des effets de mélange (Fabled Passage, paysages), regardez le dessus de votre propre bibliothèque avant de décider de mélanger ou non. Contre Dimir ou Izzet, regardez le dessus de la bibliothèque adverse pour savoir si vous devez jouer autour d'un contre-sort.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "moteur",
+            "description": "Sacrifier Mishra's Bauble déclenche la création d'un Construct 1/1 par Oni-Cult Anvil (puisqu'un artefact a quitté le jeu sous votre contrôle ce tour) tout en piochant une carte."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "combo",
+            "description": "En la sacrifiant durant le tour adverse, sa pioche à votre entretien + votre pioche du tour déclenchent Mischievous Mystic gratuitement."
+          },
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "enabler",
+            "description": "Déclenche Surveil 1 gratuitement et met immédiatement le type Artefact au cimetière pour activer le Délire (3/3 vol)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Artefact gratuit à sacrifier soi-même ou à Oni-Cult Anvil tout en remplaçant la carte."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "A-",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Sort non-créature à 0 mana idéal pour déclencher Third Path Iconoclast, Coruscation Mage et Dragon's Rage Channeler."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "hate",
+            "description": "Exile Mishra's Bauble du cimetière pour empêcher le Délire de Dragon's Rage Channeler ou la récursion d'artefacts."
+          },
+          {
+            "cardName": "Kappa Tech-Wrecker",
+            "synergyType": "hate",
+            "description": "Peut forcer le sacrifice prématuré de la Bauble si vous essayiez de la garder en jeu pour l'affinité ou Oni-Cult Anvil."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "hate",
+            "description": "Exile le cimetière pour annuler la contribution de la Bauble au Délire ou au Forage (Feed the Cycle)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Draw-Two & Control : offre de l'information gratuite sur la pioche adverse et déclenche vos propres moteurs sans craindre les contre-sorts.",
+            "Orzhov Recursion & ETB Grind : lisse les sorties et génère des déclencheurs gratuits dans les parties d'attrition."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : n'affecte pas le board seule ; une main trop chargée en cantrips lents peut se faire déborder.",
+            "Gruul Ramp, Fight & Landfall : ne fournit aucune interaction directe face à une menace à 4 manas au tour 3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

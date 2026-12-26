@@ -70,20 +70,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Carte-pont originale entre Golgari Elfes et Gruul Loups, combinant un corps massif 5/5 pour 4 manas et un mana sink répétable qui crée des Loups 2/2 contact mortel. Dans un cube où Elvish Archdruid et Gaea's Cradle produisent énormément de mana vert, elle transforme l'excédent en armée de bloqueurs létaux. Sa contrainte « Champion an Elf » reste cependant risquée face aux anti-créatures instantanés.",
       "pedagogy": {
-        "howToPlay": "Jouez Wren's Run Packmaster sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne la lancez jamais si vous ne contrôlez qu'un seul Elfe face à un adversaire ayant du mana ouvert pour le tuer en réponse au déclencheur de Champion (ce qui vous forcerait à sacrifier la Packmaster). Privilégiez d'exiler un jeton Elfe ou une créature avec effet d'arrivée (Llanowar Visionary, Reclamation Sage) afin de regagner de la valeur quand la Packmaster quitte le champ de bataille.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Moteur de mana",
+            "description": "Fournit le type Elfe et la montagne de mana vert nécessaire pour activer plusieurs jetons Loups contact mortel par tour."
+          },
+          {
+            "cardName": "Llanowar Visionary",
+            "synergyType": "Valeur d'arrivée",
+            "description": "Cible idéale à exiler avec Champion pour repiocher une carte lorsque la Packmaster quitte le jeu."
+          },
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "Synergie Loups",
+            "description": "Les jetons Loups 2/2 contact mortel créés en fin de tour adverse déclenchent sa pioche et sont cauchemardesques à bloquer."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "B"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bon mana sink de milieu de partie, mais exposé au risque de 2-pour-1 sur le Champion."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Jouable uniquement si votre deck comporte assez de dorks Elfes ou Changelins pour payer le Champion."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Punition de Champion",
+            "description": "Peut exiler votre seul Elfe en réponse au déclencheur Champion pour infliger un 2-pour-1 immédiat."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Punition de Champion",
+            "description": "Tue un dork Elfe en réponse au déclencheur Champion, forçant le sacrifice de la 5/5."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Anti-créature",
+            "description": "Détruit la 5/5 pour 2 manas avant qu'elle ne puisse activer son générateur de Loups."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange (des jetons 2/2 contact mortel verrouillent totalement les combats au sol)",
+            "Mono-W / Selesnya Humains Aggro (le corps 5/5 et les bloqueurs contact mortel stoppent l'assaut terrestre)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (très punie par les anti-créatures en réponse au déclencheur Champion)",
+            "Orzhov/Mono-W Anges & Clercs (le contact mortel au sol ne gêne pas les Anges volants)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

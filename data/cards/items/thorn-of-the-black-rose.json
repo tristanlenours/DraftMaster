@@ -76,20 +76,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Thorn of the Black Rose est l'une des cartes les plus dominantes de Huge's Pauper Cube : elle introduit la mécanique du Monarque pile au tour pivot T4, garantissant une carte supplémentaire à chaque fin de tour tant que vous conservez la couronne. Son corps 1/3 contact mortel verrouille le combat terrestre contre les créatures de toute taille et résiste aux sweepers à 2 dégâts. En revanche, elle ne défend pas les airs ni l'Ombre : perdre la monarchie le tour suivant peut retourner la partie contre vous.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne posez jamais Thorn of the Black Rose les yeux fermés si l'adversaire contrôle déjà un volant, une créature à Ombre ou deux attaquants prêts à vous voler la couronne : nettoyez d'abord la menace évasive ou gardez Snuff Out / un removal gratuit en main. Une fois le monarque acquis, privilégiez les échanges défensifs pour protéger la couronne : chaque tour en tant que monarque enterre l'adversaire sous le card advantage. Si l'adversaire vous la vole, rejouer Thorn via Kor Skyfisher ou Deputy of Acquittals vous la rend instantanément sans même combattre.",
+        "keySynergies": [
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Protection de monarchie",
+            "description": "Défend la monarchie à zéro mana le tour même où vous engagez quatre terrains pour poser Thorn."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Nettoyage de table",
+            "description": "L'endurance de 3 de Thorn survit à deux activations par tour pour nettoyer les volants et les créatures à Ombre adverses."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Moteur Blink/Rejeu",
+            "description": "Remonte Thorn of the Black Rose en main pour reprendre la monarchie immédiatement si l'adversaire réussit à la voler."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Rakdos Pestilence Attrition",
             "grade": "A+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur de pioche absolu du deck, parfaitement protégé par vos nombreux removals et Pestilence."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A+",
+            "winrateOrScore": "Score 27.8",
+            "comment": "S'accorde avec les bloqueurs volants blancs et Kor Skyfisher pour verrouiller ou reprendre la couronne."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Faerie Seer",
+            "synergyType": "Vol de monarchie",
+            "description": "Un volant tour 1 qui passe facilement par-dessus Thorn pour vous voler la monarchie dès le tour suivant."
+          },
+          {
+            "cardName": "Dauthi Slayer",
+            "synergyType": "Vol de monarchie",
+            "description": "Attaquant imblocable grâce à l'Ombre qui s'empare de la couronne sans que le contact mortel puisse intervenir."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn anti-créature",
+            "description": "Inflige exactement 3 dégâts pour éliminer Thorn et ouvrir la brèche vers votre couronne."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : le contact mortel décourage les gros attaquants terrestres et la monarchie submerge ramp de cartes.",
+            "Gruul Stompy : manque d'évasion aérienne et peine à passer un bloqueur 1/3 contact mortel sans perdre sa meilleure menace."
+          ],
+          "unfavorable": [
+            "Dimir Evasion & Ninjutsu Tempo : les créatures volantes et à ombre volent très facilement la monarchie.",
+            "Azorius Fliers & ETB Value : les volants blancs et bleus contestent immédiatement la couronne au-dessus du sol."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

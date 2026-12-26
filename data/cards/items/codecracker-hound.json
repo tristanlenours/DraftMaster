@@ -74,20 +74,75 @@
         "castable-from-nonhand"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur de valeur bleu calibré pour le tour pivot T3-T4 : son ETB sélectionne la meilleure des deux cartes du dessus tout en alimentant le cimetière, et Warp {2}{U} permet de doubler cet effet sur deux tours. Attention aux règles : il « met » la carte en main sans la piocher, donc il ne déclenche pas les payoffs de deuxième pioche, mais il excelle dans les shells Bounce et Cimetière. Son corps 2/1 fragile l'empêche toutefois de stabiliser seul contre l'aggro.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Lancez-le avec Warp {2}{U} au tour 3 si le plateau est calme pour sécuriser deux sélections de cartes, ou remontez-le en main avec Sunpearl Kirin avant l'étape de fin pour esquiver l'exil de Warp. Privilégiez d'envoyer au cimetière une carte récursive ou un sort qui réduit vos coûts plutôt qu'un simple terrain superflu. Contre Boros, jouez-le directement sans Warp si vous avez besoin du bloqueur 2/1 immédiat.",
+        "keySynergies": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "bounce",
+            "description": "Remonte Codecracker Hound en main avec Flash (même avant l'exil de Warp) pour réinitialiser son ETB de sélection."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "bounce",
+            "description": "Recycle le chien pour un seul mana blanc afin de filtrer à nouveau le dessus de la bibliothèque."
+          },
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "graveyard",
+            "description": "Permet de mettre directement Sneaky Snacker au cimetière via l'ETB pour le ramener gratuitement ensuite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.5",
+            "comment": "Excellente cible de rebond ou de Warp pour creuser son deck tout en gardant un flux de créatures à ETB."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
             "grade": "B",
             "winrateOrScore": "Score 28.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Alimente le cimetière pour Sneaky Snacker et Swallowed by Leviathan tout en filtrant les réponses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fungal Infection",
+            "synergyType": "removal",
+            "description": "Élimine le 2/1 pour un mana tout en laissant un jeton Saproling 1/1 sur le plateau."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Détruit proprement cette créature de total force+endurance 3 pour un seul mana noir."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "sweeper",
+            "description": "Inflige 1 dégât à tout votre plateau et balaie Codecracker Hound en dommage collatéral."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : l'avantage en cartes via Warp surpasse les échanges un-pour-un lents.",
+            "Dimir Draw-Two & Control : menace bon marché qui remplace sa carte et force un trade favorable."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : un corps 2/1 pour 3 mana est trop lent et fragile face à la pression T1-T2.",
+            "Selesnya Go-Wide & Anthems : se fait facilement déborder avant de pouvoir rentabiliser le deuxième lancement depuis l'exil."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

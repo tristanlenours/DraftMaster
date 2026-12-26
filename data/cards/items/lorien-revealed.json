@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "titou_arena_peasant_plus"
+    "titou_arena_peasant_plus",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.0).",
@@ -105,23 +106,93 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Dans ce cube Peasant Plus où les terrains doubles sont des shocklands, Lórien Revealed est à la fois un fixeur de mana fiable dès le tour 1 via le Recyclage d'Île pour {1} et un moteur de pioche décisif en fin de partie. Passé le tour pivot T3-T4, piocher 3 cartes d'un coup fait basculer les matchs d'attrition tout en déclenchant d'un seul sort les payoffs de deuxième et troisième carte piochée. Sa limite reste sa vitesse de rituel à 5 mana, qui expose à une fenêtre de contre-jeu si vous vous dégagez complètement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "N'hésitez pas à compter Lórien Revealed presque comme un terrain en construction de deck et à le recycler dès le tour 1 pour chercher un shockland (Watery Grave, Steam Vents, Hallowed Fountain ou Breeding Pool) qui arrive engagé sans perdre de tempo. Gardez-le en main pour le lancer à 5 mana uniquement lorsque votre base de mana est assurée et que le plateau est stabilisé, idéalement avec un payoff de pioche en jeu ou un Sneaky Snacker au cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Sneaky Snacker",
+            "synergyType": "combo",
+            "description": "Lancer Lórien Revealed fait piocher 3 cartes d'un coup, ce qui suffit à lui seul à ramener gratuitement tous vos Sneaky Snacker du cimetière sur le champ de bataille."
+          },
+          {
+            "cardName": "Watery Grave",
+            "synergyType": "mana-fixing",
+            "description": "Le Recyclage d'Île pour {1} peut chercher n'importe quel terrain avec le sous-type Île, fixant vos deux couleurs dès le tour 1."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "payoff",
+            "description": "Pioche largement de quoi déclencher la création de jeton Fée 1/1 volant tout en remplissant votre main pour les tours suivants."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "B",
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A-",
             "winrateOrScore": "Score 29.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Fixe le mana tôt sur Watery Grave et déclenche Sneaky Snacker ainsi que Mischievous Mystic d'un seul coup en fin de partie."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B+",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Cherche Steam Vents pour {1} en alimentant le cimetière, puis recharge la main une fois la table stabilisée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contrer ce rituel à 5 mana pour {U}{U} inflige une perte de tempo colossale."
+          },
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "counter",
+            "description": "Punit sévèrement le fait de se dégager au tour 5 pour piocher à vitesse de rituel."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "tempo",
+            "description": "Renvoie le sort en main pour 2 mana en piochant une carte, vous faisant perdre tout votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind et Golgari Food : dans les matchs longs d'attrition, piocher 3 cartes brise la parité de ressources.",
+            "Dimir Control miroir : la modularité entre fixer son mana tôt et recharger sa main tard est décisive."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro : vous n'aurez presque jamais le temps de payer 5 mana en rituel, vous forçant à le recycler tôt.",
+            "Azorius Fliers & Bounce : les menaces flash et contre-sorts punissent un tour 5 passé à se dégager."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "burst-draw",
+        "draw",
+        "card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Lórien Revealed · LTR 60 · EN.",
+      "tier": "B+",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.8).",
@@ -108,21 +109,91 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tourach, Dread Cantor est un cauchemar pour les decks blancs et contrôle de cedric_cube : pour {1}{B}, c'est une 2/1 Protection contre le blanc qui grossit à chaque défausse adverse, et kické pour {1}{B}{B}{B} (4 manas) il impose un Hymn to Tourach (2 cartes défaussées au hasard) tout en arrivant directement 4/3 Protection contre le blanc ! Dans un environnement où Swords to Plowshares, Solitude, Path to Exile, Skyclave Apparition et The Wandering Emperor constituent la colonne vertébrale des réponses blanches, Tourach est souvent virtuellement intouchable pour Azorius, Orzhov ou Boros. Son coût de Kick triple noir demande toutefois une base de mana très solide en noir.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre un deck blanc ou lent, résistez à l'envie de le poser nu au tour 2 si vous pouvez atteindre {1}{B}{B}{B} au tour 4 : le mode kické génère immédiatement un 3-pour-1 (une 4/3 pro-blanc + 2 cartes défaussées au hasard). Si vous le jouez au tour 2, soutenez-le au tour 3 par Thoughtseize, Hymn to Tourach ou Liliana of the Veil pour le faire passer hors de portée de Lightning Bolt. Attention au piège en miroir ou contre Rouge : en réponse au déclencheur de Kick (avant que l'adversaire ne se défausse), Tourach n'est encore qu'une 2/1 vulnérable à un Lightning Bolt ou un Orcish Bowmasters !",
+        "keySynergies": [
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "synergy",
+            "description": "Fait grossir Tourach de +2/+2 instantanément tout en dépouillant la main adverse dès le tour 3."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "engine",
+            "description": "Son +1 fait grossir Tourach chaque tour tout en verrouillant les ressources de l'adversaire."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Nettoie le contre-sort ou le removal non-blanc adverse tout en plaçant un marqueur +1/+1 sur Tourach."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
             "winrateOrScore": "Score 22.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Reine de l'attrition : détruit la main adverse au T4 puis domine le plateau face aux decks blancs."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Brille en synergie avec Thoughtseize et Liliana, offrant une menace difficile à gérer qui punit Contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "sweeper",
+            "description": "Ne cible pas, donc ignore la Protection contre le blanc et ne peut pas être contré."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Lancé en réponse au déclencheur du Kick (ou sur un Tourach non kické), il le tue tant qu'il est encore 2/1."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Ne cible pas et élimine proprement un Tourach kické 4/3 ou plus pour seulement 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control/Blink, Selesnya Tokens et Boros Aggro dont les removals blancs (Swords to Plowshares, Solitude, Skyclave Apparition) et bloqueurs blancs ne peuvent ni le cibler ni le bloquer.",
+            "Matchups midrange lents dévastés par la défausse aléatoire du Kick au tour 4."
+          ],
+          "unfavorable": [
+            "Decks bleus avec contre-sorts (Mana Drain, Counterspell) qui punissent violemment un investissement de 4 manas sur le Kick.",
+            "Decks rouges ou noirs riches en removals non-blancs (Lightning Bolt, Sheoldred's Edict, Dismember) et créatures rapides."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "more-expensive-than-mv",
+        "intervening-if-clause",
+        "triggered-ability"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Tourach, Dread Cantor · MH2 402 · EN.",
+      "tier": "C+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

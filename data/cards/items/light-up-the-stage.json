@@ -65,20 +65,74 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C+ (Score : 21.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Light Up the Stage est le meilleur moteur de recharge de main des decks rouges agressifs du cube. Grâce au Spectacle à {R}, il devient un « piocher 2 cartes pour 1 mana » dès qu'un adversaire a perdu des points de vie ce tour-ci, permettant même de jouer les terrains exilés jusqu'à la fin de votre tour suivant. C'est la clé pour ne jamais s'essouffler autour du tour pivot T4 face aux antibêtes et sweepers.",
       "pedagogy": {
-        "howToPlay": "Jouez Light Up the Stage sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez toujours Light Up the Stage en deuxième phase principale après votre phase de combat afin d'activer le Spectacle à {R} et de ne pas gaspiller un terrain que vous pourriez révéler (si vous n'avez pas encore posé votre terrain du tour, attendez justement de l'avoir lancé !). Évitez de le lancer au tour 2 sans mana libre si votre courbe comporte des cartes coûteuses que vous risqueriez de ne pas pouvoir jouer au tour 3.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "spectacle-enabler",
+            "description": "Garantit des dégâts dès le tour 1 ou 2 pour activer Spectacle à {R} de manière ultra-fiable."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "spectacle-enabler",
+            "description": "Permet de déclencher Spectacle à volonté même lorsque le sol est bloqué, en sacrifiant un simple jeton pour 1 dégât."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "curve-synergy",
+            "description": "Active Spectacle à 1 mana tout en profitant d'une courbe très basse facile à rejouer depuis l'exil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Indispensable pour recharger sa main pour un seul mana rouge et maintenir une pression constante après le tour 3."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "C+",
             "winrateOrScore": "Score 21.2",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Bonne pioche bon marché dans les versions tempo qui mettent des dégâts précoces (Delver, Sprite Dragon, Bolt)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "countermagic",
+            "description": "Contre proprement ce rituel pour 1 mana bleu, privant le deck aggro de son second souffle."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax-hate",
+            "description": "Alourdit le coût de Spectacle à {1}{R} et rend plus difficile le fait de lancer les deux cartes exilées dans la fenêtre impartie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "countermagic",
+            "description": "Coupe net la recharge de main du joueur rouge en milieu de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : compense les échanges 1-pour-1 et les antibêtes noirs en gardant un flux constant de menaces.",
+            "Izzet Sorciers Spells & Tempo : si le sort résout, le gain de cartes à 1 mana met le contrôle sous forte pression de ressources."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : des bloqueurs rapides empêchent parfois d'infliger des dégâts pour activer le Spectacle à {R}.",
+            "Mono-W / Selesnya Humains Aggro : quand vous êtes sur la défensive, payer 3 manas plein pot pour un rituel qui n'affecte pas le plateau est trop lent."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

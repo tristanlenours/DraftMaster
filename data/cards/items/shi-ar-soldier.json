@@ -75,20 +75,73 @@
         "protection"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Shi'ar Soldier est le moteur de bounce répétable d'Azorius Fliers & Bounce Value : pour {1}{U}, ce volant 1/3 bloque les petites créatures aériennes ou terrestres et vous permet, pour {U} par tour, de remonter n'importe quel autre permanent à ETB en main. Bien qu'un peu lente en solo, elle transforme Thraben Inspector, Cryogen Relic ou Annex Sentry en machine à valeur infinie dès le tour 3-4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Attention à la restriction de timing : sa capacité ne s'active que pendant VOTRE tour, elle ne peut donc pas sauver une créature d'un antibête pendant le tour adverse ! Activez-la en phase principale pour remonter Cryogen Relic, Novice Inspector ou Annex Sentry et les rejouer dans la foulée. Son endurance de 3 lui permet de rester dégagée comme bloqueur solide contre Boros tant que vous n'avez pas besoin de boucler vos ETB.",
+        "keySynergies": [
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "repeatable_bounce",
+            "description": "Permet de payer {2}{U}{U} chaque tour pour piocher deux cartes en boucle sans jamais s'essouffler."
+          },
+          {
+            "cardName": "Novice Inspector",
+            "synergyType": "etb_value",
+            "description": "Génère un nouveau jeton Indice chaque tour pour {W}{U}, alimentant vos pioches et vos synergies artefacts."
+          },
+          {
+            "cardName": "Annex Sentry",
+            "synergyType": "etb_value",
+            "description": "Permet de déplacer l'exil sur une nouvelle menace adverse plus dangereuse en remontant puis rejouant la Sentinelle."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D+",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B-",
             "winrateOrScore": "Score 23.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Moteur répétable qui recycle vos ETB tour après tour tout en tenant les airs avec son endurance de 3."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "C",
+            "winrateOrScore": "Score 23.7",
+            "comment": "Correcte dans une version centrée sur les ETB (Eldrazi Repurposer) pour multiplier les Rejetons Eldrazi chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "cheap_removal",
+            "description": "Élimine Shi'ar Soldier (1/3, somme 4) pour un seul mana noir avant qu'elle ne puisse activer son moteur."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "cheap_removal",
+            "description": "La tue proprement avec -3/-3 en Flash dès son arrivée en jeu."
+          },
+          {
+            "cardName": "Fell",
+            "synergyType": "removal",
+            "description": "Coupe net le moteur répétable pour deux manas noirs sans se soucier de son endurance de 3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & Golgari Food : dans les parties lentes, réutiliser vos ETB chaque tour finit par submerger l'adversaire."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Gruul Ramp : dépenser du mana chaque tour pour remonter et rejouer des permanents est souvent trop lent sous forte pression."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

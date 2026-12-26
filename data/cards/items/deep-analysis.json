@@ -71,20 +71,75 @@
         "pure-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Deep Analysis est l'un des meilleurs moteurs de pioche pure du cube : piocher 4 cartes en deux temps (pour {3}{U} puis {1}{U} et 3 points de vie en Flashback) écrase les matchs d'attrition après le Tour Pivot. Sa vraie magie réside dans sa synergie avec la défausse (Faithless Looting, Looter il-Kor, Wild Mongrel), qui permet de la lancer directement depuis le cimetière pour seulement 2 manas.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne vous pressez pas de lancer Deep Analysis au tour 4 contre un deck agressif : stabilisez d'abord le board, puis utilisez-la une fois l'orage passé pour enterrer l'adversaire sous le card advantage. Si vous jouez Faithless Looting, Wild Mongrel ou Merfolk Looter, défaussez Deep Analysis sans hésiter pour piocher deux cartes pour {1}{U} dès le tour 2 ou 3. Rappel de règles amusant : elle cible un « joueur », vous pouvez donc théoriquement achever un adversaire à bibliothèque vide !",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "combo",
+            "description": "Défausser Deep Analysis annule le désavantage de cartes de Faithless Looting et débloque une pioche à {1}{U}."
+          },
+          {
+            "cardName": "Looter il-Kor",
+            "synergyType": "moteur",
+            "description": "Transforme chaque défausse de Looter il-Kor en pioche massive bon marché depuis le cimetière."
+          },
+          {
+            "cardName": "Wild Mongrel",
+            "synergyType": "combo",
+            "description": "Offre un +1/+1 gratuit à Wild Mongrel tout en préparant le Flashback à deux manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Recharge intégralement la main en milieu de partie et se défausse gratuitement sur Faithless Looting."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Excellent moteur de fin de partie alimenté par Looter il-Kor et Merfolk Looter."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Syncopate",
+            "synergyType": "contre",
+            "description": "Contre et exile Deep Analysis dès la première incantation, supprimant totalement son Flashback."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "punition",
+            "description": "Punit sévèrement la perte de 3 points de vie du Flashback et le fait de s'engager à 4 manas en rituel."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Bloque la pioche au moment critique, même si le Flashback reste menaçant ensuite."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence et Orzhov Extort : le +3 en cartes net domine les stratégies d'attrition et rend Hymn to Tourach risqué pour l'adversaire.",
+            "Azorius Fliers : permet de gagner la guerre des ressources sur la durée."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : s'engager 4 manas en rituel puis payer 3 points de vie est souvent suicidaire contre le burn.",
+            "Gruul Stompy : trop lente si vous n'avez pas déjà stabilisé la table avant le Tour Pivot."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

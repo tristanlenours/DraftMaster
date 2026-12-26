@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "City of Brass est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -69,20 +70,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A- (Score : 29.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "City of Brass est un fixeur pentacolore dégagé d'élite qui brille particulièrement dans 5-Color Chromatic Legends & Domain et Temur/5-Color Dragons. Contrairement à Cavern of Souls ou Ancient Ziggurat, elle paie sans restriction aussi bien vos sorts non-créatures (Flame of Anor, Anguished Unmaking, Finale of Devastation) que vos légendes pentacolores dès le tour 1. Le tribut d'un point de vie par engagement est un prix minime pour ne jamais subir de problème de couleur avant le Tour Pivot T4.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Engager City of Brass en dernier lorsque vos autres terrains suffisent à payer le coût coloré d'un sort, afin d'économiser vos points de vie sur la durée de la partie. Rappelez-vous que le dégât est une capacité déclenchée à l'engagement : si vous êtes à 1 PV, vous pouvez tout de même lancer un éphémère (comme un gain de vie ou un burn létal) en réponse au déclencheur avant qu'il ne se résolve. En début de partie, n'hésitez pas à l'utiliser pour respecter votre courbe T1-T3.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "fixing_mana",
+            "description": "Fournit la couleur manquante pour résoudre le coût {W}{U}{B}{R}{G} dès le tour 4 ou 5 sans délai."
+          },
+          {
+            "cardName": "Niv-Mizzet Reborn",
+            "synergyType": "fixing_mana",
+            "description": "Sécurise la résolution d'une bombe pentacolore tout en permettant de lancer les cartes multicolores piochées dans la foulée."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "fixing_mana",
+            "description": "Couvre les quatre couleurs d'Atraxa et fluidifie les sorts de ramp ou d'interaction nécessaires pour tenir jusqu'à sa pose."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A",
+            "winrateOrScore": "Score 29.8",
+            "comment": "Accès immédiat aux cinq couleurs dès le tour 1 pour tous les types de sorts, indispensable pour stabiliser le deck."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "A-",
             "winrateOrScore": "Score 29.8",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Facilite les splashes exigeants (Tiamat, The Ur-Dragon, Dragonlord Silumgar) sans arriver engagée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression_pv",
+            "description": "Chaque point de vie perdu sur City of Brass accélère la létalité des sorties rapides de Rakdos Gobelins."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pression_pv",
+            "description": "Bloque tout gain de vie compensatoire et rend l'auto-dégât de City of Brass critique dès le milieu de partie."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "destruction_terrain",
+            "description": "Peut détruire votre meilleur fixeur pentacolore pour vous verrouiller hors d'une ou deux couleurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks Midrange et Contrôle lents : vos points de vie sont une ressource abondante que vous échangez contre une consistance parfaite.",
+            "Contre Orzhov Anges & Clercs : la partie se joue davantage sur la qualité des bombes que sur une course aux PV immédiate."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Gobelins Aggro & Burn : s'infliger 3 à 5 dégâts sur sa base de mana offre souvent le kill gratuit sur Goblin Grenade ou Lightning Bolt."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -146,6 +205,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "uninspired",
+        "drawback",
+        "virtual-legendary"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Bhujerba, Floating City · SCH 41 · EN.",
+      "tier": "B+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "City of Brass",

@@ -41,7 +41,8 @@
     "nico_candyshop",
     "hugues_pauper",
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Sort d'interaction et de dégâts directs le plus efficient de l'histoire de Magic.",
@@ -77,43 +78,74 @@
         "reach"
       ],
       "scoreModifier": 8,
-      "analysis": "La référence absolue du retrait et du tempo en Pauper. Détruit 95% des créatures du format pour 1 mana éphémère, ou achève l'adversaire. Carte S-Tier incontournable.",
+      "analysis": "Lightning Bolt est le roi incontesté du cube (Tier A+) et l'étalon-or de l'efficacité en Pauper : 3 dégâts en éphémère à n'importe quelle cible pour un seul mana rouge. Il régule à lui seul le tour pivot T4.5 en éliminant presque toutes les menaces clés des tours 1 à 4 avec un gain de tempo massif, tout en servant de finition directe aux points de vie. Sa flexibilité absolue en fait un premier pick automatique dans tout deck rouge, aggro comme contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser l'élimination des créatures clés adverses dès leur arrivée (Ninja, Elfe, Synth) pour briser leur tempo. Ne lancer vers les PV adverses qu'en toute fin de partie lorsque le 'lethal' est garanti.",
+        "howToPlay": "Exploitez la vitesse éphémère pour casser les synergies adverses : tuez le porteur en réponse à une aura, abattez un bloqueur après déclaration ou punissez une attaque avant un Ninjutsu. En début de partie, ne gaspillez pas Lightning Bolt sur le visage adverse s'il risque de poser un moteur comme Ninja of the Deep Hours ou Kor Skyfisher. Gardez-le en main tant que votre mana rouge reste ouvert afin d'imposer une menace constante et de forcer des lignes de jeu prudentes.",
         "keySynergies": [
           {
-            "cardName": "Monastery Swiftspear",
-            "synergyType": "Burst Tempo",
-            "description": "Déclenche Prouesse tout en nettoyant le bloqueur pour laisser passer 2 dégâts supplémentaires."
+            "cardName": "Izzet Chronarch",
+            "synergyType": "recursion",
+            "description": "Récupère Lightning Bolt depuis le cimetière en milieu de partie pour enchaîner valeur et pression directe."
           },
           {
-            "cardName": "Experimental Synthesizer",
-            "synergyType": "Card Advantage",
-            "description": "Révélé sur le Synthétiseur, Bolt est quasi-systématiquement castable pour 1 mana."
+            "cardName": "Firebrand Archer",
+            "synergyType": "spellslinger",
+            "description": "Transforme chaque Lightning Bolt en 4 dégâts au visage ou en 3 dégâts sur créature plus 1 point direct."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "tempo",
+            "description": "Protège le plan tempo en nettoyant les bloqueurs volants pour un mana tout en favorisant la transformation du Delver."
           }
         ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "W"
+              "R"
             ],
-            "archetype": "Boros Synth & Burn",
-            "grade": "S",
+            "archetype": "Red Deck Wins",
+            "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Removal premium et reach décisif pour fermer la partie."
+            "comment": "Meilleure carte du deck : gestion à un mana ou 3 dégâts gratuits au visage."
           },
           {
             "colors": [
               "U",
               "R"
             ],
-            "archetype": "Izzet Skred / Spells",
-            "grade": "S",
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Assure le contrôle du board avant le déploiement des serpents ou faeries."
+            "comment": "Sort phare pour stabiliser le tempo, alimenter les payoffs et boucler avec Izzet Chronarch."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Sa protection contre le monocolore rend Lightning Bolt totalement incapable de le cibler."
+          },
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "protection",
+            "description": "Neutralise net les 3 dégâts rouges, y compris en Flashback lorsque l'adversaire semble sans défense."
+          },
+          {
+            "cardName": "Vines of Vastwood",
+            "synergyType": "protection",
+            "description": "Confère un pseudo-hexproof en réponse pour un seul mana vert, faisant échouer Lightning Bolt sur la créature ciblée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Evasion & Ninjutsu Tempo : détruit facilement Ninja of the Deep Hours et tous les attaquants évasifs avant qu'ils ne snowballent.",
+            "Azorius Fliers & ETB Value : élimine Kor Skyfisher, Mulldrifter et Mist Raven avec un gain de tempo décisif."
+          ],
+          "unfavorable": [
+            "Orzhov Extort & Drain : Guardian of the Guildpact est intouchable et les gains de vie de Gray Merchant of Asphodel diluent le burn au visage.",
+            "Green Ramp & Big Bodies : impuissant seul face aux gros gabarits à 4+ d'endurance comme Blastoderm ou Ulamog's Crusher."
+          ]
+        }
       },
       "keyPairs": [
         "Experimental Synthesizer",
@@ -163,21 +195,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 42.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Meilleur éphémère de gestion et de finition du cube : pour un seul mana rouge, il élimine la quasi-totalité des seigneurs tribaux et dorks des tours 1 à 3 (Elvish Archdruid, Goblin Warchief, Baral, Chief of Compliance) avant le tour pivot T4. Sa flexibilité sur n'importe quelle cible en fait aussi un finisher létal contre un adversaire stabilisé sur le board. Sa seule limite reste les menaces à 4 d'endurance ou plus (Vein Ripper, Lyra Dawnbringer) qui résistent à un seul Bolt.",
       "keyPairs": [],
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Lightning Bolt dès que possible en sécurisant votre avantage.",
+        "howToPlay": "En début de partie, gardez-le en réponse pour casser l'accélération adverse (Llanowar Elves, Elvish Archdruid) ou empêcher un moteur de prendre le contrôle (Krenko, Mob Boss, Kaalia of the Vast). Ne le gaspillez jamais aux PV au tour 1 : attendez de savoir si vous êtes le contrôleur du board ou si vous préparez une séquence létale en fin de tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursivité",
+            "description": "Permet de rejouer Lightning Bolt depuis le cimetière pour 6 dégâts au total ou un double anti-bête en éphémère."
+          },
+          {
+            "cardName": "Archmage Emeritus",
+            "synergyType": "moteur de pioche",
+            "description": "Transforme chaque Lightning Bolt en sort qui se remplace en piochant une carte tout en gérant la table."
+          },
+          {
+            "cardName": "Goblin Dark-Dwellers",
+            "synergyType": "recursivité",
+            "description": "Relance gratuitement Lightning Bolt depuis le cimetière au tour 5 pour un énorme retournement de tempo."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Indispensable : tempo T1-T3 contre les bloqueurs/dorks puis reach direct pour conclure."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Sort à 1 mana idéal pour déclencher Archmage Emeritus et rentabiliser Snapcaster Mage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le rouge en réponse et annule complètement la cible créature."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "contre-sort",
+            "description": "Contre facilement un Lightning Bolt lancé à sec en début de partie pour un seul mana bleu."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Taxe le coût de 1 mana supplémentaire et casse l'efficacité tempo qui fait la force du sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : élimine les dorks et Elvish Archdruid avant que le mana ne décolle.",
+            "Mono-W / Selesnya Humains Aggro : coupe net les sorties agressives et les seigneurs à 2-3 d'endurance."
+          ],
+          "unfavorable": [
+            "Orzhov/Mono-W Anges & Clercs : les anges à haute endurance et le gain de vie massif diluent son impact.",
+            "Temur/5-Color Dragons Ramp & Bombes : la plupart des dragons ont 4+ d'endurance et ignorent un Bolt isolé."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -212,6 +298,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:boros"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "cycle-lea-boon",
+        "cycle"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Boros agression et initiative. Lightning Bolt · JGP 1 · EN.",
+      "tier": "A",
       "metaBonus": 4,
       "metaRole": "support"
     }

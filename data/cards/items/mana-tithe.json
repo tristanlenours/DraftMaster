@@ -38,7 +38,8 @@
   "presentInCubes": [
     "nico_candyshop",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 26.0).",
@@ -100,20 +101,74 @@
         "staple-with-set-s-mechanic"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Jumeau fonctionnel de Gideon's Lawkeeper, Goldmeadow Harrier est l'un des meilleurs drops T1 du Pauper Cube : il neutralise la menace principale adverse à chaque tour pour {W} et transforme la phase de combat en terrain miné. Dans un cube midrange_attrition sans planeswalkers, contrôler la meilleure créature du board pour un mana est une source immense de tempo.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 1 et gardez un mana blanc disponible pendant le tour adverse pour engager sa meilleure créature durant son étape de début de combat. Contrairement à Gideon's Lawkeeper, Goldmeadow Harrier est un Sangami (Kithkin) et non un Humain : attention, Bonds of Faith ne lui donne donc pas +2/+2 ! Protégez-le en évitant de le faire bloquer tant qu'il neutralise une menace supérieure.",
+        "keySynergies": [
+          {
+            "cardName": "Gideon's Lawkeeper",
+            "synergyType": "Synergie",
+            "description": "Ensemble, les deux tappers à 1 mana verrouillent totalement deux créatures adverses par tour."
+          },
+          {
+            "cardName": "Topan Freeblade",
+            "synergyType": "Tempo",
+            "description": "Engage le bloqueur adverse pour déclencher Renown sans risque dès le tour 3."
+          },
+          {
+            "cardName": "Pillory of the Sleepless",
+            "synergyType": "Synergie",
+            "description": "Complète la stratégie de verrouillage Orzhov en empêchant toute agression adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "A",
+            "archetype": "White Weenie & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Ouvre la voie aux attaquants T1-T3 en engageant le bloqueur clé chaque tour."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Verrouille les grosses menaces adverses pendant que l'Extorsion draine lentement la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Vulshok Sorcerer",
+            "synergyType": "Pinger",
+            "description": "Élimine le 1/1 sans coûter de carte dès qu'il est dégagé."
+          },
+          {
+            "cardName": "Crypt Rats",
+            "synergyType": "Sweeper",
+            "description": "Nettoie le Harrier pour un seul mana noir en balayant tout le petit board."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "Protection",
+            "description": "Totalement immunisée contre la capacité d'engagement grâce à la défense talismanique."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : annule l'impact d'Ulamog's Crusher ou Havenwood Wurm pour un seul mana par tour.",
+            "Gruul Stompy : brise la courbe agressive en neutralisant le plus gros attaquant chaque tour."
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition : son 1 d'endurance est une cible triviale pour Pestilence et Fume Spitter.",
+            "Izzet Burn & Spells : très vulnérable aux pingers et aux petits burns (Lava Dart, Arc Lightning)."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +201,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "counterspell-with-set-mechanic",
+        "staple-with-set-s-mechanic"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Mana Tithe · STA 8 · EN.",
+      "tier": "B",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

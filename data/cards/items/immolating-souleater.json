@@ -72,20 +72,74 @@
         "phyrexian-mana"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Menace « all-in » incolore capable de voler une partie dès le tour 3 ou 4 si l'adversaire baisse sa garde et ne bloque pas. En payant des points de vie via le mana phyrexian, il peut infliger 6 à 10 dégâts d'un seul coup, ce qui en fait un finisher surprise redoutable dans les decks très agressifs. Sa fragilité extrême (1/1) le rend cependant très risqué : investir ses points de vie avant un removal instantané est souvent fatal.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Attaquez d'abord et attendez TOUJOURS l'étape de déclaration des bloqueurs (après que l'adversaire a choisi de ne pas bloquer) avant de payer de la vie pour le pomper. Ne payez jamais de points de vie à l'aveugle si l'adversaire a du mana ouvert pour un removal instantané, sauf si c'est votre unique fenêtre pour tuer. Associez-le à un sort de protection ou de piétinement pour convertir vos points de vie en victoire propre.",
+        "keySynergies": [
+          {
+            "cardName": "Rancor",
+            "synergyType": "Piétinement & Létal",
+            "description": "Donne le piétinement pour empêcher les petits bloqueurs d'absorber tout votre investissement en points de vie."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "Combo Lifelink",
+            "description": "Le lien de vie virtuel rembourse immédiatement les points de vie payés tout en ajoutant le piétinement."
+          },
+          {
+            "cardName": "Gods Willing",
+            "synergyType": "Protection & Évasion",
+            "description": "Rend le Chien imblocable contre la couleur adverse et le protège d'un removal en réponse au pump."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "D+",
+            "archetype": "Red Deck Wins",
+            "grade": "C-",
             "winrateOrScore": "Score 17.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Peut clore une partie très tôt sur un board dégagé par le burn, au prix de vos points de vie."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Stompy",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.1",
+            "comment": "Devient dangereux s'il obtient le piétinement via Rancor pour punir les chump-blocks."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Punition instantanée",
+            "description": "Un seul dégât suffit à le tuer après que vous ayez payé de la vie, transformant l'attaque en catastrophe."
+          },
+          {
+            "cardName": "Desert",
+            "synergyType": "Ping répétable",
+            "description": "Le tue en fin de combat après une attaque, rendant tout investissement risqué."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "Removal peu cher",
+            "description": "Le détruit pour 1 mana en réponse à vos activations phyrexianes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : punit les sorties lentes sans interaction instantanée avant le T4.",
+            "Orzhov Extort & Drain : peut passer sous les bloqueurs lents si le chemin est dégagé tôt."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : payer de la vie contre un deck burn est presque toujours suicidaire.",
+            "Izzet Burn & Spells : saturé de removals directs peu chers qui punissent le moindre pump."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

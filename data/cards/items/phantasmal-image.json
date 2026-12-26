@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Phantasmal Image est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -77,20 +78,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 22.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Phantasmal Image est un clone ultra-efficace à 2 manas qui prend tout son sens dans un cube tribal bourré de seigneurs (Elvish Archdruid, Goblin Chieftain, Immerwolf, Righteous Valkyrie) et de bombes à fort effet d'arrivée en jeu (Atraxa, Muxus, Terror of the Peaks, Avacyn). Pouvoir copier la meilleure créature de N'IMPORTE QUEL côté du champ de bataille pour {1}{U} génère des retournements de tempo colossaux dès le tour pivot T4. Sa vulnérabilité fatale — être sacrifiée dès qu'elle est ciblée par un sort ou une capacité — demande de bien choisir sa cible et de surveiller les pings adverses.",
       "pedagogy": {
-        "howToPlay": "Jouez Phantasmal Image sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Privilégiez la copie de créatures à effet d'arrivée en jeu immédiat (Atraxa, Muxus, Aether Channeler, Skysovereign? Non, une créature comme Terror of the Peaks, Dragonlord Atarka) ou de seigneurs non-légendaires dont le bonus paie tout de suite, afin de rester rentable même si l'adversaire la cible ensuite. Rappelez-vous la règle des légendes : vous pouvez copier une créature légendaire ADVERSE sans souci, mais copier votre propre légendaire vous obligera à sacrifier l'une des deux. Attention enfin à ne jamais cibler votre propre Phantasmal Image avec Mother of Runes, Ephemerate ou un équipement : la capacité déclenchée la sacrifierait avant la résolution !",
+        "keySynergies": [
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "Combo",
+            "description": "Copier votre propre Terror of the Peaks pour {1}{U} déclenche immédiatement 5 dégâts et double toutes vos créatures suivantes."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Synergie tribale",
+            "description": "Double le bonus tribal +1/+1 et la production de mana vert pour seulement 2 manas dans un deck Bant/Simic Elfes."
+          },
+          {
+            "cardName": "Karmic Guide",
+            "synergyType": "Valeur ETB",
+            "description": "Copier une créature de réanimation ou un gros effet d'arrivée en jeu comme Atraxa, Grand Unifier garantit un gain de valeur même si l'Image meurt vite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "B+",
             "winrateOrScore": "Score 22.3",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Se transforme en deuxième exemplaire de n'importe quel seigneur ou bombe tribale de la table pour 2 manas."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Copier Terror of the Peaks, Miirym ou un Dragon adverse pour {1}{U} crée des tours explosifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Grim Lavamancer",
+            "synergyType": "Ping / Ciblage",
+            "description": "Peut cibler Phantasmal Image à volonté pour 1 mana et la faire sacrifier instantanément, même si elle copie Avacyn indestructible !"
+          },
+          {
+            "cardName": "Fire // Ice",
+            "synergyType": "Ciblage bon marché",
+            "description": "Le côté Fire peut répartir 1 dégât ou le côté Ice peut simplement la cibler pour l'engager, ce qui suffit à la faire sacrifier tout en piochant."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Ping / Ciblage",
+            "description": "Sacrifier un simple jeton Gobelin pour cibler l'Image la détruit immédiatement, quelle que soit son endurance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : copier un Dragon colossal adverse pour 2 manas retourne complètement la course aérienne.",
+            "5-Color Chromatic Legends & Domain : copier Atraxa ou Niv-Mizzet Reborn adverse offre un énorme afflux de cartes pour {1}{U}."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les multiples sources de ciblage bon marché (Goblin Bombardment, Grim Lavamancer, Spikefield Hazard) la détruisent trop facilement."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -156,6 +211,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "copy-creature",
+        "copy"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Phantasmal Image · SPG 67 · EN.",
+      "tier": "C",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Image phantasmatique",

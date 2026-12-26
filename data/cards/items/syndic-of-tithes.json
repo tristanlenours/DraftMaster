@@ -75,20 +75,74 @@
         "per-player"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Pilier de l'archétype Orzhov Extort & Drain : un corps 2/2 honnête pour 2 mana qui transforme chaque sort ultérieur en drain de vie. Son véritable impact se révèle au Tour Pivot T4-T5 et en fin de partie, où il stabilise vos points de vie contre l'aggro tout en grignotant inéluctablement les decks contrôle.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 2 et évitez de l'échanger inutilement en combat : sa valeur augmente à chaque tour passé sur le champ de bataille. Planifiez votre courbe de mana pour garder systématiquement 1 mana blanc ou noir supplémentaire afin de payer l'Extorsion sur vos sorts à bas coût.",
+        "keySynergies": [
+          {
+            "cardName": "Kingpin's Pet",
+            "synergyType": "extort_stacking",
+            "description": "Cumuler deux permanents à Extorsion double la vitesse de drain sur chaque sort joué, fermant rapidement la partie."
+          },
+          {
+            "cardName": "Basilica Screecher",
+            "synergyType": "extort_stacking",
+            "description": "Un autre moteur à 2 mana qui crée un verrou de points de vie redoutable dans Orzhov."
+          },
+          {
+            "cardName": "Gray Merchant of Asphodel",
+            "synergyType": "life_drain_finish",
+            "description": "Le drain progressif de Syndic of Tithes met l'adversaire à portée létale de Gray Merchant en fin de partie."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Moteur d'Extorsion bon marché qui permet de déclencher le drain dès le tour 3 sur chaque removal ou créature."
+          },
           {
             "colors": [
               "W"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C-",
+            "archetype": "White Weenie & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Ours 2/2 correct qui offre un peu de reach en fin de partie si le sol se bloque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Disfigure",
+            "synergyType": "cheap_removal",
+            "description": "Le tue pour un seul mana noir avant qu'il ne puisse générer le moindre drain."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "cheap_removal",
+            "description": "Élimine ce moteur d'attrition au tour 2 pour un mana avant qu'il ne stabilise les points de vie."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper",
+            "description": "Nettoie Syndic of Tithes pour 2 mana noirs tout en gardant la pression sur la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Red Deck Wins : chaque sort avec Extorsion annule progressivement le calcul de burn rouge.",
+            "Azorius Fliers & ETB Value : draine lentement l'adversaire à travers les parties longues et bloquées."
+          ],
+          "unfavorable": [
+            "Gruul Stompy : un 2/2 est vite dépassé au sol par les créatures 3/3 et Rancor.",
+            "Green Ramp & Big Bodies : le drain de 1 point par sort est trop lent face à un Ulamog's Crusher précoce."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

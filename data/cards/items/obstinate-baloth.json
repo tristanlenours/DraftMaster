@@ -40,7 +40,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.0).",
@@ -69,21 +70,91 @@
         "cost-ignorer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Obstinate Baloth est un excellent stabilisateur midrange à 4 manas (4/4 qui fait gagner 4 points de vie) conçu pour briser l'élan des decks aggro et burn au tour pivot T3-T4. Sa seconde capacité punit violemment la défausse noire du cube (Liliana of the Veil, Hymn to Tourach, Blightning, Collective Brutality, Rankle), le posant gratuitement en jeu en gagnant 4 PV ! En dehors de ces matchups, il reste un corps honnête mais sans évasion ni avantage de cartes, souvent surclassé en puissance brute par Esika's Chariot ou Questing Beast.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Face à un deck noir (surtout si Liliana of the Veil ou Rankle est en jeu), gardez Obstinate Baloth en main comme piège gratuit plutôt que de le lancer à 4 manas : dès que l'adversaire active le +1 de Liliana ou joue Hymn to Tourach, posez-le gratuitement avec +4 PV ! Attention à une règle importante : sa capacité ne se déclenche QUE sur une défausse causée par un adversaire, jamais sur votre propre Faithless Looting ou Survival of the Fittest. Contre aggro, accélérez-le au tour 3 pour absorber les dégâts et bloquer toute créature à 3 de force.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink / Gain de vie",
+            "description": "Clignoter Obstinate Baloth en blocage vous fait regagner 4 points de vie supplémentaires et anéantit définitivement les espoirs de burn adverse."
+          },
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "Pilotage 4",
+            "description": "Sa force de 4 permet de piloter seul Esika's Chariot après un sweeper."
+          },
+          {
+            "cardName": "Rhonas the Indomitable",
+            "synergyType": "Activateur",
+            "description": "Active immédiatement Rhonas dès son arrivée en jeu grâce à sa force de 4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Excellente carte de stabilisation (souvent en sideboard ou 23e carte) contre aggro, burn et défausse."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
-            "grade": "C",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Solide 4/4 qui gagne la course aux PV dans les miroirs agressifs et active Rhonas the Indomitable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-gain de vie",
+            "description": "Annule complètement les 4 points de vie d'arrivée en jeu, réduisant Baloth à une simple 4/4 sans effet."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal gratuit",
+            "description": "Élimine cette 4/4 non-noire pour 0 mana, annulant le gain de tempo espéré."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Neutralisation",
+            "description": "Le transforme en Élan 3/3 sans effort après son arrivée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro et Rakdos Sacrifice : 4 PV + un bloqueur 4/4 qui survit à Lightning Bolt retourne la course immédiatement.",
+            "Orzhov Midrange et Golgari Rock avec Liliana of the Veil : punit la défausse forcée par un renversement gratuit."
+          ],
+          "unfavorable": [
+            "Azorius Control : une simple 4/4 sans évasion ni valeur est trop facile à ignorer ou gérer.",
+            "Dimir Reanimator et Sneak Attack : 4 points de vie ne pèsent rien face à Emrakul ou Griselbrand."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "sneak-self",
+        "sneak",
+        "cost-ignorer"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Obstinate Baloth · M11 188 · EN.",
+      "tier": "C",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

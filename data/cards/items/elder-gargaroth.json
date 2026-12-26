@@ -44,7 +44,8 @@
     "updatedAt": "2026-09-15T16:38:14.524Z"
   },
   "presentInCubes": [
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.0).",
@@ -73,21 +74,91 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un mur absolu et un finisher polyvalent contre les decks agressifs et midrange : 6/6 portée, vigilance, piétinement pour 5 manas qui crée une 3/3, rend 3 points de vie ou fait piocher une carte à chaque attaque ou blocage. Son seul — mais immense — défaut dans un cube Vintage Unpowered au Tour Pivot T3.5 est qu'il n'a aucun effet à l'arrivée sur le champ de bataille : s'il meurt sur un removal à 1-2 manas avant d'attaquer ou de bloquer, vous venez de perdre tout votre tour 5. Il reste néanmoins dévastateur si vous parvenez à l'accélérer au T3-T4 ou à lui donner la célérité.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de le poser contre un deck noir ou blanc, essayez d'attirer les removals adverses avec vos menaces à 3-4 manas (ou protégez-le avec Mother of Runes / Giver of Runes). Dès qu'il attaque ou bloque, choisissez le mode selon la situation : piochez contre Contrôle/Midrange, gagnez 3 points de vie contre Burn/Boros Aggro, ou créez un jeton 3/3 pour élargir votre plateau ou bloquer une deuxième menace. Grâce à la vigilance et la portée, il peut attaquer puis bloquer un dragon ou un ange dans le même cycle, déclenchant deux fois sa capacité !",
+        "keySynergies": [
+          {
+            "cardName": "Surrak, the Hunt Caller",
+            "synergyType": "enabler",
+            "description": "Lui donne la célérité dès son arrivée au tour 5 pour déclencher immédiatement sa capacité avant que l'adversaire ne puisse dégager."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "synergy",
+            "description": "Protège ce 6/6 sans ETB contre les removals ciblés, garantissant qu'il atteigne la phase de combat et retourne la partie."
+          },
+          {
+            "cardName": "Lightning Greaves",
+            "synergyType": "enabler",
+            "description": "Apporte à la fois le Linceul contre les removals et la célérité pour rentabiliser immédiatement ses déclencheurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Stabilise instantanément contre aggro dès qu'il survit un tour et génère une valeur écrasante."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "F",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C",
             "winrateOrScore": "Score 17.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Très fort avec Surrak, the Hunt Caller ou un accélérateur T1-T2 pour déclencher sa capacité sans attendre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile pour 1 mana sans qu'il n'ait jamais généré le moindre jeton, point de vie ou carte."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "counter",
+            "description": "Le détruit gratuitement avant qu'il ne puisse attaquer ou bloquer, créant un swing de tempo colossal."
+          },
+          {
+            "cardName": "Treachery",
+            "synergyType": "counter",
+            "description": "Voler un 6/6 vigilance portée piétinement tout en dégageant 5 terrains renverse instantanément la partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : si le deck rouge/blanc n'a pas d'exil en main, Gargaroth verrouille le sol, les airs et les points de vie.",
+            "Gruul Haste & Stompy : domine tous les attaquants au combat et gagne la course avec sa vigilance et ses jetons 3/3."
+          ],
+          "unfavorable": [
+            "Azorius Control : trop vulnérable aux contre-sorts et aux exils à bas coût sans offrir de valeur garantie à l'arrivée.",
+            "Dimir Tempo & Disruption : un investissement à 5 manas sans ETB est la cible rêvée pour Daze, Counterspell ou Snuff Out."
+          ]
+        }
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Elder Gargaroth · M21 373 · EN.",
+      "tier": "F",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

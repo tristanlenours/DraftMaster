@@ -47,7 +47,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Dragonlord Atarka est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,21 +75,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang D+ (Score : 19.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dragonlord Atarka est l'un des finishers les plus brutaux de Temur/5-Color Dragons Ramp & Bombes : une 8/8 vol piétinement qui, dès son arrivée, répartit 5 dégâts sur les créatures et/ou planeswalkers adverses. Même si elle est tuée immédiatement après son arrivée, son déclencheur rase souvent deux seigneurs tribaux ou un planeswalker majeur, assurant un 2-pour-1 ou 3-pour-1 instantané. À 7 manas, elle exige un vrai plan de rampe (dorks, réducteurs de Dragons, Sarkhan) ou de triche (Kaalia, Finale of Devastation) pour ne pas rester coincée en main face aux decks agressifs.",
       "pedagogy": {
-        "howToPlay": "Jouez Dragonlord Atarka sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Répartissez ses 5 dégâts intelligemment : privilégiez l'élimination de plusieurs créatures clés (seigneurs, bloqueurs volants, dorks) ou d'un planeswalker dangereux plutôt que d'infliger 5 dégâts sur une seule cible moins prioritaire. Si vous avez Miirym, Sentinel Wyrm en jeu, poser Atarka crée une copie qui inflige 5 dégâts supplémentaires (10 dégâts répartis au total !), nettoyant quasi intégralement n'importe quel board tribal. Contre Bleu, cherchez à protéger sa résolution avec Cavern of Souls (nommant Dragon) ou à épuiser les contre-sorts sur des menaces intermédiaires.",
+        "keySynergies": [
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "Combo Dragon dévastateur",
+            "description": "Copie Dragonlord Atarka à son arrivée pour obtenir deux 8/8 vol piétinement et 10 dégâts répartis sur le board adverse."
+          },
+          {
+            "cardName": "Dragon Tempest",
+            "synergyType": "Célérité & Burn tribal",
+            "description": "Donne la célérité à Atarka (8 dégâts vol piétinement immédiats !) en plus des dégâts directs du déclencheur de l'enchantement."
+          },
+          {
+            "cardName": "Sarkhan, Fireblood",
+            "synergyType": "Rampe tribale Dragon",
+            "description": "Accélère Atarka de deux tours grâce à son +1 produisant deux manas colorés pour les sorts de Dragon."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G",
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D+",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A-",
             "winrateOrScore": "Score 19.2",
-            "comment": "Alignement au métagame Titou Tribal (D+)."
+            "comment": "Finisher phare qui nettoie le plateau adverse à l'arrivée puis termine la partie en deux attaques vol/piétinement."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Excellente bombe de stabilisation contre les armées tribales et les planeswalkers dans un deck qui rampe fort."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort dévastateur",
+            "description": "Contre un sort à 7 manas pour seulement 2 manas, vous privant même de son déclencheur d'arrivée en jeu."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie Atarka en main pour 0 mana, même si l'adversaire doit tout de même encaisser ses 5 dégâts à chaque fois que vous la relancez."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal ultra-efficace",
+            "description": "Exile la 8/8 pour 1 mana en éphémère (attention toutefois : elle vous fait gagner 8 PV, ce qui aide à survivre)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes, Rakdos Gobelins & Mono-W Humains si vous survivez jusqu'à sa résolution : ses 5 dégâts répartis détruisent leurs seigneurs et renversent la table.",
+            "Mardu Vampires & Gruul Loups, qui n'ont presque aucune réponse à une 8/8 vol piétinement."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers & Contrôle Bleu, où les contre-sorts empêchent Atarka de toucher le champ de bataille.",
+            "Decks Aggro ultra-rapides si vous n'avez pas de rampe T1-T3 pour la poser avant le tour 6."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -123,6 +178,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order. Dragonlord Atarka · DTK 216 · EN.",
+      "tier": "D",
       "metaBonus": 4,
       "metaRole": "support"
     }

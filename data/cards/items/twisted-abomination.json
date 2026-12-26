@@ -81,20 +81,75 @@
         "tutor-land-swamp"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Twisted Abomination est une pièce maîtresse de la structure du Pauper Cube : en début de partie, son Recyclage de marais pour {2} garantit vos terrains (et fixe le noir dans un splash) tout en plaçant une énorme menace directement au cimetière pour la récursion ou la Fouille. En fin de partie, passé le tour pivot T5, c'est un finisseur 5/3 régénérant qui domine le combat au sol et traverse tranquillement Pestilence tant que vous gardez {B} dégagé.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "N'hésitez presque jamais à cycler Twisted Abomination au tour 2 en fin de tour adverse si vous cherchez votre troisième terrain ou un Marais : sa valeur en cimetière est déjà énorme en Golgari/Dimir. Lorsque vous le lancez pour {5}{B}, attendez si possible d'avoir un septième terrain pour garder {B} ouvert afin de protéger sa régénération. Notez qu'avec Pestilence en jeu, vous pouvez activer sa régénération avant de laisser passer 3 dégâts létaux pour qu'il reste en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "Combo",
+            "description": "Vous le cyclez pour un Marais tôt, puis vous le récupérez pour {B} en fin de partie ou l'utilisez comme carburant récursif."
+          },
+          {
+            "cardName": "Grim Harvest",
+            "synergyType": "Récursion",
+            "description": "Permet de ramener indéfiniment une Abomination cyclée ou tuée au combat pour épuiser l'adversaire."
+          },
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "Enabler",
+            "description": "Le recyclage au tour 2 place immédiatement une carte au cimetière pour accélérer l'arrivée du 5/5 Fouille."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Cycle tour 2 pour fixer le mana, puis revient du cimetière via Tortured Existence ou Gravedigger comme finisseur 5/3."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Lisse la courbe de mana tôt et sert de menace résiliente qui régénère face aux activations de Pestilence."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Terminate",
+            "synergyType": "Anti-créature",
+            "description": "La mention « ne peut pas être régénérée » contourne complètement sa capacité de protection pour deux mana."
+          },
+          {
+            "cardName": "Incinerate",
+            "synergyType": "Anti-créature",
+            "description": "Inflige exactement 3 dégâts et empêche la régénération, éliminant un 5/3 à 6 mana pour seulement deux mana."
+          },
+          {
+            "cardName": "Unmake",
+            "synergyType": "Exil",
+            "description": "Exile directement la créature en ignorant totalement la régénération et en privant le cimetière de toute récursion."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition et Gruul Stompy : 5 de force avec régénération bloque ou tue presque toute créature terrestre du cube.",
+            "Orzhov Extort & Drain : s'impose dans les parties longues où son coût de 6 mana est facilement atteint et où le combat traîne."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value : se fait facilement renvoyer en main par Man-o'-War ou exiler par Journey to Nowhere.",
+            "Dimir Evasion & Ninjutsu Tempo : les menaces volantes/ombre ignorent ce bloqueur au sol et les contres punissent son coût de 6."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

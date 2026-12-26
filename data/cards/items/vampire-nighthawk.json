@@ -45,7 +45,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Vampire Nighthawk est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,23 +73,84 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 21.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Classique indémodable du cube tribal : une 2/3 vol, contact mortel et lien de vie qui stabilise le tour 3 en bloquant n'importe quel Dragon ou Loup-Garou géant tout en remontant votre total de PV. Moins explosive que Nighthawk Scavenger en milieu de partie, elle garantit 2 de force dès son arrivée même face à un cimetière adverse vide.",
       "pedagogy": {
-        "howToPlay": "Jouez Vampire Nighthawk sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez-la au T3 dès que votre base de mana assure le {1}{B}{B} pour dissuader les attaques aériennes et terrestres. Dès qu'un seigneur ou un marqueur +1/+1 augmente sa force, passez à l'offensive dans les airs pour creuser l'écart de PV ; gardez-la en défense si l'adversaire menace une grosse créature volante.",
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Imperious Bloodlord",
+            "synergyType": "tribal",
+            "description": "La fait passer 3/4 dès le T3-T4, hors de portée de Lightning Bolt, tout en maximisant son lien de vie."
+          },
+          {
+            "cardName": "Drana, Liberator of Malakir",
+            "synergyType": "tribal",
+            "description": "Distribue des marqueurs +1/+1 sur vos créatures volantes pour décupler le gain de vie."
+          },
+          {
+            "cardName": "Vito, Thorn of the Dusk Rose",
+            "synergyType": "lifegain",
+            "description": "Double l'impact de chaque attaque aérienne en infligeant autant de perte de vie directe."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B",
             "winrateOrScore": "Score 21.9",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Vampire T3 très fiable, excellent stabilisateur en attaque comme en défense."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Son endurance de 3 la rend vulnérable au burn à 1 mana pour une perte de tempo importante."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "removal",
+            "description": "La détruit proprement pour 2 manas en éphémère avant qu'elle ne bloque ou ne regagne des PV."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile pour 1 mana en neutralisant sa capacité de stabilisation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn (bloque un attaquant et regagne des PV cruciaux si elle survit au burn)",
+            "Temur/5-Color Dragons Ramp & Bombes (échange favorablement contre un Dragon massif grâce au vol et au contact mortel)"
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (cible facile pour les anti-bêtes rouges à 3 dégâts et les bounces)",
+            "Mono-W / Selesnya Humains Aggro (peut être contournée par une armée large ou exilée par Path to Exile)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "repeatable-lifegain",
+        "lifegain",
+        "french-vanilla"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Vampire Nighthawk · DCI 33 · EN.",
+      "tier": "C",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Faucon de nuit vampire",

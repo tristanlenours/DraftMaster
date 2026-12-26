@@ -78,20 +78,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B- (Score : 21.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Clone à 3 manas déguisé en terrain bleu (MDFC), indispensable comme liant universel dans ce cube tribal. Il permet de dupliquer votre meilleur seigneur ou moteur non-légendaire (Elvish Archdruid, Terror of the Peaks, Archmage Emeritus) autour du Tour Pivot T3-T4, tout en assurant vos premiers terrains sans jamais rester bloqué en main si votre plateau est vide.",
       "pedagogy": {
-        "howToPlay": "Jouez Glasspool Mimic sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "N'hésitez pas à le poser face terrain (engagé) au T1 si votre main manque de sources bleues ou de terrains pour atteindre le Tour Pivot T4. Côté créature, évitez de le lancer quand vous ne contrôlez qu'une seule cible fragile face à du mana ouvert : si l'adversaire tue votre unique créature pendant que Glasspool Mimic est sur la pile, il entrera 0/0 et mourra immédiatement (et rappelez-vous qu'il ne contourne pas la règle des légendes).",
+        "keySynergies": [
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "combo",
+            "description": "Copier Terror of the Peaks (non-légendaire) déclenche le premier pour 5 dégâts directs et double tous les déclencheurs suivants."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "engine",
+            "description": "Duplique le bonus +1/+1 et la génération explosive de mana vert pour enchaîner vos finishers dès le T4."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "enabler",
+            "description": "Blinker Glasspool Mimic permet de changer de créature copiée au fil de la partie selon la meilleure menace de votre plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B-",
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "B+",
             "winrateOrScore": "Score 21.9",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Coût d'opportunité quasi nul dans tout deck bleu : terrain au T1 ou copie de votre meilleur seigneur au T4."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Double vos moteurs clés comme Archmage Emeritus ou Snapcaster Mage tout en sécurisant votre base de mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "En tuant votre unique créature en réponse à Glasspool Mimic sur la pile, il force le Mimic à entrer 0/0 sans rien à copier."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "removal",
+            "description": "Rase votre plateau et prive Glasspool Mimic de créatures à copier en milieu de partie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre le sort de clone au T3-T4, faisant perdre un tour pivot entier."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange / Attrition (Dragons, Elfes, Anges) : doubler votre meilleur seigneur ou votre plus grosse bombe fait basculer la course de valeur.",
+            "Decks lents : vous avez tout le temps de le conserver en main jusqu'à avoir une cible non-légendaire dévastatrice à copier."
+          ],
+          "unfavorable": [
+            "Contrôle riche en anti-créatures (Mardu Vampires, Izzet) : difficile de garder une créature sur table pour rentabiliser la face clone.",
+            "Aggro très rapide (Gobelins) : un terrain engagé ou un clone T3 sans cible solide peut coûter cher en tempo."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

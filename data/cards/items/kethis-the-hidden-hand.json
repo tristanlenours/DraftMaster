@@ -73,22 +73,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang F (Score : 16.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Kethis sert de pont thématique entre les Elfes et l'archétype 5-Couleurs Légendes en réduisant de {1} le coût des sorts légendaires et en permettant de rejouer des légendaires depuis le cimetière. Dans ce cube, son vrai frein est sa contrainte de mana exigeante ({W}{B}{G}) combinée au besoin d'alimenter son cimetière en cartes légendaires, ce qui le rend souvent trop lent ou trop fragile autour du tour pivot T4. Il brille uniquement dans une liste très dense en légendaires et en terrains légendaires qui exploitent sa récursion en milieu de partie.",
       "pedagogy": {
-        "howToPlay": "Jouez Kethis, the Hidden Hand sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez Kethis une fois que votre cimetière contient déjà au moins trois cartes légendaires (ou avec des créatures légendaires faciles à sacrifier/échanger) afin d'obtenir de la valeur immédiate. Pensez que sa capacité activée fonctionne aussi avec les terrains légendaires du cube (Karakas, Gaea's Cradle, Boseiju, Otawara) que vous pouvez jouer depuis le cimetière si vous avez encore votre pose de terrain. Utilisez sa réduction de coût pour enchaîner deux légendaires dans le même tour dès le T4.",
+        "keySynergies": [
+          {
+            "cardName": "Jodah, the Unifier",
+            "synergyType": "payoff",
+            "description": "Profite de la réduction de coût de Kethis et multiplie la densité de sorts légendaires à rejouer depuis le cimetière."
+          },
+          {
+            "cardName": "Relic of Legends",
+            "synergyType": "enabler",
+            "description": "Permet d'engager Kethis et vos autres créatures légendaires pour du mana de toutes couleurs et lancer facilement vos légendaires récursives."
+          },
+          {
+            "cardName": "Plaza of Heroes",
+            "synergyType": "protection",
+            "description": "Fixe le mana tricolore de Kethis sans douleur et protège ce moteur fragile grâce à l'hexproof et l'indestructible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C-",
+            "winrateOrScore": "Score 16.9",
+            "comment": "Réducteur de coût et moteur de récursion correct dans une liste très chargée en légendaires, mais demandant beaucoup de mise en place."
+          },
+          {
+            "colors": [
               "G",
+              "B",
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "D+",
             "winrateOrScore": "Score 16.9",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Corps 3/4 de type Elfe correct, mais son splash blanc et sa dépendance aux légendaires collent peu au plan swarm rapide."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Vide progressivement le cimetière de ses cartes légendaires et coupe court au moteur de récursion de Kethis."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "hate",
+            "description": "Renvoie Kethis en main à répétition, annulant son rabais de mana et sa présence sur la table."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "removal",
+            "description": "Élimine proprement ce 3/4 pour 2 manas avant qu'il ne puisse rentabiliser sa réduction de coût."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups d'attrition midrange où les légendaires finissent naturellement au cimetière et reviennent gagner la guerre de ressources."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins et Humains aggro qui punissent un T3 tricolore sans impact immédiat sur le board."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

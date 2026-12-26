@@ -23,6 +23,7 @@ const cubeKeys = [
   "cedric_cube",
   "hugues_pauper",
   "nico_candyshop",
+  "papayou_cube",
   "titou_arena_peasant_plus",
   "titou_tribal",
 ];

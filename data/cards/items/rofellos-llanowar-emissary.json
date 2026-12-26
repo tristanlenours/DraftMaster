@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
@@ -107,23 +108,95 @@
         "deprecated-legend-type"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Rofellos, Llanowar Emissary est l'un des moteurs de ramp les plus explosifs jamais imprimés : posé au tour 2 dans un deck riche en Forêts (incluant les bilands, shocklands et triomes portant le type Forêt), il produit 3 manas supplémentaires dès le tour 3, vous donnant accès à 6 manas avant même le tour pivot T3.5. Sa contrainte de coût ({G}{G}) et sa dépendance à une forte densité de Forêts limitent cependant sa jouabilité aux decks Mono-Vert ou bicolores à dominante verte. Très fragile (2/1), il agit comme un paratonnerre qui gagne la partie quasi instantanément s'il survit un seul tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Au draft, comptez vos terrains portant le type Forêt (Forêts basiques, Tropical Island, Taiga, Bayou, Savannah, Breeding Pool, Stomping Ground, Overgrown Tomb, Temple Garden et les Triomes verts) : visez-en au moins 9 à 10 pour que Rofellos soit explosif. Jouez-le idéalement au tour 2 sur deux Forêts afin de disposer de 6 manas au tour 3 (Primeval Titan, Ugin, Karn, Craterhoof via Natural Order ou Tooth and Nail). Si l'adversaire garde un removal ouvert, envisagez de jouer une autre menace d'abord pour absorber le sort avant d'exposer Rofellos.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Finisher",
+            "description": "Permet de lancer Craterhoof Behemoth naturellement dès le tour 4 ou d'accélérer massivement un gros Green Sun's Zenith."
+          },
+          {
+            "cardName": "Primeval Titan",
+            "synergyType": "Finisher",
+            "description": "Posable dès le tour 3 grâce aux 6 manas générés par Rofellos, allant ensuite chercher encore plus de Forêts ou Gaea's Cradle."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "Tuteur",
+            "description": "Peut aller chercher Rofellos directement au tour 3, ou profiter du déluge de mana vert de Rofellos pour tutoriser un finisher massif le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Moteur de mana vert démesuré si votre base de mana compte au moins 9-10 Forêts (basiques + bilands/shocklands verts)."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
-            "grade": "D",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable uniquement dans les builds très axés sur le vert (avec Taiga et Stomping Ground) pour propulser les gros finishers T3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping",
+            "description": "Élimine ce 2/1 en éphémère avant qu'il ne puisse se détaper, empêchant tout burst de mana."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Ping",
+            "description": "Le +1 de Wrenn and Six détruit Rofellos gratuitement dès le tour 2."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruire une de vos Forêts réduit directement la production de mana de Rofellos et retarde vos gros sorts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Green Ramp miroirs : s'il survit au tour 2, l'avantage de 6 manas au tour 3 submerge instantanément l'adversaire.",
+            "Selesnya Tokens : peu de removals rapides au tour 2 pour l'empêcher de se détaper."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice et Gruul Stompy : meurt sur tous les pings et removals à 1 mana (Orcish Bowmasters, Wrenn and Six, Lightning Bolt, Fury).",
+            "Dimir Tempo : les removals gratuits (Snuff Out) et contre-sorts l'empêchent de générer la moindre valeur."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp"
+      ],
+      "synergyTags": [
+        "synergy-forest",
+        "adds-multiple-mana",
+        "deprecated-legend-type"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Ramp et Natural Order. Rofellos, Llanowar Emissary · UDS 118 · EN.",
+      "tier": "D-",
+      "metaBonus": 8,
+      "metaRole": "key"
     }
   }
 }

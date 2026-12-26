@@ -73,20 +73,75 @@
         "typal"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Quina, Qu Gourmet est un moteur de valeur à effet de remplacement conçu pour les archétypes producteurs de jetons (Selesnya Go-Wide, Golgari Food, Simic Spawn). Chaque événement créant un ou plusieurs jetons (y compris Nourriture, Indice, Trésor, Mutagène ou Rejeton Eldrazi) ajoute gratuitement une Grenouille 1/1, qui peut ensuite grossir Quina pour {2}. Attention au texte exact : « un ou plusieurs jetons » signifie qu'un sort créant trois jetons d'un coup (Hop to It) ajoute une seule Grenouille (et non trois), ce qui favorise les créateurs répétés plutôt qu'un unique gros sort.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne la posez pas au tour 3 sur un plateau nu si l'adversaire tient un removal ouvert : privilégiez un tour 4 où vous la suivez immédiatement d'un producteur de jeton (terrain avec Tireless Provisioner, chapitre de Welcome to Sweettooth ou créature créant un jeton) pour garantir au moins une Grenouille 1/1. Activez sa capacité de sacrifice en fin de tour adverse ou en réponse à un bloqueur/removal (après blocage) pour rentabiliser les Grenouilles condamnées.",
+        "keySynergies": [
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "combo",
+            "description": "Chaque Grenouille bonus créée par Quina est un jeton supplémentaire qui déclenche Rosie Cotton pour poser un autre marqueur +1/+1."
+          },
+          {
+            "cardName": "Welcome to Sweettooth",
+            "synergyType": "moteur",
+            "description": "Les chapitres I (Humain) et II (Nourriture) sont deux événements distincts qui génèrent chacun une Grenouille 1/1 supplémentaire."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "combo",
+            "description": "Chaque terrain joué déclenche le Landfall pour créer une Nourriture/Trésor plus une Grenouille 1/1, inondant très vite le plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Multiplie les corps sur le plateau et double les déclencheurs de Rosie Cotton et des payoffs d'arrivée."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "D",
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "C+",
             "winrateOrScore": "Score 21.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Transforme chaque création de Nourriture en corps 1/1 gratuit pour bloquer ou sacrifier."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "anti-créature",
+            "description": "Son profil 2/3 a un total de 5 et meurt instantanément sur Cut Down avant même de générer la moindre Grenouille."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "anti-créature",
+            "description": "Inflige -3/-3 en flash pour deux mana et élimine Quina proprement au tour 3."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "sweeper",
+            "description": "Peut soit tuer Quina directement (4 dégâts), soit raser d'un coup toute son armée de Grenouilles 1/1 (1 dégât à toutes les créatures adverses)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Grind et Gruul Midrange, où un flot constant de Grenouilles 1/1 chump-bloque à l'infini tout en grossissant Quina.",
+            "Contre Simic Ramp, incapable de gérer facilement une multiplication rapide de jetons au sol."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Sacrifice et Dimir Contrôle, qui détruisent Quina à bas coût avant que le moteur ne démarre.",
+            "Contre Boros et Izzet rouges disposant de dégâts de zone (Iroh's Demonstration) contre les jetons 1/1."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

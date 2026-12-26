@@ -665,6 +665,24 @@ export function clampClusterStart(detected, width, { minWidth, maxWidth }) {
   return Math.round(Math.min(latest, Math.max(earliest, detected)));
 }
 
+/**
+ * Last column of a white printed word that crosses `from` and stops before `to`,
+ * or undefined. Only pure white counts, so a textured bar is ignored. Black text
+ * is left out: it cannot be told apart from the outline of an expansion symbol.
+ */
+export function findCrossingTextEnd(data, width, height, { from, to, maxGap }) {
+  const mask = new Float32Array(width * height);
+  for (let i = 0; i < mask.length; i++) {
+    const rgb = [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]];
+    const low = Math.min(...rgb);
+    if (low > 200 && Math.max(...rgb) - low < 45) mask[i] = 1;
+  }
+  const word = findInkColumnRuns(mask, width, height, { minCoverage: 0.05, maxGap }).find(
+    ([start, end]) => start < from && end >= from,
+  );
+  return word && word[1] < to ? word[1] : undefined;
+}
+
 const COLOR_WHEEL = "WUBRG";
 
 /**

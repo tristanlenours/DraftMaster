@@ -60,10 +60,17 @@ export interface ArchetypeFitItem {
   readonly comment?: string;
 }
 
+export interface CardMatchups {
+  readonly favorable?: readonly string[];
+  readonly unfavorable?: readonly string[];
+}
+
 export interface CardPedagogy {
   readonly howToPlay?: string;
   readonly keySynergies?: readonly CardSynergyItem[];
   readonly archetypeFit?: readonly ArchetypeFitItem[];
+  readonly kryptonites?: readonly CardSynergyItem[];
+  readonly matchups?: CardMatchups;
 }
 
 export const RELATIVE_TIERS = [

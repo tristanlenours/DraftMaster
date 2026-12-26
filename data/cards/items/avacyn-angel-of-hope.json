@@ -44,7 +44,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Avacyn, Angel of Hope est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -74,27 +75,102 @@
         "lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Excellente pièce de l'archétype Anges, capitalise sur les synergies de gain de vie et le vol.",
+      "analysis": "Avacyn, Angel of Hope est la bombe ultime d'Orzhov/Mono-W Anges & Clercs : une 8/8 vol, vigilance, indestructible qui verrouille complètement la partie en rendant tous vos permanents indestructibles. Son coût de 8 manas (dont trois blancs) la rend trop lente à lancer à la loyale dans la majorité des parties autour du Tour Pivot T4 ; sa vraie place dans ce cube brille lorsqu'elle est trichée en jeu via Kaalia of the Vast, Reanimate ou accélérée par des réducteurs tribaux. Une fois sur table, seule une réponse par exil ou renvoi en main peut l'arrêter.",
       "keyPairs": [
         "Righteous Valkyrie",
         "Restoration Angel"
       ],
       "pedagogy": {
-        "howToPlay": "Jouez Avacyn, Angel of Hope sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Évitez de la garder en main de départ sans moyen de la tricher (Kaalia of the Vast, Reanimate) ou de forte accélération. Si vous la jouez dans un deck avec Day of Judgment ou Burn Down the House, attendez de poser Avacyn pour transformer vos gestions de masse en colères à sens unique qui rasent uniquement le board adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Kaalia of the Vast",
+            "synergyType": "Triche en jeu",
+            "description": "Pose gratuitement Avacyn engagée et attaquante dès le T4/T5, rendant Kaalia elle-même indestructible avant même les bloqueurs."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Réanimation",
+            "description": "Permet de ramener Avacyn du cimetière dès les premiers tours (après défausse ou Entomb) pour prendre un avantage insurmontable."
+          },
+          {
+            "cardName": "Day of Judgment",
+            "synergyType": "Combo plateau",
+            "description": "Devient une colère totalement unilatérale qui détruit toutes les créatures adverses tout en préservant l'intégralité de votre plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ANGELS",
-            "grade": "C",
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "B",
             "winrateOrScore": "Score 20.2",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Cible rêvée pour Kaalia of the Vast ou Reanimate, qui rend toute votre armée aérienne invulnérable aux combats et aux colères classiques."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Finisseur dévastateur à tricher via Maelstrom Archangel ou The Ur-Dragon, mais lourde en main de départ."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie Avacyn en main gratuitement et de manière répétable en éphémère grâce à son statut de créature légendaire."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil direct",
+            "description": "Exile cette menace à 8 manas pour un seul mana blanc en contournant totalement l'indestructibilité."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Exil de masse",
+            "description": "Contourne l'indestructibilité d'Avacyn et de toute votre équipe en exilant l'ensemble du champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins & Gruul Loups : aucune de leurs gestions basées sur les dégâts (Lightning Bolt, Goblin Grenade) ou le combat ne peut franchir Avacyn.",
+            "Temur Dragons (dégâts directs) : annule totalement les dégâts de Terror of the Peaks, Dragon Tempest et Glorybringer."
+          ],
+          "unfavorable": [
+            "Blanc / Azorius Contrôle : Swords to Plowshares, Path to Exile, Karakas et Sunfall punissent sévèrement un investissement de 8 manas.",
+            "Izzet Sorciers Spells & Tempo : ses contre-sorts (Counterspell, Force of Will) et rebonds (Otawara, Soaring City) l'empêchent de s'installer durablement."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "protects-permanent",
+        "protects-creature",
+        "protection"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Anges et résurrection. Avacyn, Angel of Hope · 2XM 335 · EN.",
+      "tier": "C-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Avacyn, ange de l'espoir",

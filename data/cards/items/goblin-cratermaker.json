@@ -43,7 +43,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Goblin Cratermaker est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D- (Score : 17.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'un des meilleurs moteurs de sacrifice gratuits de l'histoire de Magic, particulièrement redoutable dans un cube tribal rempli de jetons Gobelins, Vampires et Humains. Il transforme chaque bloqueur condamné, chaque créature visée par un anti-bête ou un sweeper (Day of Judgment, Sunfall) en dégâts directs gratuits sur les créatures adverses ou les PV. En fin de partie, il offre une portée imparable qui rend le blocage inutile face à une armée large.",
       "pedagogy": {
-        "howToPlay": "Jouez Goblin Cratermaker sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne sacrifiez pas vos créatures prématurément : laissez-les attaquer ou bloquer (en bloquant puis sacrifiant avant les dégâts de combat, vous annulez les dégâts d'un attaquant sans piétinement !), et utilisez Bombardment en réponse aux anti-bêtes ou sweepers adverses. Comptez toujours votre létal direct : un board de 6 jetons + Bombardment représente 6 dégâts imparables même derrière des murs volants.",
+        "keySynergies": [
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "jetons",
+            "description": "Fournit 3 créatures à sacrifier pour 2 manas, soit 3 dégâts directs répartis librement sur le board ou les PV."
+          },
+          {
+            "cardName": "Krenko, Mob Boss",
+            "synergyType": "combo",
+            "description": "Transforme l'exponentielle de jetons Gobelins en condition de victoire directe hors combat."
+          },
+          {
+            "cardName": "Vein Ripper",
+            "synergyType": "aristocrates",
+            "description": "Chaque créature sacrifiée inflige 1 dégât via Bombardment ET draine 2 PV grâce à Vein Ripper : 3 PV d'écart par jeton !"
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D-",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Alignement au métagame Titou Tribal (D-)."
+            "comment": "Convertit vos jetons (Krenko, Mogg War Marshal, Rabblemaster) en mitrailleuse létale et protège contre l'exil."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Sac outlet gratuit à vitesse d'éphémère pour déclencher Vein Ripper, Vraan et Kalitas à volonté."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "anti-enchantement",
+            "description": "Détruit l'enchantement en éphémère avant que l'adversaire ne développe son armée de jetons."
+          },
+          {
+            "cardName": "Disenchant",
+            "synergyType": "anti-enchantement",
+            "description": "Répond proprement à cet enchantement à 2 manas à parité de coût."
+          },
+          {
+            "cardName": "Reclamation Sage",
+            "synergyType": "anti-enchantement",
+            "description": "Élimine Goblin Bombardment tout en mettant un corps Elfe sur la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : chaque jeton sacrifié tue un dork ou un Elfe à 1 d'endurance, empêchant le ramp de se stabiliser.",
+            "Orzhov/Mono-W Anges & Clercs : contourne les bloqueurs volants et punit Sunfall en convertissant toute votre armée en dégâts directs."
+          ],
+          "unfavorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : les dégâts par tranches de 1 ont du mal à tuer les gros Dragons sans sacrifier trop de ressources.",
+            "5-Color Chromatic Legends & Domain : manque d'impact si vous n'avez pas assez de générateurs de jetons pour l'alimenter."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -149,6 +205,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Gobelins et jetons. Goblin Cratermaker · GRN 103 · EN.",
+      "tier": "D-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Cratérier gobelin",

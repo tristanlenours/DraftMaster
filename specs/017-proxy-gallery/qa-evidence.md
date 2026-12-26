@@ -15,3 +15,11 @@ Le [ticket de suivi #122](https://github.com/tristanlenours/DraftMaster/issues/1
 - Dans une copie isolée avec Node 26.13.1 et npm 11.19.0, `npm run check` réussit. Vitest avec trois workers compte 1 004 réussites et trois tests OCR réels ignorés. Couverture de 85,07 % des lignes et de 71,67 % des branches sur le périmètre configuré.
 - Chromium compte 62 scénarios réussis et deux ignorés (galerie Scryfall en direct et épreuve MPS facultative). Le scan local DMU est inclus dans la vérification.
 - `npm run test:performance` réussit sur les quatre tests isolés. `git diff --cached --check origin/main` ne signale aucun écart.
+
+## Scans borderless du 26 décembre 2026
+
+- Cause : le sélecteur écartait le scan anglais HD dès qu’une version française du même numéro existait, même en basse définition (Ragavan MH2 #315). Les deux sont désormais proposés dans ce cas. Une version française HD reste seule proposée.
+- Le sélecteur affiche les éditions borderless en premier, dans leur propre groupe, et dispose d’un filtre dédié. La galerie les étiquette « Borderless ».
+- Suite complète après `npm run cards:build` : 1 324 tests Vitest réussis, trois ignorés, et 81 scénarios Playwright réussis avec Edge, deux ignorés. Format, lint, types, données et rapports validés.
+- Contrôle visuel sur les données réelles de Scryfall : Ragavan MH2 #315 en français incrusté et en VO intacte.
+- Le texte français laissait un « e » de « Pirate » à gauche du symbole d’édition. L’effacement va désormais jusqu’à la fin du dernier mot blanc quand la barre texturée empêche de repérer le symbole. Sur un échantillon de 271 scans réels, la règle s’applique à 11 scans et s’arrête à chaque fois avant le symbole. Le texte noir garde l’ancien réglage, car il se confond avec le contour des symboles.

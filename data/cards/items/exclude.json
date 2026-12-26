@@ -70,20 +70,74 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Incarnation pure du 2-pour-1 en Pauper : pour {2}{U}, Exclude neutralise n'importe quelle créature clé au moment du tour pivot T4-T5 (Mulldrifter, Gray Merchant of Asphodel, Thorn of the Black Rose, Guardian of the Guildpact, Ulamog's Crusher) tout en piochant une carte. Empêcher un effet d'arrivée ou une menace inciblable sur table de se résoudre sans perdre de ressource donne un avantage colossal dans ce cube midrange. Sa seule limite est son angle mort total face aux sorts non-créatures (Pestilence, burn, auras).",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Gardez {2}{U} ouvert dès le tour 3 face aux archétypes riches en créatures à valeur ou inciblables sur table (Guardian of the Guildpact, Silhana Ledgewalker, Blastoderm, Mulldrifter, Gray Merchant). Couplez Exclude avec des cartes en Flash ou éphémères (Omen of the Sea, Impulse, Repulse) pour rentabiliser votre tour 3 si l'adversaire ne joue pas de créature.",
+        "keySynergies": [
+          {
+            "cardName": "Omen of the Sea",
+            "synergyType": "posture-ephemere",
+            "description": "Offre une excellente dépense en Flash en fin de tour si l'adversaire refuse de lancer une créature dans vos {2}{U} ouverts."
+          },
+          {
+            "cardName": "Izzet Chronarch",
+            "synergyType": "recursion-sorts",
+            "description": "Récupérer Exclude du cimetière relance une nouvelle séquence de 2-pour-1 dévastatrice en milieu de partie."
+          },
+          {
+            "cardName": "Thorn of the Black Rose",
+            "synergyType": "protection-monarchie",
+            "description": "Contrer les créatures adverses tout en piochant protège votre statut de monarque et creuse un écart irrattrapable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Arme d'attrition remarquable qui stoppe les bombes adverses tout en alimentant votre main."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
             "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "En Simic, l'accélération permet de tenir {2}{U} ouvert tôt et d'écraser le milieu de partie au card advantage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Pestilence",
+            "synergyType": "menace-non-creature",
+            "description": "Enchantement non-créature qui passe entièrement sous Exclude et punit les mains trop dépendantes des contres à créatures."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "contre-gratuit",
+            "description": "Contre Exclude gratuitement pendant que l'adversaire résout tranquillement sa créature clé."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "menace-non-creature",
+            "description": "Aura non-créature contre laquelle Exclude reste impuissant une fois un porteur déjà posé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Gruul Stompy & Azorius Fliers : punit leurs menaces phares et annule leurs ETB tout en piochant.",
+            "Orzhov Extort : réponse propre à Gray Merchant of Asphodel et Guardian of the Guildpact avant leur arrivée."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Rakdos Pestilence : la forte densité de sorts non-créatures (burn, Pestilence, Hymn to Tourach) laisse parfois Exclude coincé en main."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

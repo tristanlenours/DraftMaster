@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Reanimate est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 46.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Reanimate est l'une des cartes les plus puissantes du cube (Tier A+), capable de briser complètement le rythme midrange T4 en posant une bombe à 6-8 manas dès le tour 2 pour un seul mana noir. Sa polyvalence est immense : elle conclut le combo avec Entomb ou Bone Shards, mais elle punit aussi n'importe quel deck adverse en volant depuis son cimetière un Dragon, un Ange ou un seigneur tout juste détruit.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Reanimate dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Évaluez toujours votre total de PV avant de cibler une créature à haut coût : perdre 7 PV pour Atraxa, Grand Unifier est souvent gratuit car elle regagne immédiatement 7 PV avec le lien de vie, alors que perdre 8 PV contre Rakdos Gobelins peut vous tuer sur Goblin Grenade. En match d'attrition, n'hésitez pas à garder Reanimate en main comme « contre-removal » pour ramener votre propre seigneur ou voler une menace adverse dès qu'elle touche le cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "combo",
+            "description": "Le duo le plus explosif du cube : Entomb en fin de tour T1 puis Reanimate au T2 met n'importe quelle bombe du deck sur table avant que l'adversaire ne puisse réagir."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "cible",
+            "description": "La cible rêvée : son lien de vie rembourse immédiatement les 7 PV perdus, et son déclencheur d'arrivée remplit votre main de 4 à 5 cartes."
+          },
+          {
+            "cardName": "Bone Shards",
+            "synergyType": "enabler",
+            "description": "Permet de défausser votre propre bombe pour tuer une menace adverse au T1-T2, puis de la réanimer immédiatement avec Reanimate."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 46.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Outil de triche T2 avec Entomb/Bone Shards et source de valeur absurde en attrition."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Réanime à 1 mana vos légendes géantes ou vole les meilleures bombes adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "hate",
+            "description": "Exile la cible choisie en réponse au lancement de Reanimate, faisant complètement fizzler le sort."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "contre",
+            "description": "Renvoie gratuitement en main les principales cibles légendaires de Reanimate (Atraxa, Avacyn, Dragonlord Atarka) après que vous avez payé les PV !"
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "hate",
+            "description": "Exile la créature ciblée depuis le cimetière en réponse pour un mana noir, tout en mettant la pression sur vos PV."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur Dragons & 5-Color Legends : leurs propres bombes géantes dans le cimetière deviennent des cibles dévastatrices pour votre Reanimate à 1 mana.",
+            "Golgari Elfes & Gruul Loups : aucune réponse cimetière intégrée et grande difficulté à gérer une menace T2-T3 massive."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : la perte de PV liée à Reanimate vous expose directement au burn et à Goblin Grenade.",
+            "Decks blancs avec Karakas & Swords to Plowshares : perdre 7-8 PV pour voir sa créature exilée ou renvoyée en main pour 0-1 mana est dévastateur."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -129,21 +189,94 @@
         "card-names"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le drop à 1 mana noir le plus polyvalent du Cube hors synergies Sacrifice : son endurance de 2 survit aux pings (Orcish Bowmasters), sa menace de boost +3/+3 contact mortel lui permet d'échanger avec des monstres en milieu de partie, et son marqueur +1/+1 permanent récompense toute perte de 4 points de vie (chez l'adversaire OU chez vous !). Il reste pertinent bien au-delà du tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez en gardant {2}{B} ouvert dès le tour 3 : l'adversaire est souvent contraint de ne pas bloquer de peur de perdre sa meilleure créature au contact mortel, ce qui vous permet de dépenser votre mana autrement en seconde phase principale. N'oubliez pas que le déclencheur de fin de tour regarde si N'IMPORTE QUEL joueur a perdu 4+ points de vie ce tour-ci (fetchland + biland ravnica + Thoughtseize ou dégâts de combat).",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "enabler",
+            "description": "Un Bolt (3 dégâts) plus une attaque du Chevalier (1 dégât) atteignent exactement 4 points de vie perdus dès le tour 2 pour le faire grossir immédiatement."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "engine",
+            "description": "Permet de rejouer indéfiniment ce 1-drop depuis le cimetière, faisant du Chevalier une menace redoutable même en fin de partie."
+          },
+          {
+            "cardName": "Dark Confidant",
+            "synergyType": "engine",
+            "description": "Les points de vie perdus de votre côté (Bob, Thoughtseize, fetchlands) aident aussi à atteindre le seuil de 4 points de vie pour poser un marqueur +1/+1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
             "winrateOrScore": "Score 46.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace à 1 mana qui passe à l'échelle en milieu de partie et se marie à merveille avec Lurrus et la perte de vie noire."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Attaquant solide qui punit les bloqueurs grâce au contact mortel et grossit vite avec le burn rouge."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile pour {W}, idéalement en réponse à l'activation de {2}{B} pour vous faire perdre tout votre tour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Lancé en réponse à la capacité {2}{B} avant qu'elle ne se résolve, Bolt tue le Chevalier (tant qu'il a 3 d'endurance ou moins) et gaspille votre mana."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "counter",
+            "description": "L'exile proprement en ignorant son contact mortel et ses marqueurs +1/+1 accumulés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Green Ramp : la menace du contact mortel à {2}{B} bloque ou force des échanges favorables contre des monstres bien plus chers.",
+            "Azorius Control : survit aux petits bloqueurs et met une pression croissante pour un seul mana investi."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : exil abondant (Swords to Plowshares, Skyclave Apparition, Solitude) qui empêche le Chevalier de rentabiliser son mana.",
+            "Selesnya Tokens : les multiples jetons 1/1 chump-bloquent facilement le boost +3/+3 sans piétinement."
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "single-english-word-name",
+        "card-names"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Reanimate · PD3 15 · EN.",
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

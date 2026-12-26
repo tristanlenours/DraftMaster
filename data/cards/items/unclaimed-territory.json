@@ -76,20 +76,81 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Unclaimed Territory est une version « allégée » de Cavern of Souls : elle produit n'importe quelle couleur de mana dès le tour 1 pour les sorts de créature de la tribu choisie, mais ne rend PAS ces créatures impossibles à contrer et ne fixe pas vos sorts non-créatures. Dans Titou Tribal, c'est un excellent outil dans les tribus multicolores riches en créatures (5-Color/Temur Dragons, Mardu Vampires, Gruul Loups, Changelins) pour lancer The Ur-Dragon, Tiamat ou Tovolar sans effort. En revanche, il est nettement plus faible dans Izzet Sorciers où l'essentiel du deck repose sur des éphémères et rituels (Flame of Anor, Counterspell) qu'il ne peut payer qu'en mana incolore.",
       "pedagogy": {
-        "howToPlay": "Jouez Unclaimed Territory sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "À son arrivée en jeu, nommez la tribu qui représente votre goulot d'étranglement de couleurs (par exemple Dragon pour Tiamat/The Ur-Dragon, ou Vampire pour Sorin/Edgar/Immersturm Predator), et rappelez-vous que les Changelins bénéficient automatiquement de n'importe quel type nommé. Engagez toujours Unclaimed Territory EN PREMIER pour vos créatures de la tribu afin de garder vos terrains normaux disponibles pour vos removals, contre-sorts et moteurs non-créatures (Dragon Tempest, Kindred Discovery). Ne confondez pas avec Cavern of Souls : vos créatures restent contrables par Counterspell ou Force of Will !",
+        "keySynergies": [
+          {
+            "cardName": "The Ur-Dragon",
+            "synergyType": "Fixing tribal",
+            "description": "Fournit n'importe quelle couleur manquante pour lancer le roi des Dragons (et tous les autres Dragons multicolores) en nommant Dragon."
+          },
+          {
+            "cardName": "Tiamat",
+            "synergyType": "Fixing tribal",
+            "description": "Stabilise son coût pentacolore exigeant {2}{W}{U}{B}{R}{G} tout en arrivant dégagé."
+          },
+          {
+            "cardName": "Morophon, the Boundless",
+            "synergyType": "Synergie Changelin",
+            "description": "Étant un Changelin, Morophon profite toujours du mana coloré d'Unclaimed Territory quel que soit le type choisi."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A-",
             "winrateOrScore": "Score 21.1",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Fixe les coûts pentacolores de Tiamat, The Ur-Dragon et Miirym pour zéro PV et dès l'arrivée en jeu."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "Changelins & Liant Universel (The Glue)",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.1",
+            "comment": "Les Changelins ayant tous les types de créature, ils profitent toujours du mana coloré quelle que soit la tribu nommée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrairement à Cavern of Souls, Unclaimed Territory n'offre aucune immunité aux contre-sorts sur vos bombes tribales."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Hate terrain",
+            "description": "Détruit facilement ce terrain non-base, pouvant bloquer en main une bombe tricolore ou pentacolore."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Hate terrain",
+            "description": "Coupe net la fixation tribale d'un deck multicolore dépendant d'Unclaimed Territory."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Matchups sans contre-sorts (Gobelins, Elfes, Loups, Humains) : fonctionne quasiment comme un terrain pentacolore dégagé pour vos créatures.",
+            "5-Color Dragons / Tribu multicolore : réduit drastiquement les risques de mana screw sur les seigneurs multicolores."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : n'empêche pas les contre-sorts et ne paie pas vos propres sorts non-créatures de réponse.",
+            "Decks avec Wasteland / Strip Mine : vulnérable à la destruction de terrains non-base."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

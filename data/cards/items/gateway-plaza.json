@@ -71,20 +71,70 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Meilleur fixeur universel du cube : il trouve n'importe quelle couleur dont vous avez besoin tout en offrant des synergies gratuites avec le Landfall, la Fouille (Delve), le Seuil (Threshold) et le mélange de bibliothèque. Dans un Pauper Cube où stabiliser un bicolore ou splasher une bombe d'une troisième couleur change radicalement la régularité d'un deck, Evolving Wilds est une priorité absolue de draft. Il est encore plus fort dans les decks jouant Steppe Lynx, Plated Geopede, Treasure Cruise ou Ponder.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne craquez pas automatiquement Evolving Wilds pendant votre propre tour 1 si vous n'avez pas besoin de cacher votre couleur : attendez la fin du tour adverse (ou le moment où vous déclenchez Landfall) pour choisir le terrain de base adapté à ce que vous venez de piocher. Avec Steppe Lynx ou Plated Geopede, gardez-la sur la table jusqu'au tour d'attaque pour obtenir un double déclencheur Landfall (+4/+4 !). Avec Ponder, posez Ponder d'abord, prenez la bonne carte, puis craquez Evolving Wilds pour mélanger les deux cartes indésirables.",
+        "keySynergies": [
+          {
+            "cardName": "Steppe Lynx",
+            "synergyType": "Combo Landfall",
+            "description": "Déclenche deux fois Landfall dans le même tour pour propulser le Lynx à 4/5 dès le tour 2."
+          },
+          {
+            "cardName": "Treasure Cruise",
+            "synergyType": "Carburant Fouille",
+            "description": "Remplit gratuitement le cimetière d'une carte supplémentaire pour réduire le coût de Fouille."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "Mélange de bibliothèque",
+            "description": "Permet de piocher la meilleure carte du dessus puis de mélanger les deux autres cartes indésirables."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C+",
+            "archetype": "Pauper Staples and Goodstuff",
+            "grade": "A+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Fixeur universel de premier ordre qui rentre dans absolument tous les decks bicolores ou tricolores."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Fixe le mana, mélange la bibliothèque après Ponder et alimente Treasure Cruise au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Daze",
+            "synergyType": "Punition tempo",
+            "description": "Le terrain cherché arrivant engagé, Evolving Wilds peut vous laisser court d'un mana pour payer Daze sur le tour clé."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "Pression tempo",
+            "description": "Les decks très agressifs punissent la perte de tempo d'un terrain engagé si vous enchaînez plusieurs fetchs lents."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort & Drain : le rythme lent permet de profiter pleinement de la fixation et du cimetière sans coût.",
+            "Rakdos Pestilence Attrition : sécurise les splashs et alimente la Fouille ou le Seuil pour les parties longues."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : perdre un tempo tour 1 ou 2 avec un terrain engagé peut coûter cher en points de vie.",
+            "Dimir Evasion & Ninjutsu Tempo : arriver engagé ralentit parfois la réponse aux menaces T1-T2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

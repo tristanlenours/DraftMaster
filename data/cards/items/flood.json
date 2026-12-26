@@ -67,20 +67,75 @@
         "repeatable-crime"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Enchantement de verrouillage à 1 mana qui neutralise à répétition les grosses menaces terrestres du cube dès le tour pivot T4-T5 (Ulamog's Crusher, Gurmag Angler, Walker of the Grove). Dans ce Pauper Cube sans planeswalkers où la phase de combat dicte le rythme, pouvoir engager un ou deux attaquants au sol à chaque tour stabilise toute une partie. Ses limites sont son coût récurrent de {U}{U} et son impuissance totale contre les volants et les créatures inciblables.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Activez Flood pendant l'étape de début de combat adverse (avant la déclaration des attaquants) pour neutraliser son meilleur cogneur terrestre, ou à la fin de son tour pour dégager un bloqueur avant votre attaque. Laissez votre mana bleu ouvert pour représenter un contre-sort : si l'adversaire ne joue rien de menaçant, vous rentabilisez votre mana dans Flood.",
+        "keySynergies": [
+          {
+            "cardName": "Fall from Favor",
+            "synergyType": "protection-moteur",
+            "description": "Flood engage les attaquants terrestres adverses à chaque combat et vous aide à conserver durablement la monarchie gagnée sur Fall from Favor."
+          },
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo-evasion",
+            "description": "Engager un bloqueur terrestre en fin de tour ou avant le combat garantit la connexion d'un attaquant et l'activation de Ninjutsu."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "synergie-tempo",
+            "description": "Les deux cartes partagent le même besoin en {U}{U} à vitesse d'éphémère, permettant de jouer en posture réactive sans jamais gaspiller de mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 18.9",
+            "comment": "Verrouille le sol pendant que vos créatures volantes ferment la partie dans les airs."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Pauper Staples and Goodstuff",
             "grade": "B-",
             "winrateOrScore": "Score 18.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Excellent outil de contrôle tardif dans les decks riches en sources de mana bleu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "anti-enchantement",
+            "description": "Détruit Flood dès son arrivée en jeu tout en posant un corps 2/3, infligeant un net 2-pour-1."
+          },
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Sa protection contre le monocolore l'immunise totalement contre la capacité activée bleue de Flood."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "evasion",
+            "description": "Créature volante impossible à cibler par Flood, illustrant la vulnérabilité de l'enchantement face aux stratégies aériennes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy & Green Ramp : verrouille leurs géants terrestres sans vol (Ulamog's Crusher, Walker of the Grove, Nessian Asp) tour après tour.",
+            "Orzhov Extort & Golgari Recursion : neutralise les gros bloqueurs et attaquants au sol dans les parties longues d'attrition."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Dimir Evasion : les créatures volantes ignorent entièrement la capacité de Flood.",
+            "Selesnya Auras : les porteurs avec Défense talismanique (Silhana Ledgewalker) sont inciblables et l'archétype joue de la haine d'enchantements."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

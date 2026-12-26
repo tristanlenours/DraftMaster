@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 28.0).",
@@ -107,23 +108,95 @@
         "cost-ignorer"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs 2-drops noirs du cube : Dauthi Voidwalker combine une horloge imblocable 3/2 (Distorsion), une hate cimetière asymétrique implacable et la capacité de lancer gratuitement le meilleur sort adverse exilé. Il verrouille à lui seul Dimir Reanimator, Rakdos Sacrifice et les synergies cimetière avant le tour pivot T3-T4 tout en menaçant de voler un planeswalker ou un monstre. Son double mana noir {B}{B} et sa fragilité (2 d'endurance) sont ses seules vraies contraintes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Séquencez Dauthi Voidwalker au tour 2 puis lancez votre défausse (Thoughtseize, Hymn to Tourach) au tour 3 pour envoyer directement les bombes adverses en exil avec un marqueur vide. Gardez en tête que sa capacité activée ne peut être utilisée qu'après qu'il a perdu le mal d'invocation, mais vous pouvez jouer la carte exilée jusqu'à la fin du tour (même un rituel ou un planeswalker si activé pendant votre phase principale). Ne le sacrifiez pas trop vite pour un sort banal s'il bloque déjà toute la stratégie cimetière adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Combo",
+            "description": "Envoie la meilleure carte de la main adverse directement en exil avec un marqueur vide, prête à être lancée gratuitement."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "Synergie",
+            "description": "Exile deux cartes adverses au hasard avec des marqueurs vide, offrant souvent un énorme sort gratuit au tour suivant."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Récursion",
+            "description": "Rejoue Dauthi Voidwalker depuis votre cimetière après l'avoir sacrifié pour lancer un sort adverse gratuit."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A",
+            "winrateOrScore": "Score 28.0",
+            "comment": "Pression imblocable à 3 de force, anti-cimetière passif et vol de sorts gratuits avec la défausse."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A-",
             "winrateOrScore": "Score 28.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Punit les decks cimetière et transforme chaque Thoughtseize ou removal en menace gratuite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "L'élimine proprement pour 1 mana avant qu'il ne puisse attaquer ou s'engager pour voler une carte."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Réponse instantanée à 1 mana qui retire la menace et l'empêche d'être réanimée par Lurrus."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Removal",
+            "description": "Le tue gratuitement dès le tour 2 en Évocation sans laisser le temps d'exploiter les marqueurs vide."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Reanimator, Golgari Survival et Rakdos Sacrifice dont il coupe net l'accès au cimetière",
+            "Contre Azorius Control et Green Ramp où voler un planeswalker ou un gros sort via la défausse retourne la partie"
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Izzet Spells qui disposent de nombreux burns à 1 mana pour le tuer en gain de tempo",
+            "Contre les decks capables de le gérer instantanément avant qu'il ne se dégage"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:tempo"
+      ],
+      "synergyTags": [
+        "exile-with-counter",
+        "unique-type-line",
+        "free-cast-another"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Tempo Dimir. Dauthi Voidwalker · SLD 1760 · EN.",
+      "tier": "B+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

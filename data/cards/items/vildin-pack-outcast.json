@@ -75,20 +75,75 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Finisseur rouge de courbe haute destiné aux decks midrange et ramp : dès le tour 5 (juste après le tour pivot), sa face 4/4 Piétinement capable de se booster en +1/-1 menace d'infliger jusqu'à 7 dégâts à travers un bloqueur. S'il atteint 7 mana, sa transformation en 5/7 Piétinement avec souffle de feu incolore ({1}: +1/+0) devient une machine de guerre presque impossible à bloquer.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "N'activez sa capacité `{R}: +1/-1` qu'après déclaration des bloqueurs et uniquement si l'adversaire n'a pas de burn ou de Disfigure ouvert, sous peine de vous faire punir en réponse avec une endurance abaissée à 1 ou 2. À 7 mana, gardez la transformation pour la fin du tour adverse — ou en réponse à un blast comme Lightning Bolt ou Brimstone Volley afin de sauver la créature en la faisant passer à 7 d'endurance.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "Enabler",
+            "description": "Accélère son arrivée au tour 4 et aide à atteindre les 7 mana nécessaires à sa transformation."
+          },
+          {
+            "cardName": "Cultivate",
+            "synergyType": "Enabler",
+            "description": "Sécurise les 7 terrains et le double rouge pour transformer la créature puis alimenter son souffle de feu."
+          },
+          {
+            "cardName": "Vines of Vastwood",
+            "synergyType": "Protection",
+            "description": "Protège votre investissement de 5 à 7 mana contre les removals noirs et blancs tout en ajoutant +4/+4 Piétinement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "F",
+            "archetype": "Gruul Stompy",
+            "grade": "C",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bon finisseur Piétinement soutenu par le ramp vert pour atteindre la transformation à 7 mana."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Big Bodies",
+            "grade": "C-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Cible de ramp correcte en splash rouge qui convertit l'excédent de mana en dégâts massifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Doom Blade",
+            "synergyType": "Removal",
+            "description": "Le détruit instantanément pour 2 mana avant ou après sa transformation, punissant son coût élevé."
+          },
+          {
+            "cardName": "Flame Slash",
+            "synergyType": "Removal",
+            "description": "Élimine proprement sa face avant 4/4 pour un seul mana rouge au tour 5."
+          },
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Removal",
+            "description": "Exile définitivement cette menace à 5 mana pour seulement 2 mana blancs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value (Piétinement traverse les petits bloqueurs et sa face 5/7 écrase la fin de partie si elle résout)",
+            "White Weenie & Equipment (une 4/4 Piétinement stabilise le sol puis retourne la course en deux attaques)"
+          ],
+          "unfavorable": [
+            "Rakdos Pestilence Attrition (les removals durs à 0-2 mana comme Snuff Out, Cast Down et Terminate punissent une carte à 5 mana sans ETB)",
+            "Dimir Evasion & Ninjutsu Tempo (trop lent contre la pression évasive et exposé aux contres à 2 mana)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

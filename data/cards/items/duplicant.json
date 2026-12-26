@@ -40,7 +40,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Duplicant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,77 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang D (Score : 18.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Duplicant joue le rôle d'anti-bête d'exil incolore sur pattes, permettant aux decks qui manquent de gestion propre (comme les listes vertes ou ramp) de répondre aux bombes indestructibles ou récursives telles qu'Avacyn, Angel of Hope ou Ezuri, Renegade Leader. Son coût de 6 manas arrive nettement après le tour pivot T4 du cube, ce qui le cantonne aux stratégies capables de l'accélérer ou de tenir jusqu'en fin de partie. Sa limite majeure réside dans son incapacité à exiler les jetons et le fait qu'il ne copie que la force, l'endurance et les types de créature, sans jamais hériter des capacités comme le vol ou le piétinement.",
       "pedagogy": {
-        "howToPlay": "Jouez Duplicant sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Conservez Duplicant pour la plus grosse créature non-jeton adverse afin de maximiser le rapport 2-pour-1 et d'obtenir un corps imposant capable de bloquer au sol. Évitez de le lancer dans du mana bleu ouvert ou face à un moteur de sacrifice instantané qui annulerait l'empreinte, et n'oubliez pas que sa capacité cible (elle déclenche donc la parade de Vein Ripper). Pour démultiplier sa valeur, associez-le à des effets de clignotement qui réinitialisent son arrivée en jeu et exilent une nouvelle menace à chaque résolution.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Pour un seul mana blanc, clignote Duplicant immédiatement puis avec le rebond afin d'exiler jusqu'à trois créatures non-jetons adverses en deux tours."
+          },
+          {
+            "cardName": "Charming Prince",
+            "synergyType": "blink",
+            "description": "Permet de clignoter Duplicant en fin de tour pour exiler une nouvelle cible non-jeton et actualiser son gabarit face à une nouvelle bombe adverse."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "ramp",
+            "description": "Accélère l'arrivée de Duplicant vers le tour 4 (tour pivot du cube), lui permettant de stabiliser la table à temps contre les decks midrange."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "D",
+            "archetype": "Changelins & Liant Universel",
+            "grade": "C-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Alignement au métagame Titou Tribal (D)."
+            "comment": "Anti-bête d'exil incolore jouable dans tout deck midrange ou contrôle manquant de gestion, mais lourd à 6 manas face aux synergies rapides du cube."
+          },
+          {
+            "colors": [
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Accéléré tôt grâce aux producteurs de mana verts, il offre au vert une réponse rare par l'exil contre les menaces indestructibles adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Contrer un sort à 6 manas avec Mana Drain annule votre tour tout en offrant 6 manas incolores à l'adversaire pour déployer ses propres bombes au tour suivant."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "hate",
+            "description": "Duplicant restant un artefact en jeu, la capacité -2 de Dack Fayden permet de le voler définitivement avec le gabarit massif qu'il vient d'emprunter."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "removal",
+            "description": "Détruit Duplicant en tant qu'artefact pour 2 manas quelle que soit l'endurance copiée, infligeant une lourde perte de tempo sur un investissement de 6 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons & 5-Color Chromatic Legends : exile proprement les bombes non-jetons (Dragonlord Atarka, Atraxa, Grand Unifier, Avacyn) tout en copiant un gabarit colossal.",
+            "Orzhov/Mono-W Anges & Mardu Vampires Midrange : neutralise les menaces clés sans déclencher leurs effets de mort ni alimenter le cimetière, et contourne l'indestructibilité."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Mono-W Humains Aggro : bien trop lent à 6 manas après le tour pivot T4 et impuissant face aux armées de jetons générées par Krenko ou Adeline.",
+            "Izzet Sorciers Spells & Tempo : cible idéale pour les contre-sorts bon marché et les anti-artefacts comme Abrade ou Dack Fayden, créant un énorme déficit de tempo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -111,6 +169,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "triggered-ability"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Duplicant · MPS 35 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -70,20 +70,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Une Classe évolutive taillée pour Boros Valiant et les decks rouges à équipements : dès le tour 1, elle dépose deux permanents (un enchantement et un Équipement artefact) qui nourrissent Bargain et les synergies artefacts. Son niveau 2 déclenche gratuitement Valiant au début de chaque combat, et son niveau 3 transforme n'importe quelle créature équipée en tueuse à Double initiative et Célérité.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-la au tour 1 pour établir l'Épée artefact gratuitement, puis montez au niveau 2 dès que vous contrôlez un porteur Valiant (Heartfire Hero) ou un équipement coûteux à attacher (Cranial Ram, Daredevil's Billy Club, Samurai's Katana). Évitez d'investir {3}{R} dans le niveau 3 si vous n'avez qu'une seule créature fragile face à un mana de removal ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "Heartfire Hero",
+            "synergyType": "Combo",
+            "description": "Le niveau 2 cible gratuitement Heartfire Hero au début de chaque combat pour déclencher Valiant chaque tour, puis le niveau 3 lui donne Double initiative."
+          },
+          {
+            "cardName": "Cranial Ram",
+            "synergyType": "Combo",
+            "description": "Le niveau 2 contourne le coût d'équipement de Cranial Ram et l'attache gratuitement à votre meilleur attaquant au début de chaque combat."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Moteur",
+            "description": "L'Épée créée au tour 1 offre un artefact gratuit à sacrifier à l'Anvil ou à Torch the Tower tout en conservant la Classe sur table."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B-",
+            "winrateOrScore": "Score 25.2",
+            "comment": "Moteur d'attrition et déclencheur répétable de Valiant très efficace, surtout entouré d'autres équipements."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Rakdos Artifacts & Sacrifice",
             "grade": "C",
             "winrateOrScore": "Score 25.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Le jeton Épée au tour 1 alimente bien le sacrifice, même si les niveaux 2 et 3 sont secondaires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit la Classe en éphémère au moment où vous investissez 3 ou 4 manas pour monter de niveau, créant un gros retard de tempo."
+          },
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "Anti-enchantement",
+            "description": "Élimine proprement la Classe sans coût d'opportunité de deckbuilding tout en maintenant une présence sur table."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal",
+            "description": "Tue une petite créature ciblée en réponse au déclenchement du niveau 2 avant qu'elle ne reçoive le bonus de l'équipement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : la Classe reste en jeu après les échanges de créatures et transforme chaque pioche tardive en menace Double initiative.",
+            "Golgari Food, Sacrifice & Graveyard : la Double initiative du niveau 3 permet de percer les gros bloqueurs et d'accélérer la fin de partie."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Bounce Value : les bounces (Fading Hope, Floodpits Drowner) cassent le tempo des porteurs équipés et des niveaux coûteux.",
+            "Izzet Noncreature Spells & Artifacts : le burn bon marché nettoie vos créatures avant que les niveaux 2 et 3 ne se rentabilisent."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

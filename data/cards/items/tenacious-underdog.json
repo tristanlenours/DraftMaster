@@ -43,7 +43,8 @@
     "updatedAt": "2026-09-06T00:00:00.000Z"
   },
   "presentInCubes": [
-    "titou_tribal"
+    "titou_tribal",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Tenacious Underdog est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,23 +71,96 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C- (Score : 20.1) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Menace récursive à 2 manas qui brille dans les guerres d'attrition du cube autour et après le tour pivot T4. En tant qu'Humain, il s'intègre naturellement dans les bases Orzhov/Mardu Humains, tout en offrant aux decks Aristocrates un attaquant 3/2 avec célérité qui se sacrifie lui-même en piochant une carte depuis le cimetière. Son coût de Blitz ({2}{B}{B} et 2 PV) reste toutefois exigeant en mana noir et douloureux contre les decks agressifs.",
       "pedagogy": {
-        "howToPlay": "Jouez Tenacious Underdog sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Jouez-le normalement au tour 2 pour imposer 3 dégâts rapides et échanger contre une créature adverse sans regret. À partir du tour 4-5, utilisez son Blitz depuis le cimetière après un wrath (Day of Judgment) ou quand la table est vide pour infliger 3 dégâts immédiats et piocher une carte. Surveillez vos points de vie : payer 2 PV à répétition contre Gobelins ou Burn peut vite vous mettre à portée de foudre.",
+        "keySynergies": [
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "Synergie tribale",
+            "description": "Chaque retour en Blitz depuis le cimetière fait entrer un Humain et ajoute un nouveau marqueur +1/+1 sur le Champion."
+          },
+          {
+            "cardName": "Vraan, Executioner Thane",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Le sacrifice automatique du Blitz à l'étape de fin déclenche Vraan, qui rembourse exactement les 2 PV payés tout en drainant l'adversaire."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Aristocrates / Drain",
+            "description": "Chaque cycle de Blitz inflige 1 dégât supplémentaire au décès de l'Underdog en plus des 3 dégâts d'attaque et de la pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "B-",
             "winrateOrScore": "Score 20.1",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Humain agressif 3/2 qui garantit du souffle contre les wraths et les removals."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
+              "W"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.1",
+            "comment": "Excellente source de pioche et de déclencheurs de mort répétables en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil efficace",
+            "description": "L'exile définitivement pour 1 mana blanc, coupant net sa récursion depuis le cimetière."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Haine de cimetière",
+            "description": "Exile l'Underdog du cimetière avant que vous puissiez activer son Blitz."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Wrath exilant",
+            "description": "Nettoie le board en exilant l'Underdog, l'empêchant de revenir en Blitz au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Sorciers Spells & Tempo et decks contrôle : revient sans cesse après les removals et force des réponses d'exil.",
+            "Mardu Vampires et midrange : domine les parties longues grâce au card advantage intégré du Blitz."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : payer 2 PV pour un Blitz à 4 manas est trop lent et dangereux face à la brûlure.",
+            "Orzhov/Mono-W Anges & Clercs : facilement bloqué par des créatures avec lien de vie ou exilé par Path to Exile / Swords to Plowshares."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sacrifice"
+      ],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sacrifice et récursion. Tenacious Underdog · SNC 345 · EN.",
+      "tier": "D+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Outsider tenace",

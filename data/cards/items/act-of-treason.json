@@ -63,20 +63,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang F (Score : 15.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Act of Treason est un effet de vol temporaire situationnel qui trouve sa niche dans ce cube riche en grosses bombes tribales (Dragons, Anges, Vampires). Joué seul, il sert de finisher surprise en retirant le plus gros bloqueur adverse pour le retourner contre son propriétaire au tour pivot T4-T5 ; couplé à un moteur de sacrifice, il devient un antibête définitif dévastateur. Sans sortie agressive ni outil de sacrifice, il risque toutefois de rester mort en main face aux decks larges à jetons.",
       "pedagogy": {
-        "howToPlay": "Jouez Act of Treason sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Gardez Act of Treason comme carte de conclusion : ne le lancez pas simplement pour infliger 4 dégâts en milieu de partie si vous ne pouvez pas sacrifier la créature volée ensuite. Attaquez d'abord avec la créature dérobée, puis sacrifiez-la en deuxième phase principale avec Goblin Bombardment, Broadside Bombardiers ou Immersturm Predator.",
+        "keySynergies": [
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "combo-sacrifice",
+            "description": "Permet d'attaquer avec la bombe adverse volée puis de la sacrifier au Boast pour infliger 2 + son coût de mana en dégâts directs."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice-outlet",
+            "description": "Transforme Act of Treason en antibête définitif après l'attaque tout en grappillant 1 dégât supplémentaire."
+          },
+          {
+            "cardName": "Immersturm Predator",
+            "synergyType": "sacrifice-outlet",
+            "description": "Sacrifie gratuitement la créature volée après le combat pour gagner un marqueur +1/+1 et devenir indestructible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "C-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Finisher d'appoint ou combo avec les moteurs de sacrifice Gobelins pour éliminer définitivement une grosse menace."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "F",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "C",
             "winrateOrScore": "Score 15.0",
-            "comment": "Alignement au métagame Titou Tribal (F)."
+            "comment": "Se marie très bien avec les sacrifices gratuits pour voler une bombe adverse et la sacrifier après l'attaque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "countermagic",
+            "description": "Contre facilement ce rituel à 3 manas et fait échouer votre tour décisif de létal."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le rouge en réponse, faisant échouer Act of Treason sans aucun effet."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink-protection",
+            "description": "Exile puis renvoie immédiatement la créature ciblée sous le contrôle de son propriétaire, annulant le vol de contrôle."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : voler un Dragon géant comme Dragonlord Atarka ou Terror of the Peaks permet souvent de tuer en un seul tour.",
+            "Orzhov/Mono-W Anges & Clercs : retourner un gros Ange volant avec lien de vie renverse brutalement la course aux points de vie."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm : voler un Elfe 1/1 ou 2/2 au milieu d'une nuée n'a quasiment aucun impact sur la table.",
+            "Izzet Sorciers Spells & Tempo : peu de cibles rentables à voler et forte densité de contre-sorts pour punir un rituel à 3 manas."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

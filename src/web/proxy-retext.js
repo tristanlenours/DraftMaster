@@ -13,6 +13,7 @@ import {
   buildInkMask,
   clampClusterStart,
   countManaSymbols,
+  findCrossingTextEnd,
   findInkColumnRuns,
   splitMdfcHint,
   fitSingleLine,
@@ -227,10 +228,24 @@ export function eraseScanText(ctx, width, height, { hasPt, hasFaceIcon, manaSymb
   const typeData = ctx.getImageData(type.x, type.y, type.w, type.h);
   const typeCluster = detectRightCluster(typeData, type.w, type.h, s);
   const typeStart = Math.round((M15_GEOMETRY.typeTextX - 6 - M15_GEOMETRY.typeBar.x) * s);
-  const setSymbolStart = clampClusterStart(typeCluster.start, type.w, {
-    minWidth: Math.round(68 * s),
-    maxWidth: Math.round(92 * s),
-  });
+  const symbolBand = { minWidth: Math.round(68 * s), maxWidth: Math.round(92 * s) };
+  let setSymbolStart = clampClusterStart(typeCluster.start, type.w, symbolBand);
+  if (typeCluster.polarity === "light" && typeCluster.start < type.w - symbolBand.maxWidth) {
+    // Text and symbol were read as one block (textured bar): look for the end of the last word.
+    const top = Math.round(type.h * 0.12);
+    const rows = Math.round(type.h * 0.88) - top;
+    const textEnd = findCrossingTextEnd(
+      typeData.data.subarray(top * type.w * 4, (top + rows) * type.w * 4),
+      type.w,
+      rows,
+      {
+        from: setSymbolStart - Math.round(5 * s),
+        to: type.w - symbolBand.minWidth,
+        maxGap: Math.round(6 * s),
+      },
+    );
+    if (textEnd !== undefined) setSymbolStart = textEnd + Math.round(8 * s);
+  }
   const typeEnd = Math.max(typeStart, setSymbolStart - Math.round(5 * s));
   const typePolarity = eraseRect(ctx, {
     x: type.x + typeStart,

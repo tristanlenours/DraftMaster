@@ -44,7 +44,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Jace, Vryn's Prodigy est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,78 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Carte de rang A- (Score : 25.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Essence Scatter est nettement meilleur dans le Titou Tribal Cube que dans un cube classique : presque chaque archétype repose sur des créatures piliers — seigneurs, moteurs de pioche, Dragons, Anges, Elfes ou Vampires — qui arrivent en flux continu du tour 2 au tour 6. Pour {1}{U}, il répond proprement à Krenko, Elvish Archdruid, Tovolar, Kaalia, Miirym ou Atraxa avant même qu'un effet d'arrivée en jeu ne se déclenche. Son unique faiblesse est son impuissance face aux planeswalkers (Sorin), artefacts tribaux (Coat of Arms) et board wipes (Sunfall).",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "Laissez {1}{U} ouvert dès le tour 2 contre les decks tribaux pour couper leur seigneur ou accélérateur clé (Elvish Archdruid, Goblin Warchief, Kaalia, Tovolar). Associez-le dans votre deck à Spell Pierce ou Negate/Disdainful Stroke pour couvrir les sorts non-créatures dangereux. Contre un adversaire qui joue Goblin Lackey ou Sorin, Imperious Bloodlord, n'oubliez pas que les créatures posées directement en jeu depuis la main ne sont pas lancées et ne peuvent donc pas être contrées.",
+        "keySynergies": [
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de coût",
+            "description": "Abaisse le coût d'Essence Scatter à {U} et déclenche le pillage sur presque tous les tours adverses."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Complémentarité",
+            "description": "Couvre exactement l'angle mort d'Essence Scatter (planeswalkers, sweepers, artefacts tribaux) pour un couple de contres complet."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Permet de rejouer Essence Scatter en milieu de partie pour arrêter la bombe finale adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A-",
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
             "winrateOrScore": "Score 25.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Contre très fiable dans un environnement tribal à forte densité de créatures, facile à tenir ouvert dès le T2."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Splash bleu accessible ({1}{U}) pour casser les seigneurs et légendes adverses au tour pivot."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-contre",
+            "description": "La kryptonite directe d'Essence Scatter : chaque créature de la tribu nommée passe à travers sans être contrée."
+          },
+          {
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "Anti-contre",
+            "description": "Immunise toutes les créatures vertes contre Essence Scatter dès le tour 1."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock tempo",
+            "description": "Verrouille les éphémères adverses et rend Essence Scatter totalement inutile tant qu'il est en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur/5-Color Dragons Ramp & Bombes : contre les Dragons colossaux avant leurs déclencheurs d'arrivée en jeu pour seulement 2 manas.",
+            "Gruul Loups & Garous Midrange : neutralise Tovolar, Immerwolf et Huntmaster of the Fells en cassant le tempo de la meute."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo (contrôle lourd) : peu de créatures à contrer face à des mains orientées éphémères, rituels et planeswalkers.",
+            "Golgari Elfes Ramp & Swarm : Allosaurus Shepherd et Cavern of Souls peuvent rendre Essence Scatter mort en main."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -151,6 +210,23 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator"
+      ],
+      "synergyTags": [
+        "mill-opponent",
+        "mill",
+        "repeatable-crime"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Réanimation. Jace, Vryn's Prodigy · ORI 60 · EN.",
+      "tier": "B",
       "metaBonus": 4,
       "metaRole": "support"
     }

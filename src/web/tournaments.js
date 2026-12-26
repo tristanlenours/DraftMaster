@@ -199,7 +199,7 @@ function renderHistory() {
 
     const dateBadge = document.createElement("span");
     dateBadge.className = "tournament-history-date";
-    dateBadge.textContent = `📅 ${formatTournamentDate(tournament.createdAt)}`;
+    dateBadge.textContent = `${formatTournamentDate(tournament.createdAt)}`;
 
     const status = document.createElement("span");
     status.className = `tournament-status tournament-status-${tournament.status}`;
@@ -307,10 +307,10 @@ function updateViewDeckButton(row) {
   const basicLands = row._deckData?.basicLands || {};
   const { total } = computeDeckTotalCards(cards, basicLands);
   if (total > 0) {
-    viewBtn.textContent = `🃏 Deck (${total})`;
+    viewBtn.textContent = `Deck (${total})`;
     viewBtn.classList.add("has-cards");
   } else {
-    viewBtn.textContent = "🃏 Deck";
+    viewBtn.textContent = "Deck";
     viewBtn.classList.remove("has-cards");
   }
 }
@@ -1004,7 +1004,7 @@ function createPlayerRow(participant = null) {
   const photoBtn = document.createElement("button");
   photoBtn.type = "button";
   photoBtn.className = "tournament-deck-photo-btn";
-  photoBtn.textContent = "📷 Photo";
+  photoBtn.textContent = "Photo";
   photoBtn.title = "Scanner une photo du deck avec reconnaissance par IA";
   photoBtn.setAttribute("aria-label", "Scanner la photo du deck avec l'IA");
   photoBtn.addEventListener("click", (e) => {
@@ -1024,7 +1024,7 @@ function createPlayerRow(participant = null) {
   viewBtn.type = "button";
   viewBtn.className = "tournament-deck-view-btn";
   viewBtn.dataset.viewDeckBtn = "";
-  viewBtn.textContent = "🃏 Deck";
+  viewBtn.textContent = "Deck";
   viewBtn.title = "Consulter et ajuster le deck (vue 17Lands)";
   viewBtn.setAttribute("aria-label", "Voir le deck dans la vue 17Lands");
   viewBtn.addEventListener("click", (e) => {
@@ -1257,7 +1257,7 @@ function renderKeyCardEditors(tournament) {
     viewDeckBtn.type = "button";
     viewDeckBtn.className = "tournament-secondary-button tournament-panel-deck-btn";
     viewDeckBtn.textContent =
-      cardCount > 0 ? `🃏 Voir le deck (${cardCount})` : "🃏 Voir / modifier deck";
+      cardCount > 0 ? `Voir le deck (${cardCount})` : "Voir / modifier deck";
     viewDeckBtn.addEventListener("click", () => {
       void openTournamentDeckModal({
         participant,
@@ -1274,7 +1274,7 @@ function renderKeyCardEditors(tournament) {
     const photoBtn = document.createElement("button");
     photoBtn.type = "button";
     photoBtn.className = "tournament-secondary-button tournament-panel-photo-btn";
-    photoBtn.textContent = "📷 Scanner photo";
+    photoBtn.textContent = "Scanner photo";
     photoBtn.title = "Scanner une photo du deck avec reconnaissance par IA";
     photoBtn.hidden = tournament.status === "completed";
     photoBtn.addEventListener("click", () => photoInput.click());
@@ -1317,7 +1317,7 @@ function renderKeyCardEditors(tournament) {
         );
       } finally {
         photoBtn.disabled = false;
-        photoBtn.textContent = "📷 Scanner photo";
+        photoBtn.textContent = "Scanner photo";
         photoInput.value = "";
       }
     });
@@ -1530,7 +1530,7 @@ function renderRound(tournament) {
       const deckBtn = document.createElement("button");
       deckBtn.type = "button";
       deckBtn.className = "tournament-standing-deck-btn";
-      deckBtn.textContent = `🃏 ${participant?.deck?.name ?? "Deck"}`;
+      deckBtn.textContent = `${participant?.deck?.name ?? "Deck"}`;
       deckBtn.title = "Consulter le deck (vue mana curve 17Lands)";
       deckBtn.setAttribute("aria-label", `Voir le deck de ${participant?.displayName}`);
       deckBtn.addEventListener("click", () => {
@@ -1587,7 +1587,7 @@ function renderTournament(tournament) {
   const dateEl = element("tournament-editor-date");
   if (dateEl) {
     const formatted = formatTournamentDate(tournament.createdAt);
-    dateEl.textContent = formatted ? `📅 ${formatted}` : "";
+    dateEl.textContent = formatted ? `${formatted}` : "";
   }
   const status = element("tournament-current-status");
   if (status) {
@@ -2076,7 +2076,7 @@ function bindTournamentEvents() {
       );
     } finally {
       if (cancelBtn instanceof HTMLButtonElement)
-        setBusy(cancelBtn, false, "🗑️ Annuler le tournoi");
+        setBusy(cancelBtn, false, "Annuler le tournoi");
     }
   });
   element("tournament-create-form")?.addEventListener("submit", (event) => {

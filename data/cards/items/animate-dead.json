@@ -41,7 +41,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
@@ -104,21 +105,94 @@
         "intervening-if-clause"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pièce maîtresse de Dimir Reanimator, Animate Dead ramène n'importe quel monstre du cimetière — y compris celui de l'adversaire — dès le T2, bien avant le tour pivot T3-T4. Son malus de -1/-0 est insignifiant sur Griselbrand ou Archon of Cruelty. En contrepartie, son statut d'Aura l'expose aux removals d'enchantement qui forcent alors le sacrifice de la créature.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Séquencez Entomb ou un effet de défausse T1 puis Animate Dead T2, idéalement après avoir vérifié la main adverse à Thoughtseize contre les decks bleus ou blancs. Attention au déclencheur d'arrivée en jeu : si l'adversaire exile la créature ciblée ou détruit Animate Dead en réponse, vous perdez tout. Contre des decks sans combo, surveillez le cimetière adverse pour voler un titan ou un monstre tué tôt.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "Combo",
+            "description": "Place n'importe quelle cible directement au cimetière T1 pour une réanimation T2 quasi imbattable."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Cible",
+            "description": "Même réduit à 6/7 lien de vie, il pioche 7 cartes instantanément et verrouille la partie contre la majorité du cube."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Cible",
+            "description": "Déclenche son énorme ETB dès l'arrivée en jeu, garantissant un 3-pour-1 même si Animate Dead est détruit ensuite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Dimir Reanimator",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "L'un des meilleurs sorts de réanimation du cube, rapide, peu coûteux et capable de piller le cimetière adverse."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Exploite les créatures défaussées à Survival of the Fittest ou mortes au combat pour un gros gain de tempo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "Lancé en Flash en réponse au déclencheur d'Animate Dead, il exile définitivement la créature réanimée."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit l'Aura sans pouvoir être contré, ce qui force le sacrifice immédiat du monstre réanimé."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Anti-cimetière",
+            "description": "Exile la créature ciblée du cimetière en réponse à l'arrivée d'Animate Dead, faisant échouer la réanimation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Gruul Haste et Selesnya Tokens qui ont très peu d'interactions contre une menace géante T2",
+            "Contre Green Ramp où vous pouvez même réanimer leurs propres monstres tués ou contrés"
+          ],
+          "unfavorable": [
+            "Contre Azorius Blink armé de Containment Priest, Swords to Plowshares et Solitude",
+            "Contre Golgari Rock qui combine Abrupt Decay, Assassin's Trophy et Scavenging Ooze"
+          ]
+        }
       },
+      "metaBonus": 8,
+      "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:reanimator",
+        "papayou:angels"
+      ],
+      "synergyTags": [
+        "rules-nightmare",
+        "notorious-templating",
+        "intervening-if-clause"
+      ],
+      "scoreModifier": 8,
+      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Animate Dead · PD3 16 · EN.",
+      "tier": "A+",
       "metaBonus": 8,
       "metaRole": "key"
     }

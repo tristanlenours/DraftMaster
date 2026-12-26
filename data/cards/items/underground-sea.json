@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Underground Sea est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,72 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 43.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Underground Sea est le biland original Île/Marais : il arrive dégagé sans perte de PV et est tutorisable par sept fetchlands du cube (Polluted Delta, Flooded Strand, Misty Rainforest, Bloodstained Mire, Marsh Flats, Verdant Catacombs, etc.). Dans Titou Tribal, il est un pilier de 5-Color Chromatic Legends, des decks Dimir/Grixis Sorciers & Tempo (Kaito Shizuki, Ertai Resurrected, Hostage Taker) et des decks Vampires splashant le bleu pour Kindred Discovery ou des contre-sorts. Comme tous les bilands originaux, sa valeur de draft est maximale car il fixe deux des meilleures couleurs d'interaction du cube sans aucun compromis.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Underground Sea dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Cherchez Underground Sea avant Watery Grave sur vos fetchlands dès que vous avez besoin du mana immédiatement (Thoughtseize T1, Counterspell T2, Ertai Resurrected T4) afin de conserver vos 2 PV. Posez-le avant Drowned Catacomb, Glacial Fortress ou Dragonskull Summit pour garantir leur arrivée dégagée. Face à un adversaire qui joue Wasteland, privilégiez un Marais ou une Île de base en début de partie si vous n'avez pas besoin des deux couleurs tout de suite.",
+        "keySynergies": [
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "Fetch / Fixing",
+            "description": "Tutore Underground Sea dégagé pour 1 PV dès le tour 1, garantissant un accès immédiat au bleu et au noir."
+          },
+          {
+            "cardName": "Ertai Resurrected",
+            "synergyType": "Payoff multicolore",
+            "description": "Fixe parfaitement son coût {2}{U}{B} pour contrer ou tuer une bombe adverse en éphémère au tour pivot T4."
+          },
+          {
+            "cardName": "Drowned Catacomb",
+            "synergyType": "Synergie terrains",
+            "description": "Les sous-types Île et Marais d'Underground Sea garantissent que Drowned Catacomb arrive dégagé dès le tour 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Fixe sans douleur bleu et noir pour Atraxa, Niv-Mizzet Reborn et les meilleurs sorts d'interaction."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Ouvre un splash bleu gratuit (Kindred Discovery, Counterspell, Ertai Resurrected) dans une base Vampires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Hate terrain",
+            "description": "Cible prioritaire pour Wasteland afin de priver un deck contrôle ou 5-Couleurs de ses couleurs d'interaction."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Hate terrain",
+            "description": "Détruit Underground Sea sans condition et peut ralentir brutalement une main à deux terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : fixe vos removals noirs et contre-sorts bleus sans jamais payer 2 PV.",
+            "Tous les archétypes contrôle, midrange et 5-Couleurs : fluidifie les doubles coûts {U}{U} et {B}{B} sans inconvénient."
+          ],
+          "unfavorable": [
+            "Decks jouant Wasteland / Strip Mine : exposé à la destruction de terrains non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +199,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-abu-dual-land",
+        "cycle-dual-land",
+        "dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Underground Sea · OLGC 2016EU · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

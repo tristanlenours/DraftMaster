@@ -106,20 +106,75 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Jumeau fonctionnel de Thraben Inspector, ce tour 1 1/2 qui crée un jeton Indice est un pilier silencieux du cube. Il bloque les créatures à 1 de force dès le tour 1, fournit un artefact gratuit pour les synergies artefacts/sacrifice et alimente en éphémère les payoffs « deuxième carte piochée » autour du tour pivot. Sans moteur de bounce ou de synergie artefacts, il reste un bloqueur honnête qui se recycle pour 2 mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Posez-le systématiquement au tour 1 pour activer vos tours 2 de bounce (Nurturing Pixie) ou vos sacrifices d'artefacts. Ne sacrifiez pas l'Indice trop tôt si vous avez mieux à faire de votre mana aux tours 2 et 3 : gardez-le pour les tours où vous laissez du mana ouvert (contre-sorts, Flash) ou pour déclencher Mischievous Mystic pendant le tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "Moteur Bounce",
+            "description": "Remonte Novice Inspector dès le tour 2 pour poser une 2/2 vol et rejouer l'inspecteur pour un deuxième Indice."
+          },
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "Moteur Bounce Flash",
+            "description": "Permet de remonter soit l'Inspecteur pour refaire un Indice, soit l'Indice lui-même pour piocher gratuitement."
+          },
+          {
+            "cardName": "Mischievous Mystic",
+            "synergyType": "Draw-Two instantané",
+            "description": "Le jeton Indice permet de piocher une deuxième carte en éphémère, y compris durant le tour adverse, pour créer une Fée 1/1 vol."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 25.5",
+            "comment": "Cible idéale pour Nurturing Pixie et Sunpearl Kirin afin d'empiler les Indices sans perdre de tempo."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C",
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "C+",
             "winrateOrScore": "Score 25.5",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Ajoute un corps pour Arabella et un artefact/pioche pour éviter de s'essouffler."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Savor",
+            "synergyType": "Removal à valeur équivalente",
+            "description": "Tue la 1/2 en éphémère tout en créant un jeton Food qui équilibre exactement l'Indice généré."
+          },
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "Burn 1 mana",
+            "description": "L'élimine pour 1 mana en éphémère sans perdre de tempo."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal 1 mana",
+            "description": "Répond proprement à la 1/2 pour {B} si vous devez nettoyer un bloqueur ou un attaquant boosté."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Recursion & ETB Grind : l'Indice garantit un avantage en cartes précieux dans les parties d'attrition longues.",
+            "Boros Go-Wide Aggro & Valiant : son endurance de 2 bloque efficacement les jetons 1/1 et les tours 1 fragiles dès le début."
+          ],
+          "unfavorable": [
+            "Gruul Ramp, Fight & Landfall : une 1/2 ne met aucune pression et ne bloque pas les créatures à 4+ de force qui arrivent au tour 3.",
+            "Simic Eldrazi Spawn & Ramp : trop passif pour punir un plan de ramp rapide."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

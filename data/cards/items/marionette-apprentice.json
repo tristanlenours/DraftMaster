@@ -75,20 +75,75 @@
         "synergy-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Marionette Apprentice est l'un des meilleurs tours 2 du cube et la pierre angulaire de Rakdos Artifacts & Sacrifice. Sa Fabrication 1 fournit deux permanents (un corps 1/2 et un Servo artefact 1/1) qui se déclenchent mutuellement, et sa capacité statique transforme chaque Indice, Nourriture, Trésor ou jeton sacrifié en perte de PV inévitable. Dès le tour 2, elle installe une horloge redoutable qui contourne les plateaux bloqués du milieu de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Choisissez le jeton Servo 1/1 via Fabrication dans la grande majorité des cas pour disposer d'un artefact sacrifiable et de deux bloqueurs ; ne prenez le marqueur +1/+1 que face à des pings à 1 dégât comme Iroh's Demonstration ou pour bloquer des 2/2. Souvenez-vous que les jetons passent bien par le cimetière avant de disparaître, donc sacrifier une Nourriture, un Trésor ou un Indice déclenche la perte de PV, contrairement à un exil ou un renvoi en main.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Combo",
+            "description": "Combo emblématique du cube : sacrifier un Construct à l'Anvil inflige 2 pertes de PV par tour tout en recréant un nouveau Construct."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "Moteur",
+            "description": "Sacrifier le Servo fait perdre 1 PV, pioche 2 cartes et crée un Trésor dont le sacrifice infligera 1 PV supplémentaire."
+          },
+          {
+            "cardName": "Piggy Bank",
+            "synergyType": "Sacrifice",
+            "description": "Sacrifier Piggy Bank déclenche une première perte de PV puis crée un Trésor qui en déclenche une deuxième."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A+",
+            "winrateOrScore": "Score 32.7",
+            "comment": "Moteur de victoire central : multiplie les dégâts de chaque sacrifice d'artefact ou de Construct."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
             "grade": "A-",
             "winrateOrScore": "Score 32.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Convertit chaque jeton Nourriture sacrifié en drain gratuit tout en donnant de la matière à sacrifier."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "Removal",
+            "description": "Tue la 1/2 pour un seul mana rouge et l'exile, empêchant tout retour ultérieur du cimetière."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "Removal",
+            "description": "L'élimine à vitesse éphémère même si vous avez choisi de poser le marqueur +1/+1 de Fabrication (2/3)."
+          },
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "Exil",
+            "description": "Exile Marionette Apprentice dès le tour 2 pour un mana blanc sans déclencher aucun effet de mort allié."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Go-Wide & Anthems / Gruul Midrange : bloque au sol avec le Servo et termine l'adversaire par drain direct sans avoir besoin d'attaquer.",
+            "Orzhov Recursion & ETB Grind : punit chaque échange de créatures et gagne la course d'attrition."
+          ],
+          "unfavorable": [
+            "Azorius Fliers & Bounce Value : les renvois en main et l'exil (Annex Sentry, Portable Hole) coupent ses déclencheurs de cimetière et passent par-dessus au vol.",
+            "Izzet Noncreature Spells & Artifacts : le burn bon marché élimine la 1/2 avant que la boucle de sacrifice ne démarre."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

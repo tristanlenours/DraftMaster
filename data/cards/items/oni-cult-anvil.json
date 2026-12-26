@@ -69,21 +69,75 @@
         "bombard-self"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Oni-Cult Anvil est le moteur fondateur de Rakdos Artifacts & Sacrifice et l'une des cartes les plus redoutables du cube dans les parties d'attrition. Posée au tour 2, elle s'auto-alimente dès que vous avez un seul autre artefact : vous sacrifiez un artefact pour drainer 1 PV et gagner 1 PV, et l'Enclume recrée immédiatement un Construct 1/1 artefact pour recommencer au tour suivant. Dans un format Peasant sans bombes mythiques, ce moteur bloque indéfiniment le sol tout en grignotant l'adversaire jusqu'à zéro sans jamais avoir besoin d'attaquer.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Construisez votre courbe autour de producteurs d'artefacts dès les tours 1 et 2 (Voldaren Epicure, Piggy Bank, Experimental Synthesizer, Bloodtithe Harvester) afin de déclencher l'Enclume dès le tour où elle arrive. Attention à la règle cruciale : Oni-Cult Anvil ne crée un Construct qu'une seule fois par tour ET uniquement pendant VOTRE tour ! Activez donc sa capacité de sacrifice pendant votre propre tour (souvent en fin de seconde phase principale, ou après avoir bloqué un attaquant avec un Construct si un autre artefact quitte le jeu pendant votre tour). Contre blanc ou vert, ne sacrifiez pas votre dernier artefact en main si vous craignez un Witch Enchanter ou Citizen's Crowbar.",
+        "keySynergies": [
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "combo",
+            "description": "Ajoute 1 perte de PV supplémentaire à chaque sacrifice d'artefact, doublant la vitesse de l'horloge d'Oni-Cult Anvil."
+          },
+          {
+            "cardName": "Experimental Synthesizer",
+            "synergyType": "engine",
+            "description": "Le sacrifier à l'Enclume déclenche la création du Construct tout en exilant une carte jouable pour maintenir le flux."
+          },
+          {
+            "cardName": "Piggy Bank",
+            "synergyType": "enabler",
+            "description": "Fournit un corps artefact puis un Trésor, offrant deux tours de carburant gratuits à l'Enclume."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARTIFACTS SAC",
-            "grade": "C",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A+",
             "winrateOrScore": "Score 24.9",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Cœur battant de l'archétype : génère un flux infini de Constructs 1/1, de drain et de bloqueurs dès le tour 2."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B",
+            "winrateOrScore": "Score 24.9",
+            "comment": "Splash rouge très puissant si vous avez assez de jetons Food pour activer la boucle chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "hate",
+            "description": "Détruit Oni-Cult Anvil directement en main deck à l'arrivée avant que la boucle de Constructs ne prenne le contrôle."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "hate",
+            "description": "Réponse modale blanche qui brise l'Enclume en éphémère sans jamais être morte dans d'autres matchups."
+          },
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "removal",
+            "description": "Exile Oni-Cult Anvil dès le tour 2 pour un seul mana blanc avant qu'elle ne puisse générer le moindre jeton."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro et Gruul Midrange au sol, où un bloqueur 1/1 gratuit + 1 PV par tour neutralise la pression.",
+            "Dimir Control et Orzhov Recursion, qui manquent de gestion d'artefacts et succombent lentement au drain inéluctable."
+          ],
+          "unfavorable": [
+            "Azorius Fliers, qui passe au-dessus des Constructs 1/1 par les airs tout en jouant Witch Enchanter et Portable Hole.",
+            "Selesnya et Golgari équipés de gestion d'artefacts en main deck (Citizen's Crowbar, Hivespine Wolverine, Kappa Tech-Wrecker)."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

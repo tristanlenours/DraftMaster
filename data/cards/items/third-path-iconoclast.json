@@ -74,21 +74,74 @@
         "cycle"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Moteur emblématique d'Izzet Noncreature Spells & Artifacts : chaque sort non-créature (burn, cantrip, artefact bon marché, contre-sort) génère un jeton Soldat artefact 1/1, inondant rapidement le champ de bataille dès le tour 3. Parce que les jetons sont des artefacts, il crée aussi un pont naturel vers les synergies artefacts, Improvise et sacrifice du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Contre les decks chargés d'anti-bêtes (noir ou rouge), ne posez pas toujours Third Path Iconoclast nu au tour 2 : attendez le tour 3 pour l'accompagner immédiatement d'un sort à 1 mana (Burst Lightning, Preordain, Fading Hope) ou d'un Mishra's Bauble gratuit afin de garantir au moins un jeton même s'il meurt. Une fois protégé, priorisez le double-sort par tour.",
+        "keySynergies": [
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "enabler",
+            "description": "Déclenche gratuitement Third Path Iconoclast pour 0 mana dès le tour où il arrive en jeu."
+          },
+          {
+            "cardName": "Expressive Iteration",
+            "synergyType": "engine",
+            "description": "Crée un jeton Soldat tout en trouvant deux nouveaux sorts pour continuer la chaîne au tour suivant."
+          },
+          {
+            "cardName": "Maverick Thopterist",
+            "synergyType": "payoff",
+            "description": "Les jetons Soldats artefacts générés par l'Iconoclaste s'engagent pour payer Improvise et poser le Thopterist dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "IZZET ARTIFACTS",
-            "grade": "B-",
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "A-",
             "winrateOrScore": "Score 28.0",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Payoff principal au tour 2 : transforme chaque cantrip et burn en présence sur table."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.0",
+            "comment": "En Grixis, ses jetons Soldats artefacts nourrissent à merveille Oni-Cult Anvil, Deadly Dispute et Cranial Ram."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "counter",
+            "description": "Élimine immédiatement ce 2/1 pour un mana avant qu'il ne puisse déclencher."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "counter",
+            "description": "Réponse instantanée à 1 mana qui tue l'Iconoclaste avant votre premier sort non-créature."
+          },
+          {
+            "cardName": "Iroh's Demonstration",
+            "synergyType": "counter",
+            "description": "Peut nettoyer à la fois Third Path Iconoclast et les premiers jetons 1/1 qu'il a produits."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Gruul Ramp et Orzhov Midrange, qui peinent à gérer un flot continu de bloqueurs et d'attaquants 1/1.",
+            "Contre Dimir Contrôle, car chaque contre-sort ou cantrip adverse ne suffit pas face à une armée générée passivement."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Sacrifice et Boros Burn, qui disposent de nombreux anti-bêtes à 1 mana (Torch the Tower, Cut Down, Burst Lightning) pour le tuer à vue."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

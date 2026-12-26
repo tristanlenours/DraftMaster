@@ -46,7 +46,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Fable of the Mirror-Breaker est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang A+ (Score : 44.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "L'une des meilleures cartes du cube : au T3, juste avant le Tour Pivot, elle déploie un jeton Gobelin Shaman qui rampe et fixe via des Trésors, filtre deux cartes au Chapitre II, puis se transforme en moteur de copie de créatures non-légendaires avec célérité. Elle brille autant dans Rakdos Gobelins (synergie tribale directe) que dans n'importe quel deck rouge midrange ou ramp cherchant à dupliquer ses meilleures créatures à effet d'arrivée en jeu.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Fable of the Mirror-Breaker dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Jouez-la quasiment toujours dès le T3 pour menacer l'attaque au Trésor dès le T4 ; n'hésitez pas à attaquer dans un bloqueur défavorable si le Trésor vous permet de poser une bombe un tour plus tôt. Au Chapitre II, défaussez vos terrains excédentaires ou vos cartes mortes, et une fois Reflection of Kiki-Jiki dégagée, copiez vos créatures à déclencheurs d'arrivée en jeu (attention : Reflection ne copie que des créatures non-légendaires).",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Warchief",
+            "synergyType": "enabler",
+            "description": "Donne célérité au jeton Gobelin du Chapitre I pour attaquer dès son arrivée et générer un Trésor immédiat."
+          },
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "combo",
+            "description": "Créature non-légendaire : la copier avec Reflection of Kiki-Jiki inflige 5 dégâts instantanés et double les dégâts des autres créatures."
+          },
+          {
+            "cardName": "Goblin Matron",
+            "synergyType": "engine",
+            "description": "Non-légendaire, elle peut être copiée chaque tour par Reflection of Kiki-Jiki pour tutoriser toute votre boîte à outils Gobelin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "B"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Crée un Gobelin qui rampe en Trésors, filtre la main et copie vos meilleurs Gobelins non-légendaires."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Les Trésors fixent vos couleurs dès le T4 et Reflection of Kiki-Jiki copie vos Dragons non-légendaires comme Terror of the Peaks."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Boseiju, Who Endures",
+            "synergyType": "removal",
+            "description": "Détruit la Saga dès le Chapitre I avant qu'elle ne filtre votre main ou ne se transforme."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine le jeton 2/2 avant qu'il ne génère de Trésor, ou tue Reflection of Kiki-Jiki (2/2) avant qu'elle ne se dégage."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement tout en développant un Humain 2/1, inversant le rapport de cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange / Attrition (Vampires, Loups, Anges) : génère un énorme avantage de cartes et de mana sur trois tours consécutifs.",
+            "5-Color Legends & Dragons : le tempo du T3 et la capacité à copier vos meilleures menaces submergent les sorties lentes."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers / Contrôle Bleu : les contre-sorts (Counterspell, Mana Drain) empêchent la Saga de toucher la table.",
+            "Decks avec anti-enchantements efficaces (Selesnya/Orzhov) : casser la Saga au Chapitre I limite sa rentabilité à un simple 2/2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -152,6 +209,25 @@
           }
         ]
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:sneak_show",
+        "papayou:blink",
+        "papayou:goblins"
+      ],
+      "synergyTags": [
+        "unique-type-line",
+        "repeatable-treasures",
+        "repeatable-artifact-tokens"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Sneak and Show, Blink et Kiki-Jiki, Gobelins et jetons. Fable of the Mirror-Breaker · NEO 141 · EN.",
+      "tier": "A+",
       "metaBonus": 4,
       "metaRole": "support"
     }

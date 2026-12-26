@@ -73,20 +73,75 @@
         "repeated-keyword"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature midrange de tour 3 extrêmement constante qui déclenche deux fois l'Exploration : selon les cartes révélées, elle devient une 4/3 massive, vous garantit deux terrains en main, ou un hybride 3/2 + un terrain, tout en filtrant vos pioches et en remplissant votre cimetière. Dans ce cube, cette flexibilité excelle autour du tour pivot T3-T4, à la fois pour stabiliser vos land drops, alimenter Uro/Réanimation et offrir une excellente cible de blink. Son coût {1}{G}{G} reste son principal frein pour les decks peu verts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à envoyer au cimetière les cartes non-terrains dont vous n'avez pas besoin immédiatement (par exemple un mana dork au tour 4) lors de la première Exploration : vous améliorez ainsi votre seconde Exploration et votre pioche du tour suivant tout en chargeant votre cimetière. Contre un deck rouge avec un mana ouvert, sachez que l'adversaire peut répondre au premier déclencheur d'Exploration avec Lightning Bolt pendant que Jadelight Ranger est encore 2/1. Si vous jouez du blanc ou du noir, privilégiez les synergies de blink ou de réanimation sur elle pour multiplier les Explorations.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Multiplicateur d'ETB",
+            "description": "Quatre Explorations supplémentaires avec le Rebond transforment Jadelight Ranger en un monstre énorme tout en piochant vos terrains et en filtrant votre deck."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Alimentation cimetière",
+            "description": "Met des cartes au cimetière pour payer l'Échappée d'Uro plus tôt tout en vous assurant les terrains à poser avec lui."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Moteur cimetière & Valeur",
+            "description": "Envoie des cibles de réanimation au cimetière sur son ETB puis sert de sacrifice idéal pour Recurring Nightmare."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
+            "archetype": "Golgari Rock & Survival",
             "grade": "B+",
             "winrateOrScore": "Score 25.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Remplit le cimetière pour la récursion, fixe les terrains et pose une vraie présence sur le plateau."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 25.4",
+            "comment": "Alimente l'Échappée d'Uro tout en filtrant les mauvaises pioches de milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn en réponse",
+            "description": "Lancé en réponse à son déclencheur d'arrivée, Lightning Bolt la tue tant qu'elle n'est encore qu'une 2/1, avant qu'elle ne reçoive ses marqueurs +1/+1."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Removal économique",
+            "description": "La détruit proprement pour 2 manas quelle que soit la taille qu'elle atteint après ses deux Explorations."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil économique",
+            "description": "Gère une Jadelight Ranger 4/3 pour un seul mana blanc avec un net avantage de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Golgari (apporte à la fois de la taille au combat et de la sélection de cartes dans les parties serrées)",
+            "Boros Aggro (une 4/3 ou 3/2 + terrain au tour 3 bloque solidement tout en sécurisant vos land drops)"
+          ],
+          "unfavorable": [
+            "Izzet Spells & Burn (vulnérable à un removal à 1-2 manas en réponse à l'ETB pour un gros gain de tempo adverse)",
+            "Reanimator & Sneak Attack (n'interagit pas avec les combos rapides du tour 2-3)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

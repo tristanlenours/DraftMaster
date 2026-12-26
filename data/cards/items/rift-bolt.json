@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 18.1).",
@@ -71,20 +72,74 @@
         "unexile"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Quasi-Lightning Bolt du Pauper Cube : suspendu pour un seul mana rouge, il inflige 3 dégâts à n'importe quelle cible dès votre prochain entretien, offrant aux decks rouges un ratio mana/dégâts d'élite avant le tour pivot T4-T5. Son statut de Rituel et son délai d'un tour le rendent plus prévisible que Lightning Bolt, mais sa flexibilité et son coût de 1 mana restent incontournables.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Suspendez-le en fin de tour 1 ou 2 pour libérer votre mana au tour suivant tout en activant gratuitement Soif de sang, Déferlement ou les déclencheurs de sorts dès l'entretien. Attention contre bleu : le sort n'est lancé qu'à l'entretien lorsque le dernier marqueur temps disparaît, ce qui expose Rift Bolt à Daze ou Mana Leak à ce moment-là.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Freerunner",
+            "synergyType": "Combo",
+            "description": "Lancé gratuitement à l'entretien par Suspension, Rift Bolt compte comme votre premier sort et active Déferlement dès le tour 2."
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "Payoff",
+            "description": "Déclenche le point de dégât à l'entretien lorsque Rift Bolt est lancé depuis l'exil."
+          },
+          {
+            "cardName": "Blood Ogre",
+            "synergyType": "Enabler",
+            "description": "Les 3 dégâts au joueur à l'entretien activent Soif de sang sans engager votre mana ni vos attaquants."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C+",
+            "archetype": "Red Deck Wins",
+            "grade": "A-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Un mana rouge pour 3 dégâts sur toute cible, pilier absolu de la vitesse du deck."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Removal ultra-efficace à 1 mana qui alimente les payoffs de sorts et libère votre mana le tour suivant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Daze",
+            "synergyType": "Contre-sort",
+            "description": "Comme Rift Bolt est lancé à l'entretien, Daze le contre gratuitement si vous n'avez pas de mana dégagé ou ne pouvez payer {1}."
+          },
+          {
+            "cardName": "Gods Willing",
+            "synergyType": "Protection",
+            "description": "La Suspension télégraphie la menace un tour à l'avance, laissant tout le temps à l'adversaire de garder {W} ouvert."
+          },
+          {
+            "cardName": "Lone Missionary",
+            "synergyType": "Gain de vie",
+            "description": "Absorbe les 3 dégâts directs et casse l'avance prise par le burn rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Evasion & Ninjutsu Tempo (gère Faerie Seer, Looter il-Kor ou Ninja of the Deep Hours pour 1 mana)",
+            "Green Ramp & Big Bodies (tue les elfes accélérateurs T1-T2 dès l'entretien suivant pour briser le ramp)"
+          ],
+          "unfavorable": [
+            "Azorius Fliers & ETB Value (le délai de Suspension facilite les contres et les effets de protection ou renvoi)",
+            "Orzhov Extort & Drain (le gain de vie régulier dilue l'impact d'un blast à 3 dégâts)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -117,6 +172,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "castable-from-exile",
+        "unexile"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Rift Bolt · IMA 143 · EN.",
+      "tier": "D-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

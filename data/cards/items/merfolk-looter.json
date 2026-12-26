@@ -72,20 +72,74 @@
         "repeatable-draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Classique indémodable de l'attrition en Pauper : s'il passe le tour 2 vivant, Merfolk Looter élimine les mauvaises séries de terrains et convertit chaque terrain excédentaire après le tour pivot en sort actif. Dans Huge's Pauper Cube, sa défausse volontaire sert également de véritable moteur pour le Flashback (Deep Analysis, Firebolt, Prismatic Strands), la Fouille (Gurmag Angler) et Tortured Existence. Moins agressif que Looter il-Kor mais plus sûr en défense, il reste vulnérable à tous les removals à 1 dégât.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Activez presque toujours Merfolk Looter à la fin du tour adverse (ou en réponse à un removal) afin de conserver la menace d'un bloqueur et de choisir votre défausse avec toute l'information du tour. Profitez-en pour défausser des cartes rentables au cimetière (Deep Analysis, Firebolt, Strangling Soot, créatures pour Tortured Existence) plutôt que des cartes mortes tant que vous n'êtes pas en flood de terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "synergie-defausse",
+            "description": "Défausser Deep Analysis au loot transforme une simple sélection en +2 cartes nettes grâce au Flashback à {1}{U}."
+          },
+          {
+            "cardName": "Tortured Existence",
+            "synergyType": "moteur-cimetiere",
+            "description": "Remplit le cimetière de créatures à valeur tout en creusant vers l'enchantement pour lancer la boucle de récursion."
+          },
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "carburant-cimetiere",
+            "description": "Charge le cimetière chaque tour pour poser la 5/5 dès le tour 4 tout en lissant vos pioches."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Izzet Burn & Spells",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.4",
+            "comment": "Lisse la main en fin de partie et envoie gratuitement vos sorts Flashback au cimetière."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
             "grade": "C+",
             "winrateOrScore": "Score 18.4",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bon moteur de sélection et de cimetière dans les listes orientées attrition ou Gurmag Angler."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fireslinger",
+            "synergyType": "ping-repetable",
+            "description": "Élimine Merfolk Looter à vue sans coûter de carte avant qu'il ne puisse filtrer la moindre pioche."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "sweeper-endurance-1",
+            "description": "Un seul mana noir balaie ce 1/1 fragile et coupe définitivement votre moteur de pioche."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "removal-t1",
+            "description": "Removal à 1 mana qui tue Merfolk Looter dès le tour 2 pour un net avantage de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Extort, Azorius Blink & Golgari Recursion : filtrer 4 à 6 terrains excédentaires en vrais sorts décide souvent des parties longues.",
+            "Green Ramp : peu de removals bon marché pour tuer un looter posé tôt."
+          ],
+          "unfavorable": [
+            "Red Deck Wins & Rakdos Pestilence : saturés de pings et de petits removals (Lava Dart, Mogg Fanatic, Crypt Rats, Disfigure)."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

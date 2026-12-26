@@ -48,7 +48,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Raffine's Tower est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -73,20 +74,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B+ (Score : 24.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Raffine's Tower est un pilier de la base de mana du cube : ce Triome Esper (Plaine, Île, Marais) fixe trois couleurs à lui seul tout en étant fetchable dès les premiers tours pour stabiliser 5-Color Legends & Domain, Esper Contrôle ou un splash bleu dans Orzhov Anges/Vampires. Son arrivée engagée impose un léger coût de tempo avant le tour pivot T4, mais ses trois types de terrains de base débloquent les checklands et le Recyclage {3} garantit qu'il ne reste jamais une carte morte en fin de partie d'attrition.",
       "pedagogy": {
-        "howToPlay": "Jouez Raffine's Tower sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Cherchez Raffine's Tower au tour 1 ou en fin de tour adverse avec un fetchland lorsque vous n'avez pas de sort à jouer, afin d'absorber son arrivée engagée sans perdre votre courbe aux tours 2–4. En milieu ou fin de partie, si votre mana est déjà fixé, gardez-le en main pour le recycler en éphémère à la fin du tour adverse plutôt que de le poser inutilement, surtout face à des menaces de destruction de terrain.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "Tuteur",
+            "description": "Va chercher Raffine's Tower directement depuis la bibliothèque en fin de tour adverse pour fixer blanc, bleu et noir d'un seul terrain sans casser votre tempo."
+          },
+          {
+            "cardName": "Atraxa, Grand Unifier",
+            "synergyType": "Payoff",
+            "description": "Fournit à elle seule trois des quatre couleurs exigées par Atraxa ({W}, {U} et {B}), sécurisant son lancement autour du tour pivot et au-delà."
+          },
+          {
+            "cardName": "Field of the Dead",
+            "synergyType": "Synergie",
+            "description": "Ajoute un nom de terrain unique supplémentaire pour activer la génération de zombies tout en corrigeant trois couleurs dans les decks 5C lents."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "A",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Fixeur premium fetchable qui débloque trois couleurs d'un coup pour Atraxa, Jodah ou Niv-Mizzet tout en se recyclant en fin de partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Orzhov Anges & Clercs / Vampires",
             "grade": "B+",
             "winrateOrScore": "Score 24.0",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Stabilise parfaitement le duo blanc-noir tout en ouvrant un splash bleu quasi gratuit (contresorts, pioche) sans pénaliser le late-game."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Hate terrain",
+            "description": "Détruit Raffine's Tower gratuitement après que vous ayez déjà concédé un tour de tempo à son arrivée engagée, coupant trois couleurs d'un seul coup."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Hate terrain",
+            "description": "Punit immédiatement les bases de mana gourmandes en supprimant votre meilleur fixeur tricolore avant même que vous ne puissiez rentabiliser vos sorts multicolores."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Pression aggro",
+            "description": "Sanctionne lourdement les tours 1 ou 2 ralentis par un terrain arrivé engagé en vous mettant sous pression létale avant le tour pivot T4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks midrange et contrôle lents (5-Color Legends, Orzhov Anges, Mardu Vampires) où l'arrivée engagée T1 est peu punie et où le recyclage en fin de partie creuse l'écart de ressources.",
+            "Dans les parties longues d'attrition où sécuriser un double mana coloré et pouvoir recycler un terrain excédentaire fait la différence."
+          ],
+          "unfavorable": [
+            "Contre les sorties explosives de Rakdos Gobelins ou Mono-W Humains (Goblin Guide, Champion of the Parish) qui punissent chaque tour passé avec un terrain engagé.",
+            "Contre les decks disposant de Wasteland ou Strip Mine capables d'exploiter un départ lent pour vous priver simultanément de trois couleurs."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -150,6 +210,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "unique-type-line",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Cinq couleurs et légendes. Raffine's Tower · SNC 292 · EN.",
+      "tier": "B-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Tour de Raffine",

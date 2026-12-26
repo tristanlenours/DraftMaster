@@ -65,20 +65,71 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B+ (Score : 23.9) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Dans le Titou Tribal & Chromatic Cube, Dragonskull Summit est un fixeur bicolore essentiel au carrefour de deux familles majeures : Rakdos Gobelins et Mardu Vampires, tout en stabilisant les splashes noirs ou rouges des decks Dragons et 5-Couleurs. Arriver dégagé dès le tour 2 sans coût en points de vie permet de respecter une courbe agressive avant le tour pivot T4 pour enchaîner les sorts exigeants en manas colorés comme Bloodtithe Harvester, Dreadbore ou Immersturm Predator. Sa principale limite tient à la forte densité de terrains tribaux sans type de terrain de base dans ce cube (Cavern of Souls, Unclaimed Territory, Mutavault), qui peuvent le forcer à arriver engagé dans une main de départ mal équilibrée.",
       "pedagogy": {
-        "howToPlay": "Jouez Dragonskull Summit sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Séquencez impérativement un Marais ou une Montagne de base, un biland/shockland (Badlands, Blood Crypt) ou un Triome typé au tour 1 afin que Dragonskull Summit arrive dégagé dès le tour 2. Évitez de garder une main à deux terrains où il n'est accompagné que d'un terrain utilitaire tribal (Cavern of Souls, Unclaimed Territory), au risque de perdre un tour crucial de tempo. Face aux decks jouant de la destruction de terrains non-base, privilégiez la pose de vos terrains de base lorsque vous n'avez pas immédiatement besoin des deux couleurs.",
+        "keySynergies": [
+          {
+            "cardName": "Blood Crypt",
+            "synergyType": "Fixing / Typage terrain",
+            "description": "Possède à la fois les types Marais et Montagne, garantissant que Dragonskull Summit entre dégagé dès le tour 2 tout en verrouillant les deux couleurs."
+          },
+          {
+            "cardName": "Urborg, Tomb of Yawgmoth",
+            "synergyType": "Synergie terrain",
+            "description": "Donne le type Marais à tous les terrains en jeu, ce qui permet à Dragonskull Summit d'arriver dégagé même aux côtés de terrains tribaux sans type de base."
+          },
+          {
+            "cardName": "Bloodtithe Harvester",
+            "synergyType": "Courbe de mana / Payoff B/R",
+            "description": "Menace Vampire à {B}{R} au tour 2 qui profite pleinement d'un fixeur Rakdos dégagé et indolore pour lancer la pression ou gérer une créature adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "B+",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
+            "grade": "A",
             "winrateOrScore": "Score 23.9",
-            "comment": "Alignement au métagame Titou Tribal (B+)."
+            "comment": "Fixeur indolore idéal pour lancer les menaces et removals B/R dès le T2 sans sacrifier ses PV."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Sécurise le splash noir des Gobelins (Mad Auntie, Sling-Gang Lieutenant) tout en restant dégagé T2+."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain non-base",
+            "description": "Détruit Dragonskull Summit gratuitement en tant que terrain non-base, pouvant priver un deck Rakdos ou Mardu d'une de ses couleurs clés avant le T4."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Élimine Dragonskull Summit sans condition et casse la courbe de mana des archétypes gourmands en double-pip B/R."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks midrange et attrition (Orzhov Anges & Clercs, Golgari Elfes) : fournit un fixing Rakdos dégagé sans perte de points de vie pour tenir la cadence jusqu'au T4.",
+            "Contre les decks aggro (Mono-W Humains, Rakdos Gobelins) : contrairement à Blood Crypt, stabilise la mana dès le T2 sans concéder 2 PV précieux dans la course."
+          ],
+          "unfavorable": [
+            "Contre les decks intégrant de la hate terrains non-base (Wasteland, Strip Mine) : vulnérable à la perte d'une couleur en début de partie.",
+            "Contre les sorties très rapides lorsque la main de départ manque de Marais ou de Montagne : arriver engagé au T1 ou T2 coûte un tempo souvent décisif."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

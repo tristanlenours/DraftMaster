@@ -75,20 +75,75 @@
         "typal-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Tour 2 polyvalent qui arrive avec deux permanents pour une carte (un 1/1 et un jeton Incubateur artefact) et menace de poser une 3/3 artefact dès le tour 3 grâce à sa propre capacité de marqueur bonus. Il s'insère naturellement dans les stratégies artefacts, blink/bounce (rejouer l'Inquisiteur crée de nouveaux Incubateurs) et sacrifice, même si payer {2} pour retourner le jeton ralentit légèrement le tempo au tour pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne vous précipitez pas pour transformer l'Incubateur en phase principale : gardez {2} ouverts pour le retourner en fin de tour adverse ou en surprise comme bloqueur 3/3 (il ne souffre pas du mal d'invocation au tour suivant s'il était déjà en jeu depuis le début de votre tour). Attention : si Norn's Inquisitor quitte le jeu avant la transformation du jeton, vous n'aurez plus le marqueur +1/+1 bonus et n'obtiendrez qu'une 2/2.",
+        "keySynergies": [
+          {
+            "cardName": "Sunpearl Kirin",
+            "synergyType": "engine",
+            "description": "Renvoie Norn's Inquisitor en main pour produire un second jeton Incubateur, ou renvoie l'Incubateur lui-même pour piocher une carte si besoin."
+          },
+          {
+            "cardName": "Rosie Cotton of South Lane",
+            "synergyType": "payoff",
+            "description": "La création du jeton Incubateur à l'arrivée de l'Inquisiteur déclenche Rosie Cotton pour placer un marqueur +1/+1 sur une autre créature."
+          },
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "enabler",
+            "description": "L'Incubateur est un jeton artefact qui peut soit être sacrifié tel quel pour drainer, soit devenir une menace 3/3 en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "PEASANT STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B-",
             "winrateOrScore": "Score 26.3",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Excellente cible de bounce pour accumuler des jetons Incubateurs transformables en 3/3."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B-",
+            "winrateOrScore": "Score 26.3",
+            "comment": "Deux permanents pour un sort, facile à réanimer avec Hero of the Dunes ou The Mountain-king's Return."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Élimine Norn's Inquisitor en réponse à la capacité de transformation de l'Incubateur pour priver le jeton de son troisième marqueur +1/+1."
+          },
+          {
+            "cardName": "Portable Hole",
+            "synergyType": "removal",
+            "description": "Exile soit l'Inquisiteur (CMC 2), soit directement le jeton Incubateur (CMC 0) pour un seul mana blanc."
+          },
+          {
+            "cardName": "Citizen's Crowbar",
+            "synergyType": "removal",
+            "description": "Détruit le jeton Incubateur avant ou après sa transformation, neutralisant la majeure partie de la valeur de la carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Grind et Golgari Food, où produire deux permanents et une 3/3 pour une seule carte résiste bien aux échanges 1-pour-1.",
+            "Boros Aggro, contre lequel un bloqueur 3/3 instantané au tour 3 freine efficacement les attaquants à 2 d'endurance."
+          ],
+          "unfavorable": [
+            "Azorius Bounce, où Fading Hope ou Floodpits Drowner sur le jeton Incubateur transformé le détruit définitivement.",
+            "Izzet Spells, qui nettoie le 1/1 avec un burn mineur et punit la perte de tempo liée au coût de transformation de {2}."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

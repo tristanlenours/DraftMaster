@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 36.0).",
@@ -70,20 +71,74 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Le meilleur removal rouge anti-créature du Pauper Cube : 4 dégâts pour un seul mana rouge ! Dans un format où le tour pivot T4-T5 est dominé par des créatures clés à 4 d'endurance (Penumbra Spider, Seraph of Dawn, Hooting Mandrills, Thorn of the Black Rose, Warden of Evos Isle, Kor Skyfisher), Flame Slash génère des gains de tempo massifs en échangeant {R} contre des menaces à 3-5 mana. Sa seule limite est de ne viser que les créatures, en rituel.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Évitez de gaspiller Flame Slash sur une 2/1 si vous disposez d'un Firebolt, d'un Burst Lightning ou d'un bloqueur : conservez-le pour pulvériser les murs à 4 d'endurance qui bloqueraient votre plan (Seraph of Dawn, Penumbra Spider, Thorn of the Black Rose). Comme il se joue en rituel, nettoyez le bloqueur pendant votre phase principale avant d'attaquer, sans compter sur lui pour répondre à un équipement ou une aura.",
+        "keySynergies": [
+          {
+            "cardName": "Izzet Chronarch",
+            "synergyType": "récursion",
+            "description": "Remonter Flame Slash au tour 5-6 garantit d'abattre une seconde créature majeure pour {R} dans le même tour."
+          },
+          {
+            "cardName": "Jackal Pup",
+            "synergyType": "tempo",
+            "description": "En Red Deck Wins, Flame Slash ouvre la route aux créatures rapides en pulvérisant les bloqueurs 2/4 ou 4/4."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "tempo",
+            "description": "Removal à 1 mana idéal pour maintenir l'avance de tempo de Delver face aux bloqueurs volants comme Seraph of Dawn."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Izzet Burn & Spells",
             "grade": "A+",
             "winrateOrScore": "Score 36.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Le removal le plus efficace du cube contre les bloqueurs T3-T5, parfait pour dominer le tempo."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A+",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Réponse à 1 mana aux menaces à 4 d'endurance qui résistent habituellement au burn et à Pestilence."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Sa protection contre le monocolore le rend totalement inciblable et immunisé face à Flame Slash."
+          },
+          {
+            "cardName": "Blastoderm",
+            "synergyType": "protection",
+            "description": "Cumule Linceul (inciblable) et 5 d'endurance : Flame Slash est impuissant contre lui."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "protection",
+            "description": "Sa Défense talismanique empêche Flame Slash de la cibler, même avant la pose de ses auras."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy, Azorius Fliers et Orzhov Extort & Drain : détruit Seraph of Dawn, Penumbra Spider, Hooting Mandrills, Kor Skyfisher et Thorn of the Black Rose pour 1 mana."
+          ],
+          "unfavorable": [
+            "Selesnya Auras & Hexproof : ne peut pas cibler Silhana Ledgewalker et les auras dépassent vite 4 d'endurance.",
+            "Contrôle pauvre en créatures : ne pouvant jamais aller au visage, il reste mort quand vous cherchez les derniers dégâts."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -116,6 +171,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Flame Slash · SCH 1 · EN.",
+      "tier": "A-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

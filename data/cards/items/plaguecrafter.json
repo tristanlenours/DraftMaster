@@ -72,20 +72,75 @@
         "fun-ruling"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Édit polyvalent monté sur un corps 3/2 qui touche aussi bien les créatures (contournant Indestructible, Défense talismanique et Protection comme True-Name Nemesis) que les 46 planeswalkers du cube, tout en forçant une défausse sur plateau vide. Il devient un véritable 2-pour-1 asymétrique dès que vous disposez d'un jeton ou d'une créature récursive à sacrifier à sa place.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Sur plateau vide de votre côté, Plaguecrafter se sacrifie lui-même à son arrivée — ce qui reste très rentable face à un planeswalker ou un monstre solitaire. Dans les decks Sacrifice ou Récursion, sacrifiez un jeton (Ophiomancer, Bitterblossom) pour garder le 3/2 en jeu, ou sacrifiez Plaguecrafter lui-même afin de le réanimer en boucle avec Sun Titan ou Recurring Nightmare.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "Chair à sacrifice",
+            "description": "Sacrifiez le Serpent 1/1 (qui revient au prochain entretien) pour garder le corps 3/2 en jeu tout en tuant la menace adverse."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Boucle de sacrifice",
+            "description": "Permet de boucler Plaguecrafter chaque tour pour nettoyer en continu les créatures et planeswalkers adverses."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "Récursion",
+            "description": "Ramène Plaguecrafter (CMC 3) du cimetière à chaque attaque, verrouillant définitivement le plateau adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
+            "winrateOrScore": "Score 21.8",
+            "comment": "S'intègre idéalement avec les menaces récursives et jetons pour devenir un édit asymétrique répétable."
+          },
+          {
+            "colors": [
+              "W",
               "B"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "C+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
             "winrateOrScore": "Score 21.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse polyvalente aux planeswalkers et monstres protégés, excellente avec Sun Titan ou Lingering Souls."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Go-wide / Jetons",
+            "description": "L'adversaire sacrifie simplement un jeton Esprit 1/1, annulant presque tout l'impact de l'édit."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "Jetons",
+            "description": "Fournit chaque tour une Fée 1/1 jetable qui absorbe sans douleur le sacrifice forcé."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "Jetons",
+            "description": "Côté adverse, le Serpent 1/1 absorbe l'édit et se régénère automatiquement à l'entretien suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Dimir Reanimator / Sneak Attack (gère les planeswalkers, True-Name Nemesis, Thrun ou un monstre réanimé solitaire, et force une défausse sur plateau vide)",
+            "Decks à grosses créatures isolées (contourne Hexproof, Indestructible et Protection)"
+          ],
+          "unfavorable": [
+            "Selesnya Tokens / Boros Aggro large (l'adversaire sacrifie toujours son plus petit jeton ou attaquant à 1 mana)",
+            "Rakdos Sacrifice (l'adversaire profite parfois du sacrifice de Bloodghast ou Gravecrawler)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

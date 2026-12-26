@@ -68,20 +68,72 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Bijou technique du Pauper Cube : un ping à 1 dégât en éphémère récursable chaque tour qui décime les decks riches en créatures à 1 d'endurance (elfes à mana, Faerie Seer, Dauthi Slayer, Savannah Lions, Saprobiontes de Sprout Swarm) et grignote les points de vie dans les parties d'attrition. Sa puissance repose sur une règle vintage précise : l'ordre exact de votre cimetière ne doit jamais être modifié.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Ne mélangez JAMAIS l'ordre de votre cimetière ! Pour remonter Death Spark à votre entretien pour {1}, une carte de créature doit se trouver DIRECTEMENT au-dessus de lui : lancez-le donc avant qu'une de vos créatures ne meure en combat, sacrifiez Mogg Fanatic juste après, ou défaussez Death Spark puis une créature par-dessus via Faithless Looting. Évitez de lancer un rituel ou un éphémère entre-temps, car il enterrerait Death Spark et bloquerait la boucle.",
+        "keySynergies": [
+          {
+            "cardName": "Mogg Fanatic",
+            "synergyType": "combo",
+            "description": "Lancez Death Spark puis sacrifiez Mogg Fanatic : la créature tombe directement au-dessus au cimetière et garantit le retour au tour suivant."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Permet de défausser simultanément Death Spark puis une créature par-dessus (ordre au choix) pour activer immédiatement la boucle."
+          },
+          {
+            "cardName": "Mogg War Marshal",
+            "synergyType": "sacrifice",
+            "description": "Son Écho non payé (ou sa mort en combat) dépose naturellement une créature sur Death Spark pour le recycler."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "A",
+            "archetype": "Red Deck Wins",
+            "grade": "A-",
             "winrateOrScore": "Score 22.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Moteur récurrent dévastateur contre les créatures à 1 d'endurance et source de portée continue en fin de partie."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.2",
+            "comment": "Synergie naturelle avec les échanges de créatures et excellente attrition dans les parties longues."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Penumbra Spider",
+            "synergyType": "endurance",
+            "description": "Les grosses endurances (4+) rendent un ping à 1 dégât beaucoup trop lent pour contrôler la table."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "gain de vie",
+            "description": "Le gain de vie continu annule complètement la pression incrémentale de Death Spark en fin de partie."
+          },
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Inciblable et immunisé au rouge, il ignore totalement ce moteur d'attrition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "White Weenie, Dimir Evasion & Ninjutsu Tempo et Green Ramp : nettoie en boucle Faerie Seer, Dauthi Slayer, Llanowar Elves, Savannah Lions et les jetons 1/1 de Sprout Swarm."
+          ],
+          "unfavorable": [
+            "Gruul Stompy et Green Ramp tardif : les corps 4/4 et 5/5 comme Blastoderm ou Nessian Asp rient d'un dégât par tour."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

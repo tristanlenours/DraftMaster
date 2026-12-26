@@ -76,20 +76,75 @@
         "synergy-artifact"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Weftstalker Ardent est une version survoltée de Shocking Sharpshooter conçue pour ce cube : il inflige 1 dégât à chaque arrivée de créature OU d'artefact, couvrant simultanément Boros Go-Wide et Rakdos Artifacts. Sa capacité Warp à {R} change complètement son timing autour du tour pivot : vous pouvez le « flasher » en jeu pour un seul mana rouge le tour où vous déployez Mouser Foundry, Hop to It ou une chaîne d'artefacts, encaisser 2 à 4 dégâts gratuits, puis le rejouer définitivement depuis l'exil plus tard. Sans suivi de jetons ou d'artefacts, un 2/3 pour 3 mana reste cependant moyen.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Exploitez Warp {R} pour séquencer des tours à fort impact dès le tour 3 ou 4 : lancez Weftstalker Ardent en Warp pour {R}, jouez aussitôt Mouser Foundry, Piggy Bank ou Hop to It pour engranger plusieurs dégâts directs, puis laissez-le s'exiler à l'étape de fin à l'abri des rituels adverses avant de le rejouer pour {2}{R} au tour suivant. Rappelez-vous qu'une créature-artefact ne déclenche la capacité qu'une seule fois (« une autre créature ou un autre artefact »), contrairement à une carte qui crée séparément un artefact puis un jeton.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "moteur",
+            "description": "Chaque Construct 1/1 produit à chaque tour ajoute un dégât direct, accélérant drastiquement l'horloge Rakdos."
+          },
+          {
+            "cardName": "Mouser Foundry",
+            "synergyType": "combo",
+            "description": "Jouée le même tour qu'un Warp à {R}, la Fonderie et son Robot infligent 2 dégâts immédiats puis 1 de plus en quittant le jeu."
+          },
+          {
+            "cardName": "Hop to It",
+            "synergyType": "combo",
+            "description": "Combiné à Warp {R} au tour 4, inflige 3 dégâts directs immédiats tout en gardant l'Ardent en réserve en exil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "PEASANT STAPLE",
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.2",
+            "comment": "Moteur de dégâts direct redoutable qui se déclenche sur les Constructs, Robots, Trésors, Sang et Baubles."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
             "grade": "B+",
             "winrateOrScore": "Score 30.2",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Warp à {R} permet des tours explosifs couplés à Hop to It ou Heroic Reinforcements dès le tour 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Élimine ce 2/3 pour {B} dès son arrivée (y compris en réponse sur son tour Warp) avant la chaîne de déclencheurs."
+          },
+          {
+            "cardName": "Nowhere to Run",
+            "synergyType": "removal",
+            "description": "Détruit proprement son endurance de 3 pour deux mana avant qu'il ne s'installe comme moteur durable."
+          },
+          {
+            "cardName": "Glass Casket",
+            "synergyType": "exil",
+            "description": "L'exile définitivement lorsqu'il est lancé à coût normal, empêchant toute récursion noire ou blanche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Golgari et Orzhov midrange, où les dégâts directs contournent les blocages et usent l'adversaire chaque tour.",
+            "Contre Dimir Control, car Warp permet de passer sous les retraits rituels et de rentabiliser la carte en deux temps."
+          ],
+          "unfavorable": [
+            "Contre les decks riches en éphémères à bas coût (Cut Down, Nowhere to Run) qui le tuent sur le tour Warp.",
+            "Contre Gruul Ramp, capable de courir plus vite avec des menaces massives si vous n'enchaînez pas assez de jetons."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

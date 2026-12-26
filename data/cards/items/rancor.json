@@ -44,7 +44,8 @@
   "presentInCubes": [
     "titou_tribal",
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Rancor est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -69,20 +70,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang B- (Score : 22.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Rancor est l'aura agressive idéale pour les decks verts de ce cube tribal : pour un seul mana, elle transforme n'importe quel dork ou loup en menace sérieuse et donne le piétinement indispensable pour franchir les murs de jetons (Gobelins, Elfes, Humains). Sa récursion automatique dès qu'elle touche le cimetière depuis le champ de bataille annule le désavantage de cartes habituel des auras dans un format d'attrition midrange. Son vrai plafond dépend toutefois de votre capacité à garder une créature en jeu au tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Jouez Rancor sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Ne lancez pas Rancor aveuglément dans du mana ouvert adverse : si votre créature est tuée en réponse sur la pile, Rancor est contrée par les règles et va au cimetière depuis la pile sans jamais revenir en main. Posez-la plutôt quand l'adversaire est engagé ou sur une créature difficile à cibler, puis rééquipez-la tour après tour pour forcer des échanges défavorables.",
+        "keySynergies": [
+          {
+            "cardName": "Ram Through",
+            "synergyType": "combo",
+            "description": "Le piétinement donné par Rancor permet à Ram Through d'infliger tous les dégâts excédentaires directement à l'adversaire."
+          },
+          {
+            "cardName": "Glissa Sunslayer",
+            "synergyType": "synergy",
+            "description": "L'association initiative, contact mortel et piétinement n'assigne qu'un dégât au bloqueur et envoie tout le reste dans les PV adverses."
+          },
+          {
+            "cardName": "Werewolf Pack Leader",
+            "synergyType": "enabler",
+            "description": "En montant sa force à 5 dès le tour 3, Rancor facilite grandement l'activation de sa tactique de meute pour piocher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Transforme chaque loup en menace à piétinement et aide à franchir les bloqueurs adverses dès le T2."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "B-",
             "winrateOrScore": "Score 22.0",
-            "comment": "Alignement au métagame Titou Tribal (B-)."
+            "comment": "Rentabilise les petits Elfes en fin de partie et perce les rangs adverses avec le piétinement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "En réponse au lancement de Rancor, exile la cible et envoie l'aura définitivement au cimetière sans déclencher son retour en main."
+          },
+          {
+            "cardName": "Masked Vandal",
+            "synergyType": "counter",
+            "description": "Exile Rancor directement depuis le champ de bataille, contournant totalement sa capacité de récursion."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre Rancor sur la pile afin qu'elle aille au cimetière sans jamais toucher le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Archétypes à jetons (Gobelins, Elfes, Humains) : le piétinement empêche les chump-blocks gratuits.",
+            "Midrange lent (Vampires, Anges) : la récursion use leurs anti-bêtes un par un."
+          ],
+          "unfavorable": [
+            "Izzet Sorciers Spells & Tempo : les contre-sorts et renvois en main en réponse font perdre Rancor ou cassent votre tempo.",
+            "Orzhov/Mono-W Anges & Clercs : Swords to Plowshares et l'exil coupent net la récursion."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,20 +157,75 @@
         "perpetual-aura"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Dans un Pauper Cube orienté attrition (tour pivot T4-T5) où chaque échange compte, Rancor brise la règle habituelle des Auras en éliminant le risque de 2-pour-1 une fois résolue. Pour un seul mana vert, elle transforme n'importe quel bloqueur ou créature à un mana en menace létale qui piétine les jetons et les bloqueurs de valeur, tout en revenant inlassablement en main dès que son porteur tombe. C'est l'un des meilleurs moteurs de pression récurrente du cube pour conclure avant que les decks contrôle ne verrouillent la table.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Évitez à tout prix de lancer Rancor sur une créature vulnérable quand l'adversaire garde du mana ouvert pour un éphémère de destruction ou de renvoi : si la cible disparaît en réponse, Rancor va au cimetière depuis la pile et ne revient PAS en main. Posez-la plutôt quand l'adversaire est engagé, sur un porteur avec défense talismanique, ou avec Vines of Vastwood / Gods Willing en réserve. N'hésitez pas à attaquer de façon agressive : même si votre créature meurt au combat, Rancor remonte en main pour armer la menace suivante au tour d'après.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "Porteur Hexproof",
+            "description": "Porteur idéal grâce à sa défense talismanique : elle empêche l'adversaire de tuer la cible en réponse, passe à 3/1 avec piétinement et ne peut être bloquée que par le vol."
+          },
+          {
+            "cardName": "Aura Gnarlid",
+            "synergyType": "Payoff Auras",
+            "description": "Gagne au total +3/+1 (avec son propre bonus d'Aura) et le piétinement, devenant quasi impossible à bloquer tout en garantissant le retour de Rancor s'il finit par mourir."
+          },
+          {
+            "cardName": "River Boa",
+            "synergyType": "Menace résiliente",
+            "description": "Sa régénération décourage les échanges en combat et, boostée à 4/1 piétinement (et traversée des îles), elle met une pression constante dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY",
-            "grade": "A-",
+            "archetype": "Gruul Stompy",
+            "grade": "A",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Transforme chaque créature agressive en menace inarrêtable et force les dégâts à travers les bloqueurs dès le tour 2."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "A+",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Meilleure Aura à 1 mana de l'archétype : donne le piétinement à Silhana Ledgewalker et alimente Aura Gnarlid de façon récurrente."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "2-pour-1 en réponse",
+            "description": "Lancé en réponse à Rancor sur une cible à 3 d'endurance ou moins non protégée, il tue la créature avant résolution et envoie Rancor au cimetière depuis la pile sans déclencher son retour en main."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre définitif",
+            "description": "Contrer Rancor sur la pile l'empêche de toucher le champ de bataille et neutralise définitivement sa capacité de récursion."
+          },
+          {
+            "cardName": "Oblivion Ring",
+            "synergyType": "Exil d'enchantement",
+            "description": "Exile Rancor directement depuis le champ de bataille sans passer par le cimetière, ce qui coupe définitivement sa boucle de retour en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Midrange et Attrition (Azorius Fliers & ETB Value, Golgari Recursion) : le piétinement traverse les créatures utilitaires 1/1 ou 2/2 et la récursion de Rancor annule leurs échanges 1-pour-1.",
+            "Stratégies Go-Wide à jetons (Sprout Swarm, White Weenie) : impossible de chump-bloquer indéfiniment une créature équipée de Rancor."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Izzet Spells (contres et removals instantanés) : peuvent contrer Rancor sur la pile ou tuer la cible en réponse pour la perdre définitivement.",
+            "Rakdos Pestilence Attrition : Pestilence et Crypt Rats peuvent nettoyer le porteur en éphémère en réponse à l'incantation si la table le permet, ou vider tous les porteurs du board."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -149,6 +260,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "cycle-ulg-perpetual-aura",
+        "perpetual-aura",
+        "cycle"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Rancor · AFC 167 · EN.",
+      "tier": "C",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Rancœur",

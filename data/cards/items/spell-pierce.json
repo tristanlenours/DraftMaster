@@ -40,7 +40,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Spell Pierce est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -65,20 +66,73 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 26.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Spell Pierce est un contre-sort de tempo redoutable dans un cube au tour pivot T4 : pour {U}, il neutralise les moteurs non-créatures décisifs joués à courbe tendue — Sorin, Imperious Bloodlord T3, Dragon Tempest, The Great Henge, Coat of Arms, Kindred Discovery ou Sunfall. Contrairement aux autres contre-sorts, il n'est pas contourné par Cavern of Souls puisqu'il ne cible que des sorts non-créatures. En revanche, il perd beaucoup de valeur en fin de partie ou contre des mains 100 % créatures.",
       "pedagogy": {
-        "howToPlay": "Jouez Spell Pierce sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Laissez simplement un mana bleu dégagé dès les tours 2 à 4 pour punir les joueurs qui tapent tout leur mana sur un planeswalker, un artefact tribal ou un board wipe. N'hésitez pas à l'utiliser tôt sur un anti-bête ou un accélérateur (Cultivate, Mind Stone, Fable of the Mirror-Breaker) avant que l'adversaire n'ait 2 manas de marge. Si la partie s'éternise, défaussez-le volontiers à Jace, Vryn's Prodigy ou Windrider Wizard.",
+        "keySynergies": [
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Moteur de pioche",
+            "description": "Chaque contre réussi avec Spell Pierce déclenche le pillage de Baral, améliorant la qualité de votre main."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "Tempo",
+            "description": "Protège votre menace T1 contre un anti-bête T1-T2 tout en maintenant la pression au tour suivant."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Permet de surprendre un adversaire qui joue autour d'un contre à 2 manas mais pas d'un Spell Pierce depuis le cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 26.0",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Protection et disruption à 1 mana incontournable pour défendre vos Sorciers et casser les moteurs adverses."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Protège vos bombes contre les anti-bêtes et bloque les sweepers ou moteurs adverses tôt dans la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Rampe",
+            "description": "L'abondance de mana générée par les Elfes permet de payer les {2} de taxe sans effort dès le tour 4."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock tempo",
+            "description": "Une fois résolu, Teferi empêche totalement de lancer Spell Pierce en réponse aux sorts adverses."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mardu Vampires Aristocrates & Drain : contre proprement Sorin, Imperious Bloodlord T3 ou les anti-bêtes clés pour un mana.",
+            "Orzhov/Mono-W Anges & Clercs : stoppe Sunfall, Day of Judgment et les enchantements de valeur au moment critique."
+          ],
+          "unfavorable": [
+            "Golgari Elfes Ramp & Swarm : les decks Elfes jouent majoritairement des créatures et produisent vite trop de mana pour la taxe de {2}.",
+            "Rakdos Gobelins Aggro & Burn : peu de cibles non-créatures prioritaires hors Goblin Grenade ou Goblin Bombardment."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -145,6 +199,24 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:azorius",
+        "papayou:tempo"
+      ],
+      "synergyTags": [
+        "counterspell-noncreature",
+        "counterspell",
+        "blue-effect"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Contrôle Azorius, Tempo Dimir. Spell Pierce · 2X2 350 · EN.",
+      "tier": "B",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Percesort",

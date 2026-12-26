@@ -75,20 +75,75 @@
         "morbid"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Bone Picker est l'une des cartes les plus explosives du cube : dès qu'une créature meurt pendant votre tour (la vôtre ou celle de l'adversaire), vous déployez une 3/2 vol contact mortel pour un seul mana noir. Posée dès le tour 2 ou 3, elle renverse complètement le tempo avant le tour pivot T4-T5 : son vol vole la monarchie et met une grosse horloge, tandis que le contact mortel menace d'abattre n'importe quel colosse comme Ulamog's Crusher. Sa limite tient à son endurance de 2 et à la nécessité d'intégrer des morts de créatures faciles.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "N'attendez pas un sacrifice complexe : une attaque suivie d'un échange en combat, un removal lancé en première phase principale (Snuff Out, Disfigure, Lightning Bolt) ou un sacrifice de Mogg Fanatic / Sakura-Tribe Elder suffit à le réduire à {B}. Attaquez d'abord ou tuez un bloqueur avant de passer en seconde phase principale pour le jouer à 1 mana. Attention : dans votre cimetière, sa valeur de mana reste 4, il ne peut donc pas être réanimé par Unearth.",
+        "keySynergies": [
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Tempo explosif",
+            "description": "Détruit une menace adverse pour 0 mana et débloque instantanément Bone Picker pour {B} dans le même tour."
+          },
+          {
+            "cardName": "Mogg Fanatic",
+            "synergyType": "Sacrifice précoce",
+            "description": "Se sacrifie dès le tour 2 pour infliger 1 dégât et poser une 3/2 vol contact mortel dans la foulée."
+          },
+          {
+            "cardName": "Fume Spitter",
+            "synergyType": "Sacrifice précoce",
+            "description": "Se sacrifie gratuitement au tour 2 pour affaiblir un bloqueur et activer le coût réduit de Bone Picker."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "B+",
+            "archetype": "Golgari Recursion & Tortured Existence",
+            "grade": "A-",
             "winrateOrScore": "Score 20.4",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "S'active sans effort après un sacrifice (Sakura-Tribe Elder, Fume Spitter) ou un échange pour dominer les airs."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.4",
+            "comment": "Combo explosif avec les removals à bas coût (Snuff Out, Lightning Bolt, Mogg Fanatic) pour un double-sort dès le tour 2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fire // Ice",
+            "synergyType": "Burn anti-créature",
+            "description": "Les 2 dégâts de Fire éliminent Bone Picker proprement en éphémère malgré son contact mortel."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "Anti-créature",
+            "description": "Réponse à 1 mana qui stoppe net le gain de tempo avant le premier combat."
+          },
+          {
+            "cardName": "Evincar's Justice",
+            "synergyType": "Nettoyage de table",
+            "description": "Nettoie son endurance de 2 en même temps que les petites créatures qui ont servi à le réduire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : le vol ignore le sol et le contact mortel bloque ou punit n'importe quel gros thon vert.",
+            "Orzhov Extort & Drain : reprend facilement la monarchie dans les airs et s'échange favorablement contre tout bloqueur."
+          ],
+          "unfavorable": [
+            "Izzet Burn & Spells : les sorts à 2 dégâts bon marché gèrent efficacement son endurance de 2.",
+            "Rakdos Pestilence Attrition : Pestilence et Crypt Rats pour X=2 nettoient Bone Picker sans passer par le combat."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

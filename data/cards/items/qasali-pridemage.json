@@ -46,7 +46,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.2).",
@@ -77,21 +78,68 @@
         "naturalize-with-set-mechanic"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Qasali Pridemage est l'un des meilleurs tours 2 utilitaires du cube : il applique immédiatement une pression efficace grâce à l'Exaltation (frappant comme une 3/3 seul) tout en servant d'assurance-vie en deck principal contre les enchantements et artefacts dominants du Pauper. Pestilence, Tortured Existence, Armadillo Cloak, Pillory of the Sleepless ou Bonesplitter tombent tous sous son sacrifice. Son identité bicolore lui permet même de bloquer Guardian of the Guildpact au besoin.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Gardez un mana dégagé dès que l'adversaire peut poser une cible prioritaire (Pestilence, Armadillo Cloak, Tortured Existence) : vous pouvez activer son sacrifice en réponse ou même après avoir déclaré Qasali Pridemage comme bloqueur pour empêcher les dégâts d'un attaquant sans Piétinement tout en détruisant un artefact/enchantement. En Selesnya, laissez-le en arrière pour booster votre Silhana Ledgewalker via l'Exaltation.",
+        "keySynergies": [
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "synergy",
+            "description": "L'Exaltation booste gratuitement la créature Hexproof chaque tour sans exposer Qasali Pridemage au combat."
+          },
+          {
+            "cardName": "Armadillo Cloak",
+            "synergyType": "synergy",
+            "description": "Cumule le bonus d'Exaltation avec le Piétinement et le gain de vie sur un attaquant solitaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G",
-              "W"
+              "W",
+              "G"
             ],
-            "archetype": "SELESNYA TOKENS",
-            "grade": "B",
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "A-",
             "winrateOrScore": "Score 20.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Exaltation booste parfaitement votre attaquant Hexproof solitaire tout en gérant les enchantements adverses."
+          },
+          {
+            "colors": [
+              "W",
+              "G"
+            ],
+            "archetype": "Pauper Staples and Goodstuff",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Couteau suisse maindeck incontournable face aux enchantements et équipements du cube."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "L'élimine pour 1 mana avant que vous n'ayez de cible rentable à détruire."
+          },
+          {
+            "cardName": "Disfigure",
+            "synergyType": "removal",
+            "description": "Réponse à 1 mana qui force le Pridemage à mourir sans valeur s'il n'y a pas d'artefact/enchantement en jeu."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "removal",
+            "description": "Le détruit gratuitement si vous n'avez pas encore {1} de disponible."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence, Golgari Tortured Existence, Orzhov (Pillory) et Selesnya Auras."
+          ],
+          "unfavorable": [
+            "Izzet Spells et Red Deck Wins qui jouent peu d'artefacts/enchantements et tuent facilement une 2/2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -123,6 +171,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "bear-with-set-s-mechanic",
+        "staple-with-set-s-mechanic",
+        "naturalize-with-set-mechanic"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Qasali Pridemage · 2X2 386 · EN.",
+      "tier": "C-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

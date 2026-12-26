@@ -42,7 +42,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Bloodchief's Thirst est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -67,20 +68,79 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A- (Score : 28.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Anticréature et anti-planeswalker d'une flexibilité remarquable, Bloodchief's Thirst couvre les deux temps critiques du Titou Tribal Cube : il stoppe net les moteurs T1-T2 (dorks elfes, Goblin Lackey, Champion of the Parish, Baral) pour un seul mana, puis élimine au tour pivot T4 n'importe quelle bombe tribale ou planeswalker comme Sorin, Imperious Bloodlord ou Miirym. Sa principale limite est sa vitesse de rituel, qui l'empêche d'interrompre une célérité ou un combat trick.",
       "pedagogy": {
-        "howToPlay": "Pièce maîtresse d'archétype : capitalisez sur les synergies avant d'engager vos ressources.",
+        "howToPlay": "En début de partie, n'hésitez pas à le lancer dès le T1-T2 sur un accélérateur de mana ou un seigneur précoce pour briser la courbe adverse. Passé le T3, gardez-le souvent pour le kick à 4 manas afin de répondre aux planeswalkers ou dragons décisifs, en surveillant les protections adverses (Mother of Runes) avant de vous engager à vitesse de rituel.",
+        "keySynergies": [
+          {
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "payoff",
+            "description": "Transforme chaque créature adverse détruite par Bloodchief's Thirst en exil définitif et en jeton Zombie 2/2 pour alimenter vos synergies de sacrifice."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "moteur",
+            "description": "Permet de rejouer Bloodchief's Thirst depuis le cimetière, y compris en payant son coût de kick {2}{B} pour éliminer une deuxième menace majeure."
+          },
+          {
+            "cardName": "Lier, Disciple of the Drowned",
+            "synergyType": "moteur",
+            "description": "Donne flashback à Bloodchief's Thirst et le rend impossible à contrer, garantissant la gestion d'une créature ou d'un planeswalker clé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R",
+              "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A-",
             "winrateOrScore": "Score 28.3",
-            "comment": "Alignement au métagame Titou Tribal (A-)."
+            "comment": "Verrouille l'early game à 1 mana tout en gérant les bombes adverses au T4."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.3",
+            "comment": "Interaction bon marché qui achète du temps avant les bombes multicolores."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le noir en réponse, faisant fizzler Bloodchief's Thirst même lorsqu'il est kické pour 4 manas."
+          },
+          {
+            "cardName": "Avacyn, Angel of Hope",
+            "synergyType": "protection",
+            "description": "Rend le board adverse indestructible, rendant l'effet de destruction de Bloodchief's Thirst totalement inopérant."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "hate",
+            "description": "Taxe le sort de {1} mana supplémentaire, rendant le mode kické à 5 manas beaucoup plus lourd à lancer au tour pivot."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes & Rakdos Gobelins : détruit les dorks T1 et les seigneurs T2 pour un seul mana, cassant leur explosivité.",
+            "Temur Dragons & Mardu Vampires : le mode kické T4 répond proprement aux dragons géants et aux planeswalkers Sorin."
+          ],
+          "unfavorable": [
+            "Mono-W Humains avec Mother of Runes et Selfless Spirit : la vitesse de rituel s'expose facilement aux protections sur table.",
+            "Izzet Sorciers : les contre-sorts bon marché punissent sévèrement un investissement de 4 manas en rituel."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -147,6 +207,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "more-expensive-than-mv",
+        "removal-planeswalker"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Bloodchief's Thirst · ZNR 94 · EN.",
+      "tier": "B+",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Soif de la chef de sang",

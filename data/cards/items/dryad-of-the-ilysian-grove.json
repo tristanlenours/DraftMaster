@@ -43,7 +43,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 30.6).",
@@ -106,23 +107,96 @@
         "universal-type-change"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte de rampe et de fixage d'élite dans ce cube : son corps 2/4 bloque solidement en résistant à Lightning Bolt, son terrain supplémentaire par tour accélère drastiquement votre courbe, et sa capacité à donner tous les types de terrains de base à vos terrains supprime tout problème de couleur. Elle permet notamment de transformer n'importe quel terrain utilitaire (Ancient Tomb, Strip Mine, Maze of Ith) en source pentacolore et démultiplie les synergies liées aux Forêts. C'est une pièce maîtresse des decks Ramp et multicolores.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez la Dryade au tour 3 (ou tour 2 après un accélérateur) en conservant au moins un terrain supplémentaire en main pour rentabiliser immédiatement sa capacité avant qu'elle ne puisse être gérée. Profitez du fait que tous vos terrains deviennent des Plaines, Îles, Marais, Montagnes et Forêts pour engager Maze of Ith ou Gaea's Cradle pour du mana coloré, ou pour doubler la production de chaque terrain avec Nissa, Who Shakes the World. Méfiez-vous toutefois de son double type créature-enchantement face aux cartes de gestion d'enchantements.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "Explosion de mana",
+            "description": "Comme tous vos terrains deviennent des Forêts, Nissa ajoute un {G} supplémentaire sur absolument chacun de vos terrains engagés pour du mana."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "Synergie Forêts",
+            "description": "Tous vos terrains non-Forêts (bilands, terrains utilitaires, basiques d'autres couleurs) comptent désormais comme des Forêts pour la capacité de Rofellos."
+          },
+          {
+            "cardName": "Courser of Kruphix",
+            "synergyType": "Moteur de terrains",
+            "description": "Permet de jouer jusqu'à deux terrains par tour directement depuis le dessus de la bibliothèque tout en gagnant de la vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A-",
             "winrateOrScore": "Score 30.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélère puissamment, fixe n'importe quel splash et crée des synergies explosives avec Nissa et Rofellos."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
+            "winrateOrScore": "Score 30.6",
+            "comment": "Stabilise les manas exigeants et bloque les agressions précoces tout en accélérant les menaces de fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Removal économique",
+            "description": "Gère la Dryade de façon incontrable pour 2 manas malgré son endurance de 4."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "Hate enchantement",
+            "description": "Son statut de créature-enchantement l'expose à tous les removals d'enchantements du cube pour un 2-pour-1 net."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil économique",
+            "description": "L'exile pour un seul mana avant que vous ne puissiez accumuler plusieurs tours de terrains supplémentaires."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Stompy (un bloqueur 2/4 insensible à Lightning Bolt qui stabilise votre mana)",
+            "Decks Midrange & Contrôle (vous fait rapidement dépasser l'adversaire en mana tout en fixant toutes vos couleurs)"
+          ],
+          "unfavorable": [
+            "Reanimator & Sneak Attack (ne fournit pas d'interaction directe si vous n'avez pas de réponse en main)",
+            "Selesnya & Golgari (disposent de nombreux removals d'enchantements comme Reclamation Sage, Knight of Autumn et Loran)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:lands",
+        "papayou:five_color"
+      ],
+      "synergyTags": [
+        "land-conversion",
+        "type-change",
+        "universal-type-change"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Dryad of the Ilysian Grove · THB 169 · EN.",
+      "tier": "B+",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }

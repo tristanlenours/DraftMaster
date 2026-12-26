@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "hugues_pauper",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 28.2).",
@@ -70,20 +71,74 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Lightning Strike est l'un des piliers du cube (Tier A+) : 3 dégâts en éphémère à n'importe quelle cible pour deux manas, assurant aux decks rouges la densité critique de gestion et de portée qui définit le rythme du format. Avec Incinerate et Searing Spear, il garantit une réponse propre aux moteurs majeurs autour du tour pivot T4.5 comme Kor Skyfisher, Mulldrifter, Ninja of the Deep Hours ou Thorn of the Black Rose. Son unique différence avec Incinerate est l'absence d'anti-régénération, un détail mineur sauf face à River Boa ou Mire Boa.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Conservez deux manas ouverts pendant le tour adverse pour réagir aux moments pivots : punir un attaquant évasif avant Ninjutsu, détruire une cible en réponse à une aura ou éliminer un bloqueur avant de déclarer vos attaquants. Évaluez constamment votre rôle : contre aggro, utilisez Lightning Strike pour préserver vos points de vie ; contre contrôle, basculez vers le visage dès que vous pouvez assembler un létal sur deux tours. Ne le lancez pas sur River Boa si l'adversaire laisse un mana vert ouvert pour régénérer.",
+        "keySynergies": [
+          {
+            "cardName": "Izzet Chronarch",
+            "synergyType": "recursion",
+            "description": "Ramène Lightning Strike en main pour prolonger le contrôle de table ou trouver le létal final."
+          },
+          {
+            "cardName": "Firebrand Archer",
+            "synergyType": "spellslinger",
+            "description": "Ajoute un dégât gratuit à chaque lancer pour accélérer l'horloge des decks sorts."
+          },
+          {
+            "cardName": "Augur of Bolas",
+            "synergyType": "moteur",
+            "description": "Trouve fiablement Lightning Strike dans les trois cartes du dessus tout en fournissant un bloqueur 1/3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Red Deck Wins",
             "grade": "A+",
             "winrateOrScore": "Score 28.2",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Indispensable pour dégager les bloqueurs T2-T3 puis finir directement aux points de vie."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A",
+            "winrateOrScore": "Score 28.2",
+            "comment": "Éphémère flexible qui contrôle la table et alimente Delver, Firebrand Archer et Treasure Cruise."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Protection contre le monocolore : impossible de le cibler avec Lightning Strike."
+          },
+          {
+            "cardName": "Prismatic Strands",
+            "synergyType": "protection",
+            "description": "Annule complètement les 3 dégâts rouges en éphémère, avec une seconde utilisation en Flashback."
+          },
+          {
+            "cardName": "Vines of Vastwood",
+            "synergyType": "protection",
+            "description": "Protège la créature ciblée en réponse pour un mana vert et fait échouer le blast."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Fliers & ETB Value : élimine Kor Skyfisher, Mulldrifter, Mist Raven et Sea Gate Oracle à vitesse éphémère.",
+            "Dimir Evasion & Ninjutsu Tempo : punit les créatures évasives et Ninja of the Deep Hours avant qu'ils ne génèrent du card advantage."
+          ],
+          "unfavorable": [
+            "Orzhov Extort & Drain : inefficace face à Guardian of the Guildpact et émoussé par Gray Merchant of Asphodel et Lone Missionary.",
+            "Green Ramp & Big Bodies : trop court seul contre les menaces à 4+ d'endurance comme Blastoderm, Nessian Asp ou Ulamog's Crusher."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -116,6 +171,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "spot-removal",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Lightning Strike · SLD 724 · EN.",
+      "tier": "B+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -45,7 +45,8 @@
   "presentInCubes": [
     "titou_tribal",
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Taiga est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -71,20 +72,70 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A+ (Score : 46.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Taiga est le joyau absolu de la base de mana Gruul et Temur : un biland original Montagne/Forêt qui arrive toujours dégagé sans aucun coût en points de vie. Dans Titou Tribal, il alimente simultanément Gruul Loups & Garous, Temur Dragons et 5-Couleurs Légendes, tout en étant tutorisable par sept fetchlands du cube (Wooded Foothills, Misty Rainforest, Verdant Catacombs, Windswept Heath, Arid Mesa, Bloodstained Mire, etc.). C'est un pick prioritaire (souvent P1P1-P1P3) car il maximise à la fois la stabilité et le tempo avant le tour pivot T4.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Taiga dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Allez chercher Taiga en priorité avec vos fetchlands plutôt que Stomping Ground lorsque vous avez besoin de mana dégagé immédiatement afin d'économiser 2 PV. Posez-le tôt si vous avez Rootbound Crag ou Sunpetal Grove en main pour qu'ils arrivent dégagés. Si votre adversaire joue Wasteland et que vous avez déjà un terrain de base en main, patientez un tour avant d'exposer Taiga si son double mana n'est pas encore requis.",
+        "keySynergies": [
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "Fetch / Fixing",
+            "description": "Cherche Taiga en jeu dégagé pour seulement 1 PV, offrant une fixation rouge/verte parfaite dès le tour 1."
+          },
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "Payoff multicolore",
+            "description": "Permet de lancer Tovolar au tour 3 ou un mana dork T1 suivi d'un loup-garou rouge T2 sans jamais trébucher sur la couleur."
+          },
+          {
+            "cardName": "Dragonlord Atarka",
+            "synergyType": "Fixing multicolore",
+            "description": "Soutient les doubles coûts {R}{R} et {G}{G} des grosses bombes Gruul/Temur du cube."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Gruul Loups & Garous Midrange",
             "grade": "A+",
             "winrateOrScore": "Score 46.0",
-            "comment": "Alignement au métagame Titou Tribal (A+)."
+            "comment": "Le meilleur terrain possible pour l'archétype : mana {R}/{G} immédiat, fetchable et zéro PV perdus."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "A+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Fixe gratuitement le cœur vert-rouge du deck ramp tout en activant les checklands et les synergies de types de terrain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Hate terrain",
+            "description": "Cible de choix pour Wasteland : perdre Taiga tôt coupe d'un coup vos deux couleurs principales."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Hate terrain",
+            "description": "Détruit Taiga sans condition et punit les mains reposant sur ce seul biland pour leur mana bicolore."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Gobelins Aggro & Burn : offre une fixation parfaite sans jamais concéder les 2 PV d'un shockland.",
+            "Tous les archétypes midrange et ramp : améliore la constance de toutes les sorties T1-T4 sans aucun inconvénient structurel."
+          ],
+          "unfavorable": [
+            "Decks dotés de Wasteland / Strip Mine : étant non-base, il reste exposé à la destruction de terrain."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -146,6 +197,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-english-word-name",
+        "card-names",
+        "cycle-abu-dual-land"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Taiga · OLGC 2017EU · EN.",
+      "tier": "A+",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

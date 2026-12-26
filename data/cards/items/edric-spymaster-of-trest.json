@@ -44,7 +44,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Edric, Spymaster of Trest est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -71,21 +72,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Edric est l'un des moteurs de pioche les plus explosifs du cube pour les stratégies go-wide, en particulier Elfes splash Bleu ou les decks tempo évasifs. Grâce à son type Elfe, il profite directement des seigneurs comme Elvish Archdruid et Ezuri tout en transformant chaque petit attaquant (dorks, jetons, changelins) en pioche dès le tour 3-4. En duel 1v1, son effet est totalement asymétrique à votre avantage puisque seul l'adversaire subit vos dégâts de combat.",
       "pedagogy": {
-        "howToPlay": "Jouez Edric, Spymaster of Trest sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Déployez d'abord vos créatures à 1 et 2 manas (Llanowar Elves, Changeling Outcast, Elvish Warmaster), puis posez Edric au tour 3 en phase principale 1 pour piocher immédiatement dès la phase de combat. N'hésitez pas à attaquer même dans des échanges apparemment défavorables si chaque créature qui passe vous rembourse en cartes. Protégez-le en priorité face aux decks rouges ou noirs, car son corps 2/2 est la cible évidente du premier removal adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Elvish Warmaster",
+            "synergyType": "Go-wide tribal",
+            "description": "Génère un flot de jetons Elfes qui déclenchent chacun une pioche avec Edric dès qu'ils connectent."
+          },
+          {
+            "cardName": "Changeling Outcast",
+            "synergyType": "Évasion tribale",
+            "description": "Imblocable dès le tour 1 et Elfe à la fois : il garantit une pioche gratuite dès l'arrivée d'Edric au tour 3."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Seigneur & Ramp",
+            "description": "Gonfle Edric hors de portée des petits dégâts et produit le mana pour lancer toutes les cartes piochées."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "A-",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Moteur de pioche de premier ordre dans un build Elfes splash Bleu qui inonde le board tôt."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Changelins & Liant Universel",
             "grade": "B",
             "winrateOrScore": "Score 23.2",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Brille avec les petits Changelins évasifs et les créatures peu coûteuses pour recharger la main en continu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal rapide",
+            "description": "Élimine Edric en éphémère avant l'étape des dégâts de combat pour seulement 1 mana."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie gratuitement Edric en main avant les dégâts de combat, coupant net sa pioche."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Rase-table ciblé",
+            "description": "Balaie simultanément Edric et toute son armée de petits Elfes tout en drainant vos points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain (les premiers tours consacrés au fixing laissent le champ libre pour piocher 3-4 cartes)",
+            "Temur/5-Color Dragons Ramp & Bombes (permet de recharger la main et trouver ses réponses avant l'arrivée des dragons)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (ses brûlures et bloqueurs nombreux punissent son endurance de 2)",
+            "Mardu Vampires Aristocrates & Drain (removal peu cher et bloqueurs contact mortel/vol qui freinent la percée)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -117,6 +172,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "draw-engine",
+        "repeatable-draw",
+        "repeatable-card-advantage"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Edric, Spymaster of Trest · CNS 187 · EN.",
+      "tier": "B-",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

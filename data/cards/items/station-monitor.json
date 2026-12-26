@@ -72,21 +72,75 @@
         "draft-signpost"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Titou Arena Peasant Plus Cube. Carte d'impact majeur sur le Tour Pivot (T3-T4).",
+      "analysis": "Un payoff bicolore « deuxième sort du tour » qui crée des Drones 1/1 volants artefacts, mais dont la restriction de blocage (ne peuvent bloquer que les volants) limite l'impact défensif. Dans ce cube, son vrai intérêt est sa polyvalence transversale : elle connecte Azorius Fliers (volants), Izzet Spells/Artifacts (sorts bon marché + jetons artefacts) et même les moteurs de bounce/artefacts. Cependant, sa fragilité (2/2 pour 2) et le besoin d'enchaîner deux sorts par tour la rendent plus exigeante que Mischievous Mystic ou Third Path Iconoclast.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer votre plan de jeu ou interagir efficacement au tour 3-4.",
+        "howToPlay": "Ne la posez pas au tour 2 contre un deck agressif si vous avez besoin d'un bloqueur fiable : elle s'exprime mieux au tour 3 suivie immédiatement d'un sort à 0 ou 1 mana (Mishra's Bauble, Preordain, Thraben Inspector) pour garantir un premier Drone avant qu'elle ne meure. Pensez à déclencher sa capacité pendant le tour adverse grâce aux éphémères (Brainstorm, Deduce, Burst Lightning) ou aux créatures flash.",
+        "keySynergies": [
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "enabler",
+            "description": "Sort gratuit à 0 mana qui déclenche Station Monitor dès le tour 2 pour un Drone 1/1 volant immédiat."
+          },
+          {
+            "cardName": "Empyrean Eagle",
+            "synergyType": "payoff",
+            "description": "Transforme tous les Drones 1/1 volants en 2/2 volants capables de conclure la partie très vite dans les airs."
+          },
+          {
+            "cardName": "Nurturing Pixie",
+            "synergyType": "enabler",
+            "description": "Permet de rejouer un permanent à 1 mana dans le même tour pour déclencher facilement le deuxième sort."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U",
               "W"
             ],
-            "archetype": "AZORIUS TEMPO",
-            "grade": "F",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "C+",
             "winrateOrScore": "Score 17.7",
-            "comment": "Pièce de valeur pour l'environnement Titou Peasant Plus."
+            "comment": "Génère des volants artefacts en enchaînant créatures à 1 mana, bounce et cantrips, mais ne bloque pas au sol."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.7",
+            "comment": "En Jeskai, s'associe aux cantrips, Mishra's Bauble et burn à 1 mana pour inonder le ciel de jetons artefacts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cut Down",
+            "synergyType": "removal",
+            "description": "Tue cette 2/2 dès son arrivée pour 1 mana noir avant qu'elle ne produise le moindre Drone."
+          },
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "removal",
+            "description": "Inflige 2 dégâts en éphémère pour 1 mana rouge en réponse au second sort ou dès la pose."
+          },
+          {
+            "cardName": "Spell Snare",
+            "synergyType": "contre",
+            "description": "Contre Station Monitor pour 1 mana bleu en échange de tempo très favorable."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Food, Sacrifice & Graveyard : le flux de volants contourne les bloqueurs terrestres et met une horloge constante.",
+            "Orzhov Recursion & ETB Grind : si elle survit un tour, elle génère des corps gratuits qui dépassent les échanges 1-pour-1."
+          ],
+          "unfavorable": [
+            "Boros Go-Wide Aggro & Valiant : les Drones ne peuvent pas bloquer les attaquants terrestres et la 2/2 meurt sur tous les burns.",
+            "Rakdos Artifacts & Sacrifice : trop de petits anti-bêtes à 1 mana (Torch the Tower, Cut Down, Grim Bauble) la punissent immédiatement."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

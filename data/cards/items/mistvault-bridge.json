@@ -72,20 +72,75 @@
         "cycle-mh2-bridge"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Mistvault Bridge est un bi-terrain bleu-noir indestructible qui présente la particularité précieuse d'être aussi un artefact. Dans ce cube, il stabilise les exigences de couleur serrées de Dimir (Counterspell, Agony Warp, Chittering Rats) tout en étant immunisé contre la destruction de terrain comme Mold Shambler. Son arrivée engagée reste toutefois un vrai frein pour les sorties Ninjutsu les plus rapides.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Posez-le tour 1 si vous n'avez pas de créature à un mana, ou glissez-le au tour 3 quand vous ne dépensez que deux manas. Rappelez-vous qu'il ne possède pas le sous-type Île ni Marais : il ne peut donc pas être renvoyé pour payer Daze ni compter pour Snuff Out ou Defile. En revanche, son type artefact gonfle gratuitement Cranial Plating si vous jouez l'équipement.",
+        "keySynergies": [
+          {
+            "cardName": "Cranial Plating",
+            "synergyType": "synergy",
+            "description": "En tant que terrain-artefact indestructible, Mistvault Bridge ajoute un bonus permanent de +1/+0 à Cranial Plating impossible à briser via Disenchant."
+          },
+          {
+            "cardName": "Agony Warp",
+            "synergyType": "enabler",
+            "description": "Fixe exactement les deux couleurs d'un des meilleurs removals instantanés et anti-Guardian of the Guildpact du cube."
+          },
+          {
+            "cardName": "Dimir Guildmage",
+            "synergyType": "enabler",
+            "description": "Permet d'activer sans contrainte la capacité bleue ou noire du mage de guilde dès le milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "B"
             ],
-            "archetype": "PAUPER STAPLE",
-            "grade": "C-",
+            "archetype": "Dimir Evasion & Ninjutsu Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Bonne fixation pour les sorts exigeants en U et B, même si l'arrivée engagée peut ralentir un départ Faerie Seer tour 1."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Pauper Staples and Goodstuff",
+            "grade": "B",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Solide terrain de splash noir dans un contrôle multicolore, résistant à la destruction et utile avec Cranial Plating."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Capsize",
+            "synergyType": "counter",
+            "description": "L'indestructibilité ne protège pas du renvoi en main : Capsize punit durement un terrain qui revient engagé."
+          },
+          {
+            "cardName": "Recoil",
+            "synergyType": "counter",
+            "description": "Renvoie Mistvault Bridge en main en contournant l'indestructibilité, créant un retard de tempo et de cartes."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "counter",
+            "description": "Un terrain arrivant engagé vous empêche de jouer autour du taxe de 1 mana sur vos tours pivots T2-T4."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Pestilence Attrition : la fixation U/B fiable permet de tenir la distance avec contres et pioche dans les parties longues.",
+            "Golgari Recursion & Tortured Existence : immunisé contre Mold Shambler, il sécurise vos deux couleurs jusqu'au tour pivot et au-delà."
+          ],
+          "unfavorable": [
+            "Red Deck Wins : perdre un tour de tempo sans gagner de point de vie laisse le champ libre aux créatures tour 1 et au burn.",
+            "White Weenie & Equipment : un démarrage lent sur terrain engagé complique la stabilisation avant les équipements."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

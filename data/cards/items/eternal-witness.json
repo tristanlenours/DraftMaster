@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.0).",
@@ -104,21 +105,93 @@
         "recursion-any"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Reine incontestée de la récursion en vert, capable de récupérer n'importe quelle carte de votre cimetière (sort, terrain, planeswalker, créature) tout en laissant un corps 2/1 sur le plateau. Dans ce cube midrange/attrition, elle transforme vos meilleures cartes (Time-walk-like Cryptic Command, Natural Order, Vindicate, Strip Mine ou fetchlands) en menaces récurrentes dès le tour 3-4. Son corps 2/1 et son coût {1}{G}{G} la rendent lente contre les sorties explosives, mais son plafond en boucle de blink ou de sacrifice est immense.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de jouer Eternal Witness à vide au tour 3 si votre cimetière ne contient qu'un fetchland (sauf si vous manquez absolument de terrains) : attendez d'avoir un sort à fort impact à récupérer. Si vous jouez Ephemerate ou Cryptic Command, vous pouvez créer une boucle quasi infinie en récupérant le sort de blink/rebond à chaque cycle pour verrouiller la partie. Face à un adversaire qui joue du vert ou du noir, surveillez le mana ouvert pour Scavenging Ooze ou une hate cimetière en réponse à son arrivée.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Boucle de Blink",
+            "description": "Clignoter Eternal Witness permet de récupérer Ephemerate au Rebond ou un autre sort clé à chaque tour, générant un avantage de cartes inépuisable."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Boucle cimetière",
+            "description": "Sacrifiez Eternal Witness pour réanimer une grosse créature, puis ramenez Eternal Witness plus tard pour récupérer n'importe quel sort de votre cimetière."
+          },
+          {
+            "cardName": "Cryptic Command",
+            "synergyType": "Verrou de fin de partie",
+            "description": "Avec les modes « Contrer » (ou « Engager toutes les créatures ») + « Renvoyer Eternal Witness dans votre main », vous verrouillez l'adversaire tour après tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
-            "grade": "C-",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
             "winrateOrScore": "Score 20.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pièce clé des moteurs de valeur avec Survival of the Fittest, Recurring Nightmare et les removals noirs."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 20.0",
+            "comment": "Recycle Natural Order, Cryptic Command ou les planeswalkers gérés pour gagner les parties longues."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate cimetière instantanée",
+            "description": "Exile la carte ciblée au cimetière en réponse à l'arrivée d'Eternal Witness, la réduisant à une simple 2/1 pour 3 manas."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Remplacement de cimetière",
+            "description": "Exile toutes vos cartes au lieu qu'elles aillent au cimetière, laissant Eternal Witness totalement sans cible."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "Reset de cimetière gratuit",
+            "description": "En réponse au déclencheur d'arrivée d'Eternal Witness, Endurance remet tout votre cimetière sous votre bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Orzhov Midrange (chaque échange 1-pour-1 devient un 2-pour-1 en votre faveur en recyclant vos meilleures menaces)",
+            "Golgari Rock (excelle dans les matchs miroirs d'attrition pour rejouer planeswalkers et removals)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy (un corps 2/1 pour 3 manas est très fragile face aux courbes basses)",
+            "Dimir Reanimator & Sneak Attack (trop lente au tour 3 si elle ne récupère pas une réponse immédiate)"
+          ]
+        }
       },
+      "metaBonus": 4,
+      "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:depths"
+      ],
+      "synergyTags": [
+        "triggered-ability",
+        "regrowth-any",
+        "regrowth"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Golgari Dark Depths. Eternal Witness · P30A 12 · EN.",
+      "tier": "D+",
       "metaBonus": 4,
       "metaRole": "support"
     }

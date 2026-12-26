@@ -42,7 +42,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Aether Channeler est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,20 +71,74 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C+ (Score : 21.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Couteau suisse tribal parfait pour le tour 3 : Aether Channeler est un Humain Sorcier modal qui s'adapte à tous les états de table avant le tour pivot T4. Il stabilise contre l'aggro avec un jeton Oiseau 1/1 vol, temporise les bombes ou jetons via son renvoi de permanent non-terrain, ou se recycle simplement en piochant une carte. Son corps 2/1 fragile est compensé par sa polyvalence extrême et sa synergie naturelle avec le blink et Roaming Throne.",
       "pedagogy": {
-        "howToPlay": "Jouez Aether Channeler sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Choisissez votre mode en fonction du rythme de la partie : créez l'Oiseau 1/1 vol pour bloquer les decks agressifs ou mettre la pression sur un planeswalker, renvoyez un permanent non-terrain (y compris un artefact comme The Great Henge ou un jeton pour le détruire définitivement) pour casser le tempo adverse, ou piochez dans les parties d'attrition. Ne le gaspillez pas au tour 3 sur un board vide si vous avez un moyen de le clignoter ou si une grosse menace arrive au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink / Valeur",
+            "description": "Permet de réutiliser ses trois modes en vitesse éphémère pour renvoyer deux menaces ou piocher deux cartes supplémentaires."
+          },
+          {
+            "cardName": "Roaming Throne",
+            "synergyType": "Synergie tribale",
+            "description": "En nommant Sorcier ou Humain, double son déclencheur d'arrivée en jeu pour combiner renvoi en main et pioche."
+          },
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "Moteur de valeur",
+            "description": "Renvoie Aether Channeler dans votre main pour piocher en fin de tour puis réutiliser ses modes au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Sorcier polyvalent qui temporise une menace adverse ou se cycle tout en activant les synergies tribales."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C+",
+            "archetype": "Azorius Blink & Humains",
+            "grade": "B",
             "winrateOrScore": "Score 21.2",
-            "comment": "Alignement au métagame Titou Tribal (C+)."
+            "comment": "Cible idéale de blink et de synergies Humains grâce à ses trois modes tous pertinents."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arc Trail",
+            "synergyType": "Anti-créature",
+            "description": "Élimine facilement Aether Channeler (2/1) et son éventuel jeton Oiseau 1/1 en une seule carte."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donne la protection contre le bleu à la cible du renvoi en main pour faire échouer le mode tempo."
+          },
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "Protection",
+            "description": "Donne la défense talismanique aux permanents adverses, annulant le mode renvoi en main au moment crucial."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur Dragons & 5-Color Legends : renvoie les grosses menaces coûteuses ou les artefacts/enchantements clés comme The Great Henge.",
+            "Orzhov Anges & Clercs : l'Oiseau 1/1 vol ou le bounce sur un ange coûteux achètent un tour décisif."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins : renvoyer un petit gobelin à 1 mana a peu d'impact et un 2/1 meurt sur la moindre étincelle."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -118,6 +173,23 @@
       },
       "metaBonus": 0,
       "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:blink"
+      ],
+      "synergyTags": [
+        "cantrip",
+        "pure-draw",
+        "draw"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Blink et Kiki-Jiki. Aether Channeler · DMU 42 · EN.",
+      "tier": "C",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   },
   "frenchName": "Canaliseur d'Éther",

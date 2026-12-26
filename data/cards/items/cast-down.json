@@ -69,20 +69,75 @@
         "spot-removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Pauper Cube de Hugues. Pièce fondamentale valorisant le tempo et les échanges 2-pour-1 sur le Tour Pivot (T4-T5).",
+      "analysis": "Cast Down est le meilleur removal ciblé de Huge's Pauper Cube : comme le cube est 100 % composé de cartes communes, aucune créature légendaire n'est présente dans la liste, ce qui en fait un « Détruisez la créature ciblée » inconditionnel pour {1}{B} en éphémère. Il répond aussi bien aux créatures noires (Gurmag Angler, Crypt Rats, Thorn of the Black Rose) qu'aux finishers incolores (Ulamog's Crusher), sans aucune perte de vie.",
       "pedagogy": {
-        "howToPlay": "Optimiser les échanges de ressources et stabiliser la présence sur table vers le tour 4.",
+        "howToPlay": "Économise Cast Down pour les vraies menaces impossibles à gérer avec ton burn ou tes petits removals (Gurmag Angler, Gray Merchant of Asphodel, Seraph of Dawn, Ulamog's Crusher). Garde-le en réponse aux auras ou aux activations d'équipement pour arracher un 2-pour-1 propre, mais vérifie toujours que la cible ne peut pas se régénérer (River Boa).",
+        "keySynergies": [
+          {
+            "cardName": "Thorn of the Black Rose",
+            "synergyType": "protection",
+            "description": "Élimine en éphémère la créature qui menaçait de te voler la Monarchie afin de sécuriser ta pioche supplémentaire chaque tour."
+          },
+          {
+            "cardName": "Basilica Screecher",
+            "synergyType": "moteur",
+            "description": "Chaque Cast Down joué en contrôle de table déclenche Extorsion pour stabiliser tes points de vie."
+          },
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "tempo",
+            "description": "Supprime n'importe quel bloqueur, même noir, en éphémère pour garantir la connexion et la pioche du Ninja."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "PAUPER STAPLE",
+            "archetype": "Rakdos Pestilence Attrition",
             "grade": "A+",
             "winrateOrScore": "Score 33.1",
-            "comment": "Pilier du métagame Pauper équilibré."
+            "comment": "Pick prioritaire absolu : répond proprement à chaque menace ciblable du cube."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "A+",
+            "winrateOrScore": "Score 33.1",
+            "comment": "Épine dorsale du plan contrôle-attrition, parfait pour protéger la Monarchie ou gérer les finishers adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Guardian of the Guildpact",
+            "synergyType": "protection",
+            "description": "Sa protection contre le monocolore l'immunise totalement contre Cast Down."
+          },
+          {
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "protection",
+            "description": "Défense talismanique empêche Cast Down de cibler la porteuse d'auras."
+          },
+          {
+            "cardName": "Penumbra Spider",
+            "synergyType": "résilience",
+            "description": "Laisse un jeton Araignée 2/4 portée en mourant, transformant Cast Down en échange perdant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Big Bodies : règle immédiatement Ulamog's Crusher ou Walker of the Grove pour deux mana.",
+            "Rakdos Pestilence Attrition : gère les menaces noires comme Crypt Rats et Gurmag Angler que Doom Blade ne touche pas."
+          ],
+          "unfavorable": [
+            "Selesnya Auras & Hexproof : inutile contre Silhana Ledgewalker et vulnérable à Gods Willing ou Vines of Vastwood.",
+            "Azorius Fliers & ETB Value : échanger un-pour-un contre Mulldrifter ou Sea Gate Oracle laisse l'adversaire devant en cartes."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

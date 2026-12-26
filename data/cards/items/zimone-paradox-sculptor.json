@@ -73,21 +73,76 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang C (Score : 20.3) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Zimone est un moteur de snowball midrange qui relie les tribus Humains et Sorciers tout en démultipliant les synergies à marqueurs +1/+1 du cube. Dès le tour pivot T4, elle place deux marqueurs +1/+1 au début du combat pour un impact immédiat sur le plateau, puis double chaque type de marqueur sur deux créatures et/ou artefacts. Son endurance de 4 lui permet de résister à Lightning Bolt, mais son manque d'évasion la réserve aux parties de plateau prolongées.",
       "pedagogy": {
-        "howToPlay": "Jouez Zimone, Paradox Sculptor sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Posez Zimone en phase principale 1 avec déjà une ou deux créatures sur le board pour déclencher immédiatement ses deux marqueurs +1/+1 au début du combat. Dès le tour suivant, gardez {G}{U} ouvert pour activer le doublement en fin de tour adverse ou après la déclaration des bloqueurs, rendant les combats impossibles à calculer. Pensez qu'elle double aussi les marqueurs charge sur des artefacts utilitaires comme Reckoner Bankbuster ou Mazemind Tome.",
+        "keySynergies": [
+          {
+            "cardName": "Champion of the Parish",
+            "synergyType": "Synergie Humains & marqueurs",
+            "description": "Zimone est Humain (déclenche +1/+1 à son arrivée), lui ajoute un marqueur au combat, puis double le total dès le tour suivant."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "Moteur à marqueurs",
+            "description": "Accumule rapidement des marqueurs +1/+1 dès le tour 2 pour offrir des cibles déjà gonflées au doublement de Zimone."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "Seigneur Humains",
+            "description": "Partage le type Humain et multiplie les marqueurs +1/+1 sur toute la table avant le doublement exponentiel."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "G",
+              "U"
+            ],
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.3",
+            "comment": "Humain qui amplifie fortement les marqueurs +1/+1 de Champion of the Parish et Thalia's Lieutenant en build Bant."
+          },
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Izzet Sorciers Spells & Tempo",
             "grade": "C",
             "winrateOrScore": "Score 20.3",
-            "comment": "Alignement au métagame Titou Tribal (C)."
+            "comment": "Sorcier midrange solide à 4 d'endurance, mais un peu lente pour un plan purement tempo/sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "Anti-légendaire",
+            "description": "Renvoie gratuitement cette créature légendaire en main avant qu'elle ne puisse activer son doublement."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "Removal dur",
+            "description": "Contourne son endurance de 4 pour 2 manas afin de stopper net l'effet boule de neige."
+          },
+          {
+            "cardName": "Sunfall",
+            "synergyType": "Rase-table exilant",
+            "description": "Efface Zimone et toutes les créatures gonflées aux marqueurs +1/+1 en un seul sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Loups & Garous Midrange (son endurance de 4 tient le sol et les marqueurs finissent par dépasser les loups en taille)",
+            "Orzhov/Mono-W Anges & Clercs (rivalise très bien sur les parties longues de plateau si elle n'est pas gérée)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (trop lente à démarrer si le board est déjà débordé au tour 4)",
+            "Izzet Sorciers Spells & Tempo (vulnérable aux contre-sorts et aux bounces qui réinitialisent les marqueurs)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -39,7 +39,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "nico_candyshop"
+    "nico_candyshop",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Oust est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
@@ -64,20 +65,68 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang A (Score : 41.0) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Oust est un anti-bête à 1 mana d'une efficacité redoutable en rythme midrange/aggro : il retire temporairement n'importe quelle créature (y compris indestructible ou récursive) en la renvoyant deuxième sous le dessus de la bibliothèque, ce qui casse totalement le tempo et la prochaine pioche adverse. Dans un cube où les tours 1–3 déterminent le contrôle de la table (Goblin Lackey, Elvish Archdruid, Kaalia), Oust fait gagner deux tours entiers pour un seul mana blanc. Son contrepartie (vitesse rituel et +3 PV pour l'adversaire) le rend légèrement inférieur à Swords to Plowshares en défense pure, mais redoutable en tempo.",
       "pedagogy": {
-        "howToPlay": "Menace ou ressource clé : déployez Oust dès que possible en sécurisant votre avantage.",
+        "howToPlay": "Lancez Oust tôt sur un accélérateur (Llanowar Elves, Goblin Warchief) ou une bombe posée à la triche (Avacyn, Vein Ripper) pour paralyser le développement adverse et polluer sa pioche. Attention aux terrains fetchs adverses (Flooded Strand, Windswept Heath) : l'adversaire peut mélanger sa bibliothèque si la créature ne l'intéresse plus, mais cela lui fait tout de même perdre la carte sur le board.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion de sort",
+            "description": "Permet de rejouer Oust au tour 3 ou 4 pour 1 mana blanc et verrouiller à nouveau le board adverse."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Tempo aggro",
+            "description": "Écarte le seul bloqueur capable d'arrêter Adeline pour 1 mana, rentabilisant largement les 3 PV donnés."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "W"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "A",
+            "archetype": "Mono-W / Selesnya Humains Aggro",
+            "grade": "A-",
             "winrateOrScore": "Score 41.0",
-            "comment": "Alignement au métagame Titou Tribal (A)."
+            "comment": "Dégage un bloqueur ou un moteur T1–T3 pour 1 mana afin de dérouler votre courbe sans ralentir."
+          },
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "Orzhov/Mono-W Anges & Clercs",
+            "grade": "A-",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Gère proprement les menaces indestructibles ou à déclencheur de mort sans alimenter le cimetière adverse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection ciblée",
+            "description": "Donne la protection contre le blanc en réponse et fait totalement fizzler ce rituel."
+          },
+          {
+            "cardName": "Heroic Intervention",
+            "synergyType": "Protection de board",
+            "description": "L'effet défense talismanique protège la créature ciblée contre Oust pour 2 manas."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Contre un rituel à 1 mana pour le même coût dès les premiers tours."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes Ramp & Swarm : renvoie un dork T1 ou Elvish Archdruid dans la bibliothèque, ruinant leur explosion de mana.",
+            "Temur/5-Color Dragons Ramp & Bombes : punit un gros Dragon posé au tour 4–5 en le renvoyant loin pour seulement 1 mana."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn : les 3 PV donnés importent peu mais la vitesse rituel ne peut pas stopper une créature avec la célérité avant qu'elle ne frappe.",
+            "Izzet Sorciers Spells & Tempo : vulnérable aux contre-sorts et moins efficace contre des créatures qui ont déjà rentabilisé leur ETB."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -110,6 +159,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "single-target-instant-sorcery",
+        "single-english-word-name",
+        "card-names"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Oust · ROE 40 · EN.",
+      "tier": "A",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

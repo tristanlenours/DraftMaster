@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Garruk Relentless est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -72,20 +73,75 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Carte de rang B (Score : 23.2) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Garruk Relentless est un planeswalker couteau suisse très précieux au tour pivot T4 (ou T3 via un dork vert) dans ce cube : il apporte au vert une rare gestion directe de créature (3 dégâts) tout en produisant des Loups 2/2. Une fois retourné en Garruk, the Veil-Cursed, il devient un moteur d'attrition redoutable qui génère des bloqueurs 1/1 contact mortel et tutoie n'importe quelle créature du deck via son -1, parfaitement calibré pour trouver vos seigneurs Loups ou finisseurs tribaux. Sa principale limite est sa faible loyauté initiale (3), qui l'expose aux sorts de dégâts directs et aux menaces volantes ou rapides.",
       "pedagogy": {
-        "howToPlay": "Jouez Garruk Relentless sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Visez en priorité une créature adverse de force 1 ou 2 avec son premier 0 (3 dégâts) pour la tuer ET faire tomber Garruk à 1 ou 2 de loyauté afin de le transformer immédiatement — évitez une créature à 3 de force qui le tuerait avant sa transformation. Une fois retourné, alternez +1 (Loup 1/1 contact mortel pour le protéger) et -1 (en sacrifiant un jeton ou un dork superflu) pour tutoriser votre meilleure créature selon le plateau. Si le board est vide au T4, créez simplement un Loup 2/2 pour sécuriser le terrain.",
+        "keySynergies": [
+          {
+            "cardName": "Tolsimir, Friend to Wolves",
+            "synergyType": "Combo tribal",
+            "description": "Chaque Loup créé par Garruk fait gagner 3 PV et se bat contre une créature adverse : avec les Loups 1/1 contact mortel de sa face verso, chaque +1 devient un anti-bête gratuit !"
+          },
+          {
+            "cardName": "Immerwolf",
+            "synergyType": "Seigneur tribal",
+            "description": "Renforce tous les jetons Loups produits par les deux faces de Garruk (+1/+1 et intimidation), transformant ses bloqueurs 1/1 contact mortel en véritables menaces offensives."
+          },
+          {
+            "cardName": "Tovolar, Dire Overlord",
+            "synergyType": "Tuteur & Synergie meute",
+            "description": "Les jetons Loups de Garruk aident à atteindre le seuil des 3 Loups/Loups-Garous pour Tovolar, et le -1 de Garruk, the Veil-Cursed permet de tutoriser Tovolar directement en main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "TRIBAL SYNERGY",
+            "archetype": "Gruul Loups & Garous Midrange",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Génère des Loups sur ses deux faces, gère les seigneurs adverses et va chercher Tovolar ou Immerwolf."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
             "grade": "B",
             "winrateOrScore": "Score 23.2",
-            "comment": "Alignement au métagame Titou Tribal (B)."
+            "comment": "Son -1 convertit un dork en finisseur (Craterhoof Behemoth, Ezuri) tout en offrant du removal au vert."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn direct",
+            "description": "Garruk arrive à 3 de loyauté et doit descendre à 1–2 pour se transformer : Lightning Bolt l'élimine proprement pour 1 mana, souvent en réponse ou juste après sa première capacité."
+          },
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Anti-planeswalker",
+            "description": "Détruit Garruk pour 2 manas quelle que soit sa face ou sa loyauté, sans avoir à traverser ses jetons Loups contact mortel."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "Pression directe",
+            "description": "Avec la célérité et sa capacité de projection de dégâts directs, il punit immédiatement un Garruk posé sur un plateau contesté en l'achevant avant qu'il ne prenne le contrôle de la partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Elfes & Mono-W Humains : sa capacité à 3 dégâts snipe les seigneurs/dorks clés tout en le retournant, puis ses Loups contact mortel verrouillent le sol.",
+            "Midrange attrition sans vol : le moteur de jetons 1/1 contact mortel et le tuteur répétable dominent les parties longues au sol."
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Burn : les dégâts directs et les créatures avec célérité éliminent facilement un planeswalker à 3 de loyauté.",
+            "Orzhov Anges & Temur Dragons : les grosses créatures volantes ignorent ses bloqueurs Loups contact mortel et le mettent immédiatement sous pression."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -120,6 +176,21 @@
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "burn-creature",
+        "removal-creature",
+        "removal"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Garruk Relentless · ISD 181 · EN.",
+      "tier": "B-",
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Garruk l'Implacable // Garruk maudit par le Voile",

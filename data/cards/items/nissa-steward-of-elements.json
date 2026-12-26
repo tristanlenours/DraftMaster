@@ -45,7 +45,8 @@
   },
   "presentInCubes": [
     "titou_tribal",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Nissa, Steward of Elements est une carte solide offrant un bon tempo et une flexibilité appréciable.",
@@ -70,21 +71,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Carte de rang C- (Score : 19.8) dans l'environnement tribal et interactif de Titou.",
+      "analysis": "Nissa est un moteur de valeur évolutif qui s'insère dans les decks Simic/5-Color Ramp ou Elfes splash Bleu pour lisser les pioches et tricher des terrains ou créatures dès les tours 3-4. Son coût en X la rend flexible : posée tôt grâce au ramp, elle prépare le tour pivot T4 par Regard 2, puis son ultime anime deux 5/5 vol et célérité pour conclure. Sa faible loyauté initiale si elle est lancée tôt la rend toutefois vulnérable face aux sorties agressives du cube.",
       "pedagogy": {
-        "howToPlay": "Jouez Nissa, Steward of Elements sur courbe de mana pour consolider la présence sur table.",
+        "howToPlay": "Lancez-la idéalement à X=2 ou X=3 (souvent T3 après un elfe de mana) pour faire immédiatement +2 (Regard 2) et préparer votre prochain déclencheur 0. Utilisez le 0 après avoir fixé le dessus de la bibliothèque afin de poser gratuitement un terrain ou une créature sans perdre de loyauté. En fin de partie avec beaucoup de mana, lancez-la directement à X=6 pour activer son -6 et infliger 10 dégâts aériens surprise.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "Ramp",
+            "description": "Accélère Nissa dès le tour 3 avec X=2, permettant de commencer le Regard 2 et la triche de créatures avant le tour pivot."
+          },
+          {
+            "cardName": "Elvish Archdruid",
+            "synergyType": "Ramp",
+            "description": "Génère le mana massif nécessaire pour lancer Nissa directement à X=6 et activer son ultime dès son arrivée en jeu."
+          },
+          {
+            "cardName": "Preordain",
+            "synergyType": "Manipulation de bibliothèque",
+            "description": "Manipule le dessus de votre bibliothèque pour garantir que le 0 de Nissa mette en jeu un terrain ou une créature clé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "TRIBAL SYNERGY",
-            "grade": "C-",
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "C+",
             "winrateOrScore": "Score 19.8",
-            "comment": "Alignement au métagame Titou Tribal (C-)."
+            "comment": "Moteur de valeur flexible qui profite du ramp pour tricher des terrains ou menaces et finir à l'ultime."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C",
+            "winrateOrScore": "Score 19.8",
+            "comment": "Excellente en splash Bleu avec les dorks pour la lancer à X élevé et convertir le mana en pression aérienne."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Agression rapide",
+            "description": "Sa pression immédiate dès le tour 1 empêche Nissa de rester sur table si elle est lancée tôt à faible loyauté."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn direct",
+            "description": "Élimine facilement Nissa dès qu'elle entre ou redescend à 3 marqueurs loyauté ou moins."
+          },
+          {
+            "cardName": "Dreadbore",
+            "synergyType": "Gestion de planeswalker",
+            "description": "Détruit Nissa pour 2 manas quelle que soit la quantité de mana investie dans X."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "5-Color Chromatic Legends & Domain (les parties longues lui laissent le temps de rentabiliser son 0 et d'atteindre l'ultime)",
+            "Orzhov/Mono-W Anges & Clercs (la pression initiale modérée permet d'installer durablement son avantage de cartes)"
+          ],
+          "unfavorable": [
+            "Rakdos Gobelins Aggro & Burn (la submerge dès les tours 2-3 et la finit facilement au burn)",
+            "Mono-W / Selesnya Humains Aggro (des menaces rapides et croissantes l'empêchent de monter en loyauté)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -116,6 +171,21 @@
           }
         ]
       },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [],
+      "synergyTags": [
+        "gives-flying",
+        "gives-evasion",
+        "repeatable-impulse"
+      ],
+      "scoreModifier": 0,
+      "analysis": "Nissa, Steward of Elements · C20 224 · EN.",
+      "tier": "D",
       "metaBonus": 0,
       "metaRole": "neutral"
     }

@@ -37,7 +37,8 @@
   },
   "presentInCubes": [
     "nico_candyshop",
-    "cedric_cube"
+    "cedric_cube",
+    "papayou_cube"
   ],
   "objectiveAnalysis": {
     "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.0).",
@@ -100,23 +101,96 @@
         "discard-outlet-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de boîte à outils et d'alimentation du cimetière emblématique de Golgari Rock & Survival dans ce cube. Pour seulement {1}{G} au tour 2, il transforme chaque créature de votre main en la réponse ou la menace exacte de votre deck tout en défaussant des cibles de réanimation avant le tour pivot T3-T4. Sa limite est de nécessiter une forte densité de créatures (16+) et un accès régulier au mana vert pour s'activer plusieurs fois.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez Survival of the Fittest à la fin du tour adverse pour garder vos options ouvertes et contourner la défausse ciblée. Chaînez vos recherches : défaussez un mana dork inutile pour aller chercher Vengevine ou Archon of Cruelty, défaussez-le ensuite pour récupérer une créature de valeur (Eternal Witness) ou un bloqueur d'urgence (Endurance). Ne vous videz jamais de votre dernière créature en main si vous n'avez pas encore sécurisé votre plan de victoire.",
+        "keySynergies": [
+          {
+            "cardName": "Vengevine",
+            "synergyType": "Combo récursive",
+            "description": "Défaussez Vengevine via Survival pour tutoriser deux créatures à bas coût, puis lancez-les afin de ramener gratuitement la 4/3 célérité sur le champ de bataille."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Moteur cimetière",
+            "description": "Survival remplit le cimetière de créatures massives ou à ETB que Recurring Nightmare réanime en boucle à chaque tour."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Enabler Reanimator",
+            "description": "Défausser Griselbrand ou Archon of Cruelty au tour 2-3 avec Survival prépare une réanimation immédiate tout en gardant une créature en main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier absolu de l'archétype, relie boîte à outils, Vengevine et plan réanimation."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Convertit les mana dorks superflus de fin de partie en Craterhoof Behemoth ou réponses utilitaires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Removal incontrable",
+            "description": "Détruit Survival of the Fittest de façon incontrable pour deux manas avant qu'il ne prenne le contrôle de la partie."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "En réponse à une activation de Survival, Opposition Agent vole le tuteur et vous prive de vos meilleures créatures du deck."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Exile toutes les créatures défaussées à Survival, coupant net les synergies Vengevine, Réanimation et Eternal Witness."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Orzhov Midrange (l'avantage de sélection répété et la résilience au cimetière épuisent leurs réponses)",
+            "Decks artefacts ou combo (permet de tutoriser instantanément Manglehorn, Reclamation Sage ou Endurance)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy (perdre le tour 2 sans impacter le plateau coûte souvent trop de points de vie)",
+            "Dimir Tempo (contre-sorts sur l'enchantement et Opposition Agent ou Dauthi Voidwalker qui punissent le moteur)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
+    },
+    "papayou_cube": {
+      "cubeKey": "papayou_cube",
+      "fit": "support",
+      "archetypes": [
+        "papayou:green_ramp",
+        "papayou:druid"
+      ],
+      "synergyTags": [
+        "tutor-creature",
+        "tutor",
+        "discard-outlet-creature"
+      ],
+      "scoreModifier": 4,
+      "analysis": "Soutien pour Ramp et Natural Order, Selesnya et mana infini. Survival of the Fittest · G09 4 · EN.",
+      "tier": "B-",
+      "metaBonus": 4,
+      "metaRole": "support"
     }
   }
 }
