@@ -15,6 +15,14 @@ Un filtre de rareté s’applique à l’édition retenue. Distinguer les raret�
 
 Les cinq cubes de l’atelier possèdent chacun une liste principale et une maybeboard. La liste principale accepte plusieurs exemplaires. La maybeboard reste unique par identité Oracle et exclut les cartes déjà présentes dans le cube. L’échange avec CubeCobra passe par fichier et concerne la liste principale. Les autres plateaux sont signalés et ignorés. Les visuels personnalisés externes ne peuvent être remplacés silencieusement. La langue d’interface ne change pas le tirage choisi. Les anciennes révisions restent consultables sur disque.
 
+## Lecture de la liste
+
+1. Dans chaque section, les cartes d’une même valeur de mana restent serrées et une ligne les sépare du coût suivant. Aucun chiffre ne prend de largeur ; le lecteur d’écran annonce le coût du groupe. Le groupement par tribu de la maybeboard garde son ordre d’impact et le coût sur chaque ligne.
+2. Une barre reste visible pendant le défilement et filtre sur une seule couleur, le multicolore, l’incolore ou les terrains. Un second appui, « Toutes » ou la réinitialisation rendent le cube entier. Le Classement montre toujours toutes les couleurs.
+3. Avec une seule couleur, les types deviennent les colonnes et se partagent la largeur. Un type fourni s’étale sur plusieurs colonnes. Si la place manque, les types les moins fournis s’empilent. Pour les terrains, les guildes remplacent les types.
+4. Sur téléphone, tout s’empile en une colonne, avec le coût affiché une seule fois à gauche de son groupe. Les terrains n’ont pas de coût.
+5. Chaque ligne porte un dégradé à la couleur de la carte, dans la liste comme dans le Classement. Le nom garde un contraste d’au moins 4,5 avec ce fond.
+
 ## Papayou Cube
 
 Application du [contrat des exemplaires #124](https://github.com/tristanlenours/DraftMaster/issues/124) au [mainboard 1itq2](https://cubecobra.com/cube/list/1itq2?view=mainboard). Les 817 lignes du CSV définissent les exemplaires. Aucun ajout depuis la maybeboard ni multiplication du champ quantity. Conserver édition, numéro, langue, finition déclarée et illustration de chaque ligne, même sous un nom alternatif. Rendre la liste accessible dans Cartes, le comparatif, les drafts et les proxies, sans modifier les snapshots existants.

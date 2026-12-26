@@ -89,3 +89,15 @@ Le [mainboard 1itq2](https://cubecobra.com/cube/list/1itq2?view=mainboard) de Pa
 - Les 817 tirages de l’atelier correspondent au snapshot validé et proposent la finition retenue dans Scryfall. Les 847 identifiants d’illustration restent identiques, y compris les deux faces de Nicol Bolas SLD 1158 foil. Les 13 tirages grand format hors sélection restent inchangés. Le CSV réexporté contient 518 non-foils, 294 foils et 5 etched.
 - SHA-256 du mainboard local `53b221c2e0123d9c4ab8e7962e134bdd4e900a3fb8a37cc62bec679b9c9c6222`. Empreinte canonique du snapshot `fc1e7f0d6a5844c8230ed4bd30c14e12f81c8039f79575eadcfd0194a8b9fcf2`.
 - Les 273 tests ciblés passent dans 38 fichiers sous Node 26.13.1. Les profils de synergie, le contrôle du coach, ESLint sur le test Papayou et TypeScript sur le code source et ce test passent. Le contrôle TypeScript global signale TS2353 dans `tests/browser/daily-pick.spec.ts` à la ligne 26 sur `dailyPickNow`.
+
+### Lecture de la liste
+
+| Règle                                                                                      | Preuve                                     |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| Un seul coût par groupe, séparé du suivant                                                 | `tests/browser/cube-color-columns.spec.ts` |
+| Filtre par couleur, combiné aux autres filtres, réinitialisé, sans effet sur le Classement | `tests/browser/cube-color-columns.spec.ts` |
+| Une couleur de fond par identité, contraste du nom d’au moins 4,5                          | `tests/browser/cube-color-columns.spec.ts` |
+| Largeur partagée entre les types, aucun type perdu, ordre de lecture gardé                 | `tests/unit/web/type-columns.test.ts`      |
+| Une seule colonne sur téléphone, barre collée sous l’en-tête, aucun débordement            | `tests/browser/cube-color-columns.spec.ts` |
+
+Reste au relecteur : juger les teintes et l’empilement des petits types sur son écran.
