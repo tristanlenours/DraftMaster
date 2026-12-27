@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.9).",
+    "summary": "Un removal sans condition, à un ou deux manas quand le cimetière est plein.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.6,
+      "developing": 4,
+      "parity": 4.2,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,75 @@
         "graveyard-fuel"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs anti-bêtes en éphémère du cube : grâce à la Fouille (Delve), il devient très vite un « détruit la créature ciblée » inconditionnel pour {B} ou {1}{B}, capable de gérer aussi bien une menace noire qu'un monstre réanimé ou posé via Sneak Attack. Sa condition de cimetière l'empêche rarement de briller dès le tour 3 dans un environnement riche en fetchlands, cantrips et défausse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne jouez pas trop de cartes à Fouille ou gourmandes en cimetière (Treasure Cruise, Dig Through Time, Deathrite Shaman) dans le même deck sans fetchlands ni piocheurs pour les alimenter. Exiler prioritairement les terrains et sorts sans utilité au cimetière plutôt que les créatures ou sorts à Flashback/Récursion. Gardez {B} ouvert au tour 3-4 pour punir Sneak Attack, un équipement ou un créature-terrain animé.",
+        "keySynergies": [
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "Synergie",
+            "description": "Chaque fetchland ajoute gratuitement une carte au cimetière pour réduire immédiatement le coût de Murderous Cut."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "Moteur",
+            "description": "Remplit le cimetière de 3 cartes dès le tour 1-2, permettant un Murderous Cut à un seul mana noir très tôt."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Donne Flashback {4}{B} à Murderous Cut, et la Fouille reste utilisable pour réduire ce coût de flashback jusqu'à {B}."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.9",
+            "comment": "Les cantrips bleus, fetchlands et défausses remplissent le cimetière pour le lancer à {B} tout en gardant un contre-sort ouvert."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
             "grade": "B+",
             "winrateOrScore": "Score 25.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Removal éphémère économique qui gère les menaces hors de portée d'Abrupt Decay, tout en demandant de ménager les cartes pour Deathrite Shaman."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate",
+            "description": "Exile toutes les cartes qui iraient au cimetière adverse, bloquant Murderous Cut à 5 manas pendant toute sa présence en jeu."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "Hate",
+            "description": "Remélange votre cimetière en réponse ou juste avant le combat, vous empêchant de fouiller pour lancer Murderous Cut."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Protège n'importe quelle créature blanche ou alliée contre le noir en éphémère, faisant échouer la cible après avoir payé la Fouille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell et Dimir Reanimator : gère en éphémère Griselbrand, Archon of Cruelty ou Blightsteel (non, Blightsteel est indestructible ! mais Griselbrand et Archon oui) pour {B}.",
+            "Gruul Haste & Stompy : répond proprement en éphémère aux créatures à célérité comme Questing Beast ou Glorybringer."
+          ],
+          "unfavorable": [
+            "Azorius Control : manque parfois de cibles en début de partie et reste bloqué en main face aux planeswalkers.",
+            "Green Ramp (Carnage Tyrant / Thrun) : impuissant face aux finisseurs à Défense talismanique."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

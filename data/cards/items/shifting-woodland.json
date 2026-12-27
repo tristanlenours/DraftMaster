@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Une Forêt qui devient n'importe quel permanent de votre cimetière avec le délire.",
     "roles": [
       "mana_ramp"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 5.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 2.4,
+      "developing": 2.8,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,40 @@
         "cycle-mono-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un terrain gratuit dans un deck vert, et parfois un Griselbrand ou un Omniscience pour quatre manas. Il demande quatre types au cimetière, donc un deck qui le remplit. Le coût de construction est presque nul.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour, copiez un géant à activer. Il redevient terrain ensuite : ne l'exposez pas à un removal sans raison.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "copie",
+            "description": "Activez la pioche, puis laissez-le redevenir terrain."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "cimetière",
+            "description": "Met la bonne cible et un type."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Deux ou trois types pour un mana."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "cimetière",
+            "description": "Meule un peu chaque tour."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : copie un artefact détruit"
+          ],
+          "unfavorable": [
+            "Gruul / Jund Lands & Dark Depths : Wasteland",
+            "Dimir / Grixis Tempo & Disruption : haine de cimetière"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -96,10 +116,45 @@
         "cycle-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Shifting Woodland · MH3 357 · EN.",
+      "analysis": "Un terrain gratuit dans un deck vert, et parfois un Griselbrand ou un Omniscience pour quatre manas. Il demande quatre types au cimetière, donc un deck qui le remplit. Le coût de construction est presque nul.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "En fin de tour, copiez un géant à activer. Il redevient terrain ensuite : ne l'exposez pas à un removal sans raison.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "copie",
+            "description": "Activez la pioche, puis laissez-le redevenir terrain."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "cimetière",
+            "description": "Met la bonne cible et un type."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Deux ou trois types pour un mana."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "cimetière",
+            "description": "Meule un peu chaque tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace qui ne se contre pas",
+            "Tinker et artefacts : copie un artefact détruit"
+          ],
+          "unfavorable": [
+            "Temur toucheterre : Wasteland",
+            "Tempo Dimir : haine de cimetière"
+          ]
+        }
+      }
     }
   }
 }

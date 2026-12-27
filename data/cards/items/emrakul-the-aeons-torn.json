@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.8).",
+    "summary": "15/15 volant, annihilateur 6 : la meilleure créature à tricher.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,58 @@
         "cast-trigger-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une seule attaque enlève six permanents et quinze points de vie. Impossible à réanimer, elle remélange le cimetière. Sneak Attack, Through the Breach, Show and Tell ou Oath sont ses seules entrées raisonnables.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attaquez dès que possible, c'est l'annihilateur qui gagne. Avec Show and Tell, il faut survivre un tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 29.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Un mana rouge, quinze dégâts."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Au tour 3, attaque au tour 4."
+          },
+          {
+            "cardName": "Oath of Druids",
+            "synergyType": "triche",
+            "description": "Révélée à l'entretien, elle attaque au prochain tour."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "mana",
+            "description": "Lancée : tour supplémentaire et attaque immédiate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Un terrain et la combo est défaite."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "La protection ne sert à rien."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "N'arrive jamais."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : rien ne la bloque",
+            "Mono-Blue / Colorless Artifacts & Tinker : six permanents perdus"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : Karakas, Containment Priest",
+            "Boros / Red Aggro & Initiative : s'ils ont tué avant le tour 4"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -107,20 +145,72 @@
         "cast-trigger-self"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Emrakul, the Aeons Torn gagne presque à coup sûr l'attaque où elle arrive : 15 dégâts en vol et six permanents sacrifiés. Personne ne la lance à quinze manas, il lui faut donc Sneak Attack ou Show and Tell. Sans ces cartes, c'est la pire pioche de votre deck : ne la prenez qu'avec un moteur déjà drafté, ou en acceptant ce pari.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avec Sneak Attack, attaquez tout de suite : elle est sacrifiée à la fin du tour, mais l'annihilateur a déjà fait son travail. Avec Show and Tell, elle n'attaque qu'au tour suivant et vous n'avez pas le tour supplémentaire, réservé à ceux qui la lancent. La réanimation classique échoue, car elle retourne dans la bibliothèque avec tout le cimetière.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
             "winrateOrScore": "Score 29.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "La meilleure cible du deck."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "D",
+            "winrateOrScore": "Score 29.8",
+            "comment": "Ce n'est pas un artefact, et quinze manas restent hors de portée."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Combo",
+            "description": "Un mana rouge suffit à la mettre en jeu avec la célérité."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Combo",
+            "description": "La pose dès le tour 3, à l'abri de la plupart des removals de couleur."
+          },
+          {
+            "cardName": "Shallow Grave",
+            "synergyType": "Réponse",
+            "description": "À vitesse d'éphémère, il peut la ramener pendant que sa capacité de mélange attend sur la pile."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "L'exile dès qu'elle entre en jeu sans avoir été lancée."
+          },
+          {
+            "cardName": "Gilded Drake",
+            "synergyType": "Vol de créature",
+            "description": "Sa capacité peut la cibler : l'adversaire repart avec elle."
+          },
+          {
+            "cardName": "Council's Judgment",
+            "synergyType": "Exil",
+            "description": "Ne cible pas, donc sa protection ne sert à rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Green Ramp & Natural Order : un seul coup détruit tout le mana accumulé."
+          ],
+          "unfavorable": [
+            "Contre Dimir Tempo & Disruption : la défausse et les contresorts séparent la créature de son moteur."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -137,10 +227,58 @@
         "cast-trigger-self"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sneak and Show. Emrakul, the Aeons Torn · 2X2 335 · EN.",
+      "analysis": "Une seule attaque enlève six permanents et quinze points de vie. Impossible à réanimer, elle remélange le cimetière. Sneak Attack, Through the Breach, Show and Tell ou Oath sont ses seules entrées raisonnables.",
       "tier": "B+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Attaquez dès que possible, c'est l'annihilateur qui gagne. Avec Show and Tell, il faut survivre un tour.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Un mana rouge, quinze dégâts."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Au tour 3, attaque au tour 4."
+          },
+          {
+            "cardName": "Oath of Druids",
+            "synergyType": "triche",
+            "description": "Révélée à l'entretien, elle attaque au prochain tour."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "mana",
+            "description": "Lancée : tour supplémentaire et attaque immédiate."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "La protection ne sert à rien."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "N'arrive jamais."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un seul sort qui passe suffit",
+            "Ramp et Natural Order : rien ne la bloque",
+            "Tinker et artefacts : six permanents perdus"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : Karakas, Containment Priest",
+            "Gobelins et jetons : s'ils ont tué avant le tour 4"
+          ]
+        }
+      }
     }
   }
 }

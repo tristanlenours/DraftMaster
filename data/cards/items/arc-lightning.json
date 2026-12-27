@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.9).",
+    "summary": "Trois dégâts à répartir : jusqu'à trois petites créatures d'un coup.",
     "roles": [
       "beater"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 2.8,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -153,20 +153,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Arc Lightning est un rituel de card advantage qui répartit 3 dégâts sur une, deux ou trois cibles pour 3 manas : dans un cube de 720 cartes bourré de mana dorks, de jetons (Lingering Souls, Young Pyromancer) et de créatures à 1–2 d'endurance (Orcish Bowmasters, Stoneforge Mystic, Ragavan, Dark Confidant), il réalise très souvent des 2-pour-1 voire 3-pour-1 propres dès le tour 3. Sa vitesse Rituel et son coût de 3 manas le rendent toutefois lent contre les decks combo ou contrôle sans créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez-le en priorité pour obtenir au moins deux cibles (par exemple tuer Orcish Bowmasters + son jeton Armée 1/1, ou un mana dork + un planeswalker à 2 loyauté). Rappelez-vous que vous devez répartir les dégâts au moment du lancer : si une cible devient illégale en réponse, les autres cibles reçoivent tout de même leurs dégâts assignés, mais les dégâts assignés à la cible disparue sont perdus.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Dark-Dwellers",
+            "synergyType": "Spells",
+            "description": "Relance gratuitement Arc Lightning depuis le cimetière au tour 5 pour un nouveau 2-pour-1 dévastateur sur la table."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Spells",
+            "description": "Ajoute un jeton 1/1 tout en nettoyant les bloqueurs ou menaces adverses pour prendre le contrôle total du plateau."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Spells",
+            "description": "Offre un second balayage ciblé des petites créatures ou des planeswalkers en milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 20.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Génère facilement un 2-pour-1 sur les petites créatures tout en alimentant les synergies de sorts."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Excellent en milieu de courbe pour nettoyer deux bloqueurs à la fois ou finir un planeswalker et un bloqueur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Protège la cible principale en réponse, réduisant souvent Arc Lightning à un échange très médiocre pour 3 manas."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Tax",
+            "description": "Monte le coût à 4 manas, ce qui retarde trop la réponse face aux sorties aggro rapides."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Counter",
+            "description": "Contre un rituel à 3 manas pour un seul mana bleu, générant un énorme écart de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : rase jusqu'à trois accélérateurs (Birds of Paradise, Llanowar Elves, Noble Hierarch) d'un seul coup au tour 3.",
+            "Boros Aggro & Equipment : réalise presque systématiquement un 2-pour-1 sur les tours 1–2 fragiles."
+          ],
+          "unfavorable": [
+            "Azorius Control : réduit à un simple 3 dégâts en Rituel pour 3 manas si l'adversaire ne joue pas de petites créatures.",
+            "Dimir Reanimator : impuissant face aux monstres réanimés qui dominent la table dès le tour 2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

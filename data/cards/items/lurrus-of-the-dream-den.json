@@ -52,7 +52,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 15.0).",
+    "summary": "Une 3/2 lien de vie qui rejoue chaque tour un permanent à deux manas ou moins.",
     "roles": [
       "engine"
     ],
@@ -60,10 +60,10 @@
     "ceilingRating": 6.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.2,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -80,21 +80,58 @@
         "gives-castable-from-graveyard"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans une construction légère, Lurrus donne une carte par tour : Black Lotus, une créature, un Hole. Son mana hybride convient au blanc comme au noir. Il attend souvent un tour de plus pour rapporter immédiatement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le avec deux manas de plus, ou un artefact gratuit au cimetière. Comme compagnon, la contrainte est trop forte ici.",
+        "keySynergies": [
           {
-            "colors": [
-              "B",
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 15.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Black Lotus",
+            "synergyType": "relance",
+            "description": "Trois manas à chaque tour."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "relance",
+            "description": "Même moteur, main vide."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "relance",
+            "description": "X vaut ce que vous payez, tant que le coût imprimé est nul."
+          },
+          {
+            "cardName": "Cathar Commando",
+            "synergyType": "relance",
+            "description": "Un artefact détruit par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux d'endurance."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien à rejouer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : lien de vie et bloqueurs",
+            "Dimir / Grixis Tempo & Disruption : l'attrition est pour vous"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lent",
+            "Dimir / Grixis Reanimator : leur haine de cimetière"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -112,21 +149,75 @@
         "gives-castable-from-graveyard"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Lurrus of the Dream-Den est un moteur d'attrition exceptionnel dans un cube où les permanents à 1-2 manas sont d'une densité et d'une puissance extrêmes. Jouée en main deck (bien plus souvent qu'en Compagnon, car la restriction coupe des cartes clés comme Lingering Souls ou Vindicate), elle génère un avantage de cartes immédiat dès le tour 4-5 en rejouant un permanent du cimetière le tour même où elle arrive. Son corps 3/2 lien de vie reste fragile, ce qui impose d'en tirer de la valeur immédiatement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de poser Lurrus nue au tour 3 si l'adversaire a du mana ouvert : attendez le tour 4 ou 5 pour la lancer ET immédiatement rejouer un permanent à 1 ou 2 manas de votre cimetière avant de céder la priorité. Avec Selfless Spirit ou Dauntless Bodyguard au cimetière, vous créez une boucle qui protège durablement votre plateau contre les sweepers. N'adoptez le mode Compagnon que si votre pool possède assez de menaces et de removals à ≤2 manas sans sacrifier vos meilleures bombes à 3+.",
+        "keySynergies": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "recursion",
+            "description": "Rejouable chaque tour depuis le cimetière avec Lurrus pour donner l'indestructible à tout votre plateau en boucle."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "value",
+            "description": "Peut être relancé du cimetière s'il est détruit, et Lurrus recycle en continu les petits corps à sacrifier pour piocher."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "recursion",
+            "description": "À 2 manas, Animate Dead peut être relancé du cimetière via Lurrus pour réanimer des menaces bien plus grosses qu'elle."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ORZHOV ATTRITION TOKENS",
-            "grade": "F",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de récursion de milieu de partie idéal pour recycler vos créatures utilitaires, équipements légers et enchantements."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Grâce au mana hybride, se joue facilement en Rakdos pour récurer les menaces à 1-2 manas et les outlets de sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine Lurrus (3/2) pour un seul mana rouge avant qu'elle ne puisse dominer la partie sur plusieurs tours."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "graveyard_hate",
+            "description": "Exile toutes les cartes qui iraient au cimetière adverse, privant totalement Lurrus de cibles à récurer."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "graveyard_hate",
+            "description": "Mange les permanents à 1-2 manas dans votre cimetière en réponse ou avant que Lurrus ne puisse les relancer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Disruption (transforme chaque échange 1-pour-1 et défausse en avantage de cartes récurrent)",
+            "Boros Aggro & Equipment (le lien de vie stabilise et la récursion de bloqueurs ou de removal léger étouffe l'agression)"
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell (trop lente et centrée sur la valeur incrémentale face à un monstre posé au tour 2-3)",
+            "Golgari Rock & Survival (Scavenging Ooze et la hate cimetière verte/noire neutralisent son moteur principal)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -141,10 +232,58 @@
         "gives-castable-from-graveyard"
       ],
       "scoreModifier": 0,
-      "analysis": "Lurrus of the Dream-Den · MUL 51 · EN.",
+      "analysis": "Dans une construction légère, Lurrus donne une carte par tour : Black Lotus, une créature, un Hole. Son mana hybride convient au blanc comme au noir. Il attend souvent un tour de plus pour rapporter immédiatement.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-le avec deux manas de plus, ou un artefact gratuit au cimetière. Comme compagnon, la contrainte est trop forte ici.",
+        "keySynergies": [
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "relance",
+            "description": "Trois manas à chaque tour."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "relance",
+            "description": "Même moteur, main vide."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "relance",
+            "description": "X vaut ce que vous payez, tant que le coût imprimé est nul."
+          },
+          {
+            "cardName": "Cathar Commando",
+            "synergyType": "relance",
+            "description": "Un artefact détruit par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux d'endurance."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien à rejouer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte par tour",
+            "Gobelins et jetons : lien de vie et bloqueurs",
+            "Tempo Dimir : l'attrition est pour vous"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lent",
+            "Réanimation : leur haine de cimetière"
+          ]
+        }
+      }
     }
   }
 }

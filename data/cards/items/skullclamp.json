@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 37.0).",
+    "summary": "Chaque petite créature devient deux cartes, pour un mana.",
     "roles": [
       "card_advantage"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 7.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.2,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec des créatures à une endurance, un mana pioche deux cartes, tour après tour. Elle est interdite presque partout pour cette raison. Dans un deck sans petites créatures, un simple équipement moyen.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Équipez une 1/1 : elle meurt aussitôt et vous piochez. Sur une créature plus solide, attaquez et laissez l'adversaire hésiter à bloquer.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B+",
-            "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Deux cartes par tour pour un mana et un point de vie."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "jetons",
+            "description": "Un Gobelin, deux cartes."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "endurance 1",
+            "description": "Un elfe tardif se change en cartes."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "Trouvée au tour 2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches par activation."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Un éphémère suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : l'attrition est gagnée",
+            "Azorius Blink / Value : même chose"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pioche trop lente",
+            "Dimir / Grixis Reanimator : leurs géants ignorent vos petites créatures"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,20 +135,73 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des moteurs de pioche les plus puissants de Magic et un pilier absolu de ce cube (Tier A). Dans un environnement centré sur l'attrition autour du tour pivot T3.5, convertir chaque jeton ou créature à 1 d'endurance en deux cartes piochées pour seulement {1} submerge rapidement n'importe quel deck contrôle ou midrange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Équipez-le en priorité sur des créatures à 1 d'endurance (jetons, Bloodghast, Gravecrawler, mana dorks en fin de partie) qui meurent immédiatement pour vous faire piocher deux cartes. Sur des créatures à 2+ d'endurance, combinez-le à un outlet de sacrifice (Goblin Bombardment) ou attaquez avec pour forcer un choix perdant-perdant à l'adversaire ; méfiez-vous des anthems (+1/+1) qui empêchent vos 1/1 de mourir automatiquement sous Skullclamp.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "engine",
+            "description": "Revient gratuitement du cimetière à chaque Toucheterre pour être immédiatement ré-équipé et converti en deux cartes pour {1}."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "engine",
+            "description": "Génère un jeton Serpent 1/1 à chaque entretien, offrant un moteur récurrent de deux cartes piochées par tour."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "engine",
+            "description": "Fournit jusqu'à quatre jetons Esprit 1/1 volants, soit jusqu'à huit cartes piochées potentielles avec Skullclamp."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A+",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Meilleur moteur de l'archétype : transforme Bloodghast, Gravecrawler et Ophiomancer en pioche infinie."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Tutorisable par Stoneforge Mystic pour empêcher tout essoufflement et punir les bloqueurs ou removals adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Convertit chaque déclencheur de Skullclamp en deux dégâts et deux marqueurs sur l'armée Orc, retournant votre propre moteur contre vous."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Bloque complètement la pioche de Skullclamp pendant votre propre tour, neutralisant le moteur."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole Skullclamp dès le tour 3 pour vous priver de votre moteur de cartes et l'utiliser à son profit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, Golgari Rock et Orzhov Midrange, incapables de suivre la avalanche de cartes générée."
+          ],
+          "unfavorable": [
+            "Dimir Tempo et Azorius équipés d'Orcish Bowmasters, Narset ou Hullbreacher, ainsi que Combo T2 (Reanimator) qui tue avant que la pioche ne compte."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -134,10 +220,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sacrifice et récursion. Soutien pour Stoneforge et équipements, Gobelins et jetons. Skullclamp · SLD 1112 · EN.",
+      "analysis": "Avec des créatures à une endurance, un mana pioche deux cartes, tour après tour. Elle est interdite presque partout pour cette raison. Dans un deck sans petites créatures, un simple équipement moyen.",
       "tier": "A-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Équipez une 1/1 : elle meurt aussitôt et vous piochez. Sur une créature plus solide, attaquez et laissez l'adversaire hésiter à bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Deux cartes par tour pour un mana et un point de vie."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "jetons",
+            "description": "Un Gobelin, deux cartes."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "endurance 1",
+            "description": "Un elfe tardif se change en cartes."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "Trouvée au tour 2."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches par activation."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Un éphémère suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : chaque removal vous donne deux cartes",
+            "Tempo Dimir : l'attrition est gagnée",
+            "Blink et Kiki-Jiki : même chose"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pioche trop lente",
+            "Réanimation : leurs géants ignorent vos petites créatures"
+          ]
+        }
+      }
     }
   }
 }

@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte tribale Angel issue d'EDHREC (synergie +58 %, 4198 decks Commander) ; score calibré sur l'Elo CubeCobra (1251, 4251 picks).",
+    "summary": "Une 5/7 volante et vigilance qui ramène un Ange ou un Humain au lancement.",
     "roles": [
       "synergy_enabler",
       "finisher"
@@ -55,10 +55,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1,
+      "developing": 3,
+      "parity": 4.8,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -74,10 +74,58 @@
         "typal"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Anges et résurrection. Bruna, the Fading Light · SLD 1336 · EN.",
+      "analysis": "Sept manas pour deux géants, et l'effet a lieu même si elle est contrée. Avec Gisela, elle devient l'une des plus grosses créatures du jeu. Lancez-la vraiment : la triche ne donne pas l'effet.",
       "tier": "D+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Avec Gisela au cimetière, les deux sont en jeu ensemble : la fusion a lieu à la fin du tour.",
+        "keySynergies": [
+          {
+            "cardName": "Gisela, the Broken Blade",
+            "synergyType": "fusion",
+            "description": "Ramenée, puis fusionnée en Brisela."
+          },
+          {
+            "cardName": "Archangel Avacyn",
+            "synergyType": "réanimation",
+            "description": "Un second Ange pour rien."
+          },
+          {
+            "cardName": "Baneslayer Angel",
+            "synergyType": "réanimation",
+            "description": "Dix points de force en un sort."
+          },
+          {
+            "cardName": "Gilded Lotus",
+            "synergyType": "mana",
+            "description": "Sept manas au tour 6 au plus tard."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "Les deux Anges."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Plus personne à ramener."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : l'effet passe malgré les contres",
+            "Tempo Dimir : même chose",
+            "Gobelins et jetons : deux murs volants"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sept manas",
+            "Réanimation : haine de cimetière partagée"
+          ]
+        }
+      }
     }
   }
 }

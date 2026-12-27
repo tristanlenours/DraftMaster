@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 23.1).",
+    "summary": "Un terrain et une carte pour trois manas, ou un gros Sanglier plus tard.",
     "roles": [
       "mana_ramp",
       "card_advantage"
@@ -56,9 +56,9 @@
     "ceilingRating": 4.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
+      "opening": 3,
+      "developing": 3.2,
+      "parity": 4.2,
       "behind": 3.2
     }
   },
@@ -161,20 +161,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte utilitaire verte très respectée en cube d'attrition : on la lance presque jamais pour 7 manas, mais son Recyclage à {2}{G} en éphémère est un 2-pour-1 quasi incontestable (un terrain de base en main + une carte piochée) qui lisse les sorties, fixe le mana et alimente le cimetière. Dans un cube rapide T3.5, dépenser 3 manas sans toucher le plateau au tour 3 est parfois lent contre Aggro, mais reste excellent dans les decks Midrange, Contrôle ou Réanimator/Delve.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Recyclez-le presque toujours à la fin du tour adverse pour {2}{G} afin de garder votre mana ouvert (pour un contre-sort ou un removal) et ne pas perdre de tempo. Notez l'ordre exact des règles : la recherche de terrain de base se résout AVANT la pioche du Recyclage, ce qui épure votre deck d'un terrain avant de piocher ! Ne le lancez en créature 6/5 que lorsque la partie s'éternise et que vous n'avez plus besoin de terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Murderous Cut",
+            "synergyType": "Synergie",
+            "description": "Le Recyclage met Krosan Tusker au cimetière dès le tour 3 tout en cherchant un terrain, réduisant directement le coût de la Fouille."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Moteur",
+            "description": "Se met lui-même au cimetière pour {2}{G} en faisant du 2-pour-1, offrant une créature 6/5 prête à être réanimée."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "Récursion",
+            "description": "Permet de récupérer Krosan Tusker depuis le cimetière pour re-recycler dans les parties d'attrition longues."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
             "grade": "B-",
             "winrateOrScore": "Score 23.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe les couleurs, génère du card advantage en éphémère et alimente le cimetière pour Murderous Cut, Deathrite Shaman ou Recurring Nightmare."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.1",
+            "comment": "Assure les poses de terrains jusqu'aux tours 5-6 tout en restant un corps 6/5 jouable en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate",
+            "description": "Si vous recyclez pendant votre propre tour après votre phase de pioche, Narset vous empêche de piocher la carte du Recyclage (cyclez toujours pendant le tour adverse !)."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Hate",
+            "description": "Flashé en réponse à la capacité déclenchée de recherche de terrain, il contrôle votre recherche et exile le terrain pour le jouer lui-même."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate",
+            "description": "Punit la pioche supplémentaire du Recyclage en infligeant 1 dégât et en créant/grossissant un jeton Orque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : génère un 2-pour-1 en éphémère qui contourne Counterspell et Mana Drain (capacité activée, pas un sort).",
+            "Decks 3-4 couleurs : fixe fiablement une couleur de splash tout en creusant le deck."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment et Gruul Haste : dépenser 3 manas au tour 3 sans affecter le plateau peut vous coûter trop de points de vie.",
+            "Dimir Reanimator / Sneak Attack : trop lent pour perturber une combo tour 2-3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

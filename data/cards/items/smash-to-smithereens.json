@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.4).",
+    "summary": "Un artefact détruit et trois dégâts : parfait ou inutile selon la table.",
     "roles": [
       "premium_removal"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 3.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.8,
+      "developing": 3.6,
+      "parity": 2.8,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,70 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Smash to Smithereens est une carte de réserve (ou de métagame ciblé) qui punit sévèrement Tinker & Artifact Ramp ainsi que les équipements de Boros en détruisant un artefact tout en collant 3 dégâts en éphémère pour 2 manas. Dans un cube de 720 cartes, son manque total de polyvalence en fait un mauvais choix maindeck par défaut face à Abrade, mais il brille en sideboard contre les decks riches en cailloux de mana, Batterskull, Umezawa's Jitte ou Wurmcoil Engine.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne l'incluez en deck principal que si vous connaissez le pod ou manquez d'interactions ; en revanche, rentrez-la systématiquement en partie 2 contre Tinker, Monolithes, Stoneforge Mystic ou Smuggler's Copter. Lancez-la en réponse à l'activation d'un équipement ou à l'entretien adverse sur un Grim Monolith ; attention, elle ne détruit PAS les artefacts indestructibles (Blightsteel Colossus, Kaldra Compleat, The One Ring), même si elle inflige tout de même les 3 dégâts.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Spells",
+            "description": "Permet de réutiliser Smash to Smithereens en sideboard contre un deck Artefacts pour détruire deux pièces clés et infliger 6 dégâts."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Spells",
+            "description": "Ajoute un jeton 1/1 lors de la destruction d'un artefact adverse en éphémère."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
             "winrateOrScore": "Score 17.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente carte de réserve contre les decks Artefacts ou Équipements, où elle garde le rythme offensif avec 3 dégâts."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.4",
+            "comment": "Permet de casser un accélérateur artefact ou un bloqueur artefact tout en gardant la pression sur les points de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "Indestructible",
+            "description": "Indestructible : Smash to Smithereens ne peut pas détruire l'équipement (ni le jeton Germe tant qu'il est équipé), le réduisant à un simple Lightning Strike sur le joueur."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "Indestructible",
+            "description": "Indestructible, donc totalement immunisé à la destruction de Smash to Smithereens après un Tinker."
+          },
+          {
+            "cardName": "The One Ring",
+            "synergyType": "Indestructible",
+            "description": "Également indestructible et donne la protection contre tout au joueur qui vient de le lancer, annulant même les 3 dégâts ce tour-là !"
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp : détruit Mana Vault, Grim Monolith, Basalt Monolith, Thran Dynamo ou Wurmcoil Engine tout en collant 3 dégâts.",
+            "Boros Aggro & Equipment : punit Umezawa's Jitte, Batterskull, Smuggler's Copter et les Épées en éphémère."
+          ],
+          "unfavorable": [
+            "Green Ramp & Natural Order : presque aucune cible artefact pertinente, carte morte en main.",
+            "Dimir Reanimator : très peu d'artefacts à cibler, totalement inutile contre le plan principal."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -47,7 +47,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 26.4).",
+    "summary": "Un Indice à chaque artefact lancé, et des activations moins chères.",
     "roles": [
       "card_advantage"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 5.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.8,
+      "developing": 4.4,
+      "parity": 4.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,54 @@
         "repeatable-clues"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chaque Mox ou Bauble devient un Indice, qui ne coûte plus qu'un mana à ouvrir. La pioche ne s'arrête jamais dans un deck à artefacts. Trois manas pour un 2/3, sans effet immédiat si la main est vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le avec un artefact à zéro mana en main. Les Indices servent aussi à Tinker, Urza et Forgemaster.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B-",
-            "winrateOrScore": "Score 26.4",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mishra's Bauble",
+            "synergyType": "artefact gratuit",
+            "description": "Deux cartes pour un mana."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefacts",
+            "description": "Chaque Indice donne un mana."
+          },
+          {
+            "cardName": "Basalt Monolith",
+            "synergyType": "combo",
+            "description": "Se dégage pour deux et produit trois : mana infini."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "activation",
+            "description": "Toujours un mana, mais un Indice à chaque lancement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par Indice."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : plus de cartes qu'eux",
+            "Dimir / Grixis Tempo & Disruption : un avantage à chaque sort",
+            "Mono-Blue / Colorless Artifacts & Tinker : le miroir se gagne à la pioche"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : lent",
+            "Izzet / Grixis Storm : pas d'interaction"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

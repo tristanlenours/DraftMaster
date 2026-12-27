@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.6).",
+    "summary": "Chaque Île produit un mana de plus jusqu'à la fin du tour.",
     "roles": [
       "engine"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2,
+      "parity": 3,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,53 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec quatre Îles, trois manas gagnés ; avec Time Spiral, bien plus. Elle demande un deck presque tout en Îles, doubles terrains compris. Un choix tardif sauf pour un joueur déjà engagé dans la combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez-la au début du tour décisif, avant d'engager vos terrains. L'effet profite aussi à l'adversaire s'il a des Îles.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.6",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Time Spiral",
+            "synergyType": "combo",
+            "description": "Dégage six terrains et donne sept cartes."
+          },
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "combo",
+            "description": "Trois Îles dégagées, donc six manas."
+          },
+          {
+            "cardName": "Turnabout",
+            "synergyType": "combo",
+            "description": "Dégage toutes vos Îles pour quatre manas."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "combo",
+            "description": "Trois Îles et High Tide suffisent presque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Leurs Îles produisent double aussi."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le tour s'arrête."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : ils ne peuvent pas répondre",
+            "Azorius Blink / Value : peu de contres"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres légers, et Îles en face",
+            "Boros / Red Aggro & Initiative : beaucoup de tours sans agir"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -101,10 +134,52 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Grixis Storm. High Tide · DMR 419 · EN.",
+      "analysis": "Avec quatre Îles, trois manas gagnés ; avec Time Spiral, bien plus. Elle demande un deck presque tout en Îles, doubles terrains compris. Un choix tardif sauf pour un joueur déjà engagé dans la combo.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-la au début du tour décisif, avant d'engager vos terrains. L'effet profite aussi à l'adversaire s'il a des Îles.",
+        "keySynergies": [
+          {
+            "cardName": "Time Spiral",
+            "synergyType": "combo",
+            "description": "Dégage six terrains et donne sept cartes."
+          },
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "combo",
+            "description": "Trois Îles dégagées, donc six manas."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "combo",
+            "description": "Trois Îles et High Tide suffisent presque."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Leurs Îles produisent double aussi."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le tour s'arrête."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : ils ne peuvent pas répondre",
+            "Blink et Kiki-Jiki : peu de contres"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : contres légers, et Îles en face",
+            "Gobelins et jetons : beaucoup de tours sans agir"
+          ]
+        }
+      }
     }
   }
 }

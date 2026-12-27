@@ -38,7 +38,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Mutavault est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un 2/2 de toutes les tribus, pour un seul mana.",
     "roles": [
       "synergy_enabler"
     ],
@@ -46,9 +46,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 4.4,
+      "developing": 4.2,
+      "parity": 4.6,
       "behind": 3
     }
   },
@@ -159,18 +159,72 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Mutavault est un terrain incolore arrivant dégagé qui s'anime pour seulement {1} en une créature 2/2 possédant tous les types de créature. Sa force dans ce cube réside dans son faible coût d'opportunité : il met la pression tôt, survit aux sweepers, pilote les véhicules et active des synergies tribales clés comme Gravecrawler (en tant que Zombie !). C'est une excellente inclusion dans les decks aggro bicolores à courbe basse, Rakdos Sacrifice ou Contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Animez Mutavault pour {1} afin de piloter Smuggler's Copter sans exposer une vraie créature, ou pour porter une épée ou Umezawa's Jitte juste après un Wrath of God. Dans Rakdos Sacrifice, souvenez-vous qu'en l'animant il devient un Zombie, ce qui débloque instantanément le retour de Gravecrawler depuis votre cimetière. Ne le surchargez pas dans une base de mana tricolore exigeante en symboles colorés.",
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.9",
+            "comment": "S'anime en Zombie pour permettre de relancer Gravecrawler du cimetière à tout moment."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Attaquant supplémentaire résistant aux sweepers et excellent porteur d'équipements."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Gravecrawler",
+            "synergyType": "combo",
+            "description": "En s'animant pour {1}, Mutavault devient un Zombie, vous permettant de relancer Gravecrawler du cimetière même sur un plateau vide."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "synergie",
+            "description": "S'anime pour un seul mana afin de piloter le véhicule immédiatement après un sweeper adverse."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Permet d'équiper et d'attaquer avec un terrain animé après un nettoyage de table pour accumuler des marqueurs décisifs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : échappe aux sweepers rituels et sanctionne immédiatement les planeswalkers laissés ouverts.",
+            "Orzhov Midrange : offre une menace supplémentaire gratuite dans les guerres d'attrition."
+          ],
+          "unfavorable": [
+            "Izzet Tempo et decks burn : les removals à 1 mana punissent facilement son endurance de 2 lors de l'animation."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Détruit Mutavault dès qu'il est animé en 2/2, infligeant un double revers en vous privant d'un terrain."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Élimine ce terrain non-base gratuitement sans que vous ayez besoin de l'animer."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile définitivement Mutavault pour un mana blanc au moment où vous l'engagez au combat."
           }
         ]
       },

@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Spell Pierce est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un mana pour contrer un sort non-créature, sauf si l'adversaire en paie deux.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.6,
+      "parity": 2.4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -151,20 +151,47 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au bon moment, elle échange un mana contre Tinker, un planeswalker ou un removal. Elle protège aussi votre menace du premier tour. Tardive ou face à des créatures, elle devient une carte morte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez le tour où l'adversaire engage tout. Elle vaut surtout comme protection de votre propre combo.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 26.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Show and Tell",
+            "synergyType": "protection",
+            "description": "Quatre manas pour une combo protégée."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "tempo",
+            "description": "Protège la Grenouille puis lui sert de marqueur."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "tempo",
+            "description": "Contre le premier removal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "type",
+            "description": "Une créature."
+          },
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux manas en plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : un mana contre leur sort clé"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : peu de cibles",
+            "Mono-Green Ramp & Natural Order : créatures et mana en trop"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -182,20 +209,75 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Contre-sort à un mana redoutable dans un cube Vintage Non-Powered regorgeant de 46 planeswalkers, de sorts de réanimation, de Tinker, de Show and Tell et de ramp artefact. Autour du tour pivot T3–T4, laisser un seul mana bleu ouvert suffit à punir brutalement un adversaire qui engage son mana pour un sort décisif. Sa limite est claire : il ne contre aucune créature et perd de son tranchant en fin de partie lorsque les deux joueurs disposent de mana excédentaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne soyez pas trop gourmand : contrez dès les tours 1 à 4 une accélération clé (Grim Monolith, Tinker), une défausse, un sort de réanimation ou un planeswalker avant que l'adversaire ne puisse payer {2}. Gardez toujours {U} ouvert le tour où vous lancez votre propre menace ou combo pour gagner la guerre de contre-sorts. Contre un deck purement créatures, n'hésitez pas à le défausser sur un effet de loot ou à le rentrer en réserve.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Protection Combo",
+            "description": "Permet de lancer Show and Tell au tour 4 avec {U} ouvert pour contrer la réponse adverse."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "Tempo / Protection",
+            "description": "Les jetons Trésor générés par Ragavan financent facilement le {U} ouvert tout en mettant l'adversaire sous pression."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion Sorts",
+            "description": "Offre un second Spell Pierce en flash pour {2}{U} dès que l'adversaire se croit à l'abri."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Protège vos menaces T2–T3 tout en coupant net les combos et planeswalkers adverses pour {U}."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "B+",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Couverture peu coûteuse pour forcer la résolution de votre moteur de combo face à un contre adverse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémères",
+            "description": "Une fois résolu, son effet statique interdit tout lancement de sort en éphémère, rendant Spell Pierce mort en main."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Accélération Mana",
+            "description": "Accélère le mana adverse dès le tour 1–2, lui permettant souvent de payer la taxe de {2} sans difficulté."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse Ciblée",
+            "description": "Extrait Spell Pierce au tour 1 avant que le joueur noir ou combo ne lance son sort clé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimator / Tinker / Sneak & Show : neutralise pour {U} les sorts moteurs (Reanimate, Tinker, Show and Tell) et les planeswalkers.",
+            "Azorius Control : excelle dans les guerres de contre-sorts et contre les sweepers/planeswalkers T3–T5."
+          ],
+          "unfavorable": [
+            "Gruul Stompy & Boros Aggro : trop de menaces sont des créatures, laissant Spell Pierce coincé en main.",
+            "Green Ramp : l'abondance de mana rend la taxe de {2} triviale dès le milieu de partie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -213,10 +295,52 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius, Tempo Dimir. Spell Pierce · 2X2 350 · EN.",
+      "analysis": "Au bon moment, elle échange un mana contre Tinker, un planeswalker ou un removal. Elle protège aussi votre menace du premier tour. Tardive ou face à des créatures, elle devient une carte morte.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attendez le tour où l'adversaire engage tout. Elle vaut surtout comme protection de votre propre combo.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "protection",
+            "description": "Quatre manas pour une combo protégée."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "tempo",
+            "description": "Protège la Grenouille puis lui sert de marqueur."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "tempo",
+            "description": "Contre le premier removal."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "type",
+            "description": "Une créature."
+          },
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux manas en plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : un mana contre leur sort clé",
+            "Contrôle Azorius : planeswalkers et contres"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : peu de cibles",
+            "Ramp et Natural Order : créatures et mana en trop"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Percesort",

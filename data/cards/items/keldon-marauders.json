@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
+    "summary": "Cinq dégâts pour deux manas quand personne ne bloque.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 4.4,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 2.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,75 @@
         "drawback"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Keldon Marauders est un sort de burn déguisé en créature : pour 2 manas, il inflige 2 dégâts garantis (arrivée puis départ) et menace d'en ajouter 3 en attaque au tour 3, pile avant le tour pivot T3.5 du cube. Dans un environnement Vintage Unpowered de 720 cartes, son plafond reste modeste face aux menaces durables, mais il offre une pression directe appréciable sur les 46 planeswalkers du format et un corps gratuit à sacrifier avant son dernier marqueur temps.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le au tour 2 pour attaquer au tour 3, puis sacrifiez-le en réponse au retrait de son dernier marqueur temps au tour 4 (ou après qu'il a bloqué) afin de maximiser sa valeur. Rappelez-vous que sa capacité déclenche quand il quitte le champ de bataille (même exilé ou renvoyé en main), ce qui vous permet de viser un planeswalker adverse sans craindre un bounce.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Après l'attaque du tour 3, sacrifiez Keldon Marauders avant qu'il ne disparaisse à l'entretien pour 1 dégât supplémentaire en plus de son déclencheur de départ."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Blink",
+            "description": "Faire clignoter Keldon Marauders déclenche son départ, son arrivée et réinitialise ses deux marqueurs temps pour une nouvelle attaque à 3."
+          },
+          {
+            "cardName": "Falkenrath Aristocrat",
+            "synergyType": "Sacrifice",
+            "description": "Profite de son type Humain pour le sacrifier avant sa disparition et obtenir un marqueur +1/+1 permanent sur l'Aristocrat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Tour 2 de remplissage correct pour mettre 2 à 5 dégâts rapides et mettre la pression sur un planeswalker tôt."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Se sacrifie volontiers à Goblin Bombardment ou Falkenrath Aristocrat après son unique attaque au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Lifegain",
+            "description": "Exile la 3/3 avant qu'elle n'attaque et rend 3 points de vie, ce qui annule complètement les 2 dégâts garantis d'arrivée et de départ."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Blocker",
+            "description": "Bloque facilement son unique attaque au tour 3 tout en piochant une carte, réduisant Keldon Marauders à un simple 2 dégâts pour 2 manas."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "Blocker",
+            "description": "Absorbe sans risque l'unique attaque de la 3/3 tout en accélérant le deck adverse au tour pivot."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : inflige au moins 2 dégâts inévitables même contre un removal et punit les sorties sans bloqueur avant le tour 4.",
+            "Superfriends / Planeswalkers : ses pings directs et son attaque T3 achèvent les planeswalkers fragiles comme Dack Fayden ou Teferi, Time Raveler."
+          ],
+          "unfavorable": [
+            "Green Ramp & Natural Order : des bloqueurs précoces et le gain de vie d'Uro ou Thragtusk rendent ses 2 à 5 dégâts négligeables.",
+            "Orzhov Midrange & Recursion : les bloqueurs jetables (Lingering Souls) et le gain de vie neutralisent sa fenêtre d'impact très courte."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

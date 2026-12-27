@@ -41,7 +41,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.8).",
+    "summary": "Filtre un mana et pioche dès qu'elle quitte le jeu pour le cimetière.",
     "roles": [
       "card_advantage"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3,
+      "developing": 3.3,
+      "parity": 2.8,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,53 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Meilleure que la Sphère : la carte vient aussi si on la sacrifie autrement. Tinker, Forgemaster ou Legion Extruder la transforment en deux pour un. Une pièce de liant, pas une raison de jouer artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la pour un sacrifice utile si vous en avez un. Sinon, pendant le tour où la couleur manque.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B",
-            "winrateOrScore": "Score 29.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Une carte en plus du géant."
+          },
+          {
+            "cardName": "Kuldotha Forgemaster",
+            "synergyType": "sacrifice",
+            "description": "Un tiers du coût, et une carte."
+          },
+          {
+            "cardName": "Legion Extruder",
+            "synergyType": "sacrifice",
+            "description": "Un Golem et une carte."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Une carte à chaque échange."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Exilée, elle ne pioche pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : nourrit les moteurs",
+            "Izzet / Grixis Storm : un sort et une carte"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : lente",
+            "Dimir / Grixis Tempo & Disruption : sans impact"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

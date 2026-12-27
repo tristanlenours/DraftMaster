@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Removal gratuit conditionné au contrôle d'un marais au prix de 4 points de vie.",
+    "summary": "Détruit une créature non-noire, gratuitement si vous avez un Marais.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 9.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 4.2,
-      "behind": 4
+      "opening": 4.2,
+      "developing": 4.2,
+      "parity": 3.8,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -161,20 +161,49 @@
         "life-payment"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Quatre points de vie au lieu de quatre manas : un removal le tour où vous posez votre propre menace. Beaucoup de monstres trichés sont noirs, ce qui limite sa portée. Excellente en tempo, risquée contre l'aggro.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au moment où l'adversaire engage tout, ou pour garder l'initiative. Avec moins de huit points de vie, réfléchissez.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Underground Sea",
+            "synergyType": "Marais",
+            "description": "Le type suffit : pas besoin d'une base."
+          },
+          {
+            "cardName": "Ravenloft Adventurer",
+            "synergyType": "initiative",
+            "description": "Posez-la et tuez le bloqueur le même tour."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "tempo",
+            "description": "La voie est libre sans dépenser de mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "couleur",
+            "description": "Noir : impossible."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "couleur",
+            "description": "Noir aussi."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : tue l'accélérateur gratuitement",
+            "Izzet / Jeskai Twin & Kiki Combo : tue la moitié de la combo sans mana",
+            "Azorius Blink / Value : Restoration Angel ou Titan"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre points de vie",
+            "Dimir / Grixis Reanimator : leurs géants sont souvent noirs"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

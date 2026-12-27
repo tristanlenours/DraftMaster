@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 6.0).",
+    "summary": "Un 5/4 indestructible et célérité pour les mains presque vides.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.8,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "hellbent"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher indestructible à 4 manas destiné aux decks rouges très agressifs capables de vider leur main avant le tour pivot T3.5. Sa résistance aux removals de destruction et sa capacité à convertir chaque terrain pioché en 2 dégâts directs en font une menace pénible contre Midrange, mais son restriction de taille de main la rend souvent trop rigide dans un cube aussi interactif.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déroulez toute votre main avant le tour 4 afin qu'Hazoret puisse attaquer immédiatement avec la célérité. Si vous avez deux cartes en main, activez sa capacité activée en défaussant un terrain superflu pour repasser à une carte et débloquer son attaque ou son blocage.",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Vide rapidement votre main tout en filtrant vos pioches et en remplissant le cimetière."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "tempo",
+            "description": "Se lance sans mana en sacrifiant deux Montagnes, abaissant votre taille de main pour activer Hazoret le tour même."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "recursion",
+            "description": "Offre une carte gratuite à défausser sur la capacité d'Hazoret avant de revenir du cimetière au terrain suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
+            "winrateOrScore": "Score 6.0",
+            "comment": "Sommet de courbe résilient uniquement si votre courbe T1-T2 vide la main dès le tour 4."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
             "winrateOrScore": "Score 6.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de défausser des menaces récursives (Bloodghast) tout en brûlant l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Contourne son indestructibilité en l'exilant proprement pour 1 mana."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "removal",
+            "description": "L'exile gratuitement en éphémère avant même sa première attaque célérité."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "removal",
+            "description": "Son -2 force le sacrifice, ce qui ignore totalement l'indestructibilité d'Hazoret."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Spells & Tempo et Golgari Rock : le burn rouge et la destruction classique peinent à gérer une 5/4 indestructible.",
+            "Gruul Haste & Stompy : bloque ou fait la course très efficacement une fois la main vidée."
+          ],
+          "unfavorable": [
+            "Azorius Control et Orzhov Midrange : abondance d'exil (Swords to Plowshares, Solitude, Path to Exile, Council's Judgment).",
+            "Dimir Reanimator : une 5/4 conditionnelle au tour 4 arrive trop tard face à un monstre réanimé T2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

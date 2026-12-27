@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.0).",
+    "summary": "Un premier tour à un mana qui trie votre pioche, puis devient une 3/3 volante.",
     "roles": [
       "card_advantage"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 4.6,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,47 @@
         "card-types-in-graveyard-matter"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un deck à sorts légers, le délire arrive au tour 3 : fetchland, éphémère, rituel, artefact ou créature. Le tri constant améliore chaque pioche. En contrepartie, elle doit attaquer dès qu'elle vole, donc elle ne défend plus.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Laissez au cimetière ce qui manque comme type, gardez le reste. Un Mox ou un artefact sacrifié aide beaucoup.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 19.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Brainstorm",
+            "synergyType": "surveillance",
+            "description": "Un sort à un mana, une carte triée et un type de plus."
+          },
+          {
+            "cardName": "Unholy Heat",
+            "synergyType": "délire",
+            "description": "Partagent la même condition."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "délire",
+            "description": "Le type terrain, gratuit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide le cimetière : la 3/3 volante redevient 1/1."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "La tue tant que le délire n'est pas là."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : horloge rapide et tri"
+          ],
+          "unfavorable": [
+            "Mono-Green Ramp & Natural Order : portée et gros corps",
+            "Boros / Red Aggro & Initiative : ne bloque plus une fois en délire"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -192,10 +219,52 @@
         "card-types-in-graveyard-matter"
       ],
       "scoreModifier": 0,
-      "analysis": "Dragon's Rage Channeler · MH2 121 · EN.",
+      "analysis": "Dans un deck à sorts légers, le délire arrive au tour 3 : fetchland, éphémère, rituel, artefact ou créature. Le tri constant améliore chaque pioche. En contrepartie, elle doit attaquer dès qu'elle vole, donc elle ne défend plus.",
       "tier": "D",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Laissez au cimetière ce qui manque comme type, gardez le reste. Un Mox ou un artefact sacrifié aide beaucoup.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "surveillance",
+            "description": "Un sort à un mana, une carte triée et un type de plus."
+          },
+          {
+            "cardName": "Unholy Heat",
+            "synergyType": "délire",
+            "description": "Partagent la même condition."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "délire",
+            "description": "Le type terrain, gratuit."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide le cimetière : la 3/3 volante redevient 1/1."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "La tue tant que le délire n'est pas là."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace à un mana qui vole",
+            "Grixis Storm : horloge rapide et tri"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : portée et gros corps",
+            "Gobelins et jetons : ne bloque plus une fois en délire"
+          ]
+        }
+      }
     }
   }
 }

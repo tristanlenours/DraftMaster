@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 8.0).",
+    "summary": "Un mana au tour 3, trois manas de plus au tour 4.",
     "roles": [
       "engine"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 2.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3.4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,53 @@
         "mana-rock"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chargée le tour où elle arrive, elle donne deux manas au tour suivant avec son engagement normal. Toutes les couleurs. L'une des meilleures pierres à trois manas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Chargez-la dès que son mana n'est pas utile. Six manas au tour 4 : prévoyez une carte à ce prix.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "F",
-            "winrateOrScore": "Score 8.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Grave Titan",
+            "synergyType": "accélération",
+            "description": "Au tour 4."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "accélération",
+            "description": "Un balayage et un sort dans le même tour."
+          },
+          {
+            "cardName": "Displacer Kitten",
+            "synergyType": "clignotement",
+            "description": "Se dégage à chaque sort."
+          },
+          {
+            "cardName": "Manifold Key",
+            "synergyType": "dégagement",
+            "description": "Une charge et un mana par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Une source en moins."
+          },
+          {
+            "cardName": "Clarion Conqueror",
+            "synergyType": "verrou",
+            "description": "Plus de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un tour d'avance",
+            "Dimir / Grixis Tempo & Disruption : résiste au ralentissement"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas sans défense",
+            "Izzet / Grixis Storm : lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -99,20 +132,72 @@
         "mana-rock"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Meilleur caillou de mana à 3 manas du cube pour les decks contrôle, ramp et multicolores, Coalition Relic offre à la fois une fixation parfaite et un saut spectaculaire de 3 à 6 manas dès le tour 4. En posant un marqueur de charge au T3 puis en retirant ce marqueur au début de votre première phase principale du T4 (plus l'engagement de la Relique et votre 4e terrain), vous déployez un Titan, Elspeth ou Consecrated Sphinx deux tours en avance. C'est un pilier discret qui accélère et colore n'importe quel deck mid-to-late game.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Engagez Coalition Relic pour ajouter un marqueur de charge à la fin de votre T3 (ou pendant le tour adverse si vous n'utilisez pas le mana) : au début de votre première phase principale du T4, elle retirera le marqueur pour ajouter 1 mana de la couleur de votre choix, puis vous pourrez l'engager à nouveau pour un second mana (6 manas disponibles avec 4 terrains). Pensez à utiliser ce mana stocké pendant votre première phase principale car il disparaît à la fin de cette phase. Contre aggro, utilisez-la parfois immédiatement pour jouer un removal à 1 mana au T3.",
+        "keySynergies": [
+          {
+            "cardName": "Consecrated Sphinx",
+            "synergyType": "Saut vers 6 manas T4",
+            "description": "Permet de lancer Consecrated Sphinx dès le tour 4 avec 4 terrains (4 terrains + 1 marqueur + 1 activation = 6 manas)."
+          },
+          {
+            "cardName": "Elspeth, Sun's Champion",
+            "synergyType": "Saut vers 6 manas T4",
+            "description": "Accélère vers le planeswalker à 6 manas dès le T4 pour stabiliser totalement la table contre midrange et aggro."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Carburant Tinker",
+            "description": "Fournit un excellent accélérateur artefact qui peut ensuite être sacrifié à Tinker pour un finisher décisif."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 8.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe les splashes (Esper/Jeskai) et permet de lancer Elspeth, Teferi ou Consecrated Sphinx dès le T4."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
+            "winrateOrScore": "Score 8.0",
+            "comment": "Fournit un énorme bond de mana au T4 tout en corrigeant les coûts colorés et en servant de cible à Tinker."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole Coalition Relic au T3, privant votre deck du saut à 6 manas et offrant cet avantage à l'adversaire."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Destruction d'artefact",
+            "description": "Détruit la Relique avant votre phase principale pour casser votre courbe vers les sorts à 5–6 manas."
+          },
+          {
+            "cardName": "Manglehorn",
+            "synergyType": "Destruction d'artefact",
+            "description": "Fait arriver la Relique engagée ou la détruit directement en arrivant en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange, Golgari Rock et Azorius Control : permet de franchir le palier des menaces à 5–6 manas un à deux tours avant l'adversaire."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : dépenser le T3 sans défendre la table est risqué si vous n'avez pas un sweeper au T4."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

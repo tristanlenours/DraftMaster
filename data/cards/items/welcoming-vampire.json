@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Welcoming Vampire est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un volant qui donne une carte à chaque tour où un petit arrive.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de pioche blanc fiable qui transforme chaque créature à force ≤2, chaque jeton et chaque blink en carte supplémentaire dès le Tour Pivot. Son corps 2/3 vol lui permet en prime d'attaquer les planeswalkers ou de bloquer dans les airs pendant qu'elle génère un avantage de cartes continu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Comme elle ne se déclenche qu'une fois par tour, étalez vos déploiements de petites créatures sur plusieurs tours et cherchez des moyens de déclencher sa pioche pendant le tour adverse (Ephemerate, Ophiomancer). Faites attention à ne pas la jouer dans un Orcish Bowmasters ou une Sheoldred adverse qui punissent chaque pioche.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "draw-engine",
+            "description": "Crée un jeton Serpent 1/1 à chaque entretien où vous n'en avez pas, déclenchant Welcoming Vampire en boucle."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Fait clignoter une créature à force ≤2 pendant le tour adverse pour piocher une carte supplémentaire."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "tokens",
+            "description": "Assure deux tours garantis de pioche avec ses jetons Esprits 1/1 vol."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "B+",
             "winrateOrScore": "Score 26.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme les producteurs de jetons et mana dorks en flux régulier de cartes."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.4",
+            "comment": "Synergie naturelle avec les créatures ETB à faible force et le blink en éphémère."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit chaque carte piochée par Welcoming Vampire en infligeant des dégâts et en grossissant l'Armée."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "hate",
+            "description": "Vous fait perdre 2 PV à chaque déclenchement obligatoire de pioche."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "L'élimine proprement pour 1 mana avant qu'elle ne rentabilise votre plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion (la pioche continue fait gagner la guerre d'usure face aux échanges 1-pour-1)",
+            "Azorius Control (force un removal ou un sweeper sous peine de se faire noyer sous le card advantage)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (Orcish Bowmasters et Sheoldred punissent sévèrement ses pioches répétées)",
+            "Dimir Reanimator (trop lente pour interagir avec un combo T2)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

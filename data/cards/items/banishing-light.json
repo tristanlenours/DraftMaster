@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.2).",
+    "summary": "Exile n'importe quel permanent, tant qu'elle reste en jeu.",
     "roles": [
       "premium_removal"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.2,
+      "developing": 4.6,
+      "parity": 4.4,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -67,18 +67,68 @@
         "removal-vehicle"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Banishing Light est la soupape de sécurité universelle des decks blancs dans ce cube rempli de 46 planeswalkers, d'équipements dominants et de monstres trichés. À 3 manas, elle gère proprement n'importe quel non-terrain adverse dès le tour pivot, mais sa vulnérabilité aux destructions d'enchantement impose de choisir sa cible avec discernement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Réservez Banishing Light en priorité aux permanents que vos autres removals ne touchent pas : planeswalkers (Oko, Minsc & Boo), enchantements moteurs (Survival of the Fittest, Sneak Attack) ou créatures indestructibles (Blightsteel Colossus, Kaldra Compleat). Contre les decks Verts ou Orzhov riches en anti-enchantements, évitez d'y enfermer une créature à gros ETB (Archon of Cruelty, Atraxa-like ou Craterhoof) qui re-déclencherait son effet si Banishing Light est détruite.",
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "B",
+            "winrateOrScore": "Score 25.2",
+            "comment": "Réponse polyvalente à un seul mana blanc contre planeswalkers, artefacts et menaces indestructibles."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
             "winrateOrScore": "Score 25.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Déblaie un bloqueur massif ou un planeswalker gênant au tour 3 pour maintenir le rythme offensif."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Synergie",
+            "description": "Banishing Light stabilise le plateau au tour 3 contre une menace précoce pour préparer l'arrivée de Teferi en contrôle."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Combo",
+            "description": "Si l'adversaire détruit Banishing Light alors qu'elle exilait une créature, Containment Priest remplace le retour en jeu par un exil définitif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp : gère aussi bien Kaldra Compleat et Wurmcoil Engine que Karn Liberated ou Ugin sans laisser de déclencheur de mort.",
+            "Dimir Reanimator : neutralise Griselbrand ou Archon of Cruelty à 3 manas, même s'il faut rester vigilant face aux bounce bleus."
+          ],
+          "unfavorable": [
+            "Golgari Rock & Green Ramp : Abrupt Decay, Assassin's Trophy, Reclamation Sage et Wickerbough Elder transforment Banishing Light en piège à tempo.",
+            "Azorius Blink & ETB Value : Flickerwisp ou Loran of the Third Path peuvent réinitialiser ou détruire l'enchantement pour re-déclencher un ETB."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit Banishing Light de manière incontestable pour 2 manas en éphémère, restituant immédiatement le permanent exilé."
+          },
+          {
+            "cardName": "Knight of Autumn",
+            "synergyType": "Anti-enchantement",
+            "description": "Casse Banishing Light à l'arrivée en jeu tout en laissant un corps 2/1, créant un énorme renversement de tempo."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "Punition",
+            "description": "Renvoie Banishing Light en main en fin de tour pour libérer la menace exilée et profiter d'un 3/1 vol."
           }
         ]
       },

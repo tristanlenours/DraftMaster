@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 45.0).",
+    "summary": "Un Swords to Plowshares sur un corps 3/2 lien de vie, gratuit si vous exilez une carte blanche.",
     "roles": [
       "premium_removal"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4,
+      "developing": 4.4,
+      "parity": 4.4,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -81,20 +81,48 @@
         "repeatable-lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Répondre à un monstre triché sans payer de mana, c'est ce que le blanc demandait depuis toujours. À cinq manas, elle laisse un corps utile. Deux cartes pour une en version gratuite : réservez-la aux vraies menaces.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Évoquez-la contre Griselbrand, Blightsteel ou un départ trop rapide. Sinon, attendez cinq manas et gagnez une carte.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Deux exils et le corps reste."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Un mana pour le même résultat, puis encore au tour suivant."
+          },
+          {
+            "cardName": "Phelia, Exuberant Shepherd",
+            "synergyType": "clignotement",
+            "description": "Un exil par attaque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux d'endurance."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches et le corps disparaît."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile le monstre au tour où il arrive",
+            "Sneak Attack / Show and Tell / Flash : répond pendant l'attaque",
+            "Mono-Green Ramp & Natural Order : coupe Natural Order"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucune cible"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -113,20 +141,75 @@
         "repeatable-lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Solitude est l'une des cartes les plus dominantes de ce cube : un Swords to Plowshares gratuit sur pattes avec Flash et Lien de vie, capable de briser les combos T2-T3 (Réanimator, Sneak Attack, Natural Order) avant même le Tour Pivot. À 5 manas en milieu de partie, elle renverse les courses aux points de vie et devient un moteur de 2-pour-1 dévastateur dans les shells Blink. Sa seule vraie limite est le désavantage de cartes de l'Évocation si vous ne la rentabilisez pas par un blink ou contre une cible critique.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez toujours la possibilité d'évoquer Solitude en réponse à une attaque ou à une réanimation : son déclencheur d'arrivée est une capacité de créature, ce qui lui permet même d'exiler Emrakul, the Aeons Torn. Si vous avez Ephemerate en main, évoquez Solitude pour 0 mana et lancez Ephemerate avant la résolution du déclencheur de sacrifice pour garder la 3/2 et obtenir trois exils au total. Évitez de la lancer gratuitement pour une petite menace sans urgence : le coût d'une carte blanche en main reste réel dans les guerres d'usure.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Lancé en réponse au déclencheur de sacrifice de l'Évocation, Ephemerate sauve Solitude définitivement et déclenche son exil une deuxième puis une troisième fois au Rebond."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "synergy",
+            "description": "Fait clignoter Solitude pour répéter son effet d'exil sans dépenser de nouvelle carte, tout en maintenant la pression aérienne."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "synergy",
+            "description": "En Flash pendant l'attaque adverse, clignote Solitude pour exiler un attaquant surprise et poser un bloqueur 3/4 vol."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier absolu de l'archétype : sa synergie avec Ephemerate et Flickerwisp génère des tours de jeu ingagnables."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Anti-créature gratuit à tout moment pour survivre aux sorties explosives tout en gardant du mana de contre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contrer une Solitude lancée pour son coût d'Évocation inflige un 2-pour-1 sec en faisant perdre la carte blanche exilée."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Retire Solitude ou la carte blanche nécessaire à l'Évocation dès le tour 1 avant qu'elle ne puisse casser un plan combo."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "counter",
+            "description": "Sa protection contre le joueur empêche totalement Solitude de la cibler, rendant son effet d'exil inopérant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator et Sneak Attack / Show and Tell : exile gratuitement Griselbrand, Archon of Cruelty ou Emrakul en Flash dès les premiers tours.",
+            "Gruul Haste & Stompy et Boros Aggro : casse le tempo d'un monstre à célérité tout en stabilisant les points de vie via Lien de vie."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo : faible contre les decks riches en contre-sorts et pauvres en créatures, où l'Évocation coûte cher en cartes.",
+            "Orzhov Midrange : les decks à défausse ciblée (Thoughtseize, Inquisition) cassent facilement la paire Solitude + carte blanche."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -144,10 +227,48 @@
         "repeatable-lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius, Blink et Kiki-Jiki. Solitude · MH2 307 · EN.",
+      "analysis": "Répondre à un monstre triché sans payer de mana, c'est ce que le blanc demandait depuis toujours. À cinq manas, elle laisse un corps utile. Deux cartes pour une en version gratuite : réservez-la aux vraies menaces.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Évoquez-la contre Griselbrand, Blightsteel ou un départ trop rapide. Sinon, attendez cinq manas et gagnez une carte.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Deux exils et le corps reste."
+          },
+          {
+            "cardName": "Phelia, Exuberant Shepherd",
+            "synergyType": "clignotement",
+            "description": "Un exil par attaque."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux d'endurance."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches et le corps disparaît."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile le monstre au tour où il arrive",
+            "Sneak and Show : répond pendant l'attaque",
+            "Ramp et Natural Order : coupe Natural Order"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucune cible",
+            "Contrôle Azorius : peu de créatures"
+          ]
+        }
+      }
     }
   }
 }

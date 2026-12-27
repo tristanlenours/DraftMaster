@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.8).",
+    "summary": "Prend une créature et dégage cinq terrains : un vol gratuit.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 5.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.2,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,48 @@
         "ritual-untap"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Cinq manas, puis cinq terrains dégagés : vous volez la meilleure créature et gardez vos contres. Contre un deck de créatures, la partie bascule. Contre un deck combo, elle pourrit en main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez la cible qui vaut la peine, sans être trop gourmand. Le mana dégagé doit servir tout de suite : prévoyez un contre ou une pioche.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Counterspell",
+            "synergyType": "mana",
+            "description": "Vos terrains dégagés protègent le vol."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Au pire, sacrifiez ce qu'on veut vous reprendre."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Dégager Cradle rapporte bien plus que cinq manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantement",
+            "description": "La créature rentre chez elle."
+          },
+          {
+            "cardName": "Cyclonic Rift",
+            "synergyType": "renvoi",
+            "description": "Même résultat, à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : vole le géant de Natural Order",
+            "Dimir / Grixis Reanimator : prend leur monstre, pour cinq manas"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucune cible",
+            "Boros / Red Aggro & Initiative : trop chère contre de petites créatures"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,20 +132,75 @@
         "ritual-untap"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Treachery est l'une des cartes les plus punitives du cube : voler la meilleure créature adverse tout en dégageant cinq terrains revient à effectuer un Control Magic gratuit, voire positif en mana avec Ancient Tomb ou Gaea's Cradle. Dans un environnement rempli de monstres triché (Griselbrand, Archon of Cruelty, Blightsteel Colossus) et de menaces midrange chères, c'est un retournement de partie brutal dès le tour 5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vérifiez toujours que l'adversaire n'a pas un moyen gratuit de sacrifier ou d'éliminer sa propre créature en réponse (Goblin Bombardment, Swords to Plowshares) : si la cible disparaît, Treachery échoue et vos terrains ne se dégagent PAS. Une fois résolue, profitez immédiatement des cinq terrains dégagés pour garder un contre-sort ouvert ou enchaîner une seconde menace dans le même tour.",
+        "keySynergies": [
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "enabler",
+            "description": "Dégager Ancient Tomb avec Treachery génère un surplus net de mana pour enchaîner un autre sort dans le même tour."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "protection",
+            "description": "Les cinq terrains dégagés vous permettent de protéger immédiatement la créature volée et l'aura contre les réponses adverses."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "combo",
+            "description": "Si vous faites clignoter Treachery, elle revient en jeu sans cibler et peut enchanter une créature avec Linceul ou Défense talismanique (comme Inkwell Leviathan)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Swing décisif qui vole un finisher tout en gardant cinq terrains dégagés pour Counterspell ou Mana Drain."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "S'accélère tôt et génère encore plus de mana en dégageant Gaea's Cradle ou des terrains enchantés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contrer Treachery empêche le dégagement des cinq terrains et laisse le joueur bleu totalement à découvert."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "hate",
+            "description": "Permet de sacrifier la créature ciblée en réponse pour faire échouer Treachery et priver l'adversaire du dégagement de terrains."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement pour trois manas et rend immédiatement la créature à son propriétaire tout en posant un corps."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order / Dimir Reanimator : voler un titan, Griselbrand ou Archon gratuitement retourne instantanément la partie.",
+            "Golgari Rock & Survival : punit les grosses créatures midrange sans moyens de sacrifice instantané."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Recursive Threats : les outlets de sacrifice gratuits font échouer l'aura en réponse.",
+            "Azorius Control : peu de créatures intéressantes à voler et beaucoup de contre-sorts pour punir la tentative."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -132,10 +215,52 @@
         "ritual-untap"
       ],
       "scoreModifier": 0,
-      "analysis": "Treachery · UDS 50 · EN.",
+      "analysis": "Cinq manas, puis cinq terrains dégagés : vous volez la meilleure créature et gardez vos contres. Contre un deck de créatures, la partie bascule. Contre un deck combo, elle pourrit en main.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attendez la cible qui vaut la peine, sans être trop gourmand. Le mana dégagé doit servir tout de suite : prévoyez un contre ou une pioche.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "mana",
+            "description": "Vos terrains dégagés protègent le vol."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Au pire, sacrifiez ce qu'on veut vous reprendre."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Dégager Cradle rapporte bien plus que cinq manas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantement",
+            "description": "La créature rentre chez elle."
+          },
+          {
+            "cardName": "Cyclonic Rift",
+            "synergyType": "renvoi",
+            "description": "Même résultat, à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : vole le géant de Natural Order",
+            "Réanimation : prend leur monstre, pour cinq manas"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucune cible",
+            "Gobelins et jetons : trop chère contre de petites créatures"
+          ]
+        }
+      }
     }
   }
 }

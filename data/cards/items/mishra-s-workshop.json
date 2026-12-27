@@ -35,7 +35,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 33.1).",
+    "summary": "Trois manas par tour, pour les artefacts seulement.",
     "roles": [
       "mana_ramp"
     ],
@@ -44,9 +44,9 @@
     "tempoImpact": "high",
     "quadrantStrengths": {
       "opening": 4.8,
-      "developing": 4.9,
+      "developing": 4.8,
       "parity": 3.8,
-      "behind": 4.2
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -63,20 +63,54 @@
         "adds-multiple-mana"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un tour 1 à trois ou quatre manas : Metalworker, un Monolith, un verrou. Dans un deck d'une vingtaine d'artefacts, le meilleur terrain du cube avec l'Académie. Ailleurs, injouable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez le plus gros artefact possible dès le premier tour. Gardez quelques sources colorées pour le reste.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 33.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Metalworker",
+            "synergyType": "accélération",
+            "description": "Au premier tour."
+          },
+          {
+            "cardName": "Lodestone Golem",
+            "synergyType": "verrou",
+            "description": "Vos artefacts échappent à la taxe."
+          },
+          {
+            "cardName": "Coveted Jewel",
+            "synergyType": "mana",
+            "description": "Au tour 2 ou 3."
+          },
+          {
+            "cardName": "Nettlecyst",
+            "synergyType": "artefact",
+            "description": "Au premier tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois manas perdus."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le seul artefact de la main contré."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un tour 1 qu'ils ne rattrapent pas",
+            "Mono-Green Ramp & Natural Order : plus rapide encore",
+            "Izzet / Grixis Storm : un verrou au premier tour"
+          ],
+          "unfavorable": [
+            "Gruul / Jund Lands & Dark Depths : Wasteland et Strip Mine",
+            "Boros / Red Aggro & Initiative : si la main ne suit pas"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

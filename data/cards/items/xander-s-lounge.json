@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Xander's Lounge est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Bleu, noir et rouge sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 4.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Bleu, noir et rouge : les couleurs de Storm et de la réanimation. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Polluted Delta, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Kolaghan's Command",
+            "synergyType": "couleurs",
+            "description": "Deux couleurs d'un coup, le bleu en plus."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs, avec le rouge des removals."
+          },
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -193,20 +220,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Triome Grixis (Island Swamp Mountain) arrivant engagé et doté du Recyclage {3}. Sa grande force dans ce cube est d'être tutorisable par neuf des dix fetchlands (tous sauf Windswept Heath), ce qui en fait un outil de fixation tricolore remarquable pour les decks Contrôle ou Midrange Grixis, Dimir splash rouge ou Izzet splash noir. Son entrée en jeu engagée le rend trop lent pour les sorties agressives, mais son Recyclage {3} évite qu'il ne soit une pioche morte en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "L'utilisation idéale de Xander's Lounge consiste à aller la chercher à la fin du tour adverse via un fetchland quand vous n'avez pas eu besoin de votre mana ouvert : vous absorbez ainsi gratuitement son arrivée engagée. En main de départ, posez-la au tour 1 si vous n'avez pas de jeu à 1 mana afin de libérer toute votre courbe dès le tour 2. En milieu ou fin de partie, si vous avez déjà assez de terrains, recyclez-la pour {3} en fin de tour adverse pour creuser vers une vraie menace.",
+        "keySynergies": [
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "synergy",
+            "description": "Va chercher Xander's Lounge en fin de tour adverse pour fixer trois couleurs d'un seul coup sans perdre de rythme."
+          },
+          {
+            "cardName": "Nicol Bolas, Planeswalker",
+            "synergyType": "payoff",
+            "description": "Son coût très exigeant ({4}{U}{B}{B}{R}) devient beaucoup plus accessible grâce aux trois types de mana du triome."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "payoff",
+            "description": "Permet à un deck Dimir de splasher facilement cette carte polyvalente rouge-noire sans sacrifier sa base bleue."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B-",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Ouvre un splash rouge gratuit (Dack Fayden, Kolaghan's Command, Fable) via presque tous vos fetchlands."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Facilite un splash noir (Thoughtseize, Baleful Strix, removals) dans les versions plus contrôle/Grixis."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit votre fixeur tricolore pour un gain de tempo et de couleurs énorme."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "counter",
+            "description": "Possédant trois types de terrains de base (Island, Swamp, Mountain), il est presque toujours sacrifiable sur le déclencheur du Titan."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "counter",
+            "description": "Les decks agressifs rapides punissent sévèrement un terrain qui arrive engagé au tour 1 ou 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle et Midrange lent (Azorius, Orzhov, Golgari) : offre une fixation tricolore luxueuse et se recycle en fin de partie.",
+            "Decks riches en fetchlands : maximise la valeur de chaque fetchland en ouvrant une troisième couleur."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Haste : arriver engagé peut vous coûter le tour décisif face à une sortie rapide.",
+            "Decks à Wasteland / Strip Mine : cible prioritaire qui peut casser simultanément deux de vos couleurs."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -221,10 +303,52 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Xander's Lounge · SNC 294 · EN.",
+      "analysis": "Bleu, noir et rouge : les couleurs de Storm et de la réanimation. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Polluted Delta, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "couleurs",
+            "description": "Deux couleurs d'un coup, le bleu en plus."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs, avec le rouge des removals."
+          },
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Bar de Xander",

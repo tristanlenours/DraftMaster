@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2016) ; score calibré sur l'Elo CubeCobra (1261, 5149 picks).",
+    "summary": "Chaque créature qui touche vole une carte ou force une attaque adverse.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 3.6,
+      "developing": 4.6,
+      "parity": 3.8,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -72,10 +72,58 @@
         "modal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Gobelins et jetons. Grenzo, Havoc Raiser · CMM 677 · EN.",
+      "analysis": "Avec deux ou trois petits attaquants, deux ou trois cartes adverses par tour. Le mana de toute couleur permet de les jouer. Il demande une table ouverte, donc il faut aller vite.",
       "tier": "D+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attaquez avant de poser vos terrains et vos sorts : vous saurez ce que vous pouvez voler. Provoquez une créature pour ôter un bloqueur.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Une carte dès le tour 2 ou 3."
+          },
+          {
+            "cardName": "Legion Warboss",
+            "synergyType": "attaque",
+            "description": "Un attaquant de plus chaque tour."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "évasion",
+            "description": "Une carte par Fée."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "évasion",
+            "description": "Une carte à chaque tour, sans faute."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Toute l'équipe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : joue leurs propres rituels",
+            "Contrôle Azorius : beaucoup de cartes et peu de bloqueurs",
+            "Temur toucheterre : même chose"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : gros bloqueurs",
+            "Gobelins et jetons : trop de bloqueurs"
+          ]
+        }
+      }
     }
   }
 }

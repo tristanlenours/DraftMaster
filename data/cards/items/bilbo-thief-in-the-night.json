@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté The Hobbit (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1472, 9354 picks).",
+    "summary": "Réduit d'un mana tout sort lancé hors de la main, et relance un sort du cimetière en attaquant.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.6,
-      "developing": 3.2,
-      "parity": 3,
-      "behind": 2.6
+      "opening": 2.6,
+      "developing": 3.4,
+      "parity": 4.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,56 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Avec Underworld Breach, Yawgmoth's Will ou les sorts à flash-back, chaque relance coûte un mana de moins. Son attaque relance un artefact, un éphémère ou un rituel : même un seul coup vaut Snapcaster. Sa 2/2 rend l'attaque risquée.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attaquez avec un sort léger au cimetière et assez de mana pour le payer. Le sort se lance à la déclaration, avant les dégâts : il peut mourir ensuite sans regret.",
+        "keySynergies": [
+          {
+            "cardName": "Yawgmoth's Will",
+            "synergyType": "cimetière",
+            "description": "Toute la relance coûte un mana de moins par sort."
+          },
+          {
+            "cardName": "Underworld Breach",
+            "synergyType": "cimetière",
+            "description": "Même réduction, et le cimetière se rejoue."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "cimetière",
+            "description": "Relancé pour un seul mana en attaquant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant la première attaque."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Rien à relancer."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Même conclusion."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : relance vos artefacts sacrifiés"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 2/2 ne passe pas",
+            "Dimir / Grixis Tempo & Disruption : removals à un mana"
+          ]
+        }
+      }
     },
     "papayou_cube": {
       "cubeKey": "papayou_cube",
@@ -86,10 +132,57 @@
         "recursion"
       ],
       "scoreModifier": 0,
-      "analysis": "Bilbo, Thief in the Night · HOB 255 · EN.",
+      "analysis": "Avec Underworld Breach, Yawgmoth's Will ou les sorts à flash-back, chaque relance coûte un mana de moins. Son attaque relance un artefact, un éphémère ou un rituel : même un seul coup vaut Snapcaster. Sa 2/2 rend l'attaque risquée.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attaquez avec un sort léger au cimetière et assez de mana pour le payer. Le sort se lance à la déclaration, avant les dégâts : il peut mourir ensuite sans regret.",
+        "keySynergies": [
+          {
+            "cardName": "Yawgmoth's Will",
+            "synergyType": "cimetière",
+            "description": "Toute la relance coûte un mana de moins par sort."
+          },
+          {
+            "cardName": "Underworld Breach",
+            "synergyType": "cimetière",
+            "description": "Même réduction, et le cimetière se rejoue."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "cimetière",
+            "description": "Relancé pour un seul mana en attaquant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant la première attaque."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Rien à relancer."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Même conclusion."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un sort de plus par attaque",
+            "Tinker et artefacts : relance vos artefacts sacrifiés"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une 2/2 ne passe pas",
+            "Tempo Dimir : removals à un mana"
+          ]
+        }
+      }
     }
   }
 }

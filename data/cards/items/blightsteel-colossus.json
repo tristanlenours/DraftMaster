@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.8).",
+    "summary": "Un 11/11 infection, piétinement, indestructible : une seule attaque gagne.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 5,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,59 @@
         "poisonous"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le Colossus arrive par Tinker au tour 2, attaque au tour 3 : dix marqueurs poison, partie terminée. Impossible à lancer honnêtement ni à réanimer. Il ne vaut que par ce qui le met en jeu, donc prenez Tinker d'abord.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Face au blanc, cherchez une autre cible si vous craignez Swords. Pioché par erreur, il doit repartir en bibliothèque.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "La combo la plus rapide du cube."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Un mana rouge, une attaque mortelle."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "main",
+            "description": "Le remet dans la bibliothèque."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Posé au tour 3, il attaque au tour 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana."
+          },
+          {
+            "cardName": "Cyclonic Rift",
+            "synergyType": "renvoi",
+            "description": "En main, il ne se lance plus."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "S'il est seul."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : aucune réponse courante",
+            "Boros / Red Aggro & Initiative : une seule attaque suffit",
+            "Mono-Blue / Colorless Artifacts & Tinker : la destruction échoue"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : Swords, Path et Solitude",
+            "Dimir / Grixis Tempo & Disruption : contrent Tinker et renvoient le Colosse"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -109,20 +148,74 @@
         "poisonous"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cible ultime de Tinker et des moteurs de triche du cube, Blightsteel Colossus transforme un simple artefact ou un sort à 3-4 manas en kill instantané dès le T2-T3 grâce à sa combinaison piétinement, infection et indestructible. Sa clause de remplacement l'empêche d'aller au cimetière, ce qui le rend incompatible avec Réanimator mais le protège des vols de cimetière. C'est une carte morte en main sans moteur : elle ne se joue que dans un deck doté de moyens fiables de la mettre en jeu gratuitement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le lancez jamais à la loyale : gardez-le dans la bibliothèque pour Tinker ou en main pour Show and Tell, Sneak Attack ou Channel. Avec Sneak Attack, n'activez qu'avec un contre-sort ou après avoir forcé la dépense du mana blanc adverse pour éviter un exil instantané sur la phase d'attaque. Si vous le piochez dans un deck Tinker, utilisez Brainstorm pour le replacer sur le dessus de votre bibliothèque avant de lancer Tinker.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Sacrifie un caillou à mana dès le T2-T3 pour aller chercher Blightsteel Colossus directement depuis la bibliothèque."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Le pose avec la célérité pour {R} : une seule attaque inflige 11 marqueurs poison avec piétinement, gagnant la partie sur-le-champ."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "enabler",
+            "description": "Replace un Blightsteel Colossus pioché trop tôt sur le dessus de la bibliothèque afin qu'il redevienne tutorisable par Tinker."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Meilleure cible de Tinker du cube : tue en une seule attaque dès le tour suivant avec piétinement et infection."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "A-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Kill en un coup avec Sneak Attack (célérité + 11 infection piétinement) et excellent sur Show and Tell ou Channel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile le colosse en éphémère pour {W} malgré son indestructibilité, faisant perdre tout l'investissement de Tinker ou Sneak Attack."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Son -2 vole définitivement Blightsteel Colossus (qui est un artefact) et retourne immédiatement le kill contre son propriétaire."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en Flash en réponse à Tinker, Sneak Attack ou Show and Tell, elle exile Blightsteel Colossus avant même qu'il ne touche le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy / Green Ramp : très peu de réponses en exil face à une 11/11 indestructible infection qui passe outre les bloqueurs.",
+            "Rakdos Sacrifice & Recursive Threats : le rouge et le noir manquent d'exil propre sur les artefacts indestructibles."
+          ],
+          "unfavorable": [
+            "Azorius Control / Azorius Blink : Swords to Plowshares, Path to Exile, Solitude et Containment Priest le gèrent proprement pour 0 à 2 manas.",
+            "Izzet Spells & Tempo : Dack Fayden le vole instantanément et les renvois en main ou contres punissent le plan Tinker."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -140,10 +233,63 @@
         "protects-self"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sneak and Show, Tinker et artefacts. Blightsteel Colossus · 2XM 357 · EN.",
+      "analysis": "Le Colossus arrive par Tinker au tour 2, attaque au tour 3 : dix marqueurs poison, partie terminée. Impossible à lancer honnêtement ni à réanimer. Il ne vaut que par ce qui le met en jeu, donc prenez Tinker d'abord.",
       "tier": "B+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Face au blanc, cherchez une autre cible si vous craignez Swords. Pioché par erreur, il doit repartir en bibliothèque.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "La combo la plus rapide du cube."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Un mana rouge, une attaque mortelle."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "main",
+            "description": "Le remet dans la bibliothèque."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Posé au tour 3, il attaque au tour 4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana."
+          },
+          {
+            "cardName": "Cyclonic Rift",
+            "synergyType": "renvoi",
+            "description": "En main, il ne se lance plus."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "S'il est seul."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : aucune réponse courante",
+            "Gobelins et jetons : une seule attaque suffit",
+            "Tinker et artefacts : la destruction échoue"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : Swords, Path et Solitude",
+            "Tempo Dimir : contrent Tinker et renvoient le Colosse"
+          ]
+        }
+      }
     }
   }
 }

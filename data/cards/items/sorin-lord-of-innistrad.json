@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Sorin, Lord of Innistrad est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Vampire par tour, puis un point de force pour toujours.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 4.8,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -156,21 +156,76 @@
         "lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sorin, Lord of Innistrad est un planeswalker de milieu de partie taillé pour les decks larges et les guerres d'attrition d'Orzhov et d'Abzan/Mardu. Arrivant au tour pivot (T4), il se protège immédiatement via des vampires 1/1 lien de vie ou pose un emblème +1/+0 permanent et impossible à retirer qui transforme chaque jeton en véritable menace. Moins explosif que Gideon, Ally of Zendikar seul sur un plateau vide, il excelle dès qu'il s'inscrit dans un plan jetons et sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si vous avez déjà 2 créatures ou plus sur le plateau (comme Lingering Souls), activez immédiatement le -2 dès l'arrivée de Sorin pour sécuriser l'emblème permanent avant qu'un removal ne le détruise. Sur un plateau vide ou sous pression, commencez par +1 pour créer un bloqueur lien de vie et monter à 4 de loyauté (hors de portée de Lightning Bolt). N'attendez pas son ultime -6 comme plan principal : il sert surtout de menace forçant l'adversaire à attaquer Sorin plutôt que vos points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "tokens",
+            "description": "Quatre jetons Esprits volants qui passent immédiatement 2/1 avec l'emblème de Sorin pour conclure la partie dans les airs."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "tokens",
+            "description": "Fournit des créatures volantes chaque tour pour protéger Sorin et rentabiliser son emblème +1/+0, pendant que les vampires lien de vie compensent la perte de vie."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "sacrifice",
+            "description": "Convertit chaque vampire 1/1 créé par le +1 de Sorin en 2 cartes piochées pour 1 mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Excellent générateur de jetons et d'emblème qui synergise naturellement avec Lingering Souls et Bitterblossom."
+          },
+          {
+            "colors": [
+              "G",
+              "W",
+              "B"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "B",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Très bon splash noir en Abzan Tokens pour amplifier durablement toute une armée de jetons."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "haste_threat",
+            "description": "Attaque Sorin avec la célérité sans pouvoir être bloquée par ses jetons 1/1, le tuant instantanément."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Détruit Sorin proprement avant qu'il ne puisse enchaîner emblème et génération de jetons."
+          },
+          {
+            "cardName": "Fracture",
+            "synergyType": "removal",
+            "description": "Élimine Sorin pour seulement 2 manas en éphémère, créant un net avantage de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Disruption (les jetons répétés et l'emblème permanent débordent les removals 1-pour-1)",
+            "Orzhov Midrange & Recursion (excellente arme en miroir d'attrition grâce à la valeur continue et au lien de vie)"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy (les menaces à célérité et piétinement traversent facilement les bloqueurs 1/1)",
+            "Sneak Attack / Show and Tell (beaucoup trop lent pour empêcher un kill combo au tour 3)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

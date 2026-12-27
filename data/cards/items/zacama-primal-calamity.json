@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Zacama, Primal Calamity est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 9/9 qui dégage vos terrains, puis tue, détruit et soigne à volonté.",
     "roles": [
       "synergy_enabler"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.2,
+      "parity": 5,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -153,9 +153,26 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Zacama, Primal Calamity est un dinosaure 9/9 portée, vigilance, piétinement qui récompense uniquement le Big Ramp honnête (Naya Ramp ou Green Ramp avec splash) : si elle est lancée, elle dégage tous vos terrains à son arrivée, ce qui permet d'enchaîner immédiatement ses trois capacités activées (3 dégâts à une créature, destruction d'artefact/enchantement, gain de 3 PV) pour dominer tous les axes de la partie. Comme son dégagement de terrains nécessite de la lancer, elle n'a pas sa place dans Reanimator ou Show and Tell et reste une carte de niche exigeante en mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'incluez Zacama que dans un deck capable d'atteindre 9 manas via des terrains (Nissa, Who Shakes the World, Gaea's Cradle, Primeval Titan, Garruk Wildspeaker) plutôt que uniquement par des créatures à mana, car elle ne dégage que les terrains. Une fois résolue, priorisez la destruction des créatures et artefacts/enchantements adverses pendant votre tour avant qu'un removal ne la retire, tout en gardant si possible du mana ouvert pour répondre en éphémère. Ne la trichez pas en jeu sans la lancer : sans le dégagement des terrains, elle ne fait rien d'immédiat.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "ramp",
+            "description": "Double le mana de vos Forêts pour atteindre 9 manas rapidement, puis transforme le dégagement de Zacama en avalanche de mana pour nettoyer toute la table."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "ramp",
+            "description": "Fournit le mana massif pour lancer Zacama tôt et se dégage avec son ETB pour activer toutes ses capacités en rafale."
+          },
+          {
+            "cardName": "Garruk Wildspeaker",
+            "synergyType": "ramp",
+            "description": "Dégage deux terrains pour accélérer vers 9 manas et profite pleinement du dégagement global de Zacama."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
@@ -163,12 +180,39 @@
               "R",
               "W"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "D+",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
             "winrateOrScore": "Score 19.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Payoff de fin de partie quasi imbattable en Naya Ramp une fois lancée, mais très exigeante en mana et en couleurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterspell",
+            "description": "Empêche Zacama d'arriver en jeu et annule son dégagement de terrains pour seulement 2 manas."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile la 9/9 pour un seul mana blanc en réponse au déclencheur de dégagement ou avant qu'elle n'attaque."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "mana_denial",
+            "description": "Casse vos terrains clés (Gaea's Cradle, bilands) et vous empêche d'atteindre le seuil critique des 9 manas tricolores."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (si vous survivez jusqu'à la lancer, ses capacités rasent les créatures, cassent les équipements et remontent vos PV)",
+            "Tinker & Artifact Ramp (détruit facilement les artefacts moteurs et bloque les menaces volantes grâce à la portée)"
+          ],
+          "unfavorable": [
+            "Azorius Control (un sort à 9 manas est une cible rêvée pour Counterspell, Mana Drain ou Force of Will)",
+            "Dimir Reanimator (beaucoup trop lente pour rivaliser avec une réanimation au tour 1-2)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -185,10 +229,58 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Zacama, Primal Calamity · CMM 691 · EN.",
+      "analysis": "Neuf manas qui en rendent neuf : trois ou quatre effets le tour même. Avec un bon moteur de mana, la table adverse disparaît. Trichée, elle garde ses capacités mais ne dégage rien.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-la dès neuf manas. Les activations se répartissent selon la table : dégâts, artefacts, vie.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Dégagée elle aussi."
+          },
+          {
+            "cardName": "Mana Flare",
+            "synergyType": "mana",
+            "description": "Le dégagement vaut dix-huit manas."
+          },
+          {
+            "cardName": "Oath of Druids",
+            "synergyType": "triche",
+            "description": "Une cible qui contrôle la table ensuite."
+          },
+          {
+            "cardName": "Garruk Wildspeaker",
+            "synergyType": "accélération",
+            "description": "Un ou deux tours plus tôt."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Neuf manas perdus."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les activations du tour sont acquises."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : trois créatures par tour",
+            "Tinker et artefacts : trois artefacts par tour",
+            "Ramp et Natural Order : même chose avec les dégâts"
+          ],
+          "unfavorable": [
+            "Grixis Storm : neuf manas",
+            "Tempo Dimir : contres"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Zacama, Calamité primordiale",

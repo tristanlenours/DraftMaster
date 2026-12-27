@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 13.0).",
+    "summary": "Deux cartes choisies parmi sept, pour deux bleus et un cimetière bien rempli.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -52,10 +52,10 @@
     "ceilingRating": 2.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.6,
+      "parity": 4.2,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,47 @@
         "discount-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec quatre ou cinq cartes exilées, elle coûte trois ou quatre manas et trouve exactement les deux cartes voulues. Un sommet de sélection pour les decks combo comme pour le contrôle. Deux cartes à exploration, pas davantage, dans le même deck.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour adverse. Ne videz pas un cimetière dont Snapcaster ou Yawgmoth's Will auront besoin.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 13.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Frantic Search",
+            "synergyType": "cimetière",
+            "description": "Trois cartes au cimetière et des terrains dégagés."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "Chaque fetchland retire un mana."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "recherche",
+            "description": "Trouve la fin et le rituel qui manquait."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le coût remonte à huit."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus de cimetière du tout."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : trouve la réponse exacte"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : haine de cimetière et contres légers",
+            "Boros / Red Aggro & Initiative : trop lent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,20 +131,75 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Dig Through Time est un éphémère de sélection d'élite : grâce à la Fouille, il se lance souvent pour {U}{U} dès le tour 4-5 après quelques fetchlands, cantrips et échanges, vous offrant les deux meilleures cartes parmi sept. Son atout secret majeur dans ce cube : il « met dans votre main » sans « piocher », ce qui lui permet d'ignorer totalement Narset, Orcish Bowmasters, Hullbreacher et Sheoldred !",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Priorisez les fetchlands (Flooded Strand, Polluted Delta, etc.), les cantrips et les échanges tôt dans la partie pour alimenter votre cimetière et réduire Dig Through Time à {U}{U}. Lancez-le à l'étape de fin adverse afin de garder vos contre-sorts ouverts, et attention à ne pas exiler des cartes dont votre Snapcaster Mage ou votre Torrential Gearhulk a encore besoin.",
+        "keySynergies": [
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "enabler",
+            "description": "Les fetchlands remplissent gratuitement le cimetière dès les premiers tours pour lancer Dig Through Time pour {U}{U} dès le tour 4."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "combo",
+            "description": "Permet de relancer Dig Through Time gratuitement depuis le cimetière sans payer son coût de 8 manas ni exiler de cartes."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "enabler",
+            "description": "Les sorts d'interaction à 1 mana remplissent rapidement le cimetière tout en vous achetant du temps jusqu'à la résolution de Dig."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 13.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Éphémère de fin de tour idéal pour trouver un sweeper, un contre-sort ou un finisher en contournant toute la hate anti-pioche."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B+",
+            "winrateOrScore": "Score 13.0",
+            "comment": "Creuse sept cartes profond pour assembler la pièce manquante de votre combo à vitesse d'éphémère."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Exile toutes vos cartes au lieu de les envoyer au cimetière, rendant Dig Through Time injouable à 8 manas."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "hate",
+            "description": "Grignote progressivement votre cimetière pour maintenir le coût de Dig Through Time prohibitif."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "hate",
+            "description": "Remet tout votre cimetière sous votre bibliothèque en éphémère, bloquant votre Fouille au pire moment."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Disruption (avec Orcish Bowmasters / Sheoldred) : ne fait pas piocher, donc contourne intégralement les punitions anti-pioche !",
+            "Azorius Control : trouver deux réponses ou menaces précises sur sept cartes à l'étape de fin gagne les guerres de ressources."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : un sort qui n'affecte pas le plateau demande du temps et un cimetière déjà garni.",
+            "Golgari Rock & Survival : Scavenging Ooze, Deathrite Shaman et Endurance attaquent directement votre cimetière."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -134,10 +216,52 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Dig Through Time · SLD 97 · EN.",
+      "analysis": "Avec quatre ou cinq cartes exilées, elle coûte trois ou quatre manas et trouve exactement les deux cartes voulues. Un sommet de sélection pour les decks combo comme pour le contrôle. Deux cartes à exploration, pas davantage, dans le même deck.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse. Ne videz pas un cimetière dont Snapcaster ou Yawgmoth's Will auront besoin.",
+        "keySynergies": [
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "cimetière",
+            "description": "Trois cartes au cimetière et des terrains dégagés."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "Chaque fetchland retire un mana."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "recherche",
+            "description": "Trouve la fin et le rituel qui manquait."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le coût remonte à huit."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus de cimetière du tout."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : choisit mieux qu'eux",
+            "Tinker et artefacts : trouve la réponse exacte"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : haine de cimetière et contres légers",
+            "Gobelins et jetons : trop lent"
+          ]
+        }
+      }
     }
   }
 }

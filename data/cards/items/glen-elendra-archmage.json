@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Glen Elendra Archmage est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 volante qui contre deux sorts non-créature pour un mana chacun.",
     "roles": [
       "synergy_enabler"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4.6,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -163,20 +163,52 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une fois en jeu avec un mana bleu ouvert, elle oblige l'adversaire à perdre deux cartes avant d'en placer une. La persistance lui donne une seconde vie. Quatre manas à vitesse normale : le tour où elle arrive est le plus risqué.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez cinq manas pour la poser avec un contre déjà payé. Gardez le second usage pour ce qui compte vraiment.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Vizier of Remedies",
+            "synergyType": "combo",
+            "description": "Sans marqueur, elle persiste à chaque fois : un contre par mana bleu."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Revient comme neuve, prête pour deux contres."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Efface le marqueur -1/-1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse, elle contre et revient : mais il ne reste qu'un usage."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une fois revenue en 1/1, une flèche suffit."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Sacrifiez-la en réponse pour le contrer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : deux verrous sur pattes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas pour une 2/2",
+            "Mono-Green Ramp & Natural Order : ils lancent surtout des créatures"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -194,20 +226,75 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Dans un cube à 46 planeswalkers, remplis de sorts de réanimation, de sweepers et de moteurs non-créatures (Sneak Attack, Tinker, Natural Order), Glen Elendra Archmage agit comme un double Negate sur pattes qui étouffe les plans adverses dès le tour pivot T4. Sa capacité Persist force l'adversaire à dépenser deux sorts ou un exil pour s'en débarrasser, tout en mettant la pression dans les airs. Sa limite reste sa fragilité face aux removals d'exil à 1 mana et le besoin constant de garder {U} ouvert.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la jouez presque jamais en vous engageant totalement au tour 4 : attendez le tour 5 (ou un accélérateur) afin de garder {U} dégagé immédiatement pour contrer un removal ou un planeswalker. En Azorius Blink, clignotez-la après sa première mort (quand elle porte un marqueur -1/-1) pour la faire revenir neuve et réinitialiser Persist. Contre un deck noir ou blanc, méfiez-vous des effets d'exil qui court-circuitent totalement son retour.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Reset Persist",
+            "description": "En clignotant l'Archimage une fois revenue avec son marqueur -1/-1, elle réentre sans marqueur et vous redonne deux nouveaux contres de sorts non-créatures."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Blink / Valeur",
+            "description": "Réinitialise le marqueur -1/-1 de l'Archimage en fin de tour pour maintenir un verrou permanent contre les decks Contrôle et Combo."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Permet de sacrifier l'Archimage (qui revient grâce à Persist) pour réanimer un monstre sans perdre de présence sur table."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Les effets de blink retirent son marqueur -1/-1 et transforment l'Archimage en verrou quasi infini contre les sorts non-créatures."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Protège vos menaces contre les sweepers et punit les planeswalkers adverses dès le T4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil / Anti-Persist",
+            "description": "Exile directement l'Archimage pour un seul mana blanc si vous n'avez pas {U} ouvert, empêchant totalement Persist de se déclencher."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Son effet de remplacement exile l'Archimage au lieu qu'elle n'aille au cimetière, désactivant complètement Persist."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate cimetière",
+            "description": "Peut exiler l'Archimage du cimetière en réponse au déclencheur de Persist pour la priver de son retour en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Superfriends : bloque les sweepers, contre-sorts et planeswalkers à répétition.",
+            "Sneak Attack / Show and Tell et Tinker : neutralise les moteurs non-créatures clés dès qu'elle est en jeu."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : un corps 2/2 pour 4 manas est lent face à des créatures agressives que sa capacité ne peut pas contrer.",
+            "Orzhov Midrange : dispose de nombreux exils et de Dauthi Voidwalker pour contourner Persist."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -222,10 +309,57 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Glen Elendra Archmage · SLD 115 · EN.",
+      "analysis": "Une fois en jeu avec un mana bleu ouvert, elle oblige l'adversaire à perdre deux cartes avant d'en placer une. La persistance lui donne une seconde vie. Quatre manas à vitesse normale : le tour où elle arrive est le plus risqué.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attendez cinq manas pour la poser avec un contre déjà payé. Gardez le second usage pour ce qui compte vraiment.",
+        "keySynergies": [
+          {
+            "cardName": "Vizier of Remedies",
+            "synergyType": "combo",
+            "description": "Sans marqueur, elle persiste à chaque fois : un contre par mana bleu."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Revient comme neuve, prête pour deux contres."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Efface le marqueur -1/-1."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse, elle contre et revient : mais il ne reste qu'un usage."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une fois revenue en 1/1, une flèche suffit."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Sacrifiez-la en réponse pour le contrer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : deux verrous sur pattes",
+            "Contrôle Azorius : gagne la guerre des sorts"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : quatre manas pour une 2/2",
+            "Ramp et Natural Order : ils lancent surtout des créatures"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Archimage du Vallon d'Elendra",

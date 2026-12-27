@@ -47,7 +47,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 28.0).",
+    "summary": "Un 7/7 qui prend toutes les créatures et tous les terrains de sept cartes.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 4.8,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -76,21 +76,59 @@
         "impulse"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois ou quatre cartes en arrivant, sept Soldats en mourant. L'adversaire n'a que l'exil comme bonne réponse. Une cible de triche solide pour les decks à créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Avec Sneak Attack, il pioche, attaque et laisse sept Soldats. Réanimé, il refait la main.",
+        "keySynergies": [
           {
-            "colors": [
-              "G",
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 28.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Sept dégâts, des cartes et sept Soldats."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Cher en points de vie, mais la main est pleine."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Il est vert aussi : une cible au tour 3 ou 4."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Le sacrifier rapporte sept corps."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de Soldats."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Triché, il part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : une résolution et la partie est gagnée",
+            "Boros / Red Aggro & Initiative : un mur, puis sept bloqueurs",
+            "Azorius Blink / Value : beaucoup de cartes"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sept manas",
+            "Sneak Attack / Show and Tell / Flash : Emrakul gagne la course"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

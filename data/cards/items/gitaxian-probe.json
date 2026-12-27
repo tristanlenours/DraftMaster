@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.0).",
+    "summary": "Une carte pour deux points de vie, et la main adverse révélée.",
     "roles": [
       "card_advantage"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.8,
+      "developing": 3.6,
+      "parity": 3.2,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "pure-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un sort gratuit qui se remplace : exactement ce que veulent Storm et les créatures à prouesse. Savoir si la voie est libre vaut souvent la partie. Elle compte dans tout deck bleu ou à sorts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Avant le tour décisif, ou au premier tour pour choisir un plan. Contre l'aggro, payez-la avec du mana bleu.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tendrils of Agony",
+            "synergyType": "copies",
+            "description": "Un sort gratuit au compteur."
+          },
+          {
+            "cardName": "Cori-Steel Cutter",
+            "synergyType": "second sort",
+            "description": "Un Moine sans dépenser de mana."
+          },
+          {
+            "cardName": "Mystical Tutor",
+            "synergyType": "pioche",
+            "description": "Prend tout de suite la carte cherchée."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un Élémental gratuit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Souvent aucune carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : voit s'ils peuvent gagner",
+            "Azorius Blink / Value : montre les réponses",
+            "Dimir / Grixis Tempo & Disruption : montre les contres"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -101,20 +134,75 @@
         "pure-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Gitaxian Probe est un sort gratuit (2 points de vie) qui révèle la main adverse et se remplace immédiatement, réduisant virtuellement la taille de votre deck tout en vous donnant une information parfaite avant votre tour pivot T3.5. Dans cedric_cube, elle est redoutable à double titre : elle vérifie si la voie est libre avant un Show and Tell, un Tinker ou une Réanimation, et elle alimente gratuitement tous les moteurs de sorts (Young Pyromancer, Monastery Mentor, Thing in the Ice, Treasure Cruise, Dig Through Time). Son seul coût réel est les 2 points de vie (sensible contre aggro) et le fait qu'elle masque parfois la qualité d'une main de départ au mulligan.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de lancer Gitaxian Probe machinalement au tour 1 si vous n'avez pas besoin de l'information tout de suite : gardez-la souvent pour le tour où vous posez Young Pyromancer / Monastery Mentor (pour un jeton gratuit immédiat) ou juste avant votre tour de combo pour vérifier si l'adversaire a un contre-sort. Notez bien le contenu de la main adverse et jouez autour des réponses identifiées. Contre Boros Aggro ou Burn, payez {U} plutôt que 2 points de vie dès que votre courbe vous le permet.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Payoff",
+            "description": "Offre un jeton Élémentaire 1/1 gratuit le tour même où vous posez le Pyromancer, le protégeant contre les édits ou accélérant l'horloge."
+          },
+          {
+            "cardName": "Monastery Mentor",
+            "synergyType": "Payoff",
+            "description": "Déclenche gratuitement un jeton Moine avec Prouesse et booste tout votre plateau pour 0 mana."
+          },
+          {
+            "cardName": "Treasure Cruise",
+            "synergyType": "Cimetière",
+            "description": "Se met gratuitement au cimetière pour réduire de {1} le coût de Fourier (Delve) de Treasure Cruise ou Dig Through Time."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Sort gratuit par excellence pour déclencher Young Pyromancer, Thing in the Ice et remplir le cimetière pour Delve."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "B+",
             "winrateOrScore": "Score 27.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Vérifie gratuitement les contre-sorts ou removals adverses avant d'engager votre combo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Lancés en réponse à Gitaxian Probe, ils punissent la pioche gratuite en créant un bloqueur et en infligeant un dégât supplémentaire en plus des 2 PV payés."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe",
+            "description": "Vous oblige à payer {1} en plus des 2 points de vie, cassant la gratuité qui fait la force de la carte."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Aggro",
+            "description": "Contre les decks rouges agressifs, payer 2 points de vie pour cycler une carte rapproche dangereusement de la portée de burn."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Dimir Tempo : voir la main adverse révèle exactement quels contre-sorts ou removals il faut contourner.",
+            "Matchups Combo : permet de savoir si vous devez garder un contre-sort ouvert ou si vous pouvez développer votre jeu."
+          ],
+          "unfavorable": [
+            "Boros Aggro : chaque point de vie compte et payer 2 PV peut coûter la partie face à Fireblast ou Lightning Bolt.",
+            "Decks avec hate anti-pioche (Narset, Spirit of the Labyrinth, Orcish Bowmasters)."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 11.0).",
+    "summary": "Détruit tous les terrains, les vôtres compris.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 2.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.2,
+      "developing": 4.8,
+      "parity": 5,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,58 @@
         "sweeper"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Devant, elle gagne ; derrière, elle perd plus vite. Avec deux créatures en jeu ou des Mox, l'adversaire ne rejoue plus. Une carte pour les decks qui prennent l'avance tôt et savent la garder.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez une horloge de trois tours au plus. Gardez un ou deux terrains en main et lancez-la après avoir posé votre dernière menace.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 11.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mox Pearl",
+            "synergyType": "mana",
+            "description": "Vos artefacts restent."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "horloge",
+            "description": "Gagne en deux ou trois tours."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par terrain détruit."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "terrains",
+            "description": "Vous rejouez les vôtres."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "L'adversaire continue de jouer."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Gratuit au pire moment."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "mana",
+            "description": "Leur mana marche sur pattes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : détruit tout leur plan",
+            "Izzet / Grixis Storm : retarde de plusieurs tours"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : leur mana n'est pas dans les terrains",
+            "Boros / Red Aggro & Initiative : leurs sorts coûtent un mana"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +138,75 @@
         "sweeper"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Arme de destruction massive historique qui verrouille la partie au tour 4 dès que vous dominez le plateau avec des créatures, un planeswalker ou des accélérateurs non-terrains. Dans ce cube Vintage non-powered, elle punit impitoyablement les decks Contrôle et Ramp qui passent les trois premiers tours à accumuler des terrains.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la lancez que lorsque vous êtes clairement devant sur le board (au moins deux menaces ou un planeswalker actif) ou que vous disposez de mana non-terrain (Birds of Paradise, artefacts). Contre bleu, attendez que l'adversaire soit tap-out ou protégez-la via défausse/Thalia avant d'engager vos terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Elspeth, Knight-Errant",
+            "synergyType": "lock",
+            "description": "Un planeswalker déjà en jeu avant Armageddon gagne la partie tout seul sans aucun terrain."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "ramp",
+            "description": "Vous laisse du mana disponible après la destruction de tous les terrains."
+          },
+          {
+            "cardName": "Gideon, Ally of Zendikar",
+            "synergyType": "lock",
+            "description": "Reste sur le plateau après Armageddon et génère un jeton 2/2 chaque tour sur un board gelé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B",
             "winrateOrScore": "Score 11.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Les mana dorks et planeswalkers rendent Armageddon très asymétrique en votre faveur."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
+            "winrateOrScore": "Score 11.0",
+            "comment": "Finisher brutal au T4 derrière un départ agressif à 1-2 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contre Armageddon même si le joueur bleu vient de s'engager totalement."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "recursion",
+            "description": "Remonte un terrain du cimetière chaque tour pour reconstruire sa mana bien plus vite que vous."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Non seulement contre Armageddon, mais offre 4 manas incolores au tour suivant pour punir."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (coupe net l'accès aux sweepers et planeswalkers une fois que vous avez un board établi)",
+            "Green Ramp & Natural Order (anéantit tous les sorts de ramp de terrains comme Cultivate et Farseek)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (en miroir aggro, vous n'êtes pas toujours devant au T4 et elle peut rester morte)",
+            "Tinker & Artifact Ramp (les accélérateurs artefacts survivent à Armageddon et continuent de produire du mana)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -128,10 +221,63 @@
         "sweeper"
       ],
       "scoreModifier": 0,
-      "analysis": "Armageddon · 30A 299 · EN.",
+      "analysis": "Devant, elle gagne ; derrière, elle perd plus vite. Avec deux créatures en jeu ou des Mox, l'adversaire ne rejoue plus. Une carte pour les decks qui prennent l'avance tôt et savent la garder.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attendez une horloge de trois tours au plus. Gardez un ou deux terrains en main et lancez-la après avoir posé votre dernière menace.",
+        "keySynergies": [
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "mana",
+            "description": "Vos artefacts restent."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "horloge",
+            "description": "Gagne en deux ou trois tours."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par terrain détruit."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "terrains",
+            "description": "Vous rejouez les vôtres."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "L'adversaire continue de jouer."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Gratuit au pire moment."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "mana",
+            "description": "Leur mana marche sur pattes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : pas de mana, pas de contre",
+            "Temur toucheterre : détruit tout leur plan",
+            "Grixis Storm : retarde de plusieurs tours"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : leur mana n'est pas dans les terrains",
+            "Gobelins et jetons : leurs sorts coûtent un mana"
+          ]
+        }
+      }
     }
   }
 }

@@ -38,7 +38,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
+    "summary": "Va chercher une Île ou une Montagne, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb"
     ],
@@ -46,10 +46,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,34 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. La compagne naturelle de Brainstorm et du délire. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          },
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "délire",
+            "description": "Le type terrain au cimetière."
+          },
+          {
+            "cardName": "Grim Lavamancer",
+            "synergyType": "cimetière",
+            "description": "La moitié d'une activation."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -97,20 +111,74 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fetchland Izzet de tout premier plan qui fixe Bleu et Rouge tout en donnant accès à n'importe quelle couleur de splash via les bilandes, shocklands et Triomes de type Île ou Montagne. Dans Cédric's Cube, Scalding Tarn est un moteur polyvalent incontournable : elle optimise Brainstorm et les sorts à Fouille (Dig Through Time, Treasure Cruise), alimente Wrenn and Six et Deathrite Shaman, et stabilise des archétypes phares comme Sneak Attack / Show and Tell et Izzet Spells. Une carte à drafter très haut qui maintient vos options ouvertes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Conservez Scalding Tarn sur table sans l'activer jusqu'au moment où vous lancez un sort ou à la fin du tour adverse, surtout si vous avez Brainstorm en main pour mélanger vos deux pires cartes. Si vous craignez Wasteland, allez chercher une Île ou une Montagne de base plutôt que Volcanic Island dès que vos couleurs sont sécurisées. Avant de l'activer face à un adversaire avec trois manas dont un noir ouverts, évaluez le risque d'Opposition Agent.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Manipulation de bibliothèque",
+            "description": "Mélange la bibliothèque après Brainstorm pour éliminer les deux cartes faibles replacées sur le dessus."
+          },
+          {
+            "cardName": "Volcanic Island",
+            "synergyType": "Cible de fetch",
+            "description": "Permet d'accéder instantanément au bleu et au rouge dégagés sans payer 2 points de vie."
+          },
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "Cimetière / Fouille",
+            "description": "Remplit gratuitement le cimetière d'une carte dès le tour 1 pour réduire le coût de Fouille."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe parfaitement les cantrips bleus et le burn rouge tout en mélangeant la bibliothèque pour Brainstorm."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Sécurise le mana bleu pour trouver la combo et le rouge pour Sneak Attack tout en optimisant Brainstorm."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en Flash en réponse à l'activation, il vole le terrain cherché et vous prive complètement de votre land drop."
+          },
+          {
+            "cardName": "Nimble Obstructionist",
+            "synergyType": "Contre-capacité",
+            "description": "Son recyclage contre la capacité activée du fetchland, provoquant une perte sèche de terrain."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Fait arriver Scalding Tarn engagée, retardant votre recherche et votre mana d'un tour complet."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle et Midrange : maximise la cohérence des sorties et la puissance des manipulations de bibliothèque.",
+            "Contre les decks Wasteland : offre un accès direct aux terrains de base pour contourner la destruction de terrains."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro : le point de vie perdu (souvent 3 si couplé à Steam Vents) réduit votre marge face au burn."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -127,10 +195,122 @@
         "tutor"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Scalding Tarn · EXP 22 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. La compagne naturelle de Brainstorm et du délire. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          },
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "délire",
+            "description": "Le type terrain au cimetière."
+          },
+          {
+            "cardName": "Grim Lavamancer",
+            "synergyType": "cimetière",
+            "description": "La moitié d'une activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Scalding Tarn trouve une Île ou une Montagne, donc Steam Vents avant tout. Izzet joue beaucoup de sorts à un ou deux manas de couleurs différentes et a besoin des deux dès le tour 2. Le terrain au cimetière aide aussi Dragon's Rage Channeler.",
+      "pedagogy": {
+        "howToPlay": "Lancez d'abord vos cartes qui regardent la bibliothèque, puis mélangez si le dessus ne vous plaît pas. Avec Expressive Iteration, gardez votre pose de terrain du tour : un fetchland exilé par elle peut se jouer aussitôt.",
+        "keySynergies": [
+          {
+            "cardName": "Expressive Iteration",
+            "synergyType": "Avantage",
+            "description": "Au tour 3, un terrain exilé peut être posé tout de suite, sans perdre de carte."
+          },
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "Délire",
+            "description": "Fournit le type terrain au cimetière."
+          },
+          {
+            "cardName": "Third Path Iconoclast",
+            "synergyType": "Fixation",
+            "description": "Garantit ses deux couleurs au tour 2."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "La base du mana de l'archétype."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Sacred Foundry par son type Montagne."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Watery Grave par son type Île."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Drain",
+            "description": "Ses dégâts ne se bloquent pas et profitent d'une vie déjà entamée."
+          },
+          {
+            "cardName": "Elspeth's Nightmare",
+            "synergyType": "Anti-cimetière",
+            "description": "Enlève le délire au dernier chapitre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Golgari Food, Sacrifice & Graveyard : une main bien colorée prend de vitesse leurs moteurs."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : la course se joue parfois à un point de vie près."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
+    "summary": "Une 2/1 volante qui vole un artefact si vous payez le kick.",
     "roles": [
       "engine"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 3.2,
+      "developing": 4,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,42 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois manas pour prendre un Sol Ring, un Mox payé un, ou une Skullclamp aussitôt attachée. Dans un cube Vintage, l'adversaire a presque toujours une cible. Sans kick, une volante correcte au tour 2.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Le kick ne peut pas valoir zéro, mais un kick de un prend un Mox. Attendez un tour si la bonne cible coûte plus cher : l'artefact reste à vous même si elle meurt.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D",
-            "winrateOrScore": "Score 18.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Sacrifiez l'artefact volé."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Un artefact de plus de votre côté, un de moins en face."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1, mais le vol reste acquis."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Même constat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : leur meilleure pièce change de camp"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : peu d'artefacts à voler",
+            "Mono-Green Ramp & Natural Order : leurs accélérateurs sont des créatures"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -106,20 +128,70 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Arme chirurgicale redoutable dans un cube rempli d'accélérateurs artefacts (Mana Vault, Grim Monolith, Mox Diamond) et d'équipements dominants (Umezawa's Jitte, Skullclamp, Batterskull). Pour seulement 3 à 4 manas, Thieving Skydiver vole l'artefact clé adverse tout en posant une 2/1 vol, créant un retournement de tempo colossal face à Tinker ou Boros Equipment.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Rappelez-vous que X ne peut pas être 0 : même pour voler Mox Diamond ou Lotus Bloom (CCM 0), vous devez payer au moins X=1 ({2}{U} au total). Visez prioritairement Mana Vault ou Skullclamp au tour 3 (X=1), Umezawa's Jitte ou Smuggler's Copter au tour 4 (X=2), ou The One Ring au tour 6 (X=4) ; si vous volez un équipement, il s'attache automatiquement à Thieving Skydiver !",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "Artifact Fodder",
+            "description": "L'artefact volé à l'adversaire peut immédiatement être sacrifié à Tinker pour aller chercher Blightsteel Colossus."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Artifact Synergy",
+            "description": "Transforme tout artefact volé (même un équipement ou un artefact sans capacité de mana) en source de {U} tout en grossissant le Construct."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace évasive qui retourne les parties contre les accélérateurs artefacts, Skullclamp et les équipements."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Excellente carte de tempo qui vole les mana rocks adverses ou les cibles de Stoneforge Mystic."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Efficient Removal",
+            "description": "Élimine immédiatement le corps 2/1 en éphémère (ce qui ne rend toutefois pas l'artefact volé à l'adversaire)."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Artifact Theft",
+            "description": "Peut immédiatement vous revoler l'artefact que vous venez de dérober avec son -2."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Clean Removal",
+            "description": "Gère proprement la 2/1 vol équipée si vous venez de voler un équipement comme Umezawa's Jitte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp : voler un Mana Vault, un Basalt Monolith ou un Grim Monolith au tour 3–4 brise complètement leur plan de jeu.",
+            "Boros Aggro & Equipment : voler Umezawa's Jitte ou Skullclamp et l'attacher directement à une 2/1 vol fait basculer la partie."
+          ],
+          "unfavorable": [
+            "Green Ramp & Natural Order : utilise des créatures de mana plutôt que des artefacts, réduisant Skydiver à une simple 2/1 vol.",
+            "Azorius Control : peu d'artefacts cibles en dehors de quelques cailloux à mana ou The One Ring."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -134,10 +206,47 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Thieving Skydiver · ZNR 335 · EN.",
+      "analysis": "Trois manas pour prendre un Sol Ring, un Mox payé un, ou une Skullclamp aussitôt attachée. Dans un cube Vintage, l'adversaire a presque toujours une cible. Sans kick, une volante correcte au tour 2.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Le kick ne peut pas valoir zéro, mais un kick de un prend un Mox. Attendez un tour si la bonne cible coûte plus cher : l'artefact reste à vous même si elle meurt.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Sacrifiez l'artefact volé."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Un artefact de plus de votre côté, un de moins en face."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1, mais le vol reste acquis."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Même constat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : leur meilleure pièce change de camp",
+            "Contrôle Azorius : prend leur accélérateur"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : peu d'artefacts à voler",
+            "Ramp et Natural Order : leurs accélérateurs sont des créatures"
+          ]
+        }
+      }
     }
   }
 }

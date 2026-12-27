@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.2).",
+    "summary": "Un Oiseau volant pour chaque terrain posé.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 5,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "repeatable-creature-tokens"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Générateur de jetons volants très rentable au tour 4, particulièrement explosif dans un cube doté de tous les fetchlands où chaque fetchland produit deux Oiseaux 1/1 vol. Elle stabilise le ciel contre aggro et déborde rapidement les decks midrange qui manquent de sweepers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si la partie le permet, attendez le tour 5 (ou gardez votre terrain du tour) pour poser un fetchland immédiatement après Emeria Angel afin de garantir deux Oiseaux avant qu'elle ne puisse être tuée à vitesse de rituel. En fin de partie, conservez parfois un terrain superflu en main pour rentabiliser un futur topdeck de Landfall.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "landfall",
+            "description": "Tout fetchland blanc déclenche deux fois Landfall en un seul tour pour générer deux Oiseaux 1/1 vol."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "draw-engine",
+            "description": "Transforme chaque terrain pioché en deux cartes supplémentaires grâce aux jetons Oiseaux 1/1."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "finisher",
+            "description": "Les jetons Oiseaux volants multiplient la létalité de Craterhoof tout en passant par-dessus les bloqueurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "B-",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente productrice de jetons volants, surtout avec des fetchlands et du ramp vert."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Bonne menace de stabilisation et de fin de partie dans les listes qui manquent de finishers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue son corps 3/3 pour 1 mana avant votre prochain terrain si vous la jouez tap-out au T4."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Nettoie facilement les jetons Oiseaux 1/1 et punit les synergies avec Skullclamp."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "sweeper",
+            "description": "Efface Emeria Angel et toute sa nuée de jetons pour seulement 3 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival (submerge les removals ciblés avec des jetons volants gratuits à chaque terrain)",
+            "Azorius Control (chaque terrain pioché maintient la pression aérienne sur les planeswalkers)"
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell (trop lente au T4 face à des monstres posés dès le T3)",
+            "Dimir Tempo & Disruption (se fait contrer ou tuer en tempo avant de générer des jetons)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

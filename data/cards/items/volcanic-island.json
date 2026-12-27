@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Volcanic Island est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Bleu et rouge dans un même terrain, dégagé et sans aucun prix.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -58,10 +58,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 4.4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,41 @@
         "dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un double terrain d'origine : deux couleurs, deux types de base, aucun défaut. Le double terrain des decks à sorts légers, de Splinter Twin à Storm. Il ne fait pas gagner une partie, il évite d'en perdre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prenez-le avant une carte moyenne dès que vous êtes bleu et rouge. Allez le chercher en premier avec vos fetchlands, sauf si Wasteland vous menace.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Scalding Tarn",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Vivi Ornitier",
+            "synergyType": "couleurs",
+            "description": "Lancé au tour 3 sans souci de couleurs."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs dès le tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base, donc détruit sans condition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun tour perdu"
+          ],
+          "unfavorable": [
+            "Gruul / Jund Lands & Dark Depths : Wasteland et Strip Mine"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -186,20 +207,74 @@
         "dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Biland original Izzet (Island Mountain) arrivant dégagé sans aucune perte de points de vie, indispensable aux archétypes bleus-rouges les plus explosifs du cube. Volcanic Island alimente aussi bien Izzet Spells & Tempo que le combo Sneak Attack / Show and Tell, où chaque tour et chaque point de vie comptent avant le Tour Pivot T3.5. Sa compatibilité avec sept fetchlands du cube en fait un pilier de fixation à drafter très tôt.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Tutorisez Volcanic Island via vos fetchlands (Scalding Tarn, Flooded Strand, Wooded Foothills, etc.) pour avoir accès simultanément à vos cantrips/contres bleus et à vos sorts de burn rouges. Dans Izzet Tempo, cette flexibilité vous permet de laisser {U}{R} ouvert pour choisir en fin de tour entre un contre-sort, un burn ou un cantrip. Face à Wasteland, allez chercher une Île ou une Montagne de base si vous pouvez vous passer de la seconde couleur sur le tour.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "synergy",
+            "description": "Va chercher Volcanic Island dégagée à tout moment pour une base de mana Izzet irréprochable."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "payoff",
+            "description": "Permet de lancer des cantrips bleus tôt pour assembler le combo puis de payer {3}{R} et l'activation rouge sans accroc."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "payoff",
+            "description": "Exige {1}{U}{R} au tour 3 ; Volcanic Island garantit de le poser à temps pour voler un artefact adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe sans douleur les cantrips bleus T1-T2 vers Sneak Attack ou Show and Tell dès le tour 3."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Permet d'enchaîner cantrips, Lightning Bolt, Young Pyromancer et Counterspell sans jamais perdre de tempo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit Volcanic Island pour briser la fixation Izzet et punir les mains gardées sur deux terrains."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "counter",
+            "description": "Ses types Island et Mountain l'exposent aux déclencheurs de destruction du Titan."
+          },
+          {
+            "cardName": "Molten Rain",
+            "synergyType": "counter",
+            "description": "Détruit ce terrain non-base tout en infligeant 2 points de dégâts bonus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Aggro (Boros, Gruul, Rakdos) : permet de jouer des réponses rouges T1 et des contres bleus T2 sans perdre 2 points de vie.",
+            "Contrôle et Combo : assure la fluidité nécessaire aux guerres de contre-sorts et aux combos T3-T4."
+          ],
+          "unfavorable": [
+            "Stratégies de mana denial (Wrenn and Six + Wasteland/Strip Mine) : vulnérable comme tout terrain non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -214,10 +289,46 @@
         "dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Volcanic Island · OLGC 2018NA · EN.",
+      "analysis": "Un double terrain d'origine : deux couleurs, deux types de base, aucun défaut. Le double terrain des decks à sorts légers, de Splinter Twin à Storm. Il ne fait pas gagner une partie, il évite d'en perdre.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Prenez-le avant une carte moyenne dès que vous êtes bleu et rouge. Allez le chercher en premier avec vos fetchlands, sauf si Wasteland vous menace.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Vivi Ornitier",
+            "synergyType": "couleurs",
+            "description": "Lancé au tour 3 sans souci de couleurs."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs dès le tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base, donc détruit sans condition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : toutes vos couleurs à temps",
+            "Tempo Dimir : aucun tour perdu"
+          ],
+          "unfavorable": [
+            "Temur toucheterre : Wasteland et Strip Mine"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Ile volcanique",

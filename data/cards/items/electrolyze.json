@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.0).",
+    "summary": "Deux dégâts répartis et une carte, pour trois manas.",
     "roles": [
       "card_advantage"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.2,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -70,21 +70,76 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Éphémère classique d'Izzet offrant un 2-pour-1 voire un 3-pour-1 propre dès le tour 3 en éliminant deux créatures X/1 (mana dorks, jetons, Dark Confidant, Ragavan) ou une X/2 tout en piochant une carte. À 3 manas pour 2 dégâts, il est parfois un peu lent face aux menaces 4+ d'endurance du cube, mais son plancher (« 2 dégâts dans la tête + pioche » en fin de tour) en fait une carte de tempo toujours fluide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attendez le plus tard possible (en réponse à un équipement, un boost ou en fin de tour adverse) pour maximiser les chances de tuer deux cibles à 1 d'endurance (Birds of Paradise + Llanowar Elves, ou deux jetons Esprit). Règle importante : si vous choisissez deux cibles et que l'une devient illégale (par exemple protégée par Mother of Runes), le sort résout quand même sur la seconde cible et vous piochez ; en revanche, si TOUTES les cibles deviennent illégales, le sort est annulé et vous ne piochez PAS ! En cas de doute, mettez 1 dégât sur le joueur adverse pour sécuriser la pioche.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "récursion_sorts",
+            "description": "Permet de relancer Electrolyze en milieu de partie pour nettoyer encore le plateau tout en piochant une carte supplémentaire."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff_sorts",
+            "description": "Génère un jeton 1/1 gratuit en plus des dégâts et de la pioche, accentuant l'avantage en ressources."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "récursion_sorts",
+            "description": "Rejoue Electrolyze gratuitement en éphémère au tour 6 pour tuer un bloqueur et piocher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "C",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente carte de tempo et de valeur qui nettoie les petits créatures et alimente Young Pyromancer/Snapcaster."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "R"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Bon splash rouge en Jeskai Control pour gérer les créatures à 1-2 d'endurance sans perdre de carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "anti_pioche",
+            "description": "Punit la pioche d'Electrolyze et génère un bloqueur, même si Electrolyze peut tuer les deux corps s'il vise bien."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "verrou_éphémère",
+            "description": "Empêche de jouer Electrolyze en éphémère en réponse aux combats ou en fin de tour adverse."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe_sorts",
+            "description": "Monte Electrolyze à 4 manas, le rendant beaucoup trop lent pour punir un départ agressif blanc."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (détruit deux mana dorks d'un coup tout en piochant une carte, un 3-pour-1 dévastateur)",
+            "Selesnya Tokens & Anthems (nettoie efficacement les jetons 1/1 et créatures fragiles sans perdre de tempo)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator (2 dégâts sont totalement impuissants face aux monstres réanimés)",
+            "Gruul Haste & Stompy (les créatures vertes/rouges à 3-4 d'endurance survivent facilement aux 2 dégâts)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -99,10 +154,53 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Electrolyze · STA 60 · EN.",
+      "analysis": "Deux petites créatures mortes et une carte en main : souvent trois pour un. Sans cible, deux points et une carte. Le bleu-rouge équitable à son meilleur.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse, sur deux créatures à une endurance si possible.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Quatre dégâts et deux cartes en tout."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un corps, une carte et deux dégâts."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "éclair",
+            "description": "Le même mana au tour adverse."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "La carte déclenche une flèche : tuez-les avec."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Hors de portée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : deux corps et une carte",
+            "Tempo Dimir : Bowmasters et compagnie",
+            "Selesnya et mana infini : deux elfes"
+          ],
+          "unfavorable": [
+            "Réanimation : géants",
+            "Grixis Storm : sans cible"
+          ]
+        }
+      }
     }
   }
 }

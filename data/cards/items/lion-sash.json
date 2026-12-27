@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 11.0).",
+    "summary": "Un équipement-Chat qui exile les cimetières et grandit pour un mana blanc.",
     "roles": [
       "premium_removal"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.8,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,48 @@
         "hate"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au début, une 1/1 ; plus tard, chaque mana blanc devient un marqueur. Elle grandit avec les cimetières des deux joueurs et surveille les réanimations. Un bon usage du mana en trop pour tous les decks blancs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Exilez les permanents, terrains compris, pour grandir. Attachée à une volante, elle transmet tous ses marqueurs et échappe aux removals de créature.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 11.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "C'est un équipement : la Mystique la trouve."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "équipement",
+            "description": "Une volante qui porte tous les marqueurs."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "Chaque fetchland devient un marqueur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Deux dégâts ou destruction."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant le troisième marqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile la cible pour un mana",
+            "Izzet / Grixis Storm : vide le cimetière utile"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : lente à grandir",
+            "Sneak Attack / Show and Tell / Flash : sans prise sur leur plan"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -106,20 +134,75 @@
         "hate"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Lion Sash est la réponse blanche maindeckable au cimetière, un équivalent blanc de Scavenging Ooze qui a l'immense avantage d'être un équipement tutorisable par Stoneforge Mystic. Dans ce cube où Dimir Reanimator, Rakdos Sacrifice, Uro et Wrenn and Six exploitent intensément le cimetière dès les tours 1 à 3, sa capacité activée à {W} peut totalement verrouiller le plan adverse. Son plancher reste bas (1/1 artefact fragile qui demande beaucoup de mana blanc pour grossir), ce qui en fait avant tout une pièce utilitaire de synergie ou de sideboard.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre Réanimator ou Rakdos Sacrifice, laissez toujours {W} dégagé dès le tour 2 pour exiler Griselbrand, Archon of Cruelty ou Bloodghast en réponse au sort de réanimation ou au déclencheur. Privilégiez l'exil des cartes de permanents (terrains fetch, créatures, artefacts) pour accumuler des marqueurs +1/+1, mais n'hésitez pas à exiler un rituel clé avec Flashback si nécessaire. En fin de partie, utilisez Reconfiguration {2} pour l'attacher à une menace évasive : tant qu'il est attaché, Lion Sash n'est plus une créature et survit donc aux sweepers comme Wrath of God !",
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "Tuteur d'équipement",
+            "description": "Peut tutoriser Lion Sash directement depuis la bibliothèque contre Réanimator ou Sacrifice pour verrouiller le cimetière dès le tour 3."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie artefact",
+            "description": "Lion Sash étant un artefact, il produit du mana bleu grâce à Urza et renforce le jeton Construction."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Porteur d'équipement",
+            "description": "Porter un Lion Sash chargé de marqueurs +1/+1 rend Adeline énorme tout en protégeant le Chat des sweepers de créatures."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "BOROS AGGRO EQUIPMENT",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
             "winrateOrScore": "Score 11.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible utilitaire tutorisable par Stoneforge Mystic pour neutraliser Réanimator et grossir un attaquant évasif."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "D+",
+            "winrateOrScore": "Score 11.0",
+            "comment": "Hate cimetière flexible qui survit aux sweepers une fois reconfiguré sur une autre créature."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact & Burn",
+            "description": "Le détruit aussi bien en tant que créature 1/1 (3 dégâts) qu'en tant qu'équipement attaché (destruction d'artefact)."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole Lion Sash avec son -2, retournant votre propre hate cimetière et tous ses marqueurs +1/+1 contre vous."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping létal",
+            "description": "Élimine son corps 1/1 dès son arrivée avant qu'il ne puisse accumuler de marqueurs +1/+1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator : exiler la cible en réponse à Reanimate ou Animate Dead pour {W} gagne souvent la partie sur-le-champ.",
+            "Rakdos Sacrifice & Golgari Survival : prive l'adversaire de ses menaces récursives (Bloodghast, Gravecrawler, Vengevine) tout en devenant gigantesque."
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp : vulnérable aux réponses artefacts et trop lent contre un Blightsteel Colossus ou un Wurmcoil Engine.",
+            "Izzet Spells & Gruul Haste : son corps initial 1/1 se fait facilement éliminer ou dépasser avant de pouvoir grossir."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -136,10 +219,53 @@
         "hate"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Stoneforge et équipements. Lion Sash · PNEO 26p · EN.",
+      "analysis": "Au début, une 1/1 ; plus tard, chaque mana blanc devient un marqueur. Elle grandit avec les cimetières des deux joueurs et surveille les réanimations. Un bon usage du mana en trop pour tous les decks blancs.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Exilez les permanents, terrains compris, pour grandir. Attachée à une volante, elle transmet tous ses marqueurs et échappe aux removals de créature.",
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "C'est un équipement : la Mystique la trouve."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "équipement",
+            "description": "Une volante qui porte tous les marqueurs."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "Chaque fetchland devient un marqueur."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Deux dégâts ou destruction."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant le troisième marqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile la cible pour un mana",
+            "Grixis Storm : vide le cimetière utile",
+            "Contrôle Azorius : grandit sans relancer de sort"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : lente à grandir",
+            "Sneak and Show : sans prise sur leur plan"
+          ]
+        }
+      }
     }
   }
 }

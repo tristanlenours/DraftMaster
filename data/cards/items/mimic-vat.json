@@ -37,7 +37,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Chaque créature morte se rejoue tour après tour.",
     "roles": [
       "premium_removal"
     ],
@@ -45,10 +45,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.6,
+      "developing": 3.6,
+      "parity": 4.8,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -65,20 +65,75 @@
         "hate-graveyard"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Mimic Vat est un moteur d'attrition incolore qui exploite la forte densité de créatures à effets d'arrivée en jeu du cube en transformant chaque créature non-jeton qui meurt (des deux côtés !) en copie récurrente à célérité. Bien qu'il n'ait aucun impact immédiat au tour 3, il prend complètement le contrôle des parties longues et punit les échanges de créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Mimic Vat avant de lancer vos removals ou d'évoquer des créatures comme Mulldrifter, Shriekmaw ou Solitude afin de les imprimer immédiatement. Activez le Vat pendant le tour adverse pour créer un bloqueur surprise ou déclencher un ETB en éphémère, et gardez en tête qu'imprimer une nouvelle créature renvoie l'ancienne au cimetière (ce qui peut aider un joueur Réanimator adverse).",
+        "keySynergies": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "Évocation / Valeur ETB",
+            "description": "Évoqué pour piocher 2 cartes puis imprimé sous le Vat, il devient une source répétable de 2 cartes par tour pour 3 manas."
+          },
+          {
+            "cardName": "Shriekmaw",
+            "synergyType": "Évocation / Removal",
+            "description": "Évoqué pour détruire une créature puis imprimé, il offre un removal récurrent chaque tour."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Évocation / Verrou",
+            "description": "Évoquée gratuitement puis imprimée sous le Vat, elle permet d'exiler une menace adverse à chaque tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Brille dans un deck riche en removals et créatures à ETB pour générer un avantage infini sur la durée."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C",
+            "winrateOrScore": "Score 17.9",
+            "comment": "S'alimente facilement grâce aux échanges constants et aux créatures utilitaires ou évoquées."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Exile les créatures adverses au lieu qu'elles ne meurent, empêchant Mimic Vat de déclencher son empreinte sur vos propres pertes."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole le Vat et permet à l'adversaire d'exploiter la meilleure créature que vous aviez déjà imprimée."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact",
+            "description": "Détruit le Vat pour 2 manas avant qu'il ne rentabilise ses activations à 3 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival : l'abondance de créatures à valeur qui meurent des deux côtés alimente parfaitement le Vat.",
+            "Azorius Blink & ETB Value : voler par empreinte les meilleures créatures à ETB adverses retourne la guerre d'usure."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : passer son tour 3 à poser un artefact sans impact immédiat sur le plateau est souvent fatal.",
+            "Sneak Attack / Show and Tell : trop lent pour rivaliser avec une sortie combo tour 2-3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

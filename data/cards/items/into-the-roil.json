@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.3).",
+    "summary": "Un permanent renvoyé, et une carte de plus à quatre manas.",
     "roles": [
       "card_advantage"
     ],
@@ -49,9 +49,9 @@
     "ceilingRating": 3.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 3.4,
+      "developing": 4,
+      "parity": 4,
       "behind": 3.4
     }
   },
@@ -69,20 +69,75 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Réponse bleue modulable qui renvoie n'importe quel permanent non-terrain en main pour {1}{U}, et se remplace en piochant une carte si vous payez le Kick ({3}{U} au total). Dans un cube contenant 46 planeswalkers, des enchantements moteurs (Survival of the Fittest, Sneak Attack) et des artefacts dominants (The One Ring, Kaldra Compleat), cette polyvalence sert de filet de sécurité précieux. Moins explosive que Cyclonic Rift en late game, elle compense par sa capacité à générer un échange neutre en cartes dès le tour 4 et à pouvoir cibler vos propres permanents si nécessaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En mode normal ({1}{U}), utilisez-le comme frein d'urgence sur un planeswalker avant son ultime, sur un permanent gênant (Containment Priest, Narset) juste avant votre tour, ou pour sauver un de vos permanents d'un removal. Dès que vous avez 4 manas, privilégiez le mode Kické à l'étape de fin adverse pour neutraliser le désavantage de cartes et préparer un contre-sort au tour suivant. Règle utile : le Kick étant un coût additionnel (et non alternatif), vous POUVEZ payer le Kick en le relançant avec Snapcaster Mage !",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion Sorts",
+            "description": "Permet de relancer Into the Roil avec son Kick depuis le cimetière pour {4}{U}{U} en Flash, générant tempo et pioche."
+          },
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de Coût",
+            "description": "Réduit le coût total à {U} (sans Kick) ou {2}{U} (Kické), rendant l'option cantrip extrêmement fluide."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "Finisher Flash",
+            "description": "Relance gratuitement la version de base depuis le cimetière en éphémère pour dégager un bloqueur ou un planeswalker."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 19.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse attrape-tout en éphémère contre les planeswalkers et permanents résolus, cantrip à 4 manas."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.3",
+            "comment": "Gère un permanent problématique à 2 manas tôt ou tempo + pioche au tour 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémères",
+            "description": "Empêche de jouer Into the Roil en éphémère pour répondre à une menace ou sauver un permanent."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate Pioche",
+            "description": "Punit la pioche du mode Kické si vous le lancez pendant votre tour ou si l'adversaire répond en Flash."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection Cible",
+            "description": "Protège les créatures adverses contre le bleu et fait échouer tout le sort (y compris la pioche du Kick !)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Superfriends / Planeswalkers & Tinker : réinitialise la loyauté d'un planeswalker ou renvoie un artefact/enchantement clé avant de le contrer.",
+            "Dimir Reanimator : renvoie un monstre réanimé ou un jeton Kaldra/Batterskull en neutralisant la menace."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : renvoyer des créatures à ETB (Solitude, Palace Jailer) reste souvent à l'avantage de l'adversaire.",
+            "Boros Aggro : payer 4 manas pour renvoyer une petite créature est trop lent contre une courbe basse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

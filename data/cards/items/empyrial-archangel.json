@@ -50,7 +50,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.8).",
+    "summary": "Un mur volant intouchable qui encaisse tous vos dégâts.",
     "roles": [
       "beater"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 1,
+      "parity": 4.6,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -76,22 +76,77 @@
         "damage-prevention"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cible défensive de triche (Show and Tell, Natural Order, Reanimate) qui offre un bouclier quasi impénétrable contre les decks aggro et burn grâce à sa capacité à absorber toutes les blessures dirigées contre vous, couplée au Linceul et à ses 8 points d'endurance. Son coût tricolore de 8 manas la rend pratiquement injouable à la loyale, et dans ce cube elle est nettement surclassée en impact offensif par Griselbrand, Archon of Cruelty ou Craterhoof Behemoth.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la draftez que si vous disposez déjà d'un moyen fiable de tricher son coût (Natural Order, Show and Tell, Reanimate, Defense of the Heart) et rarement pour la lancer à 8 manas. Elle excelle comme mur impénétrable contre les decks rouges/aggro : gardez-la en défense si vous êtes bas en points de vie, car le Linceul empêche l'adversaire de la cibler avec un removal et toute sa foudre est redirigée sur ses 8 d'endurance. Attention : le Linceul vous empêche aussi de la cibler vous-même (pas d'Ephemerate, ni d'équipements ou de Mother of Runes).",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "tuteur_triche",
+            "description": "Permet de la chercher directement dans le deck dès le tour 3-4 en sacrifiant un mana dork vert pour verrouiller instantanément une partie contre aggro."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "moteur_triche",
+            "description": "La pose en jeu dès le tour 2-3 en ignorant totalement son coût tricolore exigeant."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "La ramène du cimetière pour un seul mana, et son effet de redirection compense largement les 8 points de vie perdus à la réanimation."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C-",
+            "winrateOrScore": "Score 19.8",
+            "comment": "Cible de Natural Order ou Defense of the Heart très forte pour verrouiller un match contre aggro/burn."
+          },
+          {
+            "colors": [
+              "U",
+              "W",
+              "G"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "D+",
             "winrateOrScore": "Score 19.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible secondaire correcte de Show and Tell, mais bien moins décisive qu'Emrakul ou Griselbrand."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "sweeper",
+            "description": "Contourne totalement le Linceul en détruisant toutes les créatures sans cibler."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice_non_ciblé",
+            "description": "Ignore le Linceul en forçant le sacrifice de l'Archange si c'est votre seule créature en jeu."
+          },
+          {
+            "cardName": "Council's Judgment",
+            "synergyType": "exil_non_ciblé",
+            "description": "Exile Empyrial Archangel sans jamais la cibler, contournant ainsi son Linceul."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (bloque tout en absorbant le burn, quasi impossible à gérer en rouge/blanc sans Wrath)",
+            "Gruul Haste & Stompy (ses 8 d'endurance et le vol stoppent net la plupart des menaces à célérité)"
+          ],
+          "unfavorable": [
+            "Azorius Control (Wrath of God, Supreme Verdict et Council's Judgment la gèrent sans effort)",
+            "Orzhov Midrange & Recursion (les effets de sacrifice et les sweepers noirs/blancs ignorent le Linceul)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

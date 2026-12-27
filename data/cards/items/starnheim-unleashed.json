@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.9).",
+    "summary": "Un Ange 4/4, ou plusieurs à la fois quand il a été prévu.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,75 @@
         "castable-from-exile"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort flexible à Présage (Foretell) qui produit soit un Ange 4/4 vol vigilance pour 4 manas, soit une armée d'Anges 4/4 en milieu/fin de partie (deux Anges pour {4}{W} au tour 5 après un Présage au tour 2). Dans ce cube à rythme midrange_attrition, sa capacité à se cacher en exil dès le tour 2 la protège contre Thoughtseize et Hymn to Tourach tout en servant de finisseur massif juste après un sweeper. Elle reste néanmoins lente au tour 4 sans Présage et demande beaucoup de mana pour devenir véritablement écrasante.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Mettez presque toujours Starnheim Unleashed en Présage pour {2} dès que vous avez un tour creux (souvent T2 ou T3) : non seulement vous réduisez le coût futur pour X ≥ 2, mais vous la mettez totalement à l'abri de la défausse noire. Gardez-la en exil jusqu'à pouvoir créer au moins deux Anges 4/4 (5 manas) juste après un Wrath of God ou un tour où l'adversaire s'est engagé.",
+        "keySynergies": [
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "Séquençage Contrôle",
+            "description": "Mettez Starnheim en Présage T2-T3, nettoyez la table au tour 4 avec Wrath of God, puis déployez deux Anges 4/4 vol vigilance sur un plateau vide au tour 5."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Finisseur Contrôle",
+            "description": "Dégage deux terrains à la fin du tour et vous aide à atteindre 7 manas pour créer trois Anges 4/4 tout en gardant un contre-sort ouvert."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "Ramp Artefact",
+            "description": "Propulse rapidement votre mana à 7 ou 9 pour inonder le ciel de trois à quatre Anges 4/4 vol vigilance en un seul sort."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Finisseur idéal à mettre en Présage au tour 2 pour déployer 2 ou 3 Anges 4/4 vol vigilance dès que le plateau est stabilisé."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "C",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B-",
             "winrateOrScore": "Score 20.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Profite du ramp vert pour générer facilement 2 à 3 Anges 4/4 d'un seul coup au tour 4-5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contre l'intégralité de votre investissement (Présage + 5 ou 7 manas) pour seulement deux manas bleus."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Contre-sort Punitif",
+            "description": "Non seulement contre le sort, mais génère 5 à 7 manas incolores au tour suivant pour l'adversaire."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Sweeper",
+            "description": "Nettoie d'un seul coup tous les jetons Ange générés si vous n'avez pas de contre-sort pour les protéger."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov & Golgari Midrange : la mise en Présage esquive la défausse (Thoughtseize) et deux 4/4 vol vigilance sont très difficiles à gérer 1-pour-1.",
+            "Gruul Stompy : des corps 4/4 vol vigilance stabilisent le ciel et bloquent efficacement tout en attaquant."
+          ],
+          "unfavorable": [
+            "Azorius Control & Dimir Tempo : les contre-sorts punissent sévèrement un rituel coûteux lancé à plein mana.",
+            "Dimir Reanimator & Sneak/Show : trop lente pour interagir avec des combos qui ferment la partie avant le tour 5."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

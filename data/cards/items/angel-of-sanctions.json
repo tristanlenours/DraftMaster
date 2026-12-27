@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.2).",
+    "summary": "Un Ange qui exile un permanent, puis recommence depuis le cimetière.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "exile-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Oblivion Ring sur pattes doté d'un corps 3/4 vol et d'une seconde vie grâce à Embaumement ({5}{W}), Angel of Sanctions est un outil de réponse polyvalent à 5 manas capable d'exiler n'importe quel permanent non-terrain (planeswalker, équipement, monstre, enchantement). Dans ce cube riche en 46 planeswalkers et en menaces colossales, pouvoir gérer un permanent clé tout en déployant une 3/4 vol — puis recommencer depuis le cimetière — en fait une excellente carte de valeur en milieu/fin de partie. Attention toutefois : elle reste vulnérable aux removals qui rendent immédiatement le permanent exilé, et étant un Ange, elle ne peut pas être ciblée par Restoration Angel.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez-la en priorité sur les planeswalkers (qui reviendront sans leurs marqueurs supplémentaires si l'Ange meurt), les équipements gênants ou les jetons (un jeton exilé disparaît définitivement même si l'Ange quitte le jeu !). N'hésitez pas à la défausser sur un Faithless Looting ou un Survival of the Fittest si vous manquez de mana : son Embaumement au tour 6 vous offrira tout de même un 3/4 vol + exil sans dépenser de carte.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink & Protection",
+            "description": "Permet de réinitialiser l'exil sur une nouvelle cible (ou d'exiler définitivement deux jetons) tout en sauvant l'Ange d'un removal ciblé."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "Synergie Défausse / Cimetière",
+            "description": "Permet de défausser Angel of Sanctions tôt dans la partie pour la recycler gratuitement plus tard via Embaumement."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Protège Angel of Sanctions contre les removals ciblés afin que le permanent adverse reste exilé pour de bon."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "B-",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse universelle réutilisable avec Ephemerate ou Flickerwisp pour transférer l'exil sur une plus grosse menace."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Très forte dans les parties longues où son Embaumement offre un deuxième exil gratuit en cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil & Anti-Embaumement",
+            "description": "Exile Angel of Sanctions pour un mana : non seulement le permanent adverse revient immédiatement en jeu, mais l'exil vous prive en plus de son Embaumement !"
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal Gratuit",
+            "description": "La tue gratuitement pour libérer immédiatement la créature ou le planeswalker que vous veniez d'exiler."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate Cimetière",
+            "description": "Exile Angel of Sanctions de votre cimetière pour un mana vert avant que vous ne puissiez activer son Embaumement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Superfriends : gère un planeswalker clé et force une seconde réponse grâce à Embaumement dans les parties longues.",
+            "Selesnya Tokens : exiler un gros jeton (comme un jeton de Kaldra ou d'Esika's Chariot) le détruit définitivement sans risque de retour."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Orzhov Midrange : les removals bon marché renvoient immédiatement le permanent exilé (et redéclenchent son ETB s'il s'agit d'une créature !).",
+            "Boros Aggro : 5 manas pour un effet réversible est souvent trop lent face à une courbe basse agressive."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

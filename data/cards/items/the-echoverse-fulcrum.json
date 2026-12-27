@@ -34,7 +34,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Reality Fracture (2026) adoptée par MTGO Vintage Cube ; score calibré sur l'Elo CubeCobra (1400, 921 picks).",
+    "summary": "Trie une carte, puis détruit toutes les créatures plus tard.",
     "roles": [
       "premium_removal",
       "card_advantage",
@@ -44,10 +44,10 @@
     "ceilingRating": 5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.3,
-      "developing": 2.9,
-      "parity": 2.7,
-      "behind": 2.4
+      "opening": 2.2,
+      "developing": 2.6,
+      "parity": 3.6,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -61,10 +61,53 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Deux manas pour un tri immédiat et un balayage gardé en réserve sur la table. L'adversaire doit jouer autour. Sept manas au total, étalés comme on veut.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au tour 2, puis attendez cinq manas et une table chargée. C'est un rituel : pas de surprise au tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "contrôle",
+            "description": "Table vide, puis lui."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "cimetière",
+            "description": "Le tri y met un géant."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Une fois le tri fait."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Le balayage disparaît."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Survit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : balaye leurs elfes",
+            "Boros / Red Aggro & Initiative : un balayage incontrable une fois posé",
+            "Selesnya / White +1/+1 Counters : les tient en respect"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sans effet",
+            "Mono-Blue / Colorless Artifacts & Tinker : peu de créatures"
+          ]
+        }
+      }
     }
   }
 }

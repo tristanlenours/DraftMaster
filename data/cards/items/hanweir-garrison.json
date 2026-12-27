@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.1).",
+    "summary": "Deux Humains attaquants à chaque charge, tant qu'il survit.",
     "roles": [
       "bomb"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "attacking-matters-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Une menace rouge très solide à 3 manas qui déborde le champ de bataille dès sa première attaque en créant deux Humains 1/1 engagés et attaquants, soit 4 points de force répartis sur trois corps. Même si Hanweir Battlements est absent de cedric_cube (pas de fusion possible), son endurance de 3 lui permet de survivre aux pings à 2 dégâts et d'imposer une horloge brutale au Tour Pivot T3.5. Il excelle dans les decks aggro go-wide et sacrifice où chaque attaque multiplie les cibles d'anthems ou de sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Protégez son tour d'arrivée : contrairement à Goblin Rabblemaster, Hanweir Garrison doit survivre un tour et attaquer pour produire ses jetons. Si vous jouez Gruul ou Boros, donnez-lui la célérité (Reckless Stormseeker, Lightning Greaves) ou protégez-le avec Mother of Runes pour garantir la première vague dès le tour 3–4. Notez que les deux jetons arrivent déjà engagés et attaquants : ils peuvent attaquer un planeswalker différent de celui ciblé par la Garnison et réduisent instantanément le coût d'Embercleave de 2 manas supplémentaires.",
+        "keySynergies": [
+          {
+            "cardName": "Embercleave",
+            "synergyType": "payoff",
+            "description": "Avec les deux jetons créés à l'attaque, Hanweir Garrison réduit seul le coût d'Embercleave de 3 manas pour un coup de grâce dès le tour 4."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "enabler",
+            "description": "Permet à la Garnison 2/3 d'attaquer sans crainte à travers de gros bloqueurs pour continuer à générer deux jetons par tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Convertit les jetons Humains bloqués en dégâts directs après la déclaration des bloqueurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B+",
             "winrateOrScore": "Score 25.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Producteur de jetons agressif qui profite des anthems blancs, d'Embercleave et de la protection de Mother of Runes."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
+            "winrateOrScore": "Score 25.1",
+            "comment": "Génère deux corps sacrifiables par attaque pour Goblin Bombardment, Falkenrath Aristocrat ou Broadside Bombardiers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Touche exactement son endurance de 3 avant qu'elle ne puisse attaquer, l'empêchant de laisser le moindre jeton."
+          },
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "counter",
+            "description": "En nommant « Humain », tue immédiatement tous les jetons produits et réduit la Garnison à une 1/2 inoffensive."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "counter",
+            "description": "Rase les jetons produits et achève la Garnison si elle a subi le moindre dégât en combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, où la multiplication des corps contourne les removals ciblés et menace plusieurs planeswalkers à la fois.",
+            "Green Ramp & Natural Order, débordé par la largeur de board avant de pouvoir stabiliser."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy, dont les bloqueurs massifs (Questing Beast, Elder Gargaroth) empêchent la 2/3 d'attaquer sereinement.",
+            "Dimir Tempo & Disruption, qui gère facilement un tour 3 sans célérité ni ETB immédiat."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

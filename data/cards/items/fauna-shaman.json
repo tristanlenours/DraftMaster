@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.1).",
+    "summary": "Une créature défaussée contre une autre du deck, chaque tour.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.6,
+      "developing": 4,
+      "parity": 4.4,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,53 @@
         "discard-outlet-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Fauna Shaman, c'est Survival of the Fittest sur une 2/2 : plus lente et plus fragile, tout aussi forte si elle survit. Elle remplit le cimetière et trouve la bonne menace. Il faut une quinzaine de créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Elle attend un tour avant d'agir : posez-la quand le removal adverse est parti. Défaussez un géant pour le réanimer.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Recurring Nightmare",
+            "synergyType": "cimetière",
+            "description": "Remplit le cimetière et trouve le sacrifice."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "défausse",
+            "description": "Une défausse gratuite."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "cimetière",
+            "description": "Un géant défaussé, un autre cherché."
+          },
+          {
+            "cardName": "Formidable Speaker",
+            "synergyType": "dégagement",
+            "description": "Deux recherches par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant la première activation."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : toujours la bonne réponse",
+            "Gruul / Jund Lands & Dark Depths : trouve la bonne menace"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : lente et fragile",
+            "Dimir / Grixis Tempo & Disruption : removals légers"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

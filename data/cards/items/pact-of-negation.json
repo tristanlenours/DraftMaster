@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Pact of Negation est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un contre gratuit, à payer cinq manas au tour suivant sous peine de perdre.",
     "roles": [
       "synergy_enabler"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3,
+      "developing": 3.4,
+      "parity": 4,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -152,20 +152,74 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pact of Negation est un contre-sort à 0 mana qui protège un tour de combo décisif sans nécessiter de mana bleu ouvert, au prix d'un entretien fatal de {3}{U}{U} au tour suivant. Dans cedric_cube, il est l'arme privilégiée de Sneak Attack / Show and Tell, Tinker et Reanimator pour forcer la résolution d'une menace gagnante (Emrakul, Blightsteel Colossus, Griselbrand) au tour 2-4. En dehors des decks combo ou capables d'atteindre facilement 5 manas (dont {U}{U}), il reste trop risqué pour un jeu contrôle classique en début de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne lancez Pact of Negation que dans deux scénarios : soit vous gagnez avant votre prochain entretien (ou vous êtes certain de pouvoir payer {3}{U}{U} à l'entretien), soit vous mourriez de toute façon sans contrer ce sort. Vérifiez toujours si l'adversaire dispose d'un Strip Mine ou Wasteland en jeu qui pourrait vous priver de votre cinquième mana ou de votre deuxième source bleue avant de vous engager ! Dans un deck contrôle en fin de partie (5+ terrains avec {U}{U}), il devient un excellent contre-sort gratuit pour protéger un planeswalker tapé.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Protection",
+            "description": "Permet de se taper entièrement au tour 3 pour Show and Tell tout en contrant gratuitement la réponse adverse."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Protection",
+            "description": "Sécurise la résolution de Tinker vers Blightsteel Colossus, qui met souvent fin à la partie ou vous laisse payer avec vos artefacts."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Protection",
+            "description": "Protège le tour d'activation de Sneak Attack pour achever l'adversaire dans le tour avant de devoir payer l'entretien."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Protège Show and Tell ou Sneak Attack à 0 mana pour poser Emrakul ou Griselbrand en toute sécurité."
+          },
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sécurise un Tinker T2-T3 vers Blightsteel Colossus ou protège un gros artefact avec les monolithes prêts à payer l'entretien."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Anti-Terrain",
+            "description": "Détruit votre cinquième terrain ou votre deuxième source bleue pendant le tour adverse, vous faisant perdre automatiquement la partie sur le déclencheur d'entretien !"
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Anti-Terrain",
+            "description": "Peut couper votre deuxième source bleue (biland/shockland) en réponse ou avant votre entretien pour provoquer une défaite immédiate."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock",
+            "description": "Empêche totalement de lancer Pact of Negation en éphémère, le transformant en carte morte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Dimir Tempo (quand vous jouez Combo) : surprend un adversaire qui pense être en sécurité quand vous êtes tapé.",
+            "Matchups de combo miroir : permet de casser le combo adverse au tour 2-3 ou de protéger le vôtre."
+          ],
+          "unfavorable": [
+            "Decks avec Strip Mine / Wasteland (Golgari, Gruul, Tempo) : menace permanente de vous faire perdre sur le paiement d'entretien.",
+            "Aggro rapide : un contre-sort inutilisable avant le tour 5 (sauf mort imminente) reste souvent coincé en main."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -180,10 +234,58 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Pact of Negation · MB2 169 · EN.",
+      "analysis": "Pour un tour qui gagne la partie, la meilleure protection possible. Dans tout autre cas, cinq manas au prochain entretien. Une carte de combo, rien d'autre.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Seulement pour protéger un sort décisif, ou si vous pouvez payer. N'oubliez jamais l'entretien.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "protection",
+            "description": "Fait passer le sort pour rien."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "combo",
+            "description": "Un sort gratuit au compteur."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "combo",
+            "description": "Un sort de plus, et la partie se termine."
+          },
+          {
+            "cardName": "Time Warp",
+            "synergyType": "protection",
+            "description": "Le tour supplémentaire doit pouvoir payer le Pacte."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Vous le pouvez encore à votre tour, pas au sien."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Un duel de contres gratuits."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : gagne la bataille de contres",
+            "Contrôle Azorius : même chose",
+            "Roues et restriction de pioche : protège le tour décisif"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : rien à contrer",
+            "Boros agression et initiative : rien à contrer"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Pacte de négation",

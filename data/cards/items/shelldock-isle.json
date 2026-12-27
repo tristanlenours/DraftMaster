@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
+    "summary": "Une Île engagée qui cache une carte, à jouer gratuitement quand une bibliothèque tombe à vingt cartes.",
     "roles": [
       "mana_ramp",
       "premium_removal",
@@ -53,10 +53,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.2,
+      "developing": 2,
+      "parity": 3.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,40 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec un deck de quarante cartes, vingt cartes restantes arrivent vers le tour 10, plus tôt avec de la pioche ou de la meule. La carte cachée peut être Emrakul. Un terrain au potentiel réel et au coût faible.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour, pour ne pas perdre de rythme. Cachez votre meilleure carte chère. Brain Freeze ou Griselbrand accélèrent le compte.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "carte cachée",
+            "description": "Lancée gratuitement : tour supplémentaire compris."
+          },
+          {
+            "cardName": "Brain Freeze",
+            "synergyType": "bibliothèque",
+            "description": "Vide une bibliothèque plus vite."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "bibliothèque",
+            "description": "Quatorze cartes piochées d'un coup."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "bibliothèque",
+            "description": "Creuse et prolonge la partie."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : les parties longues vous vont"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un terrain engagé et peu de temps",
+            "Gruul / Jund Lands & Dark Depths : Wasteland au bon moment"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,18 +122,73 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terrain bleu à Cachette 4 qui entre engagé et permet de lancer gratuitement la carte exilée dès qu'une bibliothèque compte 20 cartes ou moins. En format Cube de 40 cartes, ce seuil est beaucoup plus facile à atteindre qu'en Construit : après une main de 7 cartes, il ne reste que 33 cartes en bibliothèque, et entre les pioches, les fetchlands et les cantrips bleus, le tour 6-7 suffit souvent à libérer un monstre gratuit (Emrakul, Ulamog, Ugin, Consecrated Sphinx). C'est une arme secrète redoutable dans les decks Contrôle ou Ramp bleus, bien que son arrivée engagée la rende lente contre aggro.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de poser Shelldock Isle, utilisez Brainstorm ou le 0 de Jace, the Mind Sculptor pour replacer un monstre coûteux (comme Emrakul, the Aeons Torn) au-dessus de votre bibliothèque afin que Cachette 4 l'exile à coup sûr ! N'oubliez pas que le seuil vérifie si N'IMPORTE QUELLE bibliothèque (la vôtre ou celle de l'adversaire) a 20 cartes ou moins, et que l'activation peut se faire en éphémère — même pour un rituel ou une créature — au tour adverse. Méfiez-vous toutefois des destructions de terrains : si Shelldock Isle est détruite, la carte cachée dessous reste exilée à jamais.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Dans un deck de 40 cartes rempli de pioche et de fetchlands, lance gratuitement un planeswalker ou un finisher massif en milieu de partie."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Plan B malin pour tricher un Eldrazi ou Griselbrand en jeu sans payer son coût de mana, surtout couplé à Brainstorm."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Setup Cachette",
+            "description": "Replace une menace ingérable (Emrakul, Ugin, Griselbrand) depuis votre main sur le dessus de la bibliothèque juste avant de poser Shelldock Isle."
+          },
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "Cible de triche",
+            "description": "Comme Shelldock Isle lance le sort gratuitement, vous déclenchez le tour supplémentaire d'Emrakul tout en évitant ses 15 manas !"
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Manipulation / Pioche",
+            "description": "Son 0 prépare le dessus de bibliothèque pour Cachette 4 et accélère le passage sous la barre des 20 cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle et Midrange lent : les parties longues atteignent presque toujours le seuil des 20 cartes et offrent un énorme avantage de mana.",
+            "Contre les decks bleus qui piochent beaucoup : leur propre bibliothèque peut descendre à 20 cartes et activer votre Shelldock Isle."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Gruul Stompy : la partie se décide souvent bien avant que quiconque n'atteigne 20 cartes en bibliothèque.",
+            "Contre les decks Wasteland : le risque de perdre à la fois un terrain et votre meilleure carte exilée est majeur."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit Shelldock Isle avant que le seuil de 20 cartes ne soit atteint, condamnant la carte exilée dessous à disparaître définitivement."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Élimine Shelldock Isle à tout moment pour un 2-pour-1 sec en enterrant définitivement la carte cachée."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Comme la capacité de Shelldock Isle vous fait lancer le sort, un simple Counterspell ou Force of Will peut contrer votre sort gratuit."
           }
         ]
       },
@@ -130,10 +205,45 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Shelldock Isle · LRW 272 · EN.",
+      "analysis": "Avec un deck de quarante cartes, vingt cartes restantes arrivent vers le tour 10, plus tôt avec de la pioche ou de la meule. La carte cachée peut être Emrakul. Un terrain au potentiel réel et au coût faible.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au premier tour, pour ne pas perdre de rythme. Cachez votre meilleure carte chère. Brain Freeze ou Griselbrand accélèrent le compte.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "carte cachée",
+            "description": "Lancée gratuitement : tour supplémentaire compris."
+          },
+          {
+            "cardName": "Brain Freeze",
+            "synergyType": "bibliothèque",
+            "description": "Vide une bibliothèque plus vite."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "bibliothèque",
+            "description": "Quatorze cartes piochées d'un coup."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "bibliothèque",
+            "description": "Creuse et prolonge la partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace dans un terrain",
+            "Blink et Kiki-Jiki : les parties longues vous vont"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un terrain engagé et peu de temps",
+            "Temur toucheterre : Wasteland au bon moment"
+          ]
+        }
+      }
     }
   }
 }

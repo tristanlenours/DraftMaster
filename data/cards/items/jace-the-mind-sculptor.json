@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
+    "summary": "Un Brainstorm par tour, un renvoi, et une fin de partie : le planeswalker de contrôle par excellence.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -53,10 +53,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.8,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,52 @@
         "bounce"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Sur une table calme, il transforme chaque tour en avantage et gagne seul. Sur une table agitée, il renvoie une créature et meurt au tour suivant. Dans un cube Vintage, le vrai travail consiste à arriver au tour 4 en bon état.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Face à une seule créature, renvoyez-la ; sinon, le zéro avec une fetchland en réserve. Le +2 seulement pour finir la partie ou protéger sa loyauté.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Efface les deux cartes remises."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "protection",
+            "description": "Une table vide à son arrivée."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "accélération",
+            "description": "Au tour 3, avec un contre derrière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un renvoi ne suffit pas."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches par Brainstorm."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Son zéro devient un malus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un avantage plus rapide que le leur"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop d'attaquants",
+            "Izzet / Grixis Storm : quatre manas pour rien d'immédiat"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -106,20 +138,75 @@
         "bounce"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Jace, the Mind Sculptor reste l'archétype du planeswalker de contrôle dans un environnement Vintage non-powered où les parties se jouent à l'usure après le tour pivot T3.5. Sa capacité à enchaîner Brainstorm chaque tour (+0) ou à verrouiller les pioches adverses (+2) scelle n'importe quelle partie stabilisée, tandis que son -1 gère proprement les monstres réanimés ou triché en jeu. Sa faiblesse dans ce cube tient à sa loyauté initiale de 3 face aux menaces à célérité et à la présence de punisseurs de pioche comme Orcish Bowmasters.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Stabilisez d'abord le plateau avant de poser Jace, ou utilisez son -1 pour renvoyer la seule menace adverse et survivre au tour suivant. Maximisez son 0 en le couplant à des fetchlands (Flooded Strand, Polluted Delta) pour mélanger les deux cartes faibles replacées au-dessus de votre bibliothèque. Dès que vous contrôlez la table, passez au +2 sur l'adversaire pour lui interdire toute réponse pertinente.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "Fixation / Mélange",
+            "description": "Les fetchlands mélangent les deux cartes indésirables remises sur le dessus de votre bibliothèque par le 0 de Jace, transformant chaque activation en pur avantage de cartes."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Setup Miracle",
+            "description": "Le 0 de Jace permet de replacer un Terminus de votre main sur le dessus de votre bibliothèque pour le lancer pour son coût de Miracle {W} au tour suivant."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Protection / Contrôle",
+            "description": "Nettoie le champ de bataille au tour 4 pour préparer l'arrivée de Jace sur une table vide, où il devient presque impossible à détrôner."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher et moteur de card advantage ultime derrière Supreme Verdict et des contre-sorts."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Excellent sommet de courbe pour convertir un échange de ressources T1-T3 en victoire inéluctable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Anti-Planeswalker",
+            "description": "Arrive avec la célérité au tour 4 et inflige des dégâts à Jace tout en attaquant le joueur, le détruisant quasi instantanément."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punisseur de pioche",
+            "description": "En réponse au 0 de Jace, inflige 3 dégâts qui peuvent tuer Jace directement tout en créant une Armée 4/4."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Menace à célérité",
+            "description": "Le jeton Hamster 4/4 piétinement célérité élimine Jace dès le tour où il arrive en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock et Orzhov Midrange : son 0 et son -1 écrasent les stratégies lentes qui échangent un-pour-un.",
+            "Dimir Reanimator et Sneak Attack : son -1 renvoie un monstre sans protection ni célérité et fait gagner un tour décisif."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy : la densité de créatures à célérité (Questing Beast, Bloodbraid Elf, Minsc & Boo) punit durement un planeswalker à 3 de loyauté.",
+            "Dimir Tempo : Orcish Bowmasters et les créatures flash/évasives rendent son +0 très risqué."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -136,10 +223,57 @@
         "bounce"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Contrôle Azorius. Jace, the Mind Sculptor · BLC 93 · EN.",
+      "analysis": "Sur une table calme, il transforme chaque tour en avantage et gagne seul. Sur une table agitée, il renvoie une créature et meurt au tour suivant. Dans un cube Vintage, le vrai travail consiste à arriver au tour 4 en bon état.",
       "tier": "C",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Face à une seule créature, renvoyez-la ; sinon, le zéro avec une fetchland en réserve. Le +2 seulement pour finir la partie ou protéger sa loyauté.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Efface les deux cartes remises."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "protection",
+            "description": "Une table vide à son arrivée."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "accélération",
+            "description": "Au tour 3, avec un contre derrière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un renvoi ne suffit pas."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches par Brainstorm."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Son zéro devient un malus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : celui qui le pose gagne",
+            "Blink et Kiki-Jiki : un avantage plus rapide que le leur"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop d'attaquants",
+            "Grixis Storm : quatre manas pour rien d'immédiat"
+          ]
+        }
+      }
     }
   }
 }

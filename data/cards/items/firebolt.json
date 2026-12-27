@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 24.5).",
+    "summary": "Deux dégâts au tour 1, et encore deux quand la partie dure.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 4.6,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 4.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,75 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Anti-créature et burn à 1 mana d'une rentabilité remarquable grâce à son Flashback à {4}{R}, qui garantit un 2-pour-1 intégré sans effort. Dans un cube orienté midrange_attrition avec un Tour Pivot à T3.5, éliminer un accélérateur vert ou un 1-drop au tour 1 puis achever un planeswalker ou une seconde créature depuis le cimetière au tour 5 apporte une valeur énorme. C'est aussi une excellente carte à défausser sur les effets de looting.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez sa première moitié de façon proactive aux tours 1 et 2 sur les mana dorks (Birds of Paradise, Llanowar Elves) ou les menaces fragiles. N'hésitez pas à le défausser sur Faithless Looting ou Seasoned Pyromancer : son Flashback reste une ressource sûre pour gratter les 2 derniers PV d'un joueur ou d'un planeswalker en fin de partie.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Une seule carte qui génère deux jetons Élémental en étant lancée depuis la main puis en Flashback."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "synergy",
+            "description": "Défausser Firebolt transforme le coût de Looting en avantage puisque le Flashback reste utilisable."
+          },
+          {
+            "cardName": "Monastery Mentor",
+            "synergyType": "payoff",
+            "description": "Profite des deux lancers pour produire deux jetons Moine avec Prouesse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.5",
+            "comment": "Déclenche deux fois Young Pyromancer ou Monastery Mentor pour une seule carte."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B",
             "winrateOrScore": "Score 24.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Nettoie un bloqueur tôt puis offre 2 points de reach gratuits en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile Firebolt dès sa résolution, supprimant complètement sa valeur de Flashback."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Mange Firebolt dans le cimetière avant le Flashback tout en gagnant 1 PV."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "counter",
+            "description": "Sa persistance et ses 4 points de vie gagnés absorbent aisément deux salves de 2 dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : tue un accélérateur T1 puis un second utilitaire ou un planeswalker au T5.",
+            "Boros Aggro & Equipment : génère un 2-pour-1 propre contre les créatures à 2 d'endurance."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : 2 dégâts sont sans effet sur les gros monstres réanimés.",
+            "Gruul Haste & Stompy : insuffisant contre les menaces à 4+ d'endurance dès le T3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

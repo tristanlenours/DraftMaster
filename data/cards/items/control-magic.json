@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.0).",
+    "summary": "La meilleure créature adverse change de camp, pour toute la partie.",
     "roles": [
       "bomb"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.2,
+      "developing": 4.4,
+      "parity": 4.8,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,70 @@
         "control-changing-effects"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Control Magic est un classique intemporel du cube midrange/contrôle : pour 4 manas au tour pivot, il inflige un énorme renversement de plateau (2-pour-1 immédiat en retirant la meilleure créature adverse tout en vous l'offrant). Dans un cube rempli de créatures surdimensionnées (Griselbrand, Archon of Cruelty, Questing Beast, Blightsteel Colossus, Primeval Titan), voler la menace adverse retourne souvent la partie sur place. Il reste toutefois vulnérable aux réponses instantanées en pile, aux bounces et aux destructeurs d'enchantements.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vérifiez toujours avant de le lancer que l'adversaire n'a pas un outlet de sacrifice gratuit (Goblin Bombardment, Falkenrath Aristocrat) ou un blink (Ephemerate, Restoration Angel) qui ferait échouer Control Magic en réponse. Contre les decks blancs ou verts, anticipez les destructeurs d'enchantements (Knight of Autumn, Reclamation Sage, Loran of the Third Path, Fracture) et n'hésitez pas à attaquer ou bloquer agressivement avec la créature volée pour en extraire de la valeur avant qu'elle ne soit libérée. Notez qu'elle ne peut pas cibler True-Name Nemesis ni les créatures avec Hexproof.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "protection",
+            "description": "Protège votre Control Magic contre un bounce ou un destructeur d'enchantement adverse qui retournerait le board."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "synergy",
+            "description": "En splash ou en Izzet/Grixis, permet de sacrifier la créature volée si l'adversaire tente de détruire Control Magic."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Vol de menace ultra-efficace au T4 qui stabilise immédiatement le board contre Ramp, Midrange et Reanimator."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "B",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Punit durement les decks qui investissent tout sur une grosse créature, surtout protégé par un contre-sort."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "counter",
+            "description": "Détruit Control Magic de manière incontestable pour 2 manas et rend immédiatement sa créature à l'adversaire."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "counter",
+            "description": "Renvoie Control Magic en main en éphémère (souvent en phase de combat), provoquant une embuscade dévastatrice."
+          },
+          {
+            "cardName": "Knight of Autumn",
+            "synergyType": "counter",
+            "description": "Brise Control Magic dès son arrivée en jeu tout en laissant un corps 2/1 sur le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Gruul Stompy & Dimir Reanimator : voler un titan, un Elder Gargaroth ou un monstre réanimé sans Hexproof retourne instantanément la partie.",
+            "Tinker & Artifact Ramp : excellente réponse à Blightsteel Colossus (qui n'a pas Hexproof) ou Wurmcoil Engine."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice : les outlets de sacrifice gratuits empêchent Control Magic de se résoudre ou de garder la créature.",
+            "Azorius Blink & Selesnya Tokens : les effets de blink annulent l'aura et les jetons n'offrent aucune cible rentable à 4 manas."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

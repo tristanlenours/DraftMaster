@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 38.0).",
+    "summary": "Une 3/1 volante qui rend une carte adverse deux manas plus chère.",
     "roles": [
       "premium_removal"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 7.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 2.8,
+      "developing": 4.4,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,48 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle voit la main, retarde la meilleure carte et frappe pour trois en l'air. Contre une combo, le retard vaut souvent deux tours. Contre un deck lent, l'adversaire finit par payer.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prenez la carte qu'il jouerait au prochain tour, pas forcément la plus forte. Sur un terrain, l'effet est nul : il faut un sort.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 38.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Trois manas de retard pour un sort non-créature."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une deuxième carte taxée."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "taxe",
+            "description": "Sans terrain, la carte exilée ne revient jamais."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Elle et une autre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : casse la main prévue",
+            "Sneak Attack / Show and Tell / Flash : deux manas de plus sur leur seule carte"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : leurs sorts coûtent peu",
+            "Mono-Green Ramp & Natural Order : portée et accélération"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -109,20 +137,75 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Elite Spellbinder est un outil de disruption et de tempo exceptionnel autour du tour pivot : il révèle la main adverse, retarde de {2} manas son sort clé (sweeper, combo, planeswalker) et impose immédiatement une horloge 3/1 vol. Contrairement aux effets temporaires comme Banishing Light, la taxe de {2} reste active même si Elite Spellbinder meurt, ce qui garantit sa valeur face aux decks contrôle et combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le au tour 3 pour cibler le sort qui vous bat au tour suivant : un sweeper (Supreme Verdict, Toxic Deluge), une pièce de combo (Sneak Attack, Natural Order) ou le seul removal adverse. Si vous jouez Azorius Blink, gardez un effet de clignotement pour réinitialiser son ETB et taxer une deuxième carte en main — la première reste exilée et taxée !",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo",
+            "description": "Clignote Elite Spellbinder en réponse à un removal pour taxer une 2e carte de la main adverse, puis une 3e au Rebond !"
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Synergie",
+            "description": "Permet de réactiver l'ETB en éphémère (par exemple en étape de pioche adverse après qu'il a pioché) tout en posant une 3/4 vol."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Synergie",
+            "description": "Cumulée avec Thalia, une carte non-créature exilée par Spellbinder coûte {3} de plus à lancer, la rendant pratiquement injouable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "A",
             "winrateOrScore": "Score 38.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Clignoté par Ephemerate ou Flickerwisp, il paralyse toute la main adverse pendant qu'il frappe dans les airs."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A-",
+            "winrateOrScore": "Score 38.0",
+            "comment": "Retarde Supreme Verdict ou un bloqueur T4 de deux tours tout en offrant 3 de force volante à 3 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punition",
+            "description": "Tue instantanément le corps 3/1 en flash sans même dépenser un removal dédié, même si la taxe sur la carte exilée subsiste."
+          },
+          {
+            "cardName": "Fire // Ice",
+            "synergyType": "Anti-créature",
+            "description": "Fire tue facilement Elite Spellbinder et une autre petite créature grâce à son endurance de 1."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Anti-créature",
+            "description": "Nettoie Elite Spellbinder et plusieurs autres créatures blanches pour 0 mana, rendant la taxe insuffisante pour sauver le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Sneak Attack : révèle la main, repousse Supreme Verdict ou Show and Tell de deux tours et met 3 dégâts aériens par tour.",
+            "Green Ramp & Natural Order : ralentit Natural Order ou le finisher T4 suffisamment longtemps pour conclure la partie."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Izzet Spells : sa faible endurance (1) le rend vulnérable aux pings bon marché (Goblin Bombardment, Grim Lavamancer, Bowmasters).",
+            "Boros Aggro : en miroir aggro, taxer une carte à 1-2 manas a moins d'impact et un 3/1 ne bloque pas favorablement."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -140,10 +223,53 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki, Humains et taxation. Elite Spellbinder · PSTX 17p · EN.",
+      "analysis": "Elle voit la main, retarde la meilleure carte et frappe pour trois en l'air. Contre une combo, le retard vaut souvent deux tours. Contre un deck lent, l'adversaire finit par payer.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Prenez la carte qu'il jouerait au prochain tour, pas forcément la plus forte. Sur un terrain, l'effet est nul : il faut un sort.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Trois manas de retard pour un sort non-créature."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une deuxième carte taxée."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "taxe",
+            "description": "Sans terrain, la carte exilée ne revient jamais."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Elle et une autre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : casse la main prévue",
+            "Sneak and Show : deux manas de plus sur leur seule carte",
+            "Contrôle Azorius : information et volant"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : leurs sorts coûtent peu",
+            "Ramp et Natural Order : portée et accélération"
+          ]
+        }
+      }
     }
   }
 }

@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 45.0).",
+    "summary": "Un tour de protection totale, puis une, deux, trois cartes par tour.",
     "roles": [
       "card_advantage"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 8.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 5,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,58 @@
         "repeatable-draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Vous survivez un tour, puis vous piochez de plus en plus. Même détruit difficilement, il est indestructible : seuls l'exil et le renvoi l'arrêtent. L'une des meilleures quatre manas du cube, dans toutes les couleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Activez-le dès son arrivée : une carte tout de suite. Les points de vie perdus deviennent sérieux au quatrième tour, gagnez avant.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Débarrasse des points de vie perdus, et trouve un géant. Cherché ainsi, il ne protège pas."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Deux activations par tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Upheaval",
+            "synergyType": "renvoi",
+            "description": "Repris en main, il protège encore."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Plus qu'une carte par tour."
+          },
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommé, il ne pioche plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : gagne l'attrition",
+            "Boros / Red Aggro & Initiative : un tour gratuit pour vous stabiliser"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : la protection n'arrête pas leur préparation",
+            "Roues & Punition de Pioche : Narset et Hullbreacher"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -98,20 +136,74 @@
         "repeatable-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Meilleure carte incolore du cube et moteur de pioche absolument hors norme, L'Anneau Unique achète un tour complet d'invulnérabilité (s'il est lancé) puis enterre l'adversaire sous un déluge de cartes croissantes. Indestructible et jouable dans absolument n'importe quel archétype, il dicte le tour pivot T3–T4 en transformant n'importe quelle partie serrée en victoire inéluctable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le depuis votre main pour bénéficier de la protection contre tout (attention : posé via Tinker ou Show and Tell, le déclencheur de protection ne se résout PAS !). Activez-le systématiquement au tour où il arrive pour piocher 1, puis continuez à piocher jusqu'à submerger l'adversaire ; si les compteurs de fardeau deviennent dangereux, prévoyez du gain de vie ou une façon de le rebondir/remplacer.",
+        "keySynergies": [
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "enabler",
+            "description": "Permet de lancer L'Anneau Unique dès le tour 2 ou 3, bien avant que les decks aggro ne puissent vous achever."
+          },
+          {
+            "cardName": "Ral Zarek",
+            "synergyType": "engine",
+            "description": "Son +1 dégage L'Anneau Unique pour l'activer deux fois par tour et accumuler les cartes à vitesse exponentielle."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "support",
+            "description": "Compense aisément la perte de points de vie des compteurs de fardeau tout en convertissant vos terrains piochés en rampe."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Meilleur payoff intermédiaire du deck : accéléré dès le T2–T3 via Mana Vault ou Ancient Tomb, il recharge immédiatement votre main."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Achète un tour contre aggro/combo puis garantit un avantage en cartes insurmontable en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Transforme chaque activation de L'Anneau en une pluie de dégâts directs et une armée d'Orques gigantesque."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "counter",
+            "description": "Vous inflige 2 dégâts par carte piochée en plus des compteurs de fardeau, rendant L'Anneau mortel pour son propre contrôleur."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Contourne l'indestructibilité en volant directement L'Anneau Unique avec son -2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : l'avantage en cartes exponentiel et l'indestructibilité écrasent toute guerre d'usure classique.",
+            "Orzhov Midrange & Recursion : impossible à détruire par Vindicate ou les removals classiques, il recharge votre main après la défausse."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : entre contre-sorts, défausse T1 et Orcish Bowmasters/Sheoldred, c'est le pire adversaire pour L'Anneau.",
+            "Boros Aggro & Equipment : si vous tombez trop bas en points de vie avant le tour 4, les compteurs de fardeau risquent de vous achever."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -128,10 +220,63 @@
         "repeatable-draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tinker et artefacts. The One Ring · LTR 451 · EN.",
+      "analysis": "Vous survivez un tour, puis vous piochez de plus en plus. Même détruit difficilement, il est indestructible : seuls l'exil et le renvoi l'arrêtent. L'une des meilleures quatre manas du cube, dans toutes les couleurs.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Activez-le dès son arrivée : une carte tout de suite. Les points de vie perdus deviennent sérieux au quatrième tour, gagnez avant.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Débarrasse des points de vie perdus, et trouve un géant. Cherché ainsi, il ne protège pas."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Deux activations par tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Upheaval",
+            "synergyType": "renvoi",
+            "description": "Repris en main, il protège encore."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Plus qu'une carte par tour."
+          },
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommé, il ne pioche plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : personne ne pioche autant",
+            "Blink et Kiki-Jiki : gagne l'attrition",
+            "Gobelins et jetons : un tour gratuit pour vous stabiliser"
+          ],
+          "unfavorable": [
+            "Grixis Storm : la protection n'arrête pas leur préparation",
+            "Roues et restriction de pioche : Narset et Hullbreacher"
+          ]
+        }
+      }
     }
   }
 }

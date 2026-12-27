@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
+    "summary": "Une fetchland par tour, ou un dégât, pour deux manas.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4.6,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -75,21 +75,59 @@
         "recursion-sorcery"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contre les elfes et les 1/1, un removal au tour 2 sur un planeswalker qui reste. Ensuite, un terrain garanti chaque tour. L'une des meilleures cartes à deux manas du cube si vos fetchlands suivent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Tuez la créature à une endurance d'abord. Gardez une fetchland ou Wasteland au cimetière dès le tour 1.",
+        "keySynergies": [
           {
-            "colors": [
-              "G",
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wasteland",
+            "synergyType": "terrains",
+            "description": "Un terrain adverse par tour."
+          },
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "terrains",
+            "description": "Plus jamais sans terrain."
+          },
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "landfall",
+            "description": "Une fetchland par tour, deux déclenchements."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "terrains",
+            "description": "Le verrou complet."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Deux d'endurance : il ne le tue pas."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide votre réserve."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Rare à ce prix, mais efficace."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : un elfe mort au tour 2",
+            "Dimir / Grixis Tempo & Disruption : Bowmasters et Clique meurent",
+            "Gruul / Jund Lands & Dark Depths : gagne la guerre des terrains"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : un seul dégât",
+            "Dimir / Grixis Reanimator : peu de cibles"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -107,21 +145,76 @@
         "recursion-sorcery"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Wrenn and Six est l'un des planeswalkers les plus dominants du cube à 2 manas : elle garantit chaque land drop dès le tour 2 en recyclant vos fetchlands (+1), nettoie gratuitement les mana dorks, Ragavan, Mother of Runes et jetons 1/1 (-1), et forme un verrou de terrain dévastateur avec Strip Mine ou Wasteland. Sa loyauté de départ de 3 (4 dès le +1) la rend difficile à tuer avant le tour pivot, et elle se splash sans effort dans presque tous les decks midrange ou ramp contenant rouge ou vert.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez un fetchland tour 1, sacrifiez-le pour poser Wrenn and Six au tour 2, puis activez immédiatement +1 pour récupérer le fetchland et garantir votre 3e terrain tout en montant à 4 de loyauté. Utilisez -1 avec parcimonie : ne descendez à 2 de loyauté que pour éliminer une menace critique à 1 d'endurance (Birds of Paradise, Llanowar Elves, Ragavan, Dark Confidant) quand vous êtes sûr de pouvoir la défendre. Avec Strip Mine ou Wasteland au cimetière, répétez le +1 chaque tour pour asphyxier complètement la base de mana adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "combo",
+            "description": "Le +1 de Wrenn and Six récupère Strip Mine chaque tour, détruisant un terrain adverse à chaque tour dès le T2."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "combo",
+            "description": "Crée le même verrou de terrains contre tous les bilands, triomes et terrains utilitaires (Ancient Tomb, Gaea's Cradle) du cube."
+          },
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "value",
+            "description": "Fetchland idéal pour assurer un land drop chaque tour dès le T2 tout en épurant la bibliothèque et en fixant le mana."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G",
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
+            "archetype": "Gruul Haste & Stompy",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de valeur et de tempo T2 qui sécurise la courbe de mana et élimine les petits bloqueurs ou accélérateurs adverses."
+          },
+          {
+            "colors": [
+              "G",
+              "U",
+              "R"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Splash rouge de premier choix en Temur Ramp pour verrouiller les terrains et ne jamais manquer un land drop."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "graveyard_hate",
+            "description": "Exile les terrains adverses avant qu'ils n'atteignent le cimetière, coupant complètement le +1 de Wrenn and Six et le verrou Strip Mine."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "haste_threat",
+            "description": "Tue Wrenn and Six dès son tour d'arrivée grâce à la célérité tout en mettant une pression énorme."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Réponse propre et directe avant que Wrenn and Six ne prenne le contrôle de la partie sur le long terme."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (le -1 détruit les mana dorks T1 et le verrou Strip Mine/Wasteland paralyse les gros coûts)",
+            "Boros Aggro & Equipment (le -1 punit les créatures à 1 d'endurance comme Mother of Runes, Thalia ou Goblin Guide)"
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell (sa valeur incrémentale est trop lente face à un monstre posé au tour 2-3)",
+            "Dimir Reanimator (n'interagit ni avec le cimetière adverse ni avec un monstre réanimé tôt)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -138,10 +231,63 @@
         "recursion-sorcery"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Temur toucheterre. Wrenn and Six · MH1 217 · EN.",
+      "analysis": "Contre les elfes et les 1/1, un removal au tour 2 sur un planeswalker qui reste. Ensuite, un terrain garanti chaque tour. L'une des meilleures cartes à deux manas du cube si vos fetchlands suivent.",
       "tier": "A",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Tuez la créature à une endurance d'abord. Gardez une fetchland ou Wasteland au cimetière dès le tour 1.",
+        "keySynergies": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrains",
+            "description": "Un terrain adverse par tour."
+          },
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "terrains",
+            "description": "Plus jamais sans terrain."
+          },
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "landfall",
+            "description": "Une fetchland par tour, deux déclenchements."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "terrains",
+            "description": "Le verrou complet."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Deux d'endurance : il ne le tue pas."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide votre réserve."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Rare à ce prix, mais efficace."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : un elfe mort au tour 2",
+            "Tempo Dimir : Bowmasters et Clique meurent",
+            "Temur toucheterre : gagne la guerre des terrains"
+          ],
+          "unfavorable": [
+            "Grixis Storm : un seul dégât",
+            "Réanimation : peu de cibles"
+          ]
+        }
+      }
     }
   }
 }

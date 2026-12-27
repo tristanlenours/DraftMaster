@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Kolaghan's Command est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux effets parmi un artefact détruit, deux dégâts, une défausse et une créature reprise.",
     "roles": [
       "bomb",
       "premium_removal"
@@ -55,10 +55,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.4,
+      "developing": 4.2,
+      "parity": 4.2,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -152,21 +152,54 @@
         "red-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque toujours un deux pour un, à vitesse d'éphémère. Contre un deck à artefacts, une destruction et une créature tuée. Le noir et le rouge n'ont pas mieux à trois manas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "À l'étape de pioche adverse, la défausse prend sa carte s'il a la main vide. Reprenez une créature à effet pour prolonger l'avantage.",
+        "keySynergies": [
           {
-            "colors": [
-              "B",
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "reprise",
+            "description": "Reprenez-la, relancez le Commandement."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "reprise",
+            "description": "Une seconde flèche et une Armée."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "artefacts",
+            "description": "Complète le contrôle des artefacts."
+          },
+          {
+            "cardName": "Dire Fleet Daredevil",
+            "synergyType": "reprise",
+            "description": "Un corps à effet qui revient."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "contre",
+            "description": "Trois manas sans marge."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Deux dégâts ne pèsent rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : détruit et blesse",
+            "Mono-Green Ramp & Natural Order : elfe et défausse",
+            "Boros / Red Aggro & Initiative : deux dégâts et une carte"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : défausse au mieux",
+            "Dimir / Grixis Reanimator : trop peu de dégâts"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -182,21 +215,76 @@
         "red-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des sorts éphémères les plus polyvalents et rentables du cube (Tier A), générant quasiment systématiquement un 2-pour-1 propre dès le Tour Pivot (T3). Entre la destruction d'artefacts (Monolithes, équipements, Baleful Strix), les 2 dégâts sur un mana dork ou planeswalker, la défausse instantanée et la récursion de créature, il trouve toujours une configuration décisive.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En milieu de partie quand l'adversaire est en mode topdeck, lancez Kolaghan's Command à son étape de pioche avec le mode défausse avant qu'il ne puisse jouer son rituel ou sa créature. Combinez destruction d'artefact + 2 dégâts contre aggro/artefacts, ou récursion de créature (Snapcaster Mage, Baleful Strix) + défausse/dégâts pour créer une boucle d'avantage insurmontable.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Boucle classique : Kolaghan's Command ramène Snapcaster Mage en main, qui relance ensuite Kolaghan's Command pour un déluge de 2-pour-1."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "value",
+            "description": "Ramener Baleful Strix en main depuis le cimetière garantit une pioche supplémentaire et un bloqueur contact mortel pour dominer l'usure."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "value",
+            "description": "Récupérer Orcish Bowmasters au cimetière tout en infligeant 2 dégâts ou en cassant un artefact maintient une pression constante."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Carte pilier qui récure vos créatures clés tout en gérant les artefacts et petits bloqueurs."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Raison majeure de splasher rouge en Grixis pour sa boucle avec Snapcaster Mage et sa polyvalence absolue."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange un contre à 2 manas contre ce 2-pour-1 à 3 manas, privant Rakdos/Grixis de son moteur de valeur."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "graveyard_hate",
+            "description": "Exile vos créatures au lieu de les mettre au cimetière, supprimant le mode récursion de Kolaghan's Command."
+          },
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "indestructible",
+            "description": "Son indestructible rend le mode destruction d'artefact inefficace et le Germe 5/5 ignore les 2 dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (détruit un équipement comme Umezawa's Jitte tout en tuant une créature à 2 d'endurance pour un 2-pour-1 dévastateur)",
+            "Tinker & Artifact Ramp (casse un accélérateur artefact T3 tout en faisant défausser ou en tuant un utilitaire)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator (2 dégâts ne tuent pas les monstres réanimés et la défausse est peu utile une fois le thon en jeu)",
+            "Green Ramp & Natural Order (peu d'artefacts à cibler et les grosses menaces vertes dépassent largement 2 d'endurance)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -211,10 +299,58 @@
         "red-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Kolaghan's Command · DTK 224 · EN.",
+      "analysis": "Presque toujours un deux pour un, à vitesse d'éphémère. Contre un deck à artefacts, une destruction et une créature tuée. Le noir et le rouge n'ont pas mieux à trois manas.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "À l'étape de pioche adverse, la défausse prend sa carte s'il a la main vide. Reprenez une créature à effet pour prolonger l'avantage.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "reprise",
+            "description": "Reprenez-la, relancez le Commandement."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "reprise",
+            "description": "Une seconde flèche et une Armée."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "artefacts",
+            "description": "Complète le contrôle des artefacts."
+          },
+          {
+            "cardName": "Dire Fleet Daredevil",
+            "synergyType": "reprise",
+            "description": "Un corps à effet qui revient."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "contre",
+            "description": "Trois manas sans marge."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Deux dégâts ne pèsent rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : détruit et blesse",
+            "Ramp et Natural Order : elfe et défausse",
+            "Gobelins et jetons : deux dégâts et une carte"
+          ],
+          "unfavorable": [
+            "Grixis Storm : défausse au mieux",
+            "Réanimation : trop peu de dégâts"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Commandement de Kolaghan",

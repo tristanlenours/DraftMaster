@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2022) ; score calibré sur l'Elo CubeCobra (1257, 8406 picks).",
+    "summary": "Un 1/2 qui trie chaque tour et relance un sort du cimetière en se sacrifiant.",
     "roles": [
       "engine",
       "synergy_enabler"
@@ -55,10 +55,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 3.8,
+      "developing": 4,
+      "parity": 4.2,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -74,10 +74,58 @@
         "unique-type-line"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation. Vohar, Vodalian Desecrator · DMU 325 · EN.",
+      "analysis": "Au tour 3, il met un géant au cimetière ; au tour 4, il relance le sort de réanimation. Petit, fragile et précis. Fait pour la réanimation et les decks à sorts.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Triez en fin de tour adverse. Le sacrifice se fait à votre tour seulement, et le sort se paye.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière au tour 3."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "relance",
+            "description": "Deux géants pour un même sort."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "relance",
+            "description": "Quatre cartes prises."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "sélection",
+            "description": "Défausse la carte en trop."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche le tue."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "La pioche du tour suffit à la limite."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trie, puis recharge",
+            "Ramp et Natural Order : prépare un géant au tour 3",
+            "Temur toucheterre : sans pression"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : petits dégâts",
+            "Tempo Dimir : removals légers"
+          ]
+        }
+      }
     }
   }
 }

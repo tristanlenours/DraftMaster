@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Verdant Catacombs est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher un Marais ou une Forêt, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -148,20 +148,34 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Deathrite Shaman en tire un mana dès le tour 2. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Deathrite Shaman",
+            "synergyType": "cimetière",
+            "description": "Un mana de n'importe quelle couleur au tour 2."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par sacrifice."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "landfall",
+            "description": "Deux manas pour un terrain."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -179,20 +193,75 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fetchland Golgari (Swamp ou Forest) qui figure parmi les meilleures cartes du cube grâce à sa portée exceptionnelle : il peut aller chercher n'importe quel biland, shockland ou triome possédant le type Swamp ou Forest, couvrant ainsi les cinq couleurs. Au-delà de la fixation, il alimente le cimetière dès le tour 1 pour Deathrite Shaman, Uro, Murderous Cut et Treasure Cruise, et mélange la bibliothèque après Brainstorm ou Sylvan Library. Sa polyvalence en fait un pick très élevé dans presque tous les archétypes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de sacrifier Verdant Catacombs durant votre propre tour si vous n'avez pas besoin du mana immédiatement : attendez la fin du tour adverse pour masquer vos couleurs, profiter d'un shockland/triome engagé sans perte de rythme ou déclencher Bloodghast/Lotus Cobra au bon moment. Avec Brainstorm ou Sylvan Library, conservez le fetchland en jeu pour mélanger les cartes indésirables reposées au-dessus de la bibliothèque. Contre un deck noir avec 3 manas ouverts, méfiez-vous d'Opposition Agent !",
+        "keySynergies": [
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "synergy",
+            "description": "Un terrain au cimetière dès le tour 1 permet à Deathrite Shaman de produire n'importe quelle couleur dès le tour 2."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "combo",
+            "description": "Récupère Verdant Catacombs chaque tour pour assurer tous vos land drops et fixer parfaitement un deck multicolore."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "synergy",
+            "description": "Le déclencheur double de landfall génère 2 manas colorés gratuits sur le tour où vous sacrifiez le fetchland."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe parfaitement B/G et alimente immédiatement Deathrite Shaman, Wrenn and Six et le cimetière."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Cherche Tropical Island, Breeding Pool ou Zagoth Triome tout en nourrissant Uro et Lotus Cobra."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "counter",
+            "description": "Lancé en Flash en réponse au sacrifice, il vole votre recherche et exile le terrain choisi pour l'adversaire."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "counter",
+            "description": "Force tout terrain non-base tutorisé par Verdant Catacombs à arriver engagé."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "counter",
+            "description": "L'absence de gain de vie rend chaque point de vie payé sur un fetchland particulièrement douloureux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange et Contrôle 3+ couleurs : maximise la stabilité de mana et la qualité des pioches avec Brainstorm/Sylvan Library.",
+            "Decks cimetière et Delve : remplit gratuitement le cimetière dès le tour 1 pour Deathrite Shaman ou Uro."
+          ],
+          "unfavorable": [
+            "Dimir/Orzhov avec Opposition Agent : laisser un fetchland non craqué face à {2}{B} ouvert peut coûter la partie.",
+            "Boros Aggro / Burn : la perte de vie cumulée avec les shocklands réduit votre marge de survie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -210,10 +279,122 @@
         "tutor"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Verdant Catacombs · EXP 23 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Deathrite Shaman en tire un mana dès le tour 2. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "cimetière",
+            "description": "Un mana de n'importe quelle couleur au tour 2."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par sacrifice."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "landfall",
+            "description": "Deux manas pour un terrain."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Verdant Catacombs trouve un Marais ou une Forêt et donne donc Overgrown Tomb. Golgari utilise son cimetière et ses sacrifices : un terrain qui se sacrifie et finit au cimetière n'y est jamais une perte. Elle sert aussi très bien un deck vert à landfall.",
+      "pedagogy": {
+        "howToPlay": "Prenez Overgrown Tomb dès le premier tour si votre main contient les deux couleurs. Gardez-la en jeu pour un tour où Tireless Provisioner est sur la table. Un terrain de base évite les 2 points de vie du shockland.",
+        "keySynergies": [
+          {
+            "cardName": "Overgrown Tomb",
+            "synergyType": "Cible de fetch",
+            "description": "La cible principale pour Vinereap Mentor et Honest Rutstein."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "Landfall",
+            "description": "Deux Nourritures en un tour pour alimenter vos sacrifices."
+          },
+          {
+            "cardName": "Ravenous Squirrel",
+            "synergyType": "Soutien",
+            "description": "Les jetons créés par Tireless Provisioner grâce au fetch le font grossir quand vous les sacrifiez."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Aucune autre source ne convient mieux."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Ramp, Fight & Landfall",
+            "grade": "B+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Stomping Ground et déclenche le landfall deux fois."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Blood Crypt."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Coruscation Mage",
+            "synergyType": "Dégâts directs",
+            "description": "Oblige à compter chaque point de vie."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Anti-cimetière",
+            "description": "Peut vider le cimetière que vous remplissez."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Draw-Two & Control : la partie longue profite à vos cartes de récupération."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : vos Nourritures doivent d'abord rembourser vos terrains."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Catacombes verdoyantes",

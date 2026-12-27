@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2020) ; score calibré sur l'Elo CubeCobra (1365, 15854 picks).",
+    "summary": "Un jeton à chaque terrain, puis une copie d'elle-même à partir de six.",
     "roles": [
       "beater"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 1,
+      "developing": 4,
+      "parity": 5,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,63 @@
         "alliteration"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Temur toucheterre. Scute Swarm · ZNR 308 · EN.",
+      "analysis": "À six terrains, elle double à chaque landfall : une, deux, quatre, huit. Une fetchland suffit à rendre la table ingérable. Avant six terrains, un petit moteur de bloqueurs.",
       "tier": "C+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Attendez le tour où deux terrains arrivent. Les copies se déclenchent aussi au terrain suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Azusa, Lost but Seeking",
+            "synergyType": "terrains",
+            "description": "Trois doublements par tour."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "jetons",
+            "description": "La fin de la partie."
+          },
+          {
+            "cardName": "Traveling Chocobo",
+            "synergyType": "landfall",
+            "description": "Chaque déclenchement compte deux fois."
+          },
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "landfall",
+            "description": "Deux terrains en un."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche avant le premier terrain."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Quatre d'un coup."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "Toutes les copies."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une seule survivante recommence tout",
+            "Tempo Dimir : trop de corps",
+            "Anges et résurrection : trop de corps aussi"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : fragile avant six terrains",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

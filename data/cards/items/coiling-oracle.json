@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.7).",
+    "summary": "Une 1/1 qui pioche la carte du dessus, ou la met en jeu si c'est un terrain.",
     "roles": [
       "beater"
     ],
@@ -57,9 +57,9 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
+      "opening": 3.4,
+      "developing": 3.8,
+      "parity": 3.2,
       "behind": 3.2
     }
   },
@@ -159,21 +159,76 @@
         "unique-type-line"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Coiling Oracle est un petit moteur de valeur bicolore à 2 manas qui se remplace toujours en arrivant en jeu : soit il vous fait piocher (en mettant un sort en main), soit il vous accélère d'un terrain non engagé tout en laissant un corps 1/1. Dans le rythme midrange de ce cube, il sert de liant dans Simic Ramp ou Bant Blink pour lisser les premiers tours et alimenter les synergies d'ETB ou d'équipement, même si son impact individuel reste modeste face aux 2-drops les plus explosifs du format.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez Coiling Oracle dès le tour 2 pour accélérer votre tour pivot sans perdre de carte, ou gardez-le en main jusqu'à pouvoir manipuler le dessus de votre bibliothèque (Brainstorm, Sensei's Divining Top) afin de poser un terrain gratuitement au bon moment. N'hésitez pas à l'échanger en blocage contre un attaquant agressif ou à le sacrifier à Natural Order, car l'essentiel de sa valeur est déjà encaissé à l'arrivée. Notez que son effet met la carte en main sans la « piocher », ce qui contourne Narset et Orcish Bowmasters.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "setup",
+            "description": "Permet de placer un terrain au sommet de la bibliothèque avant de lancer Coiling Oracle pour garantir une accélération gratuite."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "En Bant Blink, déclenche jusqu'à trois fois l'ETB de Coiling Oracle pour accumuler terrains et cartes pour un seul mana."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "sacrifice",
+            "description": "Coiling Oracle est une créature verte déjà rentabilisée qui offre un sacrifice idéal pour aller chercher Craterhoof ou Woodfall Primus."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
-            "grade": "C-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
             "winrateOrScore": "Score 20.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon liant de courbe T2 qui lisse les sorties et sert de chair à Natural Order ou à bloqueur gratuit."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "G"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.7",
+            "comment": "En Bant Blink, devient une source répétable de terrains et de cartes grâce aux effets de clignotement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "removal",
+            "description": "Le -1 élimine gratuitement le corps 1/1 sans coûter de carte."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "equipment",
+            "description": "Un bloqueur 1/1 fournit des marqueurs gratuits à Jitte et se fait nettoyer instantanément par sa capacité -1/-1."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Le ping d'arrivée détruit le corps 1/1 gratuitement tout en laissant une double menace en jeu (même si l'ETB d'Oracle ne déclenche pas la pioche)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion (remplace sa propre carte et force un mauvais échange si l'adversaire dépense un removal dessus)",
+            "Azorius Control (avance votre développement de mana ou de cartes dès le T2 sans vous exposer à un 2-pour-1)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (un corps 1/1 pèse très peu face à une courbe agressive à 1-2 manas)",
+            "Sneak Attack / Show and Tell (trop lent et sans interaction pour perturber un kill combo rapide)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -188,10 +243,53 @@
         "unique-type-line"
       ],
       "scoreModifier": 0,
-      "analysis": "Coiling Oracle · 2X2 375 · EN.",
+      "analysis": "Toujours une carte de plus, parfois un terrain gratuit. Le corps bloque une fois ou sert de sacrifice. Une petite pièce de valeur pour les decks vert-bleu.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au tour 2, ou plus tard pour un effet répété. Avec un tri du dessus, choisissez le terrain.",
+        "keySynergies": [
+          {
+            "cardName": "Birthing Pod",
+            "synergyType": "chaîne",
+            "description": "Un corps qui a déjà rapporté."
+          },
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "relance",
+            "description": "Une carte à chaque fois."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Une carte par tour."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "sacrifice",
+            "description": "Verte, donc utilisable."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche ; la carte révélée n'est pas piochée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte et un corps",
+            "Tempo Dimir : même chose",
+            "Roues et restriction de pioche : ce n'est pas une pioche"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un seul blocage",
+            "Grixis Storm : sans interaction"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Oracle annelé",

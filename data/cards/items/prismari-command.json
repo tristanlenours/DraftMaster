@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
+    "summary": "Deux effets parmi : deux dégâts, un tri de deux cartes, un Trésor, un artefact détruit.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -53,10 +53,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -73,21 +73,75 @@
         "red-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Éphémère modal Izzet extrêmement souple à 3 manas qui combine quatre effets utiles : 2 dégâts (sur créature, planeswalker ou joueur), looting (piocher 2, défausser 2), création d'un jeton Trésor (accélération/fixation) et destruction d'artefact. Bien que son impact brut soit inférieur à Kolaghan's Command, sa capacité à détruire un Mana Vault/Jitte tout en créant un Trésor ou en filtrant la main en fait une carte de liaison précieuse en Izzet Spells, Tinker et Grixis Reanimator.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez Prismari Command en fin de tour adverse ou en réponse à une menace : le combo « détruire un artefact + 2 dégâts » génère un vrai 2-pour-1 contre Tinker ou Boros Équipements, tandis que « créer un Trésor + piocher 2/défausser 2 » accélère votre tour 4 à 5 manas tout en préparant Reanimate ou Dig Through Time. Comme pour Dack Fayden, le mode pioche/défausse cible un joueur : vous pouvez cibler l'adversaire avec Narset, Parter of Veils ou Hullbreacher en jeu pour le priver de sa main.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "récursion_sorts",
+            "description": "Permet de réutiliser les quatre modes depuis le cimetière en éphémère pour s'adapter à l'évolution de la partie."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "combo_verrou",
+            "description": "Cibler l'adversaire avec le mode looting de Prismari Command crée deux Trésors et le force à défausser deux cartes sans piocher."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "carburant_artefact",
+            "description": "Le jeton Trésor créé en fin de tour adverse offre immédiatement un artefact gratuit à sacrifier à Tinker au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "C",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sort de valeur flexible qui gère les artefacts/petites créatures tout en accélérant ou filtrant en éphémère."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Le mode Trésor accélère vers Sneak Attack/Show and Tell tandis que le looting aide à assembler le combo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "verrou_éphémère",
+            "description": "Supprime la vitesse d'éphémère qui fait toute la force des combinaisons de Prismari Command."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "anti_pioche",
+            "description": "Punit le mode looting en infligeant 2 dégâts et en gonflant l'Armée adverse."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre_gratuit",
+            "description": "Contre et exile gratuitement un sort non-créature à 3 manas pour un énorme gain de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (casse un accélérateur artefact ou un Batterskull tout en générant un Trésor ou 2 dégâts)",
+            "Boros Aggro & Equipment (détruit Umezawa's Jitte/Kaldra Compleat tout en tuant un attaquant à 2 d'endurance)"
+          ],
+          "unfavorable": [
+            "Azorius Control (peu d'artefacts et de cibles à 2 d'endurance, réduisant le sort à un looting + Trésor modeste)",
+            "Gruul Haste & Stompy (2 dégâts ne suffisent pas sur les menaces principales et 3 manas est lent sous pression)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,10 +156,53 @@
         "red-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Prismari Command · STX 214 · EN.",
+      "analysis": "Toujours deux modes utiles. Contre un deck à artefacts, un deux pour un net ; ailleurs, une créature et un Trésor. Elle prépare aussi une réanimation.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse. Le Trésor au tour 3 donne cinq manas au tour 4.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Quatre modes en tout."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "artefact",
+            "description": "Le Trésor fait un sacrifice."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches si vous piochez : tuez-les avec les deux dégâts."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Deux dégâts ne suffisent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : détruit une pierre et une créature",
+            "Gobelins et jetons : une créature et un Trésor",
+            "Tempo Dimir : deux effets pour une carte"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : grosses créatures",
+            "Réanimation : géants"
+          ]
+        }
+      }
     }
   }
 }

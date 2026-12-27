@@ -50,7 +50,7 @@
     "titou_arena_peasant_plus"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 8.0).",
+    "summary": "Un Lapin célérité à un mana qui devient équipement.",
     "roles": [
       "engine"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.4,
+      "developing": 4,
+      "parity": 3.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,53 @@
         "mixed-subtypes"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un dégât dès le premier tour, puis la célérité et un point pour chaque nouvelle créature. Il échappe aux removals en s'attachant. Toujours utile dans une aggro, minuscule ailleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attaquez avec lui au début. Dès qu'une meilleure créature arrive, attachez-le pour un mana.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 8.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "C'est un équipement ; Jitte reste souvent meilleure."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "célérité",
+            "description": "Attaque dès son arrivée."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "célérité",
+            "description": "S'active immédiatement."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "équipement",
+            "description": "Un Construct qui attaque aussitôt."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche, s'il n'est pas attaché."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Attaché ou non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : chaque point compte",
+            "Gruul / Jund Lands & Dark Depths : rapide"
+          ],
+          "unfavorable": [
+            "Mono-Green Ramp & Natural Order : trop petit",
+            "Azorius Blink / Value : bons bloqueurs"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -107,20 +140,75 @@
         "mixed-subtypes"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tour 1 agressif qui attaque immédiatement, puis se reconvertit en équipement donnant +1/+1 et la célérité à vos grosses menaces au moment du tour pivot (T3-T4). Sa double identité d'artefact et de créature lui permet aussi de nourrir Tinker ou de contourner les sweepers de créatures en restant attaché. Sa limite est son corps 1/1 très fragile qui devient vite bloqué s'il n'équipe pas un attaquant supérieur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le au tour 1 pour gratter les premiers dégâts, puis utilisez Reconfigure dès le tour 3 ou 4 pour donner la célérité à une menace statique comme Hero of Bladehold ou Grave Titan. Pensez à le rééquiper avant un sweeper comme Wrath of God ou Damnation : tant qu'il est attaché, ce n'est plus une créature et il survit sur le champ de bataille.",
+        "keySynergies": [
+          {
+            "cardName": "Hero of Bladehold",
+            "synergyType": "Célérité décisive",
+            "description": "Donner la célérité et +1/+1 à Hero of Bladehold dès son tour d'arrivée déclenche immédiatement le Cri de guerre et les deux jetons attaquants."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "Synergie Équipement",
+            "description": "Peut le tutoriser en dépannage pour finir la partie en donnant la célérité, et profite de sa capacité à esquiver les sweepers."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Fourrage artefact",
+            "description": "En tant que créature-artefact à 1 mana, Rabbit Battery peut être sacrifié à Tinker dès le tour 3 pour aller chercher Blightsteel Colossus."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 8.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon tour 1 agressif qui ne devient pas mort en milieu de partie grâce à Reconfigure sur vos menaces à 3-4 manas."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C",
+            "winrateOrScore": "Score 8.0",
+            "comment": "Utile pour donner la célérité à des créatures vertes massives qui n'ont pas la célérité naturellement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-1 d'endurance",
+            "description": "Élimine gratuitement Rabbit Battery en Flash dès son arrivée tout en laissant deux corps sur la table."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact & créature",
+            "description": "Le détruit aussi bien lorsqu'il est une créature que lorsqu'il est attaché comme équipement grâce au mode anti-artefact."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Peut voler Rabbit Battery avec son -2, qu'il soit créature ou attaché en équipement, retournant le tempo contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (la capacité Reconfigure lui permet de survivre aux sweepers de créatures et de donner la célérité aux menaces suivantes)",
+            "Green Ramp & Natural Order (met la pression dès le tour 1 puis accélère les attaques décisives avant que le ramp ne stabilise)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (Baleful Strix et Orcish Bowmasters bloquent ou tuent le 1/1 sans effort)",
+            "Rakdos Sacrifice & Recursive Threats (Goblin Bombardment et les petits bloqueurs récursifs neutralisent facilement son impact)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

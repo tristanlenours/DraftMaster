@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Quatre dégâts ou trois cartes, au choix de l'adversaire, et deux fois.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -51,10 +51,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.8,
+      "developing": 4.2,
+      "parity": 4.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un sort « punisseur » en éphémère à 3 manas avec Relance qui force l'adversaire à choisir entre encaisser 4 points de dégâts ou vous laisser piocher trois cartes, le tout deux fois grâce au cimetière. Dans un cube haute puissance comme cedric_cube, laisser le choix à l'adversaire est presque toujours un handicap : tant qu'il est haut en points de vie, il prendra 4 dégâts sans sourciller ; lorsqu'il est bas, il vous laissera piocher trois cartes… parfois droit dans un Orcish Bowmasters ou une Sheoldred. Il ne fonctionne que dans un deck rouge très agressif capable de mettre rapidement l'adversaire sous les 8 points de vie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le systématiquement en fin de tour adverse lorsque vos créatures ont déjà descendu l'adversaire autour de 8–10 points de vie : à ce stade, encaisser 4 dégâts le met à portée de mort, tandis que vous donner 3 cartes lui fait perdre l'attrition. Utilisez vos terrains superflus en milieu de partie pour payer le coût de défausse de la Relance et transformer vos mauvaises pioches en 4 dégâts ou en nouvelle main. Ne le lancez JAMAIS si l'adversaire contrôle Narset, Parter of Veils, Hullbreacher, Orcish Bowmasters ou Sheoldred, the Apocalypse : il choisira de vous faire piocher pour vous punir instantanément !",
+        "keySynergies": [
+          {
+            "cardName": "Fireblast",
+            "synergyType": "enabler",
+            "description": "Maintient une pression de PV si haute que l'adversaire ne peut plus se permettre de choisir les 4 dégâts."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "engine",
+            "description": "Empêche tout gain de vie adverse et accélère la chute des PV, rendant les deux choix de Risk Factor perdants."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Génère deux jetons Élémentaux sur la durée (lancer initial + Relance depuis le cimetière) en éphémère."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "D-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Outil de recharge correct pour convertir les terrains en trop via Relance, mais trop lent si vous n'avez pas déjà entamé les PV adverses."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "D-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Jouable en fin de tour pour mettre la pression, mais surclassé par les vrais sorts de pioche bleus qui ne laissent pas le choix."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "L'adversaire choisit de vous faire piocher 3 cartes, déclenchant 3 pings et une armée +3/+3 dévastatrice."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "counter",
+            "description": "L'adversaire choisit la pioche à son tour ou au vôtre : vous ne piochez qu'une carte (ou zéro si vous avez déjà pioché) pour 3 manas !"
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "counter",
+            "description": "S'il choisit de vous faire piocher 3 cartes, vous perdez 6 points de vie, renversant totalement la course."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control sans Narset, dont les PV descendent vite sous la pression aggro jusqu'à ce que la Relance brise sa résistance.",
+            "Gruul Haste & Stompy dans une course serrée, où la Relance convertit les terrains morts en dégâts décisifs."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (Orcish Bowmasters, Sheoldred, contre-sorts), qui punit sévèrement la pioche et les sorts à 3 manas.",
+            "Green Ramp & Natural Order, dont le gain de vie (Uro, Thragtusk) rend le choix des 4 dégâts indolore."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

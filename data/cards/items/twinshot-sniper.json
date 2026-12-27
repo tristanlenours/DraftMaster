@@ -52,7 +52,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Twinshot Sniper est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux dégâts et un corps à quatre manas, ou deux dégâts impossibles à contrer à deux manas.",
     "roles": [
       "synergy_enabler"
     ],
@@ -60,10 +60,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.6,
+      "developing": 3.2,
+      "parity": 3.2,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,47 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Jamais morte : removal d'éphémère au tour 2, ou deux pour un au tour 4. Aucun des deux modes n'impressionne, mais leur somme remplit parfaitement un deck rouge. Son type artefact ajoute des possibilités de recherche et de sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "La canalisation est une capacité : les contres habituels ne l'arrêtent pas. Gardez-la pour quatre manas si la partie s'annonce longue.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D",
-            "winrateOrScore": "Score 18.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Engineer",
+            "synergyType": "sacrifice",
+            "description": "Son corps d'artefact peut être offert à l'Ingénieur une fois les dégâts infligés."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Deux dégâts de plus à chaque tour."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un removal rejoué à chaque retour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "vitesse",
+            "description": "Trois d'endurance : hors de portée de deux dégâts."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "résistance",
+            "description": "Encaisse les deux dégâts et revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : elfes et Cobra meurent"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : rien à la bonne taille",
+            "Izzet / Grixis Storm : deux dégâts au joueur, c'est peu"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,20 +218,68 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Twinshot Sniper offre deux façons d'infliger 2 dégâts : en arrivant pour quatre manas avec un corps à portée, ou en se défaussant pour deux manas en éphémère. Sa seconde option est une capacité, donc la plupart des contresorts ne l'arrêtent pas. Elle est souple, jamais impressionnante.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En début de partie, n'hésitez pas à la défausser pour tuer une créature à mana ou un Dark Confidant. Plus tard, lancez-la pour gagner un corps en plus des dégâts. Les 2 points peuvent viser un joueur ou un planeswalker.",
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
             "winrateOrScore": "Score 18.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Une petite réponse qui laisse un corps à sacrifier."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C",
+            "winrateOrScore": "Score 18.8",
+            "comment": "Un peu chère, mais utile pour les derniers points."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Le corps restant devient un troisième point de dégât."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Récursion",
+            "description": "La reprend en main après l'avoir défaussée."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink",
+            "description": "Relance les 2 dégâts et bloque en éphémère."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Nimble Obstructionist",
+            "synergyType": "Contre-capacité",
+            "description": "Peut annuler la capacité après votre défausse."
+          },
+          {
+            "cardName": "Loxodon Smiter",
+            "synergyType": "Endurance",
+            "description": "2 dégâts ne suffisent plus dès que les créatures grossissent."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Green Ramp & Natural Order : tue une créature à mana dès le tour 2 grâce au Channel."
+          ],
+          "unfavorable": [
+            "Contre Dimir Reanimator : aucun effet sur un monstre arrivé au tour 3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -307,10 +382,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Gobelins et jetons. Twinshot Sniper · NEO 168 · EN.",
+      "analysis": "Jamais morte : removal d'éphémère au tour 2, ou deux pour un au tour 4. Aucun des deux modes n'impressionne, mais leur somme remplit parfaitement un deck rouge. Son type artefact ajoute des possibilités de recherche et de sacrifice.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "La canalisation est une capacité : les contres habituels ne l'arrêtent pas. Gardez-la pour quatre manas si la partie s'annonce longue.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "sacrifice",
+            "description": "Son corps d'artefact peut être offert à l'Ingénieur une fois les dégâts infligés."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Deux dégâts de plus à chaque tour."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un removal rejoué à chaque retour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "vitesse",
+            "description": "Trois d'endurance : hors de portée de deux dégâts."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "résistance",
+            "description": "Encaisse les deux dégâts et revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : elfes et Cobra meurent",
+            "Humains et taxation : beaucoup de cibles à deux d'endurance"
+          ],
+          "unfavorable": [
+            "Réanimation : rien à la bonne taille",
+            "Grixis Storm : deux dégâts au joueur, c'est peu"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Franc-tireur double-tir",

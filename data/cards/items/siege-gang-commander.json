@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "Quatre corps pour cinq manas, et deux dégâts par Gobelin sacrifié.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.8,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "burn"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Siege-Gang Commander apporte cinq points de force répartis sur quatre corps dès le tour 5, ce qui en fait à la fois un mur défensif, une armée difficile à gérer en un-pour-un et un moteur de burn/sacrifice intégré. Dans cedric_cube, il sert de pont entre Rakdos Sacrifice, les stratégies Blink et Big Red, capable de convertir ses propres jetons en 6 points de dégâts directs sur un planeswalker ou la tête adverse. À 5 manas après le tour pivot T3.5, il est toutefois lent sans accélération ni synergie de sacrifice ou de blink.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le pour stabiliser un plateau ou punir un adversaire qui joue des removals ciblés, puis gardez {1}{R} ouvert pour répondre aux removals adverses en sacrifiant un Gobelin en éphémère. S'il est menacé d'un vol ou d'un exil, n'hésitez pas à le sacrifier lui-même (c'est un Gobelin !) pour infliger 2 dégâts supplémentaires. Contre les decks à petits planeswalkers ou à créatures clés à 2 d'endurance, privilégiez les tirs ciblés plutôt que d'attaquer à l'aveugle.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Pioche",
+            "description": "Transforme chacun des trois jetons Gobelin 1/1 en deux cartes piochées pour seulement {1}, générant un avantage de cartes massif."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Permet de convertir gratuitement les quatre corps en 4 dégâts sans payer {1}{R}, tout en protégeant contre les effets de gain de vie ou d'exil."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Récursion",
+            "description": "En sacrifiant un jeton Gobelin pour réanimer Siege-Gang Commander en boucle, vous créez une usine à jetons et à dégâts quasi inarrêtable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fournit quatre corps en une carte et sert lui-même d'outlet de sacrifice pour les Gobelins."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Bon sommet de courbe anti-removal dans les versions midrange ou avec accélération."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "Anti-Tribal",
+            "description": "En nommant Gobelin, Plague Engineer tue instantanément tous les jetons 1/1 dès leur entrée et réduit Siege-Gang Commander à une simple 1/1."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "Nettoie proprement le commandant et tous ses jetons pour 3 manas et 2 points de vie, annulant son avantage de plateau."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Jetons",
+            "description": "Punissent les jetons 1/1 et compliquent la synergie Skullclamp en infligeant des dégâts à chaque pioche supplémentaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange basé sur le removal un-pour-un (Dimir Tempo, Orzhov) : quatre créatures en une carte épuisent leurs réponses.",
+            "Decks Planeswalkers : les jetons et la capacité activée mettent facilement la pression sur les loyautés."
+          ],
+          "unfavorable": [
+            "Combo rapide (Reanimator, Sneak Attack) : 5 manas pour des 1/1 ne suffisent pas à stopper un Griselbrand ou un Emrakul.",
+            "Contrôle avec sweepers bon marché (Toxic Deluge, Pyroclasm, The Meathook Massacre) : effacent toute la valeur du plateau d'un coup."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,10 +159,63 @@
         "burn"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Gobelins et jetons. Soutien pour Sacrifice et récursion. Siege-Gang Commander · DMR 436 · EN.",
+      "analysis": "Chaque removal laisse trois Gobelins et une source de dégâts. Avec du mana, huit points à distance. Une fin de partie et une défense dans la même carte.",
       "tier": "C-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez deux manas par Gobelin pour répondre aux balayages. Contre les petites créatures, il tient la table.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Quatre dégâts sans mana."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Quatre Gobelins de plus chaque tour."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Trois Gobelins de plus."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Un Gobelin contre un géant."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Six cartes."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Toute l'équipe, ou presque."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Cinq manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : huit dégâts en réponse au balayage",
+            "Tempo Dimir : quatre corps",
+            "Boros agression et initiative : des bloqueurs et des tirs"
+          ],
+          "unfavorable": [
+            "Grixis Storm : cinq manas",
+            "Anges et résurrection : volants à lien de vie"
+          ]
+        }
+      }
     }
   }
 }

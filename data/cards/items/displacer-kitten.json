@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 12.0).",
+    "summary": "Clignote un de vos permanents à chaque sort non-créature.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4,
+      "parity": 5,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,59 @@
         "cast-trigger-you"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un planeswalker activé plusieurs fois par tour, un Titan qui arrive à chaque Bauble : elle multiplie tout. Avec les bons artefacts, elle tourne sans fin. Quatre manas pour une 2/2, donc il faut la protéger ou gagner tout de suite.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-la avec un sort à zéro mana en main. Un artefact qui rapporte plus de mana qu'il ne coûte, clignoté, paye la suite.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 12.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "combo",
+            "description": "Remettez en main un Mox, relancez-le, Teferi clignote : une carte à chaque tour de boucle."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "sort gratuit",
+            "description": "Un clignotement pour zéro mana."
+          },
+          {
+            "cardName": "Coveted Jewel",
+            "synergyType": "combo",
+            "description": "Trois cartes et trois manas par sort."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "planeswalker",
+            "description": "Plusieurs activations par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Sur une 2/2 à quatre manas."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le tour entier."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : même matière, meilleur moteur",
+            "Gruul / Jund Lands & Dark Depths : rien pour l'arrêter",
+            "Mono-Green Ramp & Natural Order : dépasse leur valeur"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas sans défense",
+            "Dimir / Grixis Tempo & Disruption : removals et contres"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

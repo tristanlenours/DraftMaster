@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 4.0).",
+    "summary": "Une 2/1 à deux manas qui interdit les activations d'une carte nommée.",
     "roles": [
       "engine"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.8,
+      "developing": 4,
+      "parity": 3.2,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,43 @@
         "name-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le Revoker éteint Sol Ring, Jace, Walking Ballista ou Griselbrand : la bonne carte à nommer existe presque toujours. Un attaquant avec une réponse intégrée, jouable dans toutes les couleurs. Fragile, mais jamais sans intérêt.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Nommez ce qui est en jeu, pas ce que vous redoutez, sauf information précise. Les capacités de mana sont bloquées aussi.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 4.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "verrou",
+            "description": "Une source de mana en moins et une taxe en plus."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "information",
+            "description": "Nommez ce que vous avez vu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche et tout reprend."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Une moitié suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : éteint leur meilleure pierre",
+            "Izzet / Grixis Storm : nommez Lion's Eye Diamond"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : peu d'activations",
+            "Mono-Green Ramp & Natural Order : beaucoup de sources différentes"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +123,73 @@
         "name-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Haine chirurgicale incolore à 2 manas, Phyrexian Revoker verrouille n'importe quelle capacité activée d'une carte non-terrain, y compris les capacités de mana et les capacités de loyauté des 46 planeswalkers du cube. À la différence d'un simple bloqueur, il neutralise des moteurs vitaux comme Oko, Jace, Sneak Attack, Survival of the Fittest, Mana Vault ou Umezawa's Jitte tout en appliquant 2 points de pression. Son corps 2/1 artefact est cependant extrêmement fragile face au moindre removal.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Nommez la carte adverse en résolution (elle ne passe pas par la pile, l'adversaire ne peut donc pas répondre en voyant votre choix, mais peut détruire Revoker en réponse au sort). Sachez que Revoker bloque les capacités de mana (Grim Monolith, Basalt Monolith, Birds of Paradise, Rofellos), mais ne peut JAMAIS nommer un terrain (Gaea's Cradle, Strip Mine). En partie 1, nommez la menace déjà en jeu (planeswalker, équipement, Sneak Attack) ; en partie 2–3, jouez-le préventivement contre la carte maîtresse adverse connue.",
+        "keySynergies": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection de verrou",
+            "description": "Protège le fragile corps 2/1 pour maintenir indéfiniment le verrou sur un planeswalker ou un moteur clé adverse."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink & Réassignation",
+            "description": "Permet de réinitialiser le nom choisi sur Phyrexian Revoker lorsque l'adversaire joue une nouvelle menace à capacités activées."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Récursion",
+            "description": "Rejoue Phyrexian Revoker depuis le cimetière pour verrouiller à nouveau un planeswalker ou un artefact dominant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 4.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Perturbe les planeswalkers et équipements adverses tout en restant un attaquant à 2 manas jouable dans toutes les couleurs."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C",
+            "winrateOrScore": "Score 4.0",
+            "comment": "Outil utilitaire artefact qui coupe Dack Fayden ou un planeswalker gênant avant d'être sacrifié à Tinker."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping létal",
+            "description": "Élimine immédiatement la 2/1 avec son ping d'arrivée et libère la carte verrouillée."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Removal répétable",
+            "description": "Si ce n'est pas Wrenn and Six qui est nommé, son -1 détruit Revoker gratuitement dès le T2."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Removal efficace",
+            "description": "Gère Revoker sous ses deux types (créature et artefact) pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Superfriends : éteint complètement Jace, Teferi, Oko ou The One Ring pour seulement 2 manas.",
+            "Sneak Attack / Show and Tell et Golgari Survival : coupe net Sneak Attack, Survival of the Fittest ou Goblin Bombardment."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : corps 2/1 facilement éliminé au combat ou par le moindre ping, avec peu de cibles décisives à verrouiller."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -128,10 +204,48 @@
         "name-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Phyrexian Revoker · 2XM 282 · EN.",
+      "analysis": "Le Revoker éteint Sol Ring, Jace, Walking Ballista ou Griselbrand : la bonne carte à nommer existe presque toujours. Un attaquant avec une réponse intégrée, jouable dans toutes les couleurs. Fragile, mais jamais sans intérêt.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Nommez ce qui est en jeu, pas ce que vous redoutez, sauf information précise. Les capacités de mana sont bloquées aussi.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "verrou",
+            "description": "Une source de mana en moins et une taxe en plus."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "information",
+            "description": "Nommez ce que vous avez vu."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche et tout reprend."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Une moitié suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : éteint leur meilleure pierre",
+            "Contrôle Azorius : éteint le planeswalker",
+            "Grixis Storm : nommez Lion's Eye Diamond"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : peu d'activations",
+            "Ramp et Natural Order : beaucoup de sources différentes"
+          ]
+        }
+      }
     }
   }
 }

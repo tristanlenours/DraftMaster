@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.2).",
+    "summary": "Trois points de force, et personne ne pioche plus d'une carte.",
     "roles": [
       "beater"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 4.2,
+      "parity": 3.4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "hatebear"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Spirit of the Labyrinth est l'une des kryptonites majeures de ce cube contre tous les decks bleus et Simic basés sur la pioche (Brainstorm, Ponder, Fact or Fiction, Consecrated Sphinx, Memory Deluge, Griselbrand). Avec ses 3 de force pour 2 manas, elle ne se contente pas de verrouiller la pioche : elle impose une horloge agressive dès le tour 2 en Boros Aggro ou White Weenie. Ses limites sont son endurance de 1, la symétrie de son effet (évitez les moteurs de pioche dans votre propre deck) et son type Enchantement qui l'expose aux anti-enchantements.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 2 contre les decks bleus pour transformer immédiatement Brainstorm, Ponder et Fact or Fiction en cartes quasiment mortes (note : Dark Confidant et Palace Jailer/impulsive draw ne sont pas bloqués sauf la pioche du monarque en fin de tour !). En revanche, ne l'attaquez pas imprudemment dans un jeton 1/1 si son verrou paralyse la main adverse : sa survie vaut souvent bien plus que 3 dégâts. Rappelez-vous que l'adversaire peut tout de même piocher une carte pendant VOTRE tour (par exemple avec un cantrip éphémère).",
+        "keySynergies": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Indispensable pour protéger ses 1 d'endurance contre les pings et removals afin de maintenir le verrou de pioche."
+          },
+          {
+            "cardName": "Fateful Absence",
+            "synergyType": "Synergie anti-pioche",
+            "description": "Empêche l'adversaire de sacrifier son jeton Indice pour piocher pendant son propre tour, réduisant fortement l'inconvénient du removal."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Verrou de hatebears",
+            "description": "Combine taxe de mana et interdiction de piocher pour étouffer complètement les decks Izzet, Azorius et Simic."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Attaquant 3/1 au tour 2 qui paralyse les cantrips bleus, les moteurs de pioche et même Griselbrand."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Excellent hatebear contre les decks contrôle/bleu, mais attention à ne pas bloquer vos propres effets de pioche (Night's Whisper, Dark Confidant n'est pas de la pioche)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping létal",
+            "description": "Son ping d'arrivée à 1 dégât élimine immédiatement Spirit of the Labyrinth dès le tour 2."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Anti-X/1 récurrent",
+            "description": "Le -1 de Wrenn and Six détruit ses 1 d'endurance gratuitement et libère la pioche adverse."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "Anti-enchantement ETB",
+            "description": "Spirit of the Labyrinth étant une créature-enchantement, Loran la détruit dès son arrivée en jeu tout en laissant un corps 2/1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Izzet Spells : paralyse Brainstorm, Ponder, Fact or Fiction, Treasure Cruise, Memory Deluge et Consecrated Sphinx.",
+            "Dimir Reanimator (Griselbrand) : empêche Griselbrand de piocher 7 cartes après sa phase de pioche normale !"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Boros Aggro : son effet statique ne gêne presque pas les decks créatures et son corps 3/1 échange facilement contre un 1-drop.",
+            "Dimir Tempo & Rakdos Sacrifice : trop vulnérable aux pings à 1 dégât (Orcish Bowmasters, Goblin Bombardment)."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

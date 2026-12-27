@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 41.0).",
+    "summary": "Une 1/2 à un mana qui protège une autre créature chaque tour.",
     "roles": [
       "bomb"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 4,
+      "parity": 4.4,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "gives-evasion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Giver of Runes est l'un des meilleurs tours 1 protecteurs du cube, sécurisant vos menaces clés dès le T2 avant le tour pivot (T3-T4). Contrairement à Mother of Runes, elle ne peut pas se cibler elle-même mais son endurance de 2 survit aux pings à 1 dégât et sa protection contre l'incolore bloque aussi bien les artefacts-créatures (Wurmcoil Engine, Blightsteel Colossus) que les Eldrazi ou les équipements adverses.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la T1 pour qu'elle soit dégagée quand votre menace T2-T3 arrive en jeu, et gardez son activation ouverte en réponse au removal adverse ou après la déclaration des attaquants pour rendre une créature imblocable. Attention au piège classique : donner la protection contre l'incolore à une créature équipée fait tomber immédiatement ses équipements !",
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "protection",
+            "description": "Protège Stoneforge Mystic T2 contre tout removal ciblé pour garantir la triche de Batterskull ou Kaldra Compleat au T3."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "combat",
+            "description": "Permet à Adeline d'attaquer sans risque face à de gros bloqueurs tout en générant des jetons chaque tour."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "lock",
+            "description": "En duo sur le champ de bataille, Mother protège Giver tandis que Giver protège vos autres menaces, créant un verrou quasi infranchissable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Protège vos moteurs de jetons et rend un gros attaquant imblocable pour conclure."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Sécurise Stoneforge Mystic au T2 puis fait passer vos porteurs d'équipement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Comme Giver of Runes ne peut pas se protéger elle-même, un simple Lightning Bolt l'élimine dès le T1 avant qu'elle ne devienne gênante."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "sweeper",
+            "description": "Inflige 2 dégâts à toutes les créatures sans cibler, tuant Giver of Runes et ignorant la protection sur une seule cible."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "sweeper",
+            "description": "Les malus -X/-X non ciblés contournent totalement la protection et nettoient tout le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Disruption : rend les removals ciblés inefficaces et permet de contourner Baleful Strix en combat.",
+            "Tinker & Artifact Ramp : la protection contre l'incolore traverse les gros bloqueurs artefacts comme Wurmcoil Engine ou Myr Battlesphere."
+          ],
+          "unfavorable": [
+            "Azorius Control : les sweepers sans cible (Wrath of God, Supreme Verdict) neutralisent totalement son effet.",
+            "Orzhov Midrange & Recursion : les édits, Toxic Deluge et removals de masse contournent la protection ciblée."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,10 +159,63 @@
         "gives-evasion"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Stoneforge et équipements. Giver of Runes · SLD 1463 · EN.",
+      "analysis": "Mother of Runes qui protège aussi contre l'incolore, mais pas elle-même. Chaque removal coûte deux cartes à l'adversaire. Une créature devient aussi imblocable pour un tour.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 1. Protégez en réponse, ou à votre tour pour passer un bloqueur.",
+        "keySynergies": [
+          {
+            "cardName": "Hero of Bladehold",
+            "synergyType": "protection",
+            "description": "Survit jusqu'à l'attaque et passe."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "soutien",
+            "description": "Protection incolore fait tomber l'équipement : nommez une couleur."
+          },
+          {
+            "cardName": "Baneslayer Angel",
+            "synergyType": "protection",
+            "description": "La seule question est réglée."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "courbe",
+            "description": "Un bloqueur en attendant."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "protection",
+            "description": "La combo se fait en sécurité."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches, et elle ne se protège pas."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "Ne vise pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : chaque removal demande deux cartes",
+            "Tempo Dimir : même chose",
+            "Ramp et Natural Order : rend un attaquant imblocable"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : petits dégâts sur elle",
+            "Grixis Storm : sans effet"
+          ]
+        }
+      }
     }
   }
 }

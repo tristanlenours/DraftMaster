@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
+    "summary": "Deux manas pour n'importe quelle créature de n'importe quel cimetière : la réanimation de référence.",
     "roles": [
       "bomb"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.8,
+      "developing": 4.6,
+      "parity": 4.4,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,48 @@
         "intervening-if-clause"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec Reanimate et Exhume, Animate Dead forme le socle du deck de réanimation. Elle prend aussi les créatures adverses mortes, ce qui la rend jouable même dans un simple deck noir. Le malus de -1/-0 ne change rien ; la dépendance à un enchantement fragile, si.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2 après une défausse ou un Entomb, foncez : attendre donne une réponse à l'adversaire. Dans un deck de valeur, gardez-la pour la meilleure créature détruite, chez vous ou en face.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Tour 1 Entomb, tour 2 Griselbrand : le départ classique du deck."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "réanimation",
+            "description": "Pioche sept cartes tout de suite, enchantement détruit ou non."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "défausse",
+            "description": "Deux cartes mieux et deux monstres au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature ne touche jamais la table."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantement",
+            "description": "Détruit l'enchantement, la créature est sacrifiée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : aucune réponse au tour 2",
+            "Boros / Red Aggro & Initiative : un monstre lien de vie clôt la course"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres et haine de cimetière à bas coût",
+            "Azorius Blink / Value : Containment Priest et Solitude y sont chez elles"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -191,10 +219,52 @@
         "intervening-if-clause"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Animate Dead · PD3 16 · EN.",
+      "analysis": "Avec Reanimate et Exhume, Animate Dead forme le socle du deck de réanimation. Elle prend aussi les créatures adverses mortes, ce qui la rend jouable même dans un simple deck noir. Le malus de -1/-0 ne change rien ; la dépendance à un enchantement fragile, si.",
       "tier": "A+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Au tour 2 après une défausse ou un Entomb, foncez : attendre donne une réponse à l'adversaire. Dans un deck de valeur, gardez-la pour la meilleure créature détruite, chez vous ou en face.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Tour 1 Entomb, tour 2 Griselbrand : le départ classique du deck."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "réanimation",
+            "description": "Pioche sept cartes tout de suite, enchantement détruit ou non."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "défausse",
+            "description": "Deux cartes mieux et deux monstres au cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature ne touche jamais la table."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantement",
+            "description": "Détruit l'enchantement, la créature est sacrifiée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : aucune réponse au tour 2",
+            "Boros agression et initiative : un monstre lien de vie clôt la course"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : contres et haine de cimetière à bas coût",
+            "Blink et Kiki-Jiki : Containment Priest et Solitude y sont chez elles"
+          ]
+        }
+      }
     }
   }
 }

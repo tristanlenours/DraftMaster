@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.3).",
+    "summary": "Un volant surprise, ou une capacité contrecarrée et une carte.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -57,10 +57,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,69 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Nimble Obstructionist est un couteau suisse bleu au tour pivot T3 : soit une 3/1 Flash Vol qui met la pression sur les planeswalkers et attaque en évasion, soit un Stifle incassable par contre-sort classique via son Recyclage à {2}{U} qui se remplace par une carte. Dans un cube Vintage unpowered rempli de fetchlands, de 46 planeswalkers et de déclencheurs dévastateurs (Emrakul, Archon of Cruelty, Sneak Attack, Stoneforge Mystic), cette polyvalence lui donne une vraie valeur tactique. Son corps 3/1 reste toutefois fragile face au moindre ping.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne vous précipitez pas pour la jouer en créature T3 si l'adversaire prépare une grosse capacité activée ou déclenchée : gardez {2}{U} ouvert en fin de tour pour soit la poser en Flash, soit recycler en réponse à un fetchland (surtout si l'adversaire manque de mana), une capacité de Sneak Attack, un ultime de planeswalker ou le déclencheur d'ETB d'un Archon of Cruelty. Comme le Recyclage est une capacité activée, Counterspell ou Mana Drain ne peuvent pas l'empêcher !",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "synergy",
+            "description": "Permet de jouer un plan 100 % éphémère au T3–T4 en gardant toujours le mana ouvert pour punir le jeu adverse."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "protection",
+            "description": "Protège son corps 3/1 fragile contre un removal ciblé tout en permettant des blocs surprises en Flash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.3",
+            "comment": "Flash à 3 de force pour menacer les planeswalkers ou contrer une capacité critique sans perdre de carte."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "C",
             "winrateOrScore": "Score 20.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse inattendue aux fetchlands, ultimes de planeswalkers et déclencheurs d'ETB tout en piochant une carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Élimine instantanément son endurance de 1 si vous la posez en jeu, et punit la pioche du Recyclage."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Gère la créature pour 1 mana en créant un fort retard de tempo."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Empêche de piocher la carte sur le Recyclage pendant le tour où vous avez déjà pioché, vous privant du remplacement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell & Green Ramp : peut contrer l'activation de Sneak Attack, l'ETB d'un titan/Archon ou l'activation de Natural Order/Craterhoof.",
+            "Azorius Control / Superfriends : met la pression sur les planeswalkers en Flash ou contre un ultime décisif."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Rakdos Sacrifice : 1 d'endurance la rend vulnérable aux jetons, Goblin Bombardment et petits burns."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

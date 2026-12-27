@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2015) ; score calibré sur l'Elo CubeCobra (1315, 19780 picks).",
+    "summary": "Une 3/4 qui rend une créature du cimetière à chaque fin de tour.",
     "roles": [
       "engine",
       "synergy_enabler"
@@ -54,10 +54,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1,
+      "developing": 4.2,
+      "parity": 5,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,63 @@
         "regrowth-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Meren of Clan Nel Toth · SLD 52 · EN.",
+      "analysis": "En main dès le premier tour, puis directement en jeu quand assez de créatures sont mortes. L'expérience reste, même si Meren meurt. La reine du noir-vert à sacrifices.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Même à zéro expérience, une créature retourne en main chaque tour. Sacrifiez à votre tour, reprenez à la fin.",
+        "keySynergies": [
+          {
+            "cardName": "Birthing Pod",
+            "synergyType": "sacrifice",
+            "description": "Une expérience et une créature par tour."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Une mort et un retour de plus."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "boucle",
+            "description": "Une carte de plus chaque tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Autant d'expérience que de corps."
+          },
+          {
+            "cardName": "Shriekmaw",
+            "synergyType": "boucle",
+            "description": "Un removal par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "L'expérience reste, elle non."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Plus rien à ramener."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une créature par tour",
+            "Sacrifice et récursion : au miroir, un meilleur moteur",
+            "Tempo Dimir : gagne l'attrition"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lente",
+            "Réanimation : haine de cimetière partagée"
+          ]
+        }
+      }
     }
   }
 }

@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 43.0).",
+    "summary": "Chaque arrivée et chaque attaque coûtent à l'adversaire une créature, une carte et trois points de vie. La meilleure cible de réanimation contre un plateau.",
     "roles": [
       "card_advantage"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1,
+      "developing": 2.5,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,47 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Archon of Cruelty gagne même s'il meurt aussitôt : sacrifice, défausse, trois points de vie dans chaque sens et une pioche sont déjà acquis. C'est ce qui le distingue de Griselbrand, qu'un Swords to Plowshares bien placé peut neutraliser. Une seule attaque suffit en général à refermer la partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "N'essayez pas de le lancer à huit manas : draftez-le avec au moins trois moyens de le mettre en jeu. Contre une seule créature adverse, l'arrivée la supprime sans la cibler, ce qui passe à travers les protections.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Huit points de vie à payer, trois rendus aussitôt : au tour 2, l'échange est gagnant."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "L'arrivée et l'attaque déclenchent toutes les deux : deux sacrifices, deux défausses, douze points de dégâts avec les 6 du combat."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Le duo Entomb puis Animate Dead le met en jeu au tour 2 ou 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Posée en réponse, elle l'exile avant même son arrivée."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Limite la casse après le premier déclenchement, sans effacer la perte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : deux ressources et une menace en moins, ils ne s'en remettent pas",
+            "Mono-Green Ramp & Natural Order : sacrifice sans cible contre leur gros monstre isolé"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop lent si les pièces n'arrivent pas ensemble"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -195,10 +222,51 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Réanimation. Soutien pour Sneak and Show. Archon of Cruelty · DSC 371 · EN.",
+      "analysis": "Archon of Cruelty gagne même s'il meurt aussitôt : sacrifice, défausse, trois points de vie dans chaque sens et une pioche sont déjà acquis. C'est ce qui le distingue de Griselbrand, qu'un Swords to Plowshares bien placé peut neutraliser. Une seule attaque suffit en général à refermer la partie.",
       "tier": "A",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "N'essayez pas de le lancer à huit manas : draftez-le avec au moins trois moyens de le mettre en jeu. Contre une seule créature adverse, l'arrivée la supprime sans la cibler, ce qui passe à travers les protections.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Huit points de vie à payer, trois rendus aussitôt : au tour 2, l'échange est gagnant."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "L'arrivée et l'attaque déclenchent toutes les deux : deux sacrifices, deux défausses, douze points de dégâts avec les 6 du combat."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Le duo Entomb puis Animate Dead le met en jeu au tour 2 ou 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Posée en réponse, elle l'exile avant même son arrivée."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Limite la casse après le premier déclenchement, sans effacer la perte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : deux ressources et une menace en moins, ils ne s'en remettent pas",
+            "Ramp et Natural Order : sacrifice sans cible contre leur gros monstre isolé"
+          ],
+          "unfavorable": [
+            "Boros agression et initiative : trop lent si les pièces n'arrivent pas ensemble"
+          ]
+        }
+      }
     }
   }
 }

@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.1).",
+    "summary": "Détruit un terrain au tour 2, au moment où cela fait le plus mal.",
     "roles": [
       "premium_removal"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 3.4,
+      "parity": 2,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,75 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort historique de destruction de terrain à {B}{B} qui vise à asphyxier les bases de mana gourmandes (Triomes, bilands, Ancient Tomb, Gaea's Cradle) avant le tour pivot T3-T4. Dans un cube de 720 cartes rempli d'accélérateurs à 1 mana, d'artefacts et de decks à courbe basse, Sinkhole est toutefois très dépendant du fait de commencer la partie et perd presque toute valeur en milieu de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Sinkhole en main de départ surtout lorsque vous êtes sur le play (premier joueur) et ciblez prioritairement les terrains produisant plusieurs manas (Ancient Tomb, Gaea's Cradle) ou la couleur secondaire d'un deck multicolore. Combinez-le avec Dark Ritual au tour 1 ou avec Wasteland/Strip Mine pour empêcher l'adversaire de jamais atteindre 3 manas. Évitez de le garder en main contre un deck bourré de mana dorks ou de cailloux à 0-2 manas.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "Accélération",
+            "description": "Permet un Sinkhole dès le tour 1 sur le play, souvent synonyme de verrouillage immédiat si l'adversaire a gardé une main à deux terrains."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Synergie",
+            "description": "Cumule les destructions de terrains aux tours 2 et 3 pour empêcher totalement l'adversaire d'atteindre son tour pivot."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Synergie",
+            "description": "Complète le plan de déni de mana contre les nombreuses bases multicolores (bilands, shocklands, triomes) du cube."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable dans un plan de déni de mana appuyé par Strip Mine, Wasteland et Armageddon, mais fragile en topdeck."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Synergise avec Strip Mine et Wrenn and Six en Jund/Golgari pour priver les decks contrôle de leurs couleurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Récursion",
+            "description": "Annule totalement votre investissement en récupérant le terrain détruit tour après tour avec son -1."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "Accélération",
+            "description": "Fournit le mana et les couleurs nécessaires indépendamment du terrain détruit, rendant Sinkhole très lent."
+          },
+          {
+            "cardName": "Mox Diamond",
+            "synergyType": "Accélération",
+            "description": "Accélère l'adversaire dès le tour 1 hors de portée d'un simple Sinkhole au tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et decks 3-4 couleurs : briser une couleur clé ou un terrain à 2 manas au tour 2 retarde drastiquement leurs sweepers et planeswalkers.",
+            "Green Ramp & Natural Order (sans dork T1) : détruire Gaea's Cradle ou un terrain clé avant T4 coupe leur explosivité."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : payer {B}{B} sans toucher le plateau au tour 2 laisse l'adversaire dérouler sa courbe à 1-2 manas.",
+            "Tinker & Artifact Ramp : les monolithes et accélérateurs artefacts rendent la perte d'un terrain anecdotique."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

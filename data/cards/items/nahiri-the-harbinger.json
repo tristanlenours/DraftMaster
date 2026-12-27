@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.4).",
+    "summary": "Trie la main, exile ce qui est engagé, et appelle Emrakul au troisième tour.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -55,10 +55,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 1,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -73,21 +73,58 @@
         "tutor-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Loyauté quatre, plus deux par tour : l'ultime arrive deux tours après elle. En attendant, elle exile un attaquant ou un enchantement. Avec un seul géant dans le deck, elle gagne sans autre aide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Montez si la table est calme, exilez l'attaquant sinon. La défausse facultative prépare aussi une réanimation.",
+        "keySynergies": [
           {
-            "colors": [
-              "R",
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.4",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "ultime",
+            "description": "Cherchée, célérité, annihilateur 6."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "protection",
+            "description": "Un tour de calme de plus."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière dès le premier +2."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "ultime",
+            "description": "Une attaque suffit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un exil par tour ne suffit pas."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par sélection."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : exile l'enchantement",
+            "Mono-Blue / Colorless Artifacts & Tinker : exile l'artefact engagé"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop d'attaquants",
+            "Izzet / Grixis Storm : deux tours de trop"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -103,21 +140,75 @@
         "tutor-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Nahiri, the Harbinger est un planeswalker Boros à 4 manas axé sur la sélection de main (+2 défausse puis pioche), l'exil ciblé (-2 sur enchantement, artefact engagé ou créature engagée) et un ultime (-8) qui pose directement un monstre ou un artefact depuis la bibliothèque avec la célérité. Elle brille particulièrement dans les decks Jeskai ou Mardu qui exploitent le cimetière ou disposent d'une cible dévastatrice comme Emrakul ou Blightsteel Colossus.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez souvent le +2 dès son arrivée pour la faire passer à 6 de loyauté : elle devient alors très difficile à tuer par le combat et vous permet de recycler vos terrains en trop ou de défausser des cartes à récurrence. Son -2 exile uniquement les créatures et artefacts ENGAGÉS (mais n'importe quel enchantement), donc attendez que l'adversaire attaque ou engage son artefact avant de frapper.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "combo",
+            "description": "La cible ultime rêvée du -8 : arrive avec la célérité, annihile 6 permanents et inflige 15 dégâts en un seul coup."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "combo",
+            "description": "Tutorisé par le -8 avec la célérité et l'infection, il tue instantanément l'adversaire sur une seule attaque."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "value",
+            "description": "Défausser Lingering Souls sur le +2 de Nahiri génère un pur avantage de cartes en fournissant des bloqueurs volants via le flashback."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "BOROS AGGRO EQUIPMENT",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 20.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "En Jeskai Control, filtre les terrains superflus, exile les menaces engagées et menace un ultime létal en 3 tours."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.4",
+            "comment": "En splash rouge (Mardu), son +2 alimente Lingering Souls et Unburial Rites tout en montant vite à 6 de loyauté."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "removal",
+            "description": "Attaque avec célérité et met une pression constante sur la loyauté de Nahiri sans que son -2 puisse la gérer avant qu'elle n'ait frappé."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à l'ultime (-8), elle exile définitivement la créature tutored par Nahiri."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Élimine Nahiri en éphémère pour 2 manas même si elle vient de monter à 6 de loyauté avec son +2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (son +2 génère de la sélection, son -2 exile Detention Sphere ou un artefact clé, et l'ultime met une horloge courte)",
+            "Golgari Rock & Survival (exile Survival of the Fittest ou une grosse créature après son attaque)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (submergée par des créatures rapides avant de pouvoir rentabiliser son +2)",
+            "Dimir Tempo & Disruption (facilement contrée à 4 manas ou punie par Orcish Bowmasters sur son +2 de pioche)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -132,10 +223,63 @@
         "tutor-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Nahiri, the Harbinger · MED WS7 · EN.",
+      "analysis": "Loyauté quatre, plus deux par tour : l'ultime arrive deux tours après elle. En attendant, elle exile un attaquant ou un enchantement. Avec un seul géant dans le deck, elle gagne sans autre aide.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Montez si la table est calme, exilez l'attaquant sinon. La défausse facultative prépare aussi une réanimation.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "ultime",
+            "description": "Cherchée, célérité, annihilateur 6."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "protection",
+            "description": "Un tour de calme de plus."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière dès le premier +2."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "ultime",
+            "description": "Une attaque suffit."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un exil par tour ne suffit pas."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par sélection."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un ultime en deux tours",
+            "Sneak and Show : exile l'enchantement",
+            "Tinker et artefacts : exile l'artefact engagé"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop d'attaquants",
+            "Grixis Storm : deux tours de trop"
+          ]
+        }
+      }
     }
   }
 }

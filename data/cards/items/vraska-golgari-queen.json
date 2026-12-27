@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Vraska, Golgari Queen est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Détruit un petit permanent ou change un permanent en carte, pour quatre manas.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.4,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -156,21 +156,65 @@
         "sacrifice-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Vraska, Golgari Queen est un planeswalker de valeur solide à 4 manas qui combine un moteur de pioche (+2 en sacrifiant un terrain superflu ou un jeton) et un Abrupt Decay intégré (-3 sur tout permanent non-terrain de coût ≤ 3). Arrivant juste au-delà du Tour Pivot T3.5, elle brille dans les guerres d'attrition de Golgari Rock où sacrifier un mana dork obsolète ou un terrain en trop creuse rapidement l'écart en cartes. Sa limite est de ne pas se protéger seule avec son +2 si vous n'avez pas déjà un plateau établi.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne posez Vraska au tour 4 que si vous pouvez soit éliminer immédiatement une menace gênante avec son -3 (Oko, Teferi, Dack, Jitte, Liliana), soit protéger sa haute loyauté (6 après un +2) derrière des bloqueurs. En milieu de partie, n'hésitez jamais à sacrifier un terrain superflu, un mana dork ou un jeton Indice/Serpent sur son +2 : gagner 1 point de vie et piocher une carte chaque tour enterre progressivement l'adversaire. Son ultime -9 devient une vraie menace si vous contrôlez le moindre bloqueur évasif ou jeton.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "synergy",
+            "description": "Génère un jeton Serpent 1/1 gratuit chaque tour pour alimenter le +2 de Vraska sans sacrifier vos vraies ressources."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "synergy",
+            "description": "Permet de sacrifier vos jetons Indice sur le +2 de Vraska pour piocher gratuitement et gagner 1 point de vie sans payer {2}."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "synergy",
+            "description": "Fournit un flux infini de jetons Fée à sacrifier, tandis que le +1 point de vie de Vraska compense exactement la perte de vie de Bitterblossom."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "C-",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
             "winrateOrScore": "Score 20.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente machine d'attrition : recycle vos elfes de mana et terrains excédentaires en cartes tout en gérant les moteurs à ≤ 3 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "counter",
+            "description": "Arrive avec la célérité pour infliger 4 dégâts immédiats à Vraska, la tuant sur place si elle vient d'activer son -3 ou la menaçant directement."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Punit durement un planeswalker à 4 manas pour un faible investissement de tempo."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "counter",
+            "description": "Élimine Vraska pour seulement 2 manas en éphémère même lorsqu'elle monte à 6 de loyauté sur son +2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : convertit vos terrains en trop en cartes fraîches tout en détruisant les permanents utilitaires à ≤ 3 manas.",
+            "Tinker & Artifact Ramp : son -3 brise les monolithes et moteurs artefacts dès son arrivée."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : sans capacité créant de bloqueurs, elle souffre face aux créatures rapides et au burn.",
+            "Sneak Attack / Show and Tell : son -3 ne touche aucune menace majeure ni Sneak Attack, la rendant trop lente."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -185,10 +229,58 @@
         "sacrifice-outlet"
       ],
       "scoreModifier": 0,
-      "analysis": "Vraska, Golgari Queen · MED GR8 · EN.",
+      "analysis": "Elle règle un problème à trois manas ou moins et reste en jeu à un. Ensuite, chaque terrain inutile devient une carte. Une valeur sûre du noir-vert.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Cible en face : -3. Sinon, +2 en sacrifiant un terrain en trop, un jeton ou une créature usée.",
+        "keySynergies": [
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "sacrifice",
+            "description": "Une Fée, une carte et un point de vie par tour."
+          },
+          {
+            "cardName": "Ramunap Excavator",
+            "synergyType": "sacrifice",
+            "description": "Le terrain sacrifié se rejoue."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "sacrifice",
+            "description": "Revient encore une fois."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "soutien",
+            "description": "Une créature sacrifiée peut revenir."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Si elle arrive sur une table déjà large."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : tue presque toute leur courbe",
+            "Stoneforge et équipements : détruit l'équipement",
+            "Contrôle Azorius : une carte par tour"
+          ],
+          "unfavorable": [
+            "Grixis Storm : quatre manas",
+            "Réanimation : géants trop chers pour elle"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Vraska, reine des Golgari",

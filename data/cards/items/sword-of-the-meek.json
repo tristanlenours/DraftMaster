@@ -39,7 +39,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Une épée qui revient chaque fois qu'une 1/1 arrive : la moitié d'une combo.",
     "roles": [
       "engine"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.4,
+      "developing": 2.4,
+      "parity": 4.6,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,54 @@
         "toughness-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec Thopter Foundry, un Mécanoptère et un point de vie par mana, sans limite. Seule, un équipement médiocre. À prendre seulement avec la Fonderie ou les tuteurs pour la trouver.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Mettez-la au cimetière plutôt que de payer deux manas. Goblin Engineer le fait très bien.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Thopter Foundry",
+            "synergyType": "combo",
+            "description": "Un volant et un point de vie par mana."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "cimetière",
+            "description": "Directement au cimetière."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "combo",
+            "description": "Chaque Mécanoptère paie le suivant : infini."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Revient à chaque Fée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Exilée au lieu d'aller au cimetière."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Retirée en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : des bloqueurs et de la vie sans fin",
+            "Azorius Blink / Value : ils n'arrivent pas à l'arrêter",
+            "Mono-Green Ramp & Natural Order : une armée volante"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lente",
+            "Dimir / Grixis Reanimator : leur haine de cimetière vous touche"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

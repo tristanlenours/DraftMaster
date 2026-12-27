@@ -46,7 +46,7 @@
     "titou_arena_peasant_plus"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 5.0).",
+    "summary": "Une 3/1 à deux manas qui grandit quand vos artefacts partent.",
     "roles": [
       "engine"
     ],
@@ -57,7 +57,7 @@
       "opening": 4,
       "developing": 4.2,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,49 @@
         "unique-type-line"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contre un planeswalker, un attaquant célérité, défense talismanique et piétinement. Sinon, un corps qui profite de chaque Bauble utilisée. Un bon deux manas incolore pour les artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attaquez tôt. En fin de vie, sacrifiez-le pour ses points de force en points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 5.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mishra's Bauble",
+            "synergyType": "marqueurs",
+            "description": "Un marqueur et un regard gratuits."
+          },
+          {
+            "cardName": "Urza's Bauble",
+            "synergyType": "marqueurs",
+            "description": "Même effet."
+          },
+          {
+            "cardName": "Kuldotha Forgemaster",
+            "synergyType": "sacrifice",
+            "description": "Deux ou trois marqueurs d'un coup."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche au départ."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Deux façons de le tuer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : Jace et Narset lui donnent la défense talismanique",
+            "Mono-Blue / Colorless Artifacts & Tinker : nourri par les mêmes cartes",
+            "Gruul / Jund Lands & Dark Depths : rapide"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une endurance de 1",
+            "Azorius Blink / Value : exil"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -103,20 +132,155 @@
         "unique-type-line"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature artefact légendaire 3/1 pour {2}, Syr Ginger, the Meal Ender est un contre-outil sur-mesure dans ce cube qui compte 46 planeswalkers : dès que l'adversaire en contrôle un, elle gagne célérité, piétinement et défense talismanique pour l'abattre immédiatement. De plus, elle grossit (+1/+1 et Regard 1) à chaque artefact que vous envoyez au cimetière depuis le champ de bataille (Trésors, Indices, cailloux sacrifiés, Skullclamp). Hors de ces deux contextes, une simple 3/1 pour 2 manas reste très fragile face aux pings.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre un deck riche en planeswalkers, gardez parfois Syr Ginger en main au T3–T4 pour la lancer avec célérité et défense talismanique le tour où l'adversaire pose Jace, Teferi ou Oko, et tuer le planeswalker hors de portée des removals ciblés. Dans un deck à jetons artefacts (Fable of the Mirror-Breaker, Tireless Tracker, Thraben Inspector, Ragavan), sacrifiez vos Trésors et Indices pendant le combat pour la faire grossir hors de portée d'un bloqueur ou d'un burn. Sa capacité de sacrifice pour gagner des points de vie sert de plan de secours contre burn.",
+        "keySynergies": [
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "Synergie Trésors",
+            "description": "Les jetons Trésor générés par le Gobelin et sacrifiés font grossir Syr Ginger tout en lissant vos pioches via Regard 1."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "Synergie Indices",
+            "description": "Chaque jeton Indice sacrifié donne un marqueur +1/+1 et Regard 1 à Syr Ginger en plus de piocher."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "Synergie Trésors",
+            "description": "Produit des Trésors dès le T2 qui alimentent immédiatement la croissance de Syr Ginger."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 5.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Chasseuse de planeswalkers redoutable et menace agressive à 2 manas qui profite des Trésors et Indices."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C",
+            "winrateOrScore": "Score 5.0",
+            "comment": "Profite des sacrifices d'artefacts (Mind Stone, Tinker, Trésors) et protège vos points de vie si besoin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping létal",
+            "description": "Tant qu'aucun planeswalker adverse n'est en jeu, le ping d'arrivée tue instantanément Syr Ginger (3/1)."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Interaction spécifique",
+            "description": "Attention à l'interaction : si Wrenn and Six est en jeu, Syr Ginger a la défense talismanique et ne peut PAS être ciblée par son -1 ; en revanche, Toxic Deluge ou Pyroclasm la détruisent sans cibler."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "Sweeper non ciblé",
+            "description": "Contourne la défense talismanique et détruit Syr Ginger (tant qu'elle a moins de 3 d'endurance) sans cibler."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Superfriends (46 planeswalkers dans le cube) : devient une 3/1 célérité, piétinement, hexproof qui exécute les planeswalkers adverses."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice et Boros Aggro (sans planeswalkers) : sans défense talismanique, son endurance de 1 succombe au moindre ping ou bloqueur 1/1."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "F",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Syr Ginger, the Meal Ender est une 3/1 pour deux manas qui grossit et regarde la carte du dessus chaque fois qu'un autre de vos artefacts va au cimetière. Dans un deck à jetons Sang, Nourriture ou Trésor, elle devient vite énorme. Sa célérité et sa défense talismanique, réservées aux parties contre un planeswalker, ne servent presque jamais ici : le cube n'en contient qu'un.",
+      "pedagogy": {
+        "howToPlay": "Ne la posez pas au tour 2 sans soutien : avec 1 d'endurance, elle meurt à tout. Attendez de pouvoir sacrifier un artefact aussitôt après. Si l'adversaire la vise, deux manas la transforment en points de vie, à condition qu'elle ne soit pas arrivée ce tour-ci.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Moteur",
+            "description": "Un marqueur et un regard sur le dessus à chaque sacrifice d'artefact."
+          },
+          {
+            "cardName": "Bloodtithe Harvester",
+            "synergyType": "Sang",
+            "description": "Le jeton Sang utilisé la fait grandir."
+          },
+          {
+            "cardName": "Tough Cookie",
+            "synergyType": "Nourriture",
+            "description": "Apporte deux artefacts à sacrifier pour une seule carte."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 5.0",
+            "comment": "Le deck sacrifie des artefacts presque à chaque tour."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B+",
+            "winrateOrScore": "Score 5.0",
+            "comment": "Les Nourritures la font grandir tout en vous soignant."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "D+",
+            "winrateOrScore": "Score 5.0",
+            "comment": "Une 3/1 sans capacité utile dans ce deck."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Burst Lightning",
+            "synergyType": "Removal",
+            "description": "Un mana suffit tant qu'elle n'a pas de marqueurs."
+          },
+          {
+            "cardName": "Fading Hope",
+            "synergyType": "Rebond",
+            "description": "Efface tous les marqueurs accumulés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Draw-Two & Control : regarder la carte du dessus et grandir sans dépenser de carte use leurs réponses."
+          ],
+          "unfavorable": [
+            "Contre Izzet Noncreature Spells & Artifacts : leurs petits dégâts la tuent avant qu'elle ne grossisse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

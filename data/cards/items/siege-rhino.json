@@ -49,7 +49,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.3).",
+    "summary": "Un 4/5 piétinement et six points d'écart : bon à tous les moments.",
     "roles": [
       "beater"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 5,
+      "parity": 4.8,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -75,9 +75,26 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier tricolore Abzan d'usure et de stabilisation qui arrive pile au Tour Pivot (T3.5) pour inverser la course aux points de vie (différentiel de 6 PV dès l'entrée en jeu) tout en posant un corps 4/5 piétinement hors de portée de la majorité des burns. Dans ce cube Vintage Non-Powered centré sur l'attrition midrange, son impact immédiat rentabilise le splash tricolore, mais son coût exigeant ({W}{B}{G}) impose une base de mana très solide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Priorisez les fetchs, bilands Abzan ou accélérateurs colorés (Birds of Paradise, Deathrite Shaman) pour le poser dès le T3-T4 sans ralentir votre courbe. Jouez-le pour stabiliser contre aggro ou mettre la pression sur les planeswalkers adverses ; couplé à du blink ou de la récursion, vous pouvez enchaîner les drains de 3 PV pour achever l'adversaire hors combat.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Clignote Siege Rhino pour 1 mana puis au tour suivant via le Rebond, infligeant 6 points de drain supplémentaires tout en esquivant un removal."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "recursion",
+            "description": "Boucle Siege Rhino entre le champ de bataille et le cimetière pour drainer 3 PV à chaque itération et épuiser totalement l'adversaire."
+          },
+          {
+            "cardName": "Indatha Triome",
+            "synergyType": "mana_fixing",
+            "description": "Fixe les trois couleurs exactes de Siege Rhino sur un seul terrain fetchable, rendant son coût tricolore fiable dès le tour 4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
@@ -85,12 +102,50 @@
               "G",
               "W"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "C+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B",
             "winrateOrScore": "Score 22.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent splash blanc dans une base Golgari/Abzan d'attrition grâce aux fetchs et accélérateurs."
+          },
+          {
+            "colors": [
+              "W",
+              "B",
+              "G"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Solide menace de milieu de partie avec splash vert pour dominer la guerre d'usure."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile_removal",
+            "description": "Exile Siege Rhino pour un seul mana blanc malgré ses 5 d'endurance, ne laissant qu'un drain de 3 PV pour 4 manas investis."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Contre ce sort à 4 manas à tempo négatif et offre 4 manas incolores au tour suivant pour déployer un planeswalker ou une menace majeure."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "land_destruction",
+            "description": "Punit la manabase tricolore gourmande en bilands nécessaire pour lancer Siege Rhino dans les temps."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment / Gruul Haste & Stompy (le gain de 3 PV et le corps 4/5 stoppent net les attaquants et les burns)",
+            "Orzhov Midrange & Recursion / Golgari Rock & Survival (excellente menace d'attrition qui domine le combat au sol)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator / Sneak Attack (un 4/5 au T4 est trop lent face à un monstre T2-T3)",
+            "Azorius Control (vulnérable aux contre-sorts à 2 manas comme Counterspell ou Mana Drain)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

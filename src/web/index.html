@@ -5151,6 +5151,7 @@
                 </div>
 
                 <p class="upgrade-reason-text" id="modal-upgrade-reason"></p>
+                <p class="curator-note" id="modal-curator-note" hidden></p>
 
                 <!-- Detailed Meta Added Value Analysis -->
                 <div class="upgrade-meta-added-value-box" id="modal-upgrade-meta-box">
@@ -5206,19 +5207,27 @@
               <p id="modal-oracle-text" class="card-rule-text"></p>
             </div>
 
+            <!-- What the card is, whatever the cube -->
+            <div class="modal-section" id="modal-summary-section" hidden>
+              <h3 class="section-title">En bref</h3>
+              <p class="pedagogy-text" id="modal-card-summary"></p>
+            </div>
+
             <!-- Voices of the pros (pro-voices-view.js) -->
             <div class="modal-section" id="modal-voices" hidden></div>
 
             <!-- Pedagogical Section: "Comment la jouer" -->
-            <div class="modal-section pedagogy-section">
+            <div class="modal-section pedagogy-section" id="modal-cube-role-section" hidden>
+              <h3 class="section-title">Son rôle dans ce Cube</h3>
+              <p class="pedagogy-text" id="modal-cube-role"></p>
+            </div>
+            <div class="modal-section pedagogy-section" id="modal-pedagogy-section" hidden>
               <h3 class="section-title">Comment la jouer dans ce Cube</h3>
-              <p class="pedagogy-text" id="modal-pedagogy-play">
-                Conserver avec 2 manas ouverts en réponse à une pioche adverse.
-              </p>
+              <p class="pedagogy-text" id="modal-pedagogy-play"></p>
             </div>
 
             <!-- Deck & Archetype Fit Table (Guild mana icons, Grades S/A/B/C/D) -->
-            <div class="modal-section archetype-table-section">
+            <div class="modal-section archetype-table-section" id="modal-archetype-section">
               <h3 class="section-title">Évaluation par Deck & Archétype</h3>
               <div class="table-responsive">
                 <table class="archetype-fit-table">

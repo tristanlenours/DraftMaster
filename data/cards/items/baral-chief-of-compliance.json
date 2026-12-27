@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Baral, Chief of Compliance est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Réduit vos éphémères et rituels d'un mana, et trie après un contre.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 4.2,
+      "parity": 4.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -157,18 +157,73 @@
         "cost-reducer-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de réduction de coût pour les éphémères et rituels qui transforme vos contre-sorts en source de filtrage (loot) à chaque sort contré. Attention à la règle clé : Baral ne réduit que le mana générique ({1}), donc il réduit Mana Leak, Cryptic Command ou Fact or Fiction, mais PAS Counterspell ni Mana Drain ({U}{U}). Dans un cube aussi interactif et létal autour du T3–T4, investir {1}{U} en rituel dans un 1/3 fragile reste risqué si vous n'avez pas de suite explosive de sorts à coût générique.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de le poser à nu au tour 2 face à un deck rouge ou noir plein de removals : attendez le tour 3 pour pouvoir immédiatement profiter de sa réduction (ex. poser Baral + garder {U} pour Mana Leak ou Lose Focus réduit). Rappelez-vous que le loot est facultatif (« you may draw ») : refusez de piocher si l'adversaire contrôle Orcish Bowmasters ou Sheoldred, the Apocalypse ! Vérifiez avant de le jouer combien de vos sorts ont effectivement au moins {1} générique dans leur coût.",
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Réduit vos sorts de burn, de pioche et vos contre-sorts génériques tout en filtrant votre main."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Azorius Control",
+            "grade": "D+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Utile si votre liste joue beaucoup de contre-sorts à coût générique et de gros sorts de pioche."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Mana Leak",
+            "synergyType": "Réduction & Loot",
+            "description": "Passe à un seul mana bleu ({U}), offrant une interaction écrasante dès le tour 3 avec un loot en prime."
+          },
+          {
+            "cardName": "Cryptic Command",
+            "synergyType": "Réduction & Loot",
+            "description": "Descend à {U}{U}{U} et déclenche le loot de Baral dès que vous choisissez le mode contre-sort."
+          },
+          {
+            "cardName": "Fact or Fiction",
+            "synergyType": "Réduction de Coût",
+            "description": "Coûte {2}{U} en éphémère, accélérant massivement la génération de cartes en contrôle."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Mirrors de Contres : gagne les guerres de contre-sorts grâce au mana économisé et au filtrage gratuit.",
+            "Izzet Spells : permet des tours explosifs en enchaînant plusieurs sorts réduits."
+          ],
+          "unfavorable": [
+            "Rakdos & Boros Aggro : un 1/3 sans impact immédiat qui meurt sur n'importe quel burn ou removal à 1 mana.",
+            "Dimir Tempo : Orcish Bowmasters et les removals noirs bon marché l'empêchent de rester en jeu."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal Économique",
+            "description": "Le tue instantanément pour {R} avant que vous ne puissiez rentabiliser la réduction de coût."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate Pioche",
+            "description": "Punit votre déclencheur de loot si vous acceptez de piocher, en plus de menacer le plateau."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal Économique",
+            "description": "Exile Baral pour {W} en éphémère dès le tour où vous comptiez bénéficier de sa réduction."
           }
         ]
       },
@@ -185,10 +240,58 @@
         "cost-reducer-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Baral, Chief of Compliance · MUL 8 · EN.",
+      "analysis": "Au tour 2, il ajoute un mana à chaque rituel et réduit les tuteurs et la pioche. Un 1/3 qui bloque bien les petites créatures. Indispensable à Storm.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Protégez-le un tour, puis enchaînez. Dans un deck à contres, chaque contre améliore la main.",
+        "keySynergies": [
+          {
+            "cardName": "Seething Song",
+            "synergyType": "réduction",
+            "description": "Un gain de trois manas."
+          },
+          {
+            "cardName": "Past in Flames",
+            "synergyType": "combo",
+            "description": "Tous les flash-backs coûtent un de moins."
+          },
+          {
+            "cardName": "Brain Freeze",
+            "synergyType": "combo",
+            "description": "Un seul mana bleu."
+          },
+          {
+            "cardName": "Mystic Confluence",
+            "synergyType": "réduction",
+            "description": "Quatre manas, et un tri si elle contre."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Trois flèches."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : chaque contre rapporte un tri",
+            "Ramp et Natural Order : gagne un tour plus tôt",
+            "Temur toucheterre : sans réponse"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : doit survivre",
+            "Tempo Dimir : removals à un mana"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Baral, directeur de conformité",

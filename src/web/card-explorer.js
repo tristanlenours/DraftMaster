@@ -1,11 +1,32 @@
-import {currentCards,workshop} from "./cube-workshop.js";
-import {physicalCopies} from "./workshop-print.js";
-import {renderWorkshopCards, rarityOf, colorFilter, colorKeyOf} from "./cards-workshop.js";
-import {libraryCards,maybeCards} from "./proxy-library.js";
+import { currentCards, workshop } from "./cube-workshop.js";
+import { physicalCopies } from "./workshop-print.js";
+import { renderWorkshopCards, rarityOf, colorFilter, colorKeyOf } from "./cards-workshop.js";
+import { libraryCards, maybeCards } from "./proxy-library.js";
 // Card explorer: tier matrix, list views, filtering and the hover popover.
-import { COLOR_COLUMNS, MANA_SVGS, TIERS, elements, withPublishedPrint, escapeHtml, hydrateCardFromFrenchCache, localFrenchCache, state, toTierCssClass } from "./app-state.js";
-import { getCardDisplayName, getCardImageFallbackUrl, getCardImageUrl as resolveCardImageUrl, getCardThumbUrl } from "./card-language.js";
-import { fetchFrenchCardOnDemand, getOrBuildCardObject, openCardModal, updateModalCardText } from "./card-modal.js";
+import {
+  COLOR_COLUMNS,
+  MANA_SVGS,
+  TIERS,
+  elements,
+  withPublishedPrint,
+  escapeHtml,
+  hydrateCardFromFrenchCache,
+  localFrenchCache,
+  state,
+  toTierCssClass,
+} from "./app-state.js";
+import {
+  getCardDisplayName,
+  getCardImageFallbackUrl,
+  getCardImageUrl as resolveCardImageUrl,
+  getCardThumbUrl,
+} from "./card-language.js";
+import {
+  fetchFrenchCardOnDemand,
+  getOrBuildCardObject,
+  openCardModal,
+  updateModalCardText,
+} from "./card-modal.js";
 import { getCardTier } from "./card-ranking.js";
 
 export { computeCubeRankings, getCardTier } from "./card-ranking.js";
@@ -43,8 +64,10 @@ function getFilteredCards() {
       };
     });
   } else {
-    const list=workshop(cubeKey);
-    baseCards = list ? physicalCopies(list,libraryCards()) : currentCards(cubeKey,libraryCards()).map((card) => withPublishedPrint(card, cubeKey));
+    const list = workshop(cubeKey);
+    baseCards = list
+      ? physicalCopies(list, libraryCards())
+      : currentCards(cubeKey, libraryCards()).map((card) => withPublishedPrint(card, cubeKey));
   }
 
   return baseCards.filter((card) => {
@@ -80,8 +103,11 @@ function getFilteredCards() {
     }
 
     // 4. CMC filter
-    if (state.selectedCosts.size &&
-        (card.isLand || !state.selectedCosts.has(card.cmc >= 6 ? "6+" : String(card.cmc)))) return false;
+    if (
+      state.selectedCosts.size &&
+      (card.isLand || !state.selectedCosts.has(card.cmc >= 6 ? "6+" : String(card.cmc)))
+    )
+      return false;
     if (state.selectedRarities.size && !state.selectedRarities.has(rarityOf(card))) return false;
 
     // 5. Only shared cards across >= 2 cubes
@@ -107,7 +133,8 @@ export function renderMatrix() {
     color === "ALL" ? matchingCards : matchingCards.filter((card) => colorKeyOf(card) === color);
   const cubeKey = state.activeCubeKey;
 
-  const totalInCube = workshop(cubeKey)?.cards.length ?? currentCards(cubeKey,libraryCards()).length;
+  const totalInCube =
+    workshop(cubeKey)?.cards.length ?? currentCards(cubeKey, libraryCards()).length;
 
   if (state.onlyUpgrades) {
     elements.resultsStats.innerHTML = `
@@ -160,10 +187,10 @@ export function renderMatrix() {
     elements.resultsStats.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? "s" : ""}${total}`;
   }
 
-  const list=workshop(cubeKey);
-  if(list?.revision){
-    const info=document.createElement("span");
-    info.textContent="· v"+list.revision;
+  const list = workshop(cubeKey);
+  if (list?.revision) {
+    const info = document.createElement("span");
+    info.textContent = "· v" + list.revision;
     elements.resultsStats.append(info);
   }
   // Clear desktop table
@@ -215,7 +242,9 @@ export function renderMatrix() {
     });
 
     // One overfull color (often the lands) must not stretch the row for all the others.
-    const cellSizes = COLOR_COLUMNS.map((col) => buckets[tier][col.key].length).sort((a, b) => b - a);
+    const cellSizes = COLOR_COLUMNS.map((col) => buckets[tier][col.key].length).sort(
+      (a, b) => b - a,
+    );
     const cellLimit = Math.max(12, cellSizes[1]);
 
     // Row Header Cell (Tier Badge)
@@ -309,9 +338,10 @@ function getCardListPresentation(card) {
       typeof maybeItem.edhrecSynergy === "number"
         ? ` · EDHREC +${Math.round(maybeItem.edhrecSynergy * 100)} %`
         : "";
+    const note = maybeItem.curatorNote ? `. ${maybeItem.curatorNote.note}` : "";
     suggestionBadge = {
       icon: isRecent ? "✨" : isTribal ? "🧬" : "💡",
-      title: `Suggestion Maybeboard${isTribal ? " tribale" : ""}${synNote}${isRecent ? ` (Nouveauté ${maybeItem.releaseYear || "Veille"})` : ""}`,
+      title: `Suggestion Maybeboard${isTribal ? " tribale" : ""}${synNote}${isRecent ? ` (Nouveauté ${maybeItem.releaseYear || "Veille"})` : ""}${note}`,
     };
   }
 
@@ -384,8 +414,9 @@ function openFromRow(row, card) {
 
 function neighbourRow(delta) {
   if (!openedRow?.isConnected || !state.selectedCard) return null;
-  const rows = [...document.querySelectorAll("#view-cards .card-matrix-item, #view-cards .lg-card-row")]
-    .filter((row) => row.offsetParent !== null);
+  const rows = [
+    ...document.querySelectorAll("#view-cards .card-matrix-item, #view-cards .lg-card-row"),
+  ].filter((row) => row.offsetParent !== null);
   const position = rows.indexOf(openedRow);
   return position < 0 ? null : (rows[position + delta] ?? null);
 }

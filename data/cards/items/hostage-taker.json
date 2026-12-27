@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Hostage Taker est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Vole la meilleure créature adverse, et la relance à votre compte.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.2,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -155,21 +155,76 @@
         "theft"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature de valeur à 4 manas qui offre potentiellement un 2-pour-1 dévastateur en exilant la meilleure créature ou le meilleur artefact adverse (Monolithe, équipement, créature clé) pour ensuite le lancer à votre profit. Dans ce cube riche en artefacts puissants et en créatures à bas coût, elle brille particulièrement autour du Tour Pivot, mais son endurance de 3 la rend vulnérable aux removals immédiats qui restituent l'otage.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de la jouer au tour 4 sur un otage coûteux si l'adversaire a du mana de removal ouvert : si Hostage Taker meurt avant que vous ne lanciez la carte exilée, l'adversaire la récupère gratuitement (et déclenche à nouveau son ETB). L'idéal est de la poser au tour 5-6 pour lancer immédiatement un artefact à 0-2 manas (Grim Monolith, Skullclamp, Baleful Strix) ou une petite créature dès le même tour, sécurisant définitivement le vol.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "En Esper, permet de sauver Hostage Taker d'un removal ou de capturer un nouvel otage une fois le premier lancé."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Vérifie et retire le removal adverse avant de poser Hostage Taker pour garantir que vous pourrez lancer la carte volée."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Protège Hostage Taker au tour où vous la posez pour empêcher l'adversaire de récupérer son permanent."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "B",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente créature de tempo/valeur capable de voler aussi bien les créatures que les artefacts clés du cube."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Très bon ajout en Esper Blink pour réinitialiser son ETB après avoir lancé le premier otage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue Hostage Taker pour 1 mana en éphémère, rendant immédiatement la créature ou l'artefact à son propriétaire."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile_removal",
+            "description": "Exile Hostage Taker pour 1 mana avant que vous ne puissiez lancer l'otage, vous faisant perdre tout votre tour 4."
+          },
+          {
+            "cardName": "Terminate",
+            "synergyType": "removal",
+            "description": "Détruit Hostage Taker en éphémère avant que vous ne puissiez caster l'otage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (voler un accélérateur artefact ou un gros robot et le relancer aussitôt retourne la partie)",
+            "Boros Aggro & Equipment (exile et vole un équipement comme Umezawa's Jitte ou une créature à bas coût facile à relancer le même tour)"
+          ],
+          "unfavorable": [
+            "Azorius Control (peu de cibles créatures/artefacts intéressantes et plein de removals instantanés pour libérer l'otage)",
+            "Gruul Haste & Stompy (si l'adversaire a un burn en main, il tue Hostage Taker et récupère sa créature avec célérité ou ETB)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

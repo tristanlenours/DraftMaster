@@ -39,7 +39,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 10.0).",
+    "summary": "Un tuteur universel que l'adversaire récupère juste après : à utiliser le tour où l'on gagne.",
     "roles": [
       "engine"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2,
+      "developing": 3.8,
+      "parity": 4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -65,20 +65,48 @@
         "remove-counters-you"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Wishclaw Talisman est un Demonic Tutor en artefact, avec un piège : l'adversaire en prend le contrôle et peut chercher à son tour. Au tour décisif, cela ne compte plus. Dans un deck patient, c'est un cadeau empoisonné.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-le jusqu'au tour où la carte trouvée gagne. Tinker peut le sacrifier en réponse à l'activation : l'adversaire ne reçoit rien.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 10.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Le Talisman paye les deux moitiés : il cherche, ou il se sacrifie."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "combo",
+            "description": "Cherché au tour final, l'adversaire n'aura pas de tour pour s'en servir."
+          },
+          {
+            "cardName": "Krang, Utrom Warlord",
+            "synergyType": "artefact",
+            "description": "Un artefact de plus en jeu avant de partir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommé, il ne cherche plus."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contre la carte trouvée, et le Talisman est chez lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : au miroir, le premier qui cherche gagne",
+            "Mono-Green Ramp & Natural Order : rien pour répondre au tour final"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas sans effet sur la table",
+            "Dimir / Grixis Tempo & Disruption : deux contres pour un tour"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

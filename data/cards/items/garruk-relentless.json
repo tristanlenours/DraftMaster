@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Garruk Relentless est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Loup par tour, ou trois dégâts à une créature, puis une recherche chaque tour.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.4,
+      "developing": 4.8,
+      "parity": 4.8,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -159,18 +159,73 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Garruk Relentless est un planeswalker couteau-suisse taillé pour Golgari Rock & Survival : sa face recto élimine un mana dork ou un petit attaquant tout en le retournant, puis sa face verso produit des loups 1/1 contact mortel et sert de Survival of the Fittest répétable sur son -1. Au tour pivot T3.5, il stabilise le plateau, génère de la valeur et prépare un Overrun fatal sur son -3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Calculez bien la force de la cible avant d'activer son premier 0 : une créature à 1 ou 2 de force le fait passer à 2 ou 1 de loyauté et le retourne immédiatement, mais une créature à 3 de force le tue ! Une fois retourné, utilisez son +1 pour protéger le plateau avec des loups contact mortel, puis sacrifiez-les sur son -1 pour chercher vos finishers ou créatures utilitaires.",
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "G"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Pièce maîtresse qui tue une petite créature, produit des bloqueurs contact mortel et tutorise vos créatures clés."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "B-",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Génère des jetons Loup ou transforme vos jetons excédentaires en tuteur de créatures via sa face verso."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Sacrifice récursif",
+            "description": "Chair à sacrifice gratuite et récurrente pour activer le -1 chaque tour et tutoriser la meilleure créature de votre deck."
+          },
+          {
+            "cardName": "Vengevine",
+            "synergyType": "Synergie Cimetière / Tuteur",
+            "description": "Peut être tutorisé par le -1 et profite de la densité de créatures envoyées au cimetière pour le -3."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Cible de tuteur / Finisher",
+            "description": "Cible de tutorisation ultime pour le -1 lorsque vos jetons Loup ont rempli le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : tue leurs mana dorks tout en se retournant, puis bloque leurs gros thons avec des loups contact mortel.",
+            "Boros Aggro & Equipment : élimine un attaquant à 2 de force, laisse un planeswalker actif et bloque efficacement avec les loups."
+          ],
+          "unfavorable": [
+            "Azorius Control : sans créature adverse à 1-2 de force à cibler, il reste bloqué sur sa face recto à faire des loups 2/2.",
+            "Sneak Attack / Show and Tell : trop lent et incapable de gérer un monstre géant posé au tour 2-3."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Anti-planeswalker célérité",
+            "description": "Attaque Garruk dès son arrivée avec célérité et le tue proprement malgré ses jetons."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn anti-planeswalker",
+            "description": "Achève facilement Garruk juste après sa bagarre (lorsqu'il est descendu à 1 ou 2 de loyauté) ou en réponse."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Removal polyvalent",
+            "description": "Gère le planeswalker proprement pour 3 manas quelle que soit sa face."
           }
         ]
       },
@@ -187,10 +242,58 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Garruk Relentless · ISD 181 · EN.",
+      "analysis": "Il se défend seul dès le premier tour, d'une façon ou d'une autre. Retourné, il échange un Loup contre la meilleure créature du deck. L'un des meilleurs planeswalkers à quatre manas.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Visez une créature à une ou deux forces : il survit et se retourne parfois aussitôt. Sinon, un Loup.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "accélération",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "recherche",
+            "description": "Une créature à trouver qui rend une carte."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Deux cartes par Loup."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Trouvé quand le mana suit."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          },
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Un seul Loup ne suffit pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : tue une créature et reste",
+            "Contrôle Azorius : un Loup par tour",
+            "Gobelins et jetons : tue un chef et bloque"
+          ],
+          "unfavorable": [
+            "Grixis Storm : quatre manas",
+            "Réanimation : géants"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Garruk l'Implacable // Garruk maudit par le Voile",

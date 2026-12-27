@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Mana Drain est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Counterspell qui rend le mana du sort contré à votre tour suivant.",
     "roles": [
       "bomb",
       "premium_removal"
@@ -53,10 +53,10 @@
     "ceilingRating": 8.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 4.6,
+      "parity": 4.4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,53 @@
         "hate-high-mv"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contrer un sort à quatre manas et poser Jace avec deux manas de plus au tour suivant : la partie bascule dans un seul échange. Le meilleur contre du cube. Le mana est incolore : prévoyez des artefacts ou des sorts qui l'utilisent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour adverse avec une bonne carte chère en main. Le mana arrive au début de votre prochaine phase principale : s'il n'est pas utilisé, il est perdu.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "mana",
+            "description": "Ses cinq manas d'activation deviennent faciles."
+          },
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "mana",
+            "description": "Entièrement payable avec le mana du Drain."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "mana",
+            "description": "Six manas incolores, idéal."
+          },
+          {
+            "cardName": "Mystic Confluence",
+            "synergyType": "mana",
+            "description": "Un contre, puis cinq manas de plus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Rien de cher à contrer."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Il contre le Drain sans mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : leurs gros sorts vous enrichissent",
+            "Sneak Attack / Show and Tell / Flash : contre et accélère"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un mana gagné au mieux",
+            "Dimir / Grixis Tempo & Disruption : sorts légers partout"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -186,20 +219,74 @@
         "hate-high-mv"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'une des cartes les plus puissantes et décisives de tout le cube : un Counterspell inconditionnel à {U}{U} qui vous propulse en plus de 3 à 6 manas incolores gratuits à votre prochaine phase principale. Dans un environnement Vintage Non-Powered centré sur le T3–T4, contrer un sort à 4 manas au tour 3 pour poser un Karn Liberated, un Consecrated Sphinx, un Ugin ou un The One Ring dès le tour 4 termine souvent la partie sur-le-champ. C'est un premier pick absolu (P1P1) qui justifie à lui seul d'entrer en bleu et de prioriser les bilands bleus.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Soignez votre base de mana pour avoir {U}{U} fiable au tour 2–3, et draftez suffisamment de cartes à fort coût générique (planeswalkers, gros artefacts, Fact or Fiction, Cyclonic Rift) pour convertir le mana incolore en victoire immédiate. N'attendez pas toujours le sort le plus cher : contrer un sort à 3 manas au tour 2–3 pour déployer un planeswalker à 5 manas au tour suivant suffit déjà à briser la partie. Attention : le mana arrive au début de votre prochaine phase principale (pas en combat ni en éphémère) et disparaît à la fin de cette phase si vous ne le dépensez pas.",
+        "keySynergies": [
+          {
+            "cardName": "Consecrated Sphinx",
+            "synergyType": "Payoff Mana Incolore",
+            "description": "Poser Consecrated Sphinx dès le tour 4 grâce au mana incolore de Mana Drain scelle presque instantanément la partie."
+          },
+          {
+            "cardName": "Karn Liberated",
+            "synergyType": "Payoff Mana Incolore",
+            "description": "Coût entièrement incolore : un seul Mana Drain sur un sort à 4–5 manas permet de lancer Karn au tour suivant."
+          },
+          {
+            "cardName": "The One Ring",
+            "synergyType": "Payoff Mana Incolore",
+            "description": "Consomme parfaitement 4 manas incolores de Mana Drain tout en offrant une protection immédiate et une pioche massive."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Échange 1-pour-1 parfait qui catapulte immédiatement vos planeswalkers et finishers à 5–8 manas."
+          },
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme la disruption adverse en accélération massive pour Karn, Ugin, Wurmcoil ou Myr Battlesphere."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Incontrable",
+            "description": "Empêche Mana Drain de contrer les créatures clés adverses et vous prive de son boost de mana."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémères",
+            "description": "Verrouille les éphémères dès son arrivée, rendant votre meilleure carte morte en main."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse Ciblée",
+            "description": "Extrait Mana Drain de votre main au tour 1 avant que vous ne puissiez tendre le piège au tour 2–3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Midrange (4–6 manas) : chaque grosse menace contrée se transforme en accélération colossale pour vos propres finishers.",
+            "Sneak Attack / Show and Tell & Superfriends : punit les sorts à 3–5 manas et inverse complètement le tempo."
+          ],
+          "unfavorable": [
+            "Boros Aggro : les sorts à 1–2 manas génèrent peu de mana incolore et la pression T1 rend {U}{U} parfois lent.",
+            "Decks à Défausse & Cavern of Souls : vulnérable à la disruption de main avant le tour pivot."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -216,10 +303,57 @@
         "hate-high-mv"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Mana Drain · J16 2 · EN.",
+      "analysis": "Contrer un sort à quatre manas et poser Jace avec deux manas de plus au tour suivant : la partie bascule dans un seul échange. Le meilleur contre du cube. Le mana est incolore : prévoyez des artefacts ou des sorts qui l'utilisent.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour adverse avec une bonne carte chère en main. Le mana arrive au début de votre prochaine phase principale : s'il n'est pas utilisé, il est perdu.",
+        "keySynergies": [
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "mana",
+            "description": "Ses cinq manas d'activation deviennent faciles."
+          },
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "mana",
+            "description": "Entièrement payable avec le mana du Drain."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "mana",
+            "description": "Six manas incolores, idéal."
+          },
+          {
+            "cardName": "Mystic Confluence",
+            "synergyType": "mana",
+            "description": "Un contre, puis cinq manas de plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Rien de cher à contrer."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Il contre le Drain sans mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : leurs gros sorts vous enrichissent",
+            "Sneak and Show : contre et accélère"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un mana gagné au mieux",
+            "Tempo Dimir : sorts légers partout"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Drain de mana",

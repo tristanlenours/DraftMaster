@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Prismatic Vista est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une fetchland qui trouve n'importe quel terrain de base, dégagé.",
     "roles": [
       "mana_fixing"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 5.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.8,
+      "developing": 3.2,
+      "parity": 2.6,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -145,20 +145,39 @@
         "tutor-land-to-battlefield"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Parfaite dans tous les decks qui jouent des terrains de base, même à une couleur. Elle ne trouve pas les doubles terrains, contrairement aux dix autres. Elle remplit le cimetière et mélange la bibliothèque.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la pour un Brainstorm ou un landfall si le mana n'est pas urgent. Comptez au moins une base de chaque couleur.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 32.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 de plus."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "reprise",
+            "description": "Un terrain par tour."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "cimetière",
+            "description": "Une carte à exiler pour le vol."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et sélection"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie compte"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -176,20 +195,74 @@
         "tutor-land-to-battlefield"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fetchland universel capable d'aller chercher n'importe quel terrain de base dégagé pour 1 point de vie, ce qui le rend jouable dans absolument tous les archétypes du cube. Même s'il ne peut pas tutoriser de bilandes ou de Triomes comme les fetchlands classiques, il brille en protégeant votre base de mana contre Wasteland et Sundering Titan tout en offrant les mêmes synergies de cimetière, de Landfall et de mélange avec Brainstorm. Un excellent choix de fixation neutre qui ne vous enferme jamais dans une couleur en draft.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Prismatic Vista en jeu sans l'activer tant que vous n'avez pas besoin du mana, afin de choisir le terrain de base qui comble exactement votre manque de couleur ou de réagir à un Brainstorm. Dans un deck à deux couleurs avec un splash, elle permet d'aller chercher la couleur de splash en terrain de base sans jamais exposer ce mana à Wasteland. Attention toutefois à ne pas la craquer les yeux fermés devant trois manas dont un noir oups d'Opposition Agent.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Manipulation de bibliothèque",
+            "description": "Offre un mélange gratuit après Brainstorm pour se débarrasser définitivement des cartes mortes."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Récursion de terrain",
+            "description": "Rejouer Prismatic Vista chaque tour avec le -1 de Wrenn and Six garantit tous vos land drops et fixe toutes vos couleurs en terrains de base."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "Toucheterre / Ramp",
+            "description": "Déclenche deux fois Toucheterre en un seul tour pour générer deux manas colorés supplémentaires dès le tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A-",
             "winrateOrScore": "Score 32.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe les couleurs tout en allant chercher des terrains de base immunisés à Wasteland et en mélangeant pour Brainstorm/Jace."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Alimente Deathrite Shaman et Wrenn and Six dès le tour 1 tout en stabilisant les coûts exigeants."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Vole complètement l'activation en Flash et vous prive de votre terrain tout en offrant une carte à l'adversaire."
+          },
+          {
+            "cardName": "Nimble Obstructionist",
+            "synergyType": "Contre-capacité",
+            "description": "Contre la capacité activée via son recyclage, transformant votre fetchland en Strip Mine gratuit pour l'adversaire."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Comme Prismatic Vista est un terrain non-base, elle arrive engagée face à Thalia et ralentit votre développement d'un tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks Wasteland / Sundering Titan : aller chercher des terrains de base dégagés neutralise totalement ces menaces.",
+            "Contre Midrange : offre une fixation fiable et un carburant de cimetière gratuit pour Deathrite Shaman ou la Fouille."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro : le point de vie payé s'ajoute à la pression rapide, surtout si vous devez aussi prendre des dégâts d'autres terrains."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -206,10 +279,44 @@
         "tutor-land-to-battlefield"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Prismatic Vista · ZNE 27 · EN.",
+      "analysis": "Parfaite dans tous les decks qui jouent des terrains de base, même à une couleur. Elle ne trouve pas les doubles terrains, contrairement aux dix autres. Elle remplit le cimetière et mélange la bibliothèque.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la pour un Brainstorm ou un landfall si le mana n'est pas urgent. Comptez au moins une base de chaque couleur.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 de plus."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "reprise",
+            "description": "Un terrain par tour."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "cimetière",
+            "description": "Une carte à exiler pour le vol."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des bases que Wasteland ne touche pas",
+            "Temur toucheterre : landfall et sélection"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie compte"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Vue prismatique",

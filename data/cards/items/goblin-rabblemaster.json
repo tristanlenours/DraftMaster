@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Goblin Rabblemaster est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Gobelin par tour et des attaques de plus en plus grosses.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.8,
+      "developing": 4.6,
+      "parity": 3.4,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -147,20 +147,47 @@
         "typal-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au tour 2 ou 3, Rabblemaster gagne tout seul si l'adversaire ne répond pas immédiatement. Même mort, il laisse au moins un jeton. En défense, il oblige vos Gobelins à attaquer et devient médiocre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "N'attaquez pas avec lui dès le premier tour s'il risque de mourir pour rien : les jetons suffisent. Comptez les Gobelins attaquants avant de décider, chacun ajoute un point.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 23.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Les Gobelins forcés d'attaquer deviennent des dégâts."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "sacrifice",
+            "description": "Une munition par tour."
+          },
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "départ rapide",
+            "description": "Au tour 2, presque impossible à rattraper."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue le jeton et bloque."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Rabblemaster et rien d'autre, ou deux jetons."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : six dégâts par tour"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : bons bloqueurs",
+            "Mono-Green Ramp & Natural Order : un 3/4 arrête les jetons"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -178,20 +205,75 @@
         "typal-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Une armée à lui seul dès le tour 3 : Goblin Rabblemaster génère un jeton 1/1 célérité le tour même où il arrive en jeu, puis fait boule de neige de manière exponentielle s'il n'est pas géré immédiatement. Dans un cube au Tour Pivot T3.5, il punit impitoyablement tout adversaire qui passe son tour à ramper ou à filtrer sa main, et met une pression écrasante sur les 46 planeswalkers du format. Sa faiblesse reste sa fragilité (2/2) et l'obligation d'attaque imposée à vos autres Gobelins.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le en première phase principale pour déclencher immédiatement la création du jeton 1/1 au début du combat ; même si l'adversaire le tue en éphémère, faites attention au timing : s'il le tue avant le début du combat, vous n'aurez aucun jeton, donc testez ses removals avec un T1/T2 d'abord. N'oubliez pas que vos autres Gobelins (comme Broadside Bombardiers ou Krenko, Tin Street Kingpin) seront forcés d'attaquer : planifiez vos phases de combat pour ne pas les jeter dans un bloqueur fatal. Gardez un anti-bête pour dégager le passage lors de sa deuxième attaque, qui inflige souvent 6+ dégâts d'un coup.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Convertit chaque jeton Gobelin gratuit en deux cartes piochées chaque tour pour {1}, noyant les decks contrôle."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Permet de sacrifier les jetons forcés d'attaquer dans des bloqueurs défavorables pour infliger des dégâts directs."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "payoff",
+            "description": "Les jetons gratuits nourrissent la Vantardise chaque tour pour 2 dégâts directs, tout en profitant du bonus d'attaque de Rabblemaster."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.7",
+            "comment": "Menace autonome à 3 manas qui déborde les bloqueurs et profite à merveille des équipements et anthems."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
             "winrateOrScore": "Score 23.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Usine à jetons gratuite chaque tour pour alimenter Goblin Bombardment, Skullclamp ou Broadside Bombardiers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "counter",
+            "description": "Nommer « Gobelin » tue tous les jetons dès leur création et affaiblit Rabblemaster en 1/1 facile à gérer."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "counter",
+            "description": "Nettoie d'un seul coup Rabblemaster et tous ses jetons pour deux manas avant que la boule de neige ne s'emballe."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Lancé avant l'étape de début de combat, il élimine Rabblemaster pour {R} sans lui laisser créer le moindre jeton."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, forcé d'avoir un removal immédiat ou un sweeper sous peine de mourir en trois attaques.",
+            "Green Ramp & Natural Order, souvent dépourvu d'interaction précoce et dépassé par la multiplication des corps."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption, qui cumule removals à 1 mana, Baleful Strix et Orcish Bowmasters pour étouffer les jetons.",
+            "Rakdos Sacrifice & Recursive Threats, équipé de petits pings et de bloqueurs récursifs qui neutralisent les jetons 1/1."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -210,10 +292,52 @@
         "typal-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Gobelins et jetons. Soutien pour Boros agression et initiative, Sacrifice et récursion. Goblin Rabblemaster · PM15 145 · EN.",
+      "analysis": "Au tour 2 ou 3, Rabblemaster gagne tout seul si l'adversaire ne répond pas immédiatement. Même mort, il laisse au moins un jeton. En défense, il oblige vos Gobelins à attaquer et devient médiocre.",
       "tier": "B-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "N'attaquez pas avec lui dès le premier tour s'il risque de mourir pour rien : les jetons suffisent. Comptez les Gobelins attaquants avant de décider, chacun ajoute un point.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Les Gobelins forcés d'attaquer deviennent des dégâts."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "sacrifice",
+            "description": "Une munition par tour."
+          },
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "départ rapide",
+            "description": "Au tour 2, presque impossible à rattraper."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue le jeton et bloque."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Rabblemaster et rien d'autre, ou deux jetons."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : la menace qui les punit d'attendre",
+            "Grixis Storm : six dégâts par tour"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : bons bloqueurs",
+            "Ramp et Natural Order : un 3/4 arrête les jetons"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Goblin Rabblemaster",

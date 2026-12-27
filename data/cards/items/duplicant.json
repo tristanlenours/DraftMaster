@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Duplicant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Exile une créature et prend sa taille, pour six manas incolores.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.6,
+      "parity": 4.2,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,74 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Removal incolore sur pattes, le Duplicant exile définitivement une créature non-jeton tout en copiant sa force et son endurance, ce qui en fait une réponse d'urgence universelle contre les monstres indestructibles ou récursifs (Wurmcoil Engine, Ulamog, Griselbrand). Son coût de 6 manas le rend toutefois trop lourd pour un deck classique : il se justifie surtout dans les decks Ramp, Blink ou Récursion capables de l'accélérer ou de réutiliser son ETB.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Réservez-le aux vraies menaces non-jeton (rappel : il ne peut PAS cibler un jeton comme le Germe de Kaldra Compleat ou un jeton de Wurmcoil Engine !). Si vous le clignotez ou le réanimez, la carte précédemment exilée reste exilée définitivement tandis que le Duplicant repart sur une nouvelle cible.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "enabler",
+            "description": "Transforme n'importe quel caillou à mana en un exil instantané de la plus grosse créature adverse dès le tour 3–4."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "combo",
+            "description": "Boucle dévastatrice qui exile une créature adverse à chaque cycle tout en réutilisant le corps du Duplicant."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "enabler",
+            "description": "Fait clignoter le Duplicant en éphémère pour exiler une seconde menace adverse en pleine phase de combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse incolore tutorisable via Tinker pour gérer un monstre adverse tout en récupérant un énorme corps."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Excellent sommet de courbe à clignoter avec Flickerwisp ou Restoration Angel pour exiler plusieurs menaces."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole le Duplicant (qui reste une créature artefact) une fois qu'il a copié votre plus grosse créature."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "counter",
+            "description": "Détruit le Duplicant pour 2 manas quelle que soit l'endurance qu'il a copiée, car il demeure un artefact."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en réponse à Tinker ou à un effet de blink, elle exile le Duplicant avant qu'il n'entre en jeu et annule son ETB."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator : exile Griselbrand ou Archon of Cruelty tout en vous offrant un bloqueur de taille équivalente.",
+            "Sneak Attack / Show and Tell : posé en réponse via Show and Tell, il exile immédiatement le monstre adverse et copie ses statistiques !"
+          ],
+          "unfavorable": [
+            "Selesnya Tokens & Anthems : incapable de cibler les jetons, il devient une carte quasi morte à 6 manas.",
+            "Boros Aggro & Equipment : beaucoup trop cher au tour 6 et inefficace contre les jetons de Kaldra ou Batterskull."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -182,10 +236,58 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Duplicant · MPS 35 · EN.",
+      "analysis": "Un removal définitif et un corps, dans n'importe quelle couleur. Tricher avec lui est encore mieux. Il ne touche pas les jetons.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Visez la plus grosse créature : Duplicant prend sa force et son endurance. Clignoté, il recommence.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "La réponse à un géant réanimé."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second exil."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "cimetière",
+            "description": "Une cible à enterrer pour plus tard."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un exil par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas offerts."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Rien à exiler."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile le géant et le remplace",
+            "Ramp et Natural Order : exile la bête",
+            "Anges et résurrection : exile un Ange et prend sa taille"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : petites cibles",
+            "Grixis Storm : six manas"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Duplicant",

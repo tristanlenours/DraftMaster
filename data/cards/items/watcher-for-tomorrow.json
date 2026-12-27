@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Watcher for Tomorrow est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un petit bloqueur qui rend la meilleure de quatre cartes en partant.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,8 +55,8 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
+      "opening": 3.2,
+      "developing": 3.6,
       "parity": 3.8,
       "behind": 3
     }
@@ -152,20 +152,75 @@
         "leaves-battlefield-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Petite créature utilitaire taillée sur mesure pour Azorius Blink & ETB Value : elle creuse les 4 cartes du dessus de votre bibliothèque (comme une mini-Impulse) dès le tour 2 et vous livre la meilleure carte dès qu'elle quitte le champ de bataille. Son arrivée engagée et son corps fragile limitent son utilité hors des decks capables de la clignoter ou de la sacrifier.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 2 pour préparer votre tour pivot T3–T4 en cachant la réponse ou la menace dont vous avez besoin. Comme le déclencheur fonctionne dès qu'elle quitte le champ de bataille (mort, exil, renvoi en main ou clignotement), utilisez Ephemerate, Flickerwisp ou un bloqueur kamikaze pour récupérer votre carte immédiatement ; notez aussi que mettre la carte en main ne compte pas comme piocher (elle ignore Orcish Bowmasters).",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink Engine",
+            "description": "Vous donne la première carte exilée, en cache une deuxième parmi 4 nouvelles cartes, puis recommence au Rebond pour une énorme sélection."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Blink Value",
+            "description": "Déclenche la récupération de la carte exilée au tour 3 tout en réactivant Hideaway 4 à l'étape de fin."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice Outlet",
+            "description": "Permet de sacrifier Watcher for Tomorrow à la demande en éphémère pour récupérer immédiatement la carte exilée tout en infligeant 1 dégât."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
             "winrateOrScore": "Score 18.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent moteur de sélection au tour 2 qui génère deux cartes choisies parmi 8 avec un simple clignotement."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.9",
+            "comment": "Jouable comme filler à 2 manas pour filtrer vos pioches et offrir un bloqueur sacrifiable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Ability Removal",
+            "description": "Transformer Watcher for Tomorrow en Élan 3/3 lui retire sa capacité de sortie de jeu : la carte exilée reste perdue à jamais !"
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Blink",
+            "description": "Empêche toute boucle de clignotement en exilant définitivement Watcher for Tomorrow lorsqu'il tente de revenir."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Coupe vos clignotements en éphémère et ralentit fortement votre plan de valeur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion : même si l'adversaire tue Watcher for Tomorrow avec un removal, vous récupérez la meilleure carte de votre top 4.",
+            "Azorius Control : filtre efficacement vers vos menaces clés ou contre-sorts sans souffrir des anti-pioches."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : arriver engagée au tour 2 sans pouvoir bloquer immédiatement coûte cher en points de vie.",
+            "Gruul Haste & Stompy : corps 2/1 trop lent et fragile face aux créatures à célérité."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

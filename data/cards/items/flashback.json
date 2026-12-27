@@ -38,7 +38,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Secrets of Strixhaven (2026) adoptée par MTGO Vintage Cube ; score calibré sur l'Elo CubeCobra (1304, 5046 picks).",
+    "summary": "Relance un éphémère ou un rituel de votre cimetière, pour un mana de plus.",
     "roles": [
       "synergy_payoff"
     ],
@@ -46,10 +46,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 3.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -65,10 +65,57 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Un second Time Walk, un second Ancestral, un second rituel : la carte vaut votre meilleur sort déjà joué. Elle compte aussi comme un sort de plus pour Storm. Au tour 1, elle ne fait rien.",
       "tier": "D+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la jusqu'à ce qu'un sort à un ou deux manas de premier plan soit au cimetière. Payez le coût normal, sans les réductions alternatives.",
+        "keySynergies": [
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "relance",
+            "description": "Trois cartes pour deux manas."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "relance",
+            "description": "Un tour pour trois manas."
+          },
+          {
+            "cardName": "Seething Song",
+            "synergyType": "relance",
+            "description": "Un gain d'un mana et deux sorts de plus."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Prépare les cibles et le délire."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse, plus de cible."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : deux sorts de plus au compteur",
+            "Roues & Punition de Pioche : relance une roue"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : sans effet au début",
+            "Dimir / Grixis Tempo & Disruption : contre le sort relancé"
+          ]
+        }
+      }
     }
   }
 }

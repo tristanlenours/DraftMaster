@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.1).",
+    "summary": "Un 1/2 qui, en mourant, met un planeswalker en jeu depuis la bibliothèque.",
     "roles": [
       "premium_removal"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 4.6,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "death-trigger-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte combo unique exploitant les 46 planeswalkers du cube : lorsqu'elle meurt, elle met gratuitement en jeu depuis votre bibliothèque un finisher massif comme Ugin, the Spirit Dragon ou Nicol Bolas, Planeswalker. Sans outlet de sacrifice ou sweeper pour la tuer vous-même, l'adversaire se contentera cependant de l'ignorer ou de l'exiler.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la draftez qu'avec au moins deux gros planeswalkers (CMC 6+) et des moyens fiables de la sacrifier ou de la détruire vous-même (Goblin Bombardment, Bone Shards, Wrath of God). Ne la jetez pas imprudemment face à du mana blanc ouvert : un exil (Swords to Plowshares, Skyclave Apparition) neutralise totalement son déclencheur de mort.",
+        "keySynergies": [
+          {
+            "cardName": "Ugin, the Spirit Dragon",
+            "synergyType": "payoff",
+            "description": "Cible ultime à 8 manas qui arrive en jeu dès le T4-T5 et rase immédiatement le plateau adverse."
+          },
+          {
+            "cardName": "Nicol Bolas, Planeswalker",
+            "synergyType": "payoff",
+            "description": "Impossible à lancer normalement en blanc, mais Arena Rector le pose gratuitement sans contrainte de couleur."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "enabler",
+            "description": "Outlet de sacrifice gratuit en éphémère pour déclencher Arena Rector en réponse à un exil."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 19.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente si vous combinez des outlets de sacrifice noirs avec de gros planeswalkers à tricher."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C",
+            "winrateOrScore": "Score 19.1",
+            "comment": "Fonctionne avec les sweepers (Wrath of God, Day of Judgment) pour poser Ugin sur un board vide, mais dépendante du build."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile",
+            "description": "L'exile sans qu'elle meure, empêchant totalement son déclencheur de recherche."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "exile",
+            "description": "L'exile proprement pour 3 manas sans déclencher la pose du planeswalker."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "hate",
+            "description": "Lancé en Flash en réponse au déclencheur de mort, vole littéralement votre planeswalker dans votre bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy (peu d'effets d'exil ; bloque une grosse menace et pose Ugin ou Karn en retour)",
+            "Green Ramp & Natural Order (peu d'interactions hors combat pour empêcher son déclencheur de mort)"
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value (Swords to Plowshares, Path to Exile et Skyclave Apparition l'exilent sans effort)",
+            "Dimir Tempo & Disruption (contres et Opposition Agent punissent durement un tour 4 aussi fragile)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,10 +156,63 @@
         "death-trigger-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Arena Rector · BBD 23 · EN.",
+      "analysis": "Avec un moyen de la sacrifier, Karn Liberated ou Nicol Bolas arrive au tour 4. Sans lui, l'adversaire ne l'attaquera ni ne la tuera jamais. Une pièce de combo, pas une créature.",
       "tier": "D",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ayez le sacrifice prêt avant de la poser. Cherchez un planeswalker qui se protège seul.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Immédiat, pour un dégât en prime."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Une créature et un planeswalker."
+          },
+          {
+            "cardName": "Birthing Pod",
+            "synergyType": "sacrifice",
+            "description": "Même chose, au tour 5."
+          },
+          {
+            "cardName": "Karn Liberated",
+            "synergyType": "recherche",
+            "description": "Un permanent exilé par tour."
+          },
+          {
+            "cardName": "Nicol Bolas, Planeswalker",
+            "synergyType": "recherche",
+            "description": "Le plus fort de tous."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Aucun planeswalker."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse : elle ne peut plus être exilée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un planeswalker incontrable",
+            "Ramp et Natural Order : retourne la table",
+            "Blink et Kiki-Jiki : gagne la partie longue"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : quatre manas pour un 1/2",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

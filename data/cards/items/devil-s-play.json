@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Devil's Play est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux boules de feu dans une seule carte.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.8,
+      "developing": 3.2,
+      "parity": 5,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -153,20 +153,75 @@
         "cycle-isd-r-flashback"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de burn à X orienté attrition qui troque l'incontrabilité de Banefire contre le Flashback, offrant deux sorts de dégâts directs dans une seule carte. Son ratio de mana est trop lent pour rivaliser avec les burns d'élite avant le Tour Pivot T3.5 (Tier D-), mais sa valeur remonte nettement dans les decks qui défaussent beaucoup ou génèrent énormément de mana en fin de partie. Il offre alors une inévitabilité appréciable depuis le cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne craignez pas de le défausser avec Faithless Looting, Fable of the Mirror-Breaker ou Seasoned Pyromancer : son Flashback transforme une défausse en carte gratuite pour achever l'adversaire plus tard. En début de partie, vous pouvez le lancer pour X = 1 ou X = 2 sur un mana dork, sachant qu'il vous restera une seconde cartouche dans le cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Permet de défausser Devil's Play sans perdre sa valeur, en gardant son Flashback disponible pour plus tard."
+          },
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "enabler",
+            "description": "Le chapitre 2 le défausse pour filtrer la main tandis que les jetons Trésor aident à financer un gros Flashback."
+          },
+          {
+            "cardName": "Koth of the Hammer",
+            "synergyType": "ramp",
+            "description": "Génère d'énormes quantités de mana rouge pour lancer un Devil's Play létal deux fois de suite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Double débouché à gros mana permettant d'achever un adversaire même après un premier contre-sort."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bonne carte à défausser sur Faithless Looting ou Fable pour conserver du reach gratuit au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contrairement à Banefire, Devil's Play reste totalement vulnérable aux contre-sorts à ses deux lancers."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile Devil's Play au lieu de l'envoyer au cimetière, supprimant définitivement son Flashback."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "L'exile du cimetière avant le Flashback tout en gagnant un point de vie qui annule son reach."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : dans les parties longues d'attrition, le Flashback force l'adversaire à avoir deux réponses.",
+            "Orzhov Midrange & Recursion : procure un reach précieux une fois le plateau bloqué."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : beaucoup trop cher en mana pour suivre une course rapide.",
+            "Dimir Reanimator : bien trop lent face à une menace réanimée T2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

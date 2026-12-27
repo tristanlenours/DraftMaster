@@ -55,7 +55,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Deathrite Shaman est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Du mana, des dégâts ou de la vie, tirés de tous les cimetières.",
     "roles": [
       "synergy_enabler"
     ],
@@ -63,9 +63,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 4.4,
+      "developing": 4.2,
+      "parity": 4,
       "behind": 3
     }
   },
@@ -167,21 +167,58 @@
         "graveyard-fuel-instant"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec une fetchland au cimetière, une accélération de toutes les couleurs au tour 2. Plus tard, deux points de vie par tour, dans un sens ou dans l'autre. Et il gêne chaque réanimation adverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Le mana ne vient que d'un terrain au cimetière : jouez vos fetchlands. Contre la réanimation, gardez le mana vert pour exiler la créature en réponse.",
+        "keySynergies": [
           {
-            "colors": [
-              "B",
-              "G"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 33.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Bloodstained Mire",
+            "synergyType": "cimetière",
+            "description": "Le carburant du tour 2."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "cimetière",
+            "description": "Deux terrains pour lui, dont un adverse."
+          },
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "accélération",
+            "description": "Au tour 2, dans les bonnes couleurs."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "cimetière",
+            "description": "Remplit celui de l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux d'endurance : une flèche ne suffit pas, mais deux oui."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Vide votre source."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "removal",
+            "description": "Un mana contre un."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile la cible",
+            "Izzet / Grixis Storm : mange leurs sorts et leur vie"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : bloque peu",
+            "Mono-Blue / Colorless Artifacts & Tinker : peu à exiler"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -199,21 +236,75 @@
         "graveyard-fuel-instant"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Deathrite Shaman est un véritable planeswalker à 1 mana : accélérateur multicolore, hate de cimetière ciblé, source de points de vie et finisseur hors phase de combat dans un seul corps 1/2 hybride {B/G}. Il définit le rythme du Tour Pivot en permettant des tours 2 à 3 manas tout en étranglant les plans de réanimation et les Snapcaster Mage adverses. Sa seule vraie condition est la présence de fetchlands ou de moyens de remplir les cimetières en terrains dès le tour 1.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Priorisez les fetchlands (Verdant Catacombs, Polluted Delta, etc.) au draft pour garantir un terrain au cimetière dès le tour 1 et transformer Deathrite Shaman en accélérateur fiable au tour 2. Gardez-le souvent dégagé pendant le tour adverse contre Réanimator ou Snapcaster Mage : sa capacité d'exil est instantanée et permet de retirer la cible en réponse à Reanimate ou au ciblage de Snapcaster. En fin de partie, passez en mode drain ({B}) contre contrôle ou gain de vie ({G}) contre aggro sans jamais avoir besoin d'attaquer.",
+        "keySynergies": [
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "synergy",
+            "description": "Un fetchland joué tour 1 garantit du mana de n'importe quelle couleur dès le tour 2 avec Deathrite Shaman."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "synergy",
+            "description": "Envoie des terrains au cimetière des deux joueurs pour alimenter en continu la production de mana du Shaman."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "synergy",
+            "description": "Remplit le cimetière adverse en rituels, éphémères ou créatures dès le tour 1 pour activer rapidement les modes drain et gain de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A+",
+            "winrateOrScore": "Score 33.8",
+            "comment": "Meilleur tour 1 de l'archétype : accélère, fixe toutes les couleurs, gagne la course et punit le cimetière adverse."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A-",
             "winrateOrScore": "Score 33.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable même sans vert pour la ramp sur fetchlands et le drain à {B} qui ferme les parties serrées."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Élimine Deathrite Shaman pour 1 mana avant qu'il ne puisse se dégager et produire son premier mana."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Réponse propre à 1 mana qui empêche tout effet boule de neige dès le tour 1."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "counter",
+            "description": "Permet même aux decks sans rouge ni blanc de tuer Deathrite Shaman au tour 1 pour 1 mana et 4 points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator et Izzet Spells & Tempo : exile en réponse les cibles de réanimation et coupe les sorts de flashback ou de fouille (Dig Through Time, Treasure Cruise).",
+            "Azorius Control : le drain répété de 2 points de vie contourne les contre-sorts et les bloqueurs dans les parties longues."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Haste : les nombreux sorts de burn (Lightning Bolt, Chain Lightning, Forked Bolt) le tuent avant qu'il ne se rentabilise.",
+            "Tinker & Artifact Ramp : si peu de fetchlands sont joués des deux côtés, il peut rester un simple 1/2 sans mana disponible."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -228,10 +319,63 @@
         "graveyard-fuel-instant"
       ],
       "scoreModifier": 0,
-      "analysis": "Deathrite Shaman · SLC 2012 · EN.",
+      "analysis": "Avec une fetchland au cimetière, une accélération de toutes les couleurs au tour 2. Plus tard, deux points de vie par tour, dans un sens ou dans l'autre. Et il gêne chaque réanimation adverse.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Le mana ne vient que d'un terrain au cimetière : jouez vos fetchlands. Contre la réanimation, gardez le mana vert pour exiler la créature en réponse.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "cimetière",
+            "description": "Le carburant du tour 2."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "cimetière",
+            "description": "Deux terrains pour lui, dont un adverse."
+          },
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "accélération",
+            "description": "Au tour 2, dans les bonnes couleurs."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "cimetière",
+            "description": "Remplit celui de l'adversaire."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux d'endurance : une flèche ne suffit pas, mais deux oui."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Vide votre source."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "removal",
+            "description": "Un mana contre un."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile la cible",
+            "Grixis Storm : mange leurs sorts et leur vie",
+            "Contrôle Azorius : deux points par tour"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : bloque peu",
+            "Tinker et artefacts : peu à exiler"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Deathrite Shaman",

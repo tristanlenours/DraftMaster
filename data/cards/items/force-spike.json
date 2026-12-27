@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 19.9).",
+    "summary": "Un mana contre un joueur qui dépense tout : redoutable au début.",
     "roles": [
       "premium_removal"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4.8,
+      "developing": 3.8,
+      "parity": 1.8,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,75 @@
         "deprecated-card-types"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Force Spike est un contre-sort de tempo pur à 1 mana qui punit implacablement les adversaires qui jouent sur la courbe entre les tours 1 et 4 (en plein tour pivot T3.5). Dans cedric_cube, où presque chaque archétype cherche à poser une menace décisive à sec (T1 mana dork, T2 Stoneforge/Reanimate, T3 Show and Tell/planeswalker), Force Spike crée d'énormes renversements de tempo pour un investissement minimal. En revanche, elle perd vite de sa valeur en fin de partie lorsque les terrains s'accumulent et devient souvent une carte morte après le tour 6.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Soyez agressif avec Force Spike : utilisez-la tôt dès qu'elle échange contre un sort à 2+ manas ou un mana dork T1, plutôt que de la garder trop longtemps et de la voir devenir obsolète ! Laisser un seul mana bleu ouvert est très facile à dissimuler (l'adversaire s'attend à Brainstorm ou Ponder), profitez-en pour piéger un planeswalker ou un sweeper joué à sec. Si la partie s'éternise, recyclez-la via Brainstorm, Faithless Looting ou comme carte bleue à exiler pour Force of Will.",
+        "keySynergies": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Tempo",
+            "description": "Maintient l'adversaire sous pression de mana, gardant Force Spike active bien plus longtemps dans la partie."
+          },
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "Tempo",
+            "description": "Poser Delver T1 puis protéger votre avance avec Force Spike T2 incarne le départ tempo idéal."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "Tempo",
+            "description": "Force l'adversaire à dépenser son mana sur la courbe pour gérer Ragavan, ce que Force Spike punit pour un seul mana bleu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B",
             "winrateOrScore": "Score 19.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Idéal pour protéger une menace T1-T2 et punir les sorts adverses joués sur la courbe."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Contre-sort à 1 mana qui déclenche Young Pyromancer/Delver et maintient la pression de tempo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "Ramp",
+            "description": "Les accélérateurs à 1 mana (et Llanowar Elves) donnent très vite le mana excédentaire nécessaire pour payer {1}."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Ramp",
+            "description": "Offre immédiatement deux manas, rendant facile le paiement de la taxe de {1} dès les premiers tours."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Incontrable",
+            "description": "Rend les créatures clés incontrables et neutralise totalement Force Spike."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Combo rapide (Reanimator, Sneak Attack, Tinker) : les combos jouent souvent à sec aux tours 1 à 3, proies parfaites pour Force Spike.",
+            "Boros Aggro & Midrange curvé : contrer une menace à 2-3 manas pour {U} renverse instantanément la course."
+          ],
+          "unfavorable": [
+            "Green Ramp : une fois les accélérateurs en place, l'adversaire paie {1} sans effort.",
+            "Azorius Control en partie longue : dans une guerre d'usure au tour 7+, Force Spike ne contre plus rien."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 30.9).",
+    "summary": "Une carte qui transforme toutes les autres en Rats toujours plus gros. Légende du draft, plus lente en cube Vintage.",
     "roles": [
       "engine"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 6.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 3.8,
+      "parity": 4.4,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,48 @@
         "typal-rat"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Seul en jeu avec trois manas, Pack Rat fabrique une armée qui grandit à chaque copie et que les removals un pour un n'arrêtent pas. Il remplace votre deck par un seul plan. Dans un cube aussi explosif, trois manas par tour sans autre action laissent parfois la place à une combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez cinq manas si l'adversaire a un removal : vous copiez le Rat en réponse. Une fois lancé, copiez chaque tour en gardant un terrain sur deux. N'essayez pas de courir contre Storm avec lui.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 30.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "La carte défaussée pour copier est justement celle que vous voulez réanimer."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "défausse",
+            "description": "Il revient du cimetière, la défausse ne coûte plus rien."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Pack Rat remplit le cimetière à votre rythme et gagne aussi par lui-même."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "Toute l'armée part pour quatre manas."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "balayage",
+            "description": "Règle plusieurs Rats pour un prix en points de vie connu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : dépasse leurs réponses une par une",
+            "Boros / Red Aggro & Initiative : devient vite plus gros que tout"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lent et sans interaction",
+            "Sneak Attack / Show and Tell / Flash : un monstre volant passe par-dessus"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,10 +132,47 @@
         "quadratic"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation, Sacrifice et récursion, Anges et résurrection. Pack Rat · RVR 426 · EN.",
+      "analysis": "Seul en jeu avec trois manas, Pack Rat fabrique une armée qui grandit à chaque copie et que les removals un pour un n'arrêtent pas. Il remplace votre deck par un seul plan. Dans un cube aussi explosif, trois manas par tour sans autre action laissent parfois la place à une combo.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attendez cinq manas si l'adversaire a un removal : vous copiez le Rat en réponse. Une fois lancé, copiez chaque tour en gardant un terrain sur deux. N'essayez pas de courir contre Storm avec lui.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "La carte défaussée pour copier est justement celle que vous voulez réanimer."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Pack Rat remplit le cimetière à votre rythme et gagne aussi par lui-même."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "Toute l'armée part pour quatre manas."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "balayage",
+            "description": "Règle plusieurs Rats pour un prix en points de vie connu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : dépasse leurs réponses une par une",
+            "Boros agression et initiative : devient vite plus gros que tout"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lent et sans interaction",
+            "Sneak and Show : un monstre volant passe par-dessus"
+          ]
+        }
+      }
     }
   }
 }

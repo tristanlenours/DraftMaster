@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "X dégâts incontrables à partir de cinq.",
     "roles": [
       "premium_removal"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3,
+      "parity": 4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,74 @@
         "unpreventable-damage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de burn à X pensé comme un finisseur anti-contrôle : dès que X vaut 5 ou plus, il devient incontestablement incontrable et ses dégâts ne peuvent être prévenus. Dans un cube au Tour Pivot T3.5, son ratio de mana est trop lourd pour un deck aggro pur (Tier D-), mais il offre une vraie condition de victoire inévitable aux decks ramp à gros mana (vert ou artefacts). Il sert aussi d'anti-créature de secours en début de partie si nécessaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre les decks bleus, patientez jusqu'à disposer de 6 manas (X = 5) pour rendre Banefire totalement incontrable et invalider Mana Drain ou Counterspell. N'hésitez cependant pas à le lancer pour X = 2 ou X = 3 contre aggro afin de tuer une menace critique et atteindre le midgame. Surveillez les effets qui renvoient un sort en main sans le contrer.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "ramp",
+            "description": "Double le mana produit par vos Forêts, permettant d'atteindre un Banefire létal à X >= 5 dès le T5-T6."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "ramp",
+            "description": "Génère rapidement des quantités massives de mana vert pour alimenter un X gigantesque."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "ramp",
+            "description": "Offre un bond de 3 manas incolores pour franchir le seuil critique de X = 5 très tôt dans la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisseur incontrable très efficace avec les gros moteurs de mana verts (Nissa, Rofellos, Gaea's Cradle)."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Débouché correct pour le mana excédentaire des monolithes afin d'achever un deck contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Défausse Banefire de votre main dès le début de partie, avant qu'il ne devienne incontrable."
+          },
+          {
+            "cardName": "Reprieve",
+            "synergyType": "counter",
+            "description": "Renvoie Banefire dans votre main depuis la pile sans le contrer, contournant totalement sa clause d'incontrabilité !"
+          },
+          {
+            "cardName": "Venser, Shaper Savant",
+            "synergyType": "counter",
+            "description": "Renvoie le sort en main en résolvant son ETB sans jamais le contrer, neutralisant un Banefire à X >= 5."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : une fois à 6+ manas, traverse les murs de contre-sorts pour achever l'adversaire ou un planeswalker."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : beaucoup trop lent et inefficace en mana face à une courbe basse.",
+            "Dimir Reanimator : incapable de tuer un Griselbrand ou un Archon of Cruelty posé T2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -96,10 +150,58 @@
         "unpreventable-damage"
       ],
       "scoreModifier": 0,
-      "analysis": "Banefire · M19 130 · EN.",
+      "analysis": "La fin de partie contre les decks de contrôle : ni contre, ni prévention. Avant cela, un removal coûteux. Très bonne avec beaucoup de mana.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Comptez les points de vie adverses et attendez l'exact. En urgence, elle tue une créature.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Flare",
+            "synergyType": "mana",
+            "description": "X double presque."
+          },
+          {
+            "cardName": "Koth of the Hammer",
+            "synergyType": "mana",
+            "description": "Une dizaine de manas au tour 6."
+          },
+          {
+            "cardName": "Heartbeat of Spring",
+            "synergyType": "mana",
+            "description": "Deux manas par terrain."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "dégâts",
+            "description": "Le total descend tout seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "tempo",
+            "description": "Deux corps avant votre premier X utile."
+          },
+          {
+            "cardName": "Remand",
+            "synergyType": "contre",
+            "description": "Sous cinq, un tour perdu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : incontrable",
+            "Blink et Kiki-Jiki : finit la partie longue",
+            "Cinq couleurs et légendes : finit avant leur dernier géant"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : chère au début",
+            "Grixis Storm : lente"
+          ]
+        }
+      }
     }
   }
 }

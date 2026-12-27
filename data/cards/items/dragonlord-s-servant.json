@@ -44,7 +44,7 @@
     "titou_tribal"
   ],
   "objectiveAnalysis": {
-    "summary": "Dragonlord's Servant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un mana de moins pour chaque Dragon, dans un corps qui bloque.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 3.8,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 2,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -69,24 +69,24 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Enchantement moteur et condition de victoire combo de l'archétype Dragons. Pour 2 manas, il donne la célérité à toutes vos créatures volantes et transforme chaque Dragon entrant en jeu en salve de dégâts directs qui croît de façon exponentielle. Combiné à Miirym, Sentinel Wyrm ou Roaming Throne, il conclut la partie hors combat dès le tour pivot T4-T6. Seul sans Dragons ni volants, il ne fait rien sur le champ de bataille.",
+      "analysis": "Accélérateur tribal dédié aux Dragons qui fait également le pont avec la tribu Gobelin. Son corps 1/3 bloque efficacement les petits attaquants agressifs des tours 1-2 tout en réduisant le coût de tous vos Dragons (et Changelins !) de {1}, permettant d'enchaîner des bombes T4-T5 un tour plus tôt. Hors deck Dragons, il n'a aucun intérêt réel dans Rakdos Gobelins où son coût de 2 manas pour 1 de force est trop passif.",
       "pedagogy": {
-        "howToPlay": "Installez-le au tour 2 avant vos menaces : dès le premier Dragon, la célérité change totalement la course et les dégâts directs nettoient un bloqueur ou visent les PV. N'oubliez pas que les Changelins (Realmwalker, Taurean Mauler, Mirror Entity) sont aussi des Dragons et déclenchent les dégâts directs (et même la célérité s'ils ont le vol comme Avian Changeling) !",
+        "howToPlay": "Posez-le dès le tour 2 pour stabiliser le sol contre les 2/1 et 2/2 adverses tout en préparant un Dragon à 4 ou 5 manas un tour plus tôt. Contrairement à un dork classique, sa réduction s'applique à chaque Dragon lancé dans le même tour (par exemple après un Miirym ou avec des Changelins) et n'a pas besoin de s'engager : vous pouvez bloquer ET profiter de la réduction.",
         "keySynergies": [
           {
+            "cardName": "Shivan Devastator",
+            "synergyType": "réduction de coût",
+            "description": "La réduction de {1} sur les sorts de Dragon se convertit directement en un marqueur +1/+1 gratuit sur Shivan Devastator."
+          },
+          {
             "cardName": "Miirym, Sentinel Wyrm",
-            "synergyType": "combo",
-            "description": "Chaque Dragon lancé crée une copie jeton, doublant les déclencheurs de Dragon Tempest et augmentant X de manière exponentielle."
+            "synergyType": "accélération",
+            "description": "Permet de lancer Miirym dès le tour 5 (ou tour 4 avec un autre accélérateur) tout en réduisant les Dragons suivants."
           },
           {
-            "cardName": "Roaming Throne",
-            "synergyType": "multiplicateur",
-            "description": "En nommant Dragon, double les déclencheurs de dégâts de Dragon Tempest (et de Miirym) pour un létal instantané."
-          },
-          {
-            "cardName": "Terror of the Peaks",
-            "synergyType": "combo",
-            "description": "Cumule deux moteurs de dégâts directs à chaque arrivée de Dragon pour raser le board et tuer l'adversaire hors combat."
+            "cardName": "Glorybringer",
+            "synergyType": "accélération",
+            "description": "Accélère ce Dragon dévastateur au tour 4, exactement sur le tour pivot du cube."
           }
         ],
         "archetypeFit": [
@@ -97,36 +97,31 @@
               "U"
             ],
             "archetype": "Temur/5-Color Dragons Ramp & Bombes",
-            "grade": "A-",
+            "grade": "B-",
             "winrateOrScore": "Score 18.3",
-            "comment": "Pièce maîtresse de la combo Miirym et accélérateur de létalité via la célérité sur chaque Dragon."
+            "comment": "Excellent bloqueur précoce qui accélère toute votre courbe de Dragons dès le tour 3."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Boseiju, Who Endures",
-            "synergyType": "anti-enchantement",
-            "description": "Détruit l'enchantement pour 2 manas de manière quasi incontrable avant l'arrivée des Dragons."
+            "cardName": "Lightning Bolt",
+            "synergyType": "anti-bête",
+            "description": "Son endurance de 3 ne le protège pas contre Bolt, qui coupe net votre accélération pour 1 mana."
           },
           {
-            "cardName": "Loran of the Third Path",
-            "synergyType": "anti-enchantement",
-            "description": "Casse Dragon Tempest dès son arrivée en jeu tout en laissant un corps 2/1 sur la table."
-          },
-          {
-            "cardName": "Spell Pierce",
-            "synergyType": "contre-sort",
-            "description": "Contre cet enchantement non-créature au tour 2 pour un seul mana bleu."
+            "cardName": "Swords to Plowshares",
+            "synergyType": "anti-bête",
+            "description": "Retire le réducteur de coût pour 1 mana et retarde toute votre main lourde en Dragons."
           }
         ],
         "matchups": {
           "favorable": [
-            "Golgari Elfes Ramp & Swarm : chaque Dragon nettoie les dorks/seigneurs à son arrivée et passe par les airs avec célérité.",
-            "Mardu Vampires Aristocrates & Drain : permet de tuer hors combat sans subir les échanges défavorables face au contact mortel."
+            "Rakdos Gobelins Aggro & Burn : sa 1/3 bloque les jetons 1/1 et petits Gobelins tout en accélérant vos bloqueurs aériens.",
+            "Mono-W / Selesnya Humains Aggro : absorbe les premiers assauts terrestres avant l'arrivée des Dragons."
           ],
           "unfavorable": [
-            "Rakdos Gobelins Aggro & Burn : passer son tour 2 à poser un enchantement sans impact immédiat sur le board peut coûter la partie.",
-            "Izzet Sorciers Spells & Tempo : vulnérable aux contre-sorts peu coûteux et aux rebonds qui brisent le tempo."
+            "Izzet Sorciers Spells & Tempo : les anti-bêtes rouges et contre-sorts empêchent de rentabiliser la réduction.",
+            "Mardu Vampires Aristocrates & Drain : les menaces volantes et les anti-bêtes noirs contournent facilement sa 1/3."
           ]
         }
       },

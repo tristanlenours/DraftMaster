@@ -45,7 +45,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
+    "summary": "Une 3/3 qui trouve un terrain à son lancement, et exile celui d'un adversaire si elle est kickée.",
     "roles": [
       "mana_ramp",
       "premium_removal"
@@ -54,10 +54,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 1.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,54 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "L'effet se déclenche au lancement : même contrée, elle a cherché son terrain. Kickée à six manas, un Strip Mine de plus. Quatre manas pour un corps, un terrain et parfois un terrain adverse en moins.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez Cradle, Urza's Saga ou une source incolore pour le kick. Le terrain arrive dégagé.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Gaea's Cradle",
+            "synergyType": "recherche",
+            "description": "Rembourse la moitié du coût dans le tour."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "kick",
+            "description": "Fournit le mana incolore exigé."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "recherche",
+            "description": "Une moitié de combo impossible à contrer."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "Trois permanents pour une carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Le terrain reste."
+          },
+          {
+            "cardName": "Flash",
+            "synergyType": "vitesse",
+            "description": "Mise en jeu sans être lancée, elle ne cherche rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : leurs contres n'arrêtent pas la recherche",
+            "Gruul / Jund Lands & Dark Depths : exile la pièce clé",
+            "Azorius Blink / Value : un terrain en moins"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas pour une 3/3",
+            "Izzet / Grixis Storm : lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

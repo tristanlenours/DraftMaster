@@ -45,7 +45,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2026) ; score calibré sur l'Elo CubeCobra (1414, 629 picks).",
+    "summary": "Une 2/2 lien de vie qui exile une carte de la main contre une pioche.",
     "roles": [
       "beater"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 3.2,
-      "parity": 2.9,
-      "behind": 2.6
+      "opening": 4,
+      "developing": 4.2,
+      "parity": 3.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -72,10 +72,58 @@
         "unique-type-line"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Elle retire la carte clé pour de bon et la remplace par une carte au hasard. Un corps à lien de vie pour deux manas complète l'affaire. Très forte contre les decks à combo.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2, avant que la main ne soit jouée. Avec Bowmasters en jeu, la pioche offerte déclenche une flèche.",
+        "keySynergies": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Leur pioche de remplacement coûte un point."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "Pendant votre tour, ils ne piochent que cette carte."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Un porteur lien de vie."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "verrou",
+            "description": "Leur carte devient votre Trésor."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le corps meurt, la carte est partie."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : exile la pièce centrale",
+            "Sneak Attack / Show and Tell / Flash : prend le monstre ou le sort",
+            "Dimir / Grixis Reanimator : exile plutôt que défausser"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : corps modeste",
+            "Mono-Green Ramp & Natural Order : trop de cartes équivalentes"
+          ]
+        }
+      }
     }
   }
 }

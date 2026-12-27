@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Memory Deluge est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Les deux meilleures cartes de quatre, puis de sept.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.8,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,75 @@
         "mana-spent-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Memory Deluge est l'un des meilleurs moteurs de sélection de cartes en éphémère de ce cube, parfaitement calibré pour la posture réactive des decks bleus autour du tour 4. Son atout majeur face aux Kryptonites du cube est sa formulation : il met les cartes en main sans jamais les « piocher », contournant totalement Orcish Bowmasters, Sheoldred, Narset et Hullbreacher. Son Flashback à 7 manas offre ensuite un second souffle écrasant en fin de partie, à condition d'éviter l'exil de cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez toujours vos 4 manas ouverts pendant le tour adverse pour menacer un contre-sort, et ne lancez Memory Deluge qu'à son étape de fin si rien de menaçant n'est joué. Piège de règles crucial : X vaut le mana effectivement dépensé pour lancer le sort, donc ne le lancez JAMAIS gratuitement (via Torrential Gearhulk ou Urza, Lord High Artificer), sinon X vaudra 0 et vous ne regarderez aucune carte ! Utilisez son Flashback en fin de partie pour trouver votre finisher ou votre sweeper parmi 7 cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Posture instantanée / Ramp",
+            "description": "Partage la même posture instantanée au tour 4 et génère le mana incolore nécessaire pour payer le Flashback à {5}{U}{U} très tôt dans la partie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Posture réactive",
+            "description": "Crée le dilemme classique du contrôle : si l'adversaire ne joue rien dans votre contre, Memory Deluge convertit votre mana libre en deux meilleures cartes."
+          },
+          {
+            "cardName": "Search for Azcanta",
+            "synergyType": "Cimetière / Contrôle",
+            "description": "Meule potentiellement Memory Deluge directement au cimetière pour vous offrir un Flashback gratuit en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.2",
+            "comment": "Parfait pour laisser son mana ouvert pour Counterspell ou Mana Drain puis creuser en fin de tour sans craindre les punisseurs de pioche."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
             "grade": "B+",
             "winrateOrScore": "Score 25.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Recharge la main en fin de tour pour alimenter les payoffs de sorts tout en résistant à la hate anti-pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou instantané",
+            "description": "Empêche de jouer Memory Deluge en éphémère en fin de tour, ruinant son principal avantage tactique."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Exile Memory Deluge au lieu de le mettre au cimetière après sa première résolution, vous privant de son Flashback dévastateur."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre / Exil",
+            "description": "Contre et exile Memory Deluge pour 0 mana pendant le tour adverse, annulant définitivement son Flashback."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo et decks anti-pioche : contourne totalement Orcish Bowmasters, Sheoldred, Narset et Hullbreacher car il ne fait pas piocher.",
+            "Azorius Control et Midrange lent : le Flashback à 7 cartes garantit la victoire dans la guerre de ressources longue."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : payer 4 manas sans affecter le plateau au tour pivot T3-T4 peut coûter la partie.",
+            "Azorius Blink / Teferi : Teferi, Time Raveler neutralise sa flexibilité en éphémère."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -186,10 +241,58 @@
         "mana-spent-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Memory Deluge · MID 62 · EN.",
+      "analysis": "Deux cartes choisies en fin de tour adverse, puis deux autres plus tard. Aucune pioche : les verrous ne la gênent pas. Le moteur du contrôle bleu.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez quatre manas ouverts : contre ou Déluge. Le flash-back à sept manas gagne les parties longues.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "éclair",
+            "description": "Réagir, ou fouiller s'il ne se passe rien."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "mana",
+            "description": "Deux terrains de plus au tour adverse."
+          },
+          {
+            "cardName": "Intuition",
+            "synergyType": "cimetière",
+            "description": "Mise directement au cimetière pour son flash-back."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "recherche",
+            "description": "Trouve le balayage à temps."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "En rituel seulement."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Plus de seconde moitié."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Roues et restriction de pioche : n'est pas une pioche",
+            "Contrôle Azorius : quatre cartes pour une",
+            "Blink et Kiki-Jiki : suit leur valeur"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : quatre manas",
+            "Grixis Storm : un contre valait mieux"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Déluge de réminiscences",

@@ -42,7 +42,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Trie deux cartes par tour, puis échange un artefact contre un géant du cimetière.",
     "roles": [
       "card_advantage"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,59 @@
         "recursion"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un tour pour défausser Portal ou Battlesphere, un tour pour le mettre en jeu contre un Mox. Le premier -2 est souvent possible dès son arrivée si le cimetière est prêt. Le planeswalker des artefacts rouges.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Le sacrifice fait partie de la résolution : si l'on détruit votre dernier artefact en réponse, rien ne revient. Gardez-en deux.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "réanimation",
+            "description": "Neuf manas de moins à payer."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "réanimation",
+            "description": "Cinq corps pour un artefact."
+          },
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "sacrifice",
+            "description": "Un artefact gratuit à sacrifier."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "cimetière",
+            "description": "Le géant est déjà au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien à ramener."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Cinq loyautés, sans protection."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un géant par tour",
+            "Mono-Green Ramp & Natural Order : trop rapide pour eux",
+            "Gruul / Jund Lands & Dark Depths : peu de pression sur lui"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : il ne se défend pas",
+            "Dimir / Grixis Reanimator : haine de cimetière partagée"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

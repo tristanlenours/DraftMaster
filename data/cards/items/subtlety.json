@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Une 3/3 volante éclair qui remet une créature ou un planeswalker en bibliothèque, gratuitement si besoin.",
     "roles": [
       "premium_removal"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 5.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.6,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -79,20 +79,48 @@
         "synergy-blue"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Gratuite, elle retarde la menace adverse d'un tour sans dépenser de mana. À quatre manas, elle contre presque et laisse une volante. Elle ne règle rien pour toujours : la carte revient, ou part au fond si son propriétaire le décide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "L'effet vise des sorts, pas des permanents : agissez pendant qu'ils sont sur la pile. Évoquez-la seulement si un tour gagné suffit.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Ponder",
+            "synergyType": "sélection",
+            "description": "Compense la carte exilée pour l'évoquer."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une évoquée clignotée reste en jeu."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Deux interactions gratuites dans le même tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "contournement",
+            "description": "Les créatures mises en jeu ne sont jamais sur la pile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : repousse leur gros sort",
+            "Dimir / Grixis Tempo & Disruption : 3/3 volante au bon moment"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : ils ne lancent pas leurs créatures",
+            "Izzet / Grixis Storm : peu de cibles"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -110,20 +138,75 @@
         "synergy-blue"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Subtlety est une soupape de sécurité polyvalente dans ce cube Vintage non-powered : son Évocation gratuite permet d'arrêter un planeswalker ou un monstre T2-T3 (Minsc & Boo, Oko, Craterhoof, Emrakul) même en étant engagé, tout en contournant la clause « ne peut pas être contrecarré » (Cavern of Souls, Carnage Tyrant, Thrun). Lancée normalement pour 4 manas, c'est un 3/3 volant Flash qui génère un énorme gain de tempo au tour pivot T4. Sa contrepartie est le désavantage de cartes en mode Évocation et le fait que l'adversaire peut rejouer la carte au tour suivant s'il la met sur le dessus de sa bibliothèque.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez l'Évocation gratuitement uniquement quand le gain de tempo est décisif (empêcher un planeswalker de résoudre, casser un tour d'accélération ou sauver une partie) ; sinon, gardez Subtlety pour la lancer à 4 manas afin de garder un bloqueur/attaquant 3/3 volant. En réponse au déclencheur de sacrifice de l'Évocation, un Ephemerate sauve définitivement la 3/3 (notez toutefois que le Rebond à votre entretien ne touchera un sort que si l'adversaire joue en Flash). Combinez son effet avec Jace, the Mind Sculptor (+2) pour envoyer au fond la carte que l'adversaire vient de replacer au-dessus.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Sauvetage Évocation",
+            "description": "Lancé en réponse au sacrifice de l'Évocation, Ephemerate garde définitivement la 3/3 volante sur le champ de bataille pour seulement {W}."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Verrou de bibliothèque",
+            "description": "Le +2 de Jace permet d'envoyer au fond de la bibliothèque la créature ou le planeswalker que l'adversaire a choisi de remettre sur le dessus."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Carburant bleu",
+            "description": "Fournit le carburant de cartes bleues à exiler pour l'Évocation tout en récupérant le désavantage de cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Protège votre tempo gratuitement en début de partie ou clôt le jeu comme menace 3/3 volante Flash au T4."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Couplée à Ephemerate, l'Évocation devient un vol de tempo massif tout en gardant définitivement le corps 3/3 volant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou instantané",
+            "description": "Empêche totalement de lancer Subtlety en Flash ou en Évocation pendant le tour adverse, neutralisant sa fonction d'interaction."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal économique",
+            "description": "Élimine proprement la 3/3 pour un seul mana rouge lorsqu'elle est lancée pour son coût normal."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse ciblée",
+            "description": "Retire Subtlety ou la carte bleue nécessaire à son Évocation avant le tour critique de déploiement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Green Ramp : ralentit les menaces à célérité et les créatures incontestables (Cavern of Souls, Carnage Tyrant, Thrun) qui ignorent les contre-sorts classiques.",
+            "Superfriends / Midrange à planeswalkers : repousse les planeswalkers T3-T4 tout en développant un volant qui les menace ensuite."
+          ],
+          "unfavorable": [
+            "Azorius Control (sorts non-créatures) : ne peut pas interagir avec les contre-sorts, sweepers ou moteurs de pioche.",
+            "Dimir Reanimator : n'interagit pas avec Reanimate ou Animate Dead (qui ne sont pas des sorts de créature)."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -140,10 +223,52 @@
         "synergy-blue"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tempo Dimir. Subtlety · MH2 309 · EN.",
+      "analysis": "Gratuite, elle retarde la menace adverse d'un tour sans dépenser de mana. À quatre manas, elle contre presque et laisse une volante. Elle ne règle rien pour toujours : la carte revient, ou part au fond si son propriétaire le décide.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "L'effet vise des sorts, pas des permanents : agissez pendant qu'ils sont sur la pile. Évoquez-la seulement si un tour gagné suffit.",
+        "keySynergies": [
+          {
+            "cardName": "Ponder",
+            "synergyType": "sélection",
+            "description": "Compense la carte exilée pour l'évoquer."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une évoquée clignotée reste en jeu."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Deux interactions gratuites dans le même tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "contournement",
+            "description": "Les créatures mises en jeu ne sont jamais sur la pile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : repousse leur gros sort",
+            "Tempo Dimir : 3/3 volante au bon moment"
+          ],
+          "unfavorable": [
+            "Réanimation : ils ne lancent pas leurs créatures",
+            "Grixis Storm : peu de cibles"
+          ]
+        }
+      }
     }
   }
 }

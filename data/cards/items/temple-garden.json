@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Temple Garden est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Vert et blanc sur un terrain à deux types ; deux points de vie pour l'avoir dégagé.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -59,10 +59,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,42 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. Kitchen Finks rembourse la mise. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A",
-            "winrateOrScore": "Score 42.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Windswept Heath",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Knight of the Reliquary",
+            "synergyType": "couleurs",
+            "description": "Une Forêt et Plaine à lui sacrifier."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "couleurs",
+            "description": "Payable avec l'une ou l'autre couleur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie de moins",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,20 +213,74 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Shockland Selesnya possédant les types Forest et Plains, indispensable pour relier les accélérateurs verts aux menaces et producteurs de jetons blancs. Sa capacité à entrer dégagé contre 2 points de vie assure le respect du Tour Pivot T3.5, que ce soit pour poser un accélérateur T1 ou Hero of Bladehold et Gideon à temps. Il reste légèrement inférieur à Savannah contre aggro à cause de la perte de vie, mais sa compatibilité avec les fetchlands en fait un fixeur de premier plan.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Temple Garden engagé au tour 1 ou à la fin du tour adverse via un fetchland dès que vous n'avez pas besoin du mana immédiatement : économiser 2 points de vie fait souvent la différence contre Boros ou Rakdos. N'hésitez pas en revanche à payer les 2 points de vie pour courber un mana dork T1 ou un sort décisif T2-T3. Son sous-type Forest la rend également dégagable par Arbor Elf et active Loam Lion.",
+        "keySynergies": [
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "synergy",
+            "description": "Permet de tutoriser Temple Garden en fin de tour adverse pour l'avoir engagé sans payer 2 points de vie."
+          },
+          {
+            "cardName": "Loam Lion",
+            "synergyType": "synergy",
+            "description": "Le sous-type Forest de Temple Garden transforme immédiatement Loam Lion en 2/3 pour un seul mana blanc."
+          },
+          {
+            "cardName": "Hero of Bladehold",
+            "synergyType": "payoff",
+            "description": "Demande {W}{W} au tour 3-4 après un accélérateur vert ; Temple Garden sécurise cette courbe exigeante."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "A",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Stabilise les coûts exigeants en blanc (Spectral Procession, Hero of Bladehold) tout en jouant des dorks verts T1."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Ouvre un splash blanc facile pour Swords to Plowshares ou Solitude via les fetchlands verts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "counter",
+            "description": "Les decks rouges rapides punissent sévèrement les 2 points de vie payés pour faire entrer Temple Garden dégagé."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit Temple Garden pour un échange à 1-pour-1 qui peut vous couper d'une couleur clé."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "counter",
+            "description": "Peut détruire Temple Garden au titre de Forest ou de Plains lors de son arrivée ou de son départ."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle et Midrange lent (Azorius, Orzhov) : les 2 points de vie sont négligeables face à la régularité de mana apportée.",
+            "Matchups de tempo où jouer sur courbe T1-T3 est vital : entrer dégagé à la demande évite tout tour mort."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment / Rakdos Sacrifice : payer 2 points de vie pour fixer son mana accélère dangereusement la pendule adverse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -296,10 +372,47 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Temple Garden · EXP 10 · EN.",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. Kitchen Finks rembourse la mise. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Knight of the Reliquary",
+            "synergyType": "couleurs",
+            "description": "Une Forêt et Plaine à lui sacrifier."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "couleurs",
+            "description": "Payable avec l'une ou l'autre couleur."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs prêtes et peu de pression",
+            "Tempo Dimir : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux points de vie de moins",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Jardin du temple",

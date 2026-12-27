@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Staggershock est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux fois deux dégâts sur deux tours : souvent deux créatures pour une carte.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.4,
+      "developing": 4.2,
+      "parity": 4.2,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -238,20 +238,75 @@
         "unexile"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de burn 2-pour-1 au tour 3 qui nettoie deux créatures clés à 2 d'endurance (accélérateurs verts, Orcish Bowmasters, Stoneforge Mystic) ou inflige 4 dégâts au visage/planeswalker sur deux tours. Juste avant le tour pivot T3.5, il brille par sa souplesse en Izzet Spells et Boros Aggro, mais reste un peu lent contre les decks combo purs qui n'exposent pas de petites cibles.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le toujours depuis votre main : le Rebond ne se déclenche pas s'il est rejoué depuis le cimetière via Snapcaster Mage ou Goblin Dark-Dwellers. Privilégiez un lancement en fin de tour adverse pour disposer de la meilleure information possible à votre entretien suivant, quand la seconde copie se lance gratuitement.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "engine",
+            "description": "Un seul Staggershock lancé depuis la main génère deux jetons Élémental 1/1 sur deux tours grâce au Rebond."
+          },
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "combo",
+            "description": "Retire deux marqueurs glace pour une seule carte, accélérant le retournement en Horreur 7/8."
+          },
+          {
+            "cardName": "Monastery Mentor",
+            "synergyType": "engine",
+            "description": "Offre deux déclencheurs de prouesse et deux jetons Moine tout en nettoyant les bloqueurs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Déclenche deux fois les moteurs de sorts pour une seule carte grâce au Rebond."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Dégage les bloqueurs précoces puis finit un planeswalker ou les derniers points de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "counter",
+            "description": "Sa capacité statique vous empêche de lancer la copie de Rebond depuis l'exil à votre entretien."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax",
+            "description": "Taxe de {1} le lancement initial mais aussi le lancement gratuit du Rebond à l'entretien suivant."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre et exile le sort avant sa résolution, supprimant totalement le Rebond."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order et Selesnya Tokens : punit deux mana dorks ou jetons pour une seule carte.",
+            "Dimir Tempo & Disruption : gère proprement Orcish Bowmasters, Baleful Strix et Dark Confidant."
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell et Dimir Reanimator : 2 dégâts par tour sont trop lents face à un monstre triché T2-T3.",
+            "Azorius Control : faible impact contre un plateau vide et vulnérable aux contre-sorts ou à Teferi."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

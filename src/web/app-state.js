@@ -277,7 +277,6 @@ export const elements = {
   langBtnFr: document.getElementById("lang-btn-fr"),
   langBtnEn: document.getElementById("lang-btn-en"),
   modalOracleText: document.getElementById("modal-oracle-text"),
-  modalPedagogyPlay: document.getElementById("modal-pedagogy-play"),
   modalArchetypeRows: document.getElementById("modal-archetype-rows"),
   modalSynergiesGrid: document.getElementById("modal-synergies-grid"),
   modalKryptonitesSection: document.getElementById("modal-kryptonites-section"),

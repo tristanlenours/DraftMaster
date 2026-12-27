@@ -49,7 +49,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.7).",
+    "summary": "Un 7/11 que rien ne vise : à réanimer ou à tricher en jeu.",
     "roles": [
       "beater"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 1,
+      "parity": 4.6,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,74 @@
         "hate-island"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Inkwell Leviathan est une cible de triche (Tinker, Reanimate, Show and Tell) quasiment impossible à gérer pour la majorité des decks du cube : cette 7/11 piétinement possède le Linceul (inciblable par tout sort ou capacité) et la Traversée des îles qui la rend imblocable contre tout joueur bleu. Trop chère à 9 manas pour être lancée honnêtement, elle ne doit être draftée que si vous avez un vrai moteur pour la poser gratuitement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la draftez jamais sans Tinker, Show and Tell ou un package Réanimator solide. Attention à une règle clé : le Linceul empêche AUSSI vos propres sorts et capacités de la cibler — elle fonctionne avec Reanimate ou Show and Tell (qui ne la ciblent pas en jeu), mais pas avec des auras comme Animate Dead une fois en jeu ? Précision importante : Animate Dead cible au cimetière où le Linceul n'est pas actif, mais dès qu'Inkwell arrive en jeu, Animate Dead reste attachée sans cibler et fonctionne légalement ! En revanche, vous ne pourrez pas lui équiper Lightning Greaves ni la cibler avec Sneak Attack ? (Sneak Attack ne cible pas non plus).",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "moteur",
+            "description": "Cherche Inkwell Leviathan directement dans la bibliothèque dès le tour 2-3 pour poser une 7/11 Linceul quasi invincible."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "moteur",
+            "description": "Pose la 7/11 Linceul dès le tour 2-3, et elle gagne la course contre presque toutes les créatures adverses sauf Emrakul."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "moteur",
+            "description": "Ramène Inkwell du cimetière pour un mana noir (en perdant 9 PV), créant une menace immunisée aux exils ciblés blancs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
             "winrateOrScore": "Score 18.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente cible de Tinker alternative à Blightsteel Colossus, totalement immunisée à Swords to Plowshares et Solitude."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
+            "winrateOrScore": "Score 18.7",
+            "comment": "Finisher ultra-sécurisé contre les decks Azorius/Orzhov bourrés de removals ciblés, même s'il tue moins vite que Griselbrand."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à Tinker, Reanimate ou Show and Tell, elle exile Inkwell avant même qu'elle n'entre en jeu."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Contourne totalement le Linceul en forçant le sacrifice sans cibler la créature."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "removal",
+            "description": "Détruit Inkwell sans cibler et sans pouvoir être contré, l'une des rares réponses propres en Azorius."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink & ETB Value / Dimir Tempo & Disruption : la Traversée des îles la rend imblocable et le Linceul annule tous leurs removals ciblés (Swords, Solitude, Snuff Out).",
+            "Gruul Haste & Stompy : aucune créature ni sort rouge/vert ne peut cibler ou tuer facilement une 7/11 Linceul."
+          ],
+          "unfavorable": [
+            "Azorius Control : les sweepers (Supreme Verdict, Wrath of God, Balance, Council's Judgment) contournent le Linceul.",
+            "Orzhov Midrange & Recursion : les effets de sacrifice (Sheoldred's Edict, Liliana of the Veil) et Toxic Deluge la gèrent proprement."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

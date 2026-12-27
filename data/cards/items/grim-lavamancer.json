@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Grim Lavamancer est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un mana pour deux dégâts chaque tour, tant que le cimetière suit.",
     "roles": [
       "premium_removal",
       "beater"
@@ -56,7 +56,7 @@
     "ceilingRating": 2.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 3.8,
       "developing": 4,
       "parity": 3.8,
       "behind": 3
@@ -158,20 +158,47 @@
         "type-errata"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chaque paire de cartes au cimetière devient un Shock. Avec des fetchlands et des sorts légers, il contrôle toutes les petites créatures. Il se dispute le cimetière avec le délire, le seuil et la réanimation : ne multipliez pas ces plans.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le tôt mais ne videz pas votre cimetière pour rien. Tuez les accélérateurs d'abord, visez le joueur à la fin.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 22.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "La moitié d'une activation dans chaque fetchland."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "contrôle",
+            "description": "Brûle puis nourrit le Lavamancer."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Trois cartes au cimetière pour un mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus rien n'arrive dans votre cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : tue un elfe par tour"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : deux dégâts ne pèsent rien",
+            "Izzet / Grixis Storm : trop lent pour les battre"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -189,20 +216,75 @@
         "type-errata"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de contrôle du plateau et source de dégâts directs répétable pour un seul mana. Dans un cube Vintage riche en fetchlands, cantrips et sorts à 1 mana, son cimetière se remplit naturellement, transformant Lavamancer en une mitrailleuse à 2 dégâts qui verrouille les decks aggro, les mana dorks et les petits planeswalkers. Sa fragilité (1/1) et sa dépendance au cimetière le rendent toutefois vulnérable aux pings et au hate cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le tôt et alimentez votre cimetière avec vos fetchlands et sorts bon marché. Laissez {R} dégagé pendant le tour adverse : la simple menace d'infliger 2 dégâts en éphémère suffit souvent à bloquer ses attaques ou l'empêcher de jouer ses créatures à 2 d'endurance. Évitez de trop le combiner avec des cartes gourmandes en cimetière comme Treasure Cruise ou Dig Through Time.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "enabler",
+            "description": "Les fetchlands remplissent gratuitement le cimetière pour financer les activations de Lavamancer dès le T2."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Met rapidement 3 cartes au cimetière pour un mana afin de garantir plusieurs salves à 2 dégâts."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "synergy",
+            "description": "Une fois dépassé ou à court de carburant, son endurance de 1 le convertit immédiatement en 2 cartes piochées."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Domine les miroirs d'aggro et offre un reach précieux une fois le plateau bloqué."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B",
             "winrateOrScore": "Score 22.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Les cantrips et fetchlands alimentent facilement ses activations pour contrôler le board."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "counter",
+            "description": "L'abat net avec son -1 avant même qu'il ne puisse se dégager et s'activer."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Le tue en éphémère sur son arrivée en jeu tout en développant le board adverse."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile toutes vos cartes au lieu de les envoyer au cimetière, privant Lavamancer de son carburant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : abat systématiquement les attaquants à 1-2 d'endurance tour après tour.",
+            "Green Ramp & Natural Order : nettoie les mana dorks et empêche l'adversaire d'accélérer."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : 2 dégâts par tour sont bien trop lents face à une menace réanimée T2.",
+            "Sneak Attack / Show and Tell : sans impact sur les monstres géants du combo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -217,10 +299,52 @@
         "type-errata"
       ],
       "scoreModifier": 0,
-      "analysis": "Grim Lavamancer · DMR 434 · EN.",
+      "analysis": "Chaque paire de cartes au cimetière devient un Shock. Avec des fetchlands et des sorts légers, il contrôle toutes les petites créatures. Il se dispute le cimetière avec le délire, le seuil et la réanimation : ne multipliez pas ces plans.",
       "tier": "C+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-le tôt mais ne videz pas votre cimetière pour rien. Tuez les accélérateurs d'abord, visez le joueur à la fin.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "La moitié d'une activation dans chaque fetchland."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "contrôle",
+            "description": "Brûle puis nourrit le Lavamancer."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Trois cartes au cimetière pour un mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus rien n'arrive dans votre cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : tue un elfe par tour",
+            "Humains et taxation : même travail"
+          ],
+          "unfavorable": [
+            "Réanimation : deux dégâts ne pèsent rien",
+            "Grixis Storm : trop lent pour les battre"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Sinistre lavamancien",

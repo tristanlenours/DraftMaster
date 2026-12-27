@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.9).",
+    "summary": "Vole la carte du dessus d'un adversaire à la main plus pleine.",
     "roles": [
       "premium_removal"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 4.2,
+      "parity": 3.2,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "hate-full-hand"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Robber of the Rich est l'un des meilleurs tours 2 agressifs du cube : 2/2 Célérité et Portée qui attaque dès le tour 2 tout en volant des cartes à l'adversaire lorsque votre main se vide plus vite que la sienne. Dans un environnement Vintage Unpowered rempli de sorts puissants et de decks Contrôle/Midrange qui gardent une main pleine, il transforme la pression aggro en véritable moteur de card advantage dès le tour 2, tout en bloquant au besoin les créatures volantes comme Brazen Borrower ou Vendilion Clique.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez vos cartes à 1 mana avant d'attaquer avec Robber of the Rich pour vous assurer d'avoir strictement moins de cartes en main que votre adversaire au moment du déclencheur d'attaque. N'oubliez pas que vous pouvez lancer une carte exilée lors d'un tour ultérieur tant que vous avez attaqué avec un Gredin ce tour-là, et que la Portée surprend souvent les joueurs oubliant qu'il bloque les créatures volantes.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Aggro",
+            "description": "Vide votre main rapidement au tour 1 tout en remplissant potentiellement celle de l'adversaire en terrains, garantissant le déclencheur du Robber au tour 2."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "Aggro",
+            "description": "Se lance gratuitement en sacrifiant deux Montagnes, ce qui réduit votre taille de main et vous permet de jouer les sorts volés avec votre mana libre."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Equipment",
+            "description": "Protège Robber of the Rich en combat pour qu'il continue d'attaquer et de voler des cartes tour après tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B+",
             "winrateOrScore": "Score 25.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Tour 2 premium qui attaque tout de suite et recharge votre souffle contre les decks plus lents."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 25.9",
+            "comment": "S'intègre parfaitement au plan célérité et vole facilement les cartes chères ou les removals des decks Contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "L'élimine en éphémère au tour 2 pour 1 mana, coupant son attaque et sa valeur future."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Blocker",
+            "description": "Stoppe net ses attaques au tour 2–3 : même si le Robber déclenche en attaquant, il meurt immédiatement sur le contact mortel."
+          },
+          {
+            "cardName": "Bonecrusher Giant",
+            "synergyType": "Removal",
+            "description": "Stomp tue la 2/2 en éphémère en réponse ou avant qu'elle ne cumule la valeur, puis pose une 4/3 qui domine la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : l'adversaire garde toujours plus de cartes en main, offrant des sorts premium gratuits (contres, cantrips, removals) dès le tour 2.",
+            "Green Ramp & Natural Order : punit les sorties lentes et peut voler des accélérateurs ou des menaces clés du dessus de la bibliothèque."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : en miroir aggro, l'adversaire vide sa main aussi vite que vous, désactivant souvent la capacité de vol.",
+            "Rakdos Sacrifice & Recursive Threats : une 2/2 peine à passer les bloqueurs récursifs et les decks à courbe basse ne déclenchent presque jamais son vol."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

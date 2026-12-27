@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Moteur de card advantage classique combinant corps aérien et pioche, avec flexibilité d'évocation.",
+    "summary": "Deux cartes pour trois manas, ou deux cartes et un volant pour cinq.",
     "roles": [
       "card_advantage",
       "engine",
@@ -58,10 +58,10 @@
     "ceilingRating": 9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4.5,
-      "parity": 5,
-      "behind": 4
+      "opening": 1.6,
+      "developing": 4.2,
+      "parity": 4.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -171,20 +171,75 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Mulldrifter est un pilier intemporel du jeu midrange et blink dans ce cube grâce à sa flexibilité remarquable : Divination au tour 3 en Évocation pour fluidifier vos sorties avant le tour pivot, ou 2/2 volant qui pioche deux cartes au tour 5 pour gagner la guerre d'usure. Sa véritable explosion de puissance intervient avec les moteurs de blink (Ephemerate, Flickerwisp) et de récursion (Recurring Nightmare), qui transforment son Évocation en un avantage de cartes absurde. Sa faiblesse dans ce cube est la forte densité de punisseurs de pioche en éphémère.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si vous avez Ephemerate en main au tour 4, lancez Mulldrifter en Évocation pour {2}{U} : placez le déclencheur de sacrifice sous le déclencheur de pioche (ou répondez directement au déclencheur de sacrifice) avec Ephemerate — Mulldrifter revient comme nouvelle créature qui ne se sacrifie pas, vous piochez 4 cartes immédiatement, puis 2 de plus au tour suivant grâce au Rebond ! Sans blink, n'hésitez pas à l'évoquer au tour 3 si vous manquez d'un terrain ou d'une réponse. Méfiez-vous toujours d'un adversaire bleu ou noir laissant 2-3 manas ouverts (Orcish Bowmasters, Hullbreacher).",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo Évocation / Blink",
+            "description": "Sauve Mulldrifter de son sacrifice d'Évocation pour {W}, vous offrant 4 cartes immédiatement, un 2/2 volant permanent et 2 cartes supplémentaires au tour suivant."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Blink / Valeur",
+            "description": "Réactive la pioche de deux cartes en fin de tour pour enterrer l'adversaire dans la guerre de ressources."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Récursion / Pioche",
+            "description": "Permet de sacrifier Mulldrifter pour réanimer une grosse menace puis de le ramener en boucle pour piocher sans fin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Moteur de pioche central de l'archétype : Évocation + Ephemerate fait piocher 6 cartes tout en gardant la 2/2 volante."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent liant de courbe entre T3 (Évocation pour toucher ses terrains) et T5 (corps volant + 2 cartes)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punisseur de pioche",
+            "description": "Inflige 2 dégâts (tuant directement le corps 2/2 de Mulldrifter !) et crée une Armée 3/3 dès la résolution de sa pioche."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Vol de pioche",
+            "description": "Flashé en réponse à l'ETB de Mulldrifter, il remplace vos deux pioches par deux jetons Trésor pour l'adversaire."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Limite l'ETB de Mulldrifter à une seule carte piochée, coupant de moitié sa rentabilité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock et Orzhov Midrange : un 3-pour-1 naturel au tour 5 qui épuise les removals adverses dans les parties d'attrition.",
+            "Azorius Control (sans Narset) : la flexibilité entre T3 et T5 garantit de ne jamais manquer de gaz."
+          ],
+          "unfavorable": [
+            "Dimir Tempo : Orcish Bowmasters et Hullbreacher punissent brutalement chaque déclencheur de pioche.",
+            "Boros Aggro et Gruul Stompy : évoquer pour 3 manas sans affecter le plateau donne souvent trop d'avance à l'agresseur."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -201,10 +256,58 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Mulldrifter · 2X2 349 · EN.",
+      "analysis": "Une carte commune devenue une référence : jamais mauvaise, toujours rentable. Clignotée ou réanimée, elle pioche encore. Le cœur des decks bleus à valeur.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Évoquez-la si vous cherchez un terrain. Avec un clignotement en réponse à l'évocation, quatre cartes et le corps.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Quatre cartes et deux volants."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Deux cartes par tour."
+          },
+          {
+            "cardName": "Living Death",
+            "synergyType": "cimetière",
+            "description": "Évoquée tôt, elle revient piocher."
+          },
+          {
+            "cardName": "Birthing Pod",
+            "synergyType": "chaîne",
+            "description": "Depuis un quatre manas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches, qui la tuent."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte, au mieux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne l'échange de cartes",
+            "Blink et Kiki-Jiki : même jeu",
+            "Sacrifice et récursion : chaque retour pioche"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lente",
+            "Grixis Storm : sans interaction"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Vagabond des pensées",

@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Strip Mine est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un terrain qui détruit n'importe quel terrain.",
     "roles": [
       "bomb",
       "premium_removal",
@@ -50,10 +50,10 @@
     "ceilingRating": 7.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 4.4,
+      "parity": 3.6,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -151,20 +151,48 @@
         "utility-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contre une main lente, un tour adverse disparaît. Avec Crucible ou Wrenn and Six, il n'y a plus de partie. Incolore, il gêne un peu votre base : un ou deux suffisent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Quand vous êtes devant et que l'adversaire a deux terrains, tout de suite. Sinon, gardez-le pour Cradle, Academy ou un terrain-créature.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A-",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Crucible of Worlds",
+            "synergyType": "verrou",
+            "description": "Un terrain par tour."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "verrou",
+            "description": "Même verrou pour deux manas."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Un tour gagné, deux dégâts."
+          },
+          {
+            "cardName": "Knight of the Reliquary",
+            "synergyType": "cimetière",
+            "description": "Deux terrains au cimetière, dont le vôtre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Leur mana n'est pas dans les terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : détruit la pièce clé",
+            "Mono-Green Ramp & Natural Order : Cradle"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : peu dépendants des terrains",
+            "Boros / Red Aggro & Initiative : un seul terrain leur suffit"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -182,20 +210,75 @@
         "utility-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des terrains utilitaires les plus punitifs du cube : contrairement à Wasteland, Strip Mine détruit n'importe quel terrain, y compris les terrains de base. Dans un environnement au Tour Pivot T3.5 où les decks ramp et contrôle comptent sur Ancient Tomb, Gaea's Cradle ou un mana précis, elle brise les départs explosifs et verrouille la partie dès le tour 2 avec Wrenn and Six. Sa seule limite est de produire du mana incolore, ce qui demande une base de mana disciplinée dans les decks tricolores.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de la sacrifier aveuglément au tour 1 si vous n'avez pas de suite : attendez que l'adversaire développe un terrain clé (Ancient Tomb, biland, terrain-créature) ou qu'il soit court en mana sur une couleur critique. Contre un deck réanimation ou combo, gardez-la en jeu pour couper sa source noire ou rouge au moment où il s'engage. Avec Wrenn and Six, activez le -1 chaque tour pour asphyxier complètement sa base de mana.",
+        "keySynergies": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "combo",
+            "description": "Récupère Strip Mine chaque tour via son -1 pour détruire un terrain adverse par tour dès le T2 et verrouiller la partie."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "synergy",
+            "description": "Ramène Strip Mine du cimetière à l'arrivée et à chaque attaque pour démolir la base de mana adverse en milieu de partie."
+          },
+          {
+            "cardName": "Serra Paragon",
+            "synergyType": "synergy",
+            "description": "Permet de rejouer Strip Mine depuis le cimetière une fois par tour tout en gagnant 2 points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A+",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Verrou de terrains dévastateur avec Wrenn and Six et punition idéale des mains lentes adverses."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Prive les decks contrôle du quatrième mana nécessaire à Supreme Verdict tout en maintenant la pression."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile Strip Mine lorsqu'elle est sacrifiée, empêchant toute récursion avec Wrenn and Six ou Sun Titan."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "counter",
+            "description": "Les accélérateurs de mana non-terrains permettent à l'adversaire de continuer à jouer malgré la destruction de ses terrains."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Exile Strip Mine du cimetière en réponse à une tentative de récursion pour casser le verrou."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle et decks 3+ couleurs (Azorius, Sultai, Grixis) : prive l'adversaire de ses bilands, terrains-créatures et seuils de mana clés.",
+            "Tinker & Artifact Ramp / Green Ramp : détruit Ancient Tomb ou Gaea's Cradle avant qu'ils ne génèrent un avantage décisif."
+          ],
+          "unfavorable": [
+            "Green Ramp riche en mana dorks : Birds of Paradise et Llanowar Elves absorbent facilement la perte d'un terrain.",
+            "Boros Aggro à courbe très basse : un deck qui fonctionne à 2 terrains et joue des menaces à 1 mana punit le temps perdu à échanger des terrains."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -212,10 +295,53 @@
         "utility-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Strip Mine · ZNE 28 · EN.",
+      "analysis": "Contre une main lente, un tour adverse disparaît. Avec Crucible ou Wrenn and Six, il n'y a plus de partie. Incolore, il gêne un peu votre base : un ou deux suffisent.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Quand vous êtes devant et que l'adversaire a deux terrains, tout de suite. Sinon, gardez-le pour Cradle, Academy ou un terrain-créature.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "verrou",
+            "description": "Un terrain par tour."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "verrou",
+            "description": "Même verrou pour deux manas."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Un tour gagné, deux dégâts."
+          },
+          {
+            "cardName": "Knight of the Reliquary",
+            "synergyType": "cimetière",
+            "description": "Deux terrains au cimetière, dont le vôtre."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Leur mana n'est pas dans les terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : s'ils manquent de terrains",
+            "Temur toucheterre : détruit la pièce clé",
+            "Ramp et Natural Order : Cradle"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : peu dépendants des terrains",
+            "Gobelins et jetons : un seul terrain leur suffit"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Mine des morts-terrains",

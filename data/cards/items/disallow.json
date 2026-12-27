@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.1).",
+    "summary": "Contrecarre un sort, mais aussi une capacité de planeswalker ou de terrain.",
     "roles": [
       "premium_removal"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 4.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,70 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version améliorée de Cancel, Disallow justifie son coût de {1}{U}{U} dans un cube Vintage Non-Powered par sa capacité à contrer les capacités activées et déclenchées les plus dévastatrices du format. Il répond aussi bien aux sorts classiques qu'aux ultimes de planeswalkers, aux activations de Sneak Attack ou Stoneforge Mystic, et même aux déclencheurs au lancement d'Emrakul ou Ulamog.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne l'utilisez pas trop vite comme un simple Cancel si vous savez que votre adversaire joue Sneak Attack, Stoneforge Mystic, Strip Mine ou des Eldrazi : contrer le déclencheur de tour supplémentaire d'Emrakul, l'exil de deux permanents d'Ulamog, l'activation de Sneak Attack ou même un fetchland adverse (comme un Stone Rain à 3 manas !) peut gagner la partie sur-le-champ. Attention : les capacités de mana (comme Gaea's Cradle ou Mana Vault) ne peuvent pas être ciblées.",
+        "keySynergies": [
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "Instant Recursion",
+            "description": "Permet de rejouer Disallow gratuitement en éphémère en fin de partie pour contrer un sort ou une capacité décisive tout en posant une 5/6."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Control Shell",
+            "description": "Son +1 dégage deux terrains en fin de tour, rendant beaucoup plus facile de garder {1}{U}{U} ouvert pour Disallow."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.1",
+            "comment": "Contre-sort dur très polyvalent capable de neutraliser un ultime de planeswalker ou un trigger Eldrazi."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "C+",
             "winrateOrScore": "Score 22.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse universelle en milieu de partie qui couvre les angles morts des contre-sorts classiques."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Neutralise totalement Disallow une fois en jeu, l'empêchant de contrer sorts comme capacités."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Tax Disruption",
+            "description": "Alourdit son coût déjà exigeant à {2}{U}{U}, le rendant bien trop lent pour le tour pivot."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-Counter",
+            "description": "Empêche de contrer le sort de créature (même si Disallow peut toujours contrer son effet d'arrivée en jeu ensuite !)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell : contre aussi bien les moteurs que l'activation de Sneak Attack ou les triggers Eldrazi.",
+            "Azorius Control (Superfriends) : punit les activations décisives de planeswalkers et les sorts de fin de partie."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : un contre-sort à {1}{U}{U} arrive souvent trop tard face à une courbe à 1–2 manas.",
+            "Gruul Haste & Stompy : difficile de garder 3 manas ouverts dès le tour 3 face à un démarrage avec accélérateur tour 1."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

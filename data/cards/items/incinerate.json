@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 27.9).",
+    "summary": "Trois dégâts où vous voulez, même sur une créature qui se régénère.",
     "roles": [
       "premium_removal"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 5.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.5,
-      "developing": 4.8,
-      "parity": 3.5,
-      "behind": 4
+      "opening": 4.2,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,75 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier classique du burn rouge : 3 dégâts en éphémère sur n'importe quelle cible (créature, planeswalker ou joueur) pour deux manas, ce qui en fait un outil aussi efficace en tempo qu'en finition au tour pivot (T3-T4). Contrairement à Abrade, sa capacité à viser directement les points de vie ou un planeswalker garantit qu'elle n'est jamais une carte morte contre Contrôle ou Combo. Sa clause anti-régénération est anecdotique dans ce cube, mais sa polyvalence « any target » en fait une valeur sûre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Incinerate en éphémère jusqu'à la fin du tour adverse afin de pouvoir tuer un bloqueur clé, punir une activation de planeswalker ou infliger 3 dégâts au joueur si la voie reste libre. En deck aggro, n'hésitez pas à le lancer tôt sur un accélérateur ou un bloqueur (Stoneforge Mystic, Birds of Paradise) si cela permet à vos créatures d'infliger plus de 3 dégâts sur les tours suivants.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Double burn",
+            "description": "Transforme un seul Incinerate en 6 dégâts directs ou en deux removals instantanés."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Tempo & jetons",
+            "description": "Éphémère peu coûteux qui élimine une menace ou finit l'adversaire tout en créant un jeton Élémental."
+          },
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "Retrait de marqueurs",
+            "description": "Fait fondre Thing in the Ice en éphémère tout en gérant la pression adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A-",
             "winrateOrScore": "Score 27.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Indispensable pour dégager la voie en début de partie puis fermer les derniers points de vie."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.9",
+            "comment": "Polyvalence maximale : gère les menaces rapides, protège votre avance et alimente Snapcaster Mage et Young Pyromancer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Hors de portée & gain de vie",
+            "description": "Avec 5 d'endurance, elle survit largement à Incinerate tout en regagnant les points de vie infligés."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donne la protection contre le rouge en réponse pour sauver la créature ciblée."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre gratuit",
+            "description": "Peut contrer gratuitement un Incinerate létal lancé pendant votre propre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (gère proprement les menaces à 1-3 manas comme Adeline ou Stoneforge Mystic en éphémère)",
+            "Azorius Control (jamais mort : achève les planeswalkers ou finit les derniers points de vie en éphémère)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator (impuissant face aux monstres à haute endurance comme Griselbrand ou Archon of Cruelty)",
+            "Tinker & Artifact Ramp (ne gère ni les accélérateurs artefacts ni les menaces massives comme Wurmcoil Engine)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -39,7 +39,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 16.0).",
+    "summary": "Un combat gagné et un peu de vie, pour un mana.",
     "roles": [
       "beater"
     ],
@@ -48,8 +48,8 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
+      "developing": 3.8,
+      "parity": 3.2,
       "behind": 3.2
     }
   },
@@ -67,19 +67,24 @@
         "gives-first-strike"
       ],
       "scoreModifier": 0,
-      "analysis": "Sunlance est le Lightning Bolt blanc contre les créatures non-blanches : pour {W} en rituel, il élimine la quasi-totalité des drops T1 à T3 du cube (Ninja of the Deep Hours, Llanowar Elves, Firebrand Archer, Kird Ape) avec un gain de tempo maximal. Ses deux limites — vitesse rituel et impossibilité de cibler une créature blanche — sont largement compensées par son efficacité redoutable avant le tour pivot T4.5.",
+      "analysis": "Swift Justice est un trick de combat à 1 mana qui combine +1/+0, Initiative et Lien de vie : dans un cube où chaque phase de combat et chaque point de vie comptent, il renverse complètement une course contre aggro. Moins polyvalent qu'un removal pur, il récompense les decks White Weenie ou Selesnya qui imposent de nombreux combats serrés autour du tour pivot T4.5.",
       "pedagogy": {
-        "howToPlay": "Utilisez Sunlance tôt pour casser la courbe adverse (tuer un elfe T1 ou un moteur T2) et profiter de l'avantage de tempo de ne payer qu'un seul mana. Étant un rituel, vous ne pouvez pas punir une Aura en réponse ni tuer une créature avant ses dégâts de combat si elle a la célérité : anticipez donc les menaces non-blanches. Contre un adversaire blanc, gardez-la en réserve si vous avez assez d'autres removals.",
+        "howToPlay": "Attendez la déclaration des bloqueurs (ou des attaquants adverses) pour le lancer en surprise : l'Initiative tue le bloqueur sans subir de dégâts, et le Lien de vie stabilise votre total de vie. Évitez de le lancer sur une créature face à du mana rouge ou noir ouvert si un removal instantané vous exposerait à un 2-pour-1. Sur un attaquant à 4+ de force, il peut aussi servir simplement à regagner 5+ points de vie en course.",
         "keySynergies": [
           {
-            "cardName": "Thraben Inspector",
-            "synergyType": "Tempo",
-            "description": "Permet de jouer Sunlance + craquer un Indice ou poser un T2 dans le même tour pour dominer le tempo."
+            "cardName": "Silhana Ledgewalker",
+            "synergyType": "Porteur",
+            "description": "Grâce à Hexproof, vous ne risquez aucun removal instantané en réponse à Swift Justice."
           },
           {
-            "cardName": "Syndic of Tithes",
+            "cardName": "Bonesplitter",
             "synergyType": "Synergie",
-            "description": "Sort à 1 mana parfait pour déclencher l'Extorsion facilement dès le tour 3 en Orzhov."
+            "description": "Augmente la force de votre créature pour maximiser à la fois l'Initiative et le gain de points de vie."
+          },
+          {
+            "cardName": "Daring Skyjek",
+            "synergyType": "Synergie",
+            "description": "Transforme sa fragile endurance de 1 en force : 4/1 Initiative Lien de vie gagne presque tout combat."
           }
         ],
         "archetypeFit": [
@@ -88,46 +93,46 @@
               "W"
             ],
             "archetype": "White Weenie & Equipment",
-            "grade": "A-",
+            "grade": "C+",
             "winrateOrScore": "Score 16.0",
-            "comment": "Removal à 1 mana idéal pour dégager les bloqueurs et garder la courbe agressive fluide."
+            "comment": "Gagne un combat crucial tout en offrant un swing de points de vie précieux contre Red Deck Wins."
           },
           {
             "colors": [
-              "W",
-              "U"
+              "G",
+              "W"
             ],
-            "archetype": "Azorius Fliers & ETB Value",
-            "grade": "A-",
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C+",
             "winrateOrScore": "Score 16.0",
-            "comment": "Permet de double-sort très tôt et de contenir les sorties aggro ou rampe dès le T1."
+            "comment": "Sur une grosse créature enchantée, le Lien de vie rend la course immédiatement ingagnable pour l'adversaire."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Kor Skyfisher",
-            "synergyType": "Protection",
-            "description": "Créature blanche totalement inciblable par Sunlance."
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Lancé en réponse à Swift Justice sur une créature à ≤3 d'endurance, inflige un 2-pour-1 immédiat."
           },
           {
-            "cardName": "Guardian of the Guildpact",
-            "synergyType": "Protection",
-            "description": "Double immunité : à la fois blanc et protégé contre le monocolore."
+            "cardName": "Doom Blade",
+            "synergyType": "Removal",
+            "description": "Détruit la créature ciblée en réponse avant la résolution du trick de combat."
           },
           {
-            "cardName": "Vines of Vastwood",
-            "synergyType": "Protection",
-            "description": "Contre Sunlance en éphémère pour un seul mana vert tout en boostant la créature."
+            "cardName": "Disfigure",
+            "synergyType": "Removal",
+            "description": "Réduit la créature en réponse et peut la tuer avant les dégâts d'initiative."
           }
         ],
         "matchups": {
           "favorable": [
-            "Green Ramp & Big Bodies : détruit les elfes T1 (Llanowar Elves, Fyndhorn Elves) et brise l'accélération.",
-            "Red Deck Wins : gère presque toutes les créatures rouges pour un seul mana."
+            "Red Deck Wins : le swing de Lien de vie + gain de combat casse directement les calculs de burn.",
+            "Gruul Stompy : l'Initiative punit les grosses créatures vert-rouge qui bloquent ou attaquent sans protection."
           ],
           "unfavorable": [
-            "White Weenie & Equipment : complètement morte contre un deck mono-blanc.",
-            "Selesnya Auras & Hexproof : ne cible ni les créatures blanches ni Silhana Ledgewalker."
+            "Rakdos Pestilence Attrition : peu de combats de créatures et beaucoup de removals instantanés pour punir.",
+            "Dimir Evasion & Ninjutsu Tempo : difficile à rentabiliser contre des créatures évasives et des contres."
           ]
         }
       },

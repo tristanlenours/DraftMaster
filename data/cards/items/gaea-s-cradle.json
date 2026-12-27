@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Gaea's Cradle est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un mana vert par créature : souvent trois ou quatre dès le tour 3.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -54,10 +54,10 @@
     "ceilingRating": 7.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,52 @@
         "namesake-spell"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec trois créatures, elle vaut mieux que n'importe quel artefact de mana. Sans créature, elle ne produit rien. Le premier choix d'un deck d'elfes, un choix douteux partout ailleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne comptez pas dessus comme terrain de départ : elle s'ajoute aux autres. Avec un moyen de la dégager, tout le mana double.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A-",
-            "winrateOrScore": "Score 39.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "mana",
+            "description": "Huit manas au tour 4."
+          },
+          {
+            "cardName": "Hexdrinker",
+            "synergyType": "mana",
+            "description": "Tous les niveaux dans le même tour."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "mana",
+            "description": "Un X énorme."
+          },
+          {
+            "cardName": "Formidable Speaker",
+            "synergyType": "dégagement",
+            "description": "Une seconde utilisation par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Le meilleur échange possible pour eux."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Chaque elfe mort est un mana en moins."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : dépasse leur accélération"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : tuent vos créatures",
+            "Gruul / Jund Lands & Dark Depths : Wasteland et Strip Mine"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -187,20 +219,75 @@
         "namesake-spell"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Gaea's Cradle est l'un des accélérateurs les plus explosifs du cube : dès que vous alignez trois créatures au tour 3, ce terrain légendaire génère un surplus de mana vert capable de casser le tour pivot T3.5. Il brille dans les stratégies go-wide et ramp vertes qui enchaînent les créatures à bas coût ou les producteurs de jetons. Sa limite est claire : sans créature sur table, il ne produit aucun mana, ce qui le rend fragile après un sweeper ou dans une main pauvre en corps.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Comptez Gaea's Cradle comme un demi-terrain voire un sort d'accélération lors de la construction de votre base de mana, car il ne fait rien tour 1. Posez d'abord vos mana dorks et générateurs de jetons, puis jouez le Cradle au tour où vous voulez exploiter son pic de mana afin d'éviter qu'un Wasteland ou un sweeper ne vous laisse sans couleur verte. En fin de partie, il permet de lancer d'énormes sorts X ou d'activer plusieurs capacités dans le même tour.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "finisher",
+            "description": "Permet de lancer Craterhoof directement à la main dès le tour 4-5 grâce au mana généré par vos créatures et jetons."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "moteur",
+            "description": "Crée instantanément une armée de plantes qui transforme Gaea's Cradle en usine à mana gigantesque le tour suivant."
+          },
+          {
+            "cardName": "Spectral Procession",
+            "synergyType": "synergie",
+            "description": "Ajoute trois créatures d'un coup pour seulement trois manas, faisant passer Gaea's Cradle de zéro à trois manas verts immédiatement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "A+",
+            "winrateOrScore": "Score 39.0",
+            "comment": "Explose littéralement avec les producteurs de jetons pour lancer un finisher dès le T4."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A",
             "winrateOrScore": "Score 39.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Démultiplie les mana dorks pour hardcaster Craterhoof ou un énorme Hydroid Krasis."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Détruit Gaea's Cradle sans dépenser de mana dès qu'il touche la table, coupant net votre accélération explosive."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "sweeper",
+            "description": "Vide votre plateau de toutes ses créatures de façon incontrable et transforme votre Cradle en terrain mort."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "anti-terrain",
+            "description": "Élimine ce terrain légendaire avant que vous ne puissiez rentabiliser son potentiel de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent et Golgari Rock : peu de sweepers de masse, ce qui laisse vos créatures s'accumuler pour exploser au mana.",
+            "Green Ramp miroir : prend une avance de mana décisive pour résoudre le premier finisher."
+          ],
+          "unfavorable": [
+            "Azorius Control : les sweepers répétés (Wrath of God, Supreme Verdict) neutralisent le plateau et rendent le Cradle inutile.",
+            "Decks avec Wrenn and Six + Strip Mine/Wasteland : détruisent le terrain clé avant le tour pivot."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -215,10 +302,57 @@
         "namesake-spell"
       ],
       "scoreModifier": 0,
-      "analysis": "Gaea's Cradle · JGP 3 · EN.",
+      "analysis": "Avec trois créatures, elle vaut mieux que n'importe quel artefact de mana. Sans créature, elle ne produit rien. Le premier choix d'un deck d'elfes, un choix douteux partout ailleurs.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ne comptez pas dessus comme terrain de départ : elle s'ajoute aux autres. Avec un moyen de la dégager, tout le mana double.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "mana",
+            "description": "Huit manas au tour 4."
+          },
+          {
+            "cardName": "Hexdrinker",
+            "synergyType": "mana",
+            "description": "Tous les niveaux dans le même tour."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "mana",
+            "description": "Un X énorme."
+          },
+          {
+            "cardName": "Formidable Speaker",
+            "synergyType": "dégagement",
+            "description": "Une seconde utilisation par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Le meilleur échange possible pour eux."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Chaque elfe mort est un mana en moins."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un tour de mana suffit",
+            "Tinker et artefacts : dépasse leur accélération"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : tuent vos créatures",
+            "Temur toucheterre : Wasteland et Strip Mine"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Berceau de Gaia",

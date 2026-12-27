@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.8).",
+    "summary": "Une carte par tour, et des Constructs qui grandissent avec vos artefacts.",
     "roles": [
       "premium_removal"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 1,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,53 @@
         "repeatable-impulse"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Incolore, sans condition, avec une loyauté de six après une activation : le planeswalker de tous les decks. Deux activations suffisent à dominer l'attrition. Dans un deck artefacts, les Constructs gagnent aussi la course.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Montez pour des cartes si la table est calme, Construct sinon. La carte exilée revient avec le -1 : rien n'est perdu.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C",
-            "winrateOrScore": "Score 22.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sol Ring",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Payé en entier par un contre."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefacts",
+            "description": "Des Constructs énormes des deux côtés."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "artefacts",
+            "description": "Un Construct 6/6 pour deux loyautés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Trop d'attaquants dès le tour 3."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : plus rapide que leur valeur",
+            "Dimir / Grixis Tempo & Disruption : se défend seul"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : sous pression, il ne tient pas",
+            "Izzet / Grixis Storm : trop lent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -98,20 +131,74 @@
         "repeatable-impulse"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Karn, Scion of Urza est un planeswalker incolore à haute loyauté (5) qui excelle dans Tinker & Artifact Ramp en générant des jetons Construct gigantesques sur son -2, tout en servant de moteur de pioche incolore (+1/-1) dans n'importe quel deck Contrôle ou Midrange. Sa loyauté élevée lui permet d'encaisser facilement les brûlures et d'imposer un avantage durable dès le tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans un deck riche en artefacts, activez souvent son -2 dès l'arrivée si vous avez déjà au moins 2 artefacts en jeu afin de poser un Construct qui protège immédiatement Karn. Sinon, montez à 6 de loyauté avec le +1 pour sécuriser sa survie et utilisez le -1 au tour suivant pour récupérer la meilleure carte exilée avec un marqueur argent.",
+        "keySynergies": [
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie Construct / Artefact",
+            "description": "Double la production de jetons Construct qui se renforcent mutuellement et génèrent du mana bleu grâce à Urza."
+          },
+          {
+            "cardName": "Mox Diamond",
+            "synergyType": "Accélération / Artefact",
+            "description": "Accélère Karn dès le tour 3 tout en ajoutant immédiatement +1/+1 à tous vos Constructs."
+          },
+          {
+            "cardName": "The One Ring",
+            "synergyType": "Protection / Artefact",
+            "description": "Protège Karn un tour complet tout en augmentant votre compteur d'artefacts pour les Constructs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Pièce maîtresse qui transforme vos cailloux et artefacts en armée de Constructs énormes dès le tour 3-4."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
             "grade": "B-",
             "winrateOrScore": "Score 22.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de pioche incolore résistant qui offre une condition de victoire autonome dans les parties longues."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Anti-planeswalker célérité",
+            "description": "Attaque directement Karn avec célérité et met une pression immédiate sur sa haute loyauté."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Removal polyvalent",
+            "description": "Élimine Karn proprement pour 3 manas malgré ses 5-6 points de loyauté."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Anti-planeswalker direct",
+            "description": "Force le sacrifice de Karn sans être bloqué par ses jetons Construct."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : sa haute loyauté résiste bien aux petites menaces et son flux de cartes/Constructs use leurs réponses.",
+            "Golgari Rock & Survival : le +1/-1 et les Constructs génèrent trop de valeur pour leurs échanges un-pour-un."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy : les menaces à célérité (Questing Beast, Minsc & Boo, Glorybringer) l'abattent vite avant qu'il ne s'installe.",
+            "Dimir Reanimator : un tour 4 axé sur la valeur progressive ne stoppe pas un Griselbrand ou un Archon of Cruelty."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -128,10 +215,58 @@
         "quadratic"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tinker et artefacts. Karn, Scion of Urza · MED RA1 · EN.",
+      "analysis": "Incolore, sans condition, avec une loyauté de six après une activation : le planeswalker de tous les decks. Deux activations suffisent à dominer l'attrition. Dans un deck artefacts, les Constructs gagnent aussi la course.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Montez pour des cartes si la table est calme, Construct sinon. La carte exilée revient avec le -1 : rien n'est perdu.",
+        "keySynergies": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Payé en entier par un contre."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefacts",
+            "description": "Des Constructs énormes des deux côtés."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "artefacts",
+            "description": "Un Construct 6/6 pour deux loyautés."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Trop d'attaquants dès le tour 3."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte par tour, avec du mana incolore",
+            "Blink et Kiki-Jiki : plus rapide que leur valeur",
+            "Tempo Dimir : se défend seul"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : sous pression, il ne tient pas",
+            "Grixis Storm : trop lent"
+          ]
+        }
+      }
     }
   }
 }

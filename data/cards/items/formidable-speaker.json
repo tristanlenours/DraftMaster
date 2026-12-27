@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Lorwyn Eclipsed (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1412, 20227 picks).",
+    "summary": "Une 2/4 qui échange une carte contre n'importe quelle créature du deck et dégage un permanent.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 3.2,
-      "parity": 2.9,
-      "behind": 2.6
+      "opening": 2.4,
+      "developing": 4,
+      "parity": 4.2,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,51 @@
         "discard-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Trois manas pour une créature au choix, sans limite de taille ni de couleur, c'est exceptionnel. La défausse demandée devient un avantage si elle met un monstre au cimetière. Ensuite, elle dégage un terrain ou un elfe chaque tour.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Défaussez la carte la moins utile, ou un monstre à réanimer. Cherchez selon l'état de la partie : une réponse si vous êtes derrière, Craterhoof Behemoth si vous êtes devant.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "dégagement",
+            "description": "Dégager Cradle rapporte bien plus que le mana investi."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "cimetière",
+            "description": "Le défausser en cherchant autre chose prépare la réanimation."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Trouve la carte qui finit la partie."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contrée, elle ne vous fait rien défausser mais vous perdez le tour."
+          },
+          {
+            "cardName": "Unholy Heat",
+            "synergyType": "removal",
+            "description": "L'effet est acquis, le dégagement non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : la 2/4 défend et revient"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : une recherche ne les interrompt pas",
+            "Boros / Red Aggro & Initiative : le tour 3 sans impact fait mal"
+          ]
+        }
+      }
     },
     "papayou_cube": {
       "cubeKey": "papayou_cube",
@@ -86,10 +127,52 @@
         "discard-outlet"
       ],
       "scoreModifier": 0,
-      "analysis": "Formidable Speaker · ECL 366 · EN.",
+      "analysis": "Trois manas pour une créature au choix, sans limite de taille ni de couleur, c'est exceptionnel. La défausse demandée devient un avantage si elle met un monstre au cimetière. Ensuite, elle dégage un terrain ou un elfe chaque tour.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Défaussez la carte la moins utile, ou un monstre à réanimer. Cherchez selon l'état de la partie : une réponse si vous êtes derrière, Craterhoof Behemoth si vous êtes devant.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "dégagement",
+            "description": "Dégager Cradle rapporte bien plus que le mana investi."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "cimetière",
+            "description": "Le défausser en cherchant autre chose prépare la réanimation."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Trouve la carte qui finit la partie."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contrée, elle ne vous fait rien défausser mais vous perdez le tour."
+          },
+          {
+            "cardName": "Unholy Heat",
+            "synergyType": "removal",
+            "description": "L'effet est acquis, le dégagement non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : toujours une menace en main",
+            "Blink et Kiki-Jiki : la 2/4 défend et revient"
+          ],
+          "unfavorable": [
+            "Grixis Storm : une recherche ne les interrompt pas",
+            "Gobelins et jetons : le tour 3 sans impact fait mal"
+          ]
+        }
+      }
     }
   }
 }

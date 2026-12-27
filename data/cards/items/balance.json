@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 37.0).",
+    "summary": "Égalise terrains, mains et créatures : souvent dévastatrice, pour deux manas.",
     "roles": [
       "bomb"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 2.4,
+      "developing": 3.4,
+      "parity": 3,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "discard-outlet"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec des Mox plutôt que des terrains, peu de créatures et une main vide, vous détruisez trois tours de jeu adverse d'un seul coup. Dans un deck de créatures, elle est inutile. La meilleure façon de revenir dans une partie, à condition de construire pour elle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Videz votre main avant de la lancer. Comptez les trois égalités : ce que vous perdez aussi compte.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mox Pearl",
+            "synergyType": "artefacts",
+            "description": "Votre mana ne compte pas dans l'égalité."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "main",
+            "description": "Main vide en réponse : l'adversaire défausse tout."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "planeswalker",
+            "description": "Les planeswalkers ne sont pas comptés."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "enchantement",
+            "description": "Les jetons reviennent, l'enchantement reste."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "main",
+            "description": "Un adversaire à la main vide ne perd que ses créatures."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Votre préparation est perdue."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : terrains, elfes et main",
+            "Boros / Red Aggro & Initiative : leurs créatures"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : rien de ce qu'ils ont n'est compté",
+            "Izzet / Grixis Storm : peu de terrains et peu de créatures"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,20 +134,75 @@
         "discard-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Balance est l'une des cartes les plus puissantes et asymétriques de ce cube Vintage Non-Powered. Pour seulement {1}{W}, elle égalise les terrains, les créatures et les cartes en main de chaque joueur sur le minimum — mais ignore totalement les artefacts accélérateurs (Mana Vault, Grim Monolith, Mind Stone), les enchantements et les planeswalkers. Bien préparée autour du tour pivot T2-T4, elle anéantit le plateau, la main et les terrains adverses tout en vous laissant un avantage de ressources insurmontable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la jouez jamais comme un simple Wrath of God équitable si vous pouvez la rendre injuste : déployez d'abord vos cailloux de mana artefacts et un planeswalker (ou The One Ring), videz votre main, puis lancez Balance pour forcer l'adversaire à sacrifier ses terrains et créatures et à défausser toute sa main. Pensez aussi que sacrifier vos terrains (via Strip Mine, Wasteland ou un fetchland non craqué en réponse) accentue encore la casse chez l'adversaire.",
+        "keySynergies": [
+          {
+            "cardName": "Grim Monolith",
+            "synergyType": "asymmetry",
+            "description": "Vous permet de garder un énorme avantage de mana après que Balance a réduit les terrains adverses à presque zéro."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "asymmetry",
+            "description": "Les planeswalkers ne sont pas touchés par Balance : Teferi reste seul en jeu pour piocher et verrouiller un adversaire sans main ni terrains."
+          },
+          {
+            "cardName": "The One Ring",
+            "synergyType": "asymmetry",
+            "description": "Reste en jeu après Balance et recharge immédiatement votre main vide pendant que l'adversaire est à sec."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Azorius Control",
+            "grade": "A+",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Arme nucléaire asymétrique avec les mana rocks et planeswalkers qui gagne la partie sur le coup."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Excellent reset de plateau si vous jouez peu de créatures et des planeswalkers ou artefacts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "countermagic",
+            "description": "Empêche Balance de se résoudre même si l'adversaire s'est tapé pour ses menaces au tour précédent."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "discard",
+            "description": "Retire Balance de votre main au T1 avant que vous ne puissiez préparer le plateau asymétrique."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "countermagic",
+            "description": "Arrête net le rituel à {1}{W} et laisse souvent votre main vide sans avoir nettoyé le plateau adverse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : détruit simultanément leur avantage de terrains et leurs créatures pour 2 manas.",
+            "Selesnya Tokens & Anthems : balaie toute une armée de jetons et de créatures pour {1}{W} avant le tour 4."
+          ],
+          "unfavorable": [
+            "Azorius Control : les decks avec peu de créatures, des contre-sorts et leurs propres planeswalkers souffrent beaucoup moins de Balance.",
+            "Tinker & Artifact Ramp : leurs mana rocks artefacts survivent aussi à Balance, réduisant l'asymétrie."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -131,10 +219,58 @@
         "discard-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Balance · SLD 173 · EN.",
+      "analysis": "Avec des Mox plutôt que des terrains, peu de créatures et une main vide, vous détruisez trois tours de jeu adverse d'un seul coup. Dans un deck de créatures, elle est inutile. La meilleure façon de revenir dans une partie, à condition de construire pour elle.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Videz votre main avant de la lancer. Comptez les trois égalités : ce que vous perdez aussi compte.",
+        "keySynergies": [
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "artefacts",
+            "description": "Votre mana ne compte pas dans l'égalité."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "main",
+            "description": "Main vide en réponse : l'adversaire défausse tout."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "planeswalker",
+            "description": "Les planeswalkers ne sont pas comptés."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "enchantement",
+            "description": "Les jetons reviennent, l'enchantement reste."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "main",
+            "description": "Un adversaire à la main vide ne perd que ses créatures."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Votre préparation est perdue."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : terrains, elfes et main",
+            "Gobelins et jetons : leurs créatures",
+            "Contrôle Azorius : leur main soigneusement gardée"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : rien de ce qu'ils ont n'est compté",
+            "Grixis Storm : peu de terrains et peu de créatures"
+          ]
+        }
+      }
     }
   }
 }

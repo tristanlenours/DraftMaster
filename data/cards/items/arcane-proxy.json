@@ -44,7 +44,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Une créature qui relance gratuitement un éphémère ou un rituel du cimetière.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 1.8,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,54 @@
         "demilich-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "À trois manas, une 2/1 et un sort à deux manas ou moins ; à sept, une 4/3 et un sort jusqu'à quatre. Time Walk gratuit suffit à la justifier. Il faut la lancer : la mettre en jeu autrement ne donne rien.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez une cible à deux manas. Le sort copié ne coûte rien, mais il faut le lancer aussitôt.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Time Walk",
+            "synergyType": "relance",
+            "description": "Un tour de plus pour trois manas, corps compris."
+          },
+          {
+            "cardName": "Demonic Tutor",
+            "synergyType": "relance",
+            "description": "La meilleure carte du deck avec une 2/1."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "relance",
+            "description": "Deux cartes de plus en moins."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse au déclenchement."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Aucune cible."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "La 2/1 meurt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : une carte et un corps",
+            "Dimir / Grixis Tempo & Disruption : deux pour un",
+            "Roues & Punition de Pioche : relance une petite roue ou un tuteur"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : corps fragile",
+            "Izzet / Grixis Storm : lente sans Time Walk"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

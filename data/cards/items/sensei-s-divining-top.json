@@ -37,7 +37,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 35.2).",
+    "summary": "Regarde et range les trois prochaines cartes à chaque tour, pour un mana.",
     "roles": [
       "card_advantage"
     ],
@@ -45,10 +45,10 @@
     "ceilingRating": 7.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.4,
+      "developing": 3.4,
+      "parity": 4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -65,20 +65,52 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Toute la partie devient un peu meilleure : terrains au début, sorts ensuite. Avec des fetchlands, trois nouvelles cartes à volonté. Elle ralentit et ne donne pas de carte en plus, donc seuls les decks patients en profitent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour adverse si possible, ou avant de casser une fetchland. Menacée de destruction, elle se pioche et retourne au-dessus.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B+",
-            "winrateOrScore": "Score 35.2",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Trois nouvelles cartes à voir."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "terrains",
+            "description": "Range les terrains au-dessus."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "Une cible à un mana toujours utile."
+          },
+          {
+            "cardName": "Bolas's Citadel",
+            "synergyType": "combo",
+            "description": "Une carte de plus à lancer par point de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Un mana par tour qui ne bloque pas."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Regarder reste possible, piocher non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : un artefact qui revient toujours"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop lente",
+            "Dimir / Grixis Tempo & Disruption : chaque mana compte"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -96,20 +128,72 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de sélection de cartes incolore de niveau A-, Sensei's Divining Top s'intègre dans presque tous les decks contrôle, midrange et combo du cube. Il lisse vos pioches dès le tour 1, esquive les removals en remontant sur votre bibliothèque et démultiplie la valeur des fetchlands dans un format d'attrition où chaque carte piochée compte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez toujours sa capacité à {1} pour regarder les trois cartes du dessus AVANT de sacrifier un fetchland : si elles ne vous conviennent pas, mélangez pour accéder à trois nouvelles cartes. En réponse à un removal d'artefact (Abrade, Kolaghan's Command), engagez la Toupie pour piocher et la mettre à l'abri sur votre bibliothèque ; vous pouvez aussi engager la Toupie pendant le tour adverse pour déclencher Terminus en Miracle à vitesse d'éphémère.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "engine",
+            "description": "Comme tous les fetchlands du cube, il renouvelle les trois cartes du dessus après une activation à {1}, transformant la Toupie en véritable moteur de sélection."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "combo",
+            "description": "Permet d'engager la Toupie pendant le tour adverse pour piocher Terminus en première carte du tour et le lancer pour {W} en éphémère."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "ramp",
+            "description": "Produit du mana bleu avec Urza et vous laisse organiser le dessus de votre bibliothèque avant d'activer sa capacité à {5}."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "A",
+            "winrateOrScore": "Score 35.2",
+            "comment": "Filtre impeccablement vos réponses, résiste aux removals et active les Miracles (Terminus) en éphémère."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "A-",
             "winrateOrScore": "Score 35.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Artefact à 1 mana qui assemble vos moteurs (Tinker, Urza) et produit du mana bleu avec Urza."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit l'activation d'engagement (pioche) en infligeant un dégât et en faisant grossir l'armée Orc."
+          },
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "hate",
+            "description": "En nommant Sensei's Divining Top, il verrouille totalement ses deux capacités et l'empêche même de fuir sur la bibliothèque."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Empêche de piocher avec l'engagement de la Toupie pendant votre propre tour après votre étape de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, Golgari Rock et Orzhov Midrange, où la qualité supérieure de chaque pioche fait la différence sur la durée."
+          ],
+          "unfavorable": [
+            "Dimir Tempo et decks dotés de hate pioche (Orcish Bowmasters, Narset, Hullbreacher), ainsi que Boros Aggro qui punit l'investissement en mana des premiers tours."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -126,10 +210,52 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tinker et artefacts. Sensei's Divining Top · CHK 268 · EN.",
+      "analysis": "Toute la partie devient un peu meilleure : terrains au début, sorts ensuite. Avec des fetchlands, trois nouvelles cartes à volonté. Elle ralentit et ne donne pas de carte en plus, donc seuls les decks patients en profitent.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse si possible, ou avant de casser une fetchland. Menacée de destruction, elle se pioche et retourne au-dessus.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Trois nouvelles cartes à voir."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "terrains",
+            "description": "Range les terrains au-dessus."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "Une cible à un mana toujours utile."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Un mana par tour qui ne bloque pas."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Regarder reste possible, piocher non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : meilleure pioche pendant dix tours",
+            "Tinker et artefacts : un artefact qui revient toujours"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lente",
+            "Tempo Dimir : chaque mana compte"
+          ]
+        }
+      }
     }
   }
 }

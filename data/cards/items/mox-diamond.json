@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 40.0).",
+    "summary": "Un mana de toutes les couleurs dès le premier tour, contre un terrain.",
     "roles": [
       "mana_ramp"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 9.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4.6,
+      "developing": 3.8,
+      "parity": 2.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,48 @@
         "moxen"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Accélération durable et couleurs parfaites, au prix d'une carte. Les decks qui rejouent les terrains du cimetière ne paient rien. Avec quinze terrains seulement, il manque parfois un terrain à défausser.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour avec deux terrains en main. En fin de partie, un terrain en trop suffit.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Crucible of Worlds",
+            "synergyType": "cimetière",
+            "description": "Aucune perte."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "cimetière",
+            "description": "Reprend le terrain au tour 2."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "cimetière",
+            "description": "Un terrain prêt pour son arrivée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "cartes",
+            "description": "La main fond."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Deux cartes perdues."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : un tour d'avance",
+            "Azorius Blink / Value : accélère, et les terrains reviennent"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une carte de moins",
+            "Roues & Punition de Pioche : main vide avant la roue, ce qui vous arrange"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +128,72 @@
         "moxen"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des accélérateurs les plus puissants de ce cube Vintage Non-Powered : Mox Diamond vous offre un tour d'avance complet dès le tour 1 et fixe parfaitement vos couleurs pour atteindre le tour pivot T3.5 avant l'adversaire. Le coût d'un terrain défaussé est largement compensé par l'explosion de tempo et les synergies cimetière du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez des mains contenant au moins trois terrains (ou deux terrains + pioche) afin de ne pas rester bloqué en mana après la défausse. Ne lancez jamais Mox Diamond sans terrain en main : son effet de remplacement l'enverrait directement au cimetière sans jamais entrer sur le champ de bataille. Profitez-en pour déployer une menace à 2 manas dès le tour 1 (Wrenn and Six, Stoneforge Mystic, Dauthi Voidwalker).",
+        "keySynergies": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "engine",
+            "description": "Jouable dès le tour 1 grâce au Mox, Wrenn and Six récupère immédiatement le terrain défaussé avec son -1, effaçant totalement le désavantage de cartes."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Fournit à la fois l'accélération et l'artefact bon marché à sacrifier dès le tour 2 pour aller chercher Blightsteel Colossus."
+          },
+          {
+            "cardName": "Balance",
+            "synergyType": "combo",
+            "description": "Réduit votre nombre de cartes en main tout en posant une source de mana artefact que Balance ne détruit pas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A+",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Accélération de tour 1 exceptionnelle qui sert aussi de sacrifice gratuit pour Tinker."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe le mana et accélère vos moteurs dès le tour 1 tout en synergisant avec Wrenn and Six."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole votre Mox Diamond dès le tour 3, créant un écart massif de mana et de cartes en votre défaveur."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "artifact_hate",
+            "description": "Détruit le Mox Diamond en éphémère pour deux manas, rendant le terrain défaussé définitivement perdu (2-pour-1)."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "removal",
+            "description": "Détruit Mox Diamond de manière incontraable, punissant durement une main de départ légère en terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les decks Midrange, Ramp et Control lents, pris de vitesse par un tour complet d'avance dès le tour 1."
+          ],
+          "unfavorable": [
+            "Golgari Rock et Izzet Spells dotés de removals d'artefacts bon marché (Abrupt Decay, Kolaghan's Command, Dack Fayden)."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

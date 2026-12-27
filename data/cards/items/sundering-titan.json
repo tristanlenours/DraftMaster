@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.6).",
+    "summary": "Un 7/10 qui détruit un terrain de chaque type, à l'arrivée et au départ.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.8,
+      "parity": 4.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,52 @@
         "multi-removal"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux ou trois terrains adverses disparaissent, et autant quand il part. Contre une base de mana à doubles terrains, c'est la fin de la partie. L'effet est obligatoire : vos propres terrains peuvent y passer si l'adversaire n'a pas le type.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Comptez les types de chaque côté avant de le ramener. Avec Goblin Welder ou un sacrifice, il déclenche deux fois.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C",
-            "winrateOrScore": "Score 23.6",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Au tour 3, l'adversaire n'a plus de terrain."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Entre et sort chaque tour."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Deux déclenchements en un tour."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Deux manas et la table de mana est détruite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Le second déclenchement a lieu, le corps disparaît."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "mana",
+            "description": "Leurs artefacts continuent de payer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : détruit leurs doubles terrains"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : leur mana reste",
+            "Boros / Red Aggro & Initiative : peu de terrains nécessaires"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -104,20 +136,74 @@
         "multi-removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Titan destructeur de manabases à 8 manas, le Titan morceleur ravage jusqu'à cinq terrains à son arrivée puis à nouveau lorsqu'il quitte le champ de bataille, punissant impitoyablement les decks 3–5 couleurs riches en bilands et triomes. Dans ce cube Vintage Non-Powered, c'est une arme de destruction massive dédiée à Tinker, Sneak Attack, Réanimator ou Artifact Ramp, capable de verrouiller complètement un adversaire gourmand en couleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attention à la règle obligatoire : pour chaque type de terrain de base présent sur le champ de bataille, vous DEVEZ en choisir un — si vous êtes le seul à contrôler une Île ou une Forêt, vous serez forcé de détruire votre propre terrain ! Construisez votre base de mana avec des accélérateurs artefacts et des terrains sans type de base (Ancient Tomb, City of Brass, Mishra's Factory) pour rendre ses déclencheurs asymétriques.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "enabler",
+            "description": "Pose le Titan dès le tour 3–4 pour raser la base de mana adverse avant qu'il ne puisse lancer ses réponses."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Attaque pour 7 et déclenche deux fois la destruction de terrains (arrivée puis sacrifice en fin de tour), annihilant le mana adverse."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "combo",
+            "description": "Faire clignoter le Titan déclenche immédiatement le départ puis une nouvelle arrivée pour balayer toute la table de terrains."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B",
+            "winrateOrScore": "Score 23.6",
+            "comment": "Cible de Tinker dévastatrice dès le tour 3 qui coupe instantanément le mana d'un adversaire multicolore."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "B-",
             "winrateOrScore": "Score 23.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Avec Sneak Attack, déclenche l'arrivée ET le départ dans le même tour pour détruire jusqu'à 10 terrains !"
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en Flash face à Tinker, Sneak Attack ou Reanimate, elle exile le Titan avant qu'il ne touche le plateau, annulant ses deux déclencheurs."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Vole le Titan 7/10 sans le faire quitter le champ de bataille, évitant le déclencheur de départ et retournant la menace."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Contre le Titan lancé honnêtement et offre 8 manas gratuits à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : détruit les bilands et triomes indispensables aux contre-sorts et sweepers coûteux.",
+            "Green Ramp & Natural Order : punit durement les decks multicolores qui accumulent les terrains à types de base."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : un deck bicolore à courbe très basse continue souvent à vous achever avec 1 ou 2 terrains.",
+            "Tinker & Artifact Ramp : les accélérateurs artefacts et terrains incolores ignorent largement la destruction de terrains."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -136,10 +222,53 @@
         "multi-removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation, Sneak and Show, Tinker et artefacts. Sundering Titan · MPS 49 · EN.",
+      "analysis": "Deux ou trois terrains adverses disparaissent, et autant quand il part. Contre une base de mana à doubles terrains, c'est la fin de la partie. L'effet est obligatoire : vos propres terrains peuvent y passer si l'adversaire n'a pas le type.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Comptez les types de chaque côté avant de le ramener. Avec Goblin Welder ou un sacrifice, il déclenche deux fois.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Au tour 3, l'adversaire n'a plus de terrain."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Deux déclenchements en un tour."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Deux manas et la table de mana est détruite."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Le second déclenchement a lieu, le corps disparaît."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "mana",
+            "description": "Leurs artefacts continuent de payer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : plus de terrains, plus de contres",
+            "Temur toucheterre : détruit leurs doubles terrains",
+            "Cinq couleurs et légendes : toute leur base de mana"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : leur mana reste",
+            "Gobelins et jetons : peu de terrains nécessaires"
+          ]
+        }
+      }
     }
   }
 }

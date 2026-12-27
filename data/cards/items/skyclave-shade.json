@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.4).",
+    "summary": "Une 3/1 qui ne bloque pas, relancée du cimetière à chaque terrain.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4,
+      "developing": 4.2,
+      "parity": 4.2,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -75,73 +75,66 @@
         "trigger-from-graveyard"
       ],
       "scoreModifier": 0,
-      "analysis": "Sinkhole est une relique emblématique du Vintage Cube : détruire n'importe quel terrain pour {B}{B} dès le tour 2 (ou tour 1 sur Dark Ritual). Dans cedric_cube, où le tour pivot est T3.5 et où les decks tricolores, les bilands, Ancient Tomb et Gaea's Cradle abondent, un Sinkhole sur le play peut complètement paralyser le développement adverse et le priver d'une couleur clé. En revanche, son double coût noir est exigeant et c'est un très mauvais topdeck en fin de partie si votre deck ne met pas une pression immédiate pour capitaliser sur le retard de mana.",
+      "analysis": "Skyclave Shade est une 3/1 pour deux manas qui revient chaque fois qu'un terrain arrive pendant votre tour, à condition de repayer son coût. Avec le kicker, cinq manas en font une 5/3. Elle ne bloque pas : c'est une carte d'attaque ou de sacrifice, pas de défense.",
       "pedagogy": {
-        "howToPlay": "Sinkhole brille quand vous êtes sur le play et que vous avez un plan de pression rapide ou d'autres cartes de déni de mana (Strip Mine, Wasteland, Thalia). Ciblez en priorité les terrains produisant plusieurs manas (Ancient Tomb, Gaea's Cradle), les terrains-créatures (Celestial Colonnade, Creeping Tar Pit) ou l'unique source d'une couleur clé adverse. N'hésitez pas à le sortir au sideboard lorsque vous êtes sur la draw contre un deck aggro à courbe très basse qui n'a besoin que de deux terrains.",
-        "keySynergies": [
-          {
-            "cardName": "Dark Ritual",
-            "synergyType": "ramp",
-            "description": "Permet un Sinkhole tour 1 sur le play (ou Sinkhole + menace/défausse), asphyxiant instantanément la main adverse."
-          },
-          {
-            "cardName": "Wasteland",
-            "synergyType": "denial",
-            "description": "Empiler Sinkhole et Wasteland coupe totalement les decks bicolores et tricolores de leur mana au tour pivot."
-          },
-          {
-            "cardName": "Strip Mine",
-            "synergyType": "denial",
-            "description": "Crée un véritable plan Land Destruction capable de verrouiller l'adversaire à un ou deux terrains."
-          }
-        ],
+        "howToPlay": "Attaquez sans crainte de l'échange tant que vous avez des terrains à poser. Si elle est au cimetière, attendez de jouer votre terrain avant de dépenser votre mana. Un fetchland gardé en jeu permet de choisir le moment exact du retour.",
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "B"
+              "B",
+              "R"
             ],
-            "archetype": "Dimir Tempo & Disruption",
-            "grade": "C",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
             "winrateOrScore": "Score 20.4",
-            "comment": "Très fort sur le play pour asphyxier le mana adverse derrière une menace tôt et des contre-sorts."
+            "comment": "Une créature à sacrifier qui revient sans carte supplémentaire."
           },
           {
             "colors": [
-              "W",
-              "B"
+              "B",
+              "G"
             ],
-            "archetype": "Orzhov Midrange & Recursion",
-            "grade": "C",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
             "winrateOrScore": "Score 20.4",
-            "comment": "Brille dans un plan de déni de ressources combiné à Wasteland, Strip Mine et de la défausse."
+            "comment": "Se défausse volontiers et profite des fetchlands."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "Landfall",
+            "description": "Offre deux occasions de la relancer dans le même tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "La transforme en dégât, puis elle revient au terrain suivant."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Pioche",
+            "description": "Son unique point d'endurance permet de l'équiper pour deux cartes, à chaque retour."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Wrenn and Six",
-            "synergyType": "counterplay",
-            "description": "Récupère immédiatement le terrain détruit depuis le cimetière chaque tour, annulant totalement l'effet de Sinkhole."
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Anti-cimetière",
+            "description": "L'exile avant votre prochain terrain."
           },
           {
-            "cardName": "Birds of Paradise",
-            "synergyType": "counterplay",
-            "description": "Les accélérateurs créatures verts (et mana rocks artefacts) permettent à l'adversaire de jouer normalement malgré la perte d'un terrain."
-          },
-          {
-            "cardName": "Daze",
-            "synergyType": "counterplay",
-            "description": "Punit sévèrement un Sinkhole tap-out au tour 2 en protégeant le terrain ciblé pour 0 mana."
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "Met fin aux retours pour un seul mana."
           }
         ],
         "matchups": {
           "favorable": [
-            "Decks tricolores, Azorius Control et Sneak Attack / Ramp dépendants d'Ancient Tomb, Gaea's Cradle ou d'un double mana précis.",
-            "Parties sur le play où retarder l'adversaire d'un tour empêche son sweeper T4 (Supreme Verdict, Wrath of God)."
+            "Contre Azorius Control : aucun balayage qui détruit ne s'en débarrasse durablement."
           ],
           "unfavorable": [
-            "Green Ramp (mana dorks) et Tinker/Artifact Ramp (Monolithes, Signets/Mana Vault) qui produisent du mana hors terrains.",
-            "Boros Aggro sur la draw qui déroule ses menaces à 1 mana sans jamais manquer de terrains."
+            "Contre Boros Aggro & Equipment : incapable de bloquer, elle ne sert qu'à courir plus vite."
           ]
         }
       },
@@ -160,10 +153,58 @@
         "trigger-from-graveyard"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sacrifice et récursion. Skyclave Shade · ZNR 298 · EN.",
+      "analysis": "Elle revient pour deux manas à votre tour, ou en 5/3 pour cinq. L'adversaire ne peut pas gagner l'attrition contre elle. Elle ne défend pas : pour les decks noirs agressifs.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez un terrain en main quand elle est au cimetière. Une fetchland compte deux fois.",
+        "keySynergies": [
+          {
+            "cardName": "Yawgmoth, Thran Physician",
+            "synergyType": "sacrifice",
+            "description": "Une carte à chaque retour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Un dégât pour deux manas."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "défausse",
+            "description": "Défaussée sans perte, puis pilote."
+          },
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "landfall",
+            "description": "Deux chances de la relancer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Définitif."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Plus de retour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : revient après chaque balayage",
+            "Tempo Dimir : perdent chaque échange",
+            "Temur toucheterre : pression continue"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne bloque pas",
+            "Boros agression et initiative : même problème"
+          ]
+        }
+      }
     }
   }
 }

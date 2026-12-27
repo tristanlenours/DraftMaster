@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.1).",
+    "summary": "Un balayage réglable qui ne vise qu'une couleur.",
     "roles": [
       "beater"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.6,
+      "developing": 3.4,
+      "parity": 4.2,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sweeper modulable et asymétrique qui brille particulièrement contre les stratégies dominées par une couleur clé (les elfes verts de Ramp, les jetons blancs de Selesnya ou les créatures rouges d'Aggro). À l'approche du tour pivot (T3-T4), il permet de nettoyer le plateau adverse tout en épargnant vos propres créatures d'une autre couleur. Sa principale faiblesse est son impuissance totale face aux menaces incolores (Tinker/artefacts) et son impact réduit contre les plateaux très multicolores.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à le lancer tôt pour X=1 ou X=2 dès le tour 2 ou 3 afin de balayer les mana dorks verts (Llanowar Elves, Birds of Paradise) ou les jetons blancs avant qu'un anthem ne les gonfle. En deck multicolore, choisissez la couleur adverse majoritaire qui épargne vos propres menaces pour obtenir un sweeper unilatéral.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Sweeper asymétrique",
+            "description": "Dans un deck Izzet ou Rakdos, choisir Blanc ou Vert nettoie le plateau adverse tout en préservant Young Pyromancer et ses jetons rouges."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Recyclage de sweeper",
+            "description": "Permet de relancer Sudden Demise en milieu de partie pour choisir une seconde couleur et achever de nettoyer la table."
+          },
+          {
+            "cardName": "Chandra, Torch of Defiance",
+            "synergyType": "Accélération de X",
+            "description": "Son +1 générant {R}{R} aide à financer un X plus élevé afin d'éliminer des menaces à 4 ou 5 d'endurance."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C",
             "winrateOrScore": "Score 19.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent outil de contrôle ou de réserve qui nettoie les decks verts ou blancs sans toucher vos propres menaces."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C-",
+            "winrateOrScore": "Score 19.1",
+            "comment": "Utile en réserve contre les decks jetons blancs ou aggro rouge pour garder l'avantage de plateau."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "Menace incolore",
+            "description": "Sudden Demise oblige à choisir une couleur : les créatures incolores comme Wurmcoil Engine ou Blightsteel Colossus sont totalement immunisées."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection Indestructible",
+            "description": "Peut être sacrifié en réponse pour rendre indestructibles toutes les créatures blanches visées par Sudden Demise."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre économique",
+            "description": "Comme vous investissez souvent tout votre mana dans X, un simple contre à 1 mana vous fait perdre tout votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (balaye tous les accélérateurs verts pour 2-3 manas tout en préservant vos propres créatures)",
+            "Selesnya Tokens & Anthems (nettoie d'un coup toute une armée de jetons blancs avant un effet Overrun)"
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp (aucune de ses menaces incolores ne peut être touchée par Sudden Demise)",
+            "Azorius Control (souvent presque une carte morte face à des decks jouant très peu de créatures)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

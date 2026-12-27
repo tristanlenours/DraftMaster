@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.1).",
+    "summary": "Un volant qui taxe les gros sorts, ou un bouclier qui réduit les dégâts.",
     "roles": [
       "premium_removal"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "old-ward"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte modale (MDFC) qui offre au choix une 2/3 vol vigilance taxant de {2} les sweepers, planeswalkers à 4+ manas et sorts de triche (Natural Order, Sneak Attack), ou Valkmira, un bouclier qui étouffe les jetons 1/1 et le burn. Son corps reste modeste au T3, mais sa flexibilité tactique autour du Tour Pivot lui donne une vraie niche.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre Contrôle, Ramp ou Superfriends, jouez Reidane face recto au tour 3 pour retarder de deux tours leurs sweepers (Supreme Verdict, Damnation) et leurs planeswalkers. Contre Boros Aggro, Rakdos Sacrifice ou Izzet, préférez le verso Valkmira au tour 4 pour annuler les dégâts à 1 point (jetons, Goblin Bombardment) et taxer chaque ciblage.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "disruption",
+            "description": "Cumule les taxes pour rendre les sweepers et planeswalkers adverses pratiquement injouables."
+          },
+          {
+            "cardName": "Giver of Runes",
+            "synergyType": "protection",
+            "description": "Protège Reidane contre les removals à 1-2 manas que sa taxe ne couvre pas."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "lock",
+            "description": "Une fois les terrains détruits, la taxe de {2} sur les sorts à 4+ manas verrouille tout retour adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 19.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonne pièce anti-sweeper et anti-planeswalker au T3, avec un verso utile en miroir aggro."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.1",
+            "comment": "Protège l'armée de jetons contre les sweepers à 4+ manas le temps de conclure."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Ne coûte que 1 mana, contourne totalement sa taxe et tue son corps 2/3."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile proprement pour 1 mana sans être affecté par son effet de taxe."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "removal",
+            "description": "Gère de manière incontrable aussi bien Reidane que son verso artefact Valkmira pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (retarde massivement Supreme Verdict, Jace et Teferi tout en attaquant dans les airs)",
+            "Rakdos Sacrifice & Recursive Threats (le verso Valkmira annule les pings de Goblin Bombardment et les jetons 1/1)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (removals à 1-2 manas ignorent sa taxe et la tuent facilement)",
+            "Gruul Haste & Stompy (les créatures ne sont pas taxées et dominent son corps 2/3)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -50,7 +50,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Murderous Redcap est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 qui inflige deux dégâts, puis revient en infliger un.",
     "roles": [
       "synergy_enabler"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1.4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -74,27 +74,37 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Immersturm Predator est une carte pont élégante qui porte simultanément les types Vampire et Dragon, lui ouvrant l'accès aux seigneurs et accélérateurs de deux tribus majeures du cube. Au tour pivot T4, ce volant 3/3 grandit à chaque engagement, nettoie les cimetières adverses (punissant Reanimate, Snapcaster Mage ou Lier) et devient quasi impossible à tuer par la destruction tant que vous avez de la chair à sacrifice. Sa limite vient de son départ modeste 3/3 sans célérité, qui le rend dépendant d'autres créatures sur le board pour se protéger.",
+      "analysis": "Murderous Redcap est un Gobelin hybride à 4 manas qui offre un 2-pour-1 natif grâce à son déclencheur de dégâts à l'arrivée en jeu couplé à Persist. Dans ce cube, son plafond explose véritablement grâce aux seigneurs Gobelins (qui augmentent sa force et donc ses dégâts d'arrivée) et surtout au combo infini qu'il forme avec Metallic Mimic et un moteur de sacrifice gratuit comme Goblin Bombardment. Même sans combo, il nettoie deux petites créatures tribales (Elfes, Humains, Gobelins) ou inflige les derniers points directement au visage.",
       "pedagogy": {
-        "howToPlay": "Posez-le idéalement avec au moins une autre créature (ou un jeton) déjà sur table afin de pouvoir activer son indestructible en réponse à un anti-bête. Notez que sacrifier une créature pour le rendre indestructible l'engage aussi, ce qui déclenche immédiatement sa capacité d'exil de cimetière et lui met un marqueur +1/+1 — vous pouvez même le faire en fin de tour adverse pour le faire grossir avant d'attaquer. Contre les decks blancs, surveillez les exils qui contournent l'indestructible.",
+        "howToPlay": "Déployez d'abord vos seigneurs Gobelins (Goblin Chieftain, Goblin Trashmaster) ou Metallic Mimic avant de poser Redcap afin qu'il inflige 3 dégâts ou plus dès son arrivée. Si vous assemblez Metallic Mimic (nommant Gobelin) + Goblin Bombardment (ou Skirk Prospector), le marqueur +1/+1 du Mimic annule le marqueur -1/-1 de Persist, permettant de sacrifier Redcap à l'infini pour gagner sur-le-champ. N'hésitez pas à le sacrifier en réponse à un exil blanc pour forcer son déclencheur de Persist au cimetière.",
         "keySynergies": [
           {
-            "cardName": "Sorin, Imperious Bloodlord",
+            "cardName": "Metallic Mimic",
             "synergyType": "combo",
-            "description": "Met gratuitement Immersturm Predator en jeu dès le tour 3 grâce à son -3, prenant l'adversaire totalement de vitesse."
+            "description": "En nommant Gobelin, annule le marqueur -1/-1 de Persist et permet un combo de dégâts infinis avec n'importe quel moteur de sacrifice gratuit."
           },
           {
-            "cardName": "Ophiomancer",
-            "synergyType": "enabler",
-            "description": "Fournit chaque tour un jeton Serpent gratuit à sacrifier pour rendre le Predator indestructible et le faire grossir indéfiniment."
+            "cardName": "Goblin Bombardment",
+            "synergyType": "combo",
+            "description": "Sacrifie Redcap à volonté pour doubler immédiatement ses déclencheurs de dégâts (et boucle à l'infini avec Metallic Mimic)."
           },
           {
-            "cardName": "Dragon Tempest",
-            "synergyType": "payoff",
-            "description": "Lui donne la célérité pour attaquer et déclencher son marqueur +1/+1 dès son arrivée, tout en infligeant des dégâts directs."
+            "cardName": "Goblin Matron",
+            "synergyType": "tutor",
+            "description": "Trouve Murderous Redcap à la demande lorsqu'il faut tuer un seigneur adverse ou compléter le combo."
           }
         ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "B"
+            ],
+            "archetype": "Rakdos Gobelins Aggro & Burn",
+            "grade": "B",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Excellent 2-pour-1 tribal, tutorisable via Goblin Matron, qui débloque un combo létal avec Metallic Mimic et Goblin Bombardment."
+          },
           {
             "colors": [
               "B",
@@ -103,43 +113,32 @@
             "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "B-",
             "winrateOrScore": "Score 21.9",
-            "comment": "Moteur de sacrifice gratuit, menace volante évolutive et anti-cimetière intégré, trichable T3 avec Sorin."
-          },
-          {
-            "colors": [
-              "B",
-              "R"
-            ],
-            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
-            "grade": "C",
-            "winrateOrScore": "Score 21.9",
-            "comment": "Dragon à 4 manas correct dans une version avec du noir, mais moins explosif que les dragons rouges/verts purs."
+            "comment": "Chair à sacrifice récursive de grande qualité qui inflige des dégâts en entrant deux fois sur le champ de bataille."
           }
         ],
         "kryptonites": [
           {
             "cardName": "Swords to Plowshares",
             "synergyType": "removal",
-            "description": "Exile le Predator en éphémère, contournant totalement sa capacité d'indestructible."
+            "description": "Exile directement Redcap sans qu'il ne meure, l'empêchant totalement de revenir par Persist."
           },
           {
-            "cardName": "Sunfall",
+            "cardName": "Unlicensed Hearse",
             "synergyType": "hate",
-            "description": "Balaie le board en exilant le Predator et toute sa chair à sacrifice d'un seul coup."
+            "description": "Exile Redcap du cimetière en réponse à son déclencheur de Persist pour l'empêcher de revenir en jeu."
           },
           {
-            "cardName": "Dismember",
-            "synergyType": "removal",
-            "description": "Inflige -5/-5 en éphémère, ce qui tue le Predator malgré son indestructible tant qu'il n'a pas accumulé au moins trois marqueurs +1/+1."
+            "cardName": "Kalitas, Traitor of Ghet",
+            "synergyType": "hate",
+            "description": "Remplace la mort de Redcap par un exil et crée un Zombie pour l'adversaire, coupant net Persist."
           }
         ],
         "matchups": {
           "favorable": [
-            "Decks à cimetière (Izzet Sorciers avec Snapcaster/Lier, réanimation) dont il grignote les ressources à chaque attaque.",
-            "Midrange rouge/noir reposant sur la destruction et les dégâts directs, incapables de passer outre son indestructible."
+            "Golgari Elfes et Mono-W Humains, où ses deux déclencheurs de dégâts déciment les créatures à faible endurance."
           ],
           "unfavorable": [
-            "Orzhov/Mono-W Anges et Humains disposant de nombreux effets d'exil (Swords to Plowshares, Path to Exile, Sunfall)."
+            "Orzhov Anges et contrôles blancs riches en exils qui privent Redcap de sa seconde vie."
           ]
         }
       },
@@ -159,21 +158,54 @@
         "power-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un removal, un bloqueur et un second dégât pour quatre manas. Avec Vizier of Remedies et un moyen de sacrifice, une infinité de dégâts. Honnête seul, fatal dans la combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Tuez une petite créature en arrivant, bloquez ensuite. Un marqueur +1/+1 lui rend sa persistance.",
+        "keySynergies": [
           {
-            "colors": [
-              "B",
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Vizier of Remedies",
+            "synergyType": "combo",
+            "description": "Sans marqueur au retour : dégâts infinis avec un sacrifice gratuit."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Quatre dégâts au total, ou la partie avec le Vizier."
+          },
+          {
+            "cardName": "Yawgmoth, Thran Physician",
+            "synergyType": "sacrifice",
+            "description": "Deux cartes, et le -1/-1 en plus."
+          },
+          {
+            "cardName": "Agent Bishop, Man in Black",
+            "synergyType": "marqueurs",
+            "description": "Annule le marqueur à chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Ne persiste pas."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse à la persistance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : deux morts pour une carte",
+            "Boros / Red Aggro & Initiative : un bloqueur et trois dégâts",
+            "Azorius Blink / Value : résiste au balayage"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : quatre manas",
+            "Dimir / Grixis Reanimator : trop petit"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,21 +223,75 @@
         "power-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature hybride d'attrition qui génère naturellement un 2-pour-1 voire un 3-pour-1 : elle inflige 2 dégâts à son arrivée, bloque ou se sacrifie, puis revient via Persist pour infliger encore 1 dégât. Jouable en mono-rouge, mono-noir ou Rakdos, elle brille dans les matchs de créatures et de planeswalkers autour du Tour Pivot, même si son coût de 4 manas reste un peu lourd contre les combos rapides.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez ses 2 dégâts d'arrivée pour éliminer un mana dork, un bloqueur clé ou achever un planeswalker, puis cherchez à la sacrifier avec un outlet (Goblin Bombardment, Falkenrath Aristocrat) pour déclencher immédiatement le second trigger de Persist. Notez que tout boost de force (anthem ou marqueur +1/+1) augmente directement ses dégâts d'arrivée.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Permet de sacrifier Murderous Redcap deux fois (avant et après Persist) pour infliger un total de 5 dégâts répartis librement."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "engine",
+            "description": "Sacrifie Murderous Redcap (qui revient aussitôt via Persist) tout en réanimant une autre créature, créant une boucle de valeur."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Équipé sur la version 1/1 revenue par Persist, il la tue instantanément pour piocher 2 cartes supplémentaires."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Excellente créature de milieu de partie offrant deux corps à sacrifier et 3 dégâts directs."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "C+",
             "winrateOrScore": "Score 21.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Castable sans rouge dans les decks noirs d'attrition ou dotés de moteurs de sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile_removal",
+            "description": "Exile Murderous Redcap pour 1 mana sans jamais déclencher Persist."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "anti_cheat",
+            "description": "Lancée en Flash en réponse au déclencheur de Persist, elle exile définitivement Murderous Redcap au lieu de le laisser revenir en jeu."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "graveyard_hate",
+            "description": "Exile Murderous Redcap du cimetière en réponse au trigger de Persist, empêchant son retour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment / Selesnya Tokens & Anthems (ses deux triggers et ses deux corps nettoient efficacement les petites créatures)",
+            "Gruul Haste & Stompy (tue les mana dorks T1 et absorbe plusieurs attaques)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator / Sneak Attack (2 puis 1 dégât n'affectent ni les gros monstres ni le plan combo)",
+            "Azorius Control (souvent contré ou exilé par Swords to Plowshares / Solitude avant de générer son vrai avantage)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

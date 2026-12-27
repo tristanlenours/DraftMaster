@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Guttersnipe est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux dégâts par éphémère ou rituel, si on le laisse vivre.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.8,
+      "developing": 4.2,
+      "parity": 4.8,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,65 @@
         "single-english-word-name"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un moteur de dégâts dédié à Izzet Spells & Tempo qui ajoute 2 dégâts gratuits aux points de vie adverses à chaque éphémère ou rituel lancé. Dans un environnement aussi rapide que cedric_cube (Tour Pivot T3.5), investir 3 manas dans une 2/2 sans impact immédiat sur le board est très risqué comparé à Young Pyromancer (2 manas) ou Monastery Mentor. Il ne brille vraiment que dans un deck très dense en cantrips et sorts gratuits capable de déclencher 2 à 3 fois dès le tour 4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez autant que possible de le poser nu au tour 3 face à un adversaire ayant du mana ouvert : attendez le tour 4 pour le déployer avec un sort à 1 mana (Lightning Bolt, Ponder, Gitaxian Probe) afin de garantir au moins 2 à 4 dégâts avant qu'il ne meure. Rappelez-vous que sa capacité se déclenche au LANCEMENT du sort : même si l'adversaire contre votre éphémère ou rituel, les 2 dégâts passent quand même. Priorisez la protection avec Daze ou Force of Will pour transformer une main de cantrips en victoire éclair.",
+        "keySynergies": [
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "enabler",
+            "description": "Inflige 2 dégâts gratuits et fait piocher dès le tour 3 où Guttersnipe arrive en jeu, sans dépenser de mana."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "enabler",
+            "description": "Déclenche 2 dégâts pour {U} tout en creusant vers d'autres sorts de brûlure ou contre-sorts de protection."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "payoff",
+            "description": "Ajoute 2 dégâts supplémentaires pour 0 mana, portant le burst final à 6 dégâts sur un seul sort."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "D",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "D+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Payoff secondaire de sorts : efficace si vous enchaînez cantrips et burn, mais trop lent et fragile à 3 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Élimine Guttersnipe pour {R} avant même que vous puissiez rentabiliser votre investissement de 3 manas."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Taxe tous vos éphémères et rituels de {1}, ralentissant fortement la chaîne de déclenchements."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Punit l'enchaînement de cantrips bleus tout en éliminant facilement le corps 2/2 de Guttersnipe."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control lent, contre qui les déclenchements au lancement passent à travers les contre-sorts et mettent la pression sans attaquer.",
+            "Green Ramp & Natural Order, peu interactif, qui laisse Guttersnipe survivre et convertir vos cantrips en brûlure."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment, trop rapide pour que vous puissiez vous permettre un tour 3 sans bloquer efficacement.",
+            "Dimir Tempo & Disruption, qui dispose de défausse et de removals bon marché pour punir un 3-drop fragile."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

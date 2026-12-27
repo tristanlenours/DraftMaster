@@ -51,7 +51,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Karmic Guide est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 volante qui ramène une créature du cimetière.",
     "roles": [
       "synergy_enabler"
     ],
@@ -59,10 +59,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.2,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -164,20 +164,52 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Cinq manas pour deux corps, dont un géant si le cimetière est prêt. L'écho n'est presque jamais payé : son arrivée fait tout. Avec un clignotement ou un sacrifice, elle devient un moteur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Préparez une cible avant de la lancer. La protection contre le noir la rend sûre face à beaucoup de removals.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "réanimation",
+            "description": "Un géant honnête à cinq manas."
+          },
+          {
+            "cardName": "Charming Prince",
+            "synergyType": "clignotement",
+            "description": "Une seconde cible ramenée et l'écho oublié."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Une créature du cimetière par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature ramenée est exilée."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Aucune cible."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse, plus de cible."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : plus de valeur que leurs créatures"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : cinq manas",
+            "Izzet / Grixis Storm : lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -196,20 +228,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Réanimateur blanc sur pattes (2/2 vol, protection contre le noir) capable de ramener n'importe quelle créature de votre cimetière dès son arrivée en jeu, au prix d'un coût d'Écho de {3}{W}{W} à votre entretien suivant. Dans ce cube, elle sert de passerelle unique entre Azorius Blink, Orzhov Recursion et les combos de cimetière (Survival of the Fittest, Recurring Nightmare), car vous n'avez presque jamais besoin de payer son Écho si vous la clignotez, la sacrifiez ou réanimez immédiatement un monstre décisif. Sa protection contre le noir la rend également très pénible pour les decks Dimir/Orzhov qui ne peuvent ni la bloquer avec leurs créatures noires ni la cibler avec Snuff Out ou Terminate.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne payez presque jamais le coût d'Écho au tour suivant : laissez Karmic Guide mourir (ou sacrifiez-la à Goblin Bombardment / Recurring Nightmare en réponse au déclencheur d'Écho) après qu'elle ait ramené votre meilleur monstre ou créature à ETB. Attention : étant un Ange, elle ne peut pas être ciblée par Restoration Angel, mais Ephemerate et Flickerwisp fonctionnent parfaitement dessus pour réanimer une seconde créature !",
+        "keySynergies": [
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Tutor & Réanimation",
+            "description": "Défaussez un monstre colossal (Griselbrand, Elesh Norn, Grand Cenobite ou Archon of Cruelty) pour aller chercher Karmic Guide, puis lancez-la pour réanimer immédiatement le monstre."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo Blink",
+            "description": "Clignoter Karmic Guide (puis une seconde fois au Rebond) ramène jusqu'à trois créatures du cimetière en deux tours, créant un avantage insurmontable."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Boucle de Récursion",
+            "description": "Sacrifiez Karmic Guide en réponse à son Écho pour réanimer une autre créature, puis utilisez plus tard Recurring Nightmare pour ramener Karmic Guide et enchaîner les réanimations."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de récursion explosif avec Ephemerate ou Flickerwisp pour ramener plusieurs créatures clés sans payer l'Écho."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Excellent pont vers Réanimator ou les moteurs de sacrifice (Recurring Nightmare), protégé contre le noir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Réanimation",
+            "description": "Lancée en Flash en réponse à l'ETB de Karmic Guide, elle exile définitivement la créature que vous tentez de réanimer !"
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate Cimetière",
+            "description": "Exile la créature ciblée dans votre cimetière en réponse au déclencheur de Karmic Guide, laissant seulement une 2/2 à 5 manas avec Écho."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "Hate Cimetière Gratuit",
+            "description": "Évoquée gratuitement en réponse à l'arrivée de Karmic Guide, elle remélange tout votre cimetière dans votre bibliothèque et annule la réanimation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov & Golgari Midrange : sa protection contre le noir esquive leurs meilleurs removals ciblés (Snuff Out, Baleful Mastery) et elle gagne la guerre d'usure en ramenant vos menaces.",
+            "Azorius Control (parties longues) : recycle vos menaces déjà contrées ou détruites pour épuiser leurs réponses."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy : 5 manas pour un corps 2/2 est trop lent si votre cimetière ne contient pas une cible qui stabilise immédiatement.",
+            "Dimir Tempo : un sort à 5 manas est une cible facile pour les contre-sorts (Counterspell, Force of Will, Daze)."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -227,10 +314,57 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Anges et résurrection. Soutien pour Blink et Kiki-Jiki. Karmic Guide · J12 4 · EN.",
+      "analysis": "Cinq manas pour deux corps, dont un géant si le cimetière est prêt. L'écho n'est presque jamais payé : son arrivée fait tout. Avec un clignotement ou un sacrifice, elle devient un moteur.",
       "tier": "C-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Préparez une cible avant de la lancer. La protection contre le noir la rend sûre face à beaucoup de removals.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "réanimation",
+            "description": "Un géant honnête à cinq manas."
+          },
+          {
+            "cardName": "Charming Prince",
+            "synergyType": "clignotement",
+            "description": "Une seconde cible ramenée et l'écho oublié."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Une créature du cimetière par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature ramenée est exilée."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Aucune cible."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse, plus de cible."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux menaces pour une carte",
+            "Blink et Kiki-Jiki : plus de valeur que leurs créatures"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : cinq manas",
+            "Grixis Storm : lente"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Guide karmique",

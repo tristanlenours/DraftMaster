@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 21.2).",
+    "summary": "Un permanent neutralisé et quatre points de vie, au pire moment pour l'aggro.",
     "roles": [
       "beater"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 1,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 4.2,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,70 @@
         "prevent-activation"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pacifisme amélioré à 4 manas qui neutralise n'importe quel permanent (créature, planeswalker, artefact ou terrain utilitaire) tout en rendant 4 points de vie cruciaux à l'arrivée. Elle stabilise efficacement contre aggro et coupe net les planeswalkers ou Griselbrand, même si son coût de 4 manas la rend plus lente qu'un removal pur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la sans hésiter sur un planeswalker adverse (elle bloque toutes ses capacités de loyauté) ou sur Griselbrand (qui ne peut plus ni attaquer ni payer 7 PV pour piocher). Rappel de règles important : elle ne bloque ni les capacités statiques/déclenchées (Sheoldred, Consecrated Sphinx restent actives) ni les capacités de mana (Gaea's Cradle ou Basalt Monolith fonctionnent toujours).",
+        "keySynergies": [
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "blink",
+            "description": "Permet de réaffecter Faith's Fetters à une menace plus dangereuse tout en regagnant 4 points de vie."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "control-plan",
+            "description": "Les 4 PV et la neutralisation d'une menace achètent exactement le tour nécessaire pour poser Teferi au T5."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "C+",
             "winrateOrScore": "Score 21.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonne réponse polyvalente anti-planeswalker et anti-aggro, mais coûteuse à 4 manas."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Utile pour regagner 4 PV et verrouiller les capacités activées problématiques."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Assassin's Trophy",
+            "synergyType": "removal",
+            "description": "Détruit Faith's Fetters pour 2 manas et libère immédiatement le permanent neutralisé."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "tempo",
+            "description": "Petty Theft renvoie Faith's Fetters en main en éphémère, libérant la menace au combat."
+          },
+          {
+            "cardName": "Knight of Autumn",
+            "synergyType": "removal",
+            "description": "Détruit l'Aura à son arrivée tout en laissant un corps 2/1 sur le champ de bataille."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (neutralise la meilleure menace ou un équipement tout en regagnant 4 PV cruciaux)",
+            "Dimir Reanimator (bloque totalement les attaques et la pioche activée de Griselbrand tout en donnant 4 PV)"
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value (le blink libère la créature enchantée et envoie Faith's Fetters au cimetière)",
+            "Golgari Rock & Survival (Assassin's Trophy, Reclamation Sage et les capacités déclenchées la punissent)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

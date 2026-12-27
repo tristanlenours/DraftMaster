@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Une 2/1 qui revient à chaque terrain joué.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.2,
+      "developing": 4,
+      "parity": 4,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,53 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Impossible à contrer, difficile à enlever, gratuit à sacrifier. Il ne bloque jamais, donc il lui faut un deck agressif ou à sacrifices. Avec une fetchland, deux retours dans le tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Défaussez-le sans hésiter : il revient au prochain terrain. Gardez un terrain en main pour cela.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Yawgmoth, Thran Physician",
+            "synergyType": "sacrifice",
+            "description": "Une carte par terrain."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Deux cartes pour un mana à chaque tour."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "défausse",
+            "description": "Défaussé gratuitement, puis pilote."
+          },
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "landfall",
+            "description": "Deux retours."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Il part en exil."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Définitif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : chaque échange est perdu pour eux",
+            "Azorius Blink / Value : revient après un balayage"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : ne bloque pas",
+            "Mono-Green Ramp & Natural Order : trop petit"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

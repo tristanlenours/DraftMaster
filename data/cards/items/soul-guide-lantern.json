@@ -35,7 +35,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 8.0).",
+    "summary": "Exile une carte, puis tout le cimetière adverse, ou se remplace.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -44,10 +44,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.4,
+      "developing": 3,
+      "parity": 3,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -62,20 +62,49 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle n'atteint pas votre propre cimetière, ce qui la distingue de Relic. Un mana, et la réanimation doit attendre. Contre les autres, deux manas pour une carte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la en jeu, activée en réponse au sort de réanimation. Sinon, piochez en fin de tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 8.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "La réponse au troisième chapitre."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "relance",
+            "description": "Un cimetière vidé par tour."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Entre et sort sans perte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommée, elle attend."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile leur cimetière gratuitement",
+            "Izzet / Grixis Storm : arrête Yawgmoth's Will",
+            "Gruul / Jund Lands & Dark Depths : exile Loam et les terrains"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : sans effet",
+            "Mono-Green Ramp & Natural Order : sans effet"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

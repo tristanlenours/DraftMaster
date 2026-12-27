@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Un Zombie à un mana qui revient sans fin tant qu'un autre Zombie est là.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.4,
+      "developing": 4.2,
+      "parity": 4.4,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -72,24 +72,24 @@
         "recursion-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Version modernisée et nettement supérieure des 1-drops noirs récursifs grâce à son gabarit 2/2 et son retour immédiat sur le champ de bataille pour seulement {B} dès que vous commettez un crime. Dans ce Cube, il transforme chaque sort de défausse, removal ciblé ou ping de Goblin Bombardment en moteur de récursion explosif pour Rakdos Sacrifice.",
+      "analysis": "Classique de Rakdos Sacrifice capable de générer un avantage de cartes ou de dégâts vertigineux avec Skullclamp et Goblin Bombardment. Cependant, dans un Cube de 720 cartes où la densité de Zombies reste modeste, il exige impérativement de drafter des activateurs dédiés (Mutavault, Dread Wanderer, Grave Titan, Kalitas) sous peine d'être un simple 2/1 qui ne peut pas bloquer.",
       "pedagogy": {
-        "howToPlay": "Séquencez vos crimes (cibler l'adversaire, un permanent adverse ou une carte dans son cimetière) en gardant toujours {B} ouvert pour ramener Forsaken Miner immédiatement. Avec Goblin Bombardment en jeu, sacrifiez Miner pour cibler l'adversaire ou une créature adverse : le ciblage commet un crime et déclenche aussitôt le retour de Miner pour {B} !",
+        "howToPlay": "Ne le prenez haut au draft que si vous avez déjà un outlet de sacrifice (Skullclamp, Goblin Bombardment, Falkenrath Aristocrat) et surveillez chaque Zombie du Cube ainsi que Mutavault. En partie, protégez votre autre Zombie avant de sacrifier Gravecrawler à répétition, et rappelez-vous qu'on ne peut le lancer du cimetière qu'à vitesse de rituel.",
         "keySynergies": [
           {
             "cardName": "Goblin Bombardment",
             "synergyType": "combo",
-            "description": "Combo quasi infinie : sacrifier Miner pour pinger l'adversaire ou une créature adverse commet un crime, permettant de le ramener pour {B} en boucle."
+            "description": "Tant que vous contrôlez un autre Zombie, chaque {B} se transforme en 1 dégât sur la cible de votre choix."
           },
           {
-            "cardName": "Thoughtseize",
-            "synergyType": "enabler",
-            "description": "Cibler l'adversaire commet un crime et ramène Forsaken Miner du cimetière pour un simple {B}."
+            "cardName": "Skullclamp",
+            "synergyType": "combo",
+            "description": "Convertit chaque {1}{B} en 2 cartes piochées tant qu'un autre Zombie est sur le champ de bataille."
           },
           {
-            "cardName": "Lightning Bolt",
+            "cardName": "Mutavault",
             "synergyType": "enabler",
-            "description": "Tout burn ciblant l'adversaire ou ses créatures déclenche gratuitement le retour du Miner."
+            "description": "Terrain-créature qui devient un Zombie pour {1}, offrant l'activateur le plus difficile à gérer pour relancer Gravecrawler."
           }
         ],
         "archetypeFit": [
@@ -99,46 +99,35 @@
               "R"
             ],
             "archetype": "Rakdos Sacrifice & Recursive Threats",
-            "grade": "B+",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Meilleur partenaire récursif pour Goblin Bombardment : chaque {B} devient 1 dégât répétable."
-          },
-          {
-            "colors": [
-              "U",
-              "B"
-            ],
-            "archetype": "Dimir Tempo & Disruption",
             "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Correct dans un build agressif très dense en Thoughtseize et removals ciblés, même si l'impossibilité de bloquer limite sa polyvalence."
+            "comment": "Excellent uniquement si vous avez sécurisé un moteur de sacrifice ET au moins 2-3 sources de Zombies."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Dauthi Voidwalker",
+            "cardName": "Orcish Bowmasters",
             "synergyType": "counter",
-            "description": "Empêche Forsaken Miner de toucher le cimetière, désactivant totalement sa récursion."
+            "description": "Élimine ce 2/1 sans effort dès son arrivée en jeu tout en créant un bloqueur."
           },
           {
             "cardName": "Scavenging Ooze",
             "synergyType": "counter",
-            "description": "Peut l'exiler en réponse au déclencheur de crime avant qu'il ne revienne en jeu."
+            "description": "Exile Gravecrawler du cimetière avant votre phase principale."
           },
           {
             "cardName": "Swords to Plowshares",
             "synergyType": "counter",
-            "description": "L'exile proprement pour {W} sans passer par le cimetière."
+            "description": "Peut soit exiler Gravecrawler directement, soit retirer votre unique autre Zombie pour couper la boucle."
           }
         ],
         "matchups": {
           "favorable": [
-            "Azorius Control : revient sans cesse après les sweepers dès que vous lancez un sort ciblant l'adversaire ou ses planeswalkers.",
-            "Orzhov Midrange : son endurance de 2 résiste à Orcish Bowmasters et punit les removals destructeurs classiques."
+            "Azorius Control : une fois combiné à un moteur et un Zombie, il épuise les ressources de contrôle après chaque sweeper."
           ],
           "unfavorable": [
-            "Gruul Haste & Stompy et Selesnya Tokens : incapable de bloquer, il souffre dans les courses de dégâts pures sans Bombardment.",
-            "Azorius Blink : l'abondance d'exil (Swords to Plowshares, Skyclave Apparition, Solitude) contourne sa récursion."
+            "Dimir Tempo et Orzhov Midrange : Orcish Bowmasters et les removals d'exil brisent facilement la chaîne.",
+            "Gruul Haste & Stompy : corps trop fragile et incapable de bloquer face aux grosses menaces à célérité."
           ]
         }
       },

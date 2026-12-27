@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Deux dégâts volants par tour, et un retour gratuit avec vos sorts rouges.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4.4,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "cycle-m12-r-pw-signature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Une menace volante et rapide à 3 manas pensée pour les stratégies Burn et midrange rouge cherchant de la résilience face aux decks contrôle. À un Tour Pivot T3.5 dans un cube rempli de planeswalkers et de removals, son corps 2/2 reste modeste pour {1}{R}{R}, mais sa capacité à revenir en main grâce à vos sorts de brûlure ou planeswalkers rouges garantit une pression continue sur les points de vie et les planeswalkers adverses. Elle reste toutefois lente à relancer et nettement surclassée par les menaces rouges modernes du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez-la pour attaquer immédiatement les planeswalkers au tour 3 ou forcer un échange en combat, en sachant qu'un simple Lightning Bolt ou un +1 de Chandra, Torch of Defiance vers l'adversaire la ramènera en main. Pensez à la défausser volontairement à Faithless Looting ou Seasoned Pyromancer pour générer du card advantage gratuit lors de sa récupération. Évitez de la jouer tête baissée face à un deck blanc disposant d'exil comme Swords to Plowshares si vous avez une autre menace à tester d'abord.",
+        "keySynergies": [
+          {
+            "cardName": "Chandra, Torch of Defiance",
+            "synergyType": "engine",
+            "description": "Sa capacité +1 infligeant 2 dégâts à l'adversaire déclenche gratuitement le retour du Phénix depuis le cimetière chaque tour."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "enabler",
+            "description": "Permet de récupérer le Phénix à zéro mana en éphémère tout en poussant les derniers dégâts de brûlure."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Défausser le Phénix au cimetière transforme la pioche filtrée en véritable avantage de cartes dès le prochain sort de burn."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Menace évasive correcte pour finir un contrôle à l'usure, mais son double coût rouge alourdit la base de mana bicolore."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "D-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "D",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Profite des sorts de brûlure pour revenir en main, mais manque d'impact immédiat face aux menaces de niveau Vintage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exil définitif annule totalement sa récursion, le privant de son principal intérêt stratégique."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Remplace toute arrivée au cimetière par un exil avec marqueur vide, coupant définitivement le moteur de récursion."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Punition économique qui bloque ou élimine le Phénix tout en développant le board adverse dès le tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control sans exil en main, où sa récursion force plusieurs réponses sur les planeswalkers et les points de vie.",
+            "Golgari Rock & Survival, dont la majorité des removals (Abrupt Decay, Assassin's Trophy) envoient au cimetière."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy, qui déploie des menaces bien plus grosses au même coût et gagne largement la course.",
+            "Orzhov Midrange & Recursion, riche en effets d'exil (Swords to Plowshares, Path to Exile) et en gain de vie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Une 1/1 à un mana qui retire des marqueurs, donc des planeswalkers.",
     "roles": [
       "engine"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.2,
+      "developing": 3,
+      "parity": 4,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,48 @@
         "hate"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Pour deux points de vie et un peu de mana, il vide la loyauté de n'importe quel planeswalker. Il arrête aussi les sagas, les stations et les créatures à marqueurs. Contre un deck sans marqueurs, une 1/1 à un mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez du mana pendant le tour adverse. Avec Dark Depths, payez dix pour Marit Lage si la partie dure.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Dix manas et deux points de vie : Marit Lage."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "Une cible à un mana qui sert vraiment."
+          },
+          {
+            "cardName": "Nethergoyf",
+            "synergyType": "cimetière",
+            "description": "Le type artefact et le type créature en une carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse à l'activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya / White +1/+1 Counters : retire leurs marqueurs",
+            "Roues & Punition de Pioche : Narset perd sa loyauté"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : peu de marqueurs",
+            "Dimir / Grixis Reanimator : un point de force"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,20 +129,72 @@
         "hate"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte tech incolore à 1 mana qui trouve une niche très pertinente dans ce cube abritant 46 planeswalkers : pour du mana incolore et 2 points de vie (ou {B}), Hex Parasite retire leurs marqueurs loyauté à vitesse d'éphémère. Il nettoie aussi les marqueurs d'Umezawa's Jitte ou de créatures à +1/+1 et débloque des boucles redoutables avec la persistance.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le tôt pour dissuader l'adversaire de déployer ses planeswalkers, puis gardez du mana ouvert afin de retirer toute leur loyauté dès leur arrivée. En synergie, utilisez son activation pour retirer le marqueur -1/-1 de vos créatures à persistance (Glen Elendra Archmage, Kitchen Finks) après qu'elles soient revenues en jeu afin de les rendre immortelles.",
+        "keySynergies": [
+          {
+            "cardName": "Glen Elendra Archmage",
+            "synergyType": "combo",
+            "description": "Retire le marqueur -1/-1 après la persistance pour {1} et {B} (ou 2 points de vie), créant un contre-sort non-créature répétable à l'infini."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "engine",
+            "description": "Retire le marqueur -1/-1 pour regagner 2 points de vie en boucle (remboursant le coût phyrexian) et offrir un bloqueur immortel."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "ramp",
+            "description": "Artefact à 1 mana qui génère du mana bleu avec Urza tout en neutralisant les planeswalkers adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Outil anti-planeswalker bon marché qui profite du mana noir pour éviter de payer des points de vie."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Artefact à 1 mana utilitaire qui punit les 46 planeswalkers du cube et synergise avec Urza."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Élimine cette 1/1 dès son arrivée en jeu sans dépenser de removal dédié."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "removal",
+            "description": "Son -1 tue Hex Parasite immédiatement et force un échange avant qu'il ne puisse menacer d'autres planeswalkers."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine facilement Hex Parasite avant de déployer votre planeswalker afin d'éviter qu'il ne le détruise à l'arrivée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et decks Superfriends riches en planeswalkers (Teferi, Jace, Elspeth, Karn) qu'il neutralise pour un investissement minimal."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy, où un corps 1/1 et le paiement en points de vie sont trop fragiles."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Goblin Guide est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux dégâts dès le premier tour, au risque de donner un terrain.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 5,
+      "developing": 3.4,
+      "parity": 1.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -150,20 +150,48 @@
         "peek"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le premier tour idéal de l'aggro : célérité, deux de force, un mana. Les terrains offerts comptent peu si la partie finit au tour 4. Pioché au tour 8, il ne vaut presque rien, donc il ne va que dans un deck vraiment rapide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attaquez chaque tour tant que l'adversaire n'a pas de bloqueur. L'information révélée est utile : notez la carte.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Lightning Bolt",
+            "synergyType": "pression",
+            "description": "Dégage le premier bloqueur et l'attaque continue."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Une petite créature rapide redevient dangereuse."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pression",
+            "description": "Les premiers dégâts mettent l'adversaire à portée du Vortex."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "bloqueur",
+            "description": "Un bloqueur et une flèche pour deux manas."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Deux blocages et quatre points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : ils n'ont pas le temps",
+            "Sneak Attack / Show and Tell / Flash : leurs points de vie ne permettent plus de piocher"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : des bloqueurs qui rapportent",
+            "Mono-Green Ramp & Natural Order : un 2/4 suffit"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -182,20 +210,75 @@
         "peek"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "La référence absolue de l'attaquant rouge à 1 mana : 2/2 avec la célérité qui commence à entamer les points de vie dès le tour 1 et survit aux pings à 1 dégât (Wrenn and Six, Orcish Bowmasters). Son déclencheur qui peut offrir un terrain à l'adversaire est un faux problème pour aggro : en échange, vous imposez une horloge brutale avant le Tour Pivot T3.5 et vous voyez gratuitement la prochaine carte non-terrain de votre adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le tour 1 et attaquez immédiatement sans craindre son déclencheur : les dégâts infligés valent largement un terrain supplémentaire dans un match que vous comptez finir avant le tour 5. Exploitez l'information gratuite lorsqu'une carte non-terrain est révélée (un contre-sort, un sweeper ou un anti-créature) pour adapter votre jeu au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Embercleave",
+            "synergyType": "payoff",
+            "description": "Sa célérité et son faible coût accélèrent la pose d'un Embercleave dévastateur dès le T3-T4."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "synergy",
+            "description": "Élimine les premiers bloqueurs adverses pour laisser Goblin Guide continuer à frapper pour 2 chaque tour."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "payoff",
+            "description": "Un porteur 2/2 célérité idéal pour accumuler rapidement des marqueurs sur le Jitte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Meilleure ouverture T1 de l'archétype pour installer une pression immédiate et porter un équipement."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "S'intègre parfaitement dans un plan célérité ultra-agressif qui punit les decks lents."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "counter",
+            "description": "Bloqueur 1/1 contact mortel qui stoppe Goblin Guide dès le tour 2 tout en piochant une carte."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "counter",
+            "description": "Un mur 0/5 dès le tour 2 qui annule totalement la pression de Goblin Guide."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "counter",
+            "description": "Gagne des points de vie et bloque deux fois, effaçant tous les dégâts infligés en début de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : met une pression énorme dès le T1 et punit les mains lentes.",
+            "Dimir Reanimator : attaque les points de vie que Réanimator paie lui-même avec Thoughtseize et Reanimate."
+          ],
+          "unfavorable": [
+            "Golgari Rock & Survival : les bloqueurs solides et le gain de vie stoppent vite un 2/2 au sol.",
+            "Gruul Haste & Stompy : rapidement surclassé par des créatures 3/3 et 4/4 dès le T2-T3."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -213,10 +296,53 @@
         "peek"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative, Gobelins et jetons. Goblin Guide · ZEN 126 · EN.",
+      "analysis": "Le premier tour idéal de l'aggro : célérité, deux de force, un mana. Les terrains offerts comptent peu si la partie finit au tour 4. Pioché au tour 8, il ne vaut presque rien, donc il ne va que dans un deck vraiment rapide.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attaquez chaque tour tant que l'adversaire n'a pas de bloqueur. L'information révélée est utile : notez la carte.",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "pression",
+            "description": "Dégage le premier bloqueur et l'attaque continue."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Une petite créature rapide redevient dangereuse."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pression",
+            "description": "Les premiers dégâts mettent l'adversaire à portée du Vortex."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "bloqueur",
+            "description": "Un bloqueur et une flèche pour deux manas."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Deux blocages et quatre points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : ils n'ont pas le temps",
+            "Contrôle Azorius : six à huit dégâts avant leur premier balayage",
+            "Sneak and Show : leurs points de vie ne permettent plus de piocher"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : des bloqueurs qui rapportent",
+            "Ramp et Natural Order : un 2/4 suffit"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Goblin Guide",

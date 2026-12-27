@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Timely Reinforcements est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Six points de vie et trois Soldats, quand l'aggro mène la partie.",
     "roles": [
       "synergy_enabler"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.2,
+      "developing": 2,
+      "parity": 1.4,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -147,20 +147,75 @@
         "catch-up"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de stabilisation purement défensif pensé pour punir les départs explosifs d'aggro (Boros, Rakdos, Gruul) pile au Tour Pivot. Quasi morte en main contre Contrôle ou Combo, elle brille surtout comme carte de réserve ou outil anti-aggro ciblé dans un deck Contrôle lent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de la lancer si vous n'obtenez qu'un seul des deux effets : laissez passer une attaque si nécessaire pour passer sous les points de vie adverses afin de sécuriser à la fois les 6 PV et les trois bloqueurs. En Contrôle, utilisez les jetons pour protéger un planeswalker au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Permet de la relancer une seconde fois au tour 5 pour fermer définitivement la porte aux decks aggro."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "draw-engine",
+            "description": "Convertit les trois jetons Soldats 1/1 en six cartes piochées une fois la pression contenue."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "protection",
+            "description": "Les 6 PV et les trois bloqueurs protègent l'arrivée de Teferi jusqu'à ce qu'il prenne le contrôle de la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "F",
+            "archetype": "Azorius Control",
+            "grade": "C",
             "winrateOrScore": "Score 16.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente carte de sideboard anti-aggro qui achète deux tours vers un sweeper, mais situationnelle en main deck."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C-",
+            "winrateOrScore": "Score 16.2",
+            "comment": "Utile contre burn et aggro, mais souvent redondante avec les removals et le lifegain déjà présents."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "hate",
+            "description": "Annule complètement le gain de 6 points de vie, réduisant de moitié l'impact de la carte."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre facilement un rituel à 3 manas dans les matchups lents."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "sweeper",
+            "description": "Rase les trois jetons 1/1 pour X=1 tout en drainant vos points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (6 PV et 3 bloqueurs au T3 brisent net l'élan agressif et le burn)",
+            "Gruul Haste & Stompy (absorbe les attaques rapides le temps d'atteindre un sweeper)"
+          ],
+          "unfavorable": [
+            "Azorius Control (souvent morte en main si vous avez autant de PV et de créatures que l'adversaire)",
+            "Dimir Reanimator (n'arrête ni un Griselbrand ni un Archon of Cruelty réanimé au T2)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

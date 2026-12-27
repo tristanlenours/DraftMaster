@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 15.0).",
+    "summary": "Un exil à deux manas, ou l'exil de toute la table adverse pour six.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.2,
+      "developing": 3.8,
+      "parity": 4.4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,49 @@
         "sweeper-one-sided"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au début, Path to Exile en rituel. À six manas, l'adversaire n'a plus une créature et la vôtre attaque. Le balayage à sens unique le plus fort du blanc.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la si la partie peut atteindre six manas et que vous avez des créatures. Les terrains offerts ne comptent plus si vous gagnez dans le tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 15.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "attaque",
+            "description": "Table vide, attaque fatale."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "attaque",
+            "description": "Tous les attaquants passent."
+          },
+          {
+            "cardName": "Coalition Relic",
+            "synergyType": "mana",
+            "description": "La surcharge au tour 5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Protège une créature, sauf contre la surcharge."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Six manas perdus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : table vide pour six manas",
+            "Dimir / Grixis Reanimator : exile le géant pour deux",
+            "Selesnya / White +1/+1 Counters : tous leurs marqueurs d'un coup"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sans cible",
+            "Boros / Red Aggro & Initiative : un terrain offert tôt"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,20 +130,65 @@
         "sweeper-one-sided"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Winds of Abandon joue un double rôle rare dans le cube : un exil ciblé à 2 manas pour gérer une menace critique (réanimée ou indestructible) avant le tour pivot, puis un sweeper unilatéral à 6 manas en Surcharge qui ouvre un passage létal. Son défaut majeur est d'être un rituel et d'offrir des terrains de base à l'adversaire, ce qui demande un timing discipliné dans un cube rapide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de le lancer au tour 2 sur un simple mana dork ou attaquant mineur : offrir un terrain dégagé au tour suivant accélère dangereusement les decks midrange et contrôle. Gardez-le pour une cible incontournable (Blightsteel Colossus, Griselbrand, Uro) ou attendez 6 manas pour le surcharger : dans ce cube riche en bilands et triomes, beaucoup de decks multicolores ont très peu de terrains de base à récupérer.",
+        "keySynergies": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Combo",
+            "description": "Si vous jouez Orzhov/Esper et contrôlez Opposition Agent, la recherche de terrain de base adverse se retourne entièrement à votre profit."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Moteur",
+            "description": "En Selesnya, Cradle finance facilement les {4}{W}{W} de Surcharge pour exiler tous les bloqueurs et attaquer pour la victoire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Removal d'urgence tôt et finition unilatérale tardive quand l'adversaire a déjà épuisé ses terrains de base."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Surchargé à 6 manas, nettoie tous les bloqueurs adverses tout en préservant votre armée pour tuer sur l'attaque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "La Surcharge à 6 manas est un investissement énorme en rituel qui se fait punir brutalement par n'importe quel contresort à 2 manas."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Punition",
+            "description": "Alourdit son coût à 3 manas (ou 7 en Surcharge), rendant le sort nettement trop lent face à une pression agressive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens & Gruul Haste : en fin de partie, la Surcharge exiles tous leurs bloqueurs et menaces indestructibles ou récursives d'un seul coup.",
+            "Dimir Reanimator : exiler un monstre T2-T3 pour {1}{W} coupe net le plan combo sans le renvoyer au cimetière."
+          ],
+          "unfavorable": [
+            "Azorius Control & Green Ramp : offrir un terrain de base en début de partie accélère leurs planeswalkers ou leurs finishers, et la Surcharge peine contre les contresorts.",
+            "Sneak Attack / Show and Tell : sa vitesse de rituel l'empêche d'intervenir pendant le tour où Sneak Attack met une créature en jeu."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

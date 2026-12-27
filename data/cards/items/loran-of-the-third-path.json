@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Loran of the Third Path est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Détruit un artefact ou un enchantement, sur un corps vigilance qui fait piocher les deux joueurs.",
     "roles": [
       "premium_removal",
       "beater"
@@ -59,10 +59,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1.8,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.6,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -159,20 +159,54 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque chaque adversaire a une cible : la réponse la plus sûre du blanc aux Mox et aux enchantements. La pioche partagée sert surtout quand vous êtes devant. Elle ne perd jamais une carte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez une vraie cible si vous savez ce que l'adversaire joue. Activez-la quand il a la main pleine ou quand Narset l'empêche de piocher.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 16.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "À votre tour, il pioche une carte au plus ; en réponse à sa pioche, aucune."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "trésors",
+            "description": "Sa carte devient votre Trésor."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second artefact détruit."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un permanent par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Un corps à une endurance, et la pioche déclenche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : détruit la pièce maîtresse",
+            "Sneak Attack / Show and Tell / Flash : détruit l'enchantement",
+            "Roues & Punition de Pioche : casse leurs accélérateurs"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une petite 2/1",
+            "Mono-Green Ramp & Natural Order : peu de cibles"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -190,20 +224,70 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Loran of the Third Path combine un Reclamation Sage blanc (qui détruit artefact ou enchantement à l'arrivée) avec un moteur de pioche répétable qui prend tout son sens dans un cube rempli d'accélérateurs artefacts, d'équipements (Kaldra, Batterskull, Jitte) et de moteurs enchantements (Sneak Attack, Survival). Sa capacité activée symétrique devient une arme redoutable dès qu'on l'associe aux punisseurs de pioche du cube (Narset, Bowmasters, Sheoldred, Hullbreacher).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez son ETB dès le tour 3 pour casser un Monolithe, un équipement de Stoneforge Mystic, Survival of the Fittest ou Sneak Attack. Ne déclenchez sa capacité {T} de pioche symétrique que si vous êtes en position de la briser (avec Narset, Hullbreacher, Spirit of the Labyrinth ou Bowmasters), si vous êtes en mode aggro à court de souffle, ou en fin de tour adverse quand vous pouvez dépenser votre carte en premier.",
+        "keySynergies": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Combo",
+            "description": "Activez Loran pendant le tour adverse après son étape de pioche (ou pendant votre tour) : vous piochez une carte et l'adversaire ne pioche rien !"
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Combo",
+            "description": "Chaque activation de Loran fait piocher l'adversaire hors de sa pioche normale, déclenchant Bowmasters pour infliger 1 dégât et amasser 1."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Synergie",
+            "description": "Clignoter Loran détruit jusqu'à trois artefacts ou enchantements adverses pour un seul mana blanc."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
             "winrateOrScore": "Score 16.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de blink anti-artefact/enchantement qui casse le jeu symétrique avec Narset ou Hullbreacher."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
+            "winrateOrScore": "Score 16.0",
+            "comment": "Gère artefacts et enchantements tout en déclenchant Sheoldred ou Orcish Bowmasters sur la pioche adverse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punition",
+            "description": "En face, Bowmasters tue directement Loran (2/1) avec son ping à l'arrivée et punit toute tentative d'activer sa pioche."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Punition",
+            "description": "Si l'adversaire contrôle Sheoldred, activer Loran vous coûte 2 points de vie pendant qu'il en gagne 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp : détruit les accélérateurs (Grim Monolith, Thran Dynamo), Batterskull ou The One Ring (si non-indestructible, donc plutôt les mana rocks/équipements) tout en laissant un corps 2/1.",
+            "Boros Aggro & Equipment / Selesnya Enchantments : élimine Umezawa's Jitte, Survival of the Fittest, Bitterblossom ou Goblin Bombardment avec un 2-pour-1 propre."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Rakdos Sacrifice : sans cible artefact/enchantement prioritaire, son corps 2/1 meurt facilement sur le moindre ping.",
+            "Azorius Control : activer sa pioche symétrique sans punisseur aide souvent davantage le joueur contrôle que vous."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -220,10 +304,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Loran of the Third Path · BRO 304 · EN.",
+      "analysis": "Presque chaque adversaire a une cible : la réponse la plus sûre du blanc aux Mox et aux enchantements. La pioche partagée sert surtout quand vous êtes devant. Elle ne perd jamais une carte.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attendez une vraie cible si vous savez ce que l'adversaire joue. Activez-la quand il a la main pleine ou quand Narset l'empêche de piocher.",
+        "keySynergies": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "À votre tour, il pioche une carte au plus ; en réponse à sa pioche, aucune."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "trésors",
+            "description": "Sa carte devient votre Trésor."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second artefact détruit."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un permanent par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Un corps à une endurance, et la pioche déclenche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : détruit la pièce maîtresse",
+            "Sneak and Show : détruit l'enchantement",
+            "Roues et restriction de pioche : casse leurs accélérateurs"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une petite 2/1",
+            "Ramp et Natural Order : peu de cibles"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Loran de la Troisième Voie",

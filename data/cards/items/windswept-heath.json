@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Windswept Heath est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher une Forêt ou une Plaine, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -151,20 +151,34 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Knight of the Reliquary en fait un point de force et un terrain. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 46.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Knight of the Reliquary",
+            "synergyType": "cimetière",
+            "description": "Un point de force de plus."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "landfall",
+            "description": "Deux Indices."
+          },
+          {
+            "cardName": "Bristly Bill, Spine Sower",
+            "synergyType": "landfall",
+            "description": "Deux marqueurs."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -182,20 +196,75 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fetchland Selesnya (Forest ou Plains) d'une polyvalence majeure : il tutorise n'importe quel biland, shockland ou triome portant le type Forest ou Plains, donnant accès aux cinq couleurs du cube. En plus de fixer parfaitement Selesnya Tokens, Green Ramp ou Boros/Azorius splashés, il nourrit le cimetière dès le tour 1 pour Deathrite Shaman, Uro et Wrenn and Six, et déclenche deux fois les effets landfall (Lotus Cobra, Tireless Tracker). C'est un premier choix constant qui garde votre draft ouvert.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Windswept Heath whenever possible : vous pourrez ainsi chercher un shockland ou un triome engagé sans perdre de rythme, ou réagir à la menace adverse en choisissant le terrain optimal. Avec Brainstorm, Sylvan Library ou Sensei's Divining Top, conservez le fetchland sur table pour mélanger les cartes faibles du dessus de votre bibliothèque. Vérifiez toujours si l'adversaire a {2}{B} ouvert pour Opposition Agent avant de le sacrifier.",
+        "keySynergies": [
+          {
+            "cardName": "Savannah",
+            "synergyType": "synergy",
+            "description": "Cible idéale pour obtenir vert et blanc dégagés immédiatement sans perte de vie supplémentaire."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "synergy",
+            "description": "Fournit instantanément un terrain au cimetière au tour 1 pour accélérer votre mana dès le tour 2."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "synergy",
+            "description": "Génère deux jetons Indice sur un seul tour grâce au double déclencheur d'arrivée de terrain."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "A+",
             "winrateOrScore": "Score 46.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sécurise la courbe vert T1 vers blanc T2-T3 tout en alimentant Tireless Tracker et Lotus Cobra."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Cherche Tropical Island, Breeding Pool ou Spara's Headquarters tout en remplissant le cimetière pour Uro."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "counter",
+            "description": "Arrivé en Flash en réponse au sacrifice, il détourne complètement votre recherche de terrain."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "counter",
+            "description": "Force tout biland, shockland ou triome cherché par Windswept Heath à arriver engagé."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "counter",
+            "description": "Bloque le gain de vie et rend chaque point de vie perdu sur un fetchland beaucoup plus coûteux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks 3+ couleurs et Contrôle : garantit une base de mana fluide et optimise Brainstorm ou Sylvan Library.",
+            "Stratégies Landfall et Cimetière : double les déclencheurs de Lotus Cobra/Tireless Tracker et nourrit Uro."
+          ],
+          "unfavorable": [
+            "Decks noirs avec Opposition Agent : risque de perdre un terrain entier sur un Flash adverse.",
+            "Aggro rouge rapide : la perte de vie cumulée avec les shocklands peut vous mettre à portée du burn."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -213,10 +282,122 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Windswept Heath · EXP 20 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Knight of the Reliquary en fait un point de force et un terrain. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Knight of the Reliquary",
+            "synergyType": "cimetière",
+            "description": "Un point de force de plus."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "landfall",
+            "description": "Deux Indices."
+          },
+          {
+            "cardName": "Bristly Bill, Spine Sower",
+            "synergyType": "landfall",
+            "description": "Deux marqueurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Windswept Heath trouve une Forêt ou une Plaine, avec Temple Garden en première cible. Selesnya profite de tout ce qu'elle apporte : couleurs, landfall, et surtout Renegade Rallier, qui peut la reprendre au cimetière. Elle prépare aussi Ossification avec une Plaine de base.",
+      "pedagogy": {
+        "howToPlay": "Gardez-la pour le tour de Renegade Rallier : l'activer remplit la condition de révolte, puis il la remet en jeu. Sinon, posez-la au tour 1 et prenez Temple Garden. Avec Ossification en main, cherchez une Plaine de base.",
+        "keySynergies": [
+          {
+            "cardName": "Renegade Rallier",
+            "synergyType": "Révolte",
+            "description": "L'activer déclenche la révolte, et il la ramène pour un terrain de plus."
+          },
+          {
+            "cardName": "Ossification",
+            "synergyType": "Terrain de base",
+            "description": "Trouve le support nécessaire à l'aura."
+          },
+          {
+            "cardName": "Temple Garden",
+            "synergyType": "Cible de fetch",
+            "description": "Les deux couleurs de Selesnya dès le début."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "A+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Fixation parfaite et vraie synergie avec Renegade Rallier."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Ramp, Fight & Landfall",
+            "grade": "B+",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Trouve Stomping Ground et aide le landfall."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Trouve Godless Shrine."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Elspeth's Nightmare",
+            "synergyType": "Anti-cimetière",
+            "description": "Exile le fetchland que Renegade Rallier devait reprendre."
+          },
+          {
+            "cardName": "Voldaren Epicure",
+            "synergyType": "Pression",
+            "description": "Les premiers dégâts viennent de partout contre le rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Draw-Two & Control : le terrain supplémentaire permet de jouer deux menaces par tour."
+          ],
+          "unfavorable": [
+            "Contre Rakdos Artifacts & Sacrifice : la vie payée facilite leur drain final."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Lande venteuse",

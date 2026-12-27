@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.6).",
+    "summary": "Double un petit sort tôt, le triple plus tard.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "copy-sorcery"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de valeur explosif en Izzet ou Dimir, Sea Gate Stormcaller copie votre prochain éphémère ou rituel à CCM ≤ 2 dès son arrivée en jeu, transformant un simple cantrip, un burn ou un tuteur en véritable 2-pour-1. Son plancher reste toutefois bas (2/1 pour 2 sans cible) et elle demande une forte densité de sorts à 1–2 manas pour briller au tour 3–4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la jouez presque jamais « à nu » au tour 2 : attendez le tour 3 ou 4 pour l'enchaîner immédiatement avec un sort à 1–2 manas (Demonic Tutor, Lightning Bolt, Thoughtseize, Preordain, Ephemerate). En fin de partie à 7 manas, le Kicker triple votre sort (trois Lightning Bolt = 9 dégâts pour 8 manas !), et la copie se déclenche au lancement : un contre-sort adverse ne stoppe pas la copie.",
+        "keySynergies": [
+          {
+            "cardName": "Demonic Tutor",
+            "synergyType": "Spell Copy Combo",
+            "description": "Au tour 4, Stormcaller + Demonic Tutor va chercher deux cartes quelconques (par exemple une paire de combo complète) en un seul tour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn Multiplier",
+            "description": "Inflige 6 dégâts pour {1}{U}{R} tout en laissant un corps 2/1 sur le plateau, idéal pour nettoyer deux cibles ou finir l'adversaire."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink Value",
+            "description": "Copier Ephemerate permet de clignoter Stormcaller ET une autre créature, puis d'enchaîner au tour suivant avec le Rebond."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Double Lightning Bolt, Ponder, Preordain ou Fire // Ice pour créer un écart brutal dès le tour 3–4."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Double Demonic Tutor, Thoughtseize, Night's Whisper ou Reanimate dans un deck à courbe basse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Tax Disruption",
+            "description": "Augmente le coût de vos sorts non-créatures (la valeur de mana ne change pas, mais payer {1} de plus retarde fortement le tour combiné)."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal & Draw Punisher",
+            "description": "Tue facilement le corps 2/1 et punit violemment les copies de cantrips comme Brainstorm ou Ponder."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Draw Hate",
+            "description": "Anéantit la valeur des copies de cantrips ou de Night's Whisper en limitant votre pioche à une carte par tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : générer des copies sur la pile contourne très bien les contre-sorts individuels.",
+            "Orzhov Midrange & Recursion : les doubles sorts de pioche ou de burn dépassent leur rythme d'échange 1-pour-1."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : un corps 2/1 sans impact avant le tour 3–4 est trop lent face aux sorties rapides.",
+            "Gruul Haste & Stompy : manque d'impact défensif sur le plateau contre des créatures surdimensionnées."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

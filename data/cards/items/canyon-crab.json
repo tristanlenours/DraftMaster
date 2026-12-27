@@ -43,7 +43,7 @@
     "titou_arena_peasant_plus"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte sélectionnée pour le Cube Titou Arena Peasant Plus (Score : 24.9).",
+    "summary": "Un mur 0/5 qui trie la main les tours où vous attendez.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3,
+      "developing": 3.4,
+      "parity": 3.4,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -71,73 +71,66 @@
         "alliteration"
       ],
       "scoreModifier": 0,
-      "analysis": "Benevolent River Spirit est un finisher aérien massif pour les decks bleus riches en jetons et artefacts : son coût de {U}{U} s'accompagne d'un coût additionnel de waterbend {5}, que vous pouvez payer en engageant vos créatures et artefacts (Indices, Cartes, Crabes, Thoptères). Résolue dès le tour 3 ou 4, une 4/5 volante avec Parade {2} qui fait Regard 2 domine totalement le ciel de ce cube Peasant — mais son coût de mana facial de 2 la rend vulnérable à un contre-sort très spécifique.",
+      "analysis": "Canyon Crab est un mur 0/5 pour deux manas qui améliore votre main à chaque tour où vous ne lancez rien depuis celle-ci. Le contrôle bleu peut ainsi passer son tour, garder ses contresorts et piocher puis défausser quand même. Il arrête la plupart des petits attaquants, mais il n'est presque jamais une menace.",
       "pedagogy": {
-        "howToPlay": "Planifiez vos tours 1 et 2 pour accumuler des permanents engageables (Hard Evidence crée deux permanents d'un coup, Spyglass Siren et Thraben Inspector en créent deux aussi !) : même les créatures qui ont le mal d'invocation peuvent être engagées pour payer waterbend ! Engagez vos jetons artefacts (Indices, Cartes) en priorité afin de garder vos créatures disponibles pour bloquer. Attention face à un adversaire bleu qui laisse {U} ouvert : waterbend {5} est un coût additionnel payé au lancement, donc vous faire contrer par Spell Snare serait dévastateur.",
-        "keySynergies": [
-          {
-            "cardName": "Hard Evidence",
-            "synergyType": "Carburant waterbend",
-            "description": "Pour 1 seul mana bleu, il fournit deux permanents (le Crabe 0/3 et l'Indice) qui paient chacun {1} du coût de waterbend {5}."
-          },
-          {
-            "cardName": "Spyglass Siren",
-            "synergyType": "Carburant waterbend",
-            "description": "Crée deux permanents (la Sirène et le jeton Carte) dès le tour 1 pour accélérer drastiquement l'arrivée du Spirit."
-          },
-          {
-            "cardName": "Thraben Inspector",
-            "synergyType": "Carburant waterbend",
-            "description": "Inspecteur + Indice réduisent le coût de waterbend de 2 dès le tour 1 tout en gardant votre courbe fluide."
-          }
-        ],
+        "howToPlay": "Posez-le au tour 2 et laissez-le bloquer. Pendant votre tour, évitez de lancer un sort de votre main si vous pouvez agir pendant celui de l'adversaire : vous gardez la pioche. Son activation l'affaiblit : ne passez pas en 2/3 ou en 4/1 si l'adversaire a du mana rouge disponible.",
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B-",
+            "winrateOrScore": "Score 24.9",
+            "comment": "Un bloqueur qui déclenche les cartes liées à la deuxième pioche."
+          },
           {
             "colors": [
               "W",
               "U"
             ],
             "archetype": "Azorius Fliers & Bounce Value",
-            "grade": "B-",
+            "grade": "C",
             "winrateOrScore": "Score 24.9",
-            "comment": "Les Inspecteurs, Indices et Cartes de Spyglass Siren paient facilement waterbend {5} pour une 4/5 volante T3-T4."
+            "comment": "Tient le sol pendant que les volants attaquent, sans plus."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Tempo",
+            "description": "Lancé pendant le tour adverse, il ne prive pas le Crabe de sa pioche."
           },
           {
-            "colors": [
-              "G",
-              "U"
-            ],
-            "archetype": "Simic Eldrazi Spawn & Ramp",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.9",
-            "comment": "Les rejetons Eldrazi et Landers financent le waterbend pour poser un énorme bloqueur/attaquant aérien."
+            "cardName": "Mischievous Mystic",
+            "synergyType": "Deuxième pioche",
+            "description": "La pioche du Crabe est la deuxième du tour et crée une Faerie volante."
+          },
+          {
+            "cardName": "Foggy Swamp Spirit Keeper",
+            "synergyType": "Deuxième pioche",
+            "description": "Même principe : un Esprit à chaque fin de tour calme."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Spell Snare",
-            "synergyType": "Contre-sort dévastateur",
-            "description": "Piège de règles redoutable : malgré waterbend {5}, sa valeur de mana est 2 ({U}{U}), donc Spell Snare le contre pour un seul mana bleu après que vous ayez engagé tous vos permanents !"
-          },
-          {
-            "cardName": "Counterspell",
-            "synergyType": "Contre-sort",
-            "description": "Vous fait perdre à la fois la carte et l'engagement de 5 permanents/mana pour seulement deux mana bleus."
+            "cardName": "Hunter's Talent",
+            "synergyType": "Removal",
+            "description": "Une créature à 5 de force en vient à bout, et la carte reste utile ensuite."
           },
           {
             "cardName": "Fell",
-            "synergyType": "Removal efficace",
-            "description": "Même en payant Parade {2}, détruire une 4/5 volante pour 4 mana au total reste un échange très propre."
+            "synergyType": "Removal",
+            "description": "Ses 5 d'endurance ne le protègent pas d'une destruction directe."
           }
         ],
         "matchups": {
           "favorable": [
-            "Gruul Ramp, Fight & Landfall : une 4/5 volante avec Parade {2} est quasiment ingérable pour Gruul et bloque ou survole toutes ses menaces.",
-            "Boros Go-Wide Aggro & Valiant : une 4/5 bloque les attaquants terrestres et échappe à tous les burns rouges à 2-4 dégâts grâce à son endurance de 5 et Parade {2}."
+            "Contre Boros Go-Wide Aggro & Valiant : les jetons 1/1 ne passent pas un 0/5."
           ],
           "unfavorable": [
-            "Dimir Draw-Two & Control : Spell Snare, Counterspell et les removals noirs punissent lourdement l'investissement de waterbend.",
-            "Azorius Fliers & Bounce Value : Floodpits Drowner (en payant Parade {2}) ou les contre-sorts peuvent neutraliser votre gros investissement."
+            "Contre Simic Eldrazi Spawn & Ramp : leurs grosses créatures le dépassent, et sa pioche est trop lente."
           ]
         }
       },

@@ -36,7 +36,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.1).",
+    "summary": "Trois manas aujourd'hui, trois de plus demain.",
     "roles": [
       "mana_ramp"
     ],
@@ -44,10 +44,10 @@
     "ceilingRating": 6.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 2.2,
+      "developing": 4.2,
+      "parity": 3.4,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -62,20 +62,53 @@
         "untaps-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Il se rembourse immédiatement et prépare un tour à sept manas ou plus. Avec une réduction de son activation, il produit un mana infini. Une pièce d'accélération des decks à artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 3, engagez-le pour un sort à trois manas incolores. Ne payez son dégagement que si le mana est libre.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B",
-            "winrateOrScore": "Score 31.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Forensic Gadgeteer",
+            "synergyType": "combo",
+            "description": "Deux manas pour dégager, trois produits."
+          },
+          {
+            "cardName": "Zirda, the Dawnwaker",
+            "synergyType": "combo",
+            "description": "Même boucle : mana incolore infini."
+          },
+          {
+            "cardName": "Manifold Key",
+            "synergyType": "dégagement",
+            "description": "Trois manas pour un."
+          },
+          {
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "mana",
+            "description": "Un tiers du chemin en une carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Engagez-le en réponse."
+          },
+          {
+            "cardName": "Clarion Conqueror",
+            "synergyType": "verrou",
+            "description": "Ne produit plus rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : suit leur mana",
+            "Azorius Blink / Value : un géant deux tours plus tôt"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas sans effet",
+            "Dimir / Grixis Tempo & Disruption : contrent le géant"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -94,20 +127,72 @@
         "untaps-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Accélérateur explosif à 3 manas produisant {C}{C}{C}, Basalt Monolith est un moteur clé de Tinker & Artifact Ramp qui permet de sauter directement à 6 ou 7 manas dès le tour pivot T4 (ou T3 avec Ancient Tomb / Mox Diamond). Même s'il ne se dégage pas naturellement, son pic de mana suffit à lancer Wurmcoil Engine, Karn Liberated, Ugin ou Wildfire-style threats avant que l'adversaire ne puisse répondre. Il sert aussi de sacrifice sans remords pour Tinker après avoir fourni son premier élan de mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Basalt Monolith au T3 pour exploser à 6–7 manas au T4 et déposer immédiatement votre menace décisive (Wurmcoil Engine, Karn Liberated, Consecrated Sphinx, Sundering Titan). Si vous n'avez rien à faire de votre mana à la fin du tour adverse, dépensez {3} pour dégager le Monolithe afin de disposer à nouveau du pic de 3 manas au tour suivant. Avec Urza, Lord High Artificer, vous pouvez l'engager pour {U} ou pour {C}{C}{C} selon vos besoins en couleurs.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "Ramp & Sacrifice Tinker",
+            "description": "Utilisez le Monolithe pour générer {C}{C}{C}, puis sacrifiez-le à Tinker pour poser Blightsteel Colossus ou Sphinx of the Steel Wind."
+          },
+          {
+            "cardName": "Karn Liberated",
+            "synergyType": "Payoff incolore T4",
+            "description": "Permet de lancer Karn dès le tour 4 avec 4 terrains, prenant immédiatement le contrôle de la partie."
+          },
+          {
+            "cardName": "Ugin, the Spirit Dragon",
+            "synergyType": "Payoff incolore majeur",
+            "description": "Accélère vers le sweeper ultime à 8 manas dès les tours 4–5 avec un autre accélérateur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "A-",
             "winrateOrScore": "Score 31.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Propulse les menaces incolores à 6–8 manas dès le T4 et s'intègre parfaitement avec Tinker et Urza."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 31.1",
+            "comment": "Option de ramp incolore efficace pour lancer Ugin, Karn, Primeval Titan ou Hydroid Krasis très tôt."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole Basalt Monolith au T3 et offre à l'adversaire le saut de +3 manas que vous veniez d'investir."
+          },
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "Verrou de capacité activée",
+            "description": "Nomme Basalt Monolith pour bloquer à la fois sa capacité de mana et sa capacité de dégagement."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre-sort gratuit",
+            "description": "Contre gratuitement Basalt Monolith au T3 si le deck adverse veut empêcher votre tour explosif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : permet de déployer des menaces incolores surpuissantes (Karn, Ugin, Ulamog) avant que leurs contres ou removals ne soient en place."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : passer le tour 3 sans bloquer ni interagir expose à perdre la partie avant de rentabiliser le mana."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

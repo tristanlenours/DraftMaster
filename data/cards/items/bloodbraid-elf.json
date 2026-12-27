@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.5).",
+    "summary": "Une 3/2 célérité et un sort gratuit à trois manas ou moins.",
     "roles": [
       "premium_removal"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.4,
+      "developing": 4.8,
+      "parity": 4.4,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -78,21 +78,76 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Bloodbraid Elf est l'archétype même du 2-pour-1 de tempo dans Gruul Haste & Stompy : pour 4 manas (souvent tour 3 derrière un mana dork), elle inflige immédiatement 3 dégâts avec la célérité tout en lançant gratuitement un sort à coût ≤3 depuis la bibliothèque. Comme Cascade se déclenche au lancement, même un contre-sort sur l'Elfe n'empêche pas le sort cascadé de se résoudre, ce qui en fait une arme redoutable contre les decks bleus. Sa seule faiblesse est la variance si votre deck contient trop de contre-sorts ou de sorts à X.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Construisez votre deck autour de Bloodbraid Elf en évitant les contre-sorts et sorts à X qui font des cascades ratées, et privilégiez les sorts proactifs à 2-3 manas (Wrenn and Six, Fable of the Mirror-Breaker, Lightning Bolt, Bonecrusher Giant). Lancez-la dès que possible en phase principale 1 pour profiter de sa célérité sur un planeswalker ou sur les points de vie adverses. Pensez que vous pouvez choisir de ne pas lancer la carte exilée si son effet serait désavantageux (comme un sweeper sur votre propre plateau).",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "ramp",
+            "description": "Accélère Bloodbraid Elf au tour 3, créant un pic de tempo énorme juste au tour pivot."
+          },
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "cascade_hit",
+            "description": "Cible de cascade rêvée à 3 manas qui double la pression sur le plateau et prépare une copie de l'Elfe plus tard."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "cascade_hit",
+            "description": "Cible de cascade proactive à 2 manas qui génère immédiatement de la valeur sans risquer de manquer de cible."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.5",
+            "comment": "Tour 3-4 idéal qui combine pression immédiate sur les planeswalkers et valeur gratuite inarrêtable par un seul contre-sort."
+          },
+          {
+            "colors": [
+              "B",
               "G",
               "R"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
             "winrateOrScore": "Score 24.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "En Jund Midrange, cascader sur Thoughtseize, Liliana of the Veil ou Assassin's Trophy génère des retournements massifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Sa capacité statique empêche totalement de lancer le sort exilé par Cascade, réduisant Bloodbraid Elf à une simple 3/2 célérité."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax",
+            "description": "Taxe de {1} tout sort non-créature révélé par Cascade, obligeant à payer du mana ou à renoncer au sort gratuit."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine la 3/2 pour un mana avant qu'elle n'attaque, limitant l'impact au seul sort cascadé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (la cascade au lancement contourne les contre-sorts uniques et la célérité punit les planeswalkers)",
+            "Dimir Tempo & Disruption (le 2-pour-1 immédiat déborde les échanges 1-pour-1 de défausse et de removal)"
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value (Teferi, Time Raveler annule Cascade et les bloqueurs à valeur réduisent l'impact de la 3/2)",
+            "Sneak Attack / Show and Tell (une 3/2 plus un sort à 3 manas pèse peu face à un monstre posé au tour 3)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -107,10 +162,58 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Bloodbraid Elf · SLC 2009 · EN.",
+      "analysis": "Trois dégâts tout de suite et une carte de plus. Dans un deck sans sort de situation, elle n'est jamais mauvaise. Le symbole du rouge-vert équitable.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Retirez les contres et les sorts à X. Lancez-la avant vos autres sorts : la cascade peut changer le tour.",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "cascade",
+            "description": "Six dégâts pour quatre manas."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "cascade",
+            "description": "Quatre points de force de plus."
+          },
+          {
+            "cardName": "Vengevine",
+            "synergyType": "créature",
+            "description": "Deux créatures dans le tour si la cascade en trouve une."
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "cascade",
+            "description": "Sept cartes gratuites."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Ne prend qu'une des deux cartes."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Deux blocages."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux cartes et célérité",
+            "Tempo Dimir : même chose",
+            "Temur toucheterre : pression immédiate"
+          ],
+          "unfavorable": [
+            "Grixis Storm : quatre manas",
+            "Anges et résurrection : volants"
+          ]
+        }
+      }
     }
   }
 }

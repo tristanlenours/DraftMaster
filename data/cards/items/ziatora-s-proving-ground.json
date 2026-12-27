@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Ziatora's Proving Ground est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Noir, rouge et vert sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -163,20 +163,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Noir, rouge et vert : dégâts, removals et accélération, pour les decks à sacrifices ou à terrains. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Bloodstained Mire, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wrenn and Six",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le noir."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le vert."
+          },
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -194,20 +221,78 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ziatora's Proving Ground est Marais, Montagne et Forêt. Elle permet à un deck Rakdos ou Golgari d'ajouter la troisième couleur avec un seul terrain. Son arrivée engagée gêne justement ces decks, qui aiment agir aux premiers tours : une seule suffit.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Trouvez-la avec Bloodstained Mire, Verdant Catacombs ou Wooded Foothills à un tour sans dépense. Si votre deck joue beaucoup de sorts à un mana, préférez Badlands, Bayou ou Taiga et gardez celle-ci pour les versions plus lentes.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Ajoute Lightning Bolt et Kolaghan's Command à un deck déjà solide."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
             "grade": "C+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pour un petit splash vert, sans plus."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Trop lente pour un deck qui veut attaquer au tour 2."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "Fetch",
+            "description": "La trouve par ses types Montagne et Forêt."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Fixation",
+            "description": "Les fetchlands qui l'ont cherchée nourrissent aussi le Shaman."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Landfall",
+            "description": "Même engagée, son arrivée le ramène en jeu."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Vous laisse sans la troisième couleur."
+          },
+          {
+            "cardName": "Molten Rain",
+            "synergyType": "Destruction de terrain",
+            "description": "La détruit et inflige 2 dégâts en plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Midrange & Recursion : le temps permet de lancer des sorts de trois couleurs."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro & Equipment : chaque mana manquant au tour 2 se paye en points de vie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -222,10 +307,52 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Ziatora's Proving Ground · SNC 295 · EN.",
+      "analysis": "Noir, rouge et vert : dégâts, removals et accélération, pour les decks à sacrifices ou à terrains. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Bloodstained Mire, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le noir."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le vert."
+          },
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Salle de recrutement de Ziatora",

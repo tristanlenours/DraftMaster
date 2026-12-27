@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 32.5).",
+    "summary": "Un bloqueur volant à un mana qui fournit un premier mana de couleur, puis de la nourriture.",
     "roles": [
       "engine"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 6.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.2,
+      "developing": 3.4,
+      "parity": 2.4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -80,20 +80,47 @@
         "lifegain"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une seule Nourriture de départ, donc un seul mana gratuit : Gilded Goose est une accélération ponctuelle, pas un elfe. Elle compense par ses deux points d'endurance, qui survivent à une flèche de Bowmasters, et par des points de vie en fin de partie. Elle brille avec des sorts qui font de la nourriture ou des artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Utilisez la première Nourriture au tour 2 pour une carte à trois manas qui compte. Ensuite, une activation par tour d'attente suffit à tenir ou à regagner de la vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 32.5",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "nourriture",
+            "description": "Oko au tour 2, puis une Nourriture par tour pour relancer l'Oie."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Chaque Nourriture devient du mana bleu."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "sacrifice",
+            "description": "Verte et déjà utile, elle est la créature à sacrifier idéale."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "removal",
+            "description": "Deux points d'endurance, deux dégâts."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Bloque une fois, sans gagner la course."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : un bloqueur et des points de vie",
+            "Dimir / Grixis Tempo & Disruption : résiste mieux qu'un elfe"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pas assez rapide"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -111,20 +138,75 @@
         "lifegain"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Accélérateur vert à 1 mana unique dans le cube : contrairement à Llanowar Elves, il fixe les 5 couleurs dès le tour 2, bloque les attaquants 1/1 volants avec son 0/2 Vol, et génère des jetons Nourriture (artefacts) qui nourrissent les synergies Oko, Urza et Tinker. Sa limite est qu'il ne produit qu'une seule accélération gratuite avant de devoir payer {1}{G} pour recharger une Nourriture.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la tour 1 pour lancer votre carte pivot à 3 manas dès le tour 2 (Oko, Uro, Minsc & Boo, planeswalker à 3 manas) en sacrifiant la Nourriture initiale. En milieu de partie contre Aggro, son moteur {1}{G} puis sacrifice de Nourriture à 3 PV stabilise admirablement vos points de vie ; n'oubliez pas que créer une Nourriture se fait à la fin du tour adverse pour garder votre mana disponible. Gardez la Nourriture intacte si vous avez Oko ou Tinker en main.",
+        "keySynergies": [
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "Combo",
+            "description": "Gilded Goose permet de poser Oko dès le tour 2 et lui fournit des jetons Nourriture gratuits à transformer en Élans 3/3."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Synergie",
+            "description": "Le jeton Nourriture créé à l'arrivée est un artefact gratuit à sacrifier sur Tinker dès le tour 2-3."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie",
+            "description": "Transforme chaque jeton Nourriture créé par l'oie en une source de mana bleu permanente sans avoir à la sacrifier."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A-",
             "winrateOrScore": "Score 32.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélère un tour 2 à 3 manas (Oko, Uro, Nissa) tout en fixant le bleu et en offrant un corps vert à sacrifier sur Natural Order."
+          },
+          {
+            "colors": [
+              "U",
+              "G"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
+            "winrateOrScore": "Score 32.5",
+            "comment": "Le jeton Nourriture dès le tour 1 sert directement de carburant pour Tinker ou de source de mana bleu avec Urza."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Bonecrusher Giant",
+            "synergyType": "Removal",
+            "description": "Écrase (Stomp) tue proprement le corps 0/2 dès le tour 2 avant de déployer une menace 4/3."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Élimine l'oie au tour 1 pour couper votre accélération vers le tour 2 (même si la Nourriture reste en jeu)."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Hate",
+            "description": "Punit les créatures 0/2 en accumulant des marqueurs de charge et en les tuant facilement avec le mode -1/-1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : son endurance 2 bloque les 1/1 volants et les jetons Nourriture regagnent 3 PV précieux pour stabiliser.",
+            "Dimir Tempo & Disruption : fixe facilement le mana et fournit un artefact/corps supplémentaire contre les effets de sacrifice."
+          ],
+          "unfavorable": [
+            "Azorius Control : une fois la première Nourriture consommée, l'oie n'apporte plus de pression réelle sans Oko ni équipement.",
+            "Sneak Attack / Show and Tell : n'interagit pas avec la combo et offre une accélération moins soutenue que Llanowar Elves sur plusieurs tours."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -141,10 +223,52 @@
         "repeatable-token-generator"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order. Gilded Goose · SCH 5 · EN.",
+      "analysis": "Une seule Nourriture de départ, donc un seul mana gratuit : Gilded Goose est une accélération ponctuelle, pas un elfe. Elle compense par ses deux points d'endurance, qui survivent à une flèche de Bowmasters, et par des points de vie en fin de partie. Elle brille avec des sorts qui font de la nourriture ou des artefacts.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Utilisez la première Nourriture au tour 2 pour une carte à trois manas qui compte. Ensuite, une activation par tour d'attente suffit à tenir ou à regagner de la vie.",
+        "keySynergies": [
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "nourriture",
+            "description": "Oko au tour 2, puis une Nourriture par tour pour relancer l'Oie."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Chaque Nourriture devient du mana bleu."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "sacrifice",
+            "description": "Verte et déjà utile, elle est la créature à sacrifier idéale."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "removal",
+            "description": "Deux points d'endurance, deux dégâts."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Bloque une fois, sans gagner la course."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros agression et initiative : un bloqueur et des points de vie",
+            "Tempo Dimir : résiste mieux qu'un elfe"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pas assez rapide",
+            "Contrôle Azorius : une fois la première Nourriture mangée, elle pèse peu"
+          ]
+        }
+      }
     }
   }
 }

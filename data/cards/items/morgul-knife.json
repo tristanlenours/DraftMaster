@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Un équipement à un mana : +1/+1, piétinement et lien de vie.",
     "roles": [
       "engine"
     ],
@@ -52,8 +52,8 @@
     "quadrantStrengths": {
       "opening": 4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,73 @@
         "lifegain"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version Seigneur des Anneaux de Shadowspear, Morgul-Knife est un équipement léger qui résout deux problèmes majeurs de ce cube : renverser la course aux points de vie (piétinement + lien de vie) et neutraliser les menaces indestructibles ou à défense talismanique (Kaldra Compleat, Blightsteel Colossus, Dragonlord Ojutai, Thrun). Sa polyvalence en fait une cible de choix pour Stoneforge Mystic.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le tôt et équipez-le sur votre créature la plus puissante pour stabiliser vos points de vie dès le tour 3-4. Contre Tinker (Blightsteel Colossus), Stoneforge (Kaldra Compleat) ou Contrôle (Dragonlord Ojutai, Carnage Tyrant), gardez toujours {1} ouvert afin de retirer l'indestructible et la défense talismanique aux permanents adverses juste avant de lancer votre removal ou de bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "tutor",
+            "description": "Tutorise Morgul-Knife à la demande, aussi bien pour stabiliser au lien de vie que pour rendre Kaldra Compleat ou Blightsteel Colossus destructibles."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "ramp",
+            "description": "Artefact à 1 mana qui renforce les jetons Construction d'Urza tout en leur donnant piétinement et lien de vie pour terminer la partie."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "threat",
+            "description": "Sa force élevée combinée au piétinement et au lien de vie de Morgul-Knife rend la course aux points de vie impossible à perdre."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Tutorisable par Stoneforge Mystic pour gagner les courses contre Aggro/Gruul et débloquer les removals contre Kaldra ou Blightsteel."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Donne piétinement et lien de vie à vos plus grosses menaces pour conclure à travers les bloqueurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "artifact_hate",
+            "description": "Détruit l'équipement en éphémère avant que le lien de vie ou sa capacité activée ne fasse basculer le combat."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole Morgul-Knife gratuitement et donne piétinement et lien de vie aux menaces adverses."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exiler le porteur en réponse à l'équipement à {2} inflige une lourde perte de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro et Gruul Stompy (le lien de vie renverse la course) ainsi que Tinker/Control (neutralise Blightsteel, Kaldra et Ojutai)."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak/Show, qui gagnent souvent trop vite ou hors phase de combat."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,10 +153,141 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Stoneforge et équipements. Totec's Spear (Shadowspear) · SLD 1505 · EN.",
+      "analysis": "Peu cher, utile sur chaque créature, et capable de faire tomber l'indestructible ou la défense talismanique. Le lien de vie change les courses. Un bon équipement d'appoint.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 1 ou 2, puis sur un attaquant évasif. Gardez un mana contre un géant indestructible.",
+        "keySynergies": [
+          {
+            "cardName": "Mirran Crusader",
+            "synergyType": "équipement",
+            "description": "Six points de vie par attaque."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "soutien",
+            "description": "Tue aussi les indestructibles, pour un mana de plus."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "soutien",
+            "description": "Fait tomber la défense talismanique avant de viser."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "Une cible quand la vie compte."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Une carte pour une demi-carte."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue le porteur en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : du lien de vie dès le tour 2",
+            "Golgari Dark Depths : Marit Lage n'est plus indestructible",
+            "Contrôle Azorius : Avacyn non plus"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans impact",
+            "Anges et résurrection : leurs corps sont plus gros"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "D-",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Morgul-Knife donne +1/+1, le piétinement et le lien de vie pour un mana, puis deux pour équiper. Dans un deck à petites créatures, le lien de vie renverse les courses serrées. Sa seconde capacité retire la défense talismanique et l'indestructibilité à l'adversaire, un détail utile contre Tyvar's Stand.",
+      "pedagogy": {
+        "howToPlay": "Lancez-le quand il vous reste un mana et équipez à partir du tour 3. Choisissez un porteur évasif ou déjà gros : le piétinement et le lien de vie rapportent plus. Contre un deck sans créature à vous opposer, préférez développer votre table.",
+        "keySynergies": [
+          {
+            "cardName": "Heartfire Hero",
+            "synergyType": "Valiant",
+            "description": "L'équiper chaque tour ajoute un marqueur, et le piétinement fait passer les dégâts."
+          },
+          {
+            "cardName": "Arabella, Abandoned Doll",
+            "synergyType": "Attaque",
+            "description": "Reste à 2 de force avec le couteau : elle compte toujours pour sa propre capacité."
+          },
+          {
+            "cardName": "Cranial Ram",
+            "synergyType": "Artefacts",
+            "description": "Un artefact de plus en jeu augmente la force donnée par le bélier."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Équiper déclenche Valiant et le lien de vie gagne les courses."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Un artefact à un mana, utile puis sacrifiable."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Ramp, Fight & Landfall",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Bon sur une grosse créature, mais le deck a mieux à faire de son mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Witch Enchanter",
+            "synergyType": "Destruction d'artefact",
+            "description": "Le détruit sans perdre de carte."
+          },
+          {
+            "cardName": "Cut Down",
+            "synergyType": "Removal",
+            "description": "Tuer le porteur en réponse fait perdre les deux manas de l'équipement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : le lien de vie décide presque toujours le match miroir."
+          ],
+          "unfavorable": [
+            "Contre Dimir Draw-Two & Control : si chaque porteur meurt, il ne fait rien."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

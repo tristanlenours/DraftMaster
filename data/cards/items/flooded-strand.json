@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Flooded Strand est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher une Plaine ou une Île, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -152,20 +152,34 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Le contrôle s'en sert en fin de tour adverse, sans rien montrer. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "mélange",
+            "description": "Après son zéro, trois cartes neuves."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Cherche le type qui manque."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -183,20 +197,68 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Flooded Strand cherche une Plaine ou une Île, avec toutes les bilandes, tous les shocklands et tous les Triomes de ces types. Elle est la meilleure amie des decks bleu-blanc, mais trouve aussi Underground Sea, Savannah ou Volcanic Island. Son mélange de bibliothèque vaut de l'or avec Brainstorm.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si vous avez Brainstorm, attendez : piochez trois cartes, remettez les deux pires, puis activez le fetch. Sinon, activez-la à la fin du tour adverse. Contre Wasteland, une Île de base est souvent le bon choix au premier tour.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Donne Swords to Plowshares au tour 1 et Counterspell au tour 2 avec les mêmes terrains."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Une base de mana sans défaut pour un deck exigeant en blanc."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Mélange",
+            "description": "Transforme une carte correcte en trois bonnes cartes."
+          },
+          {
+            "cardName": "Tundra",
+            "synergyType": "Cible de fetch",
+            "description": "Les deux couleurs, dégagées, sans autre point de vie."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "Mélange",
+            "description": "Renouvelle les trois cartes du dessus quand aucune ne vous plaît."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-recherche",
+            "description": "Vous prend le terrain cherché en réponse."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Tempo",
+            "description": "Fait arriver Tundra engagée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre les decks de contrôle : mélanger au bon moment améliore toutes vos pioches."
+          ],
+          "unfavorable": [
+            "Contre une aggro rouge : le point de vie s'ajoute à celui de Hallowed Fountain."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -211,8 +273,110 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Flooded Strand · EXP 16 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Le contrôle s'en sert en fin de tour adverse, sans rien montrer. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A+",
+      "metaBonus": 0,
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "mélange",
+            "description": "Après son zéro, trois cartes neuves."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Cherche le type qui manque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Flooded Strand cherche une Plaine ou une Île, avec Hallowed Fountain comme cible évidente. Elle mélange la bibliothèque, ce qui améliore beaucoup Brainstorm, et elle prépare Ossification en trouvant une Plaine de base. Pour Azorius, c'est la meilleure source de mana du cube avec Hallowed Fountain.",
+      "pedagogy": {
+        "howToPlay": "Avec Brainstorm en main, attendez : remettez vos deux moins bonnes cartes, puis activez-la. Sinon, activez-la à la fin du tour adverse. Au tour 1, prenez la couleur de Nurturing Pixie ou de Preordain selon votre main.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Mélange",
+            "description": "Remplace les deux cartes remises par deux inconnues."
+          },
+          {
+            "cardName": "Hallowed Fountain",
+            "synergyType": "Cible de fetch",
+            "description": "Donne les deux couleurs sans arriver engagée si vous payez."
+          },
+          {
+            "cardName": "Station Monitor",
+            "synergyType": "Fixation",
+            "description": "Assure le bleu et le blanc au tour 2."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Un départ propre pour un deck à petits coûts colorés."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Watery Grave et accompagne Brainstorm."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Voldaren Epicure",
+            "synergyType": "Pression",
+            "description": "Les dégâts gratuits du rouge s'additionnent au point de vie payé."
+          },
+          {
+            "cardName": "Weftstalker Ardent",
+            "synergyType": "Dégâts directs",
+            "description": "Chaque point économisé sur vos terrains compte face à lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Golgari Food, Sacrifice & Graveyard : la partie est longue et le mélange améliore vos pioches."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : un point de vie par terrain, c'est déjà beaucoup."
+          ]
+        }
+      },
       "metaBonus": 0,
       "metaRole": "neutral"
     }

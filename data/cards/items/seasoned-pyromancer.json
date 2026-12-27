@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.0).",
+    "summary": "Une 2/2 qui renouvelle deux cartes et laisse des Élémentaux.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -55,10 +55,10 @@
     "ceilingRating": 4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.8,
+      "developing": 4,
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,47 @@
         "exile-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Main vide, c'est deux cartes et une 2/2 pour trois manas. Main pleine, vous défaussez des cartes mortes et recevez des jetons. Et son cimetière vaut encore deux corps à cinq manas : une carte qui ne finit jamais de donner.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Videz votre main avant de la poser si possible. En réanimation, défaussez vos monstres avec elle : elle remplace Faithless Looting.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Un monstre au cimetière et un jeton en plus."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Jusqu'à cinq dégâts dans une seule carte."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Deux cartes nouvelles par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux pioches, deux flèches, deux morts."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Retire les deux jetons promis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : gagne l'échange de ressources"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : un peu lente",
+            "Roues & Punition de Pioche : Hullbreacher et Narset volent la pioche"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -106,18 +133,73 @@
         "exile-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un moteur de valeur midrange exceptionnel qui combine filtrage de main, génération de jetons et valeur de cimetière dans un seul corps à 3 manas. Dans cedric_cube, Seasoned Pyromancer excelle aussi bien dans les decks aggro à court de souffle (il pioche 2 cartes même avec la main vide !) que dans les stratégies cimetière/réanimation où sa défausse volontaire alimente Reanimate, Vengevine ou Phoenix of Ash. Son coût {1}{R}{R} demande une base de mana rouge solide, mais son floor élevé et sa capacité d'exil au cimetière en font une valeur sûre après le Tour Pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Séquencez vos sorts à bas coût avant de le jouer : si votre main est vide, Seasoned Pyromancer vous fait quand même piocher 2 cartes gratuitement ! Inversement, si vous avez des cartes de cimetière (Bloodghast, Vengevine, Lingering Souls, Griselbrand pour Reanimate) ou des sorts morts dans le matchup, défaussez-les pour créer deux jetons 1/1 immédiats en plus de piocher 2 cartes fraîches. N'oubliez pas que sa capacité de cimetière ({3}{R}{R}) s'active en ÉPHÉMÈRE : gardez le mana ouvert en fin de tour adverse pour créer deux bloqueurs surprises ou deux attaquants insensibles aux rituels.",
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
             "winrateOrScore": "Score 20.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Défausse Bloodghast/Gravecrawler tout en créant jusqu'à quatre jetons sacrifiables sur la durée de la partie."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.0",
+            "comment": "Recharge la main quand vous êtes vidé et peuple le terrain pour les équipements ou anthems, malgré le double rouge."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "engine",
+            "description": "Clignoter Seasoned Pyromancer répète la pioche et la création de jetons deux fois de plus pour {W}, noyant l'adversaire sous la valeur."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "enabler",
+            "description": "Le défausser à l'arrivée du Pyromancer crée un jeton 1/1 gratuit tout en le ramenant en jeu dès le prochain terrain."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Transforme les jetons Élémentaux 1/1 (à l'arrivée puis depuis le cimetière) en avalanche de cartes piochées."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange, contre qui il génère de la pioche et jusqu'à 5 corps sur une seule carte.",
+            "Golgari Rock & Survival, où la valeur étalée et la recharge en fin de partie brillent dans la guerre d'usure."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption avec Orcish Bowmasters et Sheoldred, qui punissent directement sa double pioche.",
+            "Sneak Attack / Show and Tell, trop explosif pour être ralenti par un moteur de valeur à 3 manas."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Punit la double pioche à l'arrivée en infligeant 2 dégâts qui peuvent immédiatement éliminer le corps 2/2 ou deux jetons 1/1."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "counter",
+            "description": "Vous force à défausser deux cartes tout en bloquant la pioche si vous avez déjà pioché durant votre tour."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile les cartes défaussées ainsi que le Pyromancer à sa mort, neutralisant sa capacité de cimetière et ses synergies."
           }
         ]
       },
@@ -136,10 +218,52 @@
         "activated-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sacrifice et récursion. Seasoned Pyromancer · 2X2 363 · EN.",
+      "analysis": "Main vide, c'est deux cartes et une 2/2 pour trois manas. Main pleine, vous défaussez des cartes mortes et recevez des jetons. Et son cimetière vaut encore deux corps à cinq manas : une carte qui ne finit jamais de donner.",
       "tier": "D+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Videz votre main avant de la poser si possible. En réanimation, défaussez vos monstres avec elle : elle remplace Faithless Looting.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Un monstre au cimetière et un jeton en plus."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Jusqu'à cinq dégâts dans une seule carte."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Deux cartes nouvelles par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux pioches, deux flèches, deux morts."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Retire les deux jetons promis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trois menaces dans une carte",
+            "Tempo Dimir : gagne l'échange de ressources"
+          ],
+          "unfavorable": [
+            "Grixis Storm : un peu lente",
+            "Roues et restriction de pioche : Hullbreacher et Narset volent la pioche"
+          ]
+        }
+      }
     }
   }
 }

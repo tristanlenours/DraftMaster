@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 40.0).",
+    "summary": "Une source blanche et bleue qui devient une 4/4 volante et vigilance.",
     "roles": [
       "mana_ramp",
       "mana_fixing"
@@ -51,10 +51,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.4,
+      "developing": 3.6,
+      "parity": 4.8,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,68 @@
         "cycle-wwk-creatureland"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Celestial Colonnade est un terrain bleu-blanc qui devient une 4/4 vol et vigilance pour cinq manas. Un deck de contrôle peut ainsi gagner sans consacrer une place à une créature, et sans l'exposer à Wrath of God. Elle arrive engagée : c'est son seul vrai défaut.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 1 ou à un tour où il vous reste un mana. Ensuite, attendez d'avoir au moins sept ou huit terrains pour attaquer tout en gardant un contresort. Grâce à la vigilance, elle peut attaquer et rester disponible comme source de mana si vous ne l'avez pas engagée pour payer.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Azorius Control",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Une condition de victoire qui n'occupe aucune place de sort."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Finit les parties longues quand les effets d'arrivée ont épuisé les ressources adverses."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "Contrôle",
+            "description": "Nettoie la table pendant que la Colonnade reste un simple terrain, à l'abri."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Mana",
+            "description": "Dégage deux terrains à la fin du tour, ce qui aide à attaquer sans baisser la garde."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Protection",
+            "description": "Deux manas gardés suffisent à protéger l'attaque contre un removal."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Vous coûte un terrain et tout le mana du tour."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "La détruit à tout moment, animée ou non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Midrange & Recursion : elle échappe à leurs sorts lents et surveille les planeswalkers."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro & Equipment : arriver engagée au mauvais moment peut coûter la partie."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -100,10 +148,49 @@
         "cycle-wwk-creatureland"
       ],
       "scoreModifier": 0,
-      "analysis": "Celestial Colonnade · PWWK 133 · EN.",
+      "analysis": "Six terrains en tout pour l'animer, mais une horloge que les balayages et les contres ignorent. Le contrôle blanc-bleu gagne souvent avec elle seule.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-la au tour 1 ou 2, quand l'engagement coûte peu. Attaquez quand l'adversaire est engagé.",
+        "keySynergies": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "N'est pas touchée."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "mana",
+            "description": "Deux terrains dégagés après l'attaque."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Un porteur volant en fin de partie."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Sans même l'animer."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pendant l'attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace incontrable",
+            "Tempo Dimir : un 4/4 volant hors de portée de l'éclair"
+          ],
+          "unfavorable": []
+        }
+      }
     }
   }
 }

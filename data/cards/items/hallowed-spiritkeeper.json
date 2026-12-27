@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 16.5).",
+    "summary": "Un attaquant qui laisse une volée d'Esprits derrière lui.",
     "roles": [
       "beater"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 3.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "splits-on-death"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Hallowed Spiritkeeper est une menace blanche anti-sweeper à 3 manas qui punit sévèrement les échanges d'attrition : à sa mort, il inonde le ciel de jetons Esprits 1/1 vol en fonction du nombre de créatures dans votre cimetière. Très efficace dans les decks agressifs ou sacrifice riches en créatures qui tradent tôt, il perd toutefois beaucoup de sa superbe face à la densité d'exils et de hate cimetière de ce cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez pas à vide sur un cimetière désert si vous avez une meilleure courbe au tour 3 : attendez idéalement d'avoir 2 à 3 créatures au cimetière pour qu'il devienne une vraie menace anti-Wrath. Contre Blanc, méfiez-vous de Swords to Plowshares et Solitude qui l'exilent sans déclencher sa mort ; si vous disposez d'un outlet de sacrifice, gardez-le prêt pour répondre à un exil.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Moteur",
+            "description": "Permet de sacrifier Spiritkeeper en réponse à un exil (Swords to Plowshares) pour garantir les jetons, puis de sacrifier tous les Esprits en dégâts directs."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur",
+            "description": "Sacrifie vos petites créatures pour remplir le cimetière avant la mort de Spiritkeeper, puis transforme chaque jeton Esprit généré en 2 cartes."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "Synergie",
+            "description": "Remplit rapidement votre cimetière de créatures tout en allant chercher Spiritkeeper au moment idéal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "F",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
             "winrateOrScore": "Score 16.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Assurance anti-sweeper qui convertit vos mana dorks et créatures mortes en escadrille volante pour Gaea's Cradle ou Craterhoof."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 16.5",
+            "comment": "Explosif dans un plan sacrifice ou récursion quand le cimetière se remplit vite de créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Anti-créature",
+            "description": "Exile Spiritkeeper pour 1 mana, empêchant totalement son déclencheur de mort de se produire."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate cimetière",
+            "description": "Mange les créatures de votre cimetière en réponse à sa mort (ou avant), réduisant à zéro le nombre d'Esprits créés."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Remplace toutes vos créatures qui meurent par de l'exil, laissant votre cimetière vide et neutralisant complètement Spiritkeeper."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (Wrath/Damnation) : dissuade l'adversaire de lancer un sweeper destructeur sous peine de lui offrir instantanément une armée volante.",
+            "Golgari Rock & Rakdos Midrange : punit les removals destructeurs (Terminate, Assassin's Trophy) dans les parties longues d'attrition."
+          ],
+          "unfavorable": [
+            "Azorius Blink & Orzhov Midrange : Swords to Plowshares, Solitude et Skyclave Apparition l'exilent sans laisser le moindre jeton.",
+            "Dimir Tempo & Golgari (Graveyard Hate) : Dauthi Voidwalker, Scavenging Ooze et Endurance vident le cimetière et réduisent Spiritkeeper à une simple 3/2 vigilance."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

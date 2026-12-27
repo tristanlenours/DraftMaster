@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Cavern of Souls est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un terrain qui rend incontrables les créatures d'un type choisi.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 3.6,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.6,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -167,20 +167,68 @@
         "rainbow-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cavern of Souls donne le mana de n'importe quelle couleur pour un type de créature choisi, et rend ces créatures impossibles à contrer. Le cube de Cédric n'est pas un cube tribal : son intérêt vient surtout du nombre de contresorts bleus. Il faut donc nommer le type de vos menaces importantes, pas celui de vos petites créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de la poser, regardez votre main et votre deck : choisissez le type qui couvre votre prochaine grosse menace. Géant est souvent un bon choix, car il couvre les cinq Titans. Pour tout ce qui n'est pas une créature de ce type, elle ne donne qu'un mana incolore.",
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 34.0",
+            "comment": "Fait passer le Titan ou la bombe qui aurait été contrée après plusieurs tours d'accélération."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B",
             "winrateOrScore": "Score 34.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonne avec une majorité d'Humains, simple terrain incolore sinon."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Primeval Titan",
+            "synergyType": "Protection",
+            "description": "En nommant Géant, il arrive sans craindre Counterspell ni Mana Drain."
+          },
+          {
+            "cardName": "Grave Titan",
+            "synergyType": "Protection",
+            "description": "Lui aussi est un Géant : une seule Cavern peut couvrir plusieurs menaces du même deck."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Aggro blanche",
+            "description": "Humain couvre beaucoup de petites créatures blanches et force leur passage."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "La détruit avant que la menace importante ne soit lancée."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Ne pas être contré ne protège pas de la suite : la créature reste exilable."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control et Dimir Tempo & Disruption : elle rend une partie de leur main inutile."
+          ],
+          "unfavorable": [
+            "Contre les decks sans bleu : ce n'est qu'un terrain qui fixe mal."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -198,10 +246,44 @@
         "rainbow-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes, Humains et taxation. Cavern of Souls · ZNE 22 · EN.",
+      "analysis": "Toutes les couleurs pour vos Humains, vos Gobelins ou vos Anges, et aucun contre possible. Pour les autres sorts, un terrain incolore. Très bonne si un type domine le deck.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Nommez le type de votre plus importante créature à ce moment-là. Contre le bleu, gardez-la pour elle.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "humain",
+            "description": "Incontrable au tour 3."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "gobelin",
+            "description": "Même usage."
+          },
+          {
+            "cardName": "Lyra Dawnbringer",
+            "synergyType": "ange",
+            "description": "Un cinq manas à l'abri des contres."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : vos créatures passent toujours",
+            "Tempo Dimir : même chose"
+          ],
+          "unfavorable": []
+        }
+      }
     }
   },
   "frenchName": "Caverne des âmes",

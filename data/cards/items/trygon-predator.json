@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.8).",
+    "summary": "Un volant qui détruit un artefact ou un enchantement à chaque coup.",
     "roles": [
       "premium_removal"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -73,21 +73,76 @@
         "disenchant-naturalize"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte utilitaire Simic taillée pour punir les archétypes riches en artefacts et enchantements (Tinker, Équipements, Bitterblossom, Survival of the Fittest). À 3 manas pour une 2/3 vol sans effet immédiat à l'arrivée, elle est un peu lente face au rythme T3.5 du cube, mais son effet répétable sans coût d'activation crée un véritable effet boule de neige si elle n'est pas gérée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la idéalement au tour 2 grâce à un accélérateur vert pour attaquer dès le tour 3 avant que l'adversaire ne stabilise avec des bloqueurs volants. Protégez son attaque avec un contre-sort ou un removal, et souvenez-vous que la capacité est un « vous pouvez » : elle reste un attaquant volant honnête même quand le plateau adverse est vide de cibles. Évitez de la rentrer en maindeck si votre pod contient peu d'artefacts/enchantements clés.",
+        "keySynergies": [
+          {
+            "cardName": "Noble Hierarch",
+            "synergyType": "accélérateur_boost",
+            "description": "Accélère Trygon Predator tour 2 et lui donne Exaltation pour passer en 3/4 vol, mettant une vraie horloge tout en détruisant les permanents adverses."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "équipement",
+            "description": "Protège Trygon Predator contre Lightning Bolt et les bloqueurs bleus tout en rentabilisant son évasion au combat."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "boost_évasion",
+            "description": "Transforme cette 2/3 vol en véritable menace 4/3 piétinement qui force l'adversaire à dépenser un removal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C-",
+            "winrateOrScore": "Score 19.8",
+            "comment": "Créature de tempo/réserve solide pour démanteler les accélérateurs artefacts et équipements adverses."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "G"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "D+",
             "winrateOrScore": "Score 19.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Option Sultai correcte pour gérer des enchantements et artefacts difficiles à toucher en Dimir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal_économique",
+            "description": "L'élimine pour un seul mana avant qu'elle ne puisse attaquer et générer la moindre valeur."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "bloqueur_volant",
+            "description": "Bloqueur volant avec contact mortel à 2 manas qui stoppe net Trygon Predator et génère un 2-pour-1."
+          },
+          {
+            "cardName": "Dismember",
+            "synergyType": "removal_économique",
+            "description": "La tue facilement en éphémère malgré ses 3 points d'endurance, sans laisser d'opportunité de combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (détruit Monolithes, Mana Vault et menaces artefacts à chaque phase de combat)",
+            "Boros Aggro & Equipment (casse Umezawa's Jitte, Batterskull et Kaldra Compleat tout en bloquant au sol)"
+          ],
+          "unfavorable": [
+            "Izzet Spells & Tempo (trop fragile face au burn à bas coût et peu de cibles pertinentes)",
+            "Dimir Reanimator (beaucoup trop lent face à un monstre T2, sauf pour casser Animate Dead)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

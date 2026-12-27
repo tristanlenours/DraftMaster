@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Contact mortel et lien de vie sur n'importe quel porteur.",
     "roles": [
       "premium_removal"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3.6,
+      "developing": 4.4,
+      "parity": 4.4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,72 @@
         "french-vanilla-equipment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Équipement utilitaire de niche (Tier D-) qui ne mérite sa place dans un deck que lorsqu'il accompagne des créatures capables d'infliger des dégâts hors combat ou des corps à forte attaque. Dans ce cadre, il transforme les « pingers » en removals inconditionnels et stabilise efficacement vos points de vie face aux sorties agressives de Boros ou Gruul.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez pas dans un deck sans synergie : son vrai potentiel apparaît sur Walking Ballista, Grim Lavamancer ou une créature à dégâts d'arrivée (Flametongue Kavu, Inferno Titan) car le contact mortel s'applique à tous les dégâts infligés par la créature elle-même. Attention : n'équipez pas à {2} face à du mana ouvert adverse si vous ne pouvez pas encaisser un removal en réponse.",
+        "keySynergies": [
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "combo",
+            "description": "Avec le contact mortel et le lien de vie, chaque marqueur retiré de Walking Ballista devient un removal inconditionnel à 1 dégât qui vous rend 1 point de vie."
+          },
+          {
+            "cardName": "Grim Lavamancer",
+            "synergyType": "combo",
+            "description": "Transforme chaque activation à {R} de Grim Lavamancer en destruction garantie de n'importe quelle créature tout en gagnant 2 points de vie."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "tutor",
+            "description": "Permet d'aller chercher le collier exactement quand vous avez besoin de stabiliser au lien de vie ou de compléter la combo avec un pinger."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "D+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Option de tutorisation pour Stoneforge Mystic afin de gagner les courses aux dégâts ou gérer des bloqueurs énormes."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Uniquement pertinent en combo avec Walking Ballista ou une densité suffisante de créatures à dégâts directs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrade",
+            "synergyType": "artifact_hate",
+            "description": "Détruit le collier pour deux manas ou tue la créature ciblée en réponse à l'équipement à {2}."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole l'équipement gratuitement et retourne le lien de vie et le contact mortel contre vos propres créatures."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exiler la créature en réponse à la capacité d'équipement à {2} inflige une lourde perte de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro et Gruul Haste & Stompy, où le lien de vie et le contact mortel brisent la course aux points de vie."
+          ],
+          "unfavorable": [
+            "Azorius Control et Combo (Reanimator/Sneak), où un équipement sans impact immédiat reste souvent inutile."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

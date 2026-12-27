@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.9).",
+    "summary": "Un 5/5 et une Plante par terrain, qui grandissent à chaque terrain suivant.",
     "roles": [
       "bomb"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.8,
+      "parity": 5,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "typal-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisseur massif de Green Ramp et Selesnya qui inonde instantanément le plateau d'une armée de Plantes 0/1 avant de les faire grossir à chaque terrain posé. Dans un cube orienté midrange/attrition, il est quasi impossible à gérer avec des removals un-pour-un et sert de tremplin parfait pour Gaea's Cradle ou Craterhoof Behemoth, même s'il demande 7 manas (ou Natural Order) et laisse un tour à l'adversaire pour trouver un sweeper.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Séquençage clé : gardez toujours votre pose de terrain du tour (et idéalement un fetchland) pour APRÈS la résolution d'Avenger of Zendikar afin de déclencher immédiatement Landfall (voire deux fois avec un fetchland !) et faire passer vos Plantes hors de portée de Pyroclasm ou The Meathook Massacre à X=1. Si vous le posez tôt avec Natural Order, le nombre de Plantes sera plus modeste (3-4), mais reste excellent pour bloquer et préparer le tour suivant. Évitez de vous exposer entièrement à un sweeper si vous avez déjà la pression.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Combo",
+            "description": "L'armée de Plantes générée par Avenger transforme Craterhoof Behemoth en kill instantané à plus de 40 dégâts piétinement."
+          },
+          {
+            "cardName": "Primeval Titan",
+            "synergyType": "Synergie",
+            "description": "Cherche deux terrains par attaque (et à l'arrivée), déclenchant deux Landfall par tour pour transformer chaque Plante en colosse."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Moteur",
+            "description": "Passe instantanément à 7-10 manas verts grâce aux Plantes créées, finançant n'importe quel finisseur le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B+",
             "winrateOrScore": "Score 24.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de choix pour Natural Order ou le ramp pur, créant un avantage de plateau décisif dès son arrivée."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.9",
+            "comment": "Sommet de courbe dévastateur qui multiplie les corps pour Gaea's Cradle, Craterhoof ou les anthems."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "Pour 3 manas et 5 points de vie (ou 1 PV pour raser les Plantes), annule entièrement l'investissement d'Avenger."
+          },
+          {
+            "cardName": "Elesh Norn, Grand Cenobite",
+            "synergyType": "Hate",
+            "description": "Rase instantanément toutes les Plantes 0/1 (ou 1/2) et réduit l'Avenger lui-même à une 3/3 inoffensive."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Sweeper",
+            "description": "Détruit toutes les Plantes dès X=1 tout en infligeant une rafale de dégâts directs pour chaque Plante qui meurt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion et Dimir Tempo : les anti-bêtes un-pour-un ne peuvent pas absorber 6 à 8 créatures d'un coup.",
+            "Boros Aggro & Equipment (si vous survivez jusqu'au T5-6) : crée un mur infranchissable de bloqueurs avant de renverser la course."
+          ],
+          "unfavorable": [
+            "Azorius Control : exposé aux sweepers (Supreme Verdict, Wrath of God) si vous n'avez pas de quoi tuer immédiatement.",
+            "Sneak Attack / Show and Tell : trop lent à 7 manas et sans interaction face à un monstre triché au tour 2-3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -107,10 +162,58 @@
         "typal-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order, Temur toucheterre. Avenger of Zendikar · CMR 422 · EN.",
+      "analysis": "Sept à dix corps d'un coup, puis +2/+2 par fetchland. S'il survit un tour avec un terrain en main, la partie est finie. L'une des meilleures cibles vertes de triche.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez une fetchland pour la jouer après lui. Les Plantes bloquent en attendant.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "attaque",
+            "description": "Fatal dans le tour si les Plantes ont attendu."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Au tour 3 ou 4 : moins de Plantes, mais très tôt."
+          },
+          {
+            "cardName": "Azusa, Lost but Seeking",
+            "synergyType": "landfall",
+            "description": "Trois marqueurs par Plante et par tour."
+          },
+          {
+            "cardName": "Defense of the Heart",
+            "synergyType": "recherche",
+            "description": "Avec Craterhoof dans le même tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Les Plantes 0/1 meurent."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "Tout part."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trop de corps",
+            "Tempo Dimir : une résolution suffit",
+            "Gobelins et jetons : des bloqueurs à l'infini"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sept manas",
+            "Anges et résurrection : volants et balayages"
+          ]
+        }
+      }
     }
   }
 }

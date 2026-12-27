@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.0).",
+    "summary": "Détruit un permanent ou vole une créature chaque tour, pour huit manas.",
     "roles": [
       "premium_removal"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3,
+      "parity": 5,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -74,22 +74,77 @@
         "removal-noncreature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher ultime de Grixis Contrôle/Ramp dont chaque capacité retourne immédiatement la partie : le +3 détruit un planeswalker, un artefact ou un terrain, le -2 vole le meilleur monstre adverse et le -9 scelle la victoire. À 8 manas dans trois couleurs exigeantes ({U}{B}{B}{R}), il dépasse largement le Tour Pivot (T3.5) et ne se justifie que dans les decks disposant d'accélérateurs artefacts ou d'un contrôle très solide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne l'intégrez pas sans accélération (Thran Dynamo, Gilded Lotus, Mana Drain) ou un pack de réponses capable de survivre jusqu'au tour 6-8. En arrivant, choisissez -2 si l'adversaire possède un gros monstre (vous gagnez à la fois une menace et un protecteur), sinon +3 pour détruire son meilleur planeswalker ou un terrain clé et menacer l'ultime deux tours plus tard.",
+        "keySynergies": [
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "ramp",
+            "description": "Accélère fortement vers les 8 manas pour poser Nicol Bolas dès le tour 5-6."
+          },
+          {
+            "cardName": "Gilded Lotus",
+            "synergyType": "ramp",
+            "description": "Fournit à la fois 3 manas et la fixation colorée cruciale pour le coût exigeant {U}{B}{B}{R}."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "ramp",
+            "description": "Contre un sort à 3-4 manas au tour précédent pour propulser Nicol Bolas sur table bien avant le tour 8."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "B",
-              "R",
-              "U"
+              "R"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Finisher de luxe dans les versions Grixis ramp artefacts capables de générer 8 manas rapidement."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "C",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Option top-end pour les versions Grixis Contrôle lentes, mais trop lourde pour un vrai plan tempo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange 2 manas contre votre sort à 8 manas, punissant lourdement tout un tour d'investissement."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "discard",
+            "description": "Retire Nicol Bolas de la main dès le tour 1 avant qu'il ne puisse jamais être lancé."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Détruit Nicol Bolas dès le tour suivant pour 3 manas malgré sa haute loyauté."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Golgari Rock & Survival (si résolu, il domine totalement les parties longues en détruisant planeswalkers et terrains ou en volant les menaces)",
+            "Dimir Reanimator (son -2 vole définitivement le monstre réanimé adverse si vous survivez jusque-là)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment / Gruul Haste & Stompy (carte morte en main dans les premiers tours décisifs)",
+            "Sneak Attack / Show and Tell (beaucoup trop lent pour rivaliser avec un kill T2-T3)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,10 +159,58 @@
         "removal-noncreature"
       ],
       "scoreModifier": 0,
-      "analysis": "Nicol Bolas, Planeswalker · MED GR4 · EN.",
+      "analysis": "S'il arrive, il gagne : aucun permanent ne lui résiste deux tours. Huit manas de trois couleurs. À chercher avec Arena Rector ou une grosse accélération.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Créature gênante : volez-la, il reste trois loyautés. Table calme : +3 sur un terrain, c'est légal et cruel.",
+        "keySynergies": [
+          {
+            "cardName": "Arena Rector",
+            "synergyType": "recherche",
+            "description": "En jeu au tour 4 ou 5."
+          },
+          {
+            "cardName": "Gilded Lotus",
+            "synergyType": "accélération",
+            "description": "Au tour 6."
+          },
+          {
+            "cardName": "Doubling Season",
+            "synergyType": "loyauté",
+            "description": "Dix loyautés : l'ultime immédiat."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "accélération",
+            "description": "Deux ou trois tours d'avance."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Huit manas offerts."
+          },
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Cinq loyautés en une attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : détruit un permanent par tour",
+            "Réanimation : vole le géant",
+            "Ramp et Natural Order : vole la bête"
+          ],
+          "unfavorable": [
+            "Grixis Storm : huit manas",
+            "Gobelins et jetons : huit manas"
+          ]
+        }
+      }
     }
   }
 }

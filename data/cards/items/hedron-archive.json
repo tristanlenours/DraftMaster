@@ -36,7 +36,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Deux manas par tour, puis deux cartes quand elle ne sert plus.",
     "roles": [
       "mana_ramp",
       "card_advantage"
@@ -45,10 +45,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3.6,
+      "parity": 3.4,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,67 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Hedron Archive coûte quatre manas, en rend deux par tour, et se recycle en deux cartes quand vous n'en avez plus besoin. Elle est solide mais lente : dans ce cube, le tour 4 est déjà le tour décisif. Prenez d'abord Mind Stone, Worn Powerstone et Grim Monolith, puis elle si les accélérateurs manquent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-la au tour 3 grâce à un autre accélérateur, pour atteindre six manas ou plus au tour suivant. Quand vous avez assez de mana, sacrifiez-la pour deux cartes, de préférence à la fin du tour adverse ou en réponse à une destruction d'artefact.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Un accélérateur de réserve qui ne finit jamais en carte morte."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "D",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Le vert accélère mieux et plus tôt."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "Combo",
+            "description": "Un artefact à sacrifier pour aller chercher Blightsteel Colossus."
+          },
+          {
+            "cardName": "Ugin, the Spirit Dragon",
+            "synergyType": "Menace",
+            "description": "Passe de six à huit manas incolores en un seul tour."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Mana",
+            "description": "Un artefact de plus à engager, et une construction plus grosse."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Smash to Smithereens",
+            "synergyType": "Destruction d'artefact",
+            "description": "Perdre quatre manas et 3 points de vie d'un coup fait très mal."
+          },
+          {
+            "cardName": "Manglehorn",
+            "synergyType": "Tempo",
+            "description": "La détruit ou fait arriver vos artefacts engagés."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control : du mana et deux cartes, difficiles à arrêter complètement."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro & Equipment : un tour 4 sans effet sur la table est souvent fatal."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -94,10 +141,52 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Hedron Archive · BFZ 223 · EN.",
+      "analysis": "De quatre à sept manas au tour suivant, et jamais une carte perdue en fin de partie. Honnête et lente. Pour les decks à artefacts ou à gros sorts incolores.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au tour 4 si la table est calme. Gardez-la tant que son mana sert.",
+        "keySynergies": [
+          {
+            "cardName": "Karn Liberated",
+            "synergyType": "accélération",
+            "description": "Au tour 5."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Un géant contre une pierre usée."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Quatre manas par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Piochez en réponse si vous le pouvez."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Quatre manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : du mana, puis des cartes",
+            "Cinq couleurs et légendes : suit leur rythme"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : quatre manas sans effet",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

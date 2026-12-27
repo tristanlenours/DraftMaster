@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.8).",
+    "summary": "Trois Soldats par tour, ou la destruction de tous les géants, pour six manas.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3.6,
+      "parity": 5,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -72,18 +72,73 @@
         "gives-evasion"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Elspeth, Sun's Champion est l'un des meilleurs finisseurs à 6 manas du cube : elle protège immédiatement sa loyauté en posant trois jetons 1/1 par tour ou rase les gros monstres (force ≥ 4) tout en restant sur le plateau. Bien qu'elle arrive après le Tour Pivot T3.5, elle referme à elle seule les guerres d'attrition midrange et contrôle si vous avez survécu au début de partie. Sa limite principale est son coût de 6 manas, lourd face aux decks combo rapides ou aux contre-sorts peu chers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si l'adversaire contrôle déjà une grosse menace (4 de force ou plus), utilisez immédiatement le -3 pour nettoyer le plateau tout en gardant Elspeth à 1 de loyauté, puis remontez avec +1 au tour suivant. Face à un plateau vide ou de petites créatures, activez +1 pour créer trois bloqueurs et monter à 5 de loyauté, ce qui la met hors de portée de la plupart des sorts de dégâts directs. N'attendez pas l'emblème -7 si vous pouvez simplement tuer avec une armée de jetons soutenue par vos sorts de contrôle.",
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Finisseur autonome de premier plan : stabilise contre les gros monstres avec son -3 et submerge le plateau avec son +1."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "B-",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
             "winrateOrScore": "Score 22.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sommet de courbe redoutable qui inonde le plateau de jetons et punit les bloqueurs géants sans toucher vos propres jetons."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "combo",
+            "description": "Transforme chaque activation +1 d'Elspeth en un moteur de pioche absurde de 6 cartes par tour pour 3 manas."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "synergy",
+            "description": "Les trois jetons Soldats générés à chaque tour font exploser la production de mana vert de Gaea's Cradle."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "synergy",
+            "description": "Nettoie les petites créatures agressives au tour 4 pour préparer l'arrivée d'Elspeth sur un plateau dégagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival et Gruul Haste & Stompy : son -3 balaye les gros thons tandis que ses 1/1 bloquent indéfiniment les menaces sans piétinement.",
+            "Orzhov Midrange : impossible à gérer efficacement avec des anti-créatures classiques une fois la machine à jetons lancée."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo : très exposée aux contre-sorts à bas coût qui punissent un investissement de 6 manas.",
+            "Sneak Attack / Show and Tell : trop lente à 6 manas pour répondre aux sorties tour 2-3, et son -3 échoue face à l'indestructibilité d'Ulamog ou Blightsteel."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "counter",
+            "description": "Avec la célérité et l'impossibilité d'être bloquée par des créatures de force 2 ou moins, elle traverse tous les jetons 1/1 d'Elspeth pour la tuer net."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échanger 2 manas contre un planeswalker à 6 manas en rituel représente une perte de tempo souvent fatale."
+          },
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "counter",
+            "description": "En nommant Soldat, neutralise instantanément le +1 d'Elspeth qui ne produit plus aucun bloqueur ni aucune pression."
           }
         ]
       },
@@ -102,10 +157,58 @@
         "gives-evasion"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Elspeth, Sun's Champion · SLD 1140 · EN.",
+      "analysis": "Elle tient une table entière à elle seule et gagne en trois tours. Son balayage épargne vos Soldats. La fin de partie préférée des decks de contrôle blancs.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Face à un géant : -3. Sinon, trois Soldats chaque tour. Elle survit presque toujours.",
+        "keySynergies": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "contrôle",
+            "description": "Une table vide, puis trois bloqueurs par tour."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Six cartes par tour."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "accélération",
+            "description": "Au tour 4."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Trois dégâts par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas offerts."
+          },
+          {
+            "cardName": "Massacre Wurm",
+            "synergyType": "balayage",
+            "description": "Les Soldats, et deux points pour chacun."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : détruit leurs géants ou bloque",
+            "Contrôle Azorius : trois corps par tour",
+            "Sacrifice et récursion : beaucoup de bloqueurs"
+          ],
+          "unfavorable": [
+            "Grixis Storm : six manas",
+            "Anges et résurrection : plusieurs volants moyens"
+          ]
+        }
+      }
     }
   }
 }

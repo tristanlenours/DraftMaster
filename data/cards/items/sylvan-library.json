@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
+    "summary": "Trois cartes à regarder chaque tour, et quatre points de vie pour en garder une de plus.",
     "roles": [
       "card_advantage"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.4,
+      "developing": 4,
+      "parity": 4.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,47 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Sélection permanente à chaque pioche, et un stock de points de vie à convertir en cartes contre les decks lents. Avec des fetchlands, vous renouvelez les cartes du dessus. L'un des rares moteurs de pioche verts, prenable tôt.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contre un deck sans pression, payez huit points de vie dès le premier tour. Contre l'aggro, ne payez jamais : la sélection suffit.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Misty Rainforest",
+            "synergyType": "mélange",
+            "description": "Remplace les deux cartes laissées au-dessus."
+          },
+          {
+            "cardName": "Courser of Kruphix",
+            "synergyType": "sélection",
+            "description": "Joue le terrain laissé au-dessus et rend de la vie."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "vie",
+            "description": "Compense les points de vie payés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux pioches de plus par tour, deux flèches."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Bloque les cartes supplémentaires."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : meilleure pioche chaque tour"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : vos points de vie sont pris",
+            "Roues & Punition de Pioche : Narset et Hullbreacher"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,27 +129,37 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Excellent accélérateur défensif de tour 2 qui présente deux atouts majeurs dans ce cube : son endurance de 5 stoppe net presque toutes les créatures agressives (hors portée de Lightning Bolt) et sa capacité de mana ne nécessite pas de s'engager, donc fonctionne immédiatement le tour où elle arrive en jeu. En plus, elle peut produire {G} une fois par tour, y compris pendant le tour adverse pour des éphémères ou des activations de Survival of the Fittest. C'est un socle très fiable pour franchir le tour pivot T3-T4.",
+      "analysis": "Moteur de sélection et de pioche redoutable pour seulement {1}{G} qui transforme vos points de vie en ressources dans un cube de rythme midrange/attrition. Même sans payer de vie, voir trois cartes par tour optimise chaque pioche et prépare parfaitement le tour pivot T3-T4 ; en payant 4 ou 8 points de vie, elle submerge les decks Contrôle et Midrange. Elle demande toutefois une bonne gestion des points de vie face aux decks agressifs et aux punisseurs de pioche très présents dans ce cube.",
       "pedagogy": {
-        "howToPlay": "Profitez du fait qu'elle n'a pas le mal d'invocation pour produire {G} dès le tour 2 (par exemple pour jouer un elfe à 1 mana ou activer Survival dans la foulée). N'oubliez pas que vous pouvez ajouter un marqueur -0/-1 une fois pendant votre tour ET une fois pendant le tour adverse ; attention toutefois à ne pas la descendre à 0 d'endurance par mégarde ou à la laisser mourir sur un Lightning Bolt après deux activations (0/3). Elle peut aussi payer {G} pour Natural Order avant d'être sacrifiée comme coût du même sort !",
+        "howToPlay": "Utilisez des fetchlands (Windswept Heath, Verdant Catacombs) après avoir remis deux cartes indésirables au-dessus de votre bibliothèque afin de mélanger et voir trois nouvelles cartes au tour suivant. Face à Contrôle ou Midrange lent, n'hésitez pas à payer 4 à 8 points de vie très tôt pour prendre un avantage décisif ; contre Boros ou Gruul, contentez-vous de filtrer vos pioches gratuitement. Rappel de règles : les deux cartes piochées en plus comptent comme des pioches réelles (attention à Orcish Bowmasters et Narset).",
         "keySynergies": [
           {
-            "cardName": "Natural Order",
-            "synergyType": "Rampe & Sacrifice",
-            "description": "Wall of Roots peut produire {G} pour aider à payer Natural Order puis être sacrifiée au coût du sort dans la même séquence."
+            "cardName": "Windswept Heath",
+            "synergyType": "Mélange de bibliothèque",
+            "description": "Un fetchland permet de mélanger immédiatement les cartes inutiles remises sur le dessus de la bibliothèque, renouvelant totalement vos choix au tour suivant."
           },
           {
-            "cardName": "Survival of the Fittest",
-            "synergyType": "Mana en éphémère",
-            "description": "Produit {G} durant le tour adverse pour activer Survival en éphémère tout en protégeant vos points de vie."
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Gain de vie & Valeur",
+            "description": "Les gains de 3 points de vie répétés d'Uro compensent directement les paiements de 4 points de vie de Sylvan Library."
           },
           {
-            "cardName": "Flickerwisp",
-            "synergyType": "Réinitialisation de marqueurs",
-            "description": "Clignoter Wall of Roots retire tous ses marqueurs -0/-1, la restaurant en 0/5 neuve prête à produire à nouveau du mana."
+            "cardName": "Courser of Kruphix",
+            "synergyType": "Manipulation du dessus",
+            "description": "Gagne des points de vie à chaque terrain et permet de jouer les terrains directement du dessus du deck pour nettoyer vos prochaines pioches."
           }
         ],
         "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Offre une sélection de cartes constante et une pioche explosive pour dominer les matchs d'attrition."
+          },
           {
             "colors": [
               "G",
@@ -131,44 +168,34 @@
             "archetype": "Green Ramp & Natural Order",
             "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Accélère immédiatement, protège contre aggro et sert de sacrifice vert idéal pour Natural Order."
-          },
-          {
-            "colors": [
-              "B",
-              "G"
-            ],
-            "archetype": "Golgari Rock & Survival",
-            "grade": "B+",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Fournit du mana vert pendant le tour adverse pour activer Survival of the Fittest tout en bloquant au sol."
+            "comment": "Trouve les accélérateurs puis les menaces massives, avec Uro pour rembourser les points de vie."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Abrupt Decay",
-            "synergyType": "Removal économique",
-            "description": "Détruit Wall of Roots pour deux manas sans se soucier de son endurance de 5 ni d'un contre-sort."
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punition de pioche",
+            "description": "Déclenche une blessure et une Amass pour chacune des deux cartes supplémentaires piochées, rendant l'activation suicidaire."
           },
           {
-            "cardName": "Skyclave Apparition",
-            "synergyType": "Exil & Tempo",
-            "description": "Exile proprement le mur tout en générant de la pression, ne vous laissant qu'un jeton 2/2 si elle meurt."
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Verrou de pioche",
+            "description": "Vous empêche de piocher plus d'une carte par tour, désactivant totalement la capacité de Sylvan Library."
           },
           {
-            "cardName": "Toxic Deluge",
-            "synergyType": "Sweeper global",
-            "description": "Nettoie Wall of Roots avec le reste de vos accélérateurs malgré son endurance élevée."
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Punition de pioche",
+            "description": "Inflige 2 points de vie perdus par carte piochée, portant le coût réel d'une carte supplémentaire à 6 points de vie (et 2 même si vous la remettez)."
           }
         ],
         "matchups": {
           "favorable": [
-            "Boros Aggro & Gruul Stompy (bloque efficacement les attaquants terrestres dès le tour 2 et résiste à Lightning Bolt)",
-            "Decks midrange (garantit une transition fluide vers les tours 4-5 tout en protégeant vos planeswalkers)"
+            "Azorius Control & Orzhov Midrange (l'avantage de cartes massif dès le tour 2 submerge les decks lents)",
+            "Green Ramp & Golgari (permet de trouver systématiquement ses moteurs et tuteurs avant l'adversaire)"
           ],
           "unfavorable": [
-            "Azorius Control & Izzet Tempo (peu utile face aux menaces volantes et balayé par les sweepers)",
-            "Reanimator / Sneak Attack (un mur 0/5 sans vol ne bloque ni Griselbrand ni Emrakul)"
+            "Boros Aggro & Rakdos Sacrifice (payer 4 points de vie est trop risqué sous pression et le tour 2 sans bloqueur coûte cher)",
+            "Dimir Tempo (Orcish Bowmasters, Narset et Sheoldred punissent sévèrement la pioche additionnelle)"
           ]
         }
       },
@@ -185,10 +212,52 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sylvan Library · DMR 441 · EN.",
+      "analysis": "Sélection permanente à chaque pioche, et un stock de points de vie à convertir en cartes contre les decks lents. Avec des fetchlands, vous renouvelez les cartes du dessus. L'un des rares moteurs de pioche verts, prenable tôt.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Contre un deck sans pression, payez huit points de vie dès le premier tour. Contre l'aggro, ne payez jamais : la sélection suffit.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "mélange",
+            "description": "Remplace les deux cartes laissées au-dessus."
+          },
+          {
+            "cardName": "Courser of Kruphix",
+            "synergyType": "sélection",
+            "description": "Joue le terrain laissé au-dessus et rend de la vie."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "vie",
+            "description": "Compense les points de vie payés."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux pioches de plus par tour, deux flèches."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Bloque les cartes supplémentaires."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux cartes de plus quand vous le voulez",
+            "Tempo Dimir : meilleure pioche chaque tour"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : vos points de vie sont pris",
+            "Roues et restriction de pioche : Narset et Hullbreacher"
+          ]
+        }
+      }
     }
   }
 }

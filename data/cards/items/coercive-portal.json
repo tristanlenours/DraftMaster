@@ -39,7 +39,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Une carte de plus par tour, ou l'explosion générale si les deux joueurs le souhaitent.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -48,10 +48,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.6,
+      "parity": 4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,52 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans une partie à deux, votre vote pour l'hommage suffit : en cas d'égalité, vous piochez. Une pioche garantie chaque tour pour quatre manas incolores. Lent, mais sans aucun point de vie à payer.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Votez toujours hommage, sauf si vous voulez vraiment tout détruire : il faut alors que l'adversaire soit d'accord. Posez-le quand la table est calme.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Payé par un contre."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "mana",
+            "description": "Accélère vers la suite pendant qu'il pioche."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Un artefact qui a déjà donné quelques cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Détruit avant la première carte."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte supplémentaire."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Vous gardez la carte du Portail et perdez celle de votre étape de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : une carte par tour"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas sans effet immédiat",
+            "Izzet / Grixis Storm : trop lent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -97,20 +129,74 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "En duel 1v1, la règle d'égalité en faveur d'Homage fait de Coercive Portal une Phyrexian Arena incolore sans perte de vie : tant que vous votez Homage, vous piochez une carte supplémentaire à chaque entretien quoi que vote l'adversaire ! Il offre en prime un bouton d'urgence (voter Carnage) pour raser tous les permanents non-terrains si l'adversaire accepte aussi le marché, ce qui en fait un moteur de valeur très solide dans les matchups lents.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En 1v1, votez presque toujours Homage : même si l'adversaire vote Carnage, l'égalité (1-1) vous fait piocher une carte. Ne votez Carnage que si vous êtes très en retard sur le plateau et prêt à laisser l'adversaire choisir entre tout raser ou vous offrir une carte gratuite.",
+        "keySynergies": [
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie Artefact",
+            "description": "Transforme le Portail en source de mana bleu dès son arrivée tout en grossissant le jeton Construct."
+          },
+          {
+            "cardName": "Worn Powerstone",
+            "synergyType": "Accélération Artefact",
+            "description": "Permet de poser le Portail dès le tour 3 pour démarrer la machine à pioche avant le tour pivot."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Sacrifice Artefact",
+            "description": "Une fois plusieurs cartes piochées, le Portail peut être sacrifié sur Tinker pour clôturer la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de pioche incolore jouable dès le tour 3 grâce aux cailloux, tout en comptant comme artefact pour Urza et Tinker."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Source de pioche récurrente sans perte de points de vie qui domine les miroirs de contrôle et d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole le Portail au tour suivant et retourne immédiatement l'avantage de pioche en faveur de l'adversaire."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-pioche",
+            "description": "Punit chaque carte piochée à votre entretien en grossissant son armée et en vous infligeant des dégâts."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Verrou de pioche",
+            "description": "Empêche la pioche supplémentaire du Portail à votre entretien, laissant l'artefact inerte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : une source de pioche incolore récurrente qui ne coûte aucun point de vie et survit aux sweepers de créatures.",
+            "Orzhov Midrange & Recursion : ensevelit les decks d'attrition sous un flux constant de cartes supplémentaires."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : dépenser 4 manas sans bloquer ni gagner de vie est souvent punitif contre une courbe basse.",
+            "Izzet Spells & Tempo : vulnérable à Dack Fayden, Abrade et aux contre-sorts au tour 4."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -125,10 +211,57 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Coercive Portal · CNS 56 · EN.",
+      "analysis": "Dans une partie à deux, votre vote pour l'hommage suffit : en cas d'égalité, vous piochez. Une pioche garantie chaque tour pour quatre manas incolores. Lent, mais sans aucun point de vie à payer.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Votez toujours hommage, sauf si vous voulez vraiment tout détruire : il faut alors que l'adversaire soit d'accord. Posez-le quand la table est calme.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Payé par un contre."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "mana",
+            "description": "Accélère vers la suite pendant qu'il pioche."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Un artefact qui a déjà donné quelques cartes."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Détruit avant la première carte."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte supplémentaire."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Vous gardez la carte du Portail et perdez celle de votre étape de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne l'attrition",
+            "Blink et Kiki-Jiki : une carte par tour"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : quatre manas sans effet immédiat",
+            "Grixis Storm : trop lent"
+          ]
+        }
+      }
     }
   }
 }

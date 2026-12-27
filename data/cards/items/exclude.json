@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.8).",
+    "summary": "Une créature contrecarrée et une carte piochée : le contresort rêvé des communes.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -49,10 +49,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 2.2,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,70 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un 2-pour-1 propre et sans condition face aux decks de créatures : Exclude contre la menace adverse avant son effet d'arrivée en jeu tout en se remplaçant dans votre main pour {2}{U}. Il brille dans les matchups Midrange, Ramp et Stompy où chaque créature à 3–6 manas est vitale, mais reste une carte morte contre les decks basés sur les planeswalkers et les sorts non-créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Privilégiez Exclude en réponse aux créatures à fort impact immédiat (Questing Beast, Minsc & Boo, Glorybringer, Primeval Titan, Craterhoof Behemoth, Palace Jailer) afin de nier leur effet d'arrivée tout en piochant une carte. Si vous affrontez un deck Contrôle ou Combo avec très peu de créatures, pensez à le couper après la manche 1 ou à le défausser/recycler dès que possible.",
+        "keySynergies": [
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "Instant Recursion",
+            "description": "Rejouer Exclude depuis le cimetière offre un 3-pour-1 massif : un corps 5/6, une créature adverse contrée et une carte piochée."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Control Engine",
+            "description": "Aide à garder le mana ouvert pour Exclude tout en creusant vers vos autres réponses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Génère un pur avantage en cartes contre les menaces à ETB ou célérité de Midrange et Ramp."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "C",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon outil de milieu de partie pour tenir le rythme contre les decks créatures sans s'essouffler."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-Counter",
+            "description": "Empêche de contrer la créature (vous ne piochez même pas si le sort est résolu normalement ? Attention : vous piochez tout de même car la cible reste légale, mais la créature entre en jeu !)."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Draw Punisher",
+            "description": "Punit la pioche d'Exclude en infligeant 1 dégât et en créant un jeton armée."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Bloque complètement Exclude en main et n'est même pas une créature que vous pourriez contrer avant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Green Ramp : échange chaque grosse menace verte ou rouge contre un net +1 carte.",
+            "Azorius Blink & ETB Value : empêche leurs meilleures créatures à ETB de toucher le plateau tout en vous faisant piocher."
+          ],
+          "unfavorable": [
+            "Azorius Control : quasiment aucune créature à cibler, transformant Exclude en carte morte.",
+            "Sneak Attack / Show and Tell : les créatures arrivent directement en jeu par triche sans être lancées."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

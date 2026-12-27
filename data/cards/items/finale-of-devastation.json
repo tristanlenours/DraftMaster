@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Finale of Devastation est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Cherche une créature dans la bibliothèque ou le cimetière ; à douze manas, gagne.",
     "roles": [
       "synergy_enabler"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.8,
+      "developing": 4.2,
+      "parity": 5,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -66,24 +66,24 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Elvish Warmaster est à la fois le meilleur générateur de présence large des Elfes dès le tour 2 et un finisseur intégré capable de convertir votre excès de mana au tour 4–5. En doublant la cadence d'arrivée de vos Elfes grâce à ses jetons 1/1, il accélère exponentiellement les synergies tribales comme Elvish Archdruid et Gaea's Cradle. Sa limite est son corps fragile de 2/2 qui attire immédiatement les anti-bêtes avant qu'il ne puisse accumuler de la valeur.",
+      "analysis": "Finale of Devastation est le tuteur-finisseur ultime des decks ramp verts du cube : elle va chercher la créature exacte dont vous avez besoin dans votre bibliothèque ou votre cimetière et la met directement en jeu. Dans Golgari Elfes avec Gaea's Cradle ou Elvish Archdruid, atteindre X=10 dès le tour 4–5 donne +10/+10 et la célérité à toute votre table pour une victoire instantanée. Même lancée pour un petit X (2 ou 3) en milieu de partie, elle reste une boîte à outils précieuse pour trouver un seigneur ou une réponse tribale.",
       "pedagogy": {
-        "howToPlay": "Posez-le tour 2 si la voie est libre, ou attendez tour 3 pour jouer un Elfe à 1 mana dans la foulée et garantir au moins un jeton avant qu'il ne meure. Sa capacité ne se déclenche qu'une fois par tour, mais elle fonctionne aussi pendant le tour adverse via un effet à éphémère comme Collected Company. En fin de partie, gardez {5}{G}{G} ouvert pour menacer contact mortel en attaque comme en défense.",
+        "howToPlay": "N'attendez pas toujours X=10 : aller chercher Craterhoof Behemoth pour X=8 ou réanimer un seigneur clé depuis le cimetière suffit souvent à plier la partie. Contre les decks bleus, tentez de faire sortir un contre-sort sur une autre menace avant d'investir tout votre mana dans Finale, ou sécurisez-la avec Cavern of Souls... attention, Finale étant un rituel et non un sort de créature, Cavern of Souls ne la protège PAS : préférez Allosaurus Shepherd !",
         "keySynergies": [
           {
-            "cardName": "Elvish Archdruid",
+            "cardName": "Gaea's Cradle",
+            "synergyType": "enabler",
+            "description": "Produit aisément les 12 manas requis pour un X=10 dévastateur dès le tour pivot T4."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
             "synergyType": "combo",
-            "description": "Déclenche la création d'un jeton à son arrivée, puis génère l'énorme quantité de mana nécessaire pour activer le boost {5}{G}{G}."
+            "description": "Cible de tutorat par excellence à X=8 pour conclure instantanément avec une table de dorks."
           },
           {
-            "cardName": "Collected Company",
-            "synergyType": "synergy",
-            "description": "Permet de poser des Elfes en éphémère pendant le tour adverse pour déclencher un jeton supplémentaire d'Elvish Warmaster."
-          },
-          {
-            "cardName": "Ezuri, Renegade Leader",
-            "synergyType": "payoff",
-            "description": "Transforme l'armée de jetons 1/1 produite par Warmaster en vague létale avec piétinement."
+            "cardName": "Allosaurus Shepherd",
+            "synergyType": "protection",
+            "description": "Rend Finale of Devastation impossible à contrer, neutralisant la principale faiblesse de ce rituel coûteux."
           }
         ],
         "archetypeFit": [
@@ -93,36 +93,49 @@
               "G"
             ],
             "archetype": "Golgari Elfes Ramp & Swarm",
-            "grade": "A-",
+            "grade": "A",
             "winrateOrScore": "Score 22.9",
-            "comment": "Moteur de jetons et finisseur tribal de premier plan, indispensable dans le plan swarm des Elfes."
+            "comment": "Condition de victoire principale convertissant le mana explosif des Elfes en kill immédiat."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.9",
+            "comment": "Tuteur flexible pour vos bombes légendaires et réanimation depuis le cimetière en fin de partie."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Lightning Bolt",
+            "cardName": "Counterspell",
             "synergyType": "counter",
-            "description": "Son endurance de 2 en fait une cible facile pour 1 mana avant qu'il ne génère des jetons."
+            "description": "Contrer un Finale où vous avez engagé tout votre mana crée un retard de tempo quasi irrattrapable."
           },
           {
-            "cardName": "The Meathook Massacre",
+            "cardName": "Force of Will",
             "synergyType": "counter",
-            "description": "Nettoie Warmaster et toute son armée de jetons 1/1 d'un coup tout en drainant vos points de vie."
+            "description": "Stoppe votre tour de kill même lorsque l'adversaire semble entièrement engagé."
           },
           {
-            "cardName": "Sunfall",
+            "cardName": "Unlicensed Hearse",
             "synergyType": "counter",
-            "description": "Punit durement l'étalement sur le plateau en exilant tous les Elfes et jetons."
+            "description": "Exile vos créatures clés du cimetière si vous comptiez utiliser Finale comme réanimation."
           }
         ],
         "matchups": {
           "favorable": [
-            "Midrange à anti-bêtes ciblés (Vampires, Loups) : même s'il meurt après un tour, ses jetons laissent déjà de la valeur.",
-            "Matchups lents (5-Color, Dragons) : déborde rapidement le plateau et punit tout blocage avec contact mortel."
+            "Midrange sans contre-sorts (Loups, Vampires, Humains) : impossible de rivaliser avec un kill soudain depuis la bibliothèque.",
+            "Matchups d'attrition : la capacité de réanimer une menace déjà tuée offre une résilience redoutable."
           ],
           "unfavorable": [
-            "Rakdos Gobelins & Burn : ses 2 d'endurance meurent sur n'importe quel sort de dégâts directs.",
-            "Contrôle avec wraths (Anges, 5-Color) : incite à sur-étendre le plateau face à Sunfall ou The Meathook Massacre."
+            "Izzet Sorciers Spells & Tempo : les contre-sorts punissent sévèrement l'investissement massif de mana.",
+            "Rakdos Gobelins Aggro : souvent trop lente pour stabiliser face à une sortie éclair T1–T3."
           ]
         }
       },
@@ -142,10 +155,58 @@
         "tutor-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Ramp et Natural Order, Selesnya et mana infini. Finale of Devastation · CMM 700 · EN.",
+      "analysis": "Un Green Sun's Zenith plus cher d'un mana, toutes couleurs et cimetière compris. Avec un X de dix, toute l'équipe attaque avec +10/+10. Utile au début, décisive à la fin.",
       "tier": "C+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Cherchez la bonne créature sans attendre un grand X. Avec un mana infini, elle gagne seule.",
+        "keySynergies": [
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Trouvé pour quatre manas ; ensuite, X infini."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X de dix au tour 5 ou 6."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Dix manas et la partie."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "cimetière",
+            "description": "Déjà mort, il revient."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature part en exil."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Tout le X offert."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace à chaque pioche",
+            "Anges et résurrection : trouve la réponse",
+            "Tempo Dimir : les cimetières comptent aussi"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : chère au début",
+            "Grixis Storm : un tour de retard"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Finale of Devastation",

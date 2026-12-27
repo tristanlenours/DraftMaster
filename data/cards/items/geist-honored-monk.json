@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.4).",
+    "summary": "Trois corps, dont un aussi grand que votre table est large.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.8,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Armée en une seule carte à 5 manas : elle arrive au minimum comme une 3/3 vigilance accompagnée de deux jetons Esprit 1/1 vol (soit 5 de puissance répartis sur trois corps) et grossit exponentiellement avec votre plateau. Dans ce cube, elle brille dans deux axes complémentaires : les decks Go-Wide (Selesnya Tokens) où elle devient facilement 6/6 ou plus, et Azorius Blink où chaque clignotement ajoute deux Esprits volants et renforce le Moine. Sa vulnérabilité aux sweepers et sa dépendance à la taille de votre plateau la rendent toutefois moins explosive si elle arrive sur une table vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez vos producteurs de jetons (Lingering Souls, Spectral Procession, Hero of Bladehold) avant de poser Geist-Honored Monk afin qu'elle arrive directement hors de portée de Lightning Bolt et des bloqueurs adverses. Si vous jouez dans un shell Blink, n'hésitez pas à la clignoter même en l'absence de menace adverse : générer deux 1/1 vol à chaque fois finit rapidement la partie dans les airs.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo Blink",
+            "description": "Génère jusqu'à 4 jetons Esprit 1/1 vol supplémentaires en deux tours, faisant passer le Moine à 7/7 vigilance tout en submergeant le ciel."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink Flash",
+            "description": "La clignote en éphémère pour ajouter deux bloqueurs volants surprises et gonfler la force/endurance du Moine en plein combat."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur de Pioche",
+            "description": "Convertit les deux jetons Esprit 1/1 en 4 cartes piochées pour seulement {2} si vous avez besoin de carburant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "C+",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B",
             "winrateOrScore": "Score 22.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Payoff idéal qui récompense la largeur du plateau tout en ajoutant elle-même trois corps supplémentaires."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.4",
+            "comment": "Cible de blink très rentable : chaque clignotement produit deux Esprits volants et fait grossir le Moine."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Massacre Wurm",
+            "synergyType": "Anti-Tokens",
+            "description": "Tue instantanément tous vos jetons Esprit 1/1 (infligeant 2 PV par mort) tout en réduisant drastiquement la taille du Moine qui meurt souvent dans la foulée."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "Nettoie à bas coût le Moine et toute sa nuée de jetons avant qu'elle ne puisse dominer le combat."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping Anti-Jetons",
+            "description": "Abat les jetons Esprit 1/1 un par un tout en diminuant la puissance et l'endurance du Moine."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Dimir Tempo : trois corps pour une seule carte résistent très bien aux removals 1-pour-1 et les Esprits volants contestent bien les menaces adverses.",
+            "Green Ramp : bloque facilement les attaquants terrestres grâce à la vigilance tout en attaquant par les airs."
+          ],
+          "unfavorable": [
+            "Azorius Control : un 5-drop vulnérable aux sweepers (Wrath of God, Supreme Verdict) et aux contre-sorts.",
+            "Dimir Reanimator & Sneak/Show : trop lente au tour 5 pour rivaliser avec des monstres trichés plus tôt."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

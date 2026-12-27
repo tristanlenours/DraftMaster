@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "Un Drake 2/2 volant à chaque éphémère ou rituel.",
     "roles": [
       "beater"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.2,
+      "parity": 5,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Talrand, Sky Summoner est le payoff de milieu de partie d'Izzet Spells & Tempo, capable de transformer chaque cantrip, burn et contre-sort en une armée de Drakes 2/2 volants qui ferment la partie très vite. Dans ce cube à rythme midrange/attrition, il offre un excellent plan de victoire une fois protégé, mais son corps 2/2 pour 4 manas le rend vulnérable si vous vous engagez totalement au tour pivot T4. Il demande une forte densité de sorts peu coûteux (au moins 14 à 16 éphémères/rituels) pour être rentable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez autant que possible de poser Talrand au tour 4 sans protection : attendez le tour 5 pour garder un contre-sort (Counterspell, Force of Will) ou un cantrip à 0-1 mana (Gitaxian Probe, Brainstorm, Ponder) afin de garantir au moins un jeton 2/2 même s'il meurt immédiatement. Souvenez-vous que le jeton est créé au lancement du sort, même si votre sort est ensuite contré par l'adversaire. Dès que vous avez deux ou trois Drakes, passez en mode tempo en gardant votre mana pour contrer les sweepers.",
+        "keySynergies": [
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "Sort gratuit",
+            "description": "Se lance pour 0 mana le tour même où Talrand arrive en jeu, offrant immédiatement un Drake 2/2 volant, une carte et la vision de la main adverse."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Protection gratuite",
+            "description": "Protège Talrand dès le tour 4 contre un removal tout en créant un jeton 2/2 volant gratuitement."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Cantrip / Tempo",
+            "description": "Sculpte votre main pour un seul mana bleu en éphémère tout en générant un bloqueur ou attaquant 2/2 volant surprise."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Moteur principal avec Young Pyromancer pour convertir cantrips et burn en pression aérienne décisive."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Condition de victoire alternative efficace dans les listes très chargées en contre-sorts et cantrips."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal économique",
+            "description": "Élimine Talrand pour un seul mana rouge dès son arrivée avant qu'il ne puisse produire de la valeur si vous vous êtes engagé."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punisseur de pioche",
+            "description": "Punit sévèrement la chaîne de cantrips dont Talrand dépend et peut tuer Talrand avec deux déclencheurs."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper économique",
+            "description": "Balaye Talrand et toute son armée de Drakes 2/2 pour seulement 3 manas et 2 points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock et Midrange lent : submerge les decks qui n'ont que des removals ciblés un-pour-un grâce à la génération continue de volants.",
+            "Azorius Control : force l'adversaire à dépenser un sweeper tout en rechargeant le plateau en éphémère."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : un 2/2 au tour 4 est souvent trop lent pour stabiliser face à une sortie agressive.",
+            "Dimir Tempo : Orcish Bowmasters et les removals économiques cassent facilement le moteur."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

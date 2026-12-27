@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 15.0).",
+    "summary": "Un volant à deux manas, ou un contresort caché sous une carte.",
     "roles": [
       "premium_removal"
     ],
@@ -56,9 +56,9 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "developing": 4.4,
+      "parity": 4.4,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,70 @@
         "face-up-face-down-effects"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature de niche à la puissance modeste dans un cube Vintage Non-Powered : payer {3} puis {1}{U} (5 manas au total) pour obtenir une 3/2 vol et contrer un éphémère ou un rituel est souvent trop lent face au tour pivot T3.5. Sa vraie particularité est que retourner une carte face visible est une action spéciale qui n'utilise pas la pile et ne peut donc pas être contrée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez en 2/1 vol pour {1}{U} que si vous avez absolument besoin de pression aérienne tôt ; son intérêt principal est d'être posé face cachée au tour 3 en gardant {1}{U} ouvert au tour 4 pour contrer un sweeper (Supreme Verdict excepté, car incontrable), un removal ou un sort de combo (Show and Tell, Natural Order, Reanimate). Retourner Stratus Dancer face visible n'est pas lancer un sort : cela fonctionne même sous Teferi, Time Raveler !",
+        "keySynergies": [
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "Evasive Carrier",
+            "description": "Profite d'un porteur avec le vol qui se protège lui-même contre les removals éphémères ou rituels une fois retourné."
+          },
+          {
+            "cardName": "Edric, Spymaster of Trest",
+            "synergyType": "Tempo Synergy",
+            "description": "Fournit une créature évasive à 2 manas pour piocher tout en gardant une option de contre sur le plateau en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Bouche-trou jouable en tempo pour protéger une menace clé contre un removal ou un sweeper."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Control",
+            "grade": "D",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Peut surprendre un adversaire dans une guerre de sorts, mais reste très en dessous des vrais contre-sorts du cube."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Efficient Removal",
+            "description": "Tue la créature 2/2 face cachée dès le tour 3 avant que vous n'ayez {1}{U} ouvert, ou la tue facilement même face visible."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Tempo Removal",
+            "description": "Punit la version 2/1 jouée tôt et rend le coût de 5 manas de la Mégamue très risqué."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Uncounterable Sweeper",
+            "description": "Étant incontrable, il balaie Stratus Dancer face cachée sans que sa capacité de contre ne puisse le sauver."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell : peut surprendre et contrer Show and Tell ou un tuteur même si l'adversaire garde un contre-sort (le retournement ne se contre pas).",
+            "Azorius Control : contourne les guerres de contre-sorts classiques pour stopper un piocheur ou un sweeper contrable."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : une 2/2 pour 3 manas est bien trop lente face aux sorties agressives.",
+            "Gruul Haste & Stompy : presque aucun éphémère ou rituel pertinent à contrer et corps trop fragile."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

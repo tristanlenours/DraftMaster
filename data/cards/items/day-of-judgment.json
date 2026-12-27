@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Day of Judgment est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Détruit toutes les créatures, pour quatre manas.",
     "roles": [
       "synergy_enabler"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
+      "opening": 1,
+      "developing": 3,
       "parity": 3.8,
-      "behind": 3
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,49 @@
         "removal-destroy"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un second Wrath of God, sans interdire la régénération, ce qui ne change rien ici. Il renverse une table perdue à lui seul. À jouer avec peu de créatures et des planeswalkers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez qu'une deuxième ou troisième menace arrive. Posez ensuite un planeswalker sur la table vide.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 18.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "contrôle",
+            "description": "Une table vide pour lui."
+          },
+          {
+            "cardName": "Gideon, Ally of Zendikar",
+            "synergyType": "contrôle",
+            "description": "Le Chevalier suivant domine seul."
+          },
+          {
+            "cardName": "Coalition Relic",
+            "synergyType": "accélération",
+            "description": "Au tour 4, avec un sort de plus ensuite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Survit."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "véhicule",
+            "description": "N'est pas une créature à votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : toute leur table",
+            "Boros / Red Aggro & Initiative : toute leur table",
+            "Selesnya / White +1/+1 Counters : toute leur table"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucune cible",
+            "Mono-Blue / Colorless Artifacts & Tinker : peu de créatures"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -186,20 +215,75 @@
         "removal-destroy"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sweeper classique à 4 manas qui réinitialise le plateau juste après le Tour Pivot pour permettre aux decks Contrôle de reprendre l'ascendant. Légèrement en dessous de Supreme Verdict (contreable) et Wrath of God (laisse régénérer), il reste une brique essentielle dans un cube de 720 cartes pour atteindre la densité critique de sweepers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Acceptez d'encaisser quelques dégâts aux tours 2-3 pour pousser l'adversaire à sur-engager ses créatures avant de nettoyer le board au tour 4. Contre bleu, évitez de le lancer à l'aveugle dans Mana Leak ou Counterspell si vous pouvez temporiser un tour de plus.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "control-plan",
+            "description": "Nettoyer le plateau au T4 ouvre la voie royale pour poser Teferi au T5 sur un board vide."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Offre un deuxième sweeper depuis le cimetière en milieu ou fin de partie."
+          },
+          {
+            "cardName": "Arena Rector",
+            "synergyType": "combo",
+            "description": "Détruit votre propre Arena Rector en nettoyant le board adverse, posant immédiatement un gros planeswalker sur un plateau vide."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Azorius Control",
+            "grade": "B",
             "winrateOrScore": "Score 18.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sweeper fiable à 4 manas, indispensable pour stabiliser contre les decks créatures."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.7",
+            "comment": "Utile dans les versions orientées contrôle/planeswalkers, moins adapté aux listes riches en créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contrairement à Supreme Verdict, Day of Judgment se fait punir par n'importe quel contre-sort."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "protection",
+            "description": "Donne l'indestructible à toute l'armée adverse en réponse pour transformer votre sweeper en 0-pour-1."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax",
+            "description": "Repousse le sweeper au tour 5, souvent un tour trop tard contre Boros Aggro."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (nettoie toute la courbe basse d'un seul coup pour un énorme avantage de cartes)",
+            "Selesnya Tokens & Anthems (efface les armées de jetons et mana dorks avant Craterhoof)"
+          ],
+          "unfavorable": [
+            "Azorius Control (carte quasi morte dans le miroir contrôle centré sur les planeswalkers)",
+            "Dimir Tempo & Disruption (vulnérable aux contre-sorts, défausse et menaces flash)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
