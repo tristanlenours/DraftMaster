@@ -1,7 +1,7 @@
-import { readFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 
 import { CubeRegistry } from "../cubes/cube-registry.ts";
+import { readCubeList } from "../cubes/cube-list.ts";
 import { publishedCubeDirectory } from "../cubes/cube-directory.ts";
 import type { PickCube } from "./daily-pick.ts";
 import type { PackCard } from "./pack.ts";
@@ -31,12 +31,9 @@ export function createPublishedCubes(
   }
 
   async function readCards(cubeKey: string): Promise<readonly PackCard[]> {
-    const path = join(publishedCubeDirectory(projectRoot, cubeKey), "cubecobra-raw.json");
-    const raw = JSON.parse(await readFile(path, "utf8")) as {
-      readonly cards?: { readonly mainboard?: readonly RawEntry[] };
-    };
+    const { current } = await readCubeList<RawEntry>(publishedCubeDirectory(projectRoot, cubeKey));
     const list: PackCard[] = [];
-    for (const { details } of raw.cards?.mainboard ?? []) {
+    for (const { details } of current) {
       if (!details?.oracle_id || !details.name || details.type?.startsWith("Basic ")) continue;
       if (!(await isKnownCard(details.oracle_id))) continue;
       list.push({
