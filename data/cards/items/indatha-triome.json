@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Indatha Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Blanc, noir et vert sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Blanc, noir et vert : la base des decks qui veulent tous les removals et un peu de vert. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Verdant Catacombs, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "F",
-            "winrateOrScore": "Score 14.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le blanc."
+          },
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Ses deux moitiés et le vert."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -193,20 +220,68 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Indatha Triome est à la fois Plaine, Marais et Forêt. Elle arrive toujours engagée, mais tous les fetchlands qui cherchent l'un de ces types peuvent la trouver, et elle se recycle pour trois manas en fin de partie. Elle prend de la valeur dès que votre deck joue trois couleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Le meilleur moment est la fin du tour adverse, avec un fetchland : elle arrive engagée sans vous coûter de tempo. Au tour 1, posez-la si vous n'avez pas de sort à un mana. À partir de six terrains, le recyclage vaut mieux qu'un terrain de plus.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Utile pour ajouter le vert de Siege Rhino ou de Vraska."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Ouvre le blanc, Swords to Plowshares en tête."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "Fetch",
+            "description": "La trouve pour offrir trois couleurs avec une seule carte."
+          },
+          {
+            "cardName": "Siege Rhino",
+            "synergyType": "Fixation",
+            "description": "Donne à elle seule les trois couleurs du Rhinocéros."
+          },
+          {
+            "cardName": "Arbor Elf",
+            "synergyType": "Accélération",
+            "description": "Peut la dégager grâce à son type Forêt."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Vous perdez trois couleurs et le tour passé à la poser."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Pression",
+            "description": "Un terrain engagé au tour 1 laisse déjà passer 2 dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control : le temps ne manque pas et le recyclage évite les pioches mortes."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro & Equipment : tout terrain engagé avant le tour 4 est une prise de risque."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -223,10 +298,52 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Indatha Triome · IKO 309 · EN.",
+      "analysis": "Blanc, noir et vert : la base des decks qui veulent tous les removals et un peu de vert. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Verdant Catacombs, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le blanc."
+          },
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Ses deux moitiés et le vert."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Triome d'Indatha",

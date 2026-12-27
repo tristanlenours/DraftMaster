@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 16.0).",
+    "summary": "Deux effets parmi un contre, un renvoi, un engagement général et une carte.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -50,10 +50,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.2,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,47 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contre et pioche dans la plupart des parties, renvoi ou engagement général dans les autres. Elle n'est jamais inutile, mais le triple bleu et quatre manas pèsent lourd dans un cube aussi rapide. Une carte de contrôle, pas de tempo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contre un attaquant, engagez ses créatures et piochez. Pour finir, engagez ses bloqueurs avant votre attaque.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 16.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "flash-back",
+            "description": "Deux effets gratuits et une 5/6."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "renvoi",
+            "description": "Renvoyez-le pour recommencer."
+          },
+          {
+            "cardName": "High Tide",
+            "synergyType": "mana",
+            "description": "Deux Îles suffisent à le payer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "vitesse",
+            "description": "Au tour 4, la partie est parfois jouée."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Quatre manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : renvoie leurs auras et contre la suite"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : arrive tard",
+            "Dimir / Grixis Tempo & Disruption : deux manas chez eux, quatre chez vous"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,18 +129,63 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cryptic Command est l'éphémère modal de référence du contrôle bleu : pour {1}{U}{U}{U}, il offre systématiquement un 2-pour-1 (Contre + Pioche, Bounce + Pioche) ou achète un tour entier contre les decks créatures (Engager tout + Pioche). Dans un environnement de niveau Vintage avec un tour pivot T3.5, son coût triple bleu est toutefois très exigeant et lent face aux sorties rapides ou aux contre-sorts bon marché. Il brille uniquement dans les bases de mana très bleues (Azorius Control, Mono-U) capables d'atteindre 4 manas de manière fiable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Draftez impérativement des bilands bleus (Tundra, Underground Sea, Tropical Island, Volcanic Island) et fetchlands avant de l'intégrer. Piège de règles majeur : si vous choisissez « Contrer + Piocher » (ou « Renvoyer + Piocher ») et que la cible unique devient illégale en réponse (ex. créature sacrifiée ou sort déjà contré), TOUT Cryptic Command est annulé et vous ne piochez PAS ! En revanche, « Engager toutes les créatures adverses + Piocher » ne cible rien et ne peut pas échouer. Contre aggro, lancez « Engager + Piocher » au début de la phase de combat adverse (avant la déclaration des attaquants) pour bloquer toute leur attaque.",
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 16.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Énorme polyvalence en fin de partie (contre, bounce d'un permanent gênant ou fog complet) si votre base de mana assume {U}{U}{U}."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Rejouer Cryptic Command au tour 6 verrouille totalement la fin de partie en enchaînant deux tours de fog ou de contres."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "payoff",
+            "description": "Lance Cryptic Command gratuitement depuis le cimetière en Flash tout en posant une 5/6 bloqueuse."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "enabler",
+            "description": "Le +1 de Teferi dégage deux terrains bleus à la fin du tour pour aider à garder {1}{U}{U}{U} disponible."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange (Golgari Rock, Selesnya Tokens, Gruul Stompy) : engager tout le plateau pour gagner un tour ou renvoyer un permanent clé tout en piochant retourne les courses serrées.",
+            "Azorius Control (miroir tardif) : la flexibilité modale brille une fois les manabases développées."
+          ],
+          "unfavorable": [
+            "Boros Aggro : trop lent et exigeant en mana bleu pour tenir la cadence des tours 1–3.",
+            "Dimir Tempo : les contre-sorts à 0–2 manas (Daze, Spell Pierce, Counterspell) gagnent facilement la guerre de pile contre un sort à 4 manas."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre et exile votre sort à 4 manas pour 0 mana, créant un écart de tempo énorme."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Punit brutalement un Cryptic Command lancé avec juste 4 manas ouverts."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "hate",
+            "description": "Repousse Cryptic Command à 5 manas ({2}{U}{U}{U}), le rendant souvent injouable à temps contre aggro."
           }
         ]
       },
@@ -132,10 +204,52 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Cryptic Command · MM2 43 · EN.",
+      "analysis": "Contre et pioche dans la plupart des parties, renvoi ou engagement général dans les autres. Elle n'est jamais inutile, mais le triple bleu et quatre manas pèsent lourd dans un cube aussi rapide. Une carte de contrôle, pas de tempo.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Contre un attaquant, engagez ses créatures et piochez. Pour finir, engagez ses bloqueurs avant votre attaque.",
+        "keySynergies": [
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "flash-back",
+            "description": "Deux effets gratuits et une 5/6."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "renvoi",
+            "description": "Renvoyez-le pour recommencer."
+          },
+          {
+            "cardName": "High Tide",
+            "synergyType": "mana",
+            "description": "Deux Îles suffisent à le payer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "vitesse",
+            "description": "Au tour 4, la partie est parfois jouée."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Quatre manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un deux pour un à chaque fois",
+            "Blink et Kiki-Jiki : renvoie leurs auras et contre la suite"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : arrive tard",
+            "Tempo Dimir : deux manas chez eux, quatre chez vous"
+          ]
+        }
+      }
     }
   }
 }

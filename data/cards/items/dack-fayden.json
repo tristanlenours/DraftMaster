@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Dack Fayden est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Vole un artefact, ou améliore la main chaque tour.",
     "roles": [
       "bomb"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 2.6,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -158,21 +158,52 @@
         "repeatable-crime"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un cube Vintage, l'adversaire a presque toujours un artefact à prendre. Le +1 prépare une réanimation ou vide les terrains en trop. Sans défense contre les créatures, il compte sur vos autres cartes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Volez Sol Ring ou un géant de Tinker, puis triez. Un artefact volé reste à vous même si Dack meurt.",
+        "keySynergies": [
           {
-            "colors": [
-              "R",
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière dès le tour 3."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Sacrifiez l'artefact volé."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "verrou",
+            "description": "Visez l'adversaire : deux défausses et deux Trésors."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "L'adversaire pioche au plus une carte et en défausse deux."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Aucune défense."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches par activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : prend leur meilleure pièce chaque tour ou presque"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : tombe en un tour",
+            "Mono-Green Ramp & Natural Order : rarement d'artefact à voler"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -190,21 +221,76 @@
         "repeatable-crime"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des planeswalkers les plus décisifs de ce cube Vintage unpowered : pour 3 manas, son -2 vole définitivement un accélérateur artefact (Mana Vault, Grim Monolith, Coalition Relic) ou un équipement dominant (Batterskull, Kaldra Compleat, Umezawa's Jitte), retournant instantanément la partie dès le tour 3. Même sans artefact en face, son +1 filtre deux cartes par tour à vitesse folle, alimente Reanimator/Delve et prépare des tours explosifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez immédiatement si l'adversaire a un artefact à voler : prendre un Mana Vault, un Wurmcoil Engine ou un Batterskull au tour 3 gagne souvent la partie sur le champ, même si Dack tombe à 1 de loyauté et meurt ensuite. Attention à un détail crucial du +1 : il cible un joueur (« Target player ») ! Avec Narset, Parter of Veils ou Hullbreacher en jeu de votre côté, ciblez l'ADVERSAIRE avec le +1 de Dack pour le forcer à défausser deux cartes (en ne piochant au mieux qu'une carte ou zéro avec Hullbreacher).",
+        "keySynergies": [
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "combo_verrou",
+            "description": "En ciblant l'adversaire avec le +1 de Dack pendant que Hullbreacher est en jeu, vous créez deux Trésors et forcez l'adversaire à défausser deux cartes sans rien piocher."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "combo_verrou",
+            "description": "Cibler l'adversaire avec le +1 de Dack pendant son tour (ou après sa pioche) le force à défausser deux cartes sans piocher."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "moteur_cimetière",
+            "description": "Le +1 de Dack envoie Griselbrand ou Archon of Cruelty au cimetière tout en cherchant vos sorts de réanimation."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
+            "archetype": "Izzet Spells & Tempo",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de filtrage et arme absolue contre les artefacts du cube, incontournable en Izzet."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Splash rouge royal en Grixis Reanimator : son +1 place vos monstres au cimetière tout en creusant vers Reanimate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "anti_pioche",
+            "description": "Punit chaque +1 de Dack en infligeant 2 dégâts (souvent directement sur Dack) tout en construisant un attaquant pour l'achever."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "burn_planeswalker",
+            "description": "Achève immédiatement Dack à 1 de loyauté après qu'il a utilisé son -2 pour voler un artefact."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "anti_pioche",
+            "description": "Vous fait perdre 4 points de vie à chaque activation du +1 de Dack sur vous-même."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (vole Monolithes, Mana Vault, Blightsteel Colossus ou Wurmcoil Engine dès T3)",
+            "Boros Aggro & Equipment (vole Batterskull, Kaldra Compleat et Umezawa's Jitte pour renverser totalement la course)"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy (peu d'artefacts à voler et les menaces à célérité l'éliminent immédiatement)",
+            "Dimir Tempo & Disruption (Orcish Bowmasters et les contre-sorts punissent durement son plan de jeu)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -219,10 +305,57 @@
         "repeatable-crime"
       ],
       "scoreModifier": 0,
-      "analysis": "Dack Fayden · MED RA6 · EN.",
+      "analysis": "Dans un cube Vintage, l'adversaire a presque toujours un artefact à prendre. Le +1 prépare une réanimation ou vide les terrains en trop. Sans défense contre les créatures, il compte sur vos autres cartes.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Volez Sol Ring ou un géant de Tinker, puis triez. Un artefact volé reste à vous même si Dack meurt.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière dès le tour 3."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Sacrifiez l'artefact volé."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "verrou",
+            "description": "Visez l'adversaire : deux défausses et deux Trésors."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "L'adversaire pioche au plus une carte et en défausse deux."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Aucune défense."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches par activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : prend leur meilleure pièce chaque tour ou presque",
+            "Contrôle Azorius : trie plus vite"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : tombe en un tour",
+            "Ramp et Natural Order : rarement d'artefact à voler"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Dack Fayden",

@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Fire // Ice est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux dégâts répartis, ou engager un permanent et piocher.",
     "roles": [
       "synergy_enabler"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 3.8,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -70,27 +70,37 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Dack's Duplicate est un clone à 4 manas parfaitement calibré pour le tour pivot T4 d'un cube rempli de bombes tribales et de seigneurs. En ajoutant la célérité et le détrônement (Dethrone), il transforme n'importe quelle grosse menace adverse ou alliée — Dragon, Ange ou seigneur — en attaquant immédiat plus gros que l'original. Sa limite classique est de dépendre d'une cible intéressante déjà sur le champ de bataille et de rester une carte morte sur un board vide.",
+      "analysis": "Fire // Ice est l'un des éphémères les plus polyvalents du cube : il résout aussi bien les sorties tribales explosives (Elfes, Gobelins, Humains à 1 d'endurance) que le tempo en milieu de partie. Fire offre un 2-pour-1 dévastateur dès le tour 2 contre les dorks et petits seigneurs, tandis qu'Ice se recycle en engageant un terrain en phase d'entretien adverse ou un gros bloqueur avant le tour pivot T4. Sa limite est son plafond de dégâts (2 au total), insuffisant seul contre les créatures midrange à 3+ d'endurance.",
       "pedagogy": {
-        "howToPlay": "Gardez Dack's Duplicate pour copier une créature à fort effet d'arrivée en jeu ou d'attaque afin de profiter immédiatement de la célérité. Souvenez-vous qu'un clone choisit sa créature au moment où il entre en jeu (sans cibler), ce qui contourne Défense talismanique (Hexproof) et Linceul, mais qu'il ne peut pas contourner la règle des légendes si vous copiez votre propre créature légendaire. Profitez de Dethrone lorsque vous êtes derrière aux points de vie pour attaquer et gagner un marqueur +1/+1 gratuit.",
+        "howToPlay": "Contre Elfes, Gobelins ou Humains, conservez Fire pour un 2-pour-1 sur deux créatures à 1 d'endurance (comme Llanowar Elves + Elvish Mystic ou Goblin Lackey + Legion Loyalist). Contre contrôle ou ramp, lancez Ice pendant l'étape d'entretien adverse pour engager un terrain clé (Gaea's Cradle, Ancient Tomb ou une source colorée manquante) et ralentir son développement d'un tour tout en piochant. Avec Snapcaster Mage ou Goblin Electromancer, notez que le coût de la moitié choisie est réduit et facile à rejouer.",
         "keySynergies": [
           {
-            "cardName": "Terror of the Peaks",
-            "synergyType": "Combo de dégâts",
-            "description": "Copier votre propre Terror of the Peaks (non-légendaire !) déclenche l'original pour 5 dégâts directs, puis le clone attaque immédiatement avec la célérité et Dethrone."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Permet de rejouer Fire ou Ice depuis le cimetière selon le besoin du moment (nettoyer deux petits corps ou recycler en tempo)."
           },
           {
-            "cardName": "Glorybringer",
-            "synergyType": "Cible de copie",
-            "description": "Entre en copie de Glorybringer non-légendaire avec célérité et peut immédiatement s'exerter pour infliger 4 dégâts à une créature adverse."
+            "cardName": "Archmage Emeritus",
+            "synergyType": "Moteur de pioche",
+            "description": "Transforme Ice en pioche de deux cartes pour 2 manas ou Fire en removal 2-pour-1 qui se remplace."
           },
           {
-            "cardName": "Atraxa, Grand Unifier",
-            "synergyType": "Cible de copie",
-            "description": "Copier une Atraxa adverse vous fait piocher 4 à 5 cartes immédiatement tout en mettant une 7/7 vol, lien de vie, célérité en attaque."
+            "cardName": "Goblin Electromancer",
+            "synergyType": "Réduction de coût",
+            "description": "Réduit Fire à {R} et Ice à {U}, rendant la carte extrêmement fluide dans les tours de tempo."
           }
         ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Sorciers Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Éphémère flexible qui déclenche tous les moteurs de sorts, gère les petits tribaux et se cycle sans jamais être mort."
+          },
           {
             "colors": [
               "U",
@@ -100,44 +110,34 @@
             "archetype": "Temur/5-Color Dragons Ramp & Bombes",
             "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Copier un Dragon clé (Terror of the Peaks, Glorybringer, Miirym) avec la célérité crée des tours explosifs."
-          },
-          {
-            "colors": [
-              "U",
-              "R"
-            ],
-            "archetype": "Izzet Sorciers Spells & Tempo",
-            "grade": "C+",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Carte flexible qui copie la meilleure bombe adverse ou double un moteur comme Archmage Emeritus."
+            "comment": "Freine les sorties aggro adverses tout en lissant la pioche grâce à Ice en attendant les gros Dragons."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Swords to Plowshares",
-            "synergyType": "Removal ciblé",
-            "description": "Élimine le clone pour 1 mana après son entrée, ou supprime la seule bonne créature du board en réponse à son lancement pour le forcer à copier une créature faible."
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe de sorts",
+            "description": "Augmente le coût des deux moitiés à 3 manas et empêche Fire seul de tuer une Thalia 2/1 si un seigneur la buffe."
           },
           {
-            "cardName": "Counterspell",
+            "cardName": "Unsettled Mariner",
+            "synergyType": "Taxe de ciblage",
+            "description": "Taxe de {1} supplémentaire chaque cible de Fire (soit {2} si vous divisez sur deux cibles !) ou la cible d'Ice."
+          },
+          {
+            "cardName": "Spell Pierce",
             "synergyType": "Anti-sort",
-            "description": "Un échange de 2 manas contre 4 particulièrement punitif sur un sort qui demande déjà un board développé."
-          },
-          {
-            "cardName": "Go for the Throat",
-            "synergyType": "Removal ciblé",
-            "description": "Gère immédiatement la copie non-artefact avant qu'elle ne puisse attaquer avec la célérité."
+            "description": "Contre facilement Fire ou Ice en début de partie pour 1 seul mana."
           }
         ],
         "matchups": {
           "favorable": [
-            "Temur/5-Color Dragons Ramp & Bombes : regorge de cibles colossales à copier pour 4 manas avec la célérité.",
-            "Orzhov/Mono-W Anges & Clercs : copier une Baneslayer Angel ou Lyra Dawnbringer avec célérité renverse la course aux points de vie."
+            "Golgari Elfes Ramp & Swarm : Fire nettoie deux mana dorks T2 et brise totalement le plan ramp adverse.",
+            "Rakdos Gobelins Aggro & Burn : punit les créatures X/1 (Goblin Lackey, Skirk Prospector, Legion Loyalist) en éphémère."
           ],
           "unfavorable": [
-            "Rakdos Gobelins Aggro & Burn : peu de cibles rentables pour 4 manas à part Muxus ou Krenko, et trop lent contre une sortie agressive.",
-            "Izzet Sorciers Spells & Tempo (contrôle) : souvent bloqué en main face à un board quasi vide."
+            "Gruul Loups & Garous Midrange : les corps à 3+ d'endurance limitent la carte à un simple Ice de temporisation.",
+            "Orzhov/Mono-W Anges & Clercs : les anges à haute endurance ignorent Fire et imposent de miser sur Ice."
           ]
         }
       },
@@ -157,21 +157,54 @@
         "cantrip"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux petites créatures pour une carte, ou un tour gagné sans perdre de carte. Les deux moitiés servent dans tous les matchups. La carte bleu-rouge la plus souple à deux manas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Engagez un terrain à l'entretien adverse au tour 2 ou 3. Exilée pour Force of Will, elle compte comme une carte bleue.",
+        "keySynergies": [
           {
-            "colors": [
-              "R",
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Force of Will",
+            "synergyType": "carte bleue",
+            "description": "Une carte à exiler sans regret."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Les deux moitiés sont disponibles."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un corps et deux dégâts."
+          },
+          {
+            "cardName": "Splinter Twin",
+            "synergyType": "combo",
+            "description": "Engage le bloqueur ou la source du removal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "La moitié Ice déclenche, la moitié Fire le tue."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Elle l'engage un tour, sans plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : deux pour un",
+            "Mono-Green Ramp & Natural Order : deux elfes",
+            "Dimir / Grixis Tempo & Disruption : tue Bowmasters et son jeton"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : un tour gagné seulement",
+            "Izzet / Grixis Storm : pareil"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -273,21 +306,75 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fire // Ice est un couteau suisse tempo emblématique des decks Izzet : Fire nettoie les accélérateurs à 1 mana (Birds of Paradise, Llanowar Elves) ou deux petites menaces agressives, tandis qu'Ice ralentit le tour pivot adverse (T3-T4) en engageant un terrain ou un bloqueur tout en se remplaçant. Sa force réside dans sa flexibilité absolue à deux manas qui ne laisse jamais de carte morte en main, même si aucun des deux modes n'a l'impact brut des meilleures cartes du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez Ice durant l'étape d'entretien adverse pour engager son terrain de couleur clé (ou un terrain à double mana comme Ancient Tomb) et le priver d'un sort à son tour, ou en début de combat pour neutraliser son meilleur attaquant. Gardez Fire pour casser un accélérateur tour 1-2 ou finir un planeswalker affaibli, et profitez de son coût réduit pour déclencher vos payoffs de sorts.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Chaque moitié lancée à deux manas produit un jeton Élémentaire, transformant Ice en cantrip qui développe aussi le plateau."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "value",
+            "description": "Permet de rejouer l'une ou l'autre moitié depuis le cimetière selon le besoin du moment : nettoyer la table avec Fire ou temporiser avec Ice."
+          },
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "payoff",
+            "description": "Retire un marqueur glace à bas coût tout en freinant l'adversaire le temps de retourner la créature."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Sort modal peu coûteux qui déclenche les moteurs de sorts tout en gérant le tempo ou les dorks T1."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "C",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable en splash rouge (Jeskai) comme cantrip interactif pour gagner un tour contre les menaces rapides."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit la pioche d'Ice par un dégât et un marqueur sur l'Armée d'Orques, tout en survivant à un partage de dégâts si un autre cible est visée."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Empêche de lancer Ice en éphémère à l'entretien ou au début du combat adverse, neutralisant la moitié de son intérêt tactique."
+          },
+          {
+            "cardName": "Spellskite",
+            "synergyType": "protection",
+            "description": "Peut rediriger les dégâts de Fire ou le ciblage d'Ice pour deux points de vie ou un mana bleu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (Fire élimine souvent deux accélérateurs à 1 d'endurance en un seul sort pour un 2-pour-1 net)",
+            "Boros Aggro & Equipment (Fire gère les créatures à 1-2 d'endurance et Ice fait perdre une phase de combat décisive)"
+          ],
+          "unfavorable": [
+            "Azorius Control (Fire manque souvent de cibles pertinentes et 2 dégâts ne menacent guère leurs planeswalkers)",
+            "Dimir Reanimator (inefficace contre des monstres surdimensionnés comme Griselbrand ou Archon of Cruelty)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

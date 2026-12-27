@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Quatre dégâts et la meilleure de quatre cartes.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.8,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -67,21 +67,75 @@
         "draft-signpost"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Prophetic Bolt est un éphémère Izzet à 5 manas qui inflige 4 dégâts à n'importe quelle cible tout en creusant les 4 cartes du dessus de votre bibliothèque. Dans un cube vintage non-powered au tour pivot T3.5, son coût de 5 manas est très exigeant et le réserve aux decks contrôle capables de tenir la table jusqu'au tour 5 pour convertir leur mana libre en avantage de cartes et en portée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez votre mana ouvert pour menacer un contre-sort (Counterspell, Mana Drain), puis lancez Prophetic Bolt à la fin du tour adverse s'il n'a rien joué de critique. Notez que le sort met la carte choisie en main sans la piocher, ce qui contourne entièrement les punitions de pioche comme Sheoldred, the Apocalypse ou Orcish Bowmasters.",
+        "keySynergies": [
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "payoff",
+            "description": "Rejouer Prophetic Bolt gratuitement à la fin du tour adverse génère un renversement de tempo énorme : une 5/6, 4 dégâts et une sélection de 4 cartes."
+          },
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "enabler",
+            "description": "Réduit le coût de Prophetic Bolt à 4 manas, le rendant nettement plus jouable autour du tour pivot."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "value",
+            "description": "Permet de réutiliser Prophetic Bolt en fin de partie pour clore la partie au burn tout en filtrant le dessus du deck."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Trop lourd pour les versions tempo rapides, mais correct comme sommet de courbe dans une version contrôle."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "D-",
+            "archetype": "Azorius Control",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "En splash rouge (Jeskai Control), offre une excellente fin de tour qui gère un planeswalker tout en trouvant la réponse suivante."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange un contre à 2 manas contre un sort à 5 manas, créant un écart de tempo souvent fatal."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Exile gratuitement Prophetic Bolt si vous le lancez durant votre propre tour, ou pour 3 manas pendant le tour adverse."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Interdit de lancer Prophetic Bolt en éphémère pendant le tour adverse, détruisant toute sa flexibilité de deck contrôle."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion (gère des menaces à 4 d'endurance ou des planeswalkers tout en maintenant l'avantage en cartes dans les parties longues)",
+            "Golgari Rock & Survival (les 4 dégâts abattent les moteurs de valeur et la sélection de cartes aide à gagner la guerre d'usure)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (bien trop lent à 5 manas face à une sortie agressive qui ferme la partie vers le tour 4)",
+            "Dimir Tempo & Disruption (vulnérable aux contre-sorts économiques et à la défausse ciblée avant même d'atteindre 5 manas)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.9).",
+    "summary": "Deux tours pour le prix d'un, si personne ne la tue.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 5,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -74,21 +74,65 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de tempo et de mana surpuissant en Simic Ramp/Midrange, Prophet of Kruphix double virtuellement votre nombre de tours dès qu'elle survit à une étape de dégagement adverse. À 5 manas pour une 2/3 sans valeur immédiate, elle est risquée dans un cube au tour pivot T3.5 bourré de removals à 1-2 manas, mais non gérée, elle rend la partie ingagnable en vous permettant de déployer vos créatures en Flash tout en gardant vos contres ouverts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la jouez jamais à découvert au tour 5 contre un adversaire ayant du mana rouge ou noir ouvert si vous pouvez attendre un tour pour la protéger avec un contre-sort (ou la poser en fin de tour via un tutor/flash). Une fois en jeu, jouez vos créatures en fin de tour adverse pour esquiver les sweepers de rituel, et gardez toujours votre mana dégagé pendant le tour adverse pour menacer à la fois vos contres et vos menaces en Flash.",
+        "keySynergies": [
+          {
+            "cardName": "Mystic Confluence",
+            "synergyType": "contrôle_instant",
+            "description": "Profite pleinement du dégagement des terrains à chaque tour adverse pour contrer ou piocher sans jamais ralentir votre développement de créatures."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "pioche_créature",
+            "description": "Se lance en Flash pendant le tour adverse pour recharger immédiatement la main et alimenter l'effet boule de neige de la Prophétesse."
+          },
+          {
+            "cardName": "Venser, Shaper Savant",
+            "synergyType": "tempo_créature",
+            "description": "Créature interactive qui devient encore plus oppressante quand vos terrains se dégagent à chaque tour pour la lancer et la rentabiliser."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
-            "grade": "B",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Carte à plafond énorme dans les versions Simic riches en créatures ETB et contre-sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal_économique",
+            "description": "Tue Prophet of Kruphix (2/3) en éphémère pour 1 mana avant qu'elle ne puisse dégager vos terrains au tour suivant, créant un énorme tempo négatif."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "verrou_flash",
+            "description": "Annule totalement sa capacité à lancer des créatures avec le Flash et peut la renvoyer en main tout en piochant."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal_économique",
+            "description": "L'exile immédiatement pour un mana avant la moindre valeur générée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (si elle résout, jouer vos menaces en Flash en fin de tour neutralise leurs sweepers et contre-sorts)",
+            "Golgari Rock & Survival (submerge les decks midrange lents en jouant deux fois plus de sorts par cycle)"
+          ],
+          "unfavorable": [
+            "Izzet Spells & Tempo (trop facile à punir pour 1-2 manas avec du burn avant le premier dégagement)",
+            "Boros Aggro & Equipment (à 5 manas pour un corps 2/3, elle arrive souvent trop tard face à une sortie agressive)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

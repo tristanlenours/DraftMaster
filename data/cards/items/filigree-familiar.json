@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Un 2/2 qui rend deux points de vie et pioche en mourant.",
     "roles": [
       "card_advantage"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 3.8,
+      "parity": 3.4,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,74 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Filigree Familiar joue un rôle de stabilisateur incolore contre les départs agressifs (2 points de vie, un bloqueur 2/2 et une carte à la mort) tout en servant de carburant à Tinker ou aux moteurs de sacrifice. Dans un cube Vintage non-powered au tour pivot T3.5, son impact brut reste toutefois modeste et il s'intègre surtout comme 23e carte ou pièce de synergie artefact/sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le au tour 3 pour freiner Boros ou Gruul et échangez-le volontiers au combat afin de déclencher la pioche. Si vous jouez Tinker ou Goblin Bombardment, gardez la possibilité de le sacrifier en réponse à un sort d'exil comme Swords to Plowshares pour ne jamais perdre la carte.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "Moteur / Sacrifice",
+            "description": "Sacrifier Filigree Familiar en coût de Tinker déclenche sa capacité de mort, vous faisant piocher une carte en plus d'aller chercher Blightsteel Colossus ou Wurmcoil Engine."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Outlet de sacrifice",
+            "description": "Permet de le sacrifier à tout moment pour 1 dégât et une pioche, tout en esquivant les removals qui exilent."
+          },
+          {
+            "cardName": "Daretti, Ingenious Iconoclast",
+            "synergyType": "Synergie Artefact",
+            "description": "Offre un artefact facile à sacrifier sur le -1 de Daretti sans perdre de carte en main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de sacrifice idéale pour Tinker puisqu'il vous rend une carte en mourant tout en temporisant contre aggro."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bon corps à sacrifier pour piocher et gagner 2 points de vie, même si son coût de 3 manas est un peu lourd pour la courbe."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil ciblé",
+            "description": "Exile le renard pour 1 mana sans déclencher la pioche à la mort, réduisant son impact à un simple gain de vie."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "Remplace sa mise au cimetière par l'exil, vous privant totalement de la pioche."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-pioche",
+            "description": "Punit immédiatement la carte piochée au décès tout en générant un bloqueur et un dégât gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : les 2 points de vie, le bloqueur et la pioche freinent efficacement leur course aux points de vie.",
+            "Gruul Haste & Stompy : absorbe une attaque ou bloque un accélérateur tout en remplaçant la carte."
+          ],
+          "unfavorable": [
+            "Azorius Control : son corps 2/2 n'exerce aucune pression réelle et risque l'exil sur Swords to Plowshares ou Solitude.",
+            "Dimir Reanimator : bien trop lent et non interactif face à un monstre réanimé dès les tours 1 à 3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -184,10 +238,58 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Filigree Familiar · CMR 308 · EN.",
+      "analysis": "Trois avantages modestes pour trois manas incolores. Personne n'est content de l'attaquer. Une excellente pièce de liant pour les artefacts, le sacrifice et la réanimation légère.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Bloquez avec, sacrifiez-le, ramenez-le. Le rare trois manas défensif que tous les decks peuvent jouer.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "boucle",
+            "description": "Une carte à chaque échange."
+          },
+          {
+            "cardName": "Birthing Pod",
+            "synergyType": "sacrifice",
+            "description": "Une carte et une créature à quatre manas."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Une carte en plus du géant."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Une carte et deux points de vie par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Aucune carte."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "La pioche déclenche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : un blocage, deux points et une carte",
+            "Boros agression et initiative : même chose",
+            "Contrôle Azorius : deux pour un"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucune pression",
+            "Réanimation : trop petit"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Familier de filigrane",

@@ -5,6 +5,7 @@ import { generateCubeSuggestionsReport } from "../src/cards/cube-upgrade-advisor
 import { assignRelativeTiers } from "../src/cards/relative-tier-engine.ts";
 import { refreshDerivedTierText, refreshScoreMentions } from "../src/cards/derived-tier-text.ts";
 import { writeMasterCatalog } from "../src/cards/master-catalog-build.ts";
+import { withCuratorNotes } from "./lib/card-knowledge.mjs";
 import {
   UNTAPPED_ELO_CONTRADICTION_RULE,
   detectUntappedEloContradiction,
@@ -455,7 +456,13 @@ for (const cfg of cubeConfigs) {
     edhrecTribalForCube,
   );
   const suggestionsPath = resolve(rootDir, cfg.dir, "cube-suggestions.json");
-  writeFileSync(suggestionsPath, JSON.stringify(suggestionsReport, null, 2) + "\n", "utf8");
+  const notesPath = resolve(rootDir, cfg.dir, "maybeboard-notes.json");
+  const curatorNotes = existsSync(notesPath) ? JSON.parse(readFileSync(notesPath, "utf8")) : null;
+  const publishedSuggestions = {
+    ...suggestionsReport,
+    maybeboard: withCuratorNotes(suggestionsReport.maybeboard, curatorNotes),
+  };
+  writeFileSync(suggestionsPath, JSON.stringify(publishedSuggestions, null, 2) + "\n", "utf8");
   console.log(
     `✅ Generated suggestions ${suggestionsPath} (${suggestionsReport.stats.totalUpgrades} upgrades [${suggestionsReport.stats.recentUpgradesCount} récents <3 ans, ${suggestionsReport.stats.benchmarkMatchesCount} benchmark matches], ${suggestionsReport.stats.totalMaybeboard} maybeboard)`,
   );

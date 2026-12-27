@@ -35,7 +35,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 4.0).",
+    "summary": "Sept cartes pour chacun, jusqu'à la fin du tour.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -44,10 +44,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -64,20 +64,59 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Vous choisissez le moment : l'adversaire, lui, n'a souvent pas de mana pour profiter des siennes. Avec un verrou de pioche, il se retrouve sans main. Cinq manas, ou bien moins avec les moteurs d'artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Activez-la avec du mana disponible, à votre tour. En fin de tour, chacun reprend sa main d'origine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 4.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "L'adversaire exile sa main et pioche une carte."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "verrou",
+            "description": "Six ou sept Trésors."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Sept cartes par tour."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Au tour 3, sept cartes."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Sept flèches."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Et l'adversaire en trouvera une parmi ses sept cartes."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Activez-la en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : ils n'ont pas le mana pour en profiter",
+            "Mono-Green Ramp & Natural Order : pareil",
+            "Gruul / Jund Lands & Dark Depths : pareil"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : jouent leurs sorts à un mana",
+            "Izzet / Grixis Storm : sept cartes à vitesse d'éphémère peuvent leur suffire"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

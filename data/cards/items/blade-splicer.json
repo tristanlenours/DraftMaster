@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 14.0).",
+    "summary": "Une 1/1 et un Golem 3/3 initiative pour trois manas.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3,
       "developing": 4.2,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,53 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Quatre points de force sur deux corps, qui bloquent aussi bien qu'ils attaquent. Le clignotement ajoute un Golem à chaque fois. Solide partout, spectaculaire nulle part.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Protégez l'Artisan si le combat dépend de l'initiative du Golem. Le Golem est un artefact, avec les avantages et les risques.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 14.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second Golem en fin de tour."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "La 1/1 devient deux cartes, le Golem reste."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "énergie",
+            "description": "Deux énergies d'un coup."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un Golem par sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue la 1/1, et le Golem perd l'initiative."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Détruit le Golem et tue l'Artisan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : un excellent bloqueur",
+            "Dimir / Grixis Tempo & Disruption : un renvoi ne suffit pas"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sans interaction",
+            "Dimir / Grixis Reanimator : trop petit"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -106,20 +139,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Blade Splicer offre 4 de force répartis sur deux corps pour 3 manas, dont un Golem 3/3 initiative qui domine la plupart des combats autour du tour pivot (T3-T4). C'est l'une des cibles de blink les plus rentables du cube : chaque clignotement génère un nouveau 3/3 initiative permanent qui résiste au removal sur le corps principal.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Protégez la 1/1 au combat : tant qu'elle reste en jeu, vos Golems gardent l'initiative, rendant les attaques au sol très difficiles pour l'adversaire. Avec un sort de blink en main, gardez Ephemerate pour répondre à un removal sur la 1/1 : vous sauvez Blade Splicer, créez un deuxième Golem 3/3 et en créez un troisième au Rebond !",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo",
+            "description": "Pour 1 mana blanc, transforme Blade Splicer en trois Golems 3/3 initiative en deux tours tout en esquivant un removal ciblé."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Synergie",
+            "description": "Arrive en flash au tour 4, clignote Blade Splicer pour ajouter un deuxième 3/3 initiative et met 10 de force sur le plateau."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Synergie",
+            "description": "Clignote Blade Splicer dès le tour suivant pour doubler l'armée de Golems tout en ajoutant une pression volante 3/1."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Cible de choix pour Ephemerate, Flickerwisp et Restoration Angel, inondant le plateau de 3/3 initiative."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "F",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Deux corps efficaces au tour 3 qui stabilisent le sol et profitent des anthems ou de Gaea's Cradle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Punition",
+            "description": "Le -2 de Dack Fayden vole directement le jeton Golem 3/3 (qui est un artefact !), renversant totalement le plateau."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Anti-artefact",
+            "description": "Un 2-pour-1 dévastateur : détruit le Golem artefact ET inflige 2 dégâts à la 1/1 Blade Splicer avec un seul sort !"
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punition",
+            "description": "Tue la 1/1 à l'arrivée en jeu, privant immédiatement le Golem de sa capacité d'initiative."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Haste : un 3/3 initiative au tour 3 bloque net la majorité des attaquants au sol à 1-3 manas.",
+            "Dimir Tempo & Disruption : résiste bien aux removals 1-pour-1 puisqu'il faut deux cartes pour nettoyer la 1/1 et le Golem 3/3."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Rakdos Midrange : Kolaghan's Command, Abrade et Dack Fayden exploitent le type artefact du Golem pour générer des échanges catastrophiques.",
+            "Azorius Control : un sweeper (Supreme Verdict) efface simultanément la Splicer et tous ses Golems sans valeur résiduelle."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -136,10 +224,58 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Blade Splicer · NPH 4 · EN.",
+      "analysis": "Quatre points de force sur deux corps, qui bloquent aussi bien qu'ils attaquent. Le clignotement ajoute un Golem à chaque fois. Solide partout, spectaculaire nulle part.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Protégez l'Artisan si le combat dépend de l'initiative du Golem. Le Golem est un artefact, avec les avantages et les risques.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second Golem en fin de tour."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "La 1/1 devient deux cartes, le Golem reste."
+          },
+          {
+            "cardName": "Guide of Souls",
+            "synergyType": "énergie",
+            "description": "Deux énergies d'un coup."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un Golem par sacrifice."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue la 1/1, et le Golem perd l'initiative."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Détruit le Golem et tue l'Artisan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux menaces pour un contre",
+            "Gobelins et jetons : un excellent bloqueur",
+            "Tempo Dimir : un renvoi ne suffit pas"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans interaction",
+            "Réanimation : trop petit"
+          ]
+        }
+      }
     }
   }
 }

@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 15.0).",
+    "summary": "Un artefact détruit, ou deux dégâts célérité s'il n'y en a pas.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 2.2,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 3,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,70 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un Satyre 2/2 modal qui détruit un artefact à son arrivée ou gagne la célérité. C'est l'une des cartes les plus faibles de cedric_cube (Tier F) : sa polyvalence est largement éclipsée par Abrade, Embereth Shieldbreaker, Goblin Cratermaker ou Kolaghan's Command, et une 2/2 célérité pour 3 manas est très loin du standard Vintage non-powered. Elle ne trouve sa place qu'en carte de réserve ou de 23e slot contre Tinker, les Monolithes et les équipements de Stoneforge Mystic.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez en deck principal que si vous manquez cruellement de réponses aux artefacts ; sinon, gardez-le en réserve pour le rentrer contre Tinker, Mono-U Artefacts ou Boros Equipment. Visez en priorité les accélérateurs (Mana Vault, Grim Monolith, Thran Dynamo) ou les équipements majeurs (Umezawa's Jitte, Batterskull, Skullclamp), mais rappelez-vous qu'il ne peut PAS détruire The One Ring ni Kaldra Compleat qui sont indestructibles. Le mode célérité ne sert qu'en dernier recours pour achever un adversaire ou un planeswalker à 2 points de loyauté.",
+        "keySynergies": [
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "enabler",
+            "description": "Clignoter Irreverent Revelers permet de détruire un second artefact clé contre les decks Tinker ou Equipment."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Une fois l'artefact adverse détruit, le corps 2/2 peut être recyclé en pioche si vous le réduisez en combat ou via un outlet."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "D-",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Option de réserve correcte contre les accélérateurs artefacts et équipements, mais trop faible pour le deck principal."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
             "grade": "F",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Courbe à 3 manas trop encombrée de meilleures menaces ; utile uniquement en side contre Tinker ou Batterskull."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "counter",
+            "description": "Indestructible : Irreverent Revelers est totalement impuissant face à l'un des meilleurs équipements du cube."
+          },
+          {
+            "cardName": "The One Ring",
+            "synergyType": "counter",
+            "description": "Également indestructible, il ignore la destruction d'artefact et vous enterre sous la pioche."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Surclasse largement une 2/2 pour 3 manas en board et en tempo dès le tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp, où détruire un Grim Monolith, Mana Vault ou Basalt Monolith au tour 3 brise leur courbe.",
+            "Boros Aggro & Equipment, si vous parvenez à casser Umezawa's Jitte ou Batterskull tout en posant un bloqueur 2/2."
+          ],
+          "unfavorable": [
+            "Azorius Control sans artefacts clés, où une 2/2 célérité pour 3 manas est quasiment une carte morte.",
+            "Dimir Reanimator, qui ignore totalement ce niveau de pression trop lente."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

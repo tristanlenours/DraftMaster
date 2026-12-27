@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.7).",
+    "summary": "Deux manas pour ramener une créature, chez chaque joueur. Symétrique, donc à préparer.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.8,
+      "developing": 4.4,
+      "parity": 3.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,48 @@
         "reanimate-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Aux deux premiers tours, le cimetière adverse est vide et Exhume vaut Animate Dead sans enchantement fragile. Plus tard, il faut regarder en face avant de lancer. Aucune cible n'est désignée, ce qui passe à travers certaines réponses.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Le plus tôt possible, avant que l'adversaire ne perde une créature. Si la sienne est meilleure que la vôtre, exilez-la d'abord ou attendez.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 23.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Tour 1 puis tour 2 : votre monstre contre un cimetière vide."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "réanimation",
+            "description": "Il fait sacrifier la créature que l'adversaire vient de ramener."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "défausse",
+            "description": "Dépose un ou deux monstres au premier tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "N'exile que ce qui arrive sans être lancé : votre monstre."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "symétrie",
+            "description": "Évoquée plus tôt, elle attend au cimetière adverse et exile votre créature en revenant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : ils n'ont pas de créature à ramener",
+            "Mono-Blue / Colorless Artifacts & Tinker : même avantage"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : leur monstre vaut le vôtre",
+            "Azorius Blink / Value : leurs créatures à effet d'arrivée en profitent"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -178,10 +206,52 @@
         "reanimate-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Réanimation. Soutien pour Anges et résurrection. Exhume · JMP 230 · EN.",
+      "analysis": "Aux deux premiers tours, le cimetière adverse est vide et Exhume vaut Animate Dead sans enchantement fragile. Plus tard, il faut regarder en face avant de lancer. Aucune cible n'est désignée, ce qui passe à travers certaines réponses.",
       "tier": "B-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Le plus tôt possible, avant que l'adversaire ne perde une créature. Si la sienne est meilleure que la vôtre, exilez-la d'abord ou attendez.",
+        "keySynergies": [
+          {
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Tour 1 puis tour 2 : votre monstre contre un cimetière vide."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "réanimation",
+            "description": "Il fait sacrifier la créature que l'adversaire vient de ramener."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "défausse",
+            "description": "Dépose un ou deux monstres au premier tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "N'exile que ce qui arrive sans être lancé : votre monstre."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "symétrie",
+            "description": "Évoquée plus tôt, elle attend au cimetière adverse et exile votre créature en revenant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : ils n'ont pas de créature à ramener",
+            "Tinker et artefacts : même avantage"
+          ],
+          "unfavorable": [
+            "Réanimation : leur monstre vaut le vôtre",
+            "Blink et Kiki-Jiki : leurs créatures à effet d'arrivée en profitent"
+          ]
+        }
+      }
     }
   }
 }

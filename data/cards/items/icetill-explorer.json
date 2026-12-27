@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Edge of Eternities (2025) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1491, 36614 picks).",
+    "summary": "Un terrain de plus par tour, depuis la main ou le cimetière, et une carte meulée à chaque fois.",
     "roles": [
       "mana_ramp",
       "synergy_enabler"
@@ -55,10 +55,10 @@
     "ceilingRating": 6.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.2,
-      "developing": 3.3,
-      "parity": 3.1,
-      "behind": 2.7
+      "opening": 1.4,
+      "developing": 4.6,
+      "parity": 5,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -74,10 +74,63 @@
         "extra-land"
       ],
       "scoreModifier": 8,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Oracle et Crucible dans une 2/4 : après elle, vous ne manquez plus jamais de terrains. Chaque terrain meule, donc en fournit d'autres. Le meilleur quatre manas du deck Terrains.",
       "tier": "A",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Posez-la avant le terrain du tour, fetchland au cimetière si possible. Avec Strip Mine, deux terrains adverses par tour.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "cimetière",
+            "description": "Deux terrains détruits par tour."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Deux 5/3 par tour."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "landfall",
+            "description": "Deux à quatre Trésors par tour."
+          },
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "landfall",
+            "description": "Trois déclenchements facilement."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide votre réserve de terrains."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana contre un moteur."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien n'arrive au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : gagne toute attrition",
+            "Dimir / Grixis Tempo & Disruption : une 2/4 qu'ils tuent mal",
+            "Mono-Green Ramp & Natural Order : détruit leurs terrains"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : quatre manas",
+            "Boros / Red Aggro & Initiative : si vous êtes déjà derrière"
+          ]
+        }
+      }
     }
   }
 }

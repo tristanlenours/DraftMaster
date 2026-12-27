@@ -46,7 +46,7 @@
     "titou_tribal"
   ],
   "objectiveAnalysis": {
-    "summary": "Sword Coast Serpent est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un renvoi à deux manas, puis un gros Serpent difficile à bloquer.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.4,
+      "developing": 3.4,
+      "parity": 4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -70,26 +70,9 @@
       ],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Sublime Epiphany est le sort de fin de partie ultime des decks bleus du cube (Tier A) : un éphémère à 6 manas capable de combiner jusqu'à cinq effets simultanés pour un 3-pour-1 ou 4-pour-1 décisif. Dans un cube riche en capacités déclenchées majeures (Atraxa, Miirym, Terror of the Peaks, Muxus) et en grosses créatures à copier, pouvoir contrer un sort, renvoyer un permanent, copier votre meilleure créature et piocher une carte en une seule résolution renverse n'importe quelle partie. Son seul vrai frein est son coût de {4}{U}{U} qui demande de stabiliser le début de partie.",
+      "analysis": "Sword Coast Serpent est un sort de renvoi à deux manas au début, puis un Dragon à sept manas qui devient imblocable si vous avez lancé un sort non-créature dans le tour. Une seule carte couvre donc deux moments de la partie. Son type Dragon l'ouvre aux soutiens de cette tribu.",
       "pedagogy": {
-        "howToPlay": "Attendez le moment où l'adversaire lance un sort important (ou déclenche une grosse capacité) pour maximiser le nombre de modes en une fois — si vous avez déjà une créature à effet d'arrivée sur table (Aether Channeler, Snapcaster Mage, Venser), la copier devient un bonus énorme. Règle cruciale : si vous choisissez plusieurs modes qui ciblent, faites attention à ce qu'au moins une cible reste légale à la résolution ; en revanche, si l'adversaire n'a pas de sort sur la pile mais que vous voulez jouer proactif en fin de tour, vous pouvez simplement choisir « bounce + copie + pioche » ! Contre Cavern of Souls, ne choisissez pas le mode contre-sort (inutile) et privilégiez le contre de capacité déclenchée (ex. Muxus ou Atraxa) + bounce.",
-        "keySynergies": [
-          {
-            "cardName": "Snapcaster Mage",
-            "synergyType": "combo",
-            "description": "Copier Snapcaster Mage avec Sublime Epiphany vous permet de rejouer un autre éphémère du cimetière dans la foulée — et Snapcaster peut même rejouer Sublime Epiphany en très fin de partie."
-          },
-          {
-            "cardName": "Aether Channeler",
-            "synergyType": "synergy",
-            "description": "Cible de copie idéale : le jeton créé vous offre un nouveau bounce, une pioche ou un jeton Oiseau en plus des modes de l'Épiphanie."
-          },
-          {
-            "cardName": "Galazeth Prismari",
-            "synergyType": "ramp",
-            "description": "Accélère vers les 6 manas via ses Trésors et permet de garder Sublime Epiphany ouvert dès le T4-T5."
-          }
-        ],
+        "howToPlay": "Lancez l'aventure tôt, en réponse à un renfort ou sur une créature coûteuse, et gardez le Serpent en exil pour plus tard. Quand il est en jeu, lancez un petit sort avant l'attaque pour le rendre imblocable. Sa grosse face n'a pas le vol, malgré son type.",
         "archetypeFit": [
           {
             "colors": [
@@ -97,49 +80,57 @@
               "R"
             ],
             "archetype": "Izzet Sorciers Spells & Tempo",
-            "grade": "A",
+            "grade": "B",
             "winrateOrScore": "Score 23.6",
-            "comment": "Sommet de courbe éphémère qui récompense le jeu réactif et copie des Sorciers à effets d'arrivée (Snapcaster, Venser, Aether Channeler)."
+            "comment": "Tempo au début, finisseur ensuite, et beaucoup de petits sorts pour l'aider."
           },
           {
             "colors": [
-              "W",
-              "U",
-              "B",
               "R",
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "5-Color Chromatic Legends & Domain",
-            "grade": "A-",
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B-",
             "winrateOrScore": "Score 23.6",
-            "comment": "S'alimente facilement grâce au ramp et crée des tours absurdes en copiant Atraxa ou une autre bombe multicolore."
+            "comment": "Une réponse précoce dans un deck qui en manque."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Dragonlord's Servant",
+            "synergyType": "Réduction",
+            "description": "Fait coûter le Serpent un mana de moins ; l'aventure, elle, n'est pas un sort de Dragon."
+          },
+          {
+            "cardName": "Consider",
+            "synergyType": "Déclencheur",
+            "description": "Un sort non-créature à un mana suffit pour le rendre imblocable."
+          },
+          {
+            "cardName": "Miirym, Sentinel Wyrm",
+            "synergyType": "Tribu",
+            "description": "Arrive en double exemplaire, et un seul sort les rend tous deux imblocables."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Teferi, Time Raveler",
-            "synergyType": "hate",
-            "description": "Rend Sublime Epiphany impossible à lancer pendant le tour adverse, désactivant ses deux modes de contre."
+            "cardName": "Doom Blade",
+            "synergyType": "Removal",
+            "description": "Deux manas contre sept."
           },
           {
-            "cardName": "Force of Will",
-            "synergyType": "hate",
-            "description": "Punit un investissement massif de 6 manas pour 0 mana et protège la menace adverse décisive."
-          },
-          {
-            "cardName": "Counterspell",
-            "synergyType": "hate",
-            "description": "Échange 2 manas contre 6 manas et empêche totalement la cascade de valeur."
+            "cardName": "Reclamation Sage",
+            "synergyType": "Effet d'arrivée",
+            "description": "Renvoyer une créature qui agit en arrivant aide l'adversaire."
           }
         ],
         "matchups": {
           "favorable": [
-            "Contre Temur/5-Color Dragons et 5-Color Legends, où elle contre une bombe (ou son déclencheur d'arrivée), renvoie un permanent et copie votre meilleure créature.",
-            "Contre Mardu Vampires et Gruul Loups en milieu/fin de partie, où un 4-pour-1 scelle immédiatement la victoire."
+            "Contre Temur/5-Color Dragons Ramp & Bombes : renvoyer un Dragon à six manas fait gagner un tour."
           ],
           "unfavorable": [
-            "Contre Rakdos Gobelins et Mono-W Humains, qui peuvent vous tuer avant que vous n'atteigniez 6 manas.",
-            "Contre Contrôle Bleu avec des contres bon marché (Counterspell, Spell Pierce, Force of Will) qui gagnent la bataille de la pile."
+            "Contre Rakdos Gobelins Aggro & Burn : renvoyer un Gobelin à un mana n'arrête pas l'attaque."
           ]
         }
       },

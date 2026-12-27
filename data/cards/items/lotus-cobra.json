@@ -53,7 +53,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 33.0).",
+    "summary": "Un mana de n'importe quelle couleur à chaque terrain, deux avec une fetchland.",
     "roles": [
       "mana_ramp"
     ],
@@ -62,9 +62,9 @@
     "tempoImpact": "high",
     "quadrantStrengths": {
       "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "developing": 4,
+      "parity": 2.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -81,20 +81,47 @@
         "non-mana-ability-mana"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Tour 2 Cobra, tour 3 fetchland : cinq manas. C'est l'accélération la plus explosive du vert à deux manas, et la plus dépendante de vos terrains. Sans terrain à poser, ce n'est qu'une 2/1.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez une fetchland pour après sa pose. Le mana arrive pendant la phase principale : ayez toujours quoi en faire.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 33.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Verdant Catacombs",
+            "synergyType": "landfall",
+            "description": "Deux déclenchements pour un terrain."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "terrains",
+            "description": "Un terrain de plus par tour, un mana de plus."
+          },
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "mana",
+            "description": "Les couleurs d'Omnath et la suite dans le même tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche suffit."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "La meilleure cible de votre tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : tient leur rythme de mana"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : ne bloque pas",
+            "Dimir / Grixis Tempo & Disruption : meurt avant le terrain suivant"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -199,10 +226,52 @@
         "non-mana-ability-mana"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Lotus Cobra · ZNR 307 · EN.",
+      "analysis": "Tour 2 Cobra, tour 3 fetchland : cinq manas. C'est l'accélération la plus explosive du vert à deux manas, et la plus dépendante de vos terrains. Sans terrain à poser, ce n'est qu'une 2/1.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez une fetchland pour après sa pose. Le mana arrive pendant la phase principale : ayez toujours quoi en faire.",
+        "keySynergies": [
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "landfall",
+            "description": "Deux déclenchements pour un terrain."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "terrains",
+            "description": "Un terrain de plus par tour, un mana de plus."
+          },
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "mana",
+            "description": "Les couleurs d'Omnath et la suite dans le même tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche suffit."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "La meilleure cible de votre tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : prend une avance soudaine",
+            "Tinker et artefacts : tient leur rythme de mana"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne bloque pas",
+            "Tempo Dimir : meurt avant le terrain suivant"
+          ]
+        }
+      }
     }
   }
 }

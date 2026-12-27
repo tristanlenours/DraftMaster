@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.8).",
+    "summary": "Deux manas pour une créature protégée du blanc, quatre pour y ajouter deux cartes défaussées au hasard.",
     "roles": [
       "engine"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 4.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -78,20 +78,47 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Tourach est une 2/1 correcte au tour 2 et un Hymn to Tourach sur pattes au tour 4, avec deux marqueurs en prime. La protection contre le blanc l'immunise contre Swords to Plowshares et Path to Exile, les removals les plus joués. Elle grandit ensuite avec toute votre défausse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez le kick si la partie le permet. Jouez vos sorts de défausse après elle, pas avant : chaque carte perdue ajoute un marqueur.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 22.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Hymn to Tourach",
+            "synergyType": "défausse",
+            "description": "Deux cartes, deux marqueurs : une 4/3 dès le tour 3."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "défausse",
+            "description": "Un marqueur par tour tant que l'adversaire a une main."
+          },
+          {
+            "cardName": "Mind Twist",
+            "synergyType": "défausse",
+            "description": "Toute la main devient des marqueurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "La protection contre le blanc ne sert à rien contre le rouge."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1 sans kick."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : Solitude ne peut pas la viser"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : elle bloque mal",
+            "Mono-Green Ramp & Natural Order : ils vident leur main trop vite"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -192,10 +219,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Tourach, Dread Cantor · MH2 402 · EN.",
+      "analysis": "Tourach est une 2/1 correcte au tour 2 et un Hymn to Tourach sur pattes au tour 4, avec deux marqueurs en prime. La protection contre le blanc l'immunise contre Swords to Plowshares et Path to Exile, les removals les plus joués. Elle grandit ensuite avec toute votre défausse.",
       "tier": "C+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attendez le kick si la partie le permet. Jouez vos sorts de défausse après elle, pas avant : chaque carte perdue ajoute un marqueur.",
+        "keySynergies": [
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "défausse",
+            "description": "Deux cartes, deux marqueurs : une 4/3 dès le tour 3."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "défausse",
+            "description": "Un marqueur par tour tant que l'adversaire a une main."
+          },
+          {
+            "cardName": "Mind Twist",
+            "synergyType": "défausse",
+            "description": "Toute la main devient des marqueurs."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "La protection contre le blanc ne sert à rien contre le rouge."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1 sans kick."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : leurs removals sont blancs et leur main se vide",
+            "Blink et Kiki-Jiki : Solitude ne peut pas la viser"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : elle bloque mal",
+            "Ramp et Natural Order : ils vident leur main trop vite"
+          ]
+        }
+      }
     }
   }
 }

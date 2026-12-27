@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2014) ; score calibré sur l'Elo CubeCobra (1218, 4910 picks).",
+    "summary": "Trois marqueurs par tour, ou une carte choisie parmi quatre, pour cinq manas.",
     "roles": [
       "engine"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 4.4,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -68,10 +68,58 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Ajani, Mentor of Heroes · MED RA5 · EN.",
+      "analysis": "Les deux premiers modes montent la loyauté. Avec une créature en jeu, l'attaque prend trois points par tour ; sans créature, il en trouve. Il ne se défend pas lui-même.",
       "tier": "D+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Créature prête à attaquer : les marqueurs. Table vide : la carte.",
+        "keySynergies": [
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "marqueurs",
+            "description": "Trois points de plus par tour sans blocage."
+          },
+          {
+            "cardName": "Mirran Crusader",
+            "synergyType": "marqueurs",
+            "description": "Six points de plus par tour."
+          },
+          {
+            "cardName": "Hexdrinker",
+            "synergyType": "marqueurs",
+            "description": "Une menace déjà difficile à tuer."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "marqueurs",
+            "description": "Un elfe devient une menace."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Il ne se protège pas."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace par tour",
+            "Tempo Dimir : sort les créatures de portée",
+            "Blink et Kiki-Jiki : gagne la partie longue"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne défend pas",
+            "Grixis Storm : cinq manas"
+          ]
+        }
+      }
     }
   }
 }

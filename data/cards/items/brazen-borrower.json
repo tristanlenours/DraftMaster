@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.0).",
+    "summary": "Un renvoi à deux manas, puis une 3/1 volante éclair à trois.",
     "roles": [
       "engine"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.8,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -78,20 +78,48 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux sorts en une carte, tous deux jouables au tour adverse. Le renvoi règle un jeton, une réanimation ou un planeswalker trop fort ; le corps gagne la course. Un pilier du tempo bleu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Renvoyez une réanimation ou un permanent triché : tout leur investissement est perdu. Après le renvoi, le Borrower attend en exil le moment de voler.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Le permanent renvoyé doit repasser devant un contre."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Volant et éclair : deux marqueurs rapides."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Renvoyez, puis contrez la relance et gagnez son mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "bloqueurs",
+            "description": "Des volants qui l'échangent."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : renvoie un monstre qu'ils ne peuvent pas lancer",
+            "Mono-Blue / Colorless Artifacts & Tinker : renvoie Blightsteel Colossus"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : renvoyer un sort à un mana ne sert à rien",
+            "Izzet / Grixis Storm : horloge un peu courte"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -110,20 +138,75 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'une des meilleures cartes de tempo du cube grâce à sa structure Aventure : Petty Theft ({1}{U}) renvoie n'importe quel permanent non-terrain adverse en éphémère (monstre triché, équipement, planeswalker, The One Ring), puis Brazen Borrower ({1}{U}{U}) revient en Flash comme une 3/1 vol qui ferme la partie en quelques tours. Ce 2-pour-1 intégré ne coûte aucun slot de deckbuilding.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez presque toujours Petty Theft en premier pour rentabiliser les deux moitiés de la carte : visez un permanent cher en fin de tour adverse, un jeton (qui disparaît définitivement) ou un équipement attaché (comme Kaldra Compleat) pendant le combat. N'oubliez pas que la 3/1 vol ne peut bloquer QUE des créatures avec le vol — ne la gardez pas en pensant bloquer un attaquant au sol !",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Spells Matter",
+            "description": "Lancer la partie Aventure (éphémère) crée un jeton Élémental tout en dégageant la voie pour la créature 3/1 vol ensuite."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Bounce + Discard",
+            "description": "Renvoie une menace déjà posée (ou un équipement) en main adverse avec Petty Theft, puis Thoughtseize la retire définitivement au tour suivant."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "Evasive Carrier",
+            "description": "La 3/1 vol Flash est un porteur d'équipement redoutable qui entre en fin de tour adverse pour équiper et frapper immédiatement."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Incarnation parfaite du plan tempo : casse le rythme au tour 2–3 puis attaque dans les airs dès le tour 3–4."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.0",
+            "comment": "L'Aventure déclenche vos moteurs de sorts avant d'offrir une horloge aérienne à 3 d'attaque en Flash."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "1-Damage Ping",
+            "description": "Élimine la 3/1 vol pour seulement 2 manas avec son seul dégât d'arrivée, transformant votre menace en proie facile."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Bloque à la fois Petty Theft en éphémère et le Flash de la créature 3/1 vol."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Repeatable Ping",
+            "description": "Son -1 élimine sans effort la 3/1 vol dès qu'elle touche le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator et Sneak Attack : Petty Theft renvoie un monstre triché ou détruit un jeton clé au tour pivot.",
+            "Azorius Control : menace Flash à 3 d'attaque qui force les contres en fin de tour et renvoie leurs planeswalkers."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Recursive Threats : la 3/1 ne peut pas bloquer au sol et meurt sur le moindre ping (Goblin Bombardment).",
+            "Boros Aggro & Equipment : incapable de bloquer les attaquants terrestres et fragile face au moindre burn."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -140,10 +223,47 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tempo Dimir. Brazen Borrower · ELD 281 · EN.",
+      "analysis": "Deux sorts en une carte, tous deux jouables au tour adverse. Le renvoi règle un jeton, une réanimation ou un planeswalker trop fort ; le corps gagne la course. Un pilier du tempo bleu.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Renvoyez une réanimation ou un permanent triché : tout leur investissement est perdu. Après le renvoi, le Borrower attend en exil le moment de voler.",
+        "keySynergies": [
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Le permanent renvoyé doit repasser devant un contre."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Volant et éclair : deux marqueurs rapides."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Renvoyez, puis contrez la relance et gagnez son mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : renvoie un monstre qu'ils ne peuvent pas lancer",
+            "Tinker et artefacts : renvoie Blightsteel Colossus"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : renvoyer un sort à un mana ne sert à rien",
+            "Grixis Storm : horloge un peu courte"
+          ]
+        }
+      }
     }
   }
 }

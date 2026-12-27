@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 13.0).",
+    "summary": "Un mana pour une 1/1 contact mortel qui rejoue les permanents du cimetière adverse.",
     "roles": [
       "premium_removal"
     ],
@@ -57,9 +57,9 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "developing": 3.6,
+      "parity": 3.2,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,52 @@
         "recursion"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au premier tour, Tinybones est une petite nuisance que l'on bloque mal à cause du contact mortel. Après une défausse ou un removal, chaque touche devient une créature ou un planeswalker volé. Il lui faut du soutien : seul, il gratte un point par tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Accompagnez-le de défausse et de removals, vous créez vous-même son butin. Gardez du mana pour lancer la carte volée, elle n'est pas gratuite.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 13.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Thoughtseize",
+            "synergyType": "défausse",
+            "description": "Un permanent choisi dans la main devient une cible au cimetière."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "défausse",
+            "description": "Deux chances de trouver un permanent à voler."
+          },
+          {
+            "cardName": "Bloodchief's Thirst",
+            "synergyType": "removal",
+            "description": "Tue le bloqueur et vous propose de le rejouer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Meurt pour une seule flèche."
+          },
+          {
+            "cardName": "Relic of Progenitus",
+            "synergyType": "cimetière",
+            "description": "Vide le cimetière dans lequel il se sert."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Bloque bien et vide le cimetière adverse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : chaque échange nourrit le butin"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 1/1 ne ralentit rien",
+            "Mono-Blue / Colorless Artifacts & Tinker : peu de créatures à voler tôt"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,10 +136,52 @@
         "recursion"
       ],
       "scoreModifier": 0,
-      "analysis": "Tinybones, the Pickpocket · OTJ 290 · EN.",
+      "analysis": "Au premier tour, Tinybones est une petite nuisance que l'on bloque mal à cause du contact mortel. Après une défausse ou un removal, chaque touche devient une créature ou un planeswalker volé. Il lui faut du soutien : seul, il gratte un point par tour.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Accompagnez-le de défausse et de removals, vous créez vous-même son butin. Gardez du mana pour lancer la carte volée, elle n'est pas gratuite.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "défausse",
+            "description": "Un permanent choisi dans la main devient une cible au cimetière."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "défausse",
+            "description": "Deux chances de trouver un permanent à voler."
+          },
+          {
+            "cardName": "Bloodchief's Thirst",
+            "synergyType": "removal",
+            "description": "Tue le bloqueur et vous propose de le rejouer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Meurt pour une seule flèche."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Bloque bien et vide le cimetière adverse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : chaque échange nourrit le butin",
+            "Contrôle Azorius : un corps à un mana qu'ils détestent gérer"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une 1/1 ne ralentit rien",
+            "Tinker et artefacts : peu de créatures à voler tôt"
+          ]
+        }
+      }
     }
   }
 }

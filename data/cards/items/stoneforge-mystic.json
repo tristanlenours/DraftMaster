@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.0).",
+    "summary": "Trouve un équipement, puis le met en jeu pour deux manas.",
     "roles": [
       "bomb"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 5.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.4,
+      "developing": 4.4,
+      "parity": 4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,57 @@
         "tutor-artifact-equipment"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec Jitte, elle amène l'une des meilleures cartes de combat du cube ; avec Kaldra Compleat, une 5/5 célérité au tour 3. Sans l'un ou l'autre, elle perd l'essentiel de sa force. Draftez l'équipement d'abord si vous avez le choix.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez Kaldra contre un deck lent, Jitte contre des créatures. Activez en fin de tour adverse pour éviter un removal en réponse : l'équipement reste caché jusque-là.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 19.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Kaldra Compleat",
+            "synergyType": "recherche",
+            "description": "Au tour 3, sept manas d'équipement pour deux."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "recherche",
+            "description": "Domine toute table de créatures."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "recherche",
+            "description": "Pour les decks à petites créatures."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second équipement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tuée avant l'activation, l'équipement reste en main."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Même scénario."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Détruit l'équipement et tue la Mystique."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : Jitte tue chaque accélérateur"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : lente sans menace rapide",
+            "Mono-Blue / Colorless Artifacts & Tinker : leurs géants sont plus gros"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -108,20 +145,75 @@
         "tutor-artifact-equipment"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Stoneforge Mystic est l'un des piliers emblématiques de ce cube : au tour 2, elle tutorise un équipement dominant (Kaldra Compleat, Batterskull ou Umezawa's Jitte), puis le pose directement en jeu en éphémère au tour 3 pour {1}{W} sans pouvoir être contré ! Elle définit à elle seule la puissance de Boros Aggro & Equipment et s'intègre aussi parfaitement dans Azorius Blink pour enchaîner plusieurs équipements. Même si elle se fait tuer avant de s'activer, elle vous a déjà généré un avantage de cartes gratuit, mais la perdre laisse Kaldra Compleat (7 manas) coincé en main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Choisissez votre cible au tour 2 selon le matchup : Kaldra Compleat contre Contrôle ou Ramp pour une horloge 5/5 indestructible rapide, Batterskull contre Aggro ou Burn pour le lien de vie, et Umezawa's Jitte contre les decks créatures. Activez presque toujours sa capacité en fin de tour adverse (ou en réponse à un removal) pour poser Kaldra ou Batterskull sans risque de contre-sort et attaquer dès votre tour 3 ! Contre un deck rouge ou noir qui tient du mana ouvert au tour 2, privilégiez Batterskull ou Jitte plutôt que Kaldra Compleat afin de ne pas rester bloqué avec une carte à 7 manas si Stoneforge meurt.",
+        "keySynergies": [
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "Combo d'équipement explosif",
+            "description": "Posée en éphémère au tour 3 pour {1}{W} sans pouvoir être contrée, la 5/5 piétinement initiative indestructible termine la partie en quelques attaques."
+          },
+          {
+            "cardName": "Batterskull",
+            "synergyType": "Combo d'équipement stabilisateur",
+            "description": "Apporte dès le tour 3 une menace 4/4 vigilance lien de vie virtuellement impossible à éliminer durablement grâce à sa capacité de renvoi en main."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Équipement utilitaire",
+            "description": "Le choix tactique ultime contre les decks créatures pour dominer totalement le plateau et gagner des points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A-",
             "winrateOrScore": "Score 19.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur central de l'archétype : triche Kaldra Compleat ou Batterskull au tour 3 ou va chercher Umezawa's Jitte pour verrouiller le combat."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 19.0",
+            "comment": "Excellente cible de blink (Ephemerate, Flickerwisp) qui offre un plan de victoire rapide et résilient au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Son -2 vole instantanément Kaldra Compleat, Batterskull ou Umezawa's Jitte, retournant tout votre plan de jeu contre vous."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal précoce",
+            "description": "Élimine son corps 1/2 au tour 2 avant qu'elle ne puisse s'activer, laissant souvent Kaldra Compleat (7 manas) inutilisable en main."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Removal & Anti-artefact",
+            "description": "Double menace : tue Stoneforge Mystic au tour 2 avant l'activation, ou détruit Batterskull et Jitte une fois posés (attention : Kaldra Compleat est indestructible)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : poser Kaldra Compleat en éphémère sans pouvoir être contré contourne Counterspell, Mana Drain et Wrath of God.",
+            "Gruul Haste & Boros Aggro : Batterskull (lien de vie) et Umezawa's Jitte renversent complètement les courses aux points de vie."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Tinker (avec Dack Fayden) : se faire voler Kaldra Compleat ou Batterskull par Dack Fayden est souvent synonyme de défaite immédiate.",
+            "Dimir Reanimator : une Kaldra au tour 3 peut parfois arriver un tour trop tard face à un Archon of Cruelty ou Griselbrand au tour 2."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -138,10 +230,62 @@
         "tutor-artifact-equipment"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Stoneforge et équipements. Stoneforge Mystic · 2XM 337 · EN.",
+      "analysis": "Avec Jitte, elle amène l'une des meilleures cartes de combat du cube ; avec Kaldra Compleat, une 5/5 célérité au tour 3. Sans l'un ou l'autre, elle perd l'essentiel de sa force. Draftez l'équipement d'abord si vous avez le choix.",
       "tier": "D",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Cherchez Kaldra contre un deck lent, Jitte contre des créatures. Activez en fin de tour adverse pour éviter un removal en réponse : l'équipement reste caché jusque-là.",
+        "keySynergies": [
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "recherche",
+            "description": "Au tour 3, sept manas d'équipement pour deux."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "recherche",
+            "description": "Domine toute table de créatures."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "recherche",
+            "description": "Pour les decks à petites créatures."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second équipement."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tuée avant l'activation, l'équipement reste en main."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Même scénario."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Détruit l'équipement et tue la Mystique."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : Jitte tue chaque accélérateur",
+            "Contrôle Azorius : Kaldra passe sous leurs contres"
+          ],
+          "unfavorable": [
+            "Grixis Storm : lente sans menace rapide",
+            "Tinker et artefacts : leurs géants sont plus gros"
+          ]
+        }
+      }
     }
   }
 }

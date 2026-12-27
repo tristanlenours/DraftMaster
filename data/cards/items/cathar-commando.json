@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 26.0).",
+    "summary": "Une 3/1 éclair qui se sacrifie pour détruire un artefact ou un enchantement.",
     "roles": [
       "premium_removal"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.8,
+      "developing": 4,
+      "parity": 3.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,54 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois dégâts par tour contre qui n'a pas d'artefact, une réponse à deux ou trois manas contre les autres. L'éclair lui donne toujours une bonne fenêtre. Un choix parfait pour les decks blancs agressifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour adverse, puis attaquez. Gardez un mana pour le sacrifice quand Tinker ou Oath menacent.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B-",
-            "winrateOrScore": "Score 26.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Une réponse à la demande."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un artefact détruit à chaque retour."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Se sacrifie et pioche deux cartes."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "relance",
+            "description": "Une destruction par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche : sacrifiez en réponse si possible."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : détruit leur meilleure pièce",
+            "Izzet / Grixis Storm : pression et réponse à Breach",
+            "Sneak Attack / Show and Tell / Flash : détruit Sneak Attack"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une endurance de 1",
+            "Mono-Green Ramp & Natural Order : peu de cibles"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -105,20 +139,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cathar Commando est un Disenchant sur pattes avec Flash et 3 de force pour seulement {1}{W}, jouable de base dans presque tous les decks blancs du cube. Dans un environnement rempli de cibles critiques (Mana Vault, Mox Diamond, Batterskull, Survival of the Fittest, Sneak Attack, Bitterblossom, Oblivion Ring), il évite d'avoir une carte morte : s'il n'y a rien à casser, il embusque un attaquant ou met la pression sur un planeswalker en fin de tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez {1}{W} ouvert pour le lancer en fin de tour adverse ou en bloqueur surprise sur une créature à 3 d'endurance, puis sacrifiez-le en réponse à un removal ou après avoir bloqué (avant les dégâts) pour détruire un artefact ou enchantement. Attention au piège des règles : il dit « Détruisez », il ne peut donc PAS détruire Kaldra Compleat ni The One Ring qui sont indestructibles !",
+        "keySynergies": [
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "recursion",
+            "description": "Permet de rejouer Cathar Commando depuis le cimetière chaque tour pour nettoyer tous les artefacts et enchantements adverses."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "recursion",
+            "description": "Ramène gratuitement Cathar Commando du cimetière à l'arrivée ou à l'attaque pour recharger un Disenchant en jeu."
+          },
+          {
+            "cardName": "Serra Paragon",
+            "synergyType": "recursion",
+            "description": "Offre une seconde utilisation de Cathar Commando depuis le cimetière tout en gagnant 2 points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B+",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "3/1 Flash qui met la pression tout en gérant Batterskull, Jitte ou Sneak Attack maindeck."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Formidable boîte à outils récursive avec Lurrus of the Dream-Den ou Serra Paragon."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "ping",
+            "description": "Son ping à 1 dégât tue le corps 3/1 ; sans {1} ouvert pour le sacrifier en réponse, vous perdez votre Disenchant."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "flash_hate",
+            "description": "Bloque la capacité Flash et vous empêche d'utiliser Cathar Commando en embuscade ou en réponse."
+          },
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "indestructible",
+            "description": "L'équipement est indestructible : Cathar Commando ne peut pas le détruire, ce qui limite son efficacité face au package Stoneforge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp : détruit les mana rocks (Mana Vault, Grim Monolith) ou Batterskull tout en mettant une horloge de 3 dégâts.",
+            "Sneak Attack / Show and Tell : peut détruire Sneak Attack en réponse ou dès qu'elle touche la table avant qu'elle ne fasse des dégâts."
+          ],
+          "unfavorable": [
+            "Azorius Control : peu d'artefacts/enchantements à cibler hors Detention Sphere, et le corps 3/1 reste fragile.",
+            "Dimir Tempo & Disruption : Orcish Bowmasters et les removals à 1 mana le punissent facilement si vous n'avez pas {1} ouvert."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -135,10 +224,58 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Humains et taxation. Cathar Commando · MID 10 · EN.",
+      "analysis": "Trois dégâts par tour contre qui n'a pas d'artefact, une réponse à deux ou trois manas contre les autres. L'éclair lui donne toujours une bonne fenêtre. Un choix parfait pour les decks blancs agressifs.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse, puis attaquez. Gardez un mana pour le sacrifice quand Tinker ou Oath menacent.",
+        "keySynergies": [
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Une réponse à la demande."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un artefact détruit à chaque retour."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Se sacrifie et pioche deux cartes."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "relance",
+            "description": "Une destruction par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche : sacrifiez en réponse si possible."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : détruit leur meilleure pièce",
+            "Grixis Storm : pression et réponse à Breach",
+            "Sneak and Show : détruit Sneak Attack"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une endurance de 1",
+            "Ramp et Natural Order : peu de cibles"
+          ]
+        }
+      }
     }
   }
 }

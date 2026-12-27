@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.0).",
+    "summary": "Un 15/15 piétinement qui laisse trois 5/5 en mourant.",
     "roles": [
       "bomb"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 4.8,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "death-trigger-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le plus gros finisseur triché du cube : une 15/15 piétinement qui clôture presque immédiatement la partie et laisse quinze points de force répartis sur trois jetons 5/5 piétinement si elle meurt. Sa clause de remélange dans la bibliothèque l'empêche d'être réanimée classiquement au rituel, ce qui la cantonne aux decks de mise en jeu directe (Sneak Attack, Show and Tell, Natural Order, Channel). C'est une carte morte en main sans moteur, mais une victoire quasi assurée dès qu'elle touche la table autour du T3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne prévoyez jamais de payer 11 manas : associez-le impérativement à Sneak Attack, Show and Tell ou Natural Order. Avec Sneak Attack, le sacrifice à l'étape de fin crée trois jetons 5/5 piétinement qui restent en jeu et remélange la guivre dans votre deck. Contre Bleu ou Blanc, protégez votre moteur de triche avant de vous engager pour éviter un exil ou un vol de créature.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Permet d'attaquer pour 15 piétinement dès le T3-T4 puis de conserver trois jetons 5/5 piétinement après le sacrifice."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "combo",
+            "description": "Pose la 15/15 dès le T2-T3, surpassant presque n'importe quel permanent posé en face."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "tutor",
+            "description": "Va chercher directement cette 15/15 verte dans la bibliothèque pour 4 manas et un accélérateur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "U",
+              "R"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Payoff ultime sur Sneak Attack : 15 dégâts piétinement puis trois 5/5 piétinement permanents."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible colossale pour Natural Order ou Channel, très difficile à gérer proprement sans exil."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile pour un seul mana sans déclencher la création des trois jetons 5/5 (même si le gain de 15 PV amortit le coup)."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en réponse à Sneak Attack, Show and Tell ou Natural Order, elle exile la guivre avant qu'elle n'entre en jeu."
+          },
+          {
+            "cardName": "Gilded Drake",
+            "synergyType": "counter",
+            "description": "Vole la 15/15 pour 2 manas sans la tuer, retournant instantanément la partie contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival : les anti-créatures à destruction (Assassin's Trophy, Maelstrom Pulse) déclenchent les trois 5/5 piétinement.",
+            "Gruul Haste & Stompy : impossible à bloquer ou à gérer au combat, la guivre termine la course en un coup."
+          ],
+          "unfavorable": [
+            "Azorius Control : les contre-sorts sur le moteur de triche et les sorts d'exil (Swords to Plowshares, Solitude) l'annulent proprement.",
+            "Azorius Blink & ETB Value : les effets d'exil et de renvoi en main contournent totalement sa capacité de mort."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -105,10 +160,58 @@
         "death-trigger-self"
       ],
       "scoreModifier": 8,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Avec Sneak Attack, quinze dégâts et quinze points de force définitifs pour un mana. Natural Order le trouve aussi. Impossible à réanimer : il se remélange, mais les jetons arrivent quand même.",
       "tier": "C+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "En triche, attaquez : le sacrifice de fin de tour rapporte les trois Wurms. Face aux exils, préférez un autre géant.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Quinze dégâts, puis trois 5/5."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Un 15/15 au tour 3 ou 4."
+          },
+          {
+            "cardName": "Through the Breach",
+            "synergyType": "triche",
+            "description": "Même scénario, une seule fois."
+          },
+          {
+            "cardName": "Flash",
+            "synergyType": "triche",
+            "description": "Sans payer : il meurt et laisse trois 5/5 pour deux manas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Aucun jeton."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Aucun jeton non plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : trop de corps à gérer",
+            "Dimir / Grixis Tempo & Disruption : une seule résolution suffit",
+            "Mono-Green Ramp & Natural Order : dépasse tous leurs géants"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : exil partout",
+            "Izzet / Grixis Storm : la course est serrée"
+          ]
+        }
+      }
     }
   }
 }

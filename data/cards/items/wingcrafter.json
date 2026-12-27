@@ -46,7 +46,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 16.4).",
+    "summary": "Donne le vol à la plus grosse créature de votre table.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -75,73 +75,76 @@
         "creaturefall"
       ],
       "scoreModifier": 4,
-      "analysis": "Contre-sort modulable qui accompagne toute la courbe de mana — de taxe légère au tour 2 à vrai contre dur après le tour pivot — tout en apportant un effet d'exil précieux dans Huge's Pauper Cube. Exiler définitivement la cible neutralise les boucles de Golgari Tortured Existence, les cartes à Flashback (Deep Analysis, Prismatic Strands, Firebolt) et prive Gurmag Angler ou Treasure Cruise de carburant au cimetière. Il reste néanmoins moins rentable en mana brut que Mana Leak ou Counterspell.",
+      "analysis": "Wingcrafter coûte un mana et donne le vol à elle-même et à une autre créature, tant que les deux restent liées. Elle transforme n'importe quelle grosse créature au sol en vraie menace. Elle ne fait rien seule et meurt au moindre point de dégât.",
       "pedagogy": {
-        "howToPlay": "Gardez-le en priorité pour les sorts qui reviennent du cimetière (Crypt Rats, Gray Merchant, Krosan Tusker, Prismatic Strands, Deep Analysis) lorsque l'adversaire engage tout son mana. Associez-le à des éphémères (Impulse, Omen of the Sea) pour ne pas gaspiller votre tour si l'adversaire joue autour de votre mana ouvert.",
-        "keySynergies": [
-          {
-            "cardName": "Impulse",
-            "synergyType": "posture-ephemere",
-            "description": "Autorise une posture « draw-go » propre : si l'adversaire ne joue rien à contrer, vous creusez 4 cartes en fin de tour."
-          },
-          {
-            "cardName": "Omen of the Sea",
-            "synergyType": "posture-ephemere",
-            "description": "Même synergie en Flash permettant de convertir votre mana ouvert en sélection de cartes."
-          },
-          {
-            "cardName": "Treasure Cruise",
-            "synergyType": "plan-controle",
-            "description": "Syncopate maintient le contrôle sur les tours intermédiaires jusqu'à ce que Treasure Cruise recharge votre main."
-          }
-        ],
+        "howToPlay": "Liez-la à votre créature la plus forte, ou à une créature dont les dégâts font piocher. Si la partenaire meurt, la prochaine créature qui arrive peut prendre sa place. N'attaquez avec Wingcrafter que si le ciel est vide : c'est son partenaire qui compte.",
         "archetypeFit": [
-          {
-            "colors": [
-              "W",
-              "U"
-            ],
-            "archetype": "Azorius Fliers & ETB Value",
-            "grade": "C+",
-            "winrateOrScore": "Score 16.4",
-            "comment": "Contre polyvalent qui protège le plan contrôle et coupe les moteurs de cimetière adverses."
-          },
           {
             "colors": [
               "U",
               "B"
             ],
             "archetype": "Dimir Evasion & Ninjutsu Tempo",
-            "grade": "C+",
+            "grade": "B+",
             "winrateOrScore": "Score 16.4",
-            "comment": "Bon complément de contre-sort à 2+ mana avec un vrai bonus d'exil contre l'attrition."
+            "comment": "À un mana, elle aide les ninjas à toucher ou à entrer en jeu."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 16.4",
+            "comment": "Utile avec vos créatures au sol, inutile avec les volants."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Burn & Spells",
+            "grade": "C",
+            "winrateOrScore": "Score 16.4",
+            "comment": "Fonctionne avec Piston-Fist Cyclops, mais le deck a peu de créatures."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "Pioche",
+            "description": "Le vol lui permet de toucher et de piocher à chaque tour."
+          },
+          {
+            "cardName": "Gurmag Angler",
+            "synergyType": "Évasion",
+            "description": "Une 5/5 volante termine la partie en quelques attaques."
+          },
+          {
+            "cardName": "Bonesplitter",
+            "synergyType": "Équipement",
+            "description": "Donne assez de force à l'une des deux créatures volantes."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Daze",
-            "synergyType": "contre-gratuit",
-            "description": "Contre Syncopate gratuitement après que vous ayez investi tout votre mana dans X."
+            "cardName": "Mogg Fanatic",
+            "synergyType": "Dégâts",
+            "description": "La tue en réponse, en plein combat."
           },
           {
-            "cardName": "Force Spike",
-            "synergyType": "contre-tempo",
-            "description": "Punit durement un Syncopate lancé avec tout votre mana engagé pour maximiser X."
-          },
-          {
-            "cardName": "Llanowar Elves",
-            "synergyType": "ramp",
-            "description": "L'accélération de mana verte rend beaucoup plus facile de payer la taxe X dès les premiers tours."
+            "cardName": "Fireslinger",
+            "synergyType": "Dégâts",
+            "description": "Un point de dégât à chaque tour : elle ne survit pas longtemps en face de lui."
           }
         ],
         "matchups": {
           "favorable": [
-            "Golgari Recursion & Izzet Spells : l'exil coupe net les cibles de Tortured Existence, Gravedigger, Deep Analysis et Firebolt.",
-            "Orzhov Extort : empêche Gray Merchant of Asphodel ou Pillory of the Sleepless de toucher la table et interdit toute récursion."
+            "Contre Green Ramp & Big Bodies : ils ont peu de volants et vos grosses créatures passent."
           ],
           "unfavorable": [
-            "Green Ramp : trop de sources de mana disponibles pour payer facilement X.",
-            "Red Deck Wins & White Weenie : les decks pleins de sorts à 1 mana passent sous la courbe de Syncopate."
+            "Contre Izzet Burn & Spells : leurs petits dégâts la tuent sans perdre de tempo."
           ]
         }
       },

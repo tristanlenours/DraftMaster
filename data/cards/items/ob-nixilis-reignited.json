@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.1).",
+    "summary": "Une carte par tour ou un removal immédiat, sur un planeswalker à cinq manas.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -53,10 +53,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.8,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planeswalker noir classique orienté attrition pure : il arrive à 5 manas pour détruire immédiatement une menace (-3) ou creuser l'écart en piochant (+1). Dans un cube au tour pivot T3.5 avec 46 planeswalkers beaucoup plus explosifs, Ob Nixilis peine à justifier son coût de {3}{B}{B} et sa vulnérabilité aux menaces à célérité, ce qui le cantonne aux decks Contrôle/Midrange lents.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le posez pas sur un plateau où l'adversaire dispose de deux créatures capables de le tuer après un -3 : nettoyez d'abord avec Damnation ou Toxic Deluge, puis posez-le sur un champ vide pour activer +1 en sécurité. Contre un monstre isolé, le -3 laisse Ob Nixilis à 2 de loyauté, ce qui le rend très exposé à Lightning Bolt ou à une attaque évasive. Surveillez vos points de vie face aux decks rouges avant d'enchaîner les +1.",
+        "keySynergies": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "Protection",
+            "description": "Crée un serpent 1/1 contact mortel à chaque entretien, offrant un garde du corps quasi impénétrable pour protéger Ob Nixilis."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "Synergie",
+            "description": "Vide le plateau au tour 4 pour permettre à Ob Nixilis d'arriver au tour 5 sur un terrain dégagé et de piocher immédiatement."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Disruption",
+            "description": "Retire les contre-sorts et menaces à célérité adverses pour sécuriser l'arrivée d'un planeswalker à 5 manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 20.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correct comme moteur de valeur de fin de partie derrière des sweepers et des jetons bloqueurs, mais remplaçable par des planeswalkers moins chers."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C",
+            "winrateOrScore": "Score 20.1",
+            "comment": "Fournit pioche et removal répétable dans les matchs d'usure, surtout s'il est accéléré au tour 3-4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Menace",
+            "description": "Arrive avec la célérité pour 4 manas, ignore les petits bloqueurs et rase Ob Nixilis ou le menace immédiatement."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate",
+            "description": "Punit directement le +1 d'Ob Nixilis en infligeant un dégât à Ob Nixilis (ou à vous) et en faisant grossir une Armée d'orques."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Contre",
+            "description": "Contrer un rituel à 5 manas avec Mana Drain offre un différentiel de tempo rédhibitoire au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival et Orzhov Midrange : dans les guerres d'attrition lentes, un +1 gratuit par tour finit par submerger l'adversaire.",
+            "Green Ramp & Natural Order (sans célérité) : le -3 gère proprement une grosse créature sans défense talismanique."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment et Gruul Haste & Stompy : trop lent à 5 manas et la perte de 1 PV par +1 accélère votre défaite.",
+            "Azorius Control : cible idéale pour les contre-sorts (Counterspell, Mana Drain) et lent à menacer leurs planeswalkers."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,10 +156,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Ob Nixilis Reignited · BFZ 119 · EN.",
+      "analysis": "Il tue la seule créature en jeu, puis pioche chaque tour. L'ultime punit toute pioche. Un haut de courbe classique et fiable en noir.",
       "tier": "D+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "S'il y a une créature menaçante : -3. Sinon, une carte et six de loyauté.",
+        "keySynergies": [
+          {
+            "cardName": "Damnation",
+            "synergyType": "contrôle",
+            "description": "Table vide avant lui."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "bloqueurs",
+            "description": "Une Fée par tour devant lui."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "contrôle",
+            "description": "Deux removals sur pieds."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Cinq manas offerts."
+          },
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Trop de dégâts en une attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte par tour",
+            "Ramp et Natural Order : tue la bête et pioche",
+            "Blink et Kiki-Jiki : gagne l'attrition"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un seul removal",
+            "Grixis Storm : cinq manas"
+          ]
+        }
+      }
     }
   }
 }

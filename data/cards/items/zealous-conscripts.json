@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Cinq manas pour voler un permanent un tour et attaquer pour trois.",
     "roles": [
       "engine"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3,
+      "parity": 4,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,52 @@
         "untapper"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Tous les permanents : créature, planeswalker, terrain ou artefact. Souvent, prendre le meilleur monstre adverse suffit à gagner. Avec Kiki-Jiki, c'est une combo infinie. Cinq manas restent beaucoup hors de ces moments.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Volez un planeswalker pour utiliser son ultime ou le faire descendre à zéro. Avec un moyen de sacrifier, la créature empruntée ne revient jamais.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 18.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "La copie dégage Kiki-Jiki : une infinité d'attaquants."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "La créature volée ne rentre pas chez elle."
+          },
+          {
+            "cardName": "Splinter Twin",
+            "synergyType": "combo",
+            "description": "La copie dégage la créature enchantée, même boucle."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Le sacrifice est leur créature."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Arrête la combo en réponse à la première copie."
+          },
+          {
+            "cardName": "Remand",
+            "synergyType": "tempo",
+            "description": "Cinq manas pour rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : vole Emrakul et finit la partie"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : rien à voler",
+            "Boros / Red Aggro & Initiative : trop lent"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -108,20 +140,75 @@
         "untapper"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Zealous Conscripts est un effet Threaten amélioré sur un corps 3/3 célérité qui vole n'importe quel permanent (créature, planeswalker, artefact ou même terrain) jusqu'à la fin du tour. Dans cedric_cube où l'on compte 46 planeswalkers et de nombreux monstres réanimés ou posés via Show and Tell, elle peut retourner une partie en un tour en volant un bloqueur géant pour létal ou un planeswalker adverse prêt à lancer son ultime ! Sans Kiki-Jiki dans ce cube, elle joue un rôle de finisher surprise et de combo avec les moteurs de sacrifice, mais son coût de 5 manas la rend situationnelle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne jouez pas Zealous Conscripts pour le tempo sur un plateau vide : gardez-la pour le tour où elle vole la partie (létal en volant le bloqueur principal) ou pour punir un planeswalker adverse à haute loyauté en activant immédiatement son ultime contre son propriétaire. Si vous avez un outlet de sacrifice en jeu, volez la meilleure créature adverse, attaquez, puis sacrifiez-la en deuxième phase principale pour qu'elle ne revienne jamais. Pensez aussi qu'elle peut voler un terrain ou un Batterskull/Kaldra Compleat pour débloquer un tour décisif.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Permet de sacrifier la créature volée après le combat pour infliger 1 dégât et l'éliminer définitivement du plateau."
+          },
+          {
+            "cardName": "Falkenrath Aristocrat",
+            "synergyType": "Sacrifice",
+            "description": "Offre un sacrifice gratuit à la créature volée (tout en grossissant si c'est un Humain) et double la pression célérité."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink",
+            "description": "Clignote Zealous Conscripts (non-Ange) pour déclencher un deuxième vol de permanent et détaper un bloqueur ou un planeswalker."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Vole la meilleure créature adverse, attaque avec, puis la sacrifie définitivement avant la fin du tour."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Finisher surprise à 5 manas qui retire le plus gros bloqueur et ajoute 3 dégâts célérité."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Arrête net ce sort à 5 manas pour seulement deux manas bleus, cassant totalement votre tour de burst."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Triche",
+            "description": "Si vous tentez de la clignoter (Restoration Angel/Ephemerate) ou de la tricher via Sneak Attack, elle est exilée à l'arrivée."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "Exil",
+            "description": "Peut arriver en Flash pour exiler la créature volée ou Zealous Conscripts pendant le combat et casser votre calcul de létal."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Superfriends / Azorius Control : voler un Jace, un Teferi ou un Ugin à haute loyauté pour son ultime est souvent immédiatement gagnant.",
+            "Ramp / Reanimator sans linceul : voler un gros bloqueur (Wurmcoil Engine, Craterhoof) offre un swing létal inattendu."
+          ],
+          "unfavorable": [
+            "Aggro rapide (Boros Aggro) : 5 manas pour une 3/3 qui vole une petite créature est trop lent si vous êtes sous pression.",
+            "Contrôle bleu mana ouvert : un sort à 5 manas très télégraphié s'expose fortement aux contre-sorts (Mana Drain, Force of Will)."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -138,10 +225,52 @@
         "untapper"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Zealous Conscripts · TSR 354 · EN.",
+      "analysis": "Tous les permanents : créature, planeswalker, terrain ou artefact. Souvent, prendre le meilleur monstre adverse suffit à gagner. Avec Kiki-Jiki, c'est une combo infinie. Cinq manas restent beaucoup hors de ces moments.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Volez un planeswalker pour utiliser son ultime ou le faire descendre à zéro. Avec un moyen de sacrifier, la créature empruntée ne revient jamais.",
+        "keySynergies": [
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "La copie dégage Kiki-Jiki : une infinité d'attaquants."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "La créature volée ne rentre pas chez elle."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Le sacrifice est leur créature."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Arrête la combo en réponse à la première copie."
+          },
+          {
+            "cardName": "Remand",
+            "synergyType": "tempo",
+            "description": "Cinq manas pour rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak and Show : vole Emrakul et finit la partie",
+            "Contrôle Azorius : prend le planeswalker"
+          ],
+          "unfavorable": [
+            "Grixis Storm : rien à voler",
+            "Gobelins et jetons : trop lent"
+          ]
+        }
+      }
     }
   }
 }

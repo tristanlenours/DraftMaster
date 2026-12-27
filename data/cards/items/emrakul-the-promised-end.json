@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 7.0).",
+    "summary": "Une 13/13 volante qui vous fait jouer le prochain tour adverse.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -73,18 +73,73 @@
         "cast-trigger-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Emrakul, the Promised End sert de menace de fin de partie capable d'être lancée à moindre coût grâce à la diversité des types de cartes au cimetière (terrains fetch, éphémères, rituels, créatures, artefacts, planeswalkers). Contrairement à sa version à 15 manas, elle reste au cimetière et peut donc être réanimée, tout en offrant un effet Mindslaver dévastateur lorsqu'elle est lancée. Toutefois, dans un cube au tour pivot T3.5, son coût reste lourd sans rampe massive ni moteur de défausse, et le tour supplémentaire offert à l'adversaire peut parfois se retourner contre vous.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Construisez votre cimetière avec des types variés (fetchlands, cantrips, défausse, artefacts sacrifiés) pour la lancer autour du T6-T7. Lors du tour où vous contrôlez l'adversaire, videz sa main en ciblant ses propres créatures avec ses removals, engagez ses terrains et faites attaquer ses créatures dans Emrakul pour qu'il ne puisse rien faire pendant son tour supplémentaire. Sa protection contre les éphémères la rend insensible à Swords to Plowshares, mais méfiez-vous des effets de permanents et des rituels.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
             "winrateOrScore": "Score 7.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable en finisher de rampe ou avec Channel/fetchlands pour réduire son coût vers 7-8 manas et briser le jeu adverse."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "C",
+            "winrateOrScore": "Score 7.0",
+            "comment": "Reste au cimetière pour Reanimate, mais sans l'effet de prise de contrôle ni l'impact immédiat d'Archon of Cruelty ou Griselbrand."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Channel",
+            "synergyType": "combo",
+            "description": "Convertit vos points de vie en mana incolore pour lancer Emrakul dès les premiers tours et déclencher son contrôle de tour adverse."
+          },
+          {
+            "cardName": "Survival of the Fittest",
+            "synergyType": "enabler",
+            "description": "Remplit le cimetière en créatures tout en allant chercher Emrakul au moment opportun pour la lancer à coût réduit."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Alimente rapidement le cimetière en types de cartes variés (rituel, terrain, artefact, créature) pour réduire son coût de 4 à 6 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : la protection contre les éphémères neutralise Swords to Plowshares et la prise de contrôle détruit la main de contres adverse.",
+            "Izzet Spells & Tempo : impossible à tuer aux dégâts directs ou aux éphémères, et le vol bloque toutes les menaces évasives."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment / Rakdos Sacrifice : beaucoup trop lente face à une pression dès le T1-T2 ; vous mourez avant de pouvoir la lancer.",
+            "Dimir Tempo & Disruption : Dauthi Voidwalker et la défausse ciblée empêchent d'assembler la réduction de coût ou la défaussent avant qu'elle ne soit jouable."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile toutes les cartes qui iraient au cimetière, bloquant totalement la réduction de coût d'Emrakul et toute option de réanimation."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "counter",
+            "description": "La protection contre les éphémères ne protège pas des capacités de planeswalkers : le +1 d'Oko transforme Emrakul en Élan 3/3 sans capacité."
+          },
+          {
+            "cardName": "Council's Judgment",
+            "synergyType": "counter",
+            "description": "Rituel qui ne cible pas, contournant ainsi la protection contre les éphémères pour exiler proprement la 13/13."
           }
         ]
       },
@@ -101,10 +156,58 @@
         "cast-trigger-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Emrakul, the Promised End · SLD 1160 · EN.",
+      "analysis": "Avec six types au cimetière, sept manas. Le tour volé vide la main et la table adverses avant même l'attaque. La fin de partie des decks qui remplissent leur cimetière. Elle doit être lancée pour cet effet.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Pendant le tour volé, faites les pires choix possibles : mauvaises attaques, sorts gaspillés, terrains sacrifiés.",
+        "keySynergies": [
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "types",
+            "description": "Remplit le cimetière de types variés."
+          },
+          {
+            "cardName": "Gilded Lotus",
+            "synergyType": "mana",
+            "description": "Le coût final au tour 6."
+          },
+          {
+            "cardName": "Seasoned Pyromancer",
+            "synergyType": "cimetière",
+            "description": "Défausse et pioche pour varier les types."
+          },
+          {
+            "cardName": "Mind Stone",
+            "synergyType": "types",
+            "description": "Un artefact qui finit au cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Elle redevient à treize manas."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "Un rituel : elle n'en est pas protégée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : le tour volé vide leur main",
+            "Ramp et Natural Order : sacrifie leurs créatures au combat",
+            "Cinq couleurs et légendes : gaspille leur main"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lente",
+            "Grixis Storm : un tour de trop"
+          ]
+        }
+      }
     }
   }
 }

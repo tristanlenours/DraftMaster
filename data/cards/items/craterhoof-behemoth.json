@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Craterhoof Behemoth est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Huit manas et la partie est finie, à condition d'avoir quelques créatures.",
     "roles": [
       "beater"
     ],
@@ -54,9 +54,9 @@
     "ceilingRating": 5.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 1,
+      "developing": 1.8,
+      "parity": 4.8,
       "behind": 3
     }
   },
@@ -157,20 +157,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec quatre créatures en jeu, Craterhoof ajoute une vingtaine de dégâts piétinement au tour où il arrive. C'est la cible la plus décisive de Natural Order pour un deck d'elfes. Seul sur une table vide, il n'est qu'un 6/6 à célérité : il demande une armée, même minuscule.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Comptez avant de lancer : chaque créature attaque avec un bonus égal au nombre total, Craterhoof compris. Les elfes posés ce tour n'attaquent pas mais augmentent le bonus.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Un elfe sacrifié, quatre manas, et la partie s'arrête au tour 3 ou 4."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "accélération",
+            "description": "Quatre créatures donnent la moitié du coût."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "recherche",
+            "description": "Neuf manas pour le trouver directement, fréquent avec Cradle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Settle the Wreckage",
+            "synergyType": "exil",
+            "description": "Votre attaque entière disparaît."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "Sans petites créatures, Craterhoof ne gagne plus."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue les elfes un par un avant le grand tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : le miroir revient à celui qui le trouve en premier"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : un tour trop lent",
+            "Boros / Red Aggro & Initiative : vos elfes meurent avant"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -190,20 +222,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le finisseur ultime des stratégies vertes basées sur la largeur de plateau (Green Ramp, Selesnya Tokens, Natural Order) : dès qu'il touche le champ de bataille avec 3 ou 4 créatures déjà présentes (mana dorks, Plantes, jetons), il inflige presque toujours des dégâts piétinement létaux dans le tour. À 8 manas ({5}{G}{G}{G}), il est rarement joué sans accélération massive (Gaea's Cradle, Rofellos) ou raccourci (Natural Order, Sneak Attack), et reste une carte morte sur un plateau vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de lancer Natural Order ou Craterhoof, comptez précisément vos dégâts : chaque créature (y compris Craterhoof lui-même, qui a la célérité) gagne +X/+X et le piétinement, où X est le nombre total de créatures que vous contrôlez à la résolution de la capacité. Ne sacrifiez pas inutilement vos mana dorks en blocage si vous préparez un Craterhoof au tour suivant : chaque Llanowar Elves survivant ajoute facilement +3 à +5 dégâts au total ! Gardez-le en main jusqu'au tour létal plutôt que de le poser sur un plateau vide.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Combo",
+            "description": "Permet de sortir Craterhoof Behemoth dès le tour 4 en sacrifiant un simple accélérateur vert pour tuer sur-le-champ."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Accélération",
+            "description": "Exploite exactement la même largeur de plateau pour financer directement les 8 manas de Craterhoof sans même avoir besoin de tuteur."
+          },
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "Synergie",
+            "description": "Fournit deux jetons Chats dès le tour 3-4 (et en copie d'autres), gonflant massivement le X de Craterhoof."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible n°1 de Natural Order : transforme vos accélérateurs à 1 mana en armée létale dès le tour 4."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Convertit instantanément vos jetons (Esika's Chariot, Spectral Procession, Avenger) en victoire immédiate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Hate",
+            "description": "Lancée en Flash en réponse à Natural Order ou Sneak Attack, elle exile Craterhoof avant son arrivée en jeu et empêche sa capacité de se déclencher."
+          },
+          {
+            "cardName": "Settle the Wreckage",
+            "synergyType": "Sweeper",
+            "description": "Exile toute votre armée attaquante boostée en éphémère, retournant instantanément un tour censé être létal."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Sweeper",
+            "description": "En nettoyant vos accélérateurs et jetons au tour 4, prive Craterhoof de tout support et le rend inoffensif en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Orzhov Midrange : punit l'absence de contre-sorts en transformant un simple groupe de mana dorks en kill soudain.",
+            "Selesnya Tokens (miroir) : le piétinement traverse sans effort les murs de bloqueurs adverses."
+          ],
+          "unfavorable": [
+            "Azorius Control : les sweepers vident votre plateau en amont et les contre-sorts bloquent Natural Order ou Craterhoof.",
+            "Dimir Reanimator : risque de perdre la course si un monstre adverse arrive tour 2 avant que vous n'ayez développé votre plateau."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -220,10 +307,57 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Ramp et Natural Order. Craterhoof Behemoth · MM3 122 · EN.",
+      "analysis": "Avec quatre créatures en jeu, Craterhoof ajoute une vingtaine de dégâts piétinement au tour où il arrive. C'est la cible la plus décisive de Natural Order pour un deck d'elfes. Seul sur une table vide, il n'est qu'un 6/6 à célérité : il demande une armée, même minuscule.",
       "tier": "B-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Comptez avant de lancer : chaque créature attaque avec un bonus égal au nombre total, Craterhoof compris. Les elfes posés ce tour n'attaquent pas mais augmentent le bonus.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Un elfe sacrifié, quatre manas, et la partie s'arrête au tour 3 ou 4."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "accélération",
+            "description": "Quatre créatures donnent la moitié du coût."
+          },
+          {
+            "cardName": "Green Sun's Zenith",
+            "synergyType": "recherche",
+            "description": "Neuf manas pour le trouver directement, fréquent avec Cradle."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Settle the Wreckage",
+            "synergyType": "exil",
+            "description": "Votre attaque entière disparaît."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "Sans petites créatures, Craterhoof ne gagne plus."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue les elfes un par un avant le grand tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne le tour où vous dégagez leur garde",
+            "Ramp et Natural Order : le miroir revient à celui qui le trouve en premier"
+          ],
+          "unfavorable": [
+            "Grixis Storm : un tour trop lent",
+            "Gobelins et jetons : vos elfes meurent avant"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Béhémoth caveur de cratères",

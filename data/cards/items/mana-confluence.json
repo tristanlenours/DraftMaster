@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Mana Confluence est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Toutes les couleurs, un point de vie par mana.",
     "roles": [
       "mana_fixing"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 2.6,
+      "parity": 1.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -159,20 +159,34 @@
         "painland"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "La même promesse que City of Brass : toutes les couleurs, tout de suite, à crédit. Réservée aux decks à quatre ou cinq couleurs. À deux couleurs, un double terrain ordinaire est meilleur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la pour les tours où la couleur manque vraiment. Payer un point de vie fait partie du coût : à un point de vie, elle ne donne plus rien d'utile.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "couleurs",
+            "description": "Quatre couleurs au tour 4."
+          },
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "couleurs",
+            "description": "Trois couleurs au tour 3."
+          },
+          {
+            "cardName": "Golos, Tireless Pilgrim",
+            "synergyType": "couleurs",
+            "description": "Un pas de plus vers l'activation."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : chaque mana compte"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -190,20 +204,73 @@
         "painland"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Mana Confluence est un terrain pentacolore qui arrive dégagé et produit n'importe quelle couleur dès le tour 1 au prix d'1 point de vie à chaque activation. Contrairement aux Triomes ou à Grand Coliseum, il ne sacrifie aucun tempo avant le tour pivot T3.5, ce qui le rend très précieux dans les decks agressifs multicolores et les combos rapides (Reanimator, Sneak/Show). Sa contrepartie est douloureuse dans les parties longues ou face à l'aggro, car il ne peut pas produire d'incolore gratuitement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Engagez Mana Confluence en dernier lorsque vous lancez un sort si vos autres terrains couvrent déjà les couleurs requises, afin de minimiser la perte de points de vie. Dans les decks combo ou aggro, n'hésitez pas à l'utiliser agressivement : vos points de vie sont une ressource tant que vous gagnez avant l'adversaire. Attention à la règle : il fait payer 1 point de vie (coût), donc vous ne pouvez pas l'activer si vous êtes à 1 point de vie ou si un effet empêche de payer des points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Urborg, Tomb of Yawgmoth",
+            "synergyType": "synergie",
+            "description": "Transforme Mana Confluence en Marais, lui permettant de produire {B} sans jamais vous coûter de point de vie."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "synergie",
+            "description": "Compense facilement les points de vie perdus par Mana Confluence grâce à son gain de 3 points de vie répétable."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Assure le mana noir dégagé dès le tour 1 ou 2 dans un deck Reanimator tricolore pour clore la partie avant que la perte de vie ne compte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Arrive dégagé T1 pour lancer Faithless Looting, Entomb ou Reanimate sans perdre un instant."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B",
             "winrateOrScore": "Score 17.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe parfaitement les coûts doubles {W}{W} et {R}{R} dès les premiers tours sans ralentir la courbe."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pression",
+            "description": "Accélère drastiquement la chute de vos points de vie en empêchant tout gain de vie pour compenser Mana Confluence."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Détruit votre fixeur universel gratuitement et peut vous priver de votre couleur de splash."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "tempo",
+            "description": "Supprime le principal avantage de Mana Confluence en le forçant à arriver engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Combos rapides et Miroirs d'Aggro : le mana dégagé de n'importe quelle couleur dès le T1 vaut largement quelques points de vie."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : payer 1 point de vie presque à chaque tour offre un avantage énorme aux decks burn."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -302,10 +369,40 @@
         "painland"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Mana Confluence · EXP 42 · EN.",
+      "analysis": "La même promesse que City of Brass : toutes les couleurs, tout de suite, à crédit. Réservée aux decks à quatre ou cinq couleurs. À deux couleurs, un double terrain ordinaire est meilleur.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la pour les tours où la couleur manque vraiment. Payer un point de vie fait partie du coût : à un point de vie, elle ne donne plus rien d'utile.",
+        "keySynergies": [
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "couleurs",
+            "description": "Quatre couleurs au tour 4."
+          },
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "couleurs",
+            "description": "Trois couleurs au tour 3."
+          },
+          {
+            "cardName": "Golos, Tireless Pilgrim",
+            "synergyType": "couleurs",
+            "description": "Un pas de plus vers l'activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : peu de pression sur votre vie",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : chaque mana compte",
+            "Boros agression et initiative : même problème"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Confluence de mana",

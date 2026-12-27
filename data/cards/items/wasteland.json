@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Wasteland est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un terrain incolore qui en détruit un autre, non-base.",
     "roles": [
       "premium_removal",
       "mana_fixing"
@@ -49,10 +49,10 @@
     "ceilingRating": 4.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 4.6,
+      "parity": 3.6,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -148,20 +148,47 @@
         "utility-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque tous les terrains du cube sont non-base : elle a toujours une cible. Dans un deck rapide, elle gagne un tour ; dans un deck à terrains, un verrou. Évitez-la dans un deck à trois couleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2 ou 3 sur la seule source d'une couleur. Contre un deck qui a déjà cinq terrains, gardez-la pour Cradle ou un terrain-créature.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C+",
-            "winrateOrScore": "Score 25.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Crucible of Worlds",
+            "synergyType": "verrou",
+            "description": "Un terrain par tour."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "verrou",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Moins de mana, plus à payer."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "pression",
+            "description": "L'adversaire ne rattrape pas son retard."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Leur mana tient sans terrain."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : leurs terrains clés"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : peu dépendants des terrains",
+            "Boros / Red Aggro & Initiative : un terrain leur suffit"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -179,20 +206,75 @@
         "utility-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version ciblant uniquement les terrains non-base de Strip Mine, mais presque aussi redoutable dans un cube de 720 cartes rempli de bilands, shocklands, triomes, terrains-créatures, Ancient Tomb et Gaea's Cradle. Wasteland punit impitoyablement les bases de mana gourmandes à 3+ couleurs et protège les decks agressifs ou midrange contre les terrains moteurs du format. Comme Strip Mine, elle forme un verrou dévastateur avec Wrenn and Six dès le tour 2.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez le profil du deck adverse avant de sacrifier Wasteland : contre un deck tricolore, coupez sa couleur rare ou son biland clé tôt dans la partie ; contre Ramp ou Contrôle, gardez-la souvent en réserve pour détruire Gaea's Cradle, Ancient Tomb, Volrath's Stronghold ou un terrain-créature au moment où il s'anime. Contre un adversaire qui joue des terrains-créatures, ne la sacrifiez que lorsqu'il dépense son mana pour animer le terrain, afin de lui faire perdre un tour entier.",
+        "keySynergies": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "combo",
+            "description": "Remonte Wasteland chaque tour pour détruire tous les terrains non-base adverses et bloquer ses couleurs."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "synergy",
+            "description": "Cumuler la taxe de Thalia et la destruction de terrain rend presque impossible le lancement des sorts non-créatures adverses."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "synergy",
+            "description": "Transforme immédiatement le terrain adverse détruit en source de mana coloré dès le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Verrouille les decks multicolores avec Wrenn and Six et casse Ancient Tomb ou les terrains-créatures adverses."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B+",
             "winrateOrScore": "Score 25.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Maintient l'avantage de tempo en privant les decks contrôle de leur mana clé autour du T3-T4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "counter",
+            "description": "Les accélérateurs de mana créatures contournent complètement la perte d'un terrain non-base."
+          },
+          {
+            "cardName": "Mox Diamond",
+            "synergyType": "counter",
+            "description": "La mana rapide sur artefact rend les decks Ramp et Tinker beaucoup moins sensibles à Wasteland."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile Wasteland lorsqu'elle est sacrifiée, coupant toute boucle avec Wrenn and Six."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks 3+ couleurs, Contrôle à terrains-créatures et Ramp (Ancient Tomb / Gaea's Cradle) : trouve toujours une cible à très haute valeur.",
+            "Matchups serrés en tempo : couper une couleur au T2-T3 fait gagner un tour entier."
+          ],
+          "unfavorable": [
+            "Decks bicolores disciplinés riches en terrains de base : Wasteland risque de rester un simple terrain incolore.",
+            "Green Ramp riche en mana dorks : la destruction d'un terrain ralentit peu un départ Elvish Mystic / Birds of Paradise."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -209,10 +291,53 @@
         "utility-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Wasteland · EXP 45 · EN.",
+      "analysis": "Presque tous les terrains du cube sont non-base : elle a toujours une cible. Dans un deck rapide, elle gagne un tour ; dans un deck à terrains, un verrou. Évitez-la dans un deck à trois couleurs.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2 ou 3 sur la seule source d'une couleur. Contre un deck qui a déjà cinq terrains, gardez-la pour Cradle ou un terrain-créature.",
+        "keySynergies": [
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "verrou",
+            "description": "Un terrain par tour."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "verrou",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Moins de mana, plus à payer."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "pression",
+            "description": "L'adversaire ne rattrape pas son retard."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Leur mana tient sans terrain."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Cinq couleurs et légendes : une couleur en moins, une main bloquée",
+            "Temur toucheterre : leurs terrains clés",
+            "Contrôle Azorius : retarde le tour 4"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : peu dépendants des terrains",
+            "Gobelins et jetons : un terrain leur suffit"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Terres dévastées",

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Ancienne superstar de réanimation devenue un piège de draft en cube moderne (Grade F / winrate 50.3% sur limitedgrades.com/powered), surclassée par Archon of Cruelty et Atraxa.",
+    "summary": "Sept points de vie, sept cartes, tout de suite. La meilleure créature à tricher de l'histoire du cube.",
     "roles": [
       "finisher"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 7,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 1,
-      "developing": 1.5,
-      "parity": 3.5,
-      "behind": 2.5
+      "opening": 2,
+      "developing": 3.6,
+      "parity": 4.8,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -79,20 +79,53 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dès qu'il touche la table, Griselbrand vous donne sept cartes, même si un removal attend. Il attaque ensuite pour sept lien de vie et vous permet de recommencer. Aucune autre cible n'a ce plancher : l'exiler ne vous rend pas la partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Piochez en réponse au removal, jamais avant d'y être forcé si votre vie est basse. Avec Sneak Attack, l'attaque rend sept points de vie : gardez la seconde pioche pour après les dégâts.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 29.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Huit points de vie à payer : assurez-vous d'en garder huit pour piocher."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Trois manas, et sept cartes pour protéger la suite."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Attaque lien de vie, puis deux séries de sept cartes : la suite est dans votre main."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Vous piochez en réponse, mais la menace s'en va."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La réponse la plus nette : il n'arrive jamais."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Sept pioches, sept dégâts. Vérifiez avant d'activer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : rien pour l'arrêter",
+            "Boros / Red Aggro & Initiative : un coup de sept lien de vie renverse tout"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : Bowmasters et contres légers",
+            "Azorius Blink / Value : Swords to Plowshares et Containment Priest"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -198,10 +231,57 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Réanimation, Sneak and Show. Griselbrand · SLD 1620 · EN.",
+      "analysis": "Dès qu'il touche la table, Griselbrand vous donne sept cartes, même si un removal attend. Il attaque ensuite pour sept lien de vie et vous permet de recommencer. Aucune autre cible n'a ce plancher : l'exiler ne vous rend pas la partie.",
       "tier": "B+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Piochez en réponse au removal, jamais avant d'y être forcé si votre vie est basse. Avec Sneak Attack, l'attaque rend sept points de vie : gardez la seconde pioche pour après les dégâts.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Huit points de vie à payer : assurez-vous d'en garder huit pour piocher."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Trois manas, et sept cartes pour protéger la suite."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Attaque lien de vie, puis deux séries de sept cartes : la suite est dans votre main."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Vous piochez en réponse, mais la menace s'en va."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La réponse la plus nette : il n'arrive jamais."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Sept pioches, sept dégâts. Vérifiez avant d'activer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : rien pour l'arrêter",
+            "Boros agression et initiative : un coup de sept lien de vie renverse tout"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : Bowmasters et contres légers",
+            "Blink et Kiki-Jiki : Swords to Plowshares et Containment Priest"
+          ]
+        }
+      }
     }
   }
 }

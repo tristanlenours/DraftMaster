@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.7).",
+    "summary": "Un 6/6 piétinement et célérité qui double vos marqueurs et divise les leurs.",
     "roles": [
       "bomb"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.2,
+      "parity": 4.8,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "hate"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Menace verte à 6 manas extrêmement impactante dans CE cube précis : sa 6/6 piétinement célérité punit instantanément les decks lents dès le tour 4-5, et sa capacité statique brise totalement les 46 planeswalkers du format en divisant leur loyauté initiale par deux (arrondie à l'inférieur) et en annulant tous leurs +1 ! À l'inverse, vos propres planeswalkers arrivent avec le double de loyauté et peuvent souvent lancer leur ultime dès leur arrivée en jeu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vérifiez toujours les loyautés avant de jouer un planeswalker avec Vorinclex en jeu : Ugin, the Spirit Dragon arrive à 14 loyauté (ultime immédiat !), Jace, the Mind Sculptor à 6, et Minsc & Boo, Timeless Heroes double les marqueurs +1/+1 sur Boo. Contre un adversaire qui joue des planeswalkers, garder Vorinclex en jeu verrouille pratiquement tous ses +1 (qui mettent 0 marqueur !). Attention toutefois : il ne protège pas contre les anti-bêtes directs, donc attaquez immédiatement pour rentabiliser sa célérité.",
+        "keySynergies": [
+          {
+            "cardName": "Ugin, the Spirit Dragon",
+            "synergyType": "Combo",
+            "description": "Arrive avec 14 marqueurs de loyauté sous Vorinclex, permettant d'activer son ultime (-10) dès le tour où il touche le plateau."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Combo",
+            "description": "Arrive avec le double de loyauté et son +1 place six marqueurs +1/+1 sur Boo pour des attaques ou lancers létaux immédiats."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Tuteur",
+            "description": "Met Vorinclex en jeu dès le tour 3-4 pour frapper immédiatement à 6 piétinement et verrouiller les planeswalkers adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.7",
+            "comment": "Superstar dans un cube bourré de planeswalkers : pression immédiate à la célérité et combos d'ultimes instantanés avec Jace, Ugin ou Nissa."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
             "winrateOrScore": "Score 24.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace 6/6 piétinement célérité qui tue un planeswalker ou clôt la partie dès son arrivée, tout en doublant les marqueurs de Minsc & Boo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile Vorinclex pour un seul mana blanc en éphémère avant même qu'il ne puisse attaquer."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Removal",
+            "description": "Peut l'exiler gratuitement à l'étape de début de combat, annulant complètement l'effet de surprise de la célérité."
+          },
+          {
+            "cardName": "Murderous Cut",
+            "synergyType": "Removal",
+            "description": "Le détruit en éphémère pour {B} avant la phase d'attaque, laissant le joueur vert sans valeur résiduelle."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Superfriends : sa célérité tue les planeswalkers déjà posés et sa capacité statique neutralise ceux qui restent en main.",
+            "Selesnya Tokens & Anthems : divise par deux les marqueurs +1/+1 (Luminarch Aspirant, Gideon) tout en piétinant les petits jetons."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : exposé aux contre-sorts et aux removals instantanés économiques avant de rentabiliser ses 6 manas.",
+            "Sneak Attack / Show and Tell : un simple 6/6 ne rivalise pas avec Emrakul ou Griselbrand en début de partie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -103,10 +158,58 @@
         "hate"
       ],
       "scoreModifier": 0,
-      "analysis": "Vorinclex, Monstrous Raider · KHM 320 · EN.",
+      "analysis": "Six dégâts immédiats, et les planeswalkers adverses arrivent avec moitié moins de loyauté. Les vôtres arrivent avec le double. Un six manas vert parmi les plus directs.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attaquez dès l'arrivée. Avec un planeswalker en main, jouez-le au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Au tour 3 ou 4, avec célérité."
+          },
+          {
+            "cardName": "Garruk Wildspeaker",
+            "synergyType": "loyauté",
+            "description": "Six loyautés : l'ultime immédiat."
+          },
+          {
+            "cardName": "Verdurous Gearhulk",
+            "synergyType": "marqueurs",
+            "description": "Huit marqueurs."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "accélération",
+            "description": "Au tour 4 ou 5."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Après une attaque au moins."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : leurs planeswalkers arrivent affaiblis",
+            "Temur toucheterre : célérité",
+            "Ramp et Natural Order : gagne la course"
+          ],
+          "unfavorable": [
+            "Grixis Storm : six manas",
+            "Anges et résurrection : bloqueurs volants"
+          ]
+        }
+      }
     }
   }
 }

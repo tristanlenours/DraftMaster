@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.9).",
+    "summary": "Un Pacifisme qui fait taire aussi artefacts et planeswalkers.",
     "roles": [
       "beater"
     ],
@@ -52,9 +52,9 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -71,18 +71,73 @@
         "prevent-activation"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planar Disruption est une réponse polyvalente à 2 manas qui neutralise au choix une créature, l'un des 46 planeswalkers du cube, ou un artefact clé (Grim Monolith, The One Ring, Umezawa's Jitte). À la vitesse du tour pivot T3–T4, elle stoppe efficacement un planeswalker adverse ou un attaquant sans exiger de double mana blanc. Sa limite critique tient aux règles de Magic : elle ne bloque ni les capacités statiques ni les capacités déclenchées, laissant actifs des moteurs comme Sheoldred, Consecrated Sphinx ou Urza s'ils n'ont pas besoin d'être activés (attention : elle bloque bien la capacité activée d'Urza).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ciblez en priorité les permanents dont toute la valeur repose sur le combat ou les capacités activées : planeswalkers (Oko, Minsc & Boo, Jace), accélérateurs artefacts (Grim Monolith, Basalt Monolith) ou équipements (Umezawa's Jitte, Batterskull). Évitez de la placer sur une créature dont la vraie menace est une capacité statique ou déclenchée (Sheoldred, the Apocalypse, Consecrated Sphinx, Elesh Norn), car elle continuerait à vous punir ! Contre Azorius Blink, méfiez-vous d'Ephemerate ou Flickerwisp qui détachent et envoient l'Aura au cimetière.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 20.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse économique à 2 manas contre planeswalkers, artefacts et attaquants, surtout utile en complément des removals définitifs."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Solide utilitaire récursif avec Lurrus pour verrouiller un planeswalker ou un équipement problématique."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Recyclage d'Aura",
+            "description": "Peut remonter Planar Disruption en main pour la replacer plus tard sur un planeswalker ou un monstre plus dangereux."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Récursion cimetière",
+            "description": "Coûtant 2 manas, Planar Disruption peut être rejouée depuis le cimetière via Lurrus si le permanent enchanté quitte le jeu."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Timing éphémère",
+            "description": "Son +1 permet de lancer Planar Disruption en éphémère pour neutraliser une menace à célérité ou un artefact par surprise."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp : verrouille aussi bien les accélérateurs (Grim Monolith, Basalt Monolith) que les équipements ou The One Ring.",
+            "Azorius Control & Superfriends : neutralise les planeswalkers adverses dès le tour 2 pour un coût dérisoire."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : les effets de blink détachent gratuitement l'Aura et punissent votre investissement.",
+            "Golgari Rock & Selesnya : l'abondance de destructions d'enchantements (Abrupt Decay, Assassin's Trophy, Loran, Knight of Autumn) expose l'Aura à un retournement."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Capacité déclenchée active",
+            "description": "Planar Disruption n'annule pas les capacités déclenchées : même incapable d'attaquer, Sheoldred continue de vous drainer 2 points de vie à chaque pioche."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink libérateur",
+            "description": "Faire clignoter la créature enchantée envoie Planar Disruption au cimetière, libère la menace et redéclenche son ETB."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Anti-enchantement",
+            "description": "Détruit proprement l'Aura de façon incontrable pour libérer instantanément un planeswalker ou une créature clé."
           }
         ]
       },

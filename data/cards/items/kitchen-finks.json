@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 26.8).",
+    "summary": "Une 3/2 qui rend deux points de vie, deux fois grâce à la persistance.",
     "roles": [
       "engine"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 5.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.6,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 2.8,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -77,21 +77,52 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contre l'aggro, quatre points de vie et deux blocages pour trois manas : la partie change de camp. Contre les combos, elle ne fait rien. Son mana hybride convient au vert comme au blanc.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Bloquez tôt, sans hésiter. Un marqueur +1/+1 efface le marqueur -1/-1 et lui rend sa persistance.",
+        "keySynergies": [
           {
-            "colors": [
-              "G",
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 26.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Vizier of Remedies",
+            "synergyType": "combo",
+            "description": "Avec un sacrifice gratuit, une vie infinie."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Deux dégâts, quatre points de vie."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "marqueurs",
+            "description": "Un marqueur, et Finks peut revenir encore."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Un sacrifice qui ne coûte presque rien."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de retour."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La persistance échoue."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : le bloqueur qu'ils détestent"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucun effet",
+            "Sneak Attack / Show and Tell / Flash : un monstre l'ignore"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -107,21 +138,75 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier de résilience et d'attrition grâce à son coût hybride ultra-flexible (jouable en mono-blanc, mono-vert ou Selesnya), Kitchen Finks absorbe deux échanges, rapporte 4 points de vie et bloque deux fois contre les decks agressifs dès le tour 3. Sa capacité Persist en fait une valeur sûre face aux sweepers et removals classiques, et un excellent partenaire pour les moteurs de blink ou de sacrifice du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le proactivement au tour 3 (ou tour 2 sur un mana dork) pour bloquer les attaquants rouges ou forcer contrôle à dépenser deux ressources. Une fois qu'il est revenu avec son marqueur -1/-1 (2/1), clignotez-le avec Ephemerate, Restoration Angel ou Flickerwisp : il revient sans marqueur -1/-1 en 3/2, vous redonne 2 PV et récupère son Persist ! C'est aussi une ressource premium à sacrifier à Goblin Bombardment, Skullclamp ou Recurring Nightmare.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "moteur_blink",
+            "description": "Retire le marqueur -1/-1 de Kitchen Finks pour réinitialiser son Persist tout en regagnant 2 points de vie à chaque clignotement."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "moteur_blink",
+            "description": "Clignote un Finks déjà revenu en 2/1 pour le réinitialiser en 3/2 et générer 2 points de vie supplémentaires en éphémère."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle_sacrifice",
+            "description": "Sacrifier Finks au Cauchemar déclenche Persist, vous permettant de le garder en jeu tout en réanimant une autre créature du cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "B+",
             "winrateOrScore": "Score 26.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Tour 3 très solide qui stabilise contre aggro et résiste aux sweepers."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 26.8",
+            "comment": "Le blink retire le marqueur -1/-1 et redéclenche le gain de vie, rendant Finks virtuellement immortel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "anti_triche",
+            "description": "Lancée en Flash en réponse au déclencheur de Persist, elle exile définitivement Kitchen Finks quand il tente de revenir du cimetière."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal_exil",
+            "description": "Exile Kitchen Finks directement sans passer par le cimetière, court-circuitant totalement Persist."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "anti_cimetière",
+            "description": "Exile Kitchen Finks depuis le cimetière en réponse au déclencheur de Persist avant qu'il ne puisse revenir en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (gagne 4 PV et mange deux attaquants ou deux sorts de burn à lui seul)",
+            "Gruul Haste & Stompy (ralentit considérablement l'horloge tout en survivant aux échanges de combat)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator (gagner 4 PV ne suffit pas face à Griselbrand ou Archon of Cruelty)",
+            "Azorius Blink & ETB Value (Swords to Plowshares, Skyclave Apparition et Containment Priest l'exilent proprement)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -136,10 +221,58 @@
         "cheat-death"
       ],
       "scoreModifier": 0,
-      "analysis": "Kitchen Finks · F09 3 · EN.",
+      "analysis": "Contre l'aggro, quatre points de vie et deux blocages pour trois manas : la partie change de camp. Contre les combos, elle ne fait rien. Son mana hybride convient au vert comme au blanc.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Bloquez tôt, sans hésiter. Un marqueur +1/+1 efface le marqueur -1/-1 et lui rend sa persistance.",
+        "keySynergies": [
+          {
+            "cardName": "Vizier of Remedies",
+            "synergyType": "combo",
+            "description": "Avec un sacrifice gratuit, une vie infinie."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Deux dégâts, quatre points de vie."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "marqueurs",
+            "description": "Un marqueur, et Finks peut revenir encore."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Un sacrifice qui ne coûte presque rien."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de retour."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La persistance échoue."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : le bloqueur qu'ils détestent",
+            "Boros agression et initiative : vie et deux corps",
+            "Contrôle Azorius : résiste à Wrath of God"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucun effet",
+            "Sneak and Show : un monstre l'ignore"
+          ]
+        }
+      }
     }
   }
 }

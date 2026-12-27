@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Broadside Bombardiers est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Trois manas, célérité, menace, et des dégâts à chaque attaque contre un sacrifice.",
     "roles": [
       "bomb",
       "beater"
@@ -56,9 +56,9 @@
     "ceilingRating": 8.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 3.4,
+      "developing": 4.8,
+      "parity": 4.6,
       "behind": 3
     }
   },
@@ -157,20 +157,52 @@
         "synergy-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Attaquer et sacrifier un artefact à deux manas inflige quatre dégâts où l'on veut, en plus de ceux du combat. La carte frappe dès son arrivée et transforme chaque Mox, Trésor ou jeton en munition. Son niveau surprend : il faut la voir jouer pour y croire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez toujours de quoi sacrifier. La vantardise s'active une fois par tour, après l'attaque : visez un bloqueur avant les blocages ou le joueur ensuite.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A+",
-            "winrateOrScore": "Score 48.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mox Ruby",
+            "synergyType": "sacrifice",
+            "description": "Pose Bombardiers au tour 2, puis devient deux dégâts."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "sacrifice",
+            "description": "Huit dégâts, et deux jetons à la mort du Wurm."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "jetons",
+            "description": "Un Gobelin à sacrifier par tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Double usage de chaque jeton."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "En réponse à l'attaque, avant l'activation."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Abîme les Gobelins et bloque avec l'Armée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : tue leurs créatures en attaquant"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : un géant lien de vie",
+            "Azorius Blink / Value : Swords to Plowshares et Solitude"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -189,20 +221,75 @@
         "synergy-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'une des menaces rouges les plus explosives du cube, capable de renverser le Tour Pivot (T3–T4) à elle seule grâce à la menace, la célérité et une capacité de Vantardise qui convertit vos créatures ou artefacts en brûlure directe. Dans cet environnement sans Power 9 mais riche en artefacts coûteux, jetons et créatures trichées, Broadside Bombardiers transforme n'importe quel board en létal hors combat impossible à bloquer. Sa seule limite est son corps 2/2 fragile qui exige d'attaquer pour activer la Vantardise.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez dès le tour 3 pour activer la Vantardise pendant l'étape de déclaration des attaquants ou des bloqueurs, en visant directement les points de vie adverses ou un planeswalker clé. Maximisez les dégâts en sacrifiant des permanents à forte valeur de mana posés à prix réduit : une créature arrivée via Sneak Attack, un équipement comme Batterskull, ou même Solitude évoquée en Flash pendant le combat en réponse à son déclencheur de sacrifice (7 dégâts gratuits !). Ne sacrifiez pas trop tôt vos ressources de board si l'adversaire a un anti-bête en main : gardez la menace de la Vantardise pour forcer ses réponses.",
+        "keySynergies": [
+          {
+            "cardName": "Solitude",
+            "synergyType": "combo",
+            "description": "Évoquez Solitude en Flash après l'attaque des Bombardiers, puis sacrifiez-la à la Vantardise avant son déclencheur d'évocation pour infliger 7 dégâts (2 + 5) à n'importe quelle cible."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Les monstres posés pour {R} comme Emrakul, the Aeons Torn ou Griselbrand peuvent être sacrifiés après l'attaque pour infliger 10 à 17 dégâts directs avant de mourir à l'étape de fin."
+          },
+          {
+            "cardName": "Batterskull",
+            "synergyType": "enabler",
+            "description": "Sa valeur de mana de 5 se convertit en 7 points de dégâts immédiats pour conclure la partie, tout en fournissant un germe à sacrifier si besoin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
             "grade": "A+",
             "winrateOrScore": "Score 48.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Outlet de sacrifice agressif ultime qui convertit les menaces récursives et jetons en dégâts directs dévastateurs."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A+",
+            "winrateOrScore": "Score 48.0",
+            "comment": "Finisher explosif qui punit les bloqueurs avec la menace et peut sacrifier un équipement coûteux pour achever l'adversaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile les Bombardiers pour {W} avant la déclaration des attaquants, empêchant toute activation de la Vantardise."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Élimine son corps 2/2 pour un seul mana en réponse à son arrivée ou au début du combat, neutralisant sa célérité."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "counter",
+            "description": "Anti-bête gratuit sur créature non-noire qui coupe net l'attaque tour 3 même quand l'adversaire est engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Superfriends, car la célérité et les dégâts directs punissent les planeswalkers et ignorent les bloqueurs.",
+            "Green Ramp & Natural Order, dont les accélérateurs et les bloqueurs lents ne suffisent pas à contenir le reach massif."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption, qui combine défausse T1 et anti-bêtes à 0–1 mana pour empêcher toute attaque.",
+            "Boros Aggro & Equipment en miroir sur la pioche, où un removal à 1 mana fait perdre un tour crucial de tempo."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -221,10 +308,57 @@
         "synergy-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sacrifice et récursion. Soutien pour Boros agression et initiative, Gobelins et jetons. Broadside Bombardiers · LCC 54 · EN.",
+      "analysis": "Attaquer et sacrifier un artefact à deux manas inflige quatre dégâts où l'on veut, en plus de ceux du combat. La carte frappe dès son arrivée et transforme chaque Mox, Trésor ou jeton en munition. Son niveau surprend : il faut la voir jouer pour y croire.",
       "tier": "A+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez toujours de quoi sacrifier. La vantardise s'active une fois par tour, après l'attaque : visez un bloqueur avant les blocages ou le joueur ensuite.",
+        "keySynergies": [
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "sacrifice",
+            "description": "Pose Bombardiers au tour 2, puis devient deux dégâts."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "sacrifice",
+            "description": "Huit dégâts, et deux jetons à la mort du Wurm."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "jetons",
+            "description": "Un Gobelin à sacrifier par tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Double usage de chaque jeton."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "En réponse à l'attaque, avant l'activation."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Abîme les Gobelins et bloque avec l'Armée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : célérité et dégâts sans cible à contrer",
+            "Tempo Dimir : tue leurs créatures en attaquant"
+          ],
+          "unfavorable": [
+            "Réanimation : un géant lien de vie",
+            "Blink et Kiki-Jiki : Swords to Plowshares et Solitude"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Bombardiers latéraux",

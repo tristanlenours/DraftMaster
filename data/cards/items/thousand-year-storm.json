@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2018) ; score calibré sur l'Elo CubeCobra (1205, 16874 picks).",
+    "summary": "Copie chaque sort pour chaque sort déjà lancé dans le tour.",
     "roles": [
       "synergy_payoff"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.4,
-      "developing": 2.5,
-      "parity": 2.3,
-      "behind": 2
+      "opening": 1,
+      "developing": 2,
+      "parity": 5,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -67,10 +67,58 @@
         "copy"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Grixis Storm. Thousand-Year Storm · GRN 207 · EN.",
+      "analysis": "Le troisième éphémère du tour compte trois fois, le quatrième quatre fois. S'il survit un tour, n'importe quelle main gagne. Six manas sans effet immédiat : le vrai problème.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-la quand l'adversaire est engagé, ou avec du mana pour deux sorts ensuite. Les rituels deviennent énormes dès le deuxième.",
+        "keySynergies": [
+          {
+            "cardName": "Seething Song",
+            "synergyType": "rituel",
+            "description": "Dix manas au deuxième sort du tour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "copies",
+            "description": "Un quatrième Bolt vaut douze dégâts."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "copies",
+            "description": "Six ou neuf cartes."
+          },
+          {
+            "cardName": "Brain Freeze",
+            "synergyType": "copies",
+            "description": "Mélopée et copies ensemble."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Six manas perdus."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "enchantement",
+            "description": "Avant le tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : s'ils la laissent passer",
+            "Ramp et Natural Order : gagne au tour suivant",
+            "Temur toucheterre : sans réponse"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : six manas sans défense",
+            "Tempo Dimir : contres"
+          ]
+        }
+      }
     }
   }
 }

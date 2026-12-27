@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Stomping Ground est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Rouge et vert sur un terrain à deux types ; deux points de vie pour l'avoir dégagé.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -59,10 +59,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -158,20 +158,42 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. Trouvée par une fetchland au tour 1, elle se dégage avec Arbor Elf. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wooded Foothills",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, puis reprise d'une fetchland."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs au tour 3 ou 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie de moins",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -189,20 +211,74 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Shockland Gruul portant les types Montagne et Forêt, pilier de mana incontournable de Gruul Haste & Stompy et des decks Ramp qui splashent le rouge (Wrenn and Six, Minsc & Boo). Elle permet d'enchaîner un mana dork ou un Kird Ape 2/3 dès le tour 1 puis une menace Gruul explosive au tour 2 en payant 2 points de vie, ou d'arriver engagée sans douleur lorsqu'on la fetch en fin de tour adverse. Son type Forêt crée une synergie majeure avec Arbor Elf et Kird Ape dans ce cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Payez les 2 points de vie sans hésiter au tour 1 ou 2 dans Gruul pour déployer votre accélérateur ou votre menace agressive sur courbe : prendre l'initiative avant le tour pivot vaut largement 2 PV. Si vous la cherchez avec Wooded Foothills ou un autre fetchland à la fin du tour adverse, faites-la entrer engagée gratuitement. Exploitez son type Forêt pour la dégager avec Arbor Elf et produire deux manas rouges dès le tour 2.",
+        "keySynergies": [
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "Fetchland",
+            "description": "Tutorise Stomping Ground dégagée ou engagée selon le besoin de tempo pour une fixation Gruul immédiate."
+          },
+          {
+            "cardName": "Arbor Elf",
+            "synergyType": "Type de terrain / Ramp",
+            "description": "Grâce au sous-type Forêt, Arbor Elf peut dégager Stomping Ground pour générer deux manas rouges ou verts dès le tour 2."
+          },
+          {
+            "cardName": "Kird Ape",
+            "synergyType": "Type de terrain / Aggro",
+            "description": "Active immédiatement le bonus +1/+2 de Kird Ape dès le tour 1 tout en fournissant le mana rouge nécessaire pour le lancer."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixation essentielle pour les sorties T1 mana dork ou Kird Ape vers des menaces T2-T3 à célérité."
+          },
+          {
+            "colors": [
+              "G",
+              "R"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Permet de splasher Wrenn and Six, Minsc & Boo ou Dragonlord Atarka tout en conservant le type Forêt pour Arbor Elf."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Punit l'entrée payante en détruisant le terrain non-base et en coupant souvent le mana rouge du deck vert."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Force Stomping Ground à arriver engagée même en voulant payer 2 PV, brisant l'explosivité Gruul."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "Destruction de terrain",
+            "description": "Son double type Montagne/Forêt en fait une cible prioritaire lors de l'arrivée en jeu de Sundering Titan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle et Midrange lent : payer 2 PV n'a presque aucun coût et permet de punir les sorties lentes dès le tour 2."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Rakdos Burn : les 2 points de vie payés peuvent peser dans une course aux dégâts serrée.",
+            "Contre les decks Wasteland / Wrenn and Six : exposée à la destruction répétée de terrains non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -294,10 +370,47 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Stomping Ground · EXP 9 · EN.",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. Trouvée par une fetchland au tour 1, elle se dégage avec Arbor Elf. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "tier": "A+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Wooded Foothills",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, puis reprise d'une fetchland."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs au tour 3 ou 4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs prêtes et peu de pression",
+            "Tempo Dimir : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux points de vie de moins",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Terrain de prédilection",

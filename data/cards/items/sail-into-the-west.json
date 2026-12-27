@@ -43,7 +43,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.8).",
+    "summary": "En duel, l'adversaire choisit : deux cartes reprises, ou sept cartes pour qui veut.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -52,10 +52,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.4,
+      "developing": 4,
+      "parity": 4.6,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -72,21 +72,53 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Votre vote et le sien s'opposent : à deux, l'égalité donne sept cartes à chacun s'il le souhaite. Dites « retour » et il choisit entre vous rendre deux cartes ou offrir une roue. Les deux vous vont si votre main est vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour adverse, main vide et cimetière plein. Avec un verrou de pioche, votez pour embarquer.",
+        "keySynergies": [
           {
-            "colors": [
-              "G",
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 23.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "La roue ne profite qu'à vous."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "verrou",
+            "description": "Sept Trésors si l'adversaire tente sa chance."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "reprise",
+            "description": "Si le retour l'emporte."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "reprise",
+            "description": "Le sort s'exile après un retour, mais pas après une roue."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Sept flèches."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le retour ne rend plus rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : beaucoup de cartes au tour adverse",
+            "Dimir / Grixis Tempo & Disruption : main vide des deux côtés, vous choisissez le moment"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas",
+            "Izzet / Grixis Storm : la roue peut les faire gagner"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

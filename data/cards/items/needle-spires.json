@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.9).",
+    "summary": "Une source rouge et blanche qui devient une 2/1 double initiative.",
     "roles": [
       "mana_ramp",
       "mana_fixing"
@@ -51,10 +51,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.8,
+      "developing": 3.8,
+      "parity": 3.8,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,68 @@
         "gains-double-strike"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Needle Spires fixe le rouge et le blanc, puis devient une 2/1 double initiative pour quatre manas. Seule, elle fait peu ; avec un équipement ou un bonus, chaque point de force compte double. C'est un bon terrain de fin de partie pour un deck qui craint les balayages.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Arriver engagée gêne un deck aggro : posez-la au tour 1 seulement si vous n'avez pas de créature à un mana. Plus tard, équipez-la après l'avoir animée. L'équipement reste en jeu quand elle redevient un terrain.",
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Une menace qui survit aux balayages et profite de chaque équipement."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "D",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Sans intérêt si vous ne jouez pas rouge."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Sword of Feast and Famine",
+            "synergyType": "Équipement",
+            "description": "La double initiative déclenche l'épée deux fois et dégage vos terrains."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Équipement",
+            "description": "Deux coups donnent quatre marqueurs dans la même attaque."
+          },
+          {
+            "cardName": "Elspeth, Knight-Errant",
+            "synergyType": "Bonus",
+            "description": "+3/+3 et vol deviennent 10 dégâts en l'air."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Un seul mana détruit la créature et le terrain."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut répondre à l'activation ou à l'équipement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control : reprend l'attaque juste après un balayage."
+          ],
+          "unfavorable": [
+            "Contre Gruul Haste & Stompy : quatre manas pour une 2/1 ne valent pas une créature de plus."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -99,10 +147,49 @@
         "gains-double-strike"
       ],
       "scoreModifier": 0,
-      "analysis": "Needle Spires · OGW 175 · EN.",
+      "analysis": "Quatre dégâts par attaque sur une table vide. Une endurance de un la rend fragile. Avec un équipement, une vraie fin de partie.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Équipez-la avant l'attaque quand l'adversaire est engagé.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Quatre marqueurs."
+          },
+          {
+            "cardName": "Embercleave",
+            "synergyType": "équipement",
+            "description": "Six dégâts piétinement, puis encore."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "équipement",
+            "description": "Deux déclenchements."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Sans même l'animer."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : quatre points après un balayage",
+            "Grixis Storm : quatre points par tour"
+          ],
+          "unfavorable": []
+        }
+      }
     }
   }
 }

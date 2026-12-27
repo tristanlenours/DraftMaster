@@ -38,7 +38,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2017) ; score calibré sur l'Elo CubeCobra (1381, 10919 picks).",
+    "summary": "Exile une créature ou un planeswalker et rend deux points de vie.",
     "roles": [
       "situational_removal"
     ],
@@ -46,10 +46,10 @@
     "ceilingRating": 4.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 2.8,
-      "developing": 2.9,
-      "parity": 2.7,
-      "behind": 2.4
+      "opening": 1.4,
+      "developing": 3.8,
+      "parity": 4.2,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -63,10 +63,53 @@
         "removal-exile"
       ],
       "scoreModifier": 0,
-      "analysis": "Vraska's Contempt · XLN 129 · EN.",
+      "analysis": "Quatre manas pour un effet sans faille : ni retour, ni indestructible. Deux points de vie en plus. Lent, mais il règle tout.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Réservez-le aux cibles qui reviennent ou qui ne meurent pas.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Six manas pour un second exil."
+          },
+          {
+            "cardName": "Urborg, Tomb of Yawgmoth",
+            "synergyType": "mana",
+            "description": "Facilite le double noir."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "complément",
+            "description": "Le balayage pour les autres, l'exil pour le géant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Quatre manas offerts."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Quatre manas contre un."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile le géant",
+            "Sacrifice et récursion : exile ce qui revient",
+            "Contrôle Azorius : exile leur planeswalker"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lent",
+            "Grixis Storm : sans cible"
+          ]
+        }
+      }
     }
   }
 }

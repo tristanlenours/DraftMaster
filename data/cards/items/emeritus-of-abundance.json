@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Secrets of Strixhaven (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1319, 4687 picks).",
+    "summary": "Une 3/4 vigilance qui permet de reprendre une carte du cimetière.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1.8,
+      "developing": 4.2,
+      "parity": 4.4,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,62 @@
         "cycle"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Cinq manas en tout pour un corps qui défend et la meilleure carte de votre cimetière. Avec huit terrains, chaque attaque en rend une autre. Eternal Witness en plus solide et plus lente.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-la au tour 3, reprenez la carte plus tard : elle reste prête. Vigilance oblige, attaquez.",
+        "keySynergies": [
+          {
+            "cardName": "Time Walk",
+            "synergyType": "reprise",
+            "description": "Un tour pour quatre manas."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "reprise",
+            "description": "Le second géant."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Prête de nouveau."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "clignotement",
+            "description": "Même effet à trois manas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien à reprendre."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "taille",
+            "description": "Survit : il faut un second sort."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Avant que vous n'utilisiez le sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : une 3/4 et une carte",
+            "Azorius Blink / Value : même jeu, corps plus gros"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : lente",
+            "Sneak Attack / Show and Tell / Flash : n'interagit pas"
+          ]
+        }
+      }
     }
   }
 }

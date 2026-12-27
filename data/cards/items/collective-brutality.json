@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Trois petits effets à combiner en défaussant des cartes : removal, défausse et drain.",
     "roles": [
       "engine"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 5.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.6,
+      "developing": 4,
+      "parity": 3.2,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,48 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un deck de réanimation, la montée en puissance est un cadeau : vous défaussez les monstres et recevez deux ou trois effets pour deux manas. Dans un deck ordinaire, un mode suffit souvent, et la carte reste seulement correcte. Contre l'aggro, les trois modes comptent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Regardez la main avant de choisir la suite du tour : la défausse vous dit si la voie est libre pour réanimer. Ne montez pas pour deux points de vie si la carte défaussée était utile.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Archon of Cruelty",
+            "synergyType": "défausse",
+            "description": "Le coût supplémentaire prépare le tour suivant."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Retire le contre, met la cible au cimetière, puis un mana suffit."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Deux manas, plusieurs modes à rejouer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "ciblage",
+            "description": "Vous viser, lui ou son contrôleur, lui donne une carte."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "usure",
+            "description": "Défausser deux cartes contre un deck de valeur se paye."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : tue, draine et regarde la main",
+            "Dimir / Grixis Tempo & Disruption : prend le contre"
+          ],
+          "unfavorable": [
+            "Mono-Green Ramp & Natural Order : -2/-2 ne touche que les elfes",
+            "Mono-Blue / Colorless Artifacts & Tinker : aucun mode ne les gêne"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -103,20 +131,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Outil suisse indispensable de Dimir Reanimator et des decks noirs interactifs : en un seul sort à 2 manas, il peut défausser un contre-sort, tuer un mana dork ou un bloqueur, et surtout envoyer gratuitement Griselbrand ou Archon of Cruelty au cimetière via son coût d'Escalade. Hors synergies cimetière, son coût en cartes lors d'une Escalade multiple pèse lourd dans un format d'attrition.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'escaladez que lorsque la carte défaussée génère de la valeur (cible de réanimation, Bloodghast, Lingering Souls) ou que le gain de tempo contre Aggro vaut le désavantage en cartes. Contre Contrôle bleu, utilisez le mode défausse d'éphémère/rituel juste avant votre tour pivot (T3) pour ouvrir la voie à votre menace. Attention : la défausse d'Escalade est payée en coût additionnel, donc un contre-sort adverse vous coûtera toutes les cartes défaussées.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Combo",
+            "description": "L'Escalade met directement votre monstre au cimetière tout en dépouillant la main adverse de son contre-sort avant de lancer Reanimate."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Cible",
+            "description": "Cible idéale à défausser sur l'Escalade pour passer d'une carte bloquée en main à un kill tour 2-3."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Récursion",
+            "description": "Transforme la défausse d'Escalade en avantage pur puisque Bloodghast revient en jeu dès le prochain terrain posé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B"
+              "B",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Défausseur idéal qui prépare la réanimation tout en retirant Counterspell ou Force of Will de la main adverse."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Défausse Bloodghast ou Gravecrawler gratuitement tout en faisant la course aux points de vie et en nettoyant le plateau."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate",
+            "description": "Exile immédiatement la créature que vous défaussez pour l'Escalade, ruinant votre plan de réanimation et offrant le monstre à l'adversaire."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre",
+            "description": "Contrer une Collective Brutality escaladée une ou deux fois inflige un 2-pour-1 ou 3-pour-1 dévastateur puisque la défausse est un coût additionnel."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre",
+            "description": "Peut être lancé gratuitement même si l'adversaire est engagé pour punir sévèrement une Escalade ambitieuse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : les trois modes brillent ensemble (tuer un attaquant, défausser un burn, gagner 2 PV) et retournent la course.",
+            "Izzet Spells & Tempo : retire les contre-sorts ou cantrips clés tout en éliminant Young Pyromancer ou Delver of Secrets."
+          ],
+          "unfavorable": [
+            "Green Ramp & Natural Order (après T3) : -2/-2 et la défausse d'éphémères/rituels perdent vite en impact face aux grosses créatures.",
+            "Azorius Control : si vous escaladez à l'aveugle dans un contre-sort, la perte de cartes scelle souvent la partie."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -134,10 +217,53 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation, Anges et résurrection. Collective Brutality · EMN 85 · EN.",
+      "analysis": "Dans un deck de réanimation, la montée en puissance est un cadeau : vous défaussez les monstres et recevez deux ou trois effets pour deux manas. Dans un deck ordinaire, un mode suffit souvent, et la carte reste seulement correcte. Contre l'aggro, les trois modes comptent.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Regardez la main avant de choisir la suite du tour : la défausse vous dit si la voie est libre pour réanimer. Ne montez pas pour deux points de vie si la carte défaussée était utile.",
+        "keySynergies": [
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "défausse",
+            "description": "Le coût supplémentaire prépare le tour suivant."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Retire le contre, met la cible au cimetière, puis un mana suffit."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Deux manas, plusieurs modes à rejouer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "ciblage",
+            "description": "Vous viser, lui ou son contrôleur, lui donne une carte."
+          },
+          {
+            "cardName": "Tireless Tracker",
+            "synergyType": "usure",
+            "description": "Défausser deux cartes contre un deck de valeur se paye."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : tue, draine et regarde la main",
+            "Boros agression et initiative : deux modes suffisent à reprendre pied",
+            "Tempo Dimir : prend le contre"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : -2/-2 ne touche que les elfes",
+            "Tinker et artefacts : aucun mode ne les gêne"
+          ]
+        }
+      }
     }
   }
 }

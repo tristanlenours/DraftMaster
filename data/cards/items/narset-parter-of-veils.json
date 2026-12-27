@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Narset, Parter of Veils est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "L'adversaire ne pioche qu'une carte par tour, et vous en trouvez deux.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 5.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 2.2,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,53 @@
         "card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux activations donnent deux sorts choisis, et la passive éteint Brainstorm, Jace, les roues et le Griselbrand adverse. Avec une roue, l'adversaire perd sa main pour de bon. Trois manas, et déjà utile sans combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Avec une roue en main, posez-la et gardez-la en vie un tour. Sinon, activez tout de suite : la loyauté cinq encaisse une attaque.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wheel of Fortune",
+            "synergyType": "verrou",
+            "description": "L'adversaire perd sa main et ne pioche presque rien."
+          },
+          {
+            "cardName": "Timetwister",
+            "synergyType": "verrou",
+            "description": "Même effet pour trois manas."
+          },
+          {
+            "cardName": "Echo of Eons",
+            "synergyType": "verrou",
+            "description": "Deux fois, grâce au flash-back."
+          },
+          {
+            "cardName": "Time Spiral",
+            "synergyType": "verrou",
+            "description": "Et vos terrains sont dégagés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Elle ne se défend pas."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Trois de loyauté après la première activation : exactement un éclair."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : leurs pioches s'arrêtent",
+            "Dimir / Grixis Reanimator : Griselbrand pioche une seule carte"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : rien ne la protège",
+            "Mono-Green Ramp & Natural Order : leurs créatures l'attaquent"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -187,20 +220,75 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Narset, Parter of Veils est à la fois un moteur de card advantage fiable au T3 et l'une des meilleures pièces de hate du cube contre les decks bleus et les moteurs de pioche. Son effet statique étouffe instantanément Brainstorm, Ponder, Fact or Fiction (sur la partie pioche? non, les cantrips et Consecrated Sphinx/Griselbrand/The One Ring), tandis que son -2 creuse de 4 cartes pour trouver contre-sorts, sweepers ou combos. Son coût {1}{U}{U} et son incapacité à se défendre seule face aux créatures rapides exigent toutefois un minimum de protection.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez son -2 immédiatement en arrivant pour garantir au moins une carte non-créature, puis gardez-la à 1 de loyauté contre les decks bleus si son effet statique paralyse l'adversaire plutôt que de la sacrifier trop vite. En combo avec Vendilion Clique pendant l'étape de pioche adverse (après leur pioche du tour), vous retirez leur meilleure carte sans qu'ils ne puissent repiocher ! Pensez à optimiser votre ratio de cartes non-créatures/non-terrains dans le deck pour éviter de rater le -2.",
+        "keySynergies": [
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "combo",
+            "description": "Lancer Clique durant l'étape de pioche adverse avec Narset en jeu retire une carte clé sans que l'adversaire ne puisse piocher de remplacement."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "tutor",
+            "description": "Narset trouve le sweeper via son -2 et survit au nettoyage du plateau pour continuer à générer de la valeur."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "combo",
+            "description": "L'effet statique de Narset empêche l'adversaire de piocher si vous le ciblez avec le +1 de Dack Fayden, le forçant à simplement défausser deux cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Control",
+            "grade": "B+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Creuse vers vos sweepers et planeswalkers tout en verrouillant les moteurs de pioche adverses dès le T3."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Combine un filtrage précis (contres, défausse) avec une punition sévère contre les miroirs bleus et Combo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "counter",
+            "description": "Sa célérité et sa capacité à infliger les dégâts de combat aussi à un planeswalker rasent Narset immédiatement au tour suivant."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "counter",
+            "description": "Les attaquants rapides T1–T2 punissent Narset avant qu'elle ne puisse activer son -2 une seconde fois."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "counter",
+            "description": "Élimine proprement Narset (ou le permanent qu'elle vient de trouver) à tout moment de la partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, Izzet Spells & Simic Ramp : neutralise Brainstorm, Ancestral Vision, Consecrated Sphinx, The One Ring et Griselbrand.",
+            "Dimir Reanimator : empêche Griselbrand de piocher plus d'une carte par tour, coupant son principal plan de victoire."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy : ne bloque pas et meurt immédiatement face aux créatures à célérité ou aux essaims T1–T2.",
+            "Selesnya Tokens : les jetons multiples submergent sa loyauté dès son arrivée en jeu."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -217,10 +305,58 @@
         "card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Roues et restriction de pioche. Narset, Parter of Veils · SLD 508 · EN.",
+      "analysis": "Deux activations donnent deux sorts choisis, et la passive éteint Brainstorm, Jace, les roues et le Griselbrand adverse. Avec une roue, l'adversaire perd sa main pour de bon. Trois manas, et déjà utile sans combo.",
       "tier": "C",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Avec une roue en main, posez-la et gardez-la en vie un tour. Sinon, activez tout de suite : la loyauté cinq encaisse une attaque.",
+        "keySynergies": [
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "verrou",
+            "description": "L'adversaire perd sa main et ne pioche presque rien."
+          },
+          {
+            "cardName": "Timetwister",
+            "synergyType": "verrou",
+            "description": "Même effet pour trois manas."
+          },
+          {
+            "cardName": "Echo of Eons",
+            "synergyType": "verrou",
+            "description": "Deux fois, grâce au flash-back."
+          },
+          {
+            "cardName": "Time Spiral",
+            "synergyType": "verrou",
+            "description": "Et vos terrains sont dégagés."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Elle ne se défend pas."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Trois de loyauté après la première activation : exactement un éclair."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : bloque leur avantage de cartes",
+            "Grixis Storm : leurs pioches s'arrêtent",
+            "Réanimation : Griselbrand pioche une seule carte"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : rien ne la protège",
+            "Ramp et Natural Order : leurs créatures l'attaquent"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Narset, déchireuse des voiles",

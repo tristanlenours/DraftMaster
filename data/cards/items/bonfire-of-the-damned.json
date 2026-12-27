@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Bonfire of the Damned est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Balaye la table adverse et le joueur, pour presque rien en miracle.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -153,20 +153,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sweeper asymétrique à très haute variance capable de renverser instantanément une partie lorsqu'il est pioché en Miracle pour {X}{R}, nettoyant le plateau adverse tout en infligeant autant de dégâts au joueur ou à un planeswalker. Sans Miracle, son coût de {X}{X}{R} est beaucoup trop lent face au rythme T3.5 du cube (5 manas pour 2 dégâts), ce qui explique son statut de carte situationnelle. Il brille uniquement si vous pouvez manipuler le dessus de votre bibliothèque.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si Bonfire est dans votre deck, regardez toujours votre première carte piochée du tour séparément avant de la mélanger à votre main afin de ne pas rater le déclencheur de Miracle. Si vous le piochez en main de départ, replacez-le au-dessus de votre bibliothèque avec Brainstorm ou Jace, the Mind Sculptor. Avec Sensei's Divining Top, vous pouvez même le piocher pendant le tour adverse pour le lancer en Miracle à vitesse d'éphémère !",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "combo",
+            "description": "Replace un Bonfire coincé en main sur le dessus de la bibliothèque pour déclencher son Miracle au tour suivant."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "combo",
+            "description": "Permet de planifier le Miracle et même de le piocher durant le tour adverse pour un sweeper asymétrique en éphémère."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "enabler",
+            "description": "Son +0 (Brainstorm) remet Bonfire au sommet du deck pour un Miracle dévastateur au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 18.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Devient redoutable grâce à Brainstorm, Jace et Sensei's Divining Top qui garantissent le Miracle."
+          },
+          {
+            "colors": [
+              "G",
+              "R"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Le ramp compense son coût lourd et un Miracle à X = 4-5 détruit totalement un board midrange."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre facilement le Miracle sur la pile pour 2 manas, vous faisant perdre tout votre mana engagé pour le tour."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Retire Bonfire de votre main si vous l'avez pioché naturellement avant de pouvoir le remettre sur le deck."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "counter",
+            "description": "Se sacrifie en réponse pour rendre toutes les créatures adverses indestructibles, réduisant le sweeper à quelques dégâts directs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens & Anthems : un Miracle à X = 2 ou X = 3 rase toute l'armée de jetons sans toucher vos propres créatures.",
+            "Boros Aggro & Equipment : nettoie les petits attaquants en un seul sort tout en mettant la pression sur les PV adverses."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : inefficace contre des monstres à 6+ d'endurance posés dès le T2.",
+            "Sneak Attack / Show and Tell : ne répond ni aux moteurs de combo ni aux menaces colossales."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

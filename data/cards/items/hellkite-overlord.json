@@ -52,7 +52,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 15.3).",
+    "summary": "Huit dégâts volants célérité, et un Dragon qui se régénère.",
     "roles": [
       "beater"
     ],
@@ -60,9 +60,9 @@
     "ceilingRating": 3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 1,
+      "developing": 1,
+      "parity": 5,
       "behind": 3.4
     }
   },
@@ -78,22 +78,75 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Hellkite Overlord est un dragon 8/8 vol, piétinement, célérité avec souffle de feu et régénération, pensé comme une cible de triche (Sneak Attack, Réanimation, Show and Tell) plutôt que comme une carte à lancer honnêtement pour 8 manas en trois couleurs. Dans ce cube Vintage Non-Powered, il est nettement surclassé par Griselbrand, Archon of Cruelty, Emrakul ou Ulamog qui offrent un avantage immédiat ou une résilience bien supérieure. Il reste un plan B correct si vous manquez de gros finisseurs pour Sneak Attack ou Reanimate.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne l'incluez jamais pour le lancer à 8 manas : il n'a sa place que dans un deck doté d'au moins deux moteurs de triche (Sneak Attack, Reanimate, Animate Dead, Show and Tell). Avec Sneak Attack, gardez du mana rouge supplémentaire si possible pour gonfler sa force avec son souffle de feu ({R} : +1/+0) et achever l'adversaire en une seule attaque. Si vous le réanimez dans un shell Jund ou Golgari, laissez {B}{G} ouvert pour activer sa régénération contre les effets de destruction classiques.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Le pose pour un seul mana rouge pour infliger 8 dégâts vol piétinement immédiats, amplifiables avec le mana rouge restant."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Ramène une 8/8 vol célérité dès le tour 1 ou 2, mettant l'adversaire sur une horloge de deux tours."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "combo",
+            "description": "Contourne totalement son coût tricolore de 8 manas pour attaquer dès le tour 3 grâce à la célérité."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "G",
+              "U",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "F",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "D+",
             "winrateOrScore": "Score 15.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible secondaire correcte pour Sneak Attack : 8 dégâts vol piétinement immédiats (plus souffle de feu) pour {R}."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.3",
+            "comment": "Cible de secours si Griselbrand ou Archon manquent : sa célérité met une horloge brutale mais n'apporte aucun avantage de cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile Hellkite Overlord pour 1 mana en ignorant complètement sa capacité de régénération."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en Flash en réponse à Sneak Attack, Reanimate ou Show and Tell, elle l'exile définitivement avant son arrivée."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "counter",
+            "description": "Exile le dragon en Flash pour 0 mana (Évocation) avant même qu'il ne puisse infliger ses dégâts de célérité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order et Golgari Rock : sa combinaison vol, piétinement et célérité passe par-dessus les bloqueurs terrestres et punit les sorties lentes.",
+            "Izzet Spells : 8 d'endurance résiste à tous les sorts de burn rouges."
+          ],
+          "unfavorable": [
+            "Azorius Control et Azorius Blink : Swords to Plowshares, Solitude et Path to Exile l'exilent facilement sans qu'il n'ait généré aucune carte.",
+            "Dimir Tempo : les contre-sorts bloquent facilement les moteurs de triche, laissant un dragon à 8 manas mort en main."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

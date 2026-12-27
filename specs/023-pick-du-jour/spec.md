@@ -2,7 +2,7 @@
 
 Jouer le premier choix d’un draft en une minute, sans s’engager dans un draft entier, et se comparer aux autres.
 
-1. Chaque jour (heure de Paris), toute la guilde reçoit le même Booster du jour : 15 cartes distinctes d’un cube publié. Les cubes se relaient dans un ordre fixe. Le tirage est repris jusqu’à offrir au moins deux Premiers choix : un booster sans hésitation n’apprend rien.
+1. Chaque jour (heure de Paris), toute la guilde reçoit le même Booster du jour : 15 cartes distinctes de la liste active d’un cube publié. Les cubes se relaient dans un ordre fixe. Le tirage est repris jusqu’à offrir au moins deux Premiers choix : un booster sans hésitation n’apprend rien.
 2. Le joueur choisit une carte, confirme, puis voit le verdict, les choix et les Takes des autres. Rien de tout cela n’est envoyé au navigateur avant son choix.
 3. Le verdict accepte plusieurs bons choix. Chaque carte est comparée à la mieux classée du booster d’après l’Elo CubeCobra, tiré des drafts de tous les cubes :
    - **Premier choix** : prise au moins 4 fois sur 10 face à la mieux classée (elle comprise) ;

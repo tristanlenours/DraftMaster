@@ -40,7 +40,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Piège de draft avéré en Vintage Cube moderne (Grade F / winrate 46.9% sur limitedgrades.com/powered).",
+    "summary": "Jouez le dessus de votre bibliothèque en payant avec vos points de vie.",
     "roles": [
       "engine"
     ],
@@ -49,9 +49,9 @@
     "tempoImpact": "low",
     "quadrantStrengths": {
       "opening": 1,
-      "developing": 1.5,
-      "parity": 3,
-      "behind": 2
+      "developing": 3.2,
+      "parity": 5,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,53 @@
         "sacrifice-outlet-nonland"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une fois en jeu, elle joue trois à huit sorts dans le tour. Six manas dont trois noirs : un deck à artefacts la triche avec Tinker. La limite est votre total de points de vie, donc les cartes légères sont les meilleures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Commencez avec un terrain à jouer pour ne pas buter. Gardez un tri ou une fetchland pour changer le dessus. Dix permanents, dix points de vie : la fin.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 8.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Au tour 3, sans payer six manas."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "combo",
+            "description": "Chaque point de vie devient une carte de plus."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "combo",
+            "description": "Rend la vie et gagne la partie."
+          },
+          {
+            "cardName": "Mox Jet",
+            "synergyType": "coût nul",
+            "description": "Gratuit à jouer depuis le dessus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Tinker contré et l'artefact perdu."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "En réponse au premier sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : gagne sur un seul tour",
+            "Gruul / Jund Lands & Dark Depths : rien pour vous arrêter"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : vos points de vie sont la ressource",
+            "Dimir / Grixis Tempo & Disruption : contrent Tinker"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

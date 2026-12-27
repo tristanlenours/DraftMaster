@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 27.8).",
+    "summary": "Donne un 3/3 volant contre la meilleure créature adverse.",
     "roles": [
       "bomb"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.2,
+      "developing": 3.6,
+      "parity": 3.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un vol de créature définitif pour seulement {1}{U} qui retourne instantanément n'importe quelle partie contre les stratégies de triche (Réanimator, Tinker, Sneak & Show) ou les gros finishers midrange. Donner une 3/3 vol en échange d'un Griselbrand, d'un Archon of Cruelty, d'un Blightsteel Colossus ou d'un Consecrated Sphinx crée un renversement de plateau insurmontable dès le tour 2. Détail de règles essentiel : sa capacité étant une capacité déclenchée de créature (et non un sort), elle peut même cibler et voler Emrakul, the Aeons Torn !",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Patientez jusqu'à ce que l'adversaire déploie sa meilleure menace : voler une créature à 2–3 manas ne vaut généralement pas la peine de lui offrir une 3/3 vol. Attention à la règle de ciblage : si votre cible devient illégale en réponse (via Mother of Runes ou sacrifice), la capacité se résout quand même et vous DEVEZ sacrifier Gilded Drake. En Azorius Blink, ciblez le Gilded Drake contrôlé par l'adversaire avec Flickerwisp : il revient sous le contrôle de son PROPRIÉTAIRE (vous !), déclenchant un deuxième vol !",
+        "keySynergies": [
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Combo Blink / Vol",
+            "description": "Peut exiler le Gilded Drake chez l'adversaire ; il revient sous votre contrôle (propriétaire) à l'étape de fin pour voler une 2e créature."
+          },
+          {
+            "cardName": "Venser, Shaper Savant",
+            "synergyType": "Réutilisation Bounce",
+            "description": "Renvoie votre Gilded Drake depuis le plateau adverse dans votre main pour recommencer le vol au tour suivant."
+          },
+          {
+            "cardName": "Barrin, Tolarian Archmage",
+            "synergyType": "Réutilisation Bounce",
+            "description": "Renvoie le Gilded Drake donné à l'adversaire dans votre main tout en vous faisant piocher une carte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Flickerwisp et les effets de renvoi en main permettent de récupérer votre Drake et de voler une seconde créature."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse chirurgicale à 2 manas contre les monstres surdimensionnés que le bleu/noir peine à gérer autrement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection Cible",
+            "description": "Donne la protection contre le bleu à la cible en réponse, forçant le sacrifice de votre Gilded Drake pour rien."
+          },
+          {
+            "cardName": "Giver of Runes",
+            "synergyType": "Protection Cible",
+            "description": "Protection contre le bleu en réponse : annule l'échange et vous fait perdre Gilded Drake."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Blink",
+            "description": "Bloque les boucles de réutilisation avec Flickerwisp en exilant définitivement Gilded Drake à son retour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator / Tinker / Sneak & Show : vole Griselbrand, Archon, Blightsteel ou Emrakul pour 2 manas.",
+            "Green Ramp & Midrange : retourne les finishers (Primeval Titan, Consecrated Sphinx, Elder Gargaroth) contre leur propriétaire."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Selesnya Tokens : aucune cible assez grosse pour justifier d'offrir une 3/3 vol à l'adversaire.",
+            "Azorius Control sans créatures : risque de rester bloqué en main si l'adversaire gagne aux planeswalkers."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,10 +157,58 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 0,
-      "analysis": "Gilded Drake · USG 76 · EN.",
+      "analysis": "Deux manas pour prendre un géant à dix. Contre un deck sans grosse créature, l'échange est moyen. La carte bleue la plus haïe des decks de triche.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-le pour une vraie cible. L'échange est définitif : la mort du Drake n'y change rien.",
+        "keySynergies": [
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Sacrifiez la créature volée : l'adversaire ne la reverra pas."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Débarrasse du 3/3 donné."
+          },
+          {
+            "cardName": "Riftwing Cloudskate",
+            "synergyType": "renvoi",
+            "description": "Reprenez votre Drake en main et recommencez."
+          },
+          {
+            "cardName": "Aether Channeler",
+            "synergyType": "renvoi",
+            "description": "Même idée à trois manas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "protection",
+            "description": "Impossible à prendre."
+          },
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "vitesse",
+            "description": "Avec Sneak Attack, elle a déjà attaqué."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : prend leur géant pour deux manas",
+            "Ramp et Natural Order : prend la bête",
+            "Sneak and Show : prend le monstre de Show and Tell"
+          ],
+          "unfavorable": [
+            "Grixis Storm : rien à prendre, il se sacrifie",
+            "Gobelins et jetons : cibles médiocres"
+          ]
+        }
+      }
     }
   }
 }

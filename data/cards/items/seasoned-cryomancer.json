@@ -43,7 +43,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Reality Fracture (2026) adoptée par MTGO Vintage Cube ; score calibré sur l'Elo CubeCobra (1373, 2029 picks).",
+    "summary": "Pioche deux, défausse deux, et paralyse jusqu'à deux créatures.",
     "roles": [
       "card_advantage",
       "synergy_enabler"
@@ -52,10 +52,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 2,
+      "developing": 4.2,
+      "parity": 4.4,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,58 @@
         "loot"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Elle trie la main, remplit le cimetière et gagne deux tours contre deux attaquants. Au cimetière, encore deux cartes. Une carte faite pour le clignotement et la partie longue.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Défaussez les cartes utiles au cimetière ; seules les non-terrain donnent un étourdissement. Contre une table vide, gardez-la si vous le pouvez.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Quatre cartes triées et deux créatures de plus endormies."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Même valeur au tour adverse."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Un monstre au cimetière."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Ramène ce qu'elle vient de défausser."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches, qui la tuent."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Vous ne piochez qu'une carte et en défaussez deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : deux tours gagnés et du choix",
+            "Dimir / Grixis Reanimator : endort le géant",
+            "Mono-Green Ramp & Natural Order : bloque leurs plus gros corps"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sans effet sur eux",
+            "Roues & Punition de Pioche : Narset et Hullbreacher"
+          ]
+        }
+      }
     }
   }
 }

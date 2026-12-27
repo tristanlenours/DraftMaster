@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.0).",
+    "summary": "Trois dégâts piétinement, deux fois, pour deux manas chaque fois.",
     "roles": [
       "premium_removal"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4,
+      "developing": 4,
+      "parity": 3.4,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "reanimate-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un sort de burn déguisé en créature : il inflige 3 dégâts Piétinement au tour 2, puis revient du cimetière via Unearth pour {1}{R} autour du tour pivot (T3-T4) pour infliger 3 dégâts supplémentaires (6 dégâts potentiels pour une seule carte). Il s'intègre dans les decks aggro purs qui veulent convertir leur mana en dégâts rapides, tout en offrant une synergie gratuite avec les effets de sacrifice et de défausse. Sa faiblesse évidente est qu'il ne laisse aucune présence durable sur le plateau et se fait punir par les bloqueurs à Initiative ou le gain de vie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le comme un sort de dégâts directs : attaquez le joueur adverse ou un planeswalker vulnérable dès le tour 2, puis gardez l'Unearth pour le tour où vous pouvez finir la partie ou attaquer à travers un bloqueur 1/1 grâce au Piétinement. Si vous avez un outlet de sacrifice comme Goblin Bombardment ou Falkenrath Aristocrat, sacrifiez-le après les dégâts de combat (avant le sacrifice de fin de tour) pour gratter de la valeur gratuite.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice gratuit",
+            "description": "Après les dégâts de combat (avant le sacrifice de fin de tour), sacrifiez Hellspark Elemental pour 1 dégât bonus à chacun de ses deux passages."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "Défausse rentable",
+            "description": "Le défausser avec Faithless Looting vous laisse toujours accès à son Unearth à {1}{R} pour 3 dégâts Piétinement."
+          },
+          {
+            "cardName": "Falkenrath Aristocrat",
+            "synergyType": "Nourriture de sacrifice",
+            "description": "Offre deux sacrifices gratuits pour rendre Falkenrath Aristocrat indestructible sans perdre de vraie présence sur la table."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Bon sort de burn récursif dans les versions les plus agressives orientées vers le reach."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "S'associe bien avec la défausse et Goblin Bombardment pour rentabiliser son sacrifice automatique."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Coupe l'Unearth",
+            "description": "En exilant Hellspark Elemental dès sa première mort, il vous prive totalement de la seconde moitié de la carte."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate cimetière & vie",
+            "description": "Exiler l'Élémental du cimetière annule l'Unearth tout en faisant gagner 1 point de vie."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Réponse Flash",
+            "description": "Tue la 3/1 en Flash avant qu'elle n'inflige ses dégâts de combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (contourne totalement les sweepers rituels et met une pression constante sur les planeswalkers et les points de vie)",
+            "Sneak Attack / Show and Tell (convertit rapidement le mana en dégâts directs face à un deck sans bloqueurs)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (les créatures à Initiative comme Thalia ou Kari Zev le tuent sans prendre de dégâts de Piétinement)",
+            "Golgari Rock & Survival (Scavenging Ooze et le gain de vie neutralisent facilement son plan de dégâts)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

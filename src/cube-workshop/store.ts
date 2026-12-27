@@ -3,6 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFile, mkdir, link, unlink, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { createCubeDirectory, type CubeDirectory } from "../cubes/cube-directory.ts";
+import { readCubeList } from "../cubes/cube-list.ts";
 import { workshopCardFromRaw, type RawCubeRow } from "./raw-card.ts";
 import {
   changeList,
@@ -14,27 +15,36 @@ import {
 
 export class Conflict extends Error {}
 type Version = Workshop & { base: string; revision: number };
+interface Seed {
+  readonly start: Version;
+  /** Printings of the export and of its replacements, to complete older revisions. */
+  readonly printings: ReadonlyMap<string | undefined, WorkshopCard>;
+}
+
 export function createWorkshopStore(
   root: string,
   directory: string,
   cubeDirectory: CubeDirectory = createCubeDirectory(root, directory),
 ) {
-  const seeds = new Map<string, Promise<Version>>();
-  async function seed(cube: string): Promise<Version> {
-    const raw = JSON.parse(
-      await readFile(join(cubeDirectory(cube), "cubecobra-raw.json"), "utf8"),
-    ) as { readonly cards: { readonly mainboard: readonly RawCubeRow[] } };
-    const cards = raw.cards.mainboard.map(workshopCardFromRaw);
+  const seeds = new Map<string, Promise<Seed>>();
+  async function seed(cube: string): Promise<Seed> {
+    const list = await readCubeList<RawCubeRow>(cubeDirectory(cube));
+    const exported = list.exported.map(workshopCardFromRaw);
+    const cards = list.current.map(workshopCardFromRaw);
+    // The fingerprint stays that of the export: lists already edited by the guild carry it.
     const base = createHash("sha256")
-      .update(JSON.stringify(cards.map((c) => [c.oracleId, c.scryfallId])))
+      .update(JSON.stringify(exported.map((c) => [c.oracleId, c.scryfallId])))
       .digest("hex");
-    return { base, revision: 0, cards, maybes: [], history: [] };
+    return {
+      start: { base, revision: 0, cards, maybes: [], history: [] },
+      printings: new Map([...exported, ...cards].map((card) => [card.scryfallId, card])),
+    };
   }
   async function load(cube: string) {
     if (!/^[a-z0-9_]+$/u.test(cube)) throw new Error("Invalid cube");
     const initial = seeds.get(cube) ?? seed(cube);
     seeds.set(cube, initial);
-    const start = await initial.catch((error: unknown) => {
+    const { start, printings } = await initial.catch((error: unknown) => {
       seeds.delete(cube);
       throw error;
     });
@@ -59,11 +69,10 @@ export function createWorkshopStore(
         "La liste CubeCobra a changé. Réconciliation requise avant de modifier le cube.",
       );
     // Older workshop revisions predate the printing metadata.
-    const byId = new Map(start.cards.map((card) => [card.scryfallId, card]));
     return {
       ...data,
       cards: data.cards.map((card) =>
-        card.setCode ? card : { ...byId.get(card.scryfallId), ...card },
+        card.setCode ? card : { ...printings.get(card.scryfallId), ...card },
       ),
     };
   }

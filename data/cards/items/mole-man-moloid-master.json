@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Marvel Super Heroes (2026) adoptée par MTGO Vintage Cube ; score calibré sur l'Elo CubeCobra (1352, 9526 picks).",
+    "summary": "Rejoue vos terrains depuis le cimetière et crée un jeton à chacun.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 2.2,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -73,10 +73,63 @@
         "recursion-land"
       ],
       "scoreModifier": 8,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Mole Man réunit Crucible of Worlds et une armée dans une 1/1. Une fetchland donne deux jetons par tour, chaque tour. Le corps est fragile : posez-le avec un terrain à rejouer aussitôt.",
       "tier": "B+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Au tour 4 avec un terrain du cimetière. Les jetons meulent en attaquant et trouvent d'autres terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "cimetière",
+            "description": "Un terrain détruit et un jeton par tour."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "landfall",
+            "description": "Deux jetons par tour."
+          },
+          {
+            "cardName": "Fastbond",
+            "synergyType": "landfall",
+            "description": "Autant de jetons que de points de vie."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "jetons",
+            "description": "Une armée prête."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Plus de terrain à rejouer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un jeton par tour",
+            "Dimir / Grixis Tempo & Disruption : gagne l'attrition s'il survit",
+            "Mono-Green Ramp & Natural Order : Strip Mine à répétition"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 1/1 fragile",
+            "Izzet / Grixis Storm : lent"
+          ]
+        }
+      }
     }
   }
 }

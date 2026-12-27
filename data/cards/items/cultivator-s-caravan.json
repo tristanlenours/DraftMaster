@@ -49,7 +49,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Cultivator's Caravan est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une pierre à trois manas qui devient un attaquant 5/5.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.2,
+      "developing": 3.6,
+      "parity": 3.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,48 @@
         "mana-producer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Du mana de toutes les couleurs au début, un corps ensuite. L'équipage de trois demande une vraie créature. Correcte, sans briller.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Pour le mana tant que la courbe en a besoin. Attaquez avec elle quand votre pilote ne peut plus attaquer lui-même.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Grave Titan",
+            "synergyType": "accélération",
+            "description": "Au tour 5, et deux Zombies pour la piloter."
+          },
+          {
+            "cardName": "Blade Splicer",
+            "synergyType": "équipage",
+            "description": "Le Golem pilote seul."
+          },
+          {
+            "cardName": "Magda, Brazen Outlaw",
+            "synergyType": "équipage",
+            "description": "S'engager pour piloter donne un Trésor."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Une source et un attaquant."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "artefact",
+            "description": "Deux manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : échappe aux balayages",
+            "Dimir / Grixis Tempo & Disruption : un corps qu'ils tuent mal"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas sans défense",
+            "Izzet / Grixis Storm : lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,20 +219,73 @@
         "mana-producer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Caillou à 3 manas fixant toutes les couleurs qui se transforme en 5/5 pour Crew 3, Cultivator's Caravan offre une polyvalence utile dans les decks midrange et contrôle à créatures. Au tour pivot T3, elle accélère vers les sorts à 5 manas tout en corrigeant votre base de mana ; en fin de partie, contrairement aux cailloux classiques, elle devient un attaquant ou bloqueur massif qui survit aux sweepers en rituel (Wrath of God, Supreme Verdict). Son Crew 3 exige toutefois des créatures de bonne taille pour l'animer de manière fiable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez d'abord la Caravane comme accélérateur et fixeur dès le T3 (elle peut s'engager pour du mana dès le tour où elle arrive, n'étant pas encore une créature). En milieu/fin de partie, animez-la avec une créature affectée par le mal d'invocation (comme une 3/3 tout juste posée ou un jeton 2/2 + un mana dork) pour attaquer immédiatement pour 5 dégâts ou bloquer un Questing Beast. Face à contrôle, gardez-la en véhicule pour échapper aux sweepers en rituel puis pilotez-la le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "Pilotes instantanés",
+            "description": "Les deux jetons Chats 2/2 (total 4 de force) pilotent immédiatement la Caravane 5/5 dès leur arrivée."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "Résistance aux sweepers",
+            "description": "Nettoie le plateau adverse en laissant la Caravane intacte, prête à être pilotée par la première créature posée après le sweeper."
+          },
+          {
+            "cardName": "Blade Splicer",
+            "synergyType": "Pilote 3 de force",
+            "description": "Le jeton Golem 3/3 arrive et pilote seul la Caravane 5/5 dès le tour où Blade Splicer entre en jeu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélère vers les finishers à 5 manas et ses jetons ou créatures à 3 de force la pilotent aisément après un sweeper."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Fixe un éventuel splash et profite des grosses créatures vertes/rouges pour attaquer en 5/5 après un nettoyage de table."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole la Caravane au tour 3 et récupère à la fois un fixeur et un bloqueur 5/5 potentiel."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Destruction d'artefact",
+            "description": "Détruit Cultivator's Caravan pour 2 manas qu'elle soit animée ou non (et son endurance de 5 ne la sauve pas du mode destruction d'artefact)."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Destruction d'artefact",
+            "description": "Casse le véhicule tout en éliminant souvent un petit pilote pour un 2-pour-1 propre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : fixe le mana en début de partie puis met 5 dégâts par tour après un sweeper."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Dimir Reanimator : trop lente au T3 sans impact immédiat sur le board et trop facile à contourner par un monstre T2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

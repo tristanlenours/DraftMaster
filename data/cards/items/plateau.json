@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Plateau est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Rouge et blanc dans un même terrain, dégagé et sans aucun prix.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -58,10 +58,10 @@
     "ceilingRating": 8.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 4.4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,41 @@
         "cycle-abu-dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un double terrain d'origine : deux couleurs, deux types de base, aucun défaut. L'aggro y gagne un tour sans jamais payer de vie. Il ne fait pas gagner une partie, il évite d'en perdre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prenez-le avant une carte moyenne dès que vous êtes rouge et blanc. Allez le chercher en premier avec vos fetchlands, sauf si Wasteland vous menace.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A+",
-            "winrateOrScore": "Score 46.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Arid Mesa",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Figure of Destiny",
+            "synergyType": "couleurs",
+            "description": "Chaque mana compte pour ses étapes."
+          },
+          {
+            "cardName": "Phlage, Titan of Fire's Fury",
+            "synergyType": "couleurs",
+            "description": "Deux rouges et deux blancs pour son retour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base, donc détruit sans condition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun tour perdu"
+          ],
+          "unfavorable": [
+            "Gruul / Jund Lands & Dark Depths : Wasteland et Strip Mine"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -188,20 +209,74 @@
         "cycle-abu-dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Bilande originale Boros qui entre dégagée sans perte de points de vie tout en portant les types Montagne et Plaine. Dans un cube au tour pivot T3-T4 où Boros Aggro & Equipment enchaîne les drops T1-T2 exigeants en mana coloré, Plateau sécurise la courbe parfaite sans jamais freiner le tempo. Elle se tutorise avec n'importe quel fetchland rouge ou blanc, ce qui en fait aussi un pivot idéal pour un splash Jeskai ou Mardu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la dès le tour 1 pour développer votre menace la plus exigeante en mana coloré, ou gardez votre fetchland ouvert pour aller la chercher à la fin du tour adverse afin de cacher vos couleurs. Face à un adversaire susceptible de jouer Wasteland, évitez d'y exposer votre unique source d'une couleur si vous avez un terrain de base disponible en main. Pensez à son type Montagne qui alimente Fireblast en fin de partie.",
+        "keySynergies": [
+          {
+            "cardName": "Arid Mesa",
+            "synergyType": "Fetchland",
+            "description": "Va chercher Plateau dégagée dès le tour 1 pour garantir un accès instantané au rouge et au blanc."
+          },
+          {
+            "cardName": "Lightning Helix",
+            "synergyType": "Fixation de mana",
+            "description": "Stabilise immédiatement le coût {R}{W} dès le tour 2 sans coût en points de vie."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "Type de terrain",
+            "description": "Grâce à son sous-type Montagne, Plateau peut être sacrifiée pour lancer Fireblast gratuitement et conclure la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A+",
             "winrateOrScore": "Score 46.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Base de mana optimale qui permet de jouer créatures T1 blanches ou rouges puis Lightning Helix T2 sans perte de vie ni tempo."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Jeskai / Mardu Splashes",
+            "grade": "A",
+            "winrateOrScore": "Score 46.0",
+            "comment": "Cible de choix pour les fetchlands afin de fixer un splash rouge ou blanc sans sacrifier la rapidité."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Terrain non-base vulnérable à Wasteland, ce qui peut priver Boros de son deuxième terrain critique en début de partie."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Force Plateau à arriver engagée, brisant l'avantage de tempo décisif des bilandes originales."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "Destruction de terrain",
+            "description": "Son double type Montagne et Plaine en fait une cible prioritaire face aux decks Tinker ou Ramp qui posent Sundering Titan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Boros Aggro et Rakdos : zéro point de vie perdu par rapport à un shockland, ce qui compte énormément dans les courses aux dégâts.",
+            "Contre Contrôle : permet d'appliquer une pression T1-T2 sans jamais perdre un tour sur un terrain engagé."
+          ],
+          "unfavorable": [
+            "Contre Gruul / Golgari avec Wrenn and Six + Wasteland : les terrains non-base sont exposés au verrou de destruction de terrains."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -216,10 +291,46 @@
         "cycle-abu-dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Plateau · OLGC 2018A · EN.",
+      "analysis": "Un double terrain d'origine : deux couleurs, deux types de base, aucun défaut. L'aggro y gagne un tour sans jamais payer de vie. Il ne fait pas gagner une partie, il évite d'en perdre.",
       "tier": "A+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Prenez-le avant une carte moyenne dès que vous êtes rouge et blanc. Allez le chercher en premier avec vos fetchlands, sauf si Wasteland vous menace.",
+        "keySynergies": [
+          {
+            "cardName": "Arid Mesa",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Figure of Destiny",
+            "synergyType": "couleurs",
+            "description": "Chaque mana compte pour ses étapes."
+          },
+          {
+            "cardName": "Phlage, Titan of Fire's Fury",
+            "synergyType": "couleurs",
+            "description": "Deux rouges et deux blancs pour son retour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base, donc détruit sans condition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : toutes vos couleurs à temps",
+            "Tempo Dimir : aucun tour perdu"
+          ],
+          "unfavorable": [
+            "Temur toucheterre : Wasteland et Strip Mine"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Plateau",

@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 40.0).",
+    "summary": "N'importe quelle carte pour un mana, au prix de deux points de vie et de votre prochaine pioche.",
     "roles": [
       "bomb"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 8.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.6,
+      "developing": 4,
+      "parity": 4.2,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,46 @@
         "library-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Vous ne gagnez pas de carte, vous choisissez laquelle vous piochez, et à vitesse d'éphémère. Plus votre deck a de cartes qui gagnent seules ou de combos à deux pièces, plus Vampiric Tutor monte. Dans un deck noir régulier, Demonic Tutor lui reste supérieur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez-le pendant l'entretien ou à la fin du tour adverse, selon l'information qui vous manque. Avec une pioche disponible tout de suite, il devient un Demonic Tutor à un mana.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "pioche",
+            "description": "Récupère la carte cherchée sans attendre le tour suivant."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "puissance",
+            "description": "Trouver la meilleure carte du deck vaut toujours deux points de vie."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Cherche la pièce manquante, terrain compris."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Punit les cantrips que vous jouez pour récupérer la carte."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Empêche de piocher la carte avant votre prochain tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : va chercher le balayage"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie et une pioche en moins"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -188,10 +214,52 @@
         "library-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Golgari Dark Depths, Roues et restriction de pioche. Vampiric Tutor · CMR 656 · EN.",
+      "analysis": "Vous ne gagnez pas de carte, vous choisissez laquelle vous piochez, et à vitesse d'éphémère. Plus votre deck a de cartes qui gagnent seules ou de combos à deux pièces, plus Vampiric Tutor monte. Dans un deck noir régulier, Demonic Tutor lui reste supérieur.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-le pendant l'entretien ou à la fin du tour adverse, selon l'information qui vous manque. Avec une pioche disponible tout de suite, il devient un Demonic Tutor à un mana.",
+        "keySynergies": [
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "pioche",
+            "description": "Récupère la carte cherchée sans attendre le tour suivant."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "puissance",
+            "description": "Trouver la meilleure carte du deck vaut toujours deux points de vie."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Cherche la pièce manquante, terrain compris."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Punit les cantrips que vous jouez pour récupérer la carte."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Empêche de piocher la carte avant votre prochain tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trouve la carte qu'ils ne peuvent pas gérer",
+            "Ramp et Natural Order : va chercher le balayage"
+          ],
+          "unfavorable": [
+            "Boros agression et initiative : deux points de vie et une pioche en moins",
+            "Gobelins et jetons : chaque point compte"
+          ]
+        }
+      }
     }
   }
 }

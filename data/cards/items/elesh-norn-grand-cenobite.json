@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.9).",
+    "summary": "Une 4/7 qui donne +2/+2 aux vôtres et -2/-2 aux leurs.",
     "roles": [
       "beater"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.2,
+      "parity": 5,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -78,20 +78,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Elesh Norn, Grand Cenobite est une cible de triche (Réanimation, Show and Tell) redoutable qui anéantit instantanément les decks aggro, jetons et mana dorks grâce à son -2/-2 asymétrique permanent. À 7 manas, elle n'est presque jamais lancée honnêtement dans un environnement au Tour Pivot T3.5 ; sa vraie maison est Dimir/Orzhov Reanimator ou Sneak/Show en tant que verrou de plateau unilatéral. Sa limite par rapport à Griselbrand ou Archon of Cruelty est qu'elle n'apporte ni pioche ni avantage immédiat face à un deck contrôle sans créatures.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Priorisez Elesh Norn avec Entomb ou Survival of the Fittest lorsque l'adversaire dépend de petites créatures (mana dorks verts, jetons, créatures aggro Boros/Rakdos) : son arrivée fait office de sweeper unilatéral qui verrouille la partie. Ne la lancez sur Show and Tell qu'après avoir évalué si l'adversaire peut poser une menace encore plus grosse ; son -2/-2 réduit toutefois la force de leurs créatures dès leur entrée. Évitez de la réanimer en priorité contre Azorius Control si vous avez Griselbrand ou Archon of Cruelty disponibles.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Pose Elesh Norn dès le tour 1 ou 2, rasant instantanément les elfes de mana et les attaquants adverses avant qu'ils ne puissent jouer."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "tutor",
+            "description": "Permet d'aller chercher Elesh Norn de façon ciblée exactement dans les matchups où le -2/-2 met fin à la partie."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "combo",
+            "description": "Triche son coût de 7 manas dès le tour 3 tout en affaiblissant immédiatement la créature éventuellement posée par l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
             "winrateOrScore": "Score 18.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de réanimation chirurgicale qui gagne sur place contre les decks aggro, ramp à elfes et jetons."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.9",
+            "comment": "Bonne option sur Show and Tell pour punir les plateaux de créatures, mais moins explosive que Griselbrand ou Emrakul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile Elesh Norn pour un seul mana blanc en ignorant ses 7 points d'endurance."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en Flash en réponse à Reanimate ou Show and Tell, elle exile Elesh Norn avant même qu'elle ne touche le plateau."
+          },
+          {
+            "cardName": "Treachery",
+            "synergyType": "counter",
+            "description": "Vole Elesh Norn gratuitement en dégageant 5 terrains et retourne brutalement le -2/-2 contre votre propre plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order et Selesnya Tokens : tue instantanément tous les accélérateurs à 1 mana et rend tout producteur de jetons inutilisable.",
+            "Boros Aggro et Rakdos Sacrifice : la majorité des menaces ont 2 d'endurance ou moins et meurent dès qu'elle touche la table."
+          ],
+          "unfavorable": [
+            "Azorius Control : faible impact face à un deck presque sans créatures et rempli d'exils (Swords, Solitude, Teferi).",
+            "Dimir Tempo : vulnérable aux vols de contrôle (Treachery, Control Magic) et aux contre-sorts sur les sorts de triche."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -106,10 +161,58 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Elesh Norn, Grand Cenobite · MUL 3 · EN.",
+      "analysis": "Tant qu'elle est là, aucune petite créature adverse ne peut exister. Vos jetons deviennent des géants. La cible de triche blanche la plus écrasante contre les decks à créatures.",
       "tier": "D",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Contre l'aggro, elle gagne le tour où elle arrive. Contre la combo, préférez Iona ou Griselbrand.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Sept points de vie, puis plus une créature en face."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Des Fées 3/3."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "cimetière",
+            "description": "La cible contre les decks à créatures."
+          },
+          {
+            "cardName": "Oath of Druids",
+            "synergyType": "triche",
+            "description": "Leur table remplie déclenche votre arrivée."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Trichée, elle part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : plus une créature en face",
+            "Selesnya et mana infini : même chose",
+            "Humains et taxation : même chose"
+          ],
+          "unfavorable": [
+            "Grixis Storm : peu de créatures",
+            "Contrôle Azorius : exils et contres"
+          ]
+        }
+      }
     }
   }
 }

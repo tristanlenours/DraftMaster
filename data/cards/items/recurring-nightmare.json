@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
+    "summary": "Un moteur qui échange une créature en jeu contre une autre au cimetière, tour après tour, sans jamais quitter votre main longtemps.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 5.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.2,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,47 @@
         "repeatable-sacrifice-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le renvoi en main fait partie du coût, donc l'enchantement échappe aux destructions : seul un contre l'arrête. Avec des créatures à effet d'arrivée, chaque tour rejoue le meilleur. Il demande une vraie construction : une créature en jeu et une autre au cimetière, sans quoi il ne fait rien.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Draftez-le tôt et prenez ensuite chaque créature qui fait quelque chose en arrivant. Lancez-le et activez-le dans la foulée, en gardant la priorité, pour ne laisser aucune fenêtre.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 18.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Grave Titan",
+            "synergyType": "boucle",
+            "description": "Un Zombie part au sacrifice, le Titan revient avec deux autres."
+          },
+          {
+            "cardName": "Ravenous Chupacabra",
+            "synergyType": "boucle",
+            "description": "Un removal par tour pour trois manas."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "boucle",
+            "description": "Rend une carte à chaque passage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide le cimetière en réponse à l'activation : créature et tour perdus."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Chaque créature ramenée part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : plus de valeur que leurs réponses"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lent",
+            "Boros / Red Aggro & Initiative : le premier échange arrive souvent trop tard"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -189,10 +216,52 @@
         "repeatable-sacrifice-outlet"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sacrifice et récursion. Soutien pour Réanimation, Anges et résurrection. Recurring Nightmare · EXO 72 · EN.",
+      "analysis": "Le renvoi en main fait partie du coût, donc l'enchantement échappe aux destructions : seul un contre l'arrête. Avec des créatures à effet d'arrivée, chaque tour rejoue le meilleur. Il demande une vraie construction : une créature en jeu et une autre au cimetière, sans quoi il ne fait rien.",
       "tier": "D-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Draftez-le tôt et prenez ensuite chaque créature qui fait quelque chose en arrivant. Lancez-le et activez-le dans la foulée, en gardant la priorité, pour ne laisser aucune fenêtre.",
+        "keySynergies": [
+          {
+            "cardName": "Grave Titan",
+            "synergyType": "boucle",
+            "description": "Un Zombie part au sacrifice, le Titan revient avec deux autres."
+          },
+          {
+            "cardName": "Ravenous Chupacabra",
+            "synergyType": "boucle",
+            "description": "Un removal par tour pour trois manas."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "boucle",
+            "description": "Rend une carte à chaque passage."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide le cimetière en réponse à l'activation : créature et tour perdus."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Chaque créature ramenée part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : plus de valeur que leurs réponses",
+            "Contrôle Azorius : un moteur qu'ils ne peuvent pas détruire"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lent",
+            "Boros agression et initiative : le premier échange arrive souvent trop tard"
+          ]
+        }
+      }
     }
   }
 }

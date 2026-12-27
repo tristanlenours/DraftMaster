@@ -51,7 +51,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 43.0).",
+    "summary": "Trois points de vie, une carte et un terrain ; puis un 6/6 qui recommence.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -60,10 +60,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 2.8,
+      "developing": 4.2,
+      "parity": 4.8,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -80,21 +80,58 @@
         "cost-ignorer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "La première fois, il ne perd rien et accélère. La seconde, il revient en géant et recommence à chaque attaque. Le meilleur ami des decks patients en vert et bleu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 3 avec un terrain en main. Gardez cinq cartes au cimetière et quatre manas aux bonnes couleurs pour le retour.",
+        "keySynergies": [
           {
-            "colors": [
-              "G",
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Misty Rainforest",
+            "synergyType": "cimetière",
+            "description": "Carburant et couleurs."
+          },
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "cimetière",
+            "description": "Trois cartes de plus au cimetière."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "terrains",
+            "description": "Le terrain posé donne un mana."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "terrains",
+            "description": "Encore plus de terrains à poser."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Définitif."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le retour n'aura pas lieu."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par déclenchement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : six points de vie et un mur",
+            "Dimir / Grixis Tempo & Disruption : gagne l'attrition"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : n'interagit pas",
+            "Roues & Punition de Pioche : Narset limite la pioche"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -112,21 +149,76 @@
         "cost-ignorer"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de valeur total et condition de victoire récursive, Uro est l'un des meilleurs piliers Simic du cube : dès le tour 3 il rampe, pioche et stabilise contre aggro (+3 PV), puis revient du cimetière en 6/6 inarrêtable autour du tour 4-5. Dans un environnement d'attrition midrange où les fetchlands et cantrips remplissent vite le cimetière, son coût d'Échappée est trivial à payer et écrase toute guerre de ressources.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne soyez jamais timide à le lancer « pour valeur » au tour 2 ou 3 : le sacrifice immédiat le place directement au cimetière prêt pour son Échappée. Maximisez les fetchlands (Misty Rainforest, Polluted Delta), les cantrips (Brainstorm, Ponder) et les sorts peu chers pour accumuler 5 cartes au cimetière dès le tour 4. Une fois échappé, protégez sa première attaque ou laissez-le absorber un removal : tant que vous avez des cartes au cimetière et {G}{G}{U}{U}, il reviendra encore et encore.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "carburant_cimetière",
+            "description": "Fixe parfaitement les deux couleurs d'Uro tout en mettant un terrain au cimetière pour alimenter rapidement son Échappée."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "cantrip_synergie",
+            "description": "Aide à trouver les terrains supplémentaires à poser via le déclencheur d'Uro tout en remplissant le cimetière pour l'Échappée."
+          },
+          {
+            "cardName": "Jace, Vryn's Prodigy",
+            "synergyType": "remplissage_cimetière",
+            "description": "Remplit le cimetière à grande vitesse grâce à ses lootings pour permettre une Échappée d'Uro dès le tour 4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "GOLGARI ROCK GRAVEYARD",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cœur absolu du deck : relie l'accélération de début de partie au late game tout en servant de finisseur récursif."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "G"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Splash vert d'élite en Bant Control pour stabiliser les points de vie et verrouiller la fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "anti_cimetière",
+            "description": "Exile Uro dès qu'il est sacrifié au lieu de le mettre au cimetière, empêchant totalement son Échappée."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "anti_cimetière",
+            "description": "Mange Uro ou le carburant du cimetière en réponse, coupant définitivement sa récursion."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal_exil",
+            "description": "Exile la 6/6 une fois échappée pour un seul mana, l'empêchant de retourner au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (le gain de 3 à 6 PV et le corps 6/6 ferment complètement la porte au burn et aux attaques)",
+            "Orzhov Midrange & Recursion (gagne toute guerre d'usure grâce à la pioche continue et à la récursion infinie)"
+          ],
+          "unfavorable": [
+            "Dimir Reanimator (Uro est trop lent pour contrer une réanimation T1-T2 si vous n'avez pas d'interaction)",
+            "Golgari Rock & Survival (Scavenging Ooze et la hate cimetière noire peuvent exiler Uro avant qu'il ne s'échappe)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -143,10 +235,63 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Uro, Titan of Nature's Wrath · SLD 222 · EN.",
+      "analysis": "La première fois, il ne perd rien et accélère. La seconde, il revient en géant et recommence à chaque attaque. Le meilleur ami des decks patients en vert et bleu.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 3 avec un terrain en main. Gardez cinq cartes au cimetière et quatre manas aux bonnes couleurs pour le retour.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "cimetière",
+            "description": "Carburant et couleurs."
+          },
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "cimetière",
+            "description": "Trois cartes de plus au cimetière."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "terrains",
+            "description": "Le terrain posé donne un mana."
+          },
+          {
+            "cardName": "Oracle of Mul Daya",
+            "synergyType": "terrains",
+            "description": "Encore plus de terrains à poser."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Définitif."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le retour n'aura pas lieu."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par déclenchement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : six points de vie et un mur",
+            "Contrôle Azorius : revient toujours",
+            "Tempo Dimir : gagne l'attrition"
+          ],
+          "unfavorable": [
+            "Grixis Storm : n'interagit pas",
+            "Roues et restriction de pioche : Narset limite la pioche"
+          ]
+        }
+      }
     }
   }
 }

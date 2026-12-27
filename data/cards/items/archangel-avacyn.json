@@ -53,7 +53,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Archangel Avacyn est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 4/4 volante éclair qui rend l'équipe indestructible, puis brûle toute la table.",
     "roles": [
       "synergy_enabler"
     ],
@@ -61,10 +61,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -161,20 +161,58 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au combat, elle gagne tous les échanges ; en réponse à un balayage, elle sauve la partie. Quand une créature meurt, elle se retourne et inflige trois dégâts partout. Cinq manas pour l'une des meilleures surprises blanches.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Pendant les blocages adverses, ou en réponse à Wrath of God. Pour la retourner, sacrifiez une petite créature et comptez vos propres pertes.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.2",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Le retournement à la demande."
+          },
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "sacrifice",
+            "description": "Une petite créature qui peut mourir sans regret."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "éclair",
+            "description": "Deux Anges que l'adversaire doit deviner."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "sacrifice",
+            "description": "Se vide et meurt au moment choisi."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "L'indestructible n'aide pas."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "information",
+            "description": "La surprise disparaît."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : gagne le combat puis balaye",
+            "Dimir / Grixis Tempo & Disruption : trop grosse en l'air"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : cinq manas",
+            "Dimir / Grixis Reanimator : Griselbrand la dépasse"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -192,20 +230,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Menace blanche polyvalente à 5 manas, l'Archange Avacyn cumule Flash, Vol, Vigilance et une protection d'équipe qui retourne complètement les phases de combat ou annule un sweeper adverse. Sa face transformée (6/5 Vol qui inflige 3 dégâts à chaque autre créature et chaque adversaire) offre un second souffle explosif en midrange comme en contrôle, mais demande une gestion rigoureuse de son propre plateau.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez 5 manas ouverts pour la lancer en réponse à un sweeper (Wrath of God, Toxic Deluge ne fonctionne pas car -X/-X contourne l'indestructibilité !) ou après la déclaration des attaquants pour créer une embuscade dévastatrice. N'oubliez pas que si une de vos créatures non-Ange meurt, Avacyn se transformera au prochain entretien et infligera 3 dégâts à TOUTES les autres créatures, y compris les vôtres : planifiez vos sacrifices et blocages en conséquence.",
+        "keySynergies": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "combo",
+            "description": "Sacrifier Selfless Spirit déclenche la transformation d'Avacyn au prochain entretien tout en protégeant votre plateau."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "enabler",
+            "description": "Permet de faire clignoter Avacyn pour redonner l'indestructibilité à votre équipe ou la remettre sur sa face recto avant qu'elle ne tue vos créatures."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "support",
+            "description": "Partage le même plan de jeu Flash en fin de tour et peut clignoter Avacyn en réponse à un removal ou un sweeper."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Menace Flash puissante qui protège vos créatures à ETB et peut être clignotée pour réinitialiser l'indestructibilité."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "B-",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Contre les sweepers adverses en éphémère, mais attention à sa transformation qui peut raser vos propres jetons."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "counter",
+            "description": "Annule son principal atout — le Flash — vous obligeant à la lancer en rituel et supprimant tout effet de surprise."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile pour 1 mana en ignorant l'indestructibilité, créant un énorme différentiel de tempo sur un sort à 5 manas."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "counter",
+            "description": "Réduit l'endurance à 0, ce qui contourne totalement l'indestructibilité accordée par l'arrivée d'Avacyn."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : embuscade dévastatrice en combat, puis sa transformation à 3 dégâts balaie le reste du plateau aggro.",
+            "Gruul Haste & Stompy : bloque proprement les créatures à célérité grâce au Flash et punit les attaques imprudentes."
+          ],
+          "unfavorable": [
+            "Azorius Control : Teferi bloque le Flash et les contre-sorts punissent un investissement de 5 manas.",
+            "Dimir Reanimator : une 4/4 Vol au tour 5 arrive trop tard contre un monstre réanimé au tour 2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -222,10 +315,58 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Anges et résurrection. Archangel Avacyn · SLD 1156 · EN.",
+      "analysis": "Au combat, elle gagne tous les échanges ; en réponse à un balayage, elle sauve la partie. Quand une créature meurt, elle se retourne et inflige trois dégâts partout. Cinq manas pour l'une des meilleures surprises blanches.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Pendant les blocages adverses, ou en réponse à Wrath of God. Pour la retourner, sacrifiez une petite créature et comptez vos propres pertes.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Le retournement à la demande."
+          },
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "sacrifice",
+            "description": "Une petite créature qui peut mourir sans regret."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "éclair",
+            "description": "Deux Anges que l'adversaire doit deviner."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "sacrifice",
+            "description": "Se vide et meurt au moment choisi."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "L'indestructible n'aide pas."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "information",
+            "description": "La surprise disparaît."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : gagne le combat puis balaye",
+            "Contrôle Azorius : sauve l'équipe",
+            "Tempo Dimir : trop grosse en l'air"
+          ],
+          "unfavorable": [
+            "Grixis Storm : cinq manas",
+            "Réanimation : Griselbrand la dépasse"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Archange Avacyn // Avacyn, la purificatrice",

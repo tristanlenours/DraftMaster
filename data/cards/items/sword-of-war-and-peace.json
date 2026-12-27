@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "+2/+2, protection contre le rouge et le blanc, des dégâts selon leur main et de la vie selon la vôtre.",
     "roles": [
       "beater"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.4,
+      "developing": 4.6,
+      "parity": 4.2,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,68 @@
         "cycle-sword-enemy-color"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sword of War and Peace donne +2/+2 et la protection contre le rouge et le blanc, deux des couleurs qui comptent le plus de removals. Quand le porteur touche, l'épée inflige autant de dégâts que l'adversaire a de cartes en main et vous rend de la vie selon la vôtre. C'est la moins polyvalente des épées, mais elle gagne seule contre un deck rouge-blanc.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Équipez de préférence une créature évasive. Face au rouge ou au blanc, votre porteur devient presque impossible à bloquer et à tuer : foncez. Contre les autres couleurs, comptez sur le bonus de force et frappez tant que l'adversaire a une main pleine.",
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Une épée de plus à chercher, excellente dans le match miroir."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Vos volants la portent bien, même sans bonus d'attaque collectif."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "Recherche",
+            "description": "La trouve puis la met en jeu pour deux manas."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "Porteur",
+            "description": "Déjà protégé de l'adversaire, il touche à tous les tours."
+          },
+          {
+            "cardName": "Mirran Crusader",
+            "synergyType": "Double initiative",
+            "description": "Deux déclenchements par attaque, et quatre couleurs dont il est protégé."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Destruction d'artefact",
+            "description": "La détruit et garde un second effet."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "La prend pour de bon et l'équipe contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Boros Aggro & Equipment : la protection arrête leurs removals et leurs bloqueurs."
+          ],
+          "unfavorable": [
+            "Contre Golgari Rock & Survival : aucune protection utile et beaucoup de destruction d'artefacts."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -99,10 +147,58 @@
         "cycle-sword-enemy-color"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Stoneforge et équipements. Sword of War and Peace · 2XM 367 · EN.",
+      "analysis": "Contre un adversaire qui garde ses cartes, cinq à sept dégâts de plus par coup. La protection couvre les meilleurs removals à un mana. Excellente contre le contrôle, moyenne contre une main vide.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attaquez tôt, quand la main adverse est pleine. Gardez vos cartes si vous avez besoin de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "Posée au tour 3."
+          },
+          {
+            "cardName": "Mirran Crusader",
+            "synergyType": "équipement",
+            "description": "Deux fois la main adverse en dégâts."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "équipement",
+            "description": "Un coup garanti."
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "cartes",
+            "description": "Sept cartes dans leur main : sept dégâts."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Trois manas contre cinq."
+          },
+          {
+            "cardName": "Go for the Throat",
+            "synergyType": "removal",
+            "description": "Noir : la protection ne couvre pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : main pleine et removals blancs inutiles",
+            "Gobelins et jetons : leurs bloqueurs et leurs éclairs ne la touchent pas",
+            "Roues et restriction de pioche : sept dégâts par coup"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lente",
+            "Sacrifice et récursion : removals noirs"
+          ]
+        }
+      }
     }
   }
 }

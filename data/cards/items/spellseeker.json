@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Spellseeker est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 1/1 qui va chercher un éphémère ou un rituel à deux manas ou moins.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.4,
+      "developing": 3.6,
+      "parity": 4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,52 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "À deux manas ou moins, le bleu possède Time Walk, Ancestral Recall, Mana Drain et Demonic Tutor avec le noir. Trois manas pour choisir parmi eux avec un corps en prime, c'est un tuteur de luxe. Elle demande de bonnes cibles, facile à garantir.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contre un deck rapide, cherchez une réponse ; sinon, Time Walk. Avec du clignotement, une cible par tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Time Walk",
+            "synergyType": "recherche",
+            "description": "Le tour suivant se joue immédiatement."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "recherche",
+            "description": "Quatre cartes pour un corps et quatre manas."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une deuxième recherche."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un tuteur à chaque retour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "vitesse",
+            "description": "Trois manas sans défendre la table."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Son corps meurt, la carte reste."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : deux tuteurs contre un"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour perdu",
+            "Izzet / Grixis Storm : sauf si vous trouvez un contre"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -187,20 +219,74 @@
         "tutor"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Spellseeker est l'un des meilleurs tuteurs bleus du cube : pour 3 manas, elle laisse un corps 1/1 et va chercher n'importe quel éphémère ou rituel à valeur de mana ≤ 2 — c'est-à-dire Swords to Plowshares, Counterspell, Mana Drain, Reanimate, Entomb, Demonic Tutor, Lightning Bolt ou Ephemerate. Elle brille particulièrement dans Azorius Blink, où elle forme une chaîne de valeur explosive avec Ephemerate, mais s'intègre aussi très bien en Dimir Reanimator et Izzet Spells comme couteau suisse ultra-fiable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de lancer Spellseeker, faites l'inventaire mental de votre boîte à outils à ≤ 2 manas dans le deck (removal, contre, tuteur, blink, réanimation). Si vous jouez Ephemerate dans votre deck, allez le chercher en premier : vous pourrez ensuite clignoter Spellseeker en réponse à un removal ou au tour suivant pour récupérer deux autres sorts clés (ex. Swords to Plowshares + Mana Drain). Gardez en tête que son corps 1/1 peut aussi bloquer ou être sacrifié sur Recurring Nightmare ou Skullclamp.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Spellseeker tutorise Ephemerate, qui la clignote pour aller chercher deux autres sorts clés à ≤ 2 manas (un immédiatement, un au Rebond)."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "tutor",
+            "description": "Permet de convertir Spellseeker en meilleur contre-sort du cube pour verrouiller le tour pivot T4."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "tutor",
+            "description": "Complète immédiatement une main de Réanimator qui possède déjà une cible au cimetière ou va chercher Entomb."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Tutorise Ephemerate dès son arrivée pour enchaîner jusqu'à trois tuteurs d'éphémères/rituels à bas coût."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Va chercher au choix Entomb, Reanimate, Exhume, Demonic Tutor ou Counterspell selon la pièce manquante."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "hate",
+            "description": "Lancé en Flash en réponse à l'ETB de Spellseeker, il vole totalement votre recherche de bibliothèque et exile le sort trouvé."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Élimine le corps 1/1 gratuitement et empêche de rentabiliser Spellseeker avec un blink ou un bloqueur."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Coupe la boucle de valeur Spellseeker + Ephemerate/Flickerwisp en exilant la créature."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange (Golgari Rock, Orzhov Midrange) : sa polyvalence va chercher la réponse exacte ou génère une avalanche de 2-pour-1 avec les blinks.",
+            "Combo : permet de tutoriser un contre-sort (Counterspell, Spell Pierce) ou un removal précis (Swords to Plowshares)."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy : payer 3 manas pour une 1/1 qui n'impacte le board qu'au tour suivant peut être puni par une sortie très rapide."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -217,10 +303,57 @@
         "tutor"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Roues et restriction de pioche. Spellseeker · CMM 635 · EN.",
+      "analysis": "À deux manas ou moins, le bleu possède Time Walk, Ancestral Recall, Mana Drain et Demonic Tutor avec le noir. Trois manas pour choisir parmi eux avec un corps en prime, c'est un tuteur de luxe. Elle demande de bonnes cibles, facile à garantir.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Contre un deck rapide, cherchez une réponse ; sinon, Time Walk. Avec du clignotement, une cible par tour.",
+        "keySynergies": [
+          {
+            "cardName": "Time Walk",
+            "synergyType": "recherche",
+            "description": "Le tour suivant se joue immédiatement."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "recherche",
+            "description": "Quatre cartes pour un corps et quatre manas."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une deuxième recherche."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un tuteur à chaque retour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "vitesse",
+            "description": "Trois manas sans défendre la table."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Son corps meurt, la carte reste."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : la bonne carte au bon moment",
+            "Blink et Kiki-Jiki : deux tuteurs contre un"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour perdu",
+            "Grixis Storm : sauf si vous trouvez un contre"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Chercheur de sort",

@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Marsh Flats est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher une Plaine ou un Marais, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -151,20 +151,34 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Serra Paragon et Lurrus aiment ce qui repose au cimetière. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Serra Paragon",
+            "synergyType": "reprise",
+            "description": "Un terrain rejoué, une carte gagnée."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "reprise",
+            "description": "Revient à chaque attaque."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "vie",
+            "description": "Deux coûts en vie dans le même deck : comptez."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -182,20 +196,73 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Marsh Flats est l'un des meilleurs terrains du cube : ce fetchland Orzhov va chercher non seulement Plaine et Marais, mais aussi tous les bilands, shocklands et Triomes partageant l'un de ces deux types (Scrubland, Godless Shrine, Tundra, Underground Sea, Bayou, Indatha Triome...). Au-delà d'une fixation parfaite avant le tour pivot T3.5, il nourrit le cimetière, mélange la bibliothèque pour Brainstorm et déclenche deux fois Toucheterre en un tour. C'est un premier choix légitime dans presque tous les drafts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attendez la fin du tour adverse pour sacrifier Marsh Flats dès que vous n'avez pas besoin de son mana immédiatement : cela masque vos couleurs, vous permet d'aller chercher un shockland engagé sans payer 2 points de vie et garde un mélange disponible pour Brainstorm ou Jace. Contre un deck noir avec 3 manas ouverts, méfiez-vous d'Opposition Agent en flash et sacrifiez votre fetchland quand l'adversaire est engagé. N'hésitez pas à le drafter même si vous ne jouez qu'une seule de ses deux couleurs.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "combo",
+            "description": "Mélange les deux pires cartes de votre main reposées sur le dessus de votre bibliothèque, créant un véritable Ancestral Recall."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "moteur",
+            "description": "Récupère Marsh Flats du cimetière chaque tour pour ne jamais manquer un land drop et fixer toutes vos couleurs."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "accélération",
+            "description": "Exile Marsh Flats depuis le cimetière dès le tour 2 pour accélérer votre mana de n'importe quelle couleur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixation optimale et carburant pour les synergies cimetière et mélange de bibliothèque."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Va chercher Underground Sea ou Watery Grave tout en mélangeant la bibliothèque après Brainstorm."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "hate",
+            "description": "Lancé en Flash en réponse à l'activation de Marsh Flats, il vous prive de votre terrain et permet à l'adversaire de vous le voler."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "tempo",
+            "description": "Force Marsh Flats à arriver engagé, puis fait aussi arriver engagé tout terrain non-base que vous irez chercher."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "anti-terrain",
+            "description": "Bien que Marsh Flats puisse s'activer en réponse, Strip Mine peut punir le biland ou shockland que vous venez de chercher."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les archétypes : améliore la constance de la base de mana, les synergies cimetière et la manipulation de bibliothèque dans chaque partie."
+          ],
+          "unfavorable": [
+            "Decks Dimir/Orzhov jouant Opposition Agent : oblige à jouer prudemment autour des 3 manas ouverts."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -210,8 +277,120 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Marsh Flats · EXP 21 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Serra Paragon et Lurrus aiment ce qui repose au cimetière. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A",
+      "metaBonus": 0,
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Serra Paragon",
+            "synergyType": "reprise",
+            "description": "Un terrain rejoué, une carte gagnée."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "reprise",
+            "description": "Revient à chaque attaque."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "vie",
+            "description": "Deux coûts en vie dans le même deck : comptez."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Marsh Flats trouve une Plaine ou un Marais, donc Godless Shrine en priorité. Orzhov joue des sorts aux deux couleurs dès le tour 2 et ne supporte pas une main avec un seul type de mana. Elle donne aussi accès à Ossification grâce à une Plaine de base.",
+      "pedagogy": {
+        "howToPlay": "Regardez votre courbe : Godless Shrine si vous avez besoin des deux couleurs, Plaine de base si Ossification est en main. Comme elle part au cimetière, elle remplit la condition de Ruin-Lurker Bat pour le tour.",
+        "keySynergies": [
+          {
+            "cardName": "Godless Shrine",
+            "synergyType": "Cible de fetch",
+            "description": "La cible normale dans Orzhov."
+          },
+          {
+            "cardName": "Ruin-Lurker Bat",
+            "synergyType": "Cimetière",
+            "description": "Un terrain sacrifié suffit pour regarder la carte du dessus en fin de tour."
+          },
+          {
+            "cardName": "Silverquill Charm",
+            "synergyType": "Fixation",
+            "description": "Aide à réunir ses deux couleurs au tour 2."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Un mana stable pour un deck qui joue beaucoup de cartes bicolores."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Trouve Blood Crypt, même si Bloodstained Mire est préférable."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "B",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Trouve Hallowed Fountain."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Shocking Sharpshooter",
+            "synergyType": "Dégâts directs",
+            "description": "Son point de dégât répété punit chaque point de vie payé."
+          },
+          {
+            "cardName": "Éomer of the Riddermark",
+            "synergyType": "Pression",
+            "description": "Une attaque à 5 avec célérité finit vite un joueur entamé par ses terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Draw-Two & Control : la partie d'usure se joue avec toutes vos couleurs."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : chaque point de vie compte jusqu'à votre premier gain de vie."
+          ]
+        }
+      },
       "metaBonus": 0,
       "metaRole": "neutral"
     }

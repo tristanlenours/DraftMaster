@@ -35,7 +35,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.8).",
+    "summary": "N'importe quel terrain pour trois manas.",
     "roles": [
       "mana_ramp"
     ],
@@ -43,10 +43,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.8,
+      "developing": 3.4,
+      "parity": 3.4,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -63,20 +63,53 @@
         "tutor-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "La Map trouve Tolarian Academy, Workshop, Dark Depths ou Strip Mine : le terrain qui fait gagner le deck. Un artefact à un mana, donc une cible de Saga. Inutile sans terrain spécial.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour, activée au deuxième. Cherchez d'abord ce qui produit, ensuite ce qui gagne.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C",
-            "winrateOrScore": "Score 22.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tolarian Academy",
+            "synergyType": "recherche",
+            "description": "Elle-même compte pendant qu'elle attend."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "recherche",
+            "description": "La moitié de la combo."
+          },
+          {
+            "cardName": "Thespian's Stage",
+            "synergyType": "recherche",
+            "description": "L'autre moitié."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "Une Saga en cherche une autre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommée, elle ne fait plus rien."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois manas perdus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un terrain imparable",
+            "Mono-Green Ramp & Natural Order : trouve Strip Mine ou Depths"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas sans effet",
+            "Dimir / Grixis Tempo & Disruption : Wasteland"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

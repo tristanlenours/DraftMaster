@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Un 4/4 célérité par tour à partir d'une Montagne.",
     "roles": [
       "mana_ramp",
       "premium_removal"
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.8,
+      "developing": 4.8,
+      "parity": 4.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "synergy-mountain"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planeswalker rouge explosif au tour 4 conçu pour les decks Mono-Rouge ou bicolores très riches en terrains de type Montagne. Il met immédiatement 4 dégâts de pression sur table (+1), peut générer un énorme pic de mana (-2) et menace un emblème gagnant contre Contrôle, mais sa dépendance aux Montagnes limite son intégration dans les bases de mana multicolores du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Draftez prioritairement les bilands et shocklands de type Montagne (Taiga, Volcanic Island, Badlands, Plateau, etc.) pour maximiser ses trois capacités. Animez toujours avec le +1 une Montagne qui était déjà en jeu au début du tour (sinon elle a le mal d'invocation et ne peut pas attaquer !) ; méfiez-vous des removals adverses qui détruiraient définitivement votre terrain animé.",
+        "keySynergies": [
+          {
+            "cardName": "Taiga",
+            "synergyType": "mana",
+            "description": "Biland de type Montagne qui fixe Gruul tout en comptant pour le +1, le -2 et l'emblème de Koth."
+          },
+          {
+            "cardName": "Chandra, Flamecaller",
+            "synergyType": "ramp",
+            "description": "Le -2 de Koth génère facilement le mana rouge nécessaire pour la lancer avec un à deux tours d'avance."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "finisher",
+            "description": "Se combine à la pression immédiate de la Montagne 4/4 pour clore la partie au tour 4-5."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fort dans une version très orientée Rouge avec Plateau et Sacred Foundry pour frapper à 4 dès le T4."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Jouable avec Taiga et Stomping Ground pour accélérer vers de grosses menaces via son -2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile définitivement votre Montagne animée en 4/4 pour 1 mana, vous faisant perdre un terrain."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "threat",
+            "description": "Attaque Koth immédiatement avec la célérité et le tue sur un seul tour malgré son +1."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Gère directement Koth ou détruit une Montagne clé pour ralentir son plan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : son +1 esquive les sweepers à vitesse rituel (Supreme Verdict) et son emblème plie les parties longues.",
+            "Orzhov Midrange & Recursion : pression constante difficile à bloquer si le plateau est nettoyé."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : sa faible loyauté initiale (3) le rend très fragile face aux attaquants précoces.",
+            "Dimir Tempo & Disruption : les removals en éphémère punissent sévèrement la Montagne animée."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -103,10 +158,58 @@
         "synergy-mountain"
       ],
       "scoreModifier": 0,
-      "analysis": "Koth of the Hammer · DDI 44 · EN.",
+      "analysis": "Quatre dégâts dès le tour 4 et chaque tour ensuite, sans exposer de créature au tour adverse. L'ultime arrive en trois tours et contrôle la table. Il faut une base presque toute rouge.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Table vide : animez et attaquez. En fin de partie, le -2 double votre mana pour un sort énorme.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "courbe",
+            "description": "Peu de bloqueurs survivent jusqu'au tour 4."
+          },
+          {
+            "cardName": "Banefire",
+            "synergyType": "mana",
+            "description": "Quatre points de plus avec le -2."
+          },
+          {
+            "cardName": "Volcanic Island",
+            "synergyType": "montagne",
+            "description": "Compte comme Montagne."
+          },
+          {
+            "cardName": "Inferno Titan",
+            "synergyType": "accélération",
+            "description": "Au tour 5."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Répond à l'animation d'un non-base."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : quatre dégâts célérité par tour",
+            "Temur toucheterre : peu de bloqueurs",
+            "Grixis Storm : une bonne horloge"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne défend pas",
+            "Ramp et Natural Order : gros bloqueurs"
+          ]
+        }
+      }
     }
   }
 }

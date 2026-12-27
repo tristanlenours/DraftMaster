@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Urborg, Tomb of Yawgmoth est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Tous les terrains deviennent aussi des Marais.",
     "roles": [
       "synergy_enabler"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 3.4,
+      "parity": 3.2,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -150,20 +150,75 @@
         "universal-type-change"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terrain légendaire qui transforme tous les terrains en jeu en Marais en plus de leurs autres types. Dans ce cube, son véritable intérêt n'est pas seulement de fixer les coûts lourds en noir (Hymn to Tourach, Dauthi Voidwalker, Damnation), mais surtout de permettre à vos terrains utilitaires qui ne produisent pas de mana coloré — comme Maze of Ith, Ancient Tomb (sans perdre 2 PV), Strip Mine ou les fetchlands — de produire {B}. C'est un outil de niche à réserver aux decks très noirs ou riches en terrains utilitaires.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne jouez Urborg qu'au moment où vous avez besoin de mana noir supplémentaire, surtout face à un adversaire qui joue aussi du noir : son effet est symétrique et fixe également la base de mana adverse (y compris ses propres fetchlands ou Ancient Tomb). Gardez en tête qu'Urborg rend tous vos terrains vulnérables au choix « Swamp » de Sundering Titan. Elle peut même être jouée dans un deck non-noir uniquement pour faire produire du mana à Maze of Ith ou éviter les dégâts d'Ancient Tomb, mais ce cas reste rare.",
+        "keySynergies": [
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "synergy",
+            "description": "Grâce à Urborg, Ancient Tomb peut s'engager pour {B} sans vous infliger 2 points de vie quand vous n'avez pas besoin de {C}{C}."
+          },
+          {
+            "cardName": "Maze of Ith",
+            "synergyType": "synergy",
+            "description": "Normalement incapable de produire du mana, Maze of Ith devient une source de {B} dès qu'Urborg est sur le champ de bataille."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "payoff",
+            "description": "Facilite grandement les coûts exigeants en {B}{B} au tour 2 dans les decks bicolores ou tricolores."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Lisse les coûts doubles {B}{B} et rentabilise les terrains incolores ou utilitaires comme Maze of Ith."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Aide à lancer Dauthi Voidwalker ou Liliana of the Veil tout en jouant beaucoup d'Îles pour Counterspell."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit Urborg immédiatement, retirant d'un coup l'accès au noir à tous vos terrains utilitaires."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "counter",
+            "description": "Urborg donne le type Swamp à tous vos terrains : Sundering Titan peut alors détruire n'importe lequel de vos terrains, même non-base."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "counter",
+            "description": "Élimine Urborg sans condition dès qu'elle stabilise une base de mana gourmande en noir."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks non-noirs (Azorius, Gruul, Boros) : vous profitez pleinement de la fixation noire sans aider la base de mana adverse.",
+            "Parties longues d'attrition : permet d'utiliser Ancient Tomb sans saigner vos points de vie."
+          ],
+          "unfavorable": [
+            "Matchups miroirs noirs (Dimir, Golgari, Orzhov, Rakdos) : vous fixez gratuitement le mana noir de l'adversaire.",
+            "Tinker / Ramp avec Sundering Titan : transforme toute votre base de mana en cibles légales pour le Titan."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -178,10 +233,43 @@
         "universal-type-change"
       ],
       "scoreModifier": 0,
-      "analysis": "The Dead Marshes · LTC 405 · EN.",
+      "analysis": "Vos terrains incolores produisent du noir, et les fetchlands aussi. L'adversaire en profite également. Un terrain utile dans tout deck noir, meilleur avec des terrains sans mana.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-le avant Dark Depths ou une fetchland. Gardez-le si l'adversaire a plus besoin de noir que vous.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "mana",
+            "description": "Un terrain sans mana qui en produit."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "mana",
+            "description": "Un mana noir sans dégâts, au choix."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "mana",
+            "description": "Un mana noir sans se sacrifier."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit la source de l'effet."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur toucheterre : égalise un terrain contre l'autre"
+          ],
+          "unfavorable": []
+        }
+      }
     }
   },
   "frenchName": "Urborg, tombe de Yaugzebul",

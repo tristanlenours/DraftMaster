@@ -51,7 +51,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Thraben Inspector est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 1/2 à un mana avec un Indice.",
     "roles": [
       "beater"
     ],
@@ -59,10 +59,10 @@
     "ceilingRating": 6.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.8,
+      "developing": 3.4,
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -159,20 +159,52 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un bloqueur au premier tour et une carte plus tard : modeste et toujours utile. Elle nourrit Skullclamp, Tinker et tous les clignotements. À prendre pour compléter un deck, jamais pour le construire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 1, puis ouvrez l'Indice quand le mana est libre. L'Indice compte comme artefact.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B",
-            "winrateOrScore": "Score 32.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Deux d'endurance : il faut une aide pour qu'elle meure, puis deux cartes."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second Indice."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "L'Indice est l'artefact à sacrifier le moins cher."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Un mana bleu par Indice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche à l'ouverture de l'Indice."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "taille",
+            "description": "Bloque une fois, pas deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : gagne l'attrition doucement"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucun effet",
+            "Dimir / Grixis Reanimator : aucun effet"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -193,72 +225,72 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Swift Justice est un trick de combat à 1 mana qui combine +1/+0, Initiative et Lien de vie : dans un cube où chaque phase de combat et chaque point de vie comptent, il renverse complètement une course contre aggro. Moins polyvalent qu'un removal pur, il récompense les decks White Weenie ou Selesnya qui imposent de nombreux combats serrés autour du tour pivot T4.5.",
+      "analysis": "Thraben Inspector est tout simplement la meilleure commune blanche du cube : un corps 1/2 pour {W} qui bloque les 2/1 dès le tour 1 tout en créant un jeton Indice qui se recycle en carte plus tard. Il lisse parfaitement la courbe avant et après le tour pivot T4.5, alimente tous les moteurs de blink/rejeu Azorius, et ne coûte jamais de carte.",
       "pedagogy": {
-        "howToPlay": "Attendez la déclaration des bloqueurs (ou des attaquants adverses) pour le lancer en surprise : l'Initiative tue le bloqueur sans subir de dégâts, et le Lien de vie stabilise votre total de vie. Évitez de le lancer sur une créature face à du mana rouge ou noir ouvert si un removal instantané vous exposerait à un 2-pour-1. Sur un attaquant à 4+ de force, il peut aussi servir simplement à regagner 5+ points de vie en course.",
+        "howToPlay": "Posez-le tour 1 dans presque toutes les configurations : son 1/2 stoppe net Savannah Lions, Jackal Pup ou Elite Vanguard. Ne sacrifiez pas l'Indice trop vite si vous avez des sorts à jouer sur courbe ; gardez-le pour les tours où vous avez 2 manas excédentaires ou en fin de tour adverse. En Azorius, remontez l'Inspecteur (et non l'Indice) avec Kor Skyfisher pour accumuler plusieurs jetons Indice.",
         "keySynergies": [
           {
-            "cardName": "Silhana Ledgewalker",
-            "synergyType": "Porteur",
-            "description": "Grâce à Hexproof, vous ne risquez aucun removal instantané en réponse à Swift Justice."
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Blink/Rejeu",
+            "description": "Remonte Thraben Inspector dès le T2 pour générer un second Indice et un 2/3 volant."
           },
           {
-            "cardName": "Bonesplitter",
+            "cardName": "Cranial Plating",
             "synergyType": "Synergie",
-            "description": "Augmente la force de votre créature pour maximiser à la fois l'Initiative et le gain de points de vie."
+            "description": "Le jeton Indice étant un artefact, il booste Cranial Plating de +1/+0 tant qu'il reste en jeu."
           },
           {
-            "cardName": "Daring Skyjek",
-            "synergyType": "Synergie",
-            "description": "Transforme sa fragile endurance de 1 en force : 4/1 Initiative Lien de vie gagne presque tout combat."
+            "cardName": "Ninja of the Deep Hours",
+            "synergyType": "Blink/Rejeu",
+            "description": "Si l'Inspecteur passe non bloqué T2, Ninjutsu pioche une carte et permet de le rejouer pour un nouvel Indice."
           }
         ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "White Weenie & Equipment",
-            "grade": "C+",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "A+",
             "winrateOrScore": "Score 32.0",
-            "comment": "Gagne un combat crucial tout en offrant un swing de points de vie précieux contre Red Deck Wins."
+            "comment": "Cible de rêve pour Kor Skyfisher, Deputy of Acquittals et Ninja of the Deep Hours."
           },
           {
             "colors": [
-              "G",
               "W"
             ],
-            "archetype": "Selesnya Auras & Hexproof",
-            "grade": "C+",
+            "archetype": "White Weenie & Equipment",
+            "grade": "A+",
             "winrateOrScore": "Score 32.0",
-            "comment": "Sur une grosse créature enchantée, le Lien de vie rend la course immédiatement ingagnable pour l'adversaire."
+            "comment": "Drop T1 qui tient le sol, porte Bonesplitter et évite de manquer de carburant en milieu de partie."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Lightning Bolt",
-            "synergyType": "Removal",
-            "description": "Lancé en réponse à Swift Justice sur une créature à ≤3 d'endurance, inflige un 2-pour-1 immédiat."
+            "cardName": "Pestilence",
+            "synergyType": "Sweeper",
+            "description": "Deux manas noirs nettoient le 1/2, même si l'Indice reste acquis en consolation."
           },
           {
-            "cardName": "Doom Blade",
-            "synergyType": "Removal",
-            "description": "Détruit la créature ciblée en réponse avant la résolution du trick de combat."
+            "cardName": "Disenchant",
+            "synergyType": "Hate",
+            "description": "Rarement rentable sur un Indice seul, mais peut priver le joueur d'une pioche critique en topdeck."
           },
           {
-            "cardName": "Disfigure",
-            "synergyType": "Removal",
-            "description": "Réduit la créature en réponse et peut la tuer avant les dégâts d'initiative."
+            "cardName": "Porcelain Legionnaire",
+            "synergyType": "Bloqueur",
+            "description": "Passe facilement au-dessus du 1/2 grâce à l'Initiative 3/1 dès le tour 2."
           }
         ],
         "matchups": {
           "favorable": [
-            "Red Deck Wins : le swing de Lien de vie + gain de combat casse directement les calculs de burn.",
-            "Gruul Stompy : l'Initiative punit les grosses créatures vert-rouge qui bloquent ou attaquent sans protection."
+            "Red Deck Wins : bloque les créatures 2/1 T1 et creuse vers vos réponses sans perdre de carte.",
+            "Rakdos Pestilence Attrition : garantit un 2-pour-1 natif à 1 mana dans une guerre d'attrition."
           ],
           "unfavorable": [
-            "Rakdos Pestilence Attrition : peu de combats de créatures et beaucoup de removals instantanés pour punir.",
-            "Dimir Evasion & Ninjutsu Tempo : difficile à rentabiliser contre des créatures évasives et des contres."
+            "Green Ramp & Big Bodies : un corps 1/2 n'exerce presque aucune pression face à une sortie rampe.",
+            "Selesnya Auras & Hexproof : trop petit pour stopper un porteur d'Auras une fois lancé."
           ]
         }
       },
@@ -278,20 +310,75 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Thraben Inspector est un liant de valeur exceptionnel à {W} : pour un mana, il fournit un bloqueur 1/2 (qui survit aux pings à 1 dégât et bloque les 2/1) ainsi qu'un jeton Indice artefact qui se recycle en carte plus tard. Dans ce cube, cette double identité créature + artefact en fait un pilier d'Azorius Blink & ETB Value tout en servant de carburant gratuit pour Tinker, Urza ou les équipements.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le T1 et ne sacrifiez pas l'Indice trop vite : utilisez votre mana pour développer votre plateau aux tours 2-3, puis cassez l'Indice en fin de tour adverse quand vous avez du mana libre (ou que vous gardiez un contre-sort). En présence d'Urza ou de Tinker, conservez l'Indice sur le plateau comme artefact gratuit plutôt que de le sacrifier immédiatement.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Fait clignoter Thraben Inspector deux fois grâce au Rebond pour générer un total de trois Indices pour un seul mana blanc."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artifact_synergy",
+            "description": "Le jeton Indice s'engage immédiatement pour {U} grâce à Urza avant même d'être sacrifié pour piocher."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice_fodder",
+            "description": "Fournit dès le T1 un artefact jetable sans perte de carte pour sacrifier sur Tinker au tour 3."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "A-",
             "winrateOrScore": "Score 32.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de blink très rentable et excellent bloqueur T1 qui ne coûte jamais une carte."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 32.0",
+            "comment": "Porteur d'équipement résilient qui permet de recharger sa main en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "draw_hate",
+            "description": "Vous empêche de piocher en sacrifiant votre jeton Indice pendant votre propre tour après l'étape de pioche."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "draw_hate",
+            "description": "Punit la pioche supplémentaire de l'Indice en infligeant 1 dégât et en grossissant l'Armée d'Orques."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "draw_hate",
+            "description": "Arrivé en Flash en réponse au sacrifice de l'Indice, il remplace votre pioche par un jeton Trésor pour l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : son corps 1/2 ralentit les attaquants 2/1 tout en remplaçant sa propre carte.",
+            "Orzhov Midrange & Recursion : le 2-pour-1 intégré à un tour 1 est précieux dans les guerres d'usure."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : une 1/2 sans pression ni interaction ne ralentit pas un combo T2.",
+            "Sneak Attack / Show and Tell : n'applique pas une horloge assez rapide pour punir les mains lentes du combo."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -397,10 +484,57 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki, Humains et taxation. Thraben Inspector · PRCQ 3 · EN.",
+      "analysis": "Un bloqueur au premier tour et une carte plus tard : modeste et toujours utile. Elle nourrit Skullclamp, Tinker et tous les clignotements. À prendre pour compléter un deck, jamais pour le construire.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 1, puis ouvrez l'Indice quand le mana est libre. L'Indice compte comme artefact.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Deux d'endurance : il faut une aide pour qu'elle meure, puis deux cartes."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second Indice."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "L'Indice est l'artefact à sacrifier le moins cher."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Un mana bleu par Indice."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche à l'ouverture de l'Indice."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "taille",
+            "description": "Bloque une fois, pas deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte à un mana",
+            "Tempo Dimir : gagne l'attrition doucement"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucun effet",
+            "Réanimation : aucun effet"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Inspectrice de Thraben",

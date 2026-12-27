@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 41.0).",
+    "summary": "Un contre à deux manas, sauf si l'adversaire en paie trois.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4,
+      "developing": 3.8,
+      "parity": 2.8,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,47 @@
         "counterspell-soft"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Pendant les cinq premiers tours, presque un Counterspell avec un seul bleu. Ensuite, il faiblit vite. Parfait pour une seconde couleur ou un deck tempo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Dépensez-le tôt. En fin de partie, il sert encore à forcer l'adversaire à perdre un tour de mana.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goldspan Dragon",
+            "synergyType": "mana",
+            "description": "Un Trésor payé par l'attaque garde le contre ouvert."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Deux taxes empilées."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "défausse",
+            "description": "Tard, il devient un marqueur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Trois manas ne coûtent rien à un deck artefact."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Même constat en vert."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : quatre manas sans marge"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : payent facilement",
+            "Boros / Red Aggro & Initiative : sorts trop bon marché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -193,20 +220,75 @@
         "counterspell-soft"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Contre-sort d'élite à {1}{U} dont la taxe de {3} agit comme un véritable Counterspell pendant les cinq premiers tours, c'est-à-dire tout au long de la fenêtre critique du cube (tour pivot T3.5). Son coût en un seul mana bleu le rend nettement plus facile à intégrer dans les decks tricolores ou les bases de mana tendues que Counterspell ou Mana Drain. Son seul défaut est sa dépréciation en très fin de partie lorsque l'adversaire accumule 7+ terrains, d'où l'importance de l'associer à une horloge ou à des menaces décisives.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dépensez Mana Leak en priorité avant vos contre-sorts durs (Counterspell, Mana Drain) pendant les tours 2 à 5, tant que la taxe de {3} est impossible à payer. Dans un deck contrôle, ne le conservez pas passivement jusqu'au tour 9 : échangez-le tôt contre la première menace ou accélération significative. Associez-le à des menaces Flash (Brazen Borrower, Vendilion Clique) pour maintenir une pression constante tout en laissant {1}{U} ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion Sorts",
+            "description": "Rejoue Mana Leak en Flash au tour 4–5, période où la taxe de {3} reste encore écrasante."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "Horloge Flash",
+            "description": "Partage la même posture de jeu réactive en éphémère et ferme la partie avant que Mana Leak ne s'essouffle."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Protection Planeswalker",
+            "description": "Le +1 de Teferi dégage {1}{U} à la fin du tour pour protéger immédiatement votre planeswalker contre une riposte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Contre dur effectif du tour 2 au tour 6 pendant que vos menaces ferment la partie avant que l'adversaire puisse payer {3}."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Protège le début de partie sans contrainte {U}{U}, idéal pour atteindre vos sweepers et planeswalkers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "Ramp Massif",
+            "description": "Génère tellement de mana vert dès le tour 3 que la taxe de {3} devient rapidement payée sans effort."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Accélération Mana",
+            "description": "Fournit 2 manas supplémentaires tôt, permettant souvent à l'adversaire de jouer autour de Mana Leak."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémères",
+            "description": "Une fois en jeu, empêche totalement le lancement de Mana Leak en éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator & Sneak/Show : répond proprement aux moteurs de combo dès le tour 2 avec un coût coloré souple.",
+            "Orzhov & Golgari Midrange : bloque les menaces et planeswalkers sur courbe T2–T5."
+          ],
+          "unfavorable": [
+            "Green Ramp & Tinker Artifact Ramp : l'abondance de mana rend la taxe de {3} obsolète beaucoup plus vite.",
+            "Azorius Control (très longue partie) : finit par devenir une carte morte une fois que 8+ terrains sont en jeu."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -311,10 +393,52 @@
         "rhystic"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Mana Leak · MM2 50 · EN.",
+      "analysis": "Pendant les cinq premiers tours, presque un Counterspell avec un seul bleu. Ensuite, il faiblit vite. Parfait pour une seconde couleur ou un deck tempo.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Dépensez-le tôt. En fin de partie, il sert encore à forcer l'adversaire à perdre un tour de mana.",
+        "keySynergies": [
+          {
+            "cardName": "Goldspan Dragon",
+            "synergyType": "mana",
+            "description": "Un Trésor payé par l'attaque garde le contre ouvert."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Deux taxes empilées."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "défausse",
+            "description": "Tard, il devient un marqueur."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Trois manas ne coûtent rien à un deck artefact."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Même constat en vert."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak and Show : quatre manas sans marge",
+            "Contrôle Azorius : gagne les tours 3 à 5"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : payent facilement",
+            "Gobelins et jetons : sorts trop bon marché"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Fuite de mana",

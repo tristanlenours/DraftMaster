@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
+    "summary": "Le bon éphémère ou rituel, au-dessus de la bibliothèque, pour un mana.",
     "roles": [
       "bomb"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
+      "opening": 4,
+      "developing": 3.8,
       "parity": 3.8,
-      "behind": 4.2
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,49 @@
         "library-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une carte de moins contre la meilleure carte du deck. Time Walk, Tinker ou Show and Tell sont des cibles suffisantes. Réservé aux decks qui gagnent sur un sort précis.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "À l'entretien ou en fin de tour adverse. Avec une pioche immédiate, vous l'avez dans le même tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "La victoire au tour 3."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "recherche",
+            "description": "Le sort qui manquait."
+          },
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "pioche",
+            "description": "La carte trouvée tout de suite."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "recherche",
+            "description": "Se rembourse en tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Une carte trouvée puis contrée : deux pour deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : trouve la pièce",
+            "Gruul / Jund Lands & Dark Depths : pareil",
+            "Izzet / Grixis Storm : au miroir, un tour plus vite"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une carte de moins",
+            "Dimir / Grixis Tempo & Disruption : contres et défausse"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -101,20 +130,74 @@
         "library-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Mystical Tutor est un tuteur en éphémère à 1 mana qui place n'importe quel éphémère ou rituel de votre deck sur le dessus de votre bibliothèque, transformant chaque copie de vos sorts clés en seconde copie à la demande. Dans cedric_cube, c'est un pilier absolu des decks combo (aller chercher Show and Tell, Tinker, Entomb, Reanimate, Natural Order ou Balance) et un outil tactique redoutable en Contrôle pour trouver un sweeper (Terminus en Miracle !, Supreme Verdict) ou un contre-sort. En contrepartie, il coûte intrinsèquement une carte (désavantage de cartes de -1) et révèle votre choix à l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez Mystical Tutor à la fin du tour adverse juste avant votre étape de pioche afin de minimiser le temps dont dispose l'adversaire pour réagir (notamment contre la défausse rituelle comme Thoughtseize). Si vous avez un cantrip en main (Brainstorm, Ponder, Preordain), vous pouvez tutoriser pendant votre tour et piocher immédiatement la carte cherchée ! En Azorius Control, tutoriser Terminus à l'entretien adverse ou en fin de tour adverse vous permet de le piocher et de le lancer instantanément pour {W} grâce au Miracle.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Tuteur",
+            "description": "Permet de trouver Show and Tell en fin de tour 2 pour le lancer dès le tour 3 avec votre monstre en main."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Tuteur",
+            "description": "Accède de manière fiable à Tinker dès les premiers tours dans les decks artefacts bleus."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Combo",
+            "description": "Placé sur le dessus de la bibliothèque juste avant votre étape de pioche (ou pendant le tour adverse avec Brainstorm), il se lance pour son coût de Miracle ({W})."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A-",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Va chercher Show and Tell (ou Brainstorm/Ponder pour creuser) à la fin du tour adverse pour combo au tour 3."
+          },
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Double vos chances d'avoir Tinker dès le tour 3 pour poser Blightsteel Colossus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-Tuteur",
+            "description": "Lancé en Flash en réponse à Mystical Tutor, il contrôle votre recherche et exile le meilleur éphémère/rituel de votre deck pour le jouer contre vous !"
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse",
+            "description": "Puisque Mystical Tutor révèle la carte cherchée, l'adversaire sait exactement quelle pièce de combo vous allez piocher et peut vous la défausser ou garder son contre-sort dessus."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "Contre-sort",
+            "description": "Contre gratuitement Mystical Tutor en début de partie si vous vous tapez pour chercher votre pièce de combo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks sans interaction rapide (Green Ramp, Selesnya Tokens) : trouver Show and Tell, Tinker ou Supreme Verdict à la demande clôt la partie.",
+            "Matchups Midrange : donne accès à la balle d'argent exacte (Toxic Deluge, Balance, Time-swing) au moment critique."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Orzhov (Thoughtseize, Opposition Agent, contre-sorts) : révéler votre plan donne à l'adversaire le temps de préparer la réponse parfaite.",
+            "Decks d'attrition purs si vous n'avez pas de cible à fort impact : le -1 en carte se ressent sur les parties longues."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

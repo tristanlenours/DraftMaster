@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Polluted Delta est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher une Île ou un Marais, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -151,20 +151,34 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Les decks de tempo et de réanimation lui doivent leurs couleurs du premier tour. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Psychic Frog",
+            "synergyType": "cimetière",
+            "description": "Une carte à exiler pour le vol."
+          },
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "cimetière",
+            "description": "Un mana de moins."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -182,20 +196,74 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fetchland Dimir de premier ordre : il fixe non seulement Bleu et Noir, mais aussi n'importe quelle troisième couleur en allant chercher une bilande, un shockland ou un Triome portant le type Île ou Marais. Dans ce cube, sa valeur dépasse largement la fixation de mana : il alimente le cimetière dès le tour 1 pour Deathrite Shaman et la Fouille, tout en offrant un mélange gratuit indispensable à Brainstorm. C'est un premier choix régulier en draft tant il ouvre d'archétypes (Reanimator, Tempo, Contrôle).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne sacrifiez Polluted Delta qu'au moment où vous avez besoin du mana ou à l'étape de fin adverse afin de conserver l'information cachée et de pouvoir répondre à un Brainstorm. Si vous jouez contre un deck avec Wasteland, attendez avant de craquer le fetch ou allez chercher un terrain de base (Île ou Marais) plutôt qu'une bilande si vos couleurs sont déjà assurées. En présence de mana noir ouvert côté adverse, méfiez-vous d'Opposition Agent avant d'activer votre fetch en fin de tour.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Manipulation de bibliothèque",
+            "description": "Permet de mélanger les deux cartes indésirables replacées au-dessus de la bibliothèque pour transformer Brainstorm en quasi-Ancestral Recall."
+          },
+          {
+            "cardName": "Underground Sea",
+            "synergyType": "Cible de fetch",
+            "description": "Donne accès au duo Bleu/Noir dégagé sans payer les 2 points de vie d'un shockland."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Cimetière / Ramp",
+            "description": "Place un terrain au cimetière dès le tour 1 pour activer l'accélération de mana de Deathrite Shaman au tour 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de jouer Thoughtseize T1 puis Counterspell ou Baleful Strix T2 tout en alimentant Brainstorm et Deathrite Shaman."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Sécurise le mana noir T1 pour Entomb/Reanimate et le bleu pour les cantrips sans risquer de main bloquée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-tuteur",
+            "description": "Lancé en Flash en réponse à l'activation du fetchland, il vole la recherche, exile votre terrain et vous fait perdre un land drop entier."
+          },
+          {
+            "cardName": "Nimble Obstructionist",
+            "synergyType": "Contre-capacité",
+            "description": "Son recyclage peut contrer la capacité activée de Polluted Delta, vous laissant sans terrain pour un coût de tempo dévastateur."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Fait arriver Polluted Delta engagée, retardant la recherche et le mana d'un tour complet."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle et Midrange : la souplesse de fixation et la synergie avec Brainstorm maximisent la qualité des sorties.",
+            "Contre les decks Wasteland : permet d'aller chercher un Marais ou une Île de base pour immuniser sa base de mana."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Rakdos : payer 1 point de vie (voire 3 avec un shockland) finit par peser face au burn direct."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -210,8 +278,120 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Polluted Delta · EXP 17 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Les decks de tempo et de réanimation lui doivent leurs couleurs du premier tour. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A+",
+      "metaBonus": 0,
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "cimetière",
+            "description": "Une carte à exiler pour le vol."
+          },
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "cimetière",
+            "description": "Un mana de moins."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "mélange",
+            "description": "Efface deux mauvaises cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Polluted Delta trouve une Île ou un Marais, avec Watery Grave en première cible. Le deck Dimir de ce cube pioche beaucoup, et un mélange au bon moment après Brainstorm ou Preordain change vraiment la qualité des tirages. Elle remplit aussi le cimetière pour les cartes à seuil.",
+      "pedagogy": {
+        "howToPlay": "Au tour 1, prenez Watery Grave engagée si vous n'avez rien à lancer. Gardez-la pour Brainstorm quand c'est possible. En fin de partie, chaque terrain au cimetière rapproche des sept cartes du seuil.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Mélange",
+            "description": "Évite de repiocher les deux cartes remises."
+          },
+          {
+            "cardName": "Dreadwing Scavenger",
+            "synergyType": "Seuil",
+            "description": "Une carte de plus au cimetière vers le bonus et le contact mortel."
+          },
+          {
+            "cardName": "Shoreline Looter",
+            "synergyType": "Seuil",
+            "description": "Même effet : à sept cartes, il pioche sans défausser."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Fixation, mélange et cimetière servent tous au plan du deck."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Blood Crypt par son type Marais."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Steam Vents par son type Île."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Anti-cimetière",
+            "description": "Exile une carte de cimetière chaque fois qu'il s'engage."
+          },
+          {
+            "cardName": "Heartfire Hero",
+            "synergyType": "Pression",
+            "description": "Votre vie est votre première ressource contre lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Fliers & Bounce Value : vos contresorts et vos removals sortent à temps."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : activez-la avec prudence, un terrain de base suffit souvent."
+          ]
+        }
+      },
       "metaBonus": 0,
       "metaRole": "neutral"
     }

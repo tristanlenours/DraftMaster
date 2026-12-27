@@ -35,7 +35,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.7).",
+    "summary": "Une bombe à retardement qui compte vos tours et vos sorts rouges.",
     "roles": [
       "beater"
     ],
@@ -43,10 +43,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 3.6,
+      "parity": 4.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -63,20 +63,73 @@
         "burn"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Horloge inévitable des decks mono-rouge et Boros/Rakdos à forte densité rouge, Shrine of Burning Rage convertit chaque tour et chaque sort rouge en dégâts directs massifs impossibles à bloquer. Posé au tour 2, il atteint aisément 6 à 10 marqueurs vers le tour 5–6, permettant soit d'achever un adversaire retranché derrière un sweeper, soit de vaporiser un bloqueur colossal. Sa limite est son coût d'activation total élevé ({2} puis {3}) et sa dépendance à un deck majoritairement rouge.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Shrine of Burning Rage au T2 contre contrôle ou midrange afin de maximiser les marqueurs gratuits d'entretien, puis déroulez vos sorts rouges (burn, créatures, cantrips) normalement. Ne le sacrifiez pas trop tôt sur une petite cible : gardez-le en menace de mort sur la table pour forcer l'adversaire à jouer défensivement, et activez-le en fin de tour ou en réponse à une destruction d'artefact. Attention : il ne compte que les sorts rouges lancés, pas les terrains ni les cartes incolores.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Pression & Sorts rouges",
+            "description": "Met l'adversaire sous pression dès le T1 tout en ajoutant un marqueur supplémentaire si joué après le Shrine."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "Finisher burn",
+            "description": "Ajoute un marqueur gratuit au Shrine et se combine à son activation pour infliger 10+ points de dégâts en un seul tour hors combat."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-gain de vie",
+            "description": "Empêche le gain de vie adverse (Batterskull, Uro, Wurmcoil Engine) pour garantir que le Shrine soit létal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
             "winrateOrScore": "Score 18.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fournit une portée imparable en fin de partie contre les decks contrôle qui stabilisent le plateau."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.7",
+            "comment": "Jouable dans les versions à dominante rouge pour conclure les parties serrées, moins fort si le deck est surtout noir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole le Shrine chargé en marqueurs et retourne toute votre accumulation de dégâts contre vous."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Destruction d'artefact",
+            "description": "Force l'activation prématurée du Shrine pour peu de dégâts ou le détruit si vous n'avez pas {3} manas ouverts."
+          },
+          {
+            "cardName": "Prismatic Vista",
+            "synergyType": "Placeholder",
+            "description": "Non-menace directe, mais un deck contrôle utilisant Knight of Autumn ou Reclamation Sage détruit le Shrine avant qu'il ne soit létal ; privilégiez la vigilance face à Knight of Autumn."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Selesnya Tokens : contourne les bloqueurs et les sweepers de créatures pour achever l'adversaire directement aux points de vie."
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp et Izzet Tempo avec Dack Fayden : se faire voler un Shrine à 7 marqueurs perd instantanément la partie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

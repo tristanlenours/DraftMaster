@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Deux terrains par tour, et la bibliothèque comme seconde main de terrains.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,47 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "L'Oracle convertit chaque terrain du dessus en avantage de cartes et vous fait gagner du mana au même moment. Avec des fetchlands, vous choisissez quand mélanger une carte gênante. Quatre manas pour une 2/2 qui n'agit que si elle survit : c'est le risque.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-la avant votre terrain du tour, avec un autre en main. Regardez le dessus avant de casser une fetchland.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Deux fetchlands dans le tour, deux 5/3."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "sélection",
+            "description": "Range les terrains au-dessus."
+          },
+          {
+            "cardName": "Courser of Kruphix",
+            "synergyType": "valeur",
+            "description": "Même effet, points de vie en plus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana contre quatre, souvent avant le moindre terrain bonus."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche et un autre dégât suffisent."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : l'attrition tourne pour vous"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 2/2 à quatre manas",
+            "Izzet / Grixis Storm : trop lent"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -192,10 +219,52 @@
         "ramp"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Oracle of Mul Daya · 2X2 370 · EN.",
+      "analysis": "L'Oracle convertit chaque terrain du dessus en avantage de cartes et vous fait gagner du mana au même moment. Avec des fetchlands, vous choisissez quand mélanger une carte gênante. Quatre manas pour une 2/2 qui n'agit que si elle survit : c'est le risque.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Posez-la avant votre terrain du tour, avec un autre en main. Regardez le dessus avant de casser une fetchland.",
+        "keySynergies": [
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Deux fetchlands dans le tour, deux 5/3."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "sélection",
+            "description": "Range les terrains au-dessus."
+          },
+          {
+            "cardName": "Courser of Kruphix",
+            "synergyType": "valeur",
+            "description": "Même effet, points de vie en plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana contre quatre, souvent avant le moindre terrain bonus."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche et un autre dégât suffisent."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte de plus par tour sans la piocher",
+            "Tempo Dimir : l'attrition tourne pour vous"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une 2/2 à quatre manas",
+            "Grixis Storm : trop lent"
+          ]
+        }
+      }
     }
   }
 }

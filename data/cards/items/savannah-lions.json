@@ -43,7 +43,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.4).",
+    "summary": "Deux points de force au tour 1, depuis le tout premier jour du jeu.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4.4,
+      "developing": 3.8,
+      "parity": 2,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -73,19 +73,24 @@
         "type-errata-specific"
       ],
       "scoreModifier": 8,
-      "analysis": "Mana Tithe est le Force Spike blanc : dans un cube où personne ne joue autour d'un contre-sort face à une Plaine dégagée, elle génère des retournements de tempo spectaculaires du tour 1 au tour pivot T4.5. Sa fenêtre d'efficacité se referme en très fin de partie quand l'adversaire déborde de mana, mais son effet psychologique et son coût de {W} en font un staple redoutable.",
+      "analysis": "Savannah Lions est le pilier historique de White Weenie : une 2/1 pour {W} qui impose immédiatement la cadence dès le tour 1 et punit les mains lentes ou les terrains engagés du Pauper Cube. Sans capacité intrinsèque, elle dépend des équipements, des tappers et du removal pour rester pertinente autour du tour pivot T4.5.",
       "pedagogy": {
-        "howToPlay": "Gardez une seule Plaine dégagée dès que vous mettez la pression : l'adversaire se tapera presque toujours au maximum au tour 3, 4 ou 5 pour stabiliser avec Mulldrifter, Pestilence ou un gros bloqueur. N'hésitez pas à l'utiliser tôt sur un sort clé (Cultivate, Journey to Nowhere, Rancor) plutôt que d'attendre trop longtemps et de la voir devenir inutile à T8. Une fois révélée en partie 1, votre seule Plaine dégagée en partie 2 forcera l'adversaire à jouer un tour en retard.",
+        "howToPlay": "Posez-la T1 dès que possible : sa valeur chute fortement si elle arrive T4 face à des bloqueurs 2/3. Combinez-la avec Bonesplitter, Rancor ou un tapper (Gideon's Lawkeeper) pour forcer des échanges défavorables à l'adversaire. Attention à son type Chat : contrairement à Elite Vanguard, elle n'est pas Humain et ne reçoit donc pas le bonus +2/+2 de Bonds of Faith.",
         "keySynergies": [
           {
-            "cardName": "Daze",
-            "synergyType": "Synergie",
-            "description": "En Azorius tempo, cumuler Daze et Mana Tithe rend la courbe adverse quasi injouable."
+            "cardName": "Bonesplitter",
+            "synergyType": "Équipement",
+            "description": "Frappe à 4 dégâts dès le tour 2, mettant l'adversaire sur la défensive absolue."
           },
           {
-            "cardName": "Thorn of the Black Rose",
-            "synergyType": "Protection",
-            "description": "En Orzhov, protéger la monarchie pour un seul mana blanc scelle souvent la partie."
+            "cardName": "Rancor",
+            "synergyType": "Synergie",
+            "description": "En Selesnya, une 4/1 Piétinement T2 écrase les petits bloqueurs et revient en main si elle est gérée."
+          },
+          {
+            "cardName": "Goldmeadow Harrier",
+            "synergyType": "Tempo",
+            "description": "Écarte les bloqueurs pour permettre à la 2/1 de continuer à infliger des dégâts."
           }
         ],
         "archetypeFit": [
@@ -94,41 +99,46 @@
               "W"
             ],
             "archetype": "White Weenie & Equipment",
-            "grade": "A-",
+            "grade": "B",
             "winrateOrScore": "Score 20.4",
-            "comment": "Contre le sweeper (Pestilence, Evincar's Justice) ou le gros bloqueur T4 quand l'adversaire se tape au maximum."
+            "comment": "Drop T1 de référence pour lancer une sortie agressive et rentabiliser Bonesplitter dès le T2."
           },
           {
             "colors": [
-              "W",
-              "U"
+              "G",
+              "W"
             ],
-            "archetype": "Azorius Fliers & ETB Value",
-            "grade": "A-",
+            "archetype": "Selesnya Auras & Hexproof",
+            "grade": "C+",
             "winrateOrScore": "Score 20.4",
-            "comment": "Renforce la panoplie de contres légers et punit impitoyablement les courbes serrées."
+            "comment": "Met une pression immédiate au sol en attendant de déployer les porteurs d'Auras."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Llanowar Elves",
-            "synergyType": "Rampe",
-            "description": "Les producteurs de mana verts permettent à l'adversaire de payer le {1} supplémentaire très tôt."
+            "cardName": "Thraben Inspector",
+            "synergyType": "Bloqueur",
+            "description": "Un 1/2 qui bloque les Lions dès le T1 tout en laissant un Indice en bonus."
           },
           {
-            "cardName": "Mind Stone",
-            "synergyType": "Rampe",
-            "description": "Le mana incolore supplémentaire rend beaucoup plus facile le paiement de la taxe de {1}."
+            "cardName": "Mogg Fanatic",
+            "synergyType": "Pinger",
+            "description": "Neutralise la 2/1 dès le premier tour sans perdre de tempo."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Sweeper",
+            "description": "Un seul mana noir suffit à balayer Savannah Lions avec le reste de la courbe T1."
           }
         ],
         "matchups": {
           "favorable": [
-            "Green Ramp & Big Bodies : contrer un Cultivate T3 ou un gros sort tapout à T5 crée un gouffre de tempo.",
-            "Rakdos Pestilence Attrition : contrer Pestilence T4 ou Gray Merchant T5 fait basculer instantanément la partie."
+            "Green Ramp & Big Bodies : sanctionne durement les débuts de partie sans bloqueurs ni removals.",
+            "Dimir Evasion & Ninjutsu Tempo : force le deck tempo à défendre plutôt qu'à développer son Ninjutsu."
           ],
           "unfavorable": [
-            "Red Deck Wins : les sorts à 1 mana permettent souvent de payer la taxe de {1} dès le milieu de partie.",
-            "Orzhov Extort & Drain : dans les parties très longues à 7+ terrains, Mana Tithe devient rapidement une carte morte."
+            "Rakdos Pestilence Attrition : très exposée à Pestilence, Crypt Rats et Disfigure.",
+            "Red Deck Wins : les pingers et burns à 1 mana l'échangent sans effort."
           ]
         }
       },

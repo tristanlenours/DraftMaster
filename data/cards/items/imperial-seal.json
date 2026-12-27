@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 45.0).",
+    "summary": "Vampiric Tutor en rituel : n'importe quelle carte pour un mana, au tour suivant.",
     "roles": [
       "bomb"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 8.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.2,
+      "developing": 3.4,
+      "parity": 3.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,47 @@
         "library-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "La vitesse de rituel vous coûte un tour d'information, pas la puissance de l'effet. Dans un deck à combos, un quatrième ou un cinquième tuteur vaut un premier choix. Dans un deck de créatures, la carte perdue se sent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour, il prépare le deuxième : Mox, Time Walk ou pièce de combo. Associez-le à une pioche immédiate dès que possible.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "pioche",
+            "description": "Récupère la carte dans le tour."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Un mana au tour 1, trois manas au tour 2 ou 3 et le géant arrive."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Cherche le terrain ou sa partenaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Bloque toute pioche immédiate."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "pioche",
+            "description": "Même blocage, avec un Trésor pour lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : trouve la bonne réponse"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour sans rien poser",
+            "Dimir / Grixis Tempo & Disruption : la carte cherchée tombe dans un contre"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -101,62 +128,73 @@
         "library-manipulation"
       ],
       "scoreModifier": 0,
-      "analysis": "Drop à 1 mana récursif de soutien pour Rakdos Sacrifice, clairement en retrait par rapport à Forsaken Miner et Bloodsoaked Champion : il arrive engagé et revient en main (et non sur le champ de bataille) pour {1}{B}, exigeant {1}{B}{B} au total pour le rejouer. Il reste néanmoins un carburant honnête pour Skullclamp et les effets de défausse.",
+      "analysis": "Tuteur universel à 1 mana (équivalent rituel de Vampiric Tutor) et l'une des cartes les plus puissantes du Cube. Dans un environnement de 720 cartes à tour pivot T3-T4, il offre une régularité exceptionnelle aux decks combos (Reanimator, Sneak/Show, Tinker, Natural Order) et permet aux decks midrange/contrôle de trouver la réponse ou la bombe exacte au tour suivant.",
       "pedagogy": {
-        "howToPlay": "Activez son retour en main uniquement pendant votre tour après avoir infligé des dégâts à l'adversaire (en combat ou via Goblin Bombardment). Profitez du fait qu'il revienne en main pour nourrir des coûts de défausse comme Bone Shards, Liliana of the Veil ou Collective Brutality plutôt que de payer {B} pour le rejouer engagé.",
+        "howToPlay": "Ne mélangez jamais votre bibliothèque (fetchland) après avoir résolu Imperial Seal avant d'avoir pioché la carte ! Associez-le si possible à un cantrip (Brainstorm, Ponder, Preordain, Sensei's Divining Top) pour accéder à la carte le tour même, et évitez de révéler votre plan trop tôt face à un adversaire capable de meuler ou de vous faire mélanger.",
         "keySynergies": [
           {
-            "cardName": "Skullclamp",
-            "synergyType": "engine",
-            "description": "Son endurance de 1 le transforme immédiatement en 2 cartes piochées pour {1}."
+            "cardName": "Brainstorm",
+            "synergyType": "combo",
+            "description": "Permet de piocher la carte tutorisée le tour même tout en cachant vos cartes faibles sur le dessus."
           },
           {
-            "cardName": "Goblin Bombardment",
+            "cardName": "Show and Tell",
             "synergyType": "enabler",
-            "description": "Pinger l'adversaire déclenche la perte de vie nécessaire pour reprendre Gutterbones en main à votre tour."
+            "description": "Va chercher la moitié manquante du combo (moteur ou monstre) dès le tour 1 pour exploser au tour 3."
           },
           {
-            "cardName": "Bone Shards",
+            "cardName": "Sensei's Divining Top",
             "synergyType": "engine",
-            "description": "Le récupérer en main permet de payer gratuitement le coût de défausse de Bone Shards sans perdre de vraie carte."
+            "description": "Pioche la carte placée sur le dessus à vitesse d'éphémère au moment exact où vous en avez besoin."
           }
         ],
         "archetypeFit": [
           {
             "colors": [
               "B",
-              "R"
+              "U"
             ],
-            "archetype": "Rakdos Sacrifice & Recursive Threats",
-            "grade": "C-",
+            "archetype": "Dimir Reanimator",
+            "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pièce de remplissage pour atteindre la masse critique de corps à sacrifier avec Skullclamp ou Bone Shards."
+            "comment": "Assemble Entomb, Reanimate ou la cible manquante dès le tour 1 pour verrouiller la partie au tour 2-3."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Trouve au choix un sweeper, un removal d'exil, une pièce de hate ou votre meilleur planeswalker."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Orcish Bowmasters",
+            "cardName": "Opposition Agent",
             "synergyType": "counter",
-            "description": "L'élimine sur son ETB avec son ping à 1 dégât."
+            "description": "Lancé en Flash en réponse, il prend le contrôle de votre recherche et exile la carte choisie pour la jouer contre vous."
           },
           {
-            "cardName": "Scavenging Ooze",
+            "cardName": "Ashiok, Nightmare Weaver",
             "synergyType": "counter",
-            "description": "L'exile du cimetière avant que vous ne puissiez le reprendre en main."
+            "description": "Son +2 exile immédiatement la carte que vous venez de poser sur le dessus de votre bibliothèque."
           },
           {
-            "cardName": "Dauthi Voidwalker",
+            "cardName": "Spell Pierce",
             "synergyType": "counter",
-            "description": "L'exile en remplacement du cimetière et neutralise totalement sa capacité."
+            "description": "Contre facilement ce rituel à 1 mana si vous le lancez tôt sur courbe."
           }
         ],
         "matchups": {
           "favorable": [
-            "Azorius Control : offre une source récurrente de cartes à sacrifier ou défausser dans les parties très longues."
+            "Azorius Control et Golgari Rock : trouve la menace imbattable ou la pièce de combo qui brise la guerre d'usure.",
+            "Matchups nécessitant une réponse précise (hate cimetière, artefact ou planeswalker) : transforme Imperial Seal en copie supplémentaire de votre meilleure réponse."
           ],
           "unfavorable": [
-            "Boros Aggro et Gruul Stompy : beaucoup trop lent (arrive engagé, coûte 3 manas pour revenir en jeu) face à la pression adverse.",
-            "Dimir Tempo : surclassé par Orcish Bowmasters et les menaces évasives."
+            "Boros Aggro et Gruul Stompy : la perte de 2 points de vie et le désavantage de cartes temporaire se paient cher si la carte tutorisée ne stabilise pas immédiatement.",
+            "Dimir Tempo : vulnérable aux contres légers et à Opposition Agent."
           ]
         }
       },
@@ -176,10 +214,52 @@
         "library-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Golgari Dark Depths, Roues et restriction de pioche. Imperial Seal · 2X2 354 · EN.",
+      "analysis": "La vitesse de rituel vous coûte un tour d'information, pas la puissance de l'effet. Dans un deck à combos, un quatrième ou un cinquième tuteur vaut un premier choix. Dans un deck de créatures, la carte perdue se sent.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au premier tour, il prépare le deuxième : Mox, Time Walk ou pièce de combo. Associez-le à une pioche immédiate dès que possible.",
+        "keySynergies": [
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "pioche",
+            "description": "Récupère la carte dans le tour."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Un mana au tour 1, trois manas au tour 2 ou 3 et le géant arrive."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Cherche le terrain ou sa partenaire."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Bloque toute pioche immédiate."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "pioche",
+            "description": "Même blocage, avec un Trésor pour lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : assemble pendant qu'ils attendent",
+            "Ramp et Natural Order : trouve la bonne réponse"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour sans rien poser",
+            "Tempo Dimir : la carte cherchée tombe dans un contre"
+          ]
+        }
+      }
     }
   }
 }

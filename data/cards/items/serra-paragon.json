@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Serra Paragon est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 3/4 volante qui rejoue chaque tour un terrain ou un petit permanent du cimetière.",
     "roles": [
       "premium_removal",
       "beater"
@@ -55,10 +55,10 @@
     "ceilingRating": 5.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.4,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,52 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "À quatre manas avec une fetchland au cimetière, elle rembourse une carte dès son arrivée. Laissée en vie, elle donne une carte par tour. Les créatures à deux ou trois manas mortes au combat redeviennent une main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-la avant votre terrain du tour, avec une fetchland au cimetière. La carte rejouée part en exil ensuite et rend deux points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Black Lotus",
+            "synergyType": "cimetière",
+            "description": "Rejoué une fois du cimetière pour trois manas de plus, puis il part en exil."
+          },
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "cimetière",
+            "description": "Un terrain garanti."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "cimetière",
+            "description": "Un second équipement cherché."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Quatre d'endurance : il faut deux sorts, sauf avec un bloqueur."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus rien à rejouer."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Même effet, à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : 3/4 volante hors de portée"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : quatre manas sans interaction",
+            "Dimir / Grixis Reanimator : leur haine de cimetière la touche"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -188,20 +220,78 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Serra Paragon est une 3/4 volante pour quatre manas qui rejoue chaque tour un terrain ou un permanent à trois manas ou moins depuis votre cimetière. Avec un fetchland déjà utilisé, elle rapporte une carte dès son arrivée. Laissée en vie deux tours, elle gagne la partie par simple accumulation.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "L'idéal est de la lancer avec un terrain au cimetière et sans avoir encore joué le vôtre ce tour-ci : vous récupérez aussitôt quelque chose, même si elle meurt ensuite. Les permanents rejoués seront exilés à leur mort, donc choisissez bien l'ordre. Elle ne rejoue ni éphémère ni rituel.",
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.0",
+            "comment": "Vos créatures à effet d'arrivée coûtent justement trois manas ou moins."
+          },
+          {
+            "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B+",
             "winrateOrScore": "Score 27.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Relance l'armée après un échange ou un balayage."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.0",
+            "comment": "La défausse et les échanges remplissent le cimetière pour elle."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "Récursion",
+            "description": "Un fetchland au cimetière assure un terrain supplémentaire à chaque tour."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "Récursion",
+            "description": "La relancer va chercher un second équipement."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "Récursion",
+            "description": "Revient exiler un autre permanent à petit coût."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "L'exile pour un mana avant que l'avantage ne s'accumule."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Anti-cimetière",
+            "description": "Retire les cartes que vous vouliez rejouer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Midrange & Recursion : chaque échange une carte contre une tourne à votre avantage."
+          ],
+          "unfavorable": [
+            "Contre Sneak Attack / Show and Tell : l'avantage de cartes arrive trop tard pour compter."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -218,10 +308,57 @@
         "death-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Anges et résurrection. Serra Paragon · DMU 32 · EN.",
+      "analysis": "À quatre manas avec une fetchland au cimetière, elle rembourse une carte dès son arrivée. Laissée en vie, elle donne une carte par tour. Les créatures à deux ou trois manas mortes au combat redeviennent une main.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Posez-la avant votre terrain du tour, avec une fetchland au cimetière. La carte rejouée part en exil ensuite et rend deux points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "cimetière",
+            "description": "Rejoué une fois du cimetière pour trois manas de plus, puis il part en exil."
+          },
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "cimetière",
+            "description": "Un terrain garanti."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "cimetière",
+            "description": "Un second équipement cherché."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Quatre d'endurance : il faut deux sorts, sauf avec un bloqueur."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus rien à rejouer."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Même effet, à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte par tour",
+            "Tempo Dimir : 3/4 volante hors de portée"
+          ],
+          "unfavorable": [
+            "Grixis Storm : quatre manas sans interaction",
+            "Réanimation : leur haine de cimetière la touche"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Parangon de Serra",

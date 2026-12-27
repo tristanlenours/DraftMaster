@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Nissa, Steward of Elements est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un planeswalker au prix voulu : regard, permanent gratuit, puis dix dégâts volants.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.8,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -155,21 +155,65 @@
         "repeatable-impulse"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Nissa, Steward of Elements est un planeswalker flexible à coût {X}{G}{U} qui s'adapte à la courbe des decks Simic Ramp ou Bant Midrange : posée tôt (X=2 ou 3) pour filtrer le deck au +2 et tricher des terrains/petites créatures au 0, ou tard (X=6+) pour achever immédiatement la partie avec son -6 qui anime deux terrains en 5/5 vol célérité. Sa principale faiblesse est sa fragilité : elle ne se protège pas en arrivant et sa loyauté modeste en début de partie la rend vulnérable au burn et aux menaces à célérité.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la posez pour X=2 que si le plateau est calme et que vous pouvez la protéger ; sinon, attendez X=3 ou 4 pour la mettre hors de portée de Lightning Bolt et pouvoir tricher des créatures utiles au 0. Utilisez +2 (Regard 2) pour préparer le dessus de votre bibliothèque : laissez un terrain ou une créature de coût ≤ sa loyauté au sommet afin de le poser gratuitement au tour suivant avec le 0. À 8 manas (X=6), elle devient un finisher surprise infligeant 10 dégâts vol célérité immédiats grâce au -6.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "setup",
+            "description": "Place exactement le terrain ou la grosse créature voulue au sommet de la bibliothèque pour la mettre gratuitement en jeu avec le 0 de Nissa."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "setup",
+            "description": "Garantit presque chaque tour un terrain ou une créature gratuit(e) sur la capacité 0 en réorganisant le haut du deck."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "ramp",
+            "description": "Accélère Nissa vers un X plus élevé tout en offrant un bloqueur volant pour protéger sa loyauté."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
-            "grade": "D+",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
             "winrateOrScore": "Score 19.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de valeur flexible qui récompense l'accélération de mana et peut terminer la partie d'un coup à 8 manas (X=6)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Détruit facilement Nissa dès son arrivée si elle est lancée pour X=2 ou X=3."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "haste_threat",
+            "description": "La célérité punit immédiatement une Nissa qui ne génère pas de bloqueurs fiables."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Exile toute créature que vous tentez de mettre gratuitement sur le champ de bataille avec la capacité 0 de Nissa."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (difficile à gérer si elle arrive tôt pour filtrer le deck, et le -6 menace de tuer sur un plateau vide post-sweeper)",
+            "Orzhov Midrange & Recursion (génère un avantage continu en terrains et créatures gratuites dans les parties longues)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (incapable de se défendre tôt contre une courbe agressive et vulnérable au burn)",
+            "Gruul Haste & Stompy (les menaces à célérité l'éliminent avant qu'elle ne puisse rentabiliser son 0 ou son -6)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -184,10 +228,58 @@
         "repeatable-impulse"
       ],
       "scoreModifier": 0,
-      "analysis": "Nissa, Steward of Elements · C20 224 · EN.",
+      "analysis": "À trois manas, un tri par tour ; à cinq, une chance sur deux de mettre une carte en jeu ; à huit, deux 5/5 immédiats. Toujours jouable, jamais écrasante tôt.",
       "tier": "D",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Alternez le regard et l'activation gratuite. À X égal six, dix points volants le tour même.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X énorme, et un terrain à animer."
+          },
+          {
+            "cardName": "Sylvan Library",
+            "synergyType": "bibliothèque",
+            "description": "Place la bonne carte au-dessus."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "bibliothèque",
+            "description": "Même usage."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Dix dégâts au tour suivant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Elle ne crée pas de bloqueur."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace à chaque niveau de mana",
+            "Blink et Kiki-Jiki : gagne la partie longue",
+            "Cinq couleurs et légendes : suit leur mana"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne se défend pas",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Nissa, intendante des éléments",

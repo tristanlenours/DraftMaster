@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Mana Vault est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Trois manas pour un, puis un point de vie par tour s'il reste engagé.",
     "roles": [
       "bomb",
       "premium_removal"
@@ -49,10 +49,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.6,
+      "developing": 4.6,
+      "parity": 3.2,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -153,20 +153,52 @@
         "untaps-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un rituel qui reste sur la table : tour 2, un sort à quatre manas ; tour 3, un géant. Dégagé par Tezzeret ou sacrifié à Tinker, son défaut disparaît. Tout deck qui a des sorts incolores chers le veut.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le le tour où vous l'utilisez. Payez quatre pour le dégager seulement si votre main est vide de meilleures idées.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A-",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Deux manas flottants et l'artefact parti."
+          },
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Trois manas à chaque tour."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Une fois vide, il devient un géant du cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "artefact",
+            "description": "Un tour de préparation perdu."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contre la menace, et le Vault vous blesse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : prend l'avantage du mana"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie par tour",
+            "Dimir / Grixis Tempo & Disruption : contres légers"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -185,20 +217,72 @@
         "untaps-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Accélérateur explosif de niveau A et l'un des meilleurs substituts au Power 9 dans ce cube Vintage Non-Powered : Mana Vault vous propulse à 4-5 manas dès le tour 2, brisant totalement le tour pivot T3.5. Il alimente aussi bien les sorties Tinker/Urza que les gros planeswalkers ou Show and Tell protégé, au prix d'un simple point de dégât par tour tant qu'il reste engagé.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le tour 1 pour exploser au tour 2 sur un moteur décisif (Urza, Tezzeret, Karn, Tinker, Jace) plutôt que de le gaspiller sur un sort mineur. Ne payez pas {4} à l'entretien pour le dégager sans raison impérieuse : encaisser 1 dégât par tour vaut largement le tempo gagné, et vous pouvez le sacrifier sur Tinker une fois engagé pour supprimer le malus.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Mana Vault paie le coût incolore de Tinker dès le tour 2 et peut servir lui-même de sacrifice une fois engagé pour poser Blightsteel Colossus."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "ramp",
+            "description": "Permet de lancer Urza dès le tour 2, et Urza peut ensuite engager vos artefacts pour du mana bleu sans dépendre du dégagement du Vault."
+          },
+          {
+            "cardName": "Ral Zarek",
+            "synergyType": "engine",
+            "description": "Le +1 de Ral Zarek dégage Mana Vault gratuitement chaque tour, générant 3 manas incolores récurrents et annulant la perte de points de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A+",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Pierre angulaire de l'archétype : propulse Urza, Karn, Tinker ou Wurmcoil dès le tour 2-3."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de lancer Show and Tell dès le tour 2 avec contre-sort en protection ou Sneak Attack activé tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole Mana Vault (ou le gros artefact qu'il vient d'accélérer) au tour 3, renversant complètement la partie."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artifact_hate",
+            "description": "Détruit Mana Vault tout en générant un 2-pour-1 (défausse ou dégâts) avant que vous ne puissiez le rentabiliser."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counterspell",
+            "description": "Contrer le sort massif accéléré par Mana Vault au tour 2 vous laisse engagé, sans carte et perdant 1 point de vie par tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange et Ramp lents (Golgari, Selesnya, Green Ramp), pris de vitesse par des menaces à 4-6 manas dès le tour 2-3."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo dotés de contre-sorts gratuits qui punissent l'investissement tout-ou-rien, ainsi que Boros Aggro qui exploite les dégâts auto-infligés."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -216,10 +300,52 @@
         "untaps-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Grixis Storm, Tinker et artefacts. Mana Vault · MPS 17 · EN.",
+      "analysis": "Un rituel qui reste sur la table : tour 2, un sort à quatre manas ; tour 3, un géant. Dégagé par Tezzeret ou sacrifié à Tinker, son défaut disparaît. Tout deck qui a des sorts incolores chers le veut.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Posez-le le tour où vous l'utilisez. Payez quatre pour le dégager seulement si votre main est vide de meilleures idées.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Deux manas flottants et l'artefact parti."
+          },
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Trois manas à chaque tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "artefact",
+            "description": "Un tour de préparation perdu."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contre la menace, et le Vault vous blesse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace trop tôt pour eux",
+            "Ramp et Natural Order : prend l'avantage du mana"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie par tour",
+            "Tempo Dimir : contres légers"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Arche de mana",

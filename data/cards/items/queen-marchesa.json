@@ -52,7 +52,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.0).",
+    "summary": "Le monarque, défendu par une créature au contact mortel et célérité.",
     "roles": [
       "beater"
     ],
@@ -60,10 +60,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.8,
+      "parity": 5,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -78,22 +78,77 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de pioche autonome de premier plan pour les decks Mardu midrange/aggro : elle introduit la Monarchie dès le tour 4 (piochant immédiatement en fin de tour), attaque ou bloque efficacement grâce à célérité et contact mortel, et génère des Assassins 1/1 contact mortel célérité pour reprendre la couronne si on vous la vole. Son coût tricolore {W}{B}{R} reste sa principale contrainte autour du Tour Pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la sur un board vide ou stabilisé pour attaquer immédiatement (ou rester en défense si l'adversaire a une menace au sol, son contact mortel dissuadant l'attaque) et sécuriser votre première pioche gratuite en fin de tour. Si l'adversaire vole la Monarchie, utilisez le jeton 1/1 contact mortel célérité créé à votre entretien pour échanger ou passer à travers et récupérer la couronne.",
+        "keySynergies": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "protection",
+            "description": "Les jetons Esprit volants défendent parfaitement la Monarchie contre les créatures évasives adverses."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Si l'adversaire vous vole la Monarchie, clignoter Queen Marchesa vous la rend instantanément tout en la sauvant d'un removal."
+          },
+          {
+            "cardName": "Savai Triome",
+            "synergyType": "mana_fixing",
+            "description": "Fixe les trois couleurs exactes de Queen Marchesa sur un seul terrain fetchable."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "B",
+              "R"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Excellent splash rouge en Mardu Midrange pour gagner la guerre d'usure via la Monarchie."
+          },
           {
             "colors": [
               "B",
               "R",
               "W"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "C",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Forte courbe haute en Mardu agressif qui recharge la main et menace les planeswalkers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue Queen Marchesa pour 1 mana en éphémère, ouvrant la voie à une attaque adverse pour vous voler la Monarchie."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "draw_hate",
+            "description": "Punit chaque pioche supplémentaire de la Monarchie en infligeant 1 dégât et en grossissant son Armée."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "evasion",
+            "description": "Imblocable, elle reprend la Monarchie sans aucune résistance et la garde indéfiniment."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Golgari Rock & Survival (la Monarchie enterre les decks lents qui ont peu de créatures évasives pour la reprendre)",
+            "Orzhov Midrange & Recursion (le contact mortel et les jetons gratuits dominent les échanges au sol)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment / Izzet Spells & Tempo (attention à ne pas offrir la Monarchie à un adversaire qui a déjà des créatures évasives ou rapides sur table)",
+            "Dimir Reanimator (la Monarchie ne suffit pas face à un monstre T2)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

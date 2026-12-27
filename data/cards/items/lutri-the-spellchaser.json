@@ -52,7 +52,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.0).",
+    "summary": "Une 3/2 éclair qui copie votre éphémère ou rituel.",
     "roles": [
       "bomb"
     ],
@@ -60,10 +60,10 @@
     "ceilingRating": 6.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1.2,
+      "developing": 3.8,
+      "parity": 4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -78,21 +78,57 @@
         "unique-type-line"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois manas pour un corps et une copie : Time Walk, Ancestral Recall ou un removal valent le détour. Dans un cube à un seul exemplaire de chaque carte, sa condition de compagnon est automatiquement remplie. Commencer la partie avec une carte de plus est un cadeau.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En compagnon, payez trois manas pour la prendre en main, puis trois pour la lancer. Il faut l'avoir draftée et jouer rouge et bleu.",
+        "keySynergies": [
           {
-            "colors": [
-              "R",
-              "U"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B",
-            "winrateOrScore": "Score 31.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Time Walk",
+            "synergyType": "copie",
+            "description": "Deux tours supplémentaires pour cinq manas."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "copie",
+            "description": "Six cartes pour quatre manas."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "copie",
+            "description": "Six dégâts et un corps."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "éclair",
+            "description": "Deux copies de vos meilleurs sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le corps meurt, la copie reste."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contre l'original, la copie subsiste."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Beaucoup de mana dans un seul tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : un corps et un sort de plus"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : six manas en compagnon",
+            "Izzet / Grixis Storm : trop lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -110,21 +146,75 @@
         "unique-type-line"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "En Cube singleton, la condition de Compagnon de Lutri est TOUJOURS satisfaite gratuitement : c'est littéralement une 8e carte gratuite dans votre zone de compagnon pour tout deck bleu, rouge ou Izzet ! Même après la règle officielle obligeant à payer {3} en rituel pour la mettre en main, disposer d'une 3/2 Flash qui copie un éphémère ou rituel clé (Time… non, ici Dig Through Time, Memory Deluge, Lightning Bolt, Fact or Fiction, Forth Eorlingas!) garantit un avantage structurel immense dès le début de chaque partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'oubliez jamais de révéler Lutri comme Compagnon avant la partie dès que vous jouez bleu ou rouge (pas besoin des deux couleurs grâce au mana hybride). Payez les {3} pour la mettre en main durant un tour creux (T3-T5), puis gardez-la en main pour la lancer en Flash en réponse à votre propre sort à fort impact (Fact or Fiction, Memory Deluge, Lightning Bolt, Swords to Plowshares, Forth Eorlingas!) ou à une guerre de contre-sorts. Attention : Lutri ne copie que vos sorts si vous la LANCEZ (pas via blink/Ephemerate), et ne copie que les éphémères ou rituels que VOUS contrôlez.",
+        "keySynergies": [
+          {
+            "cardName": "Fact or Fiction",
+            "synergyType": "cible_copie",
+            "description": "Copier Fact or Fiction en fin de tour adverse avec Lutri enterre définitivement l'adversaire sous le card advantage tout en posant une 3/2."
+          },
+          {
+            "cardName": "Forth Eorlingas!",
+            "synergyType": "cible_copie_X",
+            "description": "Copier un sort X comme Forth Eorlingas! conserve la valeur de X, doublant votre armée de chevaliers 2/2 célérité piétinement."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "finish_burn",
+            "description": "Pour 4 manas totaux en éphémère, Bolt + Lutri infligent 6 dégâts et posent une 3/2 Flash, souvent létal hors de nulle part."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A",
+            "winrateOrScore": "Score 31.0",
+            "comment": "Compagnon gratuit dans 100 % des decks bleus ou rouges : une 8e carte garantie qui double vos meilleurs sorts."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
+            "archetype": "Azorius Control",
             "grade": "A-",
             "winrateOrScore": "Score 31.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable en Compagnon même en mono-bleu ou Azorius grâce à son coût hybride {1}{U/R}{U/R}, pour copier un contre ou un sort de pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "verrou_flash",
+            "description": "Interdit de lancer Lutri en Flash en réponse à vos sorts, la réduisant à une simple 3/2 vanille de rituel."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "défausse_ciblée",
+            "description": "Comme vous devez payer {3} en rituel pour mettre Lutri en main, l'adversaire sait qu'elle est là et peut la défausser avant que vous ne la lanciez."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre_sort",
+            "description": "Contrer le sort initial avant la résolution de Lutri ou contrer Lutri elle-même coupe net le 2-pour-1 prévu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (une 8e carte gratuite qui gagne les guerres de contre-sorts et double vos sorts de pioche)",
+            "Orzhov Midrange & Recursion (l'avantage de carte gratuit d'un Compagnon pèse lourd dans les parties d'attrition)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (payer 3 manas en rituel pour mettre Lutri en main peut être trop lent sous pression intense)",
+            "Dimir Reanimator (demande trop de mana pour être pertinente contre une sortie T1-T2)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -139,10 +229,62 @@
         "copy"
       ],
       "scoreModifier": 0,
-      "analysis": "Lutri, the Spellchaser · MUL 52 · EN.",
+      "analysis": "Trois manas pour un corps et une copie : Time Walk, Ancestral Recall ou un removal valent le détour. Dans un cube à un seul exemplaire de chaque carte, sa condition de compagnon est automatiquement remplie. Commencer la partie avec une carte de plus est un cadeau.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "En compagnon, payez trois manas pour la prendre en main, puis trois pour la lancer. Il faut l'avoir draftée et jouer rouge et bleu.",
+        "keySynergies": [
+          {
+            "cardName": "Time Walk",
+            "synergyType": "copie",
+            "description": "Deux tours supplémentaires pour cinq manas."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "copie",
+            "description": "Six cartes pour quatre manas."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "copie",
+            "description": "Six dégâts et un corps."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "éclair",
+            "description": "Deux copies de vos meilleurs sorts."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le corps meurt, la copie reste."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contre l'original, la copie subsiste."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Beaucoup de mana dans un seul tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte de plus dès le début",
+            "Tempo Dimir : un corps et un sort de plus"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : six manas en compagnon",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

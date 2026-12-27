@@ -38,7 +38,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (1996) ; score calibré sur l'Elo CubeCobra (1724, 78668 picks).",
+    "summary": "Met une créature de la main en jeu pour deux manas, mais elle meurt aussitôt.",
     "roles": [
       "bomb"
     ],
@@ -46,10 +46,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.2,
-      "developing": 3.9,
+      "opening": 2.2,
+      "developing": 3.2,
       "parity": 3.6,
-      "behind": 3.2
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -65,10 +65,58 @@
         "sneak-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Une carte à effets d'arrivée ou de mort. Archon of Cruelty frappe tout de suite, Worldspine Wurm laisse trois 5/5. Sans une dizaine de telles créatures, elle ne fait rien.",
       "tier": "A-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse. Vous pouvez payer le reste du coût moins deux pour garder la créature.",
+        "keySynergies": [
+          {
+            "cardName": "Worldspine Wurm",
+            "synergyType": "mort",
+            "description": "Trois 5/5 pour deux manas."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "arrivée",
+            "description": "Une carte, trois points de vie et un sacrifice, puis une cible de réanimation."
+          },
+          {
+            "cardName": "Ashen Rider",
+            "synergyType": "arrivée",
+            "description": "Exile à l'arrivée et à la mort : deux permanents."
+          },
+          {
+            "cardName": "Woodfall Primus",
+            "synergyType": "persistance",
+            "description": "Deux destructions et un corps qui revient."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature part en exil."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "La créature reste en main, au moins."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : deux manas pour gagner la table",
+            "Mono-Blue / Colorless Artifacts & Tinker : Ashen Rider ou Primus détruisent leurs pièces",
+            "Gruul / Jund Lands & Dark Depths : trop rapide"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres",
+            "Azorius Blink / Value : exil et Prêtresse"
+          ]
+        }
+      }
     }
   }
 }

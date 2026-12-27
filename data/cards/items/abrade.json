@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Abrade est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Trois dégâts à une créature ou un artefact détruit, au choix, pour deux manas.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 3.2,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.6,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -149,20 +149,53 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un cube où les artefacts gagnent des parties, un removal rouge qui les détruit aussi n'est jamais mort. Ni l'un ni l'autre mode n'est le meilleur de sa catégorie, mais les avoir ensemble vaut mieux. À jouer dans tous les decks rouges.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-le si vous savez que l'adversaire a Tinker, Portal ou un équipement. Sinon, tuez la première créature qui compte.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B",
-            "winrateOrScore": "Score 30.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Un second usage, avec le choix du mode à refaire."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un éphémère qui laisse un corps."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "artefacts",
+            "description": "Détruire un artefact adverse limite ses échanges."
+          },
+          {
+            "cardName": "Unholy Heat",
+            "synergyType": "délire",
+            "description": "Ajoute un éphémère et parfois un artefact au cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Ni trois dégâts ni la destruction ne suffisent."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Hors de portée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : un deux manas contre leur meilleure pièce",
+            "Mono-Green Ramp & Natural Order : tue l'accélérateur"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : peu de cibles",
+            "Dimir / Grixis Reanimator : géants trop gros"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -180,20 +213,75 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Une des meilleures réponses modulables rouges du cube, car elle ne reste quasiment jamais morte dans un environnement Vintage unpowered regorgeant d'artefacts explosifs et de menaces rapides. Avant le tour pivot (T3-T4), elle gère aussi bien un Ragavan, Nimble Pilferer ou un Stoneforge Mystic qu'un Grim Monolith, un Mana Vault ou un Batterskull. Son unique limite est de ne pas pouvoir cibler un joueur ou un planeswalker contrairement à Lightning Bolt ou Incinerate.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre Tinker, Artifact Ramp ou Boros Equipment, résistez à l'envie de gaspiller Abrade sur une créature secondaire si un artefact critique (Umezawa's Jitte, Batterskull, Basalt Monolith) menace d'arriver au tour suivant. Grâce à sa vitesse d'éphémère, attendez la phase d'attaque ou la tentative d'équipement (ciblant l'artefact en réponse à la capacité d'équipement) pour maximiser la perte de tempo adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Recyclage modulable",
+            "description": "Donner Flashback à Abrade au tour 4 permet de gérer une deuxième menace ou un équipement clé en éphémère."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Tempo & jetons",
+            "description": "Éphémère peu coûteux qui protège votre avantage de plateau tout en générant un jeton Élémental."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "Cible d'éphémère",
+            "description": "Offre une option polyvalente dans le cimetière pour nettoyer un bloqueur ou casser un artefact en Flash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 30.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Removal incontournable qui couvre à la fois l'aggro précoce et les artefacts dominants du cube."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 30.0",
+            "comment": "Dégage les bloqueurs et détruit les équipements adverses ou un Wurmcoil Engine en un seul slot."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donne la protection contre le rouge en réponse, neutralisant le mode 3 dégâts sur les créatures adverses."
+          },
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "Artefact indestructible",
+            "description": "L'équipement est indestructible : Abrade ne peut pas le détruire, et le jeton Germe 5/5 survit largement aux 3 dégâts."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "Protection absolue",
+            "description": "Impossible à cibler par les 3 dégâts d'Abrade malgré son unique point d'endurance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (casse les accélérateurs comme Grim Monolith, Mana Vault ou Thran Dynamo et brise le tempo)",
+            "Boros Aggro & Equipment (gère aussi bien Stoneforge Mystic que Umezawa's Jitte ou Smuggler's Copter)"
+          ],
+          "unfavorable": [
+            "Azorius Control (moins utile contre un deck avec peu de créatures à ≤3 d'endurance et peu d'artefacts)",
+            "Dimir Reanimator (incapable de gérer les monstres réanimés comme Griselbrand ou Archon of Cruelty)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -208,10 +296,52 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Abrade · PHOU 83 · EN.",
+      "analysis": "Dans un cube où les artefacts gagnent des parties, un removal rouge qui les détruit aussi n'est jamais mort. Ni l'un ni l'autre mode n'est le meilleur de sa catégorie, mais les avoir ensemble vaut mieux. À jouer dans tous les decks rouges.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-le si vous savez que l'adversaire a Tinker, Portal ou un équipement. Sinon, tuez la première créature qui compte.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Un second usage, avec le choix du mode à refaire."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un éphémère qui laisse un corps."
+          },
+          {
+            "cardName": "Unholy Heat",
+            "synergyType": "délire",
+            "description": "Ajoute un éphémère et parfois un artefact au cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Ni trois dégâts ni la destruction ne suffisent."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Hors de portée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : un deux manas contre leur meilleure pièce",
+            "Ramp et Natural Order : tue l'accélérateur"
+          ],
+          "unfavorable": [
+            "Grixis Storm : peu de cibles",
+            "Réanimation : géants trop gros"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Fissuration",

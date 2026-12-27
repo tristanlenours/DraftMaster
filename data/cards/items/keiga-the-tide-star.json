@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Keiga, the Tide Star est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un 5/5 volant que l'adversaire n'ose pas tuer.",
     "roles": [
       "synergy_enabler"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.8,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -161,20 +161,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Keiga, the Tide Star est un dragon volant 5/5 pour un seul mana bleu coloré ({5}{U}) qui crée un dilemme cauchemardesque : le tuer en combat ou au removal destructeur offre immédiatement la meilleure créature adverse. Très facile à splasher, il brille dans les decks midrange/contrôle et devient une arme redoutable associé à des effets de sacrifice ou de réanimation.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à attaquer agressivement avec Keiga : l'adversaire hésitera à le bloquer pour ne pas vous offrir sa meilleure créature. Si vous jouez des clones (Phantasmal Image, Phyrexian Metamorph), copier votre propre Keiga déclenche la règle des légendes : vous envoyez une copie au cimetière et volez immédiatement la meilleure créature adverse !",
+        "keySynergies": [
+          {
+            "cardName": "Phantasmal Image",
+            "synergyType": "combo",
+            "description": "Copier votre propre Keiga déclenche la règle des légendes, sacrifiant la copie pour voler définitivement une créature adverse pour {1}{U}."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "combo",
+            "description": "Sacrifier Keiga au coût d'activation déclenche son vol de créature tout en réanimant une autre menace, créant une boucle dévastatrice."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "synergie",
+            "description": "Permet de sacrifier Keiga en réponse à un exil (Swords to Plowshares, Solitude) pour quand même voler une créature adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "B",
             "winrateOrScore": "Score 24.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bloqueur et attaquant 5/5 volant très dissuasif, facile à lancer grâce au coût {5}{U}."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
+            "winrateOrScore": "Score 24.1",
+            "comment": "Cible secondaire excellente avec Recurring Nightmare ou un outlet de sacrifice pour voler les créatures en boucle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Keiga pour un mana sans le faire mourir, empêchant totalement son déclencheur de vol de créature."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "removal",
+            "description": "Exile Keiga gratuitement en éphémère sans déclencher sa capacité de mort."
+          },
+          {
+            "cardName": "Council's Judgment",
+            "synergyType": "removal",
+            "description": "Exile proprement Keiga sans passer par le cimetière, neutralisant sa menace post-mortem."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order / Gruul Haste & Stompy : peu d'exils et beaucoup de grosses créatures juteuses à voler si Keiga meurt.",
+            "Golgari Rock & Survival : les removals destructeurs noirs et verts (Assassin's Trophy, Maelstrom Pulse) déclenchent le vol de créature."
+          ],
+          "unfavorable": [
+            "Azorius Control / Azorius Blink & ETB Value : regorgent d'exils (Swords, Path, Solitude, Detention Sphere) qui annulent son déclencheur.",
+            "Selesnya Tokens & Anthems : voler un simple jeton 1/1 ne compense pas la perte d'un dragon à 6 manas."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

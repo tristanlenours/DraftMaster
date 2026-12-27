@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 33.0).",
+    "summary": "Un contre à taxe de deux, ou une carte neuve pour deux manas.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -53,10 +53,10 @@
     "ceilingRating": 5.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.8,
+      "developing": 3.6,
+      "parity": 2.8,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,47 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Moins fort que Mana Leak au début, jamais mort ensuite : le recyclage règle le problème des contres tardifs. Un seul bleu suffit. Une carte modeste et toujours jouée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contrez avant le tour 5, recyclez après. En fin de tour adverse, le recyclage garde votre mana utile jusqu'au bout.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 33.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Dig Through Time",
+            "synergyType": "cimetière",
+            "description": "Le recyclage nourrit l'exploration."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "éphémère",
+            "description": "Relance la taxe plus tard."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "Le bon contre reste pour les gros sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux manas de plus, sans effort."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Le recyclage déclenche une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : leur sort clé arrive sans marge"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : payent toujours",
+            "Boros / Red Aggro & Initiative : sorts trop légers"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,20 +131,70 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs contre-sorts à deux manas du cube : son coût d'un seul {U} le rend splashable et il taxe de {2}, ce qui suffit largement à bloquer les tours pivots T2–T4 (Show and Tell, Tinker, Natural Order, planeswalkers). Contrairement à Mana Leak, son recyclage à {2} élimine le principal défaut des contres conditionnels en fin de partie lorsqu'il devient obsolète.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez {1}{U} ouvert dès le tour 2 pour punir les sorts joués sur la courbe (accélérateurs, tuteurs, moteurs de combo) avant que l'adversaire ne puisse payer la taxe de {2}. Dès que votre adversaire accumule du mana (ramp vert ou artefacts), recyclez Miscalculation à sa fin de tour plutôt que de le garder mort en main.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Recursion",
+            "description": "Permet de réutiliser Miscalculation au tour 4 pour bloquer un deuxième sort pivot, ou de le laisser au cimetière après recyclage si le timing ne s'y prête plus."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Spells Matter",
+            "description": "Déclenche un jeton 1/1 en protégeant votre moteur dès le tour 3 grâce à son unique mana bleu requis."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A-",
             "winrateOrScore": "Score 33.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Interaction tôt fiable qui se recycle en late game quand l'adversaire a trop de mana."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 33.0",
+            "comment": "Facile à lancer sur un mana base bicolore et protège les menaces au tour pivot."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Empêche totalement de lancer Miscalculation en réponse ; il ne vous restera que le recyclage pour vous en débarrasser."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-Counter",
+            "description": "Rend les créatures du type choisi incontrables, neutralisant Miscalculation contre les menaces clés de Ramp ou Aggro."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Mana Acceleration",
+            "description": "Permet à l'adversaire de payer la taxe de {2} beaucoup plus tôt que prévu dans la partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell et Tinker : punit les sorts de combo joués tout juste sur la courbe dès T2–T3.",
+            "Azorius Control : efficace dans les guerres de contres tôt et se recycle gratuitement si la partie s'éternise."
+          ],
+          "unfavorable": [
+            "Green Ramp & Natural Order : les accélérateurs de mana permettent rapidement à l'adversaire de payer les {2}.",
+            "Boros Aggro & Equipment : les menaces à 1 mana passent souvent dessous avant que vous n'ayez {1}{U} ouvert."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -135,26 +212,9 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Mana Leak est l'un des meilleurs contre-sorts du cube (Score 41, Tier A+) : avec un coût splashable de {1}{U}, elle fonctionne comme un véritable Counterspell durant les 5 à 6 premiers tours, soit toute la fenêtre critique autour du tour pivot T3.5. Sa flexibilité de mana la rend supérieure à Counterspell dans les decks bicolores gourmands en mana coloré comme Simic, Izzet ou Azorius.",
+      "analysis": "Miscalculation contre un sort si l'adversaire ne peut pas payer deux manas, et se recycle quand elle ne sert plus. Dans un cube où le tour 3 ou 4 décide souvent, l'adversaire dépense tout son mana au début : elle fonctionne alors comme un vrai contresort. C'est l'un des rares contresorts qui n'est jamais mort en main.",
       "pedagogy": {
-        "howToPlay": "Utilisez Mana Leak de manière proactive entre les tours 2 et 5 : sa valeur diminue fortement en fin de partie lorsque l'adversaire dispose de 6+ terrains ou de jetons Rejeton Eldrazi. N'attendez pas « la cible parfaite » au tour 8 ; contrez plutôt le sort pivot du tour 3 ou 4 (Oni-Cult Anvil, Rosie Cotton of South Lane, Heroic Reinforcements) pendant que payer {3} est impossible.",
-        "keySynergies": [
-          {
-            "cardName": "Deduce",
-            "synergyType": "instant_speed_plan",
-            "description": "Offre une excellente option en fin de tour adverse pour ne jamais gaspiller vos deux manas ouverts si Mana Leak reste en main."
-          },
-          {
-            "cardName": "Third Path Iconoclast",
-            "synergyType": "tempo_protection",
-            "description": "Déployez l'Iconoclast au tour 2 ou 3 puis protégez-le avec Mana Leak tout en créant un jeton Soldat 1/1 supplémentaire."
-          },
-          {
-            "cardName": "Mischievous Mystic",
-            "synergyType": "tempo_protection",
-            "description": "Permet de défendre votre moteur de Fées dès le tour 3 tout en gardant un plan entièrement à vitesse d'éphémère."
-          }
-        ],
+        "howToPlay": "Contrez tôt et sans hésiter, surtout aux tours 2 à 4. Dès que l'adversaire laisse deux manas libres, pensez plutôt au recyclage à la fin de son tour. Recycler pendant votre propre tour déclenche vos effets de deuxième pioche.",
         "archetypeFit": [
           {
             "colors": [
@@ -162,45 +222,66 @@
               "B"
             ],
             "archetype": "Dimir Draw-Two & Control",
-            "grade": "A+",
+            "grade": "A",
             "winrateOrScore": "Score 33.0",
-            "comment": "Contre-sort fiable au tour 2 sans contrainte {U}{U}, idéal pour protéger vos moteurs et casser le tour 3 adverse."
+            "comment": "Contresort au début, pioche ensuite."
           },
           {
             "colors": [
-              "G",
+              "W",
               "U"
             ],
-            "archetype": "Simic Eldrazi Spawn & Ramp",
-            "grade": "A",
+            "archetype": "Azorius Fliers & Bounce Value",
+            "grade": "A-",
             "winrateOrScore": "Score 33.0",
-            "comment": "Beaucoup plus facile à lancer que Counterspell dans un deck vert-bleu pour sécuriser vos tours clés."
+            "comment": "Protège une menace volante au moment où l'adversaire répond."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B+",
+            "winrateOrScore": "Score 33.0",
+            "comment": "Bonne, même si le recyclage n'est pas un sort lancé."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Foggy Swamp Spirit Keeper",
+            "synergyType": "Deuxième pioche",
+            "description": "Recyclée pendant votre tour, elle crée un Esprit imblocable par les non-Esprits."
+          },
+          {
+            "cardName": "Dreadwing Scavenger",
+            "synergyType": "Seuil",
+            "description": "Recyclée ou lancée, elle va au cimetière et rapproche des sept cartes."
+          },
+          {
+            "cardName": "Canyon Crab",
+            "synergyType": "Contrôle",
+            "description": "Tient la table pendant que vous gardez deux manas ouverts."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Eldrazi Repurposer",
-            "synergyType": "mana_ramp",
-            "description": "Les jetons Rejeton Eldrazi génèrent du mana incolore supplémentaire qui permet de payer la taxe de {3} bien plus tôt que prévu."
+            "cardName": "Magic Missile",
+            "synergyType": "Incontrable",
+            "description": "Ne peut pas être contré."
           },
           {
-            "cardName": "Spell Snare",
-            "synergyType": "counterplay",
-            "description": "Neutralise Mana Leak sur la pile pour un seul mana bleu."
-          },
-          {
-            "cardName": "Deep-Cavern Bat",
-            "synergyType": "hand_disruption",
-            "description": "Retire Mana Leak de votre main dès le tour 2 avant que vous ne puissiez contrer les sorts suivants."
+            "cardName": "Prosperous Innkeeper",
+            "synergyType": "Mana",
+            "description": "Son Trésor aide à payer les deux manas demandés."
           }
         ],
         "matchups": {
           "favorable": [
-            "Gruul Ramp & Orzhov Recursion : punit les sorts à 3-5 mana joués sur courbe lorsque l'adversaire engage tous ses terrains."
+            "Contre Boros Go-Wide Aggro & Valiant : ils engagent tout leur mana à chaque tour."
           ],
           "unfavorable": [
-            "Simic Eldrazi Spawn & Ramp : les Rejetons Eldrazi et le ramp rapide rendent la taxe de {3} obsolète dès le milieu de partie.",
-            "Boros Go-Wide Aggro : les sorts à 1 mana se faufilent sous la taxe ou sont joués avant que vous n'ayez 2 mana ouverts."
+            "Contre Simic Eldrazi Spawn & Ramp : les Spawns et les terrains en trop payent facilement."
           ]
         }
       },
@@ -217,10 +298,52 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Miscalculation · ULG 36 · EN.",
+      "analysis": "Moins fort que Mana Leak au début, jamais mort ensuite : le recyclage règle le problème des contres tardifs. Un seul bleu suffit. Une carte modeste et toujours jouée.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Contrez avant le tour 5, recyclez après. En fin de tour adverse, le recyclage garde votre mana utile jusqu'au bout.",
+        "keySynergies": [
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "cimetière",
+            "description": "Le recyclage nourrit l'exploration."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "éphémère",
+            "description": "Relance la taxe plus tard."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "Le bon contre reste pour les gros sorts."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux manas de plus, sans effort."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Le recyclage déclenche une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak and Show : leur sort clé arrive sans marge",
+            "Contrôle Azorius : jamais morte"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : payent toujours",
+            "Gobelins et jetons : sorts trop légers"
+          ]
+        }
+      }
     }
   }
 }

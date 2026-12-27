@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 23.9).",
+    "summary": "Détruit n'importe quelle créature pour deux manas.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 3.6,
+      "developing": 4.4,
+      "parity": 3.8,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -138,21 +138,76 @@
         "draft-signpost"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Removal éphémère de référence à 2 manas, totalement inconditionnel sur la couleur, le type ou l'endurance de la créature ciblée. Dans un cube où les menaces pivot (Sheoldred, the Apocalypse, Archon of Cruelty, Questing Beast, Titans) décident de la partie dès les T2-T4, Terminate offre une réponse instantanée et fiable. Ses seules limites sont son coût bicolore strict et son incapacité à cibler les planeswalkers ou à gérer l'indestructible.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez {B}{R} ouvert en fin de tour pour casser les menaces à célérité, les attaques équipées ou les créatures posées via Sneak Attack avant les dégâts de combat. Face aux decks disposant de protection ou de blink (Mother of Runes, Ephemerate), lancez Terminate en réponse à une capacité d'équipement ou quand l'adversaire n'a plus de mana ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Double la portée de Terminate en Grixis en offrant un second removal inconditionnel en éphémère depuis le cimetière."
+          },
+          {
+            "cardName": "Goblin Dark-Dwellers",
+            "synergyType": "recursion",
+            "description": "Relance gratuitement Terminate depuis le cimetière au tour 5 pour un 2-pour-1 massif accompagné d'un corps 4/4 menace."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Transforme chaque removal éphémère en présence sur table supplémentaire dans les decks Rakdos/Grixis tempo."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "B",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Removal premium flexible qui dégage le chemin pour vos attaquants ou stoppe les monstres adverses."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Excellent splash rouge en Grixis contrôle/tempo pour gérer les grosses menaces que le burn ne tue pas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le noir ou le rouge en réponse, faisant échouer Terminate."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "protection",
+            "description": "Ne peut tout simplement pas être ciblé par Terminate grâce à sa protection contre le joueur choisi."
+          },
+          {
+            "cardName": "Kaldra Compleat",
+            "synergyType": "indestructible",
+            "description": "Le Germe équipé de Kaldra Compleat est indestructible, rendant Terminate inefficace contre la menace."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy (répond instantanément aux grosses bêtes à célérité comme Questing Beast ou Glorybringer)",
+            "Dimir Reanimator (élimine immédiatement Griselbrand ou un monstre réanimé sans condition de couleur ou d'endurance)"
+          ],
+          "unfavorable": [
+            "Azorius Control (peu de créatures ciblables, Terminate reste souvent mort en main face aux planeswalkers)",
+            "Selesnya Tokens & Anthems (échanger 1-pour-1 contre un jeton laisse l'adversaire loin devant en ressources)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -167,10 +222,53 @@
         "draft-signpost"
       ],
       "scoreModifier": 0,
-      "analysis": "Terminate · 2X2 389 · EN.",
+      "analysis": "Sans condition, sans contrepartie, à vitesse d'éphémère. Seuls l'indestructible et les protections l'arrêtent. Le removal modèle du noir-rouge.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-le pour une créature que l'éclair ne tue pas.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Un second removal sans condition."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "pression",
+            "description": "Dégage le seul bloqueur."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "complément",
+            "description": "L'éclair pour les petites, lui pour les grandes."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "protection",
+            "description": "Impossible à viser."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : tue la bête pour deux manas",
+            "Réanimation : tue le géant",
+            "Tempo Dimir : tue Murktide"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans cible",
+            "Gobelins et jetons : un pour un, à prix égal"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Terminaison",

@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.0).",
+    "summary": "Un 2/1 qui taxe les réponses et laisse un Esprit.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4,
+      "developing": 4.4,
+      "parity": 3.8,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tithe Taker est une pièce de tempo et de taxation idéale au tour 2, juste avant le tour pivot (T3-T4) où les decks contrôle et combo veulent opérer en éphémère. Sa capacité taxe à la fois les sorts adverses (contresorts, removals) et les capacités activées non-mana (y compris les fetchlands et équipements) pendant votre tour, tout en laissant un jeton Esprit 1/1 vol grâce à l'Afterlife 1 pour résister aux échanges et aux sweepers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le au tour 2 pour forcer l'adversaire à payer {1} supplémentaire sur ses fetchlands, Counterspell ou Swords to Plowshares pendant votre tour, sécurisant ainsi vos menaces de T3-T4 (planeswalkers, équipements). Ne craignez pas de l'échanger au combat : le jeton 1/1 vol prolonge la pression et porte très bien un équipement.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur",
+            "description": "Équiper Tithe Taker le tue immédiatement pour piocher 2 cartes tout en générant un jeton Esprit 1/1 vol que vous pourrez encore sacrifier à Skullclamp."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Récursion",
+            "description": "Avec son CMC de 2 et son Afterlife 1, Tithe Taker revient chaque tour du cimetière via Lurrus pour inonder le plateau d'Esprits volants."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Synergie",
+            "description": "Empile la taxation sur les sorts non-créature adverses pendant votre tour, rendant presque impossible l'interaction en éphémère contre vos menaces."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "B+",
             "winrateOrScore": "Score 25.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Protège vos tours décisifs contre les contresorts et laisse un porteur volant pour vos équipements."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Double corps résilient qui freine les decks réactifs et alimente les synergies sacrifice ou Lurrus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punition",
+            "description": "Le 1 dégât à l'arrivée tue directement Tithe Taker (1 d'endurance) et le jeton Orc gère ensuite facilement l'Esprit ou domine le plateau."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Anti-créature",
+            "description": "Exile Tithe Taker sans déclencher l'Afterlife 1, vous privant totalement du jeton Esprit 1/1 vol."
+          },
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "Punition",
+            "description": "En nommant Esprit ou Humain, il neutralise soit le corps principal soit la valeur de l'Afterlife 1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Izzet Spells : la taxe de {1} pendant votre tour dérègle Counterspell, Mana Drain et Force of Will, et Afterlife 1 survit à Supreme Verdict.",
+            "Dimir Tempo & Disruption : empêche l'adversaire de jouer confortablement en draw-go tout en taxant ses fetchlands et removals en éphémère."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Orcish Bowmasters : ses 1 d'endurance le rendent fragile aux pings (Goblin Bombardment, Bowmasters) qui nettoient corps et jeton.",
+            "Gruul Haste & Stompy : un 2/1 sans impact défensif majeur se fait vite dépasser par des menaces T2-T3 plus massives qui jouent en rituel."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

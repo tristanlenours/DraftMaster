@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Green Sun's Zenith est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "N'importe quelle créature verte directement en jeu, pour un mana de plus que son coût.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 7.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.8,
+      "developing": 4.2,
+      "parity": 4.4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,47 @@
         "tutor-creature-green"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un elfe au tour 2, Craterhoof au tour 6 : Zenith est une copie supplémentaire de votre meilleure créature au bon moment. Il se remélange, donc il revient. Sa valeur suit la qualité et la variété de vos créatures vertes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez deux ou trois cibles à effet unique, comme Endurance ou Eternal Witness. Seules les créatures vertes comptent : vérifiez avant de promettre une cible.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Avec Cradle, neuf manas arrivent vite."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "recherche",
+            "description": "Pour trois manas, l'accélérateur le plus fort."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "recherche",
+            "description": "Une réponse au cimetière dans tous vos decks verts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature part en exil : elle n'a pas été lancée."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Le X payé profite à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : vous trouvez la bonne créature"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pas d'interaction",
+            "Dimir / Grixis Tempo & Disruption : Spell Pierce et Remand"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -188,26 +215,9 @@
         "tutor-creature-green"
       ],
       "scoreModifier": 8,
-      "analysis": "Gilded Goose est un accélérateur à 1 mana polyvalent qui se distingue par son endurance de 2 (survivant à Orcish Bowmasters et Wrenn and Six), son Vol et sa capacité à fixer n'importe quelle couleur dès le tour 2 grâce à son jeton Nourriture. S'il ne produit du mana qu'une fois sans recharger en Nourriture, sa synergie avec Oko, Tinker et le gain de 3 points de vie contre Aggro en fait une carte de premier plan.",
+      "analysis": "Green Sun's Zenith met directement en jeu une créature verte de votre choix, puis retourne dans la bibliothèque. C'est une seule carte qui joue le rôle de créature à mana au début, de réponse au milieu et de finisseur à la fin. Sa force dépend du nombre de bonnes créatures vertes de votre deck : visez au moins huit cibles.",
       "pedagogy": {
-        "howToPlay": "Utilisez son jeton Nourriture au tour 2 pour accélérer votre meilleur sort à 3 manas (souvent Oko ou Uro), puis rechargez une Nourriture uniquement lors des tours creux où vous avez 2 manas inutilisés. Contre Boros ou Rakdos Aggro, n'oubliez pas que sa 0/2 Vol bloque les petits volants et que chaque Nourriture vaut 3 précieux points de vie.",
-        "keySynergies": [
-          {
-            "cardName": "Oko, Thief of Crowns",
-            "synergyType": "Combo",
-            "description": "Oko transforme la Nourriture de l'Oie en Élan 3/3 dès le tour 2, ou crée de nouvelles Nourritures pour redonner du mana à l'Oie chaque tour."
-          },
-          {
-            "cardName": "Tinker",
-            "synergyType": "Sacrifice",
-            "description": "Le jeton Nourriture est un artefact gratuit à sacrifier pour aller chercher Blightsteel Colossus ou Bolas/Wurmcoil dès le tour 2-3."
-          },
-          {
-            "cardName": "Natural Order",
-            "synergyType": "Sacrifice",
-            "description": "Une fois la Nourriture consommée, l'Oie reste une créature verte idéale à sacrifier pour un finisseur."
-          }
-        ],
+        "howToPlay": "Pour X égal 1, cherchez une créature à mana ; pour X égal 3, Eternal Witness ou Reclamation Sage ; pour X égal 8, Craterhoof Behemoth. Lisez la table avant de choisir : la meilleure cible est souvent celle qui répond à un problème, pas la plus grosse.",
         "archetypeFit": [
           {
             "colors": [
@@ -215,45 +225,56 @@
               "U"
             ],
             "archetype": "Green Ramp & Natural Order",
-            "grade": "A-",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Accélérateur résistant aux pings qui forme un duo dévastateur avec Oko, Thief of Crowns."
+            "comment": "Accélérateur, réponse ou finisseur selon le tour."
           },
           {
             "colors": [
-              "U"
+              "B",
+              "G"
             ],
-            "archetype": "Tinker & Artifact Ramp",
-            "grade": "B+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "A-",
             "winrateOrScore": "Score 40.0",
-            "comment": "Splashee en Simic, son jeton Nourriture sert de sacrifice gratuit pour Tinker dès le tour 2-3."
+            "comment": "Trouve la créature utilitaire qu'il faut à chaque partie."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "Finition",
+            "description": "Neuf manas au total pour gagner sur-le-champ avec une petite armée."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Menace",
+            "description": "Arrive avec la célérité pour cinq manas."
+          },
+          {
+            "cardName": "Reclamation Sage",
+            "synergyType": "Réponse",
+            "description": "Une réponse aux artefacts cherchée seulement quand elle est utile."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Kolaghan's Command",
-            "synergyType": "Removal",
-            "description": "Détruit le jeton Nourriture ET inflige 2 dégâts à l'Oie en un seul sort pour un 2-pour-1 immédiat."
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-triche",
+            "description": "La créature cherchée est exilée, car elle n'a pas été lancée."
           },
           {
-            "cardName": "Lightning Bolt",
-            "synergyType": "Removal",
-            "description": "Termine proprement la 0/2 au tour 1 avant qu'elle ne puisse fixer votre tour 2."
-          },
-          {
-            "cardName": "Fury",
-            "synergyType": "Removal",
-            "description": "Inflige facilement 2 dégâts à l'Oie tout en gérant une autre menace pour 0 mana."
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-recherche",
+            "description": "L'adversaire prend votre meilleure créature verte."
           }
         ],
         "matchups": {
           "favorable": [
-            "Dimir Tempo & Disruption (sa 0/2 résiste à Orcish Bowmasters et bloque bien en début de partie)",
-            "Boros Aggro & Equipment (le gain de vie des Nourritures aide à stabiliser en fin de partie)"
+            "Contre Azorius Control : chaque Zenith est une nouvelle menace, et il revient dans la bibliothèque."
           ],
           "unfavorable": [
-            "Rakdos Sacrifice & Recursive Threats (Kolaghan's Command et les removals à 2 dégâts punissent l'investissement)",
-            "Azorius Control (perd de sa valeur en mana continu si vous n'avez pas Oko pour alimenter les Nourritures)"
+            "Contre Dimir Tempo & Disruption : un X élevé contré par Mana Drain coûte très cher."
           ]
         }
       },
@@ -273,10 +294,52 @@
         "tutor-creature-green"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Ramp et Natural Order. Soutien pour Selesnya et mana infini. Green Sun's Zenith · EMA 169 · EN.",
+      "analysis": "Un elfe au tour 2, Craterhoof au tour 6 : Zenith est une copie supplémentaire de votre meilleure créature au bon moment. Il se remélange, donc il revient. Sa valeur suit la qualité et la variété de vos créatures vertes.",
       "tier": "A-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez deux ou trois cibles à effet unique, comme Endurance ou Eternal Witness. Seules les créatures vertes comptent : vérifiez avant de promettre une cible.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Avec Cradle, neuf manas arrivent vite."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "recherche",
+            "description": "Pour trois manas, l'accélérateur le plus fort."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "recherche",
+            "description": "Une réponse au cimetière dans tous vos decks verts."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature part en exil : elle n'a pas été lancée."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Le X payé profite à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : toujours une menace utile",
+            "Blink et Kiki-Jiki : vous trouvez la bonne créature"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pas d'interaction",
+            "Tempo Dimir : Spell Pierce et Remand"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Zénith de Vertsoleil",

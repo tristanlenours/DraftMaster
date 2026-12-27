@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Embercleave est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Double initiative et piétinement à vitesse d'éphémère, souvent pour trois manas.",
     "roles": [
       "synergy_enabler"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 4.8,
+      "parity": 4.6,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Embercleave est un équipement légendaire avec Flash qui s'attache immédiatement à l'arrivée et confère +1/+1, double initiative et piétinement, transformant n'importe quelle créature attaquante en menace létale soudaine. Sa réduction de coût par créature attaquante lui permet souvent de coûter seulement {R}{R} ou {1}{R}{R} dès le tour 3-4 (en plein tour pivot !), faisant d'elle l'un des meilleurs finishers de Gruul Stompy et Boros Aggro. Sa limite : elle demande un plateau déjà actif avec plusieurs attaquants pour être abordable et s'expose aux removals en réponse au déclencheur d'attachement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez large avec vos créatures puis attendez l'étape de déclaration des bloqueurs (après que l'adversaire a assigné ses bloqueurs) avant de lancer Embercleave en Flash pour profiter du coût réduit et punir un mauvais blocage grâce au piétinement + double initiative. Évitez de la lancer si l'adversaire a un removal instantané évident sur votre seul gros attaquant, ou utilisez une créature protégée (Mother of Runes, Thrun, Questing Beast). Même si le porteur meurt ensuite, l'équipement reste en jeu et peut être rééquipé pour {3}.",
+        "keySynergies": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Porteur",
+            "description": "Avec le contact mortel, la double initiative et le piétinement d'Embercleave, Questing Beast n'assigne qu'1 dégât par bloqueur et inflige tout le reste au joueur (jusqu'à 10 dégâts sur un board vide !)."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Réduction de coût",
+            "description": "Crée un attaquant supplémentaire dès la déclaration des attaquants, réduisant encore le coût d'Embercleave tout en offrant une cible énorme."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "Réduction de coût",
+            "description": "Génère des jetons attaquants gratuits qui abaissent rapidement le coût d'Embercleave à {R}{R} dès le tour 4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme Questing Beast, Bloodbraid Elf ou Glorybringer en attaque létale surprise dès le tour 4."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Réduite à {R}{R} grâce aux créatures basses et jetons (Adeline, Rabblemaster) pour voler la partie en combat."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "Exile la créature ciblée en réponse à Embercleave (ou avant les dégâts), annulant totalement l'effet de surprise et laissant un équipement coûteux à rééquiper."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Anti-Artefact",
+            "description": "Vole définitivement Embercleave avec son -2, retournant votre propre arme létale contre vous."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-Artefact",
+            "description": "Peut détruire Embercleave en éphémère avant les dégâts de combat pour seulement 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Midrange vert : le piétinement + double initiative transperce les bloqueurs terrestres comme Thragtusk ou Wall of Roots.",
+            "Decks sans removals instantanés : une fois les bloqueurs déclarés, Embercleave vole des parties sur place."
+          ],
+          "unfavorable": [
+            "Azorius Control / Orzhov : les removals en éphémère (Swords to Plowshares, Solitude, Snuff Out) et les sweepers qui vident le board rendent Embercleave trop chère à lancer.",
+            "Izzet / Dimir avec contre-sorts : contrer un sort de combat à {R}{R} laisse souvent vos attaquants s'écraser sur des bloqueurs."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -188,10 +243,63 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Stoneforge et équipements, Gobelins et jetons. Embercleave · ELD 120 · EN.",
+      "analysis": "Trois attaquants, trois manas de moins : la partie finit là où l'adversaire ne l'attendait pas. Il reste en jeu ensuite. La meilleure raison d'avoir une armée rouge.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Pendant l'étape de blocage, sur la créature non bloquée ou la plus grosse. Chaque attaquant compte, même un jeton.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "réduction",
+            "description": "Plus de Gobelins, plus de force, moins de mana."
+          },
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Une seule attaque suffit."
+          },
+          {
+            "cardName": "Mirran Crusader",
+            "synergyType": "équipement",
+            "description": "Déjà double initiative : un simple +1/+1 et le piétinement."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "Trouvé, puis posé pour deux manas au tour 3."
+          },
+          {
+            "cardName": "Legion Warboss",
+            "synergyType": "réduction",
+            "description": "Un attaquant de plus chaque tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "En réponse, la cible disparaît."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Avant ou après l'attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une fin de partie en éphémère",
+            "Ramp et Natural Order : passe leurs bloqueurs",
+            "Anges et résurrection : gagne la course en un tour"
+          ],
+          "unfavorable": [
+            "Grixis Storm : horloge un peu lente",
+            "Tempo Dimir : removals en réponse"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Taillebraise",

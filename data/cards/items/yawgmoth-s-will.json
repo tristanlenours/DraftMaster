@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Ancienne gloire du Vintage devenue un piège de tempo en cube moderne (Grade F / winrate bas sur limitedgrades.com/powered).",
+    "summary": "Rejouer tout son cimetière pendant un tour. Décisif en combo, décevant ailleurs.",
     "roles": [
       "engine"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 7,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 1.5,
-      "developing": 2,
-      "parity": 2.5,
-      "behind": 1.8
+      "opening": 1,
+      "developing": 1.6,
+      "parity": 3.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,47 @@
         "gives-castable-from-nonhand"
       ],
       "scoreModifier": 8,
-      "analysis": "Piège de tempo en Vintage Cube moderne : coût en mana prohibitif, exile les cartes et winrate très défavorable.",
+      "analysis": "Dans Storm, Yawgmoth's Will rejoue rituels, Lotus et tuteurs, et termine la partie. Hors de ce deck, elle rend une ou deux cartes pour trois manas. Les résultats en draft le confirment : elle déçoit ceux qui la prennent pour son nom. Construisez autour, ou passez.",
       "pedagogy": {
-        "howToPlay": "À éviter en premier pick. Nécessite une masse critique de rituels et de sorts à 0 mana pour rentabiliser son coût d'activation.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la pour le tour où elle gagne, pas pour récupérer un terrain et un removal. Black Lotus et les rituels au cimetière sont le signal.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 8.0 (Grade F)",
-            "comment": "Classé en Grade F (winrate < 46%) sur limitedgrades.com/powered."
+            "cardName": "Black Lotus",
+            "synergyType": "combo",
+            "description": "Rejoué du cimetière, il rembourse le sort et finance la suite."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "combo",
+            "description": "Chaque rituel compte deux fois."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "combo",
+            "description": "Défaussez votre main en réponse, puis rejouez-la du cimetière."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière est vide, il n'y a rien à rejouer."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse, elle remet tout sous la bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : pas de réponse sur la pile"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : exil de cimetière et contres",
+            "Dimir / Grixis Reanimator : leur haine de cimetière est prête pour le miroir"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -99,10 +126,52 @@
         "recursion"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Grixis Storm. Yawgmoth's Will · G07 3 · EN.",
+      "analysis": "Dans Storm, Yawgmoth's Will rejoue rituels, Lotus et tuteurs, et termine la partie. Hors de ce deck, elle rend une ou deux cartes pour trois manas. Les résultats en draft le confirment : elle déçoit ceux qui la prennent pour son nom. Construisez autour, ou passez.",
       "tier": "F",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez-la pour le tour où elle gagne, pas pour récupérer un terrain et un removal. Black Lotus et les rituels au cimetière sont le signal.",
+        "keySynergies": [
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "combo",
+            "description": "Rejoué du cimetière, il rembourse le sort et finance la suite."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "combo",
+            "description": "Chaque rituel compte deux fois."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "combo",
+            "description": "Défaussez votre main en réponse, puis rejouez-la du cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière est vide, il n'y a rien à rejouer."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse, elle remet tout sous la bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne en un tour ce qu'ils défendent depuis dix",
+            "Ramp et Natural Order : pas de réponse sur la pile"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : exil de cimetière et contres",
+            "Réanimation : leur haine de cimetière est prête pour le miroir"
+          ]
+        }
+      }
     }
   }
 }

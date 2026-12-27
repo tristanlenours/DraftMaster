@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 15.1).",
+    "summary": "Six dégâts au tour 4 si la voie est libre.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.2,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "drawback"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de burn déguisé en créature : il inflige 3 dégâts garantis à un joueur ou un planeswalker à l'arrivée, puis 3 de plus au combat grâce à la célérité. À 4 manas avec un coût d'Écho identique, son taux reste en dessous des standards actuels du cube, mais il garde une niche de reach direct pour achever un adversaire ou abattre un planeswalker.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne payez quasiment jamais son coût d'Écho au tour suivant : traitez-le comme un sort à 4 manas qui inflige 3 dégâts à l'arrivée (y compris à un planeswalker) plus 3 au combat. Si vous avez un moteur de sacrifice ou de blink, exploitez le corps 3/2 avant la résolution du déclencheur d'Écho à votre entretien.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Sacrifiez Keldon Champion en réponse au déclencheur d'Écho pour infliger 1 dégât gratuit supplémentaire."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Le fait clignoter pour infliger 3 dégâts supplémentaires à l'arrivée puis 3 de plus au Rebond."
+          },
+          {
+            "cardName": "Falkenrath Aristocrat",
+            "synergyType": "sacrifice",
+            "description": "Convertit le corps destiné à mourir d'Écho en indestructibilité gratuite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.1",
+            "comment": "Sert de reach final à 3-6 dégâts au tour 4, rarement conservé après son tour d'arrivée."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "D+",
             "winrateOrScore": "Score 15.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Son sacrifice d'Écho peut être converti en valeur gratuite avec un moteur de sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue la 3/2 avant les dégâts de combat pour 1 mana, réduisant le sort à 3 dégâts pour 4 manas."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile la créature avant l'attaque pour annuler la seconde moitié de ses dégâts."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Bloque toute tentative de le rentabiliser via Ephemerate ou Sneak Attack."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : inflige 3 dégâts garantis même contre un removal instantané et menace directement un planeswalker.",
+            "Green Ramp & Natural Order : punit les sorties lentes sans bloqueurs précoces."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : trop lent et fragile (3/2 qui se sacrifie) dans une course de créatures.",
+            "Dimir Reanimator : 3 à 6 dégâts au tour 4 ne pèsent rien face à un monstre réanimé T2."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

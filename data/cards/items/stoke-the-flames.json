@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.1).",
+    "summary": "Quatre dégâts que vos créatures peuvent payer entièrement.",
     "roles": [
       "premium_removal"
     ],
@@ -49,9 +49,9 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 1.8,
+      "developing": 4.2,
+      "parity": 4.6,
       "behind": 3.4
     }
   },
@@ -69,20 +69,75 @@
         "synergy-color-share"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de burn en éphémère à 4 dégâts capable de coûter 0 à 2 manas grâce à la Convocation dans les decks rouges riches en créatures ou jetons. Au tour pivot T3.5, il gère proprement les menaces majeures à 4 d'endurance (Questing Beast, Glorybringer, Sheoldred n'est pas tuée seule car 5 d'endurance) tout en offrant une portée décisive en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Rappel de règle essentiel : vous pouvez engager des créatures qui viennent d'arriver en jeu (mal d'invocation) pour payer la Convocation ! Utilisez vos bloqueurs avant les dégâts de combat ou engagez vos jetons en fin de tour adverse pour lancer Stoke the Flames sans ralentir votre développement.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "tokens",
+            "description": "Chaque jeton Élémental rouge paie {R} sur la Convocation, rendant le sort presque gratuit."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "tokens",
+            "description": "Les jetons Gobelins rouges paient facilement le double {R}{R} dès le tour où ils apparaissent."
+          },
+          {
+            "cardName": "Seasoned Pyromancer",
+            "synergyType": "tokens",
+            "description": "Crée deux jetons rouges qui financent immédiatement la moitié du coût de Stoke the Flames."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.1",
+            "comment": "Excellente portée en éphémère financée par les petites créatures et jetons."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 20.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Les jetons rouges de Young Pyromancer réduisent son coût presque à zéro."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Punit lourdement un sort pour lequel vous avez engagé votre mana ou vos bloqueurs."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Annule gratuitement ce burst de 4 dégâts lors d'un tour critique."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "sweeper",
+            "description": "Rase les jetons et petites créatures qui rendaient la Convocation rentable."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Azorius Blink : tue en éphémère les créatures clés à 4 d'endurance (Glorybringer, Restoration Angel, Palace Jailer).",
+            "Azorius Control : 4 dégâts en fin de tour pour un coût réduit punissent les planeswalkers et les derniers points de vie."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack : 4 dégâts ne suffisent pas contre les monstres surdimensionnés.",
+            "Dimir Tempo & Disruption : vulnérable aux contre-sorts bon marché."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

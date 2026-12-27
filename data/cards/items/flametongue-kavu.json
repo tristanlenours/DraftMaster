@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 28.9).",
+    "summary": "Une 4/2 qui inflige quatre dégâts à une créature.",
     "roles": [
       "bomb"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 5.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Classique 2-pour-1 de midrange au tour 4 qui élimine la grande majorité des créatures utilitaires et menaces intermédiaires du cube (4 d'endurance ou moins) tout en posant un attaquant 4/2. Dans cet environnement d'attrition, il brille particulièrement quand il est couplé aux moteurs de blink ou de récursion, bien que son endurance de 2 le rende fragile au combat.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Règle impérative à ne jamais oublier : son déclencheur d'arrivée est obligatoire (« target creature »), donc si votre adversaire n'a aucune créature en jeu, Flametongue Kavu doit s'infliger 4 dégâts à lui-même et mourir ! Gardez-le pour punir une menace T3-T4 et rentabilisez-le avec des effets de blink ou de réanimation.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Transforme le Kavu en machine à 4 dégâts répétables trois fois pour un seul mana blanc."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "blink",
+            "description": "Clignote Flametongue Kavu en éphémère pour éliminer une seconde créature adverse en plein combat."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "recursion",
+            "description": "Permet de boucler le déclencheur à 4 dégâts chaque tour en sacrifiant le corps 4/2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.9",
+            "comment": "Posé T3 sur un dork, il tue le bloqueur adverse et impose 4 de force immédiatement."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
             "winrateOrScore": "Score 28.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente cible pour Recurring Nightmare et les échanges d'attrition."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile le corps 4/2 pour 1 mana en limitant l'impact du Kavu à son seul effet d'arrivée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine facilement son endurance de 2 pour un seul mana rouge."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Coupe les boucles de blink ou de récursion qui transforment Flametongue Kavu en moteur d'attrition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Boros Aggro : élimine un attaquant clé à 4 d'endurance ou moins tout en laissant un corps qui échange à la hausse.",
+            "Azorius Blink & ETB Value : tue Palace Jailer, Restoration Angel ou Skyclave Apparition dès son arrivée."
+          ],
+          "unfavorable": [
+            "Azorius Control : souvent coincé en main face à un plateau vide sous peine de devoir se cibler lui-même.",
+            "Sneak Attack / Show and Tell : 4 dégâts ne suffisent pas contre les titans Eldrazi ou Griselbrand."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,10 +155,58 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Flametongue Kavu · DMR 432 · EN.",
+      "analysis": "Le deux pour un rouge par excellence. Il faut une cible : sur une table vide, c'est lui qui meurt s'il est seul. Chaque clignotement tue une créature de plus.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-le tant qu'une cible n'est pas là. Quatre dégâts tuent presque tout sous six manas.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Quatre dégâts de plus."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un removal par tour."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Quatre dégâts par tour."
+          },
+          {
+            "cardName": "Birthing Pod",
+            "synergyType": "chaîne",
+            "description": "Trouvé, puis sacrifié."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Hors de portée."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "protection",
+            "description": "Impossible à viser."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : tue la bête et reste",
+            "Humains et taxation : deux pour un",
+            "Tempo Dimir : leurs créatures sont petites"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans cible, il se tue",
+            "Contrôle Azorius : même problème"
+          ]
+        }
+      }
     }
   }
 }

@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.8).",
+    "summary": "Trois cartes pour un mana, à lancer au premier tour ou jamais.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -50,10 +50,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.6,
+      "developing": 2.6,
+      "parity": 2.4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,75 @@
         "castable-from-exile"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ancestral Vision est un Ancestral Recall différé : suspendue au tour 1 pour un seul mana bleu, elle se résout gratuitement au tour 5 pour piocher trois cartes sans vous faire perdre de tempo ce tour-là. Dans un cube midrange/attrition comme cedric_cube (tour pivot T3.5), cet afflux gratuit de trois cartes au moment où les deux joueurs s'épuisent en échanges 1-pour-1 est souvent décisif pour Azorius Control, Dimir Tempo ou Izzet Spells. Sa grande faiblesse est d'être une pioche morte en fin de partie (topdeck T6+), sauf si vous disposez d'un moteur pour la lancer gratuitement (Bloodbraid Elf, Goblin Dark-Dwellers).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Suspendez-la impérativement dès le tour 1 ou 2 si vous l'avez en main de départ : chaque tour de retard réduit drastiquement son impact. Au tour où le dernier marqueur temps est retiré (pendant votre entretien), préparez du mana de contre-sort si vous affrontez un deck bleu, car l'adversaire voit le sort arriver et peut garder un contre-sort. En fin de partie, ne la suspendez que si le match s'annonce très long, ou utilisez-la comme carburant de défausse (Faithless Looting, Force of Will — elle est bleue !).",
+        "keySynergies": [
+          {
+            "cardName": "Bloodbraid Elf",
+            "synergyType": "Combo",
+            "description": "La Cascade de Bloodbraid Elf (CMC 4) peut révéler Ancestral Vision (CMC 0) et la lancer immédiatement sans passer par les 4 tours de Suspension !"
+          },
+          {
+            "cardName": "Goblin Dark-Dwellers",
+            "synergyType": "Combo",
+            "description": "Peut cibler Ancestral Vision dans le cimetière (CMC 0 ≤ 3) pour la lancer gratuitement dès son arrivée en jeu."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Pitch",
+            "description": "Si vous piochez Ancestral Vision trop tard dans la partie, elle reste une excellente carte bleue à exiler pour payer Force of Will."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de recharge gratuit idéal T1 pour gagner la guerre d'attrition au tour 5 tout en gardant ses contres ouverts."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Compense parfaitement les échanges de défausse et removals des tours 1 à 4 en remplissant la main gratuitement au T5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock",
+            "description": "Sa capacité statique interdit de lancer des sorts hors vitesse rituel : quand le dernier marqueur temps tombe à l'entretien, Ancestral Vision ne peut pas être lancée et reste exilée définitivement !"
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-Pioche",
+            "description": "Réduit Ancestral Vision à une seule carte piochée pendant votre tour (zéro supplémentaire si elle se résout après votre étape de pioche, et à l'entretien elle bloque votre pioche normale du tour !)."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Infligent 3 dégâts et créent une Armée 3/3 au moment où Ancestral Vision se résout, punissant lourdement une pioche annoncée quatre tours à l'avance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Contrôle sans hate pioche (Golgari Rock, Orzhov Midrange) : trois cartes gratuites au tour 5 brisent la parité d'attrition.",
+            "Decks basés sur la défausse : suspendue au tour 1, elle échappe à Thoughtseize et Hymn to Tourach."
+          ],
+          "unfavorable": [
+            "Aggro rapide (Boros Aggro, Gruul Stompy) : quatre tours d'attente sont souvent trop longs si vous êtes déjà mort au tour 4-5.",
+            "Dimir Tempo / Azorius avec Teferi, Narset ou Orcish Bowmasters : la résolution télégraphée est très facile à contrer ou punir."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.6).",
+    "summary": "Deux créatures cherchées et mises en jeu, pour neuf manas.",
     "roles": [
       "beater"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 1.4,
+      "parity": 5,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,71 @@
         "more-expensive-than-mv"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Rituel de fin de partie emblématique de Green Ramp : pour 9 manas avec l'Union (Entwine), il va chercher directement deux monstres dans la bibliothèque et les pose ensemble sur le champ de bataille pour gagner sur-le-champ (ex. Avenger of Zendikar + Craterhoof Behemoth, ou Emrakul + Ulamog). Dans un cube au tour pivot T3.5, réunir 9 manas exige toutefois une accélération explosive (Gaea's Cradle, Rofellos, Nissa, Channel) et laisse la porte ouverte aux contre-sorts bleus.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le jouez que dans un deck capable d'atteindre 9 manas dès le tour 4-5 (Rofellos, Gaea's Cradle, Nissa, Who Shakes the World, Channel, Garruk Wildspeaker) et possédant un duo gagnant immédiat (Craterhoof Behemoth + Avenger of Zendikar, ou Emrakul, the Aeons Torn + Ulamog, the Ceaseless Hunger). Si vous n'avez que 7 manas, le premier mode (tutoriser deux créatures en main) reste parfois utile pour préparer le tour suivant, mais la vraie force est l'Union à 9 manas. Attirez les contre-sorts avant de le lancer.",
+        "keySynergies": [
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "Combo",
+            "description": "Associé à Craterhoof Behemoth sur Tooth and Nail unionné, les deux arrivent en jeu ensemble : empilez Avenger en premier pour créer les Plantes avant que Craterhoof ne booste tout le monde !"
+          },
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "Accélération",
+            "description": "Double le mana de vos Forêts dès le tour 4-5, rendant les 9 manas de l'Union facilement atteignables."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Condition de victoire en une seule carte pour les decks Big Mana équipés de Gaea's Cradle, Rofellos ou Nissa, Who Shakes the World."
+          },
+          {
+            "colors": [
+              "U",
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "C-",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Option secondaire en Temur Ramp/Cheat si vous avez déjà les gros Eldrazi et la rampe verte, mais plus lent que Show and Tell."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Hate",
+            "description": "Lancée en Flash en réponse à Tooth and Nail, elle exile les deux créatures posées depuis la main puisqu'elles n'ont pas été lancées !"
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre",
+            "description": "Contre un rituel à 9 manas pour 0 mana, ruinant plusieurs tours de préparation et d'accélération."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Contre",
+            "description": "Contrer un Tooth and Nail unionné offre 7 manas incolores à l'adversaire au tour suivant (le coût d'Union ne change pas la valeur de mana, mais 7 manas suffisent à clore la partie)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange et Golgari Rock : peu de contre-sorts pour empêcher le sort à 9 manas de se résoudre une fois le mana assemblé.",
+            "Selesnya Tokens : passe par-dessus leur plateau avec une combo de deux monstres ingérable."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo : un rituel à 9 manas est une cible rêvée pour Counterspell, Mana Drain ou Force of Negation.",
+            "Boros Aggro & Equipment : la partie est souvent terminée bien avant d'atteindre 9 manas."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,10 +153,59 @@
         "more-expensive-than-mv"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order, Selesnya et mana infini. Tooth and Nail · CMM 652 · EN.",
+      "analysis": "Le sort final par excellence du vert : Craterhoof et Avenger, ou une paire défensive. À sept manas, une moitié seulement. Il faut un deck qui atteint vraiment neuf manas.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Préparez la paire à la construction : une qui gagne tout de suite, une qui sauve. À sept manas, posez deux géants déjà en main.",
+        "keySynergies": [
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "Avec Avenger, tout est fini."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "recherche",
+            "description": "Sept Plantes pour Craterhoof."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Neuf manas au tour 5."
+          },
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "mana",
+            "description": "Neuf manas au tour 6."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Neuf manas offerts."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Les deux partent en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Cinq couleurs et légendes : plus haut qu'eux",
+            "Anges et résurrection : gagne dans le tour",
+            "Blink et Kiki-Jiki : gagne la partie longue"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : neuf manas",
+            "Grixis Storm : neuf manas",
+            "Tempo Dimir : contres"
+          ]
+        }
+      }
     }
   }
 }

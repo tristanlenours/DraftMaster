@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Barrin, Tolarian Archmage est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 qui renvoie une créature ou un planeswalker, et pioche si c'est le vôtre.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.2,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Amélioration moderne de Man-o'-War qui cible aussi bien les créatures que les planeswalkers — un atout majeur dans un cube qui en compte 46 — tout en offrant un moteur de pioche répétable. Son double coût bleu ({1}{U}{U}) demande une base de mana solide, mais il excelle autant en tempo pur qu'en moteur de valeur autour de vos propres créatures à ETB.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attention à la règle exacte de son déclencheur de fin de tour : vous ne piochez une carte que si un permanent a été renvoyé dans VOTRE main depuis le champ de bataille ce tour-ci ! Renvoyer une créature adverse vous donne du tempo (et zéro pioche), tandis que renvoyer votre propre Baleful Strix, Thraben Inspector ou Snapcaster Mage vous fait immédiatement piocher une carte à votre étape de fin tout en réinitialisant son ETB.",
+        "keySynergies": [
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Self-Bounce Value",
+            "description": "Renvoyer votre propre Baleful Strix avec Barrin vous fait piocher une carte à l'étape de fin puis une autre en rejouant la Strix au tour suivant."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Bounce Engine",
+            "description": "Chaque fois que Kor Skyfisher remonte un de vos permanents (ou un terrain) en main avec Barrin en jeu, vous piochez une carte supplémentaire en fin de tour."
+          },
+          {
+            "cardName": "Venser, Shaper Savant",
+            "synergyType": "Bounce Synergy",
+            "description": "Permet de remonter l'un de vos permanents (ou Venser lui-même) pendant votre tour pour déclencher la pioche de Barrin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Renvoie un permanent adverse en tempo ou remonte votre propre créature à ETB pour piocher une carte en fin de tour."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "B-",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Gère un planeswalker ou un bloqueur au tour 3 tout en offrant une valeur continue si la partie s'allonge."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Draw Punisher",
+            "description": "Punit la pioche de fin de tour et menace directement le corps 2/2 de Barrin."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Efficient Removal",
+            "description": "Tue facilement Barrin (2/2) avant qu'il ne puisse accumuler plusieurs déclencheurs de pioche."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "Board Sweep",
+            "description": "Nettoie Barrin et une autre petite créature utilitaire gratuitement, punissant le tempo investi à {1}{U}{U}."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (Superfriends) : renvoie un planeswalker adverse (ou réinitialise ses marqueurs loyauté) tout en mettant la pression.",
+            "Dimir Reanimator : renvoie le monstre réanimé en main au tour 3 pour un coût modeste."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy : renvoyer une créature à célérité comme Questing Beast ou Bloodbraid Elf est souvent contre-productif.",
+            "Boros Aggro & Equipment : son coût {1}{U}{U} et son corps 2/2 peinent face aux sorties très rapides."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -184,10 +239,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Barrin, Tolarian Archmage · M21 348 · EN.",
+      "analysis": "Sur une créature adverse, un tour gagné ; sur la vôtre, un effet d'arrivée relancé et une carte en fin de tour. Chaque renvoi chez vous rapporte. Une bonne pièce du deck à valeur.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Renvoyez une créature à effet d'arrivée déjà utilisée : deux cartes pour trois manas.",
+        "keySynergies": [
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "relance",
+            "description": "Deux cartes, puis encore deux."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "relance",
+            "description": "Une recherche de plus."
+          },
+          {
+            "cardName": "Riftwing Cloudskate",
+            "synergyType": "relance",
+            "description": "Un permanent renvoyé de plus."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "loyauté",
+            "description": "Un Jace presque mort revient neuf."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches, et une pour la carte."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le renvoi est acquis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : renvoie le géant",
+            "Contrôle Azorius : renvoie leur planeswalker",
+            "Blink et Kiki-Jiki : même jeu"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : renvoyer un corps à un mana",
+            "Grixis Storm : sans interaction"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Barrin, archimage tolarian",

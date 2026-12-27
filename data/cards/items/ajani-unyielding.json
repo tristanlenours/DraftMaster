@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.0).",
+    "summary": "Jusqu'à trois permanents en main par tour, ou une créature exilée.",
     "roles": [
       "premium_removal"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -71,21 +71,75 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planeswalker haut de courbe à 6 manas en Selesnya qui combine un exil de créature immédiat (-2) et une pioche massive de permanents non-terrain (+2). Dans un cube au tour pivot T3.5, un planeswalker bicolore à 6 manas est très exigeant et lent face aux combos et decks aggro, mais une fois résolu dans un deck Midrange/Ramp riche en créatures et planeswalkers, il enterre contrôle sous le card advantage.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez presque toujours le -2 en arrivant si l'adversaire possède une menace dangereuse (le gain de vie offert à l'adversaire importe peu quand vous prenez le contrôle total de la partie). Si le plateau est maîtrisé, activez le +2 pour monter à 6 de loyauté et remplir votre main de créatures, artefacts, enchantements et planeswalkers. Optimisez la construction du deck en privilégiant les permanents (Skyclave Apparition, Oko, Gideon) plutôt que les éphémères/rituels pour que le +2 touche en moyenne 2 cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "accélérateur",
+            "description": "Accélère l'arrivée d'Ajani Unyielding au tour 4 ou 5 et compte lui-même comme permanent non-terrain pour le +2."
+          },
+          {
+            "cardName": "Gideon, Ally of Zendikar",
+            "synergyType": "synergie_planeswalker",
+            "description": "Protège Ajani avec ses jetons 2/2, se fait piocher par le +2 et gagne 5 marqueurs loyauté sur l'ultime d'Ajani."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "protection_plateau",
+            "description": "Offre une armée de bloqueurs pour défendre Ajani jusqu'à son ultime dévastateur (-9)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "C",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sommet de courbe puissant pour les parties d'attrition, à réserver aux listes rampantes ou midrange."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Bonne récompense de ramp en GW/Bant pour stabiliser le plateau (-2) puis piocher 2 à 3 menaces par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre_sort",
+            "description": "Contre un investissement lourd de 6 manas pour seulement deux manas, créant un écart de tempo souvent fatal."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "anti_planeswalker",
+            "description": "Arrive avec la célérité pour punir Ajani immédiatement après qu'il a utilisé son -2 (descendant à 2 de loyauté)."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "défausse_ciblée",
+            "description": "Retire Ajani de votre main dès le début de partie avant que vous ne puissiez atteindre 6 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival (exile les grosses menaces et gagne facilement la guerre de ressources longue)",
+            "Orzhov Midrange & Recursion (le +2 génère trop de valeur pour les échanges 1-pour-1)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (arrive beaucoup trop tard à 6 manas face à une sortie rapide)",
+            "Azorius Control (très vulnérable aux contre-sorts à bas coût sur un sort sorcery-speed à 6 manas)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

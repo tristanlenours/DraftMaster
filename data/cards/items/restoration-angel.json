@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Restoration Angel est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 3/4 volante éclair qui fait clignoter une créature.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1.8,
+      "developing": 4.4,
+      "parity": 4.4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -168,20 +168,52 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un corps solide à vitesse d'éphémère, et un second effet d'arrivée ou une créature sauvée d'un removal. Avec Kiki-Jiki, la partie est finie. La meilleure quatre manas blanche pour un deck de créatures à effets.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez quatre manas ouverts : en réponse à un removal, l'Ange coûte une carte à l'adversaire. Sans cible, une 3/4 volante en fin de tour suffit.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.3",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "Chaque copie dégage Kiki-Jiki : une infinité d'Anges."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "clignotement",
+            "description": "Évoquée puis sauvée, elle exile deux fois et reste."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "clignotement",
+            "description": "Avec l'exil sur la pile, la carte adverse ne revient jamais."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "clignotement",
+            "description": "Un second prisonnier et la couronne."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Une réponse à un mana."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "bloqueur",
+            "description": "Un contact mortel volant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : trop grosse pour leurs volants"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : n'interagit pas",
+            "Dimir / Grixis Reanimator : dépassée par la taille"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -200,20 +232,75 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier classique d'Azorius Blink & Tempo, cette 3/4 vol avec Flash à 4 manas combine surprise en combat, sauvetage contre les removals et réactivation des effets d'arrivée en jeu. Dans ce cube regorgeant de créatures à fort ETB (Palace Jailer, Solitude, Skyclave Apparition, Mulldrifter), elle offre un 2-pour-1 propre et un corps aérien qui survit à Lightning Bolt. Note de règle essentielle : elle ne peut clignoter qu'une créature NON-Ange que vous contrôlez, ce qui exclut notamment Serra Paragon, Angel of Invention et Karmic Guide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la presque toujours pendant le tour adverse : soit en réponse à un removal ciblé sur votre meilleure créature (le sort adverse échoue faute de cible et vous re-déclenchez l'ETB), soit en bloqueur surprise contre un attaquant à 3 d'endurance ou moins. Si vous n'avez pas d'interaction à faire, lancez-la à l'étape de fin adverse pour attaquer dès votre tour tout en gardant vos contre-sorts ouverts.",
+        "keySynergies": [
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "Combo Blink",
+            "description": "Clignoter le Geôlier en éphémère exile une deuxième créature adverse et vous redonne la monarchie tout en posant une 3/4 vol pour la défendre."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Triche d'Évocation",
+            "description": "En réponse au déclencheur de sacrifice de l'Évocation de Solitude, Restoration Angel la clignote pour qu'elle reste en jeu définitivement et exile une seconde créature."
+          },
+          {
+            "cardName": "Thragtusk",
+            "synergyType": "Value ETB",
+            "description": "Clignoter Thragtusk crée un jeton Bête 3/3 en quittant le jeu puis fait regagner 5 points de vie à son retour, scellant la partie contre Aggro."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A-",
             "winrateOrScore": "Score 22.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de blink central avec un corps solide qui protège la monarchie et puni les removals ciblés."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "B",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Excellente menace Flash qui permet de laisser 4 manas ouverts pour représenter un contre-sort avant de poser de la pression."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Blink",
+            "description": "Si votre adversaire contrôle Containment Priest (ou la lance en réponse), la créature que vous tentez de clignoter sera exilée définitivement au lieu de revenir en jeu !"
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Anti-Flash",
+            "description": "Vous interdit de lancer Restoration Angel en Flash pendant le tour adverse, lui retirant sa principale force tactique."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Removal Éphémère",
+            "description": "Peut tuer la créature ciblée en réponse à l'ETB de l'Ange (si l'Ange est déjà résolue) ou abattre l'Ange elle-même gratuitement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul : 3/4 Flash vol tend une embuscade mortelle aux attaquants et stabilise parfaitement la phase de combat.",
+            "Orzhov Midrange : ruine les removals 1-pour-1 (Vindicate, Swords to Plowshares) en sauvant la cible et en créant un énorme différentiel de cartes."
+          ],
+          "unfavorable": [
+            "Azorius Control (avec Teferi) : moins impactante si vous n'avez pas de créatures à ETB sur la table et que vos sorts Flash sont verrouillés.",
+            "Dimir Reanimator : un corps 3/4 au tour 4 arrive souvent trop tard si elle ne clignote pas un removal comme Solitude ou Palace Jailer."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -231,10 +318,57 @@
         "flavors-of-vanilla"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Blink et Kiki-Jiki. Soutien pour Anges et résurrection. Restoration Angel · SLD 1380 · EN.",
+      "analysis": "Un corps solide à vitesse d'éphémère, et un second effet d'arrivée ou une créature sauvée d'un removal. Avec Kiki-Jiki, la partie est finie. La meilleure quatre manas blanche pour un deck de créatures à effets.",
       "tier": "C",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez quatre manas ouverts : en réponse à un removal, l'Ange coûte une carte à l'adversaire. Sans cible, une 3/4 volante en fin de tour suffit.",
+        "keySynergies": [
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "Chaque copie dégage Kiki-Jiki : une infinité d'Anges."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "clignotement",
+            "description": "Évoquée puis sauvée, elle exile deux fois et reste."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "clignotement",
+            "description": "Avec l'exil sur la pile, la carte adverse ne revient jamais."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "clignotement",
+            "description": "Un second prisonnier et la couronne."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Une réponse à un mana."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "bloqueur",
+            "description": "Un contact mortel volant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace sans baisser la garde",
+            "Tempo Dimir : trop grosse pour leurs volants"
+          ],
+          "unfavorable": [
+            "Grixis Storm : n'interagit pas",
+            "Réanimation : dépassée par la taille"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Ange de la restauration",

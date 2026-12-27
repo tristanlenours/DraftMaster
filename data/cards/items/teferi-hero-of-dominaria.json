@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 42.0).",
+    "summary": "Une carte par tour et deux terrains dégagés, ou un permanent renvoyé dans la bibliothèque.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -55,10 +55,10 @@
     "ceilingRating": 8.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -75,21 +75,57 @@
         "draw-engine"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Cinq manas, dont deux rendus aussitôt pour un contre ou un removal. S'il survit un tour, l'adversaire ne revient pas. Le plus sûr des planeswalkers de contrôle, un peu lent pour un cube si rapide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Sur table calme, montez en gardant une réponse à deux manas. Il peut se viser lui-même avec le -3 pour ne jamais vider la bibliothèque.",
+        "keySynergies": [
           {
-            "colors": [
-              "U",
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 42.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Counterspell",
+            "synergyType": "mana",
+            "description": "Les deux terrains dégagés le protègent."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "mana",
+            "description": "Une réponse dans le même tour."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "contrôle",
+            "description": "La table vide avant lui."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Au tour 4, avec un contre de plus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Trop d'attaquants."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Cinq manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : range leur meilleure carte"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : cinq manas",
+            "Izzet / Grixis Storm : trop lent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -107,21 +143,65 @@
         "draw-engine"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier absolu d'Azorius Control dans cet environnement midrange_attrition, Teferi arrive au tour 5 pour piocher immédiatement tout en dégageant deux terrains en fin de tour afin de garder vos contre-sorts et removals actifs. Son -3 gère proprement n'importe quel permanent non-terrain (planeswalker, équipement, monstre réanimé) et son emblème verrouille définitivement la partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le tour 5 et activez immédiatement +1 pour monter à 5 de loyauté tout en réouvrant deux terrains pour Counterspell, Mana Drain ou Swords to Plowshares pendant le tour adverse. N'utilisez le -3 dès l'arrivée que si un permanent adverse menace de tuer Teferi ou de vous faire perdre sur-le-champ ; en fin de partie, il peut même se cibler lui-même pour éviter la défaite à la meule.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "control",
+            "description": "Les deux terrains dégagés par le +1 financent exactement Mana Drain pendant le tour adverse, créant un avantage de tempo décisif."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "sweeper",
+            "description": "Nettoie le champ de bataille au tour 4 pour poser Teferi sur un plateau vide au tour 5."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Removal à un mana facilement gardé ouvert grâce au +1 pour protéger Teferi contre les menaces à célérité."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
-            "grade": "A",
+            "archetype": "Azorius Control",
+            "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Meilleur planeswalker de contrôle du cube : moteur de pioche, gestion universelle et condition de victoire autonome."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "haste",
+            "description": "Arrive avec la célérité et inflige 4 dégâts immédiats, punissant sévèrement un Teferi qui vient d'activer +1 ou -3."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Élimine Teferi à vitesse d'éphémère pour seulement deux manas quelle que soit sa loyauté."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit chaque pioche supplémentaire du +1 en créant une armée et en redirigeant les dégâts directement sur Teferi."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock, Orzhov Midrange et miroirs de Contrôle, où son avantage de cartes et son dégagement de terrains écrasent la guerre d'usure.",
+            "Tinker & Artifact Ramp une fois le plateau stabilisé, grâce au -3 qui renvoie un gros artefact dans la bibliothèque."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro, capables de punir un planeswalker à 5 manas avec des menaces à célérité ou du burn.",
+            "Dimir Tempo armé d'Orcish Bowmasters et de contre-sorts bon marché."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -138,10 +218,62 @@
         "draw-engine"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Contrôle Azorius. Teferi, Hero of Dominaria · SLD 248 · EN.",
+      "analysis": "Cinq manas, dont deux rendus aussitôt pour un contre ou un removal. S'il survit un tour, l'adversaire ne revient pas. Le plus sûr des planeswalkers de contrôle, un peu lent pour un cube si rapide.",
       "tier": "A",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Sur table calme, montez en gardant une réponse à deux manas. Il peut se viser lui-même avec le -3 pour ne jamais vider la bibliothèque.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "mana",
+            "description": "Les deux terrains dégagés le protègent."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "mana",
+            "description": "Une réponse dans le même tour."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "contrôle",
+            "description": "La table vide avant lui."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Au tour 4, avec un contre de plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Trop d'attaquants."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Cinq manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte et deux manas d'avance par tour",
+            "Blink et Kiki-Jiki : range leur meilleure carte"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : cinq manas",
+            "Grixis Storm : trop lent"
+          ]
+        }
+      }
     }
   }
 }

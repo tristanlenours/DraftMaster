@@ -34,7 +34,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2024) ; score calibré sur l'Elo CubeCobra (1353, 22898 picks).",
+    "summary": "Exile une carte de cimetière par tour, puis les ramène toutes chez vous.",
     "roles": [
       "synergy_enabler"
     ],
@@ -42,10 +42,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3.1,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 3.2,
+      "developing": 3.2,
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -59,10 +59,53 @@
         "hate-graveyard"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Un mana pour gêner la réanimation dès le premier tour. Dans une longue partie, six manas posent toutes les créatures exilées, volantes. La haine de cimetière qui gagne aussi.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Exilez en priorité les créatures et les cartes à flash-back. Vos propres créatures mortes comptent également.",
+        "keySynergies": [
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "La bonne réponse au bon moment."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "cimetière",
+            "description": "Votre propre géant, exilé puis ramené."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Un artefact peu cher à remplacer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommé, il s'arrête."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Les créatures ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : une carte par tour, à vitesse d'éphémère",
+            "Azorius Blink / Value : gagne la partie longue",
+            "Gruul / Jund Lands & Dark Depths : retire leurs terrains du cimetière"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : rien au début",
+            "Izzet / Grixis Storm : exile un seul sort par tour"
+          ]
+        }
+      }
     }
   }
 }

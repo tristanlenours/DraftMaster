@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Remand est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Renvoie un sort en main et pioche une carte.",
     "roles": [
       "bomb",
       "premium_removal"
@@ -54,10 +54,10 @@
     "ceilingRating": 7.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 4.2,
+      "parity": 3.2,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,48 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une carte pour une carte, et l'adversaire perd son tour : excellent sur un sort cher, dérisoire sur un sort à un mana. Contre un sort de flash-back ou une chaîne de Storm, il sert aussi à relancer les vôtres. Une carte de rythme pure.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Visez le sort qui a coûté tout le tour adverse. Dans une guerre de contres, renvoyez votre propre sort pour le sauver.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "éclair",
+            "description": "Un second Remand et un attaquant."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "mélopée",
+            "description": "Reprenez Desire en main, les copies restent."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "tempo",
+            "description": "Le sort renvoyé peut partir au fond."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Un mana perdu, une carte pour vous : à peine mieux que rien."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Votre carte leur donne une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : six manas perdus",
+            "Sneak Attack / Show and Tell / Flash : un tour entier gagné"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : sorts légers",
+            "Mono-Blue / Colorless Artifacts & Tinker : relancent grâce à leur mana"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -190,20 +218,75 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte signature du tempo dans ce cube : Remand fait perdre un tour entier à l'adversaire autour du tour pivot T3–T4 tout en remplaçant immédiatement la carte dans votre main. Il excelle pour casser le rythme d'un sort cher, protéger votre propre sort sur la pile ou gagner le temps nécessaire pour assembler votre combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez Remand sur des sorts à 3–5 manas pour créer un énorme écart de tempo, ou sur des sorts joués via Flashback/Réanimation qui représentent un gros investissement. Astuce avancée : vous pouvez cibler votre propre sort en réponse à un contre-sort adverse pour récupérer votre sort en main, piocher une carte et faire échouer le contre adverse !",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Spells Matter",
+            "description": "Génère un jeton tout en repoussant la réponse adverse d'un tour et en piochant du carburant."
+          },
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "Tempo Engine",
+            "description": "Retire un marqueur glace, fait gagner un tour entier et pioche un autre sort pour accélérer la transformation."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Recursion",
+            "description": "Rejouer Remand au tour 4 verrouille la courbe adverse tout en générant un net avantage en cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
             "grade": "A",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Le meilleur outil de tempo du format : freine l'adversaire, pioche et déclenche vos moteurs de sorts."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Excellente passerelle au tour 2–3 pour creuser vers vos sweepers et planeswalkers sans perdre de cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Draw Punisher",
+            "description": "Punit la pioche de Remand par un dégât et un jeton, retournant le tempo contre vous."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Interdit de lancer Remand en éphémère, le transformant en carte complètement morte."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Anti-Counter",
+            "description": "Empêche de contrer la créature (vous ne pouvez même pas la renvoyer en main, même si vous piochez tout de même)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : renvoyer un sort à 4–6 manas en main détruit totalement leur fenêtre de tempo.",
+            "Sneak Attack / Show and Tell : ralentit leur tour combo tout en creusant vers un vrai contre-sort définitif."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : renvoyer une créature à 1 mana en main laisse l'adversaire la relancer immédiatement.",
+            "Dimir Tempo & Disruption : Orcish Bowmasters et les sorts à 1 mana réduisent fortement le gain de tempo."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -305,10 +388,52 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tempo Dimir. Remand · TSR 316 · EN.",
+      "analysis": "Une carte pour une carte, et l'adversaire perd son tour : excellent sur un sort cher, dérisoire sur un sort à un mana. Contre un sort de flash-back ou une chaîne de Storm, il sert aussi à relancer les vôtres. Une carte de rythme pure.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Visez le sort qui a coûté tout le tour adverse. Dans une guerre de contres, renvoyez votre propre sort pour le sauver.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "éclair",
+            "description": "Un second Remand et un attaquant."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "mélopée",
+            "description": "Reprenez Desire en main, les copies restent."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "tempo",
+            "description": "Le sort renvoyé peut partir au fond."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Un mana perdu, une carte pour vous : à peine mieux que rien."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Votre carte leur donne une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : six manas perdus",
+            "Sneak and Show : un tour entier gagné"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : sorts légers",
+            "Tinker et artefacts : relancent grâce à leur mana"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Déférence",

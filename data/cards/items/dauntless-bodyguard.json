@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Dauntless Bodyguard est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un 2/1 à un mana, qui sauve votre meilleure créature plus tard.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 4.2,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -139,20 +139,75 @@
         "protection"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Dauntless Bodyguard est un solide tour 1 blanc 2/1 qui cumule pression précoce et assurance-vie pour votre menace la plus précieuse en milieu de partie. Sa capacité à sacrifier son corps pour rendre une créature choisie indestructible lui donne une valeur réelle au-delà du tour 1, même si l'abondance d'exils blancs dans le cube limite parfois son bouclier.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Si votre main est purement agressive, posez-le au tour 1 pour attaquer à 2 dès le tour 2. En revanche, si vous avez une créature critique à protéger contre le burn ou un sweeper destructeur (Stoneforge Mystic, Adeline, Lurrus), n'hésitez pas à le jouer au tour 3+ après elle afin de la nommer à son arrivée en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "combo",
+            "description": "Permet de relancer Dauntless Bodyguard depuis le cimetière chaque tour en choisissant Lurrus, rendant ce dernier quasi impossible à détruire."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "protection",
+            "description": "Protège cette menace décisive contre les blasts rouges et les sweepers destructeurs comme Wrath of God ou Damnation."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "protection",
+            "description": "Sécurise la Mystique contre Lightning Bolt ou Terminate pour garantir la mise en jeu de Kaldra Compleat ou Batterskull."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Tour 1 agressif 2/1 qui peut aussi être gardé un tour pour protéger Stoneforge Mystic ou Adeline."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Très bon compagnon de Lurrus of the Dream-Den qui le rejoue du cimetière chaque tour pour se protéger."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile la créature protégée malgré l'indestructible, rendant le sacrifice du Bodyguard totalement inutile."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "removal",
+            "description": "Réduit l'endurance à 0 ou moins, tuant la créature choisie à travers l'indestructible."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Élimine gratuitement la 2/1 dès son arrivée en jeu tout en laissant deux corps sur la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Spells & Tempo / Gruul Haste & Stompy : l'indestructible neutralise les sorts de dégâts rouges (Lightning Bolt, Flame Slash, Fury).",
+            "Azorius Control (sur Wrath of God / Supreme Verdict) : sauve votre meilleure menace d'un sweeper destructeur pour maintenir la pression."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Recursion / Azorius Blink & ETB Value : exils (Swords, Solitude, Skyclave Apparition) et -X/-X ignorent l'indestructible.",
+            "Dimir Tempo & Disruption : Orcish Bowmasters et les bloqueurs 1/1 contact mortel (Baleful Strix) bloquent facilement le corps 2/1."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.6).",
+    "summary": "Une carte par attaque que seuls le noir et les artefacts arrêtent.",
     "roles": [
       "card_advantage"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -76,21 +76,75 @@
         "cycle-a25-draft-signpost"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de pioche évasif classique à 3 manas qui incarne le jeu d'usure Dimir. Grâce à la Peur (uniquement blocable par des créatures noires ou artefacts), il passe facilement dans les matchs non-noirs et génère un flux régulier de cartes tout en résistant aux pings à 1-2 dégâts avec ses 3 d'endurance. Dans ce cube rapide (Tour Pivot T3.5), il reste toutefois plus lent et plus fragile que les moteurs modernes comme Orcish Bowmasters ou Thief of Sanity.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez-le au tour 3 après avoir ouvert la voie avec de la défausse T1 ou un removal T2, puis protégez-le avec vos contre-sorts (Daze, Counterspell, Force of Will) pour rentabiliser chaque phase de combat. N'hésitez pas à l'équiper d'Umezawa's Jitte ou d'une Épée : sa Peur en fait un porteur d'équipement difficile à bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "equipment",
+            "description": "La Peur permet de connecter facilement et de charger rapidement les marqueurs de Jitte pour dominer le board."
+          },
+          {
+            "cardName": "Sword of Feast and Famine",
+            "synergyType": "equipment",
+            "description": "Transforme l'attaque évasive en pioche, défausse adverse et dégagement de terrains pour garder vos contre-sorts ouverts."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "protection",
+            "description": "Protège Shadowmage Infiltrator dès le tour 3 sans coût en mana pour assurer au moins une première phase de pioche."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "B-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
             "winrateOrScore": "Score 23.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de pioche correct dans les builds Dimir Tempo équipés de contre-sorts et de removals."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C-",
+            "winrateOrScore": "Score 23.6",
+            "comment": "Option secondaire de pioche, mais généralement surclassée par d'autres créatures à 3 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "draw_hate",
+            "description": "Punit chaque pioche déclenchée par Shadowmage Infiltrator et bloque même la créature grâce à sa couleur noire."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "blocker",
+            "description": "En tant que créature artefact noire, elle bloque et tue Shadowmage Infiltrator en toute simplicité."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "L'élimine pour 1 mana avant qu'il ne puisse attaquer une seule fois, causant une lourde perte de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Green Ramp & Natural Order (peu de créatures noires ou artefacts pour le bloquer, offrant des pioches gratuites chaque tour)",
+            "Selesnya Tokens & Anthems (les jetons blancs et verts ne peuvent pas bloquer la Peur)"
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Recursion / Rakdos Sacrifice & Recursive Threats (les créatures noires bloquent la Peur sans effort)",
+            "Boros Aggro & Equipment (une 1/3 pour 3 manas est trop lente pour endiguer la pression agressive)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -43,7 +43,7 @@
     "titou_tribal"
   ],
   "objectiveAnalysis": {
-    "summary": "Ancient Ziggurat est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Toutes les couleurs sans délai, mais pour les créatures seulement.",
     "roles": [
       "synergy_enabler"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.6,
+      "developing": 4.4,
+      "parity": 2.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -67,27 +67,40 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Ancient Tomb est l'une des cartes les plus puissantes du cube : ce terrain qui produit immédiatement {C}{C} au prix de 2 PV propulse tous vos jeux d'un tour entier d'avance sur le tour pivot T4. Dans un cube tribal rempli d'artefacts incolores clés (Roaming Throne, Coat of Arms, Herald's Horn, Urza's Incubator) et de seigneurs à coût générique (Goblin Warchief, Sorin, Imperious Bloodlord, Elvish Archdruid), elle crée des sorties impossibles à rattraper. Sa seule contrepartie est la perte de 2 PV par activation, qui devient dangereuse si la partie s'éternise face à un deck agressif ou burn.",
+      "analysis": "Ancient Ziggurat est un terrain fixeur pentacolore dédié aux decks ultra-denses en créatures : il arrive dégagé et produit n'importe quelle couleur dès le tour 1, à condition de dépenser ce mana uniquement pour lancer des sorts de créature. Dans ce cube tribal où de nombreux decks jouent 24 à 30 créatures (5-Color Legends, Dragons, Humains, Changelins), il stabilise parfaitement les coûts colorés exigeants sans perte de PV ni tempo. Sa restriction stricte est toutefois piégeuse : il ne paie ni vos anti-bêtes, ni vos contre-sorts, ni vos capacités activées (comme Ezuri ou les équipements).",
       "pedagogy": {
-        "howToPlay": "Utilisez Ancient Tomb dès les tours 1 à 3 pour déployer un artefact de ramp, un seigneur ou une menace à 3-4 manas avec un tour d'avance, moment où l'avantage de tempo vaut largement 2 PV. Une fois votre avantage établi, évitez de l'engager inutilement si vos autres terrains suffisent à payer vos sorts, surtout face à Rakdos Gobelins ou Izzet Burn. Pensez que les decks très colorés avec peu de coûts génériques (comme Mono-W Humains rempli de {W}) en profitent moins que les decks riches en coûts {2}+ ou en artefacts.",
+        "howToPlay": "Ne jouez Ancient Ziggurat que dans les decks comptant une très grande majorité de créatures (au moins 20+ créatures et peu d'éphémères/rituels) afin d'éviter les mains bloquées. Engagez toujours Ancient Ziggurat en premier lorsque vous lancez une créature, afin de garder vos terrains polyvalents libres pour vos sorts non-créatures ou vos capacités activées. Rappelez-vous qu'il ne peut pas payer la taxe de Ward adverses sur un sort non-créature, ni les coûts d'activation de vos créatures en jeu.",
         "keySynergies": [
           {
-            "cardName": "Roaming Throne",
-            "synergyType": "ramp",
-            "description": "Permet de poser le multiplicateur tribal dès le tour 3 (ou T2 avec un dork), prenant une avance décisive."
-          },
-          {
-            "cardName": "The Great Henge",
+            "cardName": "Jodah, the Unifier",
             "synergyType": "enabler",
-            "description": "Non seulement Ancient Tomb accélère vos grosses bêtes pour réduire Henge, mais le gain de 2 PV de Henge compense exactement la douleur de la Tombe."
+            "description": "Aide à réunir les 5 couleurs dès le tour 5 sans terrain engagé pour lancer Jodah et enchaîner les légendes."
           },
           {
-            "cardName": "Sorin, Imperious Bloodlord",
-            "synergyType": "ramp",
-            "description": "Autorise un Sorin au tour 2 capable de tricher immédiatement Vein Ripper en jeu un tour plus tôt."
+            "cardName": "Niv-Mizzet Reborn",
+            "synergyType": "enabler",
+            "description": "Fixe facilement les 5 manas colorés requis pour résoudre Niv-Mizzet dès le tour 5."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "enabler",
+            "description": "Forme avec Ziggurat une base de mana pentacolore dégagée idéale pour les decks tribaux multicolores."
           }
         ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U",
+              "B",
+              "R",
+              "G"
+            ],
+            "archetype": "5-Color Chromatic Legends & Domain",
+            "grade": "B",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Fixeur pentacolore qui arrive dégagé dès le tour 1 pour déployer vos légendes et dorks multicolores."
+          },
           {
             "colors": [
               "R",
@@ -95,43 +108,34 @@
               "U"
             ],
             "archetype": "Temur/5-Color Dragons Ramp & Bombes",
-            "grade": "A",
+            "grade": "B-",
             "winrateOrScore": "Score 22.3",
-            "comment": "Accélère les artefacts de ramp et les gros Dragons d'un à deux tours sans dépendre de dorks fragiles."
-          },
-          {
-            "colors": [
-              "R"
-            ],
-            "archetype": "Rakdos Gobelins Aggro & Burn",
-            "grade": "A-",
-            "winrateOrScore": "Score 22.3",
-            "comment": "Propulse Goblin Rabblemaster ou Goblin Warchief dès le tour 2 pour écraser l'adversaire avant qu'il ne stabilise."
+            "comment": "Aide à lancer des Dragons tricolores ou pentacolores sans ralentir la courbe, tant que le deck reste dense en créatures."
           }
         ],
         "kryptonites": [
           {
             "cardName": "Wasteland",
             "synergyType": "counter",
-            "description": "Détruit ce terrain non-base clé dès le début de partie, brisant le plan d'accélération du joueur."
+            "description": "Détruit ce terrain non-base et coupe potentiellement l'accès à plusieurs couleurs d'un seul coup."
           },
           {
             "cardName": "Strip Mine",
             "synergyType": "counter",
-            "description": "Élimine Ancient Tomb immédiatement avant qu'elle ne puisse générer un avantage de tempo répété."
+            "description": "Prive un deck multicolore gourmand de son meilleur fixeur dégagé dès les premiers tours."
           },
           {
-            "cardName": "Sulfuric Vortex",
+            "cardName": "Sunfall",
             "synergyType": "counter",
-            "description": "Exploite la perte de PV infligée par Ancient Tomb en interdisant tout gain de vie et en accélérant votre propre horloge."
+            "description": "Punit les decks presque exclusivement composés de créatures (nécessaires pour jouer Ziggurat) qui n'ont pas de contre-sorts pour se protéger."
           }
         ],
         "matchups": {
           "favorable": [
-            "Decks midrange et contrôle lents (5-Color Legends, Dragons, Orzhov Anges) pris de vitesse par des menaces posées avec un tour d'avance."
+            "Decks midrange où déployer des menaces multicolores dégagées dans la courbe met une pression constante."
           ],
           "unfavorable": [
-            "Rakdos Gobelins Aggro & Burn, où chaque activation à -2 PV rapproche dangereusement de la portée de Lightning Bolt et Goblin Grenade."
+            "Decks contrôle avec rasages de table et gestion de terrains non-base, face auxquels un deck trop chargé en créatures manque d'interaction non-créature."
           ]
         }
       },

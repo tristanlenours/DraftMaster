@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "Un 3/3 volant à deux manas, après n'importe quel petit sort.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3.2,
+      "developing": 4.6,
+      "parity": 4.2,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "synergy-instant"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Stormwing Entity est une menace tempo redoutable pour Izzet Spells : lancée pour {U}{U} après un cantrip ou un sort gratuit, cette 3/3 volante avec Prouesse et Regard 2 met une horloge rapide dès le tour 2-3, pile sur le tour pivot du cube. Sa limite est sa dépendance à un premier éphémère ou rituel le même tour ; topdeckée en main vide, elle devient une 3/3 à 5 manas très médiocre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Enchaînez un cantrip à 1 mana (Ponder, Preordain) ou Gitaxian Probe au tour 2-3 pour réduire son coût à {U}{U} et profiter du Regard 2 afin de lisser vos prochaines pioches. Gardez ensuite un éphémère peu cher en main pour déclencher la Prouesse en réponse à un Lightning Bolt ou un bloqueur volant.",
+        "keySynergies": [
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "enabler",
+            "description": "Payée en points de vie, elle permet de poser Stormwing Entity dès le tour 2 tout en vérifiant si la voie est libre."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "enabler",
+            "description": "Réduit le coût d'Entity au tour 3 tout en creusant vers des sorts bon marché pour alimenter la Prouesse."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "synergie",
+            "description": "Active la réduction de coût en éphémère ou rituel et synergise avec le Regard 2 pour évacuer les cartes inutiles."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Menace volante évasive qui capitalise directement sur la densité de cantrips et de burn de l'archétype."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "C",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable si le deck contient beaucoup de cantrips et de défausse à 1 mana, mais moins explosif qu'en Izzet."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "hate",
+            "description": "Taxe le cantrip préalable ET rend les déclencheurs de Prouesse beaucoup plus coûteux à enchaîner."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit sévèrement les cantrips bleus nécessaires pour réduire le coût d'Entity et grossir sa Prouesse."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile pour un seul mana blanc malgré la Prouesse, annulant tout l'investissement de séquençage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : vole au-dessus des bloqueurs terrestres et clôt la partie avant les gros finishers.",
+            "Azorius Control : le Regard 2 filtre vers des contres et la Prouesse met une pression constante sur les planeswalkers."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : les anti-créatures économiques noirs et Orcish Bowmasters brisent facilement son plan.",
+            "Boros Aggro & Equipment : les taxes blanches et le rythme effréné compliquent les tours de mise en place à deux sorts."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

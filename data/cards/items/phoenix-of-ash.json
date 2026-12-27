@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Un volant célérité que le cimetière rend plus gros.",
     "roles": [
       "premium_removal"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "more-expensive-than-mv"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un Phénix 2/2 vol et célérité pour {1}{R}{R} doté d'une capacité de pompe ({2}{R}: +2/+0) et surtout de l'Échappée qui le ramène en 3/3 volante célérité depuis le cimetière. Dans cedric_cube, il offre une alternative plus autonome que Chandra's Phoenix (il n'exige pas de sorts de burn pour revenir), mais son coût d'Échappée de {2}{R}{R} plus 3 cartes exilées reste exigeant pour un format au Tour Pivot T3.5. Il brille comme menace récursive en fin de partie contre les decks d'attrition qui échangent 1-pour-1.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez immédiatement au tour 3 pour mettre la pression sur les points de vie ou un planeswalker, sans hésiter à l'échanger en combat si votre cimetière se remplit vite (fetchlands, sorts de burn, Faithless Looting). En fin de partie, son mana sink ({2}{R} pour +2/+0) transforme vos excédents de terrains en fin de partie rapide dans les airs. Ne l'engagez pas imprudemment dans un exil blanc si vous n'avez pas d'autre menace récursive à présenter.",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Défausse le Phénix tout en remplissant le cimetière des trois autres cartes nécessaires à son Échappée en 3/3 volante."
+          },
+          {
+            "cardName": "Seasoned Pyromancer",
+            "synergyType": "enabler",
+            "description": "Alimente rapidement le cimetière pour l'Échappée tout en maintenant la pression sur le champ de bataille."
+          },
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "payoff",
+            "description": "Peut sacrifier le Phénix après son attaque pour 5 dégâts directs, sachant qu'il pourra s'échapper du cimetière plus tard."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Menace volante récursive qui profite des fetchlands et de la défausse pour alimenter l'Échappée."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
             "grade": "D-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correct comme menace évasive anti-contrôle, mais son coût {1}{R}{R} et son Échappée à {2}{R}{R} pèsent sur un deck bicolore."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile définitivement le Phénix pour {W}, coupant son Échappée et son avantage d'attrition."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Empêche le Phénix et vos autres cartes d'atteindre le cimetière, rendant l'Échappée impossible."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "counter",
+            "description": "Vide votre cimetière en Flash tout en bloquant et tuant le Phénix dans les airs grâce à la portée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (hors exil) et Golgari Rock, où une 3/3 volante célérité récursive finit par épuiser leurs réponses.",
+            "Green Ramp & Natural Order, souvent vulnérable à une menace volante capable de se booster en fin de partie."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy, qui pose des menaces nettement plus impactantes dès le tour 3.",
+            "Dimir Tempo & Disruption, dont les contre-sorts et les bloqueurs volants (Baleful Strix) contiennent le Phénix."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -44,7 +44,7 @@
     "titou_arena_peasant_plus"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Une 3/2 à deux manas qui ne bloque pas mais revient sans cesse.",
     "roles": [
       "premium_removal"
     ],
@@ -54,8 +54,8 @@
     "quadrantStrengths": {
       "opening": 4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,53 @@
         "recursion-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Agressif et increvable tant qu'il reste des créatures à exiler au cimetière. Artefact et créature, il alimente deux plans à la fois. Il ne sait pas défendre : à éviter dans un deck lent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attaquez dès le tour 3. Sacrifiez-le sans regret, il revient pour deux manas à vitesse d'éphémère.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Un artefact à échanger puis à ramener."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "équipage",
+            "description": "Il ne bloquait pas, il conduit."
+          },
+          {
+            "cardName": "Yawgmoth, Thran Physician",
+            "synergyType": "sacrifice",
+            "description": "Une carte par retour."
+          },
+          {
+            "cardName": "Daretti, Ingenious Iconoclast",
+            "synergyType": "sacrifice",
+            "description": "Un artefact à sacrifier qui revient."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Il ne passe plus par le cimetière."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Ne revient pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : ils n'ont pas assez de removals",
+            "Azorius Blink / Value : revient après chaque échange"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : ne bloque pas",
+            "Dimir / Grixis Reanimator : un géant l'arrête"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,23 +135,159 @@
         "recursion-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Attaquant 3/2 récursif à 2 manas, Scrapheap Scrounger est une pièce centrale de pression et de valeur dans Rakdos Sacrifice et les decks aggro noirs. Sa capacité à revenir du cimetière en éphémère pour {1}{B} et une autre créature exilée rend les échanges et les sweepers inefficaces contre lui, surtout autour du tour pivot T3–T4. Son incapacité à bloquer et son besoin en carburant au cimetière le cantonnent toutefois aux decks résolument proactifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez agressivement sans craindre les échanges favorables pour l'adversaire : la force du Scrounger est de revenir à l'étape de fin adverse afin d'attaquer immédiatement à votre tour. Alimentez votre cimetière avec Faithless Looting, Smuggler's Copter ou des créatures sacrifiées, et gardez toujours {1}{B} ouvert en fin de tour pour contourner les removals en rituel. N'oubliez pas que sa capacité d'exil ne fonctionne pas si votre cimetière ne contient que des sorts non-créatures.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Outlet de sacrifice",
+            "description": "Sacrifie Scrapheap Scrounger en réponse à un exil (Swords to Plowshares) ou pour finir l'adversaire, avant de le ramener au tour suivant."
+          },
+          {
+            "cardName": "Falkenrath Aristocrat",
+            "synergyType": "Moteur de sacrifice",
+            "description": "Fournit un corps récursif pour rendre l'Aristocrate indestructible tout en maintenant la pression au sol."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "Pilote & Cimetière",
+            "description": "Le Scrounger pilote facilement le Copter (Crew 1) et le loot du véhicule remplit le cimetière en créatures à exiler pour sa récursion."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Corps 3/2 agressif qui revient sans cesse alimenter Goblin Bombardment, Falkenrath Aristocrat et Skullclamp."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bonne menace résiliente contre contrôle, mais son incapacité à bloquer pénalise les plans défensifs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil définitif",
+            "description": "Exile directement le Scrounger pour 1 mana sans jamais lui laisser atteindre le cimetière."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate cimetière",
+            "description": "Mange le Scrounger ou les créatures du cimetière en réponse à sa capacité de retour, neutralisant sa récursion."
+          },
+          {
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Hate cimetière",
+            "description": "Exile le Scrounger du cimetière gratuitement tout en grossissant comme bloqueur massif."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : survit à Supreme Verdict et Day of Judgment en revenant en éphémère à la fin du tour adverse."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : ne peut pas bloquer dans une course aux points de vie où l'adversaire frappe plus vite."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "F",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Scrapheap Scrounger est une 3/2 pour deux manas qui ne bloque pas, mais revient du cimetière pour deux manas dans un deck noir. Il faut exiler une autre créature du cimetière à chaque retour : c'est une ressource à surveiller. Sans noir, ce n'est qu'un attaquant fragile.",
+      "pedagogy": {
+        "howToPlay": "Attaquez à chaque tour, l'échange ne vous coûte presque rien. Gardez deux manas dont un noir pour le ramener, idéalement après un sacrifice. Comptez vos créatures au cimetière avant d'en faire votre plan : sans elles, il ne revient pas.",
+        "keySynergies": [
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "Sacrifice",
+            "description": "Le sacrifier pour deux cartes et un Trésor, puis le ramener."
+          },
+          {
+            "cardName": "Marionette Apprentice",
+            "synergyType": "Drain",
+            "description": "Chaque mort fait perdre un point de vie à l'adversaire."
+          },
+          {
+            "cardName": "Improvised Club",
+            "synergyType": "Sacrifice",
+            "description": "4 dégâts pour une créature qui reviendra."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Artefact et créature à la fois, il paye tous vos sacrifices."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Bon carburant, mais il dispute le cimetière à vos cartes de récupération."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Go-Wide Aggro & Valiant",
+            "grade": "D+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Une 3/2 qui ne bloque pas et ne revient pas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Armored Scrapgorger",
+            "synergyType": "Anti-cimetière",
+            "description": "L'exile du cimetière, ou les créatures dont il a besoin."
+          },
+          {
+            "cardName": "Obliterating Bolt",
+            "synergyType": "Exil",
+            "description": "L'empêche de revenir."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Draw-Two & Control : leurs removals un contre un ne suffisent pas."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : il ne bloque pas alors que vous devez défendre."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

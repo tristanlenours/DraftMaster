@@ -36,7 +36,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Contrôlez entièrement le prochain tour de l'adversaire.",
     "roles": [
       "engine"
     ],
@@ -44,10 +44,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2,
+      "parity": 4.6,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -64,20 +64,54 @@
         "turn-control"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un tour où l'adversaire se sacrifie, gaspille ses sorts et attaque mal. Dix manas au total, beaucoup moins avec les moteurs d'artefacts. Reprise à chaque tour, elle ferme la partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Activez-la quand l'adversaire a une main et du mana : vous dépenserez tout. En réponse à une destruction si possible.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Un tour adverse contrôlé tous les tours."
+          },
+          {
+            "cardName": "Academy Ruins",
+            "synergyType": "reprise",
+            "description": "Avec assez de mana, il ne joue plus jamais."
+          },
+          {
+            "cardName": "Emry, Lurker of the Loch",
+            "synergyType": "relance",
+            "description": "Depuis le cimetière."
+          },
+          {
+            "cardName": "Mishra's Workshop",
+            "synergyType": "mana",
+            "description": "Payée au tour 3 ou 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommée, elle ne sert plus."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Six manas perdus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : lance leurs rituels pour rien",
+            "Azorius Blink / Value : gaspille leurs cartes",
+            "Dimir / Grixis Reanimator : défausse et mauvaise cible"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop tard",
+            "Dimir / Grixis Tempo & Disruption : contrée"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

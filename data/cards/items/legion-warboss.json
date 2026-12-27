@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2018) ; score calibré sur l'Elo CubeCobra (1387, 38079 picks).",
+    "summary": "Une 2/2 qui crée un Gobelin célérité par tour et le fait grandir.",
     "roles": [
       "beater"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 2.8,
-      "developing": 2.9,
-      "parity": 2.7,
-      "behind": 2.4
+      "opening": 2.2,
+      "developing": 4.8,
+      "parity": 4.2,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -73,10 +73,58 @@
         "repeatable-p1-p1-counters"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Gobelins et jetons. Soutien pour Sacrifice et récursion. Legion Warboss · RVR 337 · EN.",
+      "analysis": "Comme Rabblemaster, mais sans obligation d'attaquer lui-même : il reste en sécurité. S'il attaque, le jeton gagne un marqueur. Laissé seul deux tours, il gagne la partie.",
       "tier": "B",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Posez-le avant le combat pour un dégât immédiat. Contre des bloqueurs, sacrifiez les jetons au lieu de les perdre.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Un dégât par jeton, bloqué ou non."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Deux cartes par tour."
+          },
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Un dégât de plus par attaquant."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "gobelin",
+            "description": "Deux jetons par tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches, ou une par jeton."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana, mais un Gobelin reste."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : demande une réponse immédiate",
+            "Grixis Storm : une horloge qui grandit",
+            "Temur toucheterre : peu de bloqueurs"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : gros bloqueurs",
+            "Boros agression et initiative : petites créatures bien placées"
+          ]
+        }
+      }
     }
   }
 }

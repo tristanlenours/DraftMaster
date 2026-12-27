@@ -43,7 +43,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 18.1).",
+    "summary": "Toutes les couleurs, contre un mana et un tour de retard.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 3.2,
+      "developing": 2.8,
+      "parity": 2.6,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -71,26 +71,9 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Meilleur fixeur universel du cube : il trouve n'importe quelle couleur dont vous avez besoin tout en offrant des synergies gratuites avec le Landfall, la Fouille (Delve), le Seuil (Threshold) et le mélange de bibliothèque. Dans un Pauper Cube où stabiliser un bicolore ou splasher une bombe d'une troisième couleur change radicalement la régularité d'un deck, Evolving Wilds est une priorité absolue de draft. Il est encore plus fort dans les decks jouant Steppe Lynx, Plated Geopede, Treasure Cruise ou Ponder.",
+      "analysis": "Gateway Plaza donne n'importe quelle couleur, mais arrive engagé et demande un mana de plus le tour où il arrive. En pratique, il coûte presque un tour entier. Il ne se justifie que dans un deck à trois couleurs ou plus, quand les meilleurs terrains sont déjà partis.",
       "pedagogy": {
-        "howToPlay": "Ne craquez pas automatiquement Evolving Wilds pendant votre propre tour 1 si vous n'avez pas besoin de cacher votre couleur : attendez la fin du tour adverse (ou le moment où vous déclenchez Landfall) pour choisir le terrain de base adapté à ce que vous venez de piocher. Avec Steppe Lynx ou Plated Geopede, gardez-la sur la table jusqu'au tour d'attaque pour obtenir un double déclencheur Landfall (+4/+4 !). Avec Ponder, posez Ponder d'abord, prenez la bonne carte, puis craquez Evolving Wilds pour mélanger les deux cartes indésirables.",
-        "keySynergies": [
-          {
-            "cardName": "Steppe Lynx",
-            "synergyType": "Combo Landfall",
-            "description": "Déclenche deux fois Landfall dans le même tour pour propulser le Lynx à 4/5 dès le tour 2."
-          },
-          {
-            "cardName": "Treasure Cruise",
-            "synergyType": "Carburant Fouille",
-            "description": "Remplit gratuitement le cimetière d'une carte supplémentaire pour réduire le coût de Fouille."
-          },
-          {
-            "cardName": "Ponder",
-            "synergyType": "Mélange de bibliothèque",
-            "description": "Permet de piocher la meilleure carte du dessus puis de mélanger les deux autres cartes indésirables."
-          }
-        ],
+        "howToPlay": "Jouez-le au tour 2 ou plus tard, quand un mana reste libre : au tour 1, vous ne pouvez pas payer et vous le perdez. Le meilleur moment est un tour où votre sort laisse justement un mana inutilisé.",
         "archetypeFit": [
           {
             "colors": [
@@ -98,41 +81,56 @@
               "U"
             ],
             "archetype": "Pauper Staples and Goodstuff",
-            "grade": "A+",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Fixeur universel de premier ordre qui rentre dans absolument tous les decks bicolores ou tricolores."
+            "comment": "Une source de toutes les couleurs pour un deck qui en joue trois."
           },
           {
             "colors": [
-              "U",
-              "R"
+              "W",
+              "U"
             ],
-            "archetype": "Izzet Burn & Spells",
-            "grade": "A+",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "D+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Fixe le mana, mélange la bibliothèque après Ponder et alimente Treasure Cruise au cimetière."
+            "comment": "À deux couleurs, une simple bilande suffit."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Rebond",
+            "description": "Peut le reprendre en main si rien de mieux n'est disponible, mais il faudra payer de nouveau."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "Rythme",
+            "description": "Le deck lent qui le joue veut justement atteindre cinq manas de plusieurs couleurs."
+          },
+          {
+            "cardName": "Prophetic Prism",
+            "synergyType": "Fixation",
+            "description": "Les deux ensemble rendent une quatrième couleur possible."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Daze",
-            "synergyType": "Punition tempo",
-            "description": "Le terrain cherché arrivant engagé, Evolving Wilds peut vous laisser court d'un mana pour payer Daze sur le tour clé."
+            "cardName": "Goblin Heelcutter",
+            "synergyType": "Pression",
+            "description": "Une attaque rapide profite de votre tour perdu."
           },
           {
-            "cardName": "Jackal Pup",
-            "synergyType": "Pression tempo",
-            "description": "Les decks très agressifs punissent la perte de tempo d'un terrain engagé si vous enchaînez plusieurs fetchs lents."
+            "cardName": "Mana Tithe",
+            "synergyType": "Contresort",
+            "description": "Tous vos manas étant utilisés, un seul mana demandé suffit à vous contrer."
           }
         ],
         "matchups": {
           "favorable": [
-            "Orzhov Extort & Drain : le rythme lent permet de profiter pleinement de la fixation et du cimetière sans coût.",
-            "Rakdos Pestilence Attrition : sécurise les splashs et alimente la Fouille ou le Seuil pour les parties longues."
+            "Contre Azorius Fliers & ETB Value : le rythme plus calme pardonne le tour perdu."
           ],
           "unfavorable": [
-            "Red Deck Wins : perdre un tempo tour 1 ou 2 avec un terrain engagé peut coûter cher en points de vie.",
-            "Dimir Evasion & Ninjutsu Tempo : arriver engagé ralentit parfois la réponse aux menaces T1-T2."
+            "Contre Red Deck Wins : perdre un tour contre eux, c'est souvent perdre la partie."
           ]
         }
       },

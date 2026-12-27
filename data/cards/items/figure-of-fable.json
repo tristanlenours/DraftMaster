@@ -44,7 +44,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Lorwyn Eclipsed (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1233, 15239 picks).",
+    "summary": "Une créature à un mana qui devient 2/3, 4/5, puis 7/8 protégée de tout.",
     "roles": [
       "beater"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 4.2,
+      "developing": 4.8,
+      "parity": 4.8,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -71,10 +71,63 @@
         "gains-protection"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Chaque mana inutilisé la fait grandir pour de bon. Six manas au total pour une 4/5, puis cinq de plus pour une menace que l'adversaire ne peut ni bloquer ni viser. La meilleure pioche à un mana du vert-blanc à tous les stades.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Premier tour, puis Éclaireur au tour 2 avec un autre mana pour autre chose. Montez au dernier niveau quand l'adversaire est engagé.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Deux niveaux dans le même tour."
+          },
+          {
+            "cardName": "Agent Bishop, Man in Black",
+            "synergyType": "marqueurs",
+            "description": "Ils s'ajoutent à chaque niveau."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "La protège pendant qu'elle grandit."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Au dernier niveau, personne ne la bloque."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Avant le dernier niveau."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "balayage",
+            "description": "Ne vise pas."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Au premier tour seulement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucune carte dépensée pour grandir",
+            "Gruul / Jund Lands & Dark Depths : pression dès le tour 1",
+            "Mono-Green Ramp & Natural Order : finit imblocable"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : demande du mana chaque tour",
+            "Azorius Blink / Value : Swords en réponse"
+          ]
+        }
+      }
     }
   }
 }

@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Un artefact qui met une créature en jeu depuis la main à chaque tour pour deux manas.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3,
+      "parity": 4.4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,47 @@
         "type-errata"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une fois installé, Monster Manual pose un monstre par tour, sans contre possible sur la créature. Il coûte quatre manas puis deux, donc un premier effet au tour 4 ou 5 sans accélération. L'aventure meule cinq cartes et en rend une : elle trouve la cible ou nourrit un plan cimetière.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez l'aventure d'abord si votre main manque de monstre. Activez à la fin du tour adverse : la créature attaque dès le vôtre.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "triche",
+            "description": "Posée en fin de tour adverse, elle attaque avec annihilateur 6 au tour suivant."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "triche",
+            "description": "À votre tour, sa célérité et son effet jouent aussitôt."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "accélération",
+            "description": "Paye l'artefact et l'activation dans le même tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "artefact",
+            "description": "Détruit avant la première activation, il vous a coûté un tour."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour principal."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : peu de réponses à un géant en fin de tour"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux tours sans rien sur la table",
+            "Dimir / Grixis Tempo & Disruption : un contre et tout est à refaire"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -102,10 +129,52 @@
         "type-errata"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show. Monster Manual · CLB 591 · EN.",
+      "analysis": "Une fois installé, Monster Manual pose un monstre par tour, sans contre possible sur la créature. Il coûte quatre manas puis deux, donc un premier effet au tour 4 ou 5 sans accélération. L'aventure meule cinq cartes et en rend une : elle trouve la cible ou nourrit un plan cimetière.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez l'aventure d'abord si votre main manque de monstre. Activez à la fin du tour adverse : la créature attaque dès le vôtre.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "triche",
+            "description": "Posée en fin de tour adverse, elle attaque avec annihilateur 6 au tour suivant."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "triche",
+            "description": "À votre tour, sa célérité et son effet jouent aussitôt."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "accélération",
+            "description": "Paye l'artefact et l'activation dans le même tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "artefact",
+            "description": "Détruit avant la première activation, il vous a coûté un tour."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour principal."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : contourne leurs contres après la pose",
+            "Blink et Kiki-Jiki : peu de réponses à un géant en fin de tour"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux tours sans rien sur la table",
+            "Tempo Dimir : un contre et tout est à refaire"
+          ]
+        }
+      }
     }
   }
 }

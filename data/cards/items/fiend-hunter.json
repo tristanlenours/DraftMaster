@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.8).",
+    "summary": "Exile une créature aussi longtemps que son chasseur survit.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.2,
+      "developing": 4.4,
+      "parity": 4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fiend Hunter est une créature-removal à 3 manas conçue sur l'ancien modèle à deux capacités déclenchées distinctes (ETB et LTB), ce qui en fait bien plus qu'un simple Banishing Light sur pattes dans ce cube. En Azorius Blink ou avec un moteur de sacrifice, cette mécanique permet d'exiler définitivement n'importe quelle créature adverse, y compris les monstres réanimés ou indestructibles.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Exploitez la règle des deux triggers : lorsque Fiend Hunter arrive en jeu et que sa capacité d'exil est sur la pile, clignotez-le (Ephemerate, Restoration Angel) ou sacrifiez-le (Goblin Bombardment). La capacité de départ se résout EN PREMIER (ne ramenant rien), puis la capacité d'arrivée exile la créature adverse POUR TOUJOURS ! Sans combo, évitez de l'exposer face à un removal qui rendrait une créature à gros ETB.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo",
+            "description": "Lancé en réponse à l'ETB de Fiend Hunter, il exile définitivement la première créature puis en exile temporairement une seconde (et encore une au Rebond)."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Combo",
+            "description": "En réponse au déclencheur d'arrivée de Fiend Hunter, Restoration Angel le clignote pour rendre le premier exil permanent et en choisir un second."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Combo",
+            "description": "Sacrifier Fiend Hunter avec son ETB sur la pile convertit la carte en un exil définitif de créature plus 1 dégât gratuit."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Grâce à Ephemerate ou Restoration Angel, transforme un exil temporaire en exil définitif + nouveau ciblage."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "C+",
             "winrateOrScore": "Score 21.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sacrifiable en réponse à son propre ETB pour exiler définitivement une menace majeure."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Anti-créature",
+            "description": "Tue Fiend Hunter (3 d'endurance) en éphémère au pire moment (par exemple en phase de combat), libérant instantanément la créature exilée."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "Anti-créature",
+            "description": "Détruit Fiend Hunter gratuitement en éphémère, restituant immédiatement votre menace et déclenchant à nouveau son ETB."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "Un sweeper tue Fiend Hunter et ramène la créature adverse sur un plateau désormais vide."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator & Tinker : exile Blightsteel Colossus ou Griselbrand, et devient définitif dès qu'un blink est disponible.",
+            "Boros Aggro & Gruul Haste : son corps 1/3 bloque bien les créatures à 1-2 manas tout en retirant le plus gros attaquant."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Orzhov Midrange : remplis de removals à 1-2 manas capables de tuer Fiend Hunter au moment opportun pour récupérer la créature.",
+            "Azorius Control : peu de cibles créatures intéressantes et les sweepers rendent son corps inutile."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

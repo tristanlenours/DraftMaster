@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 15.1).",
+    "summary": "Un 2/2 qui se change en deux dégâts où vous voulez.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 4.2,
+      "parity": 3.6,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "burn"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature agressive classique qui offre un corps 2/2 correct au tour 2 tout en garantissant 2 dégâts directs (reach ou removal) à tout moment. Dans un cube de niveau Vintage unpowered où le tour pivot arrive T3-T4, son coût exigeant {R}{R} et son plafond de 2 dégâts le placent un cran sous les meilleurs tours 2 rouges, mais sa flexibilité reste appréciable pour tuer un bloqueur gênant ou achever un joueur ou un planeswalker.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez sa capacité de sacrifice en combat après qu'il a été bloqué (ou après avoir bloqué un attaquant adverse) pour obtenir un échange avantageux, ou en réponse à un removal adverse afin de ne jamais perdre la carte pour rien. N'hésitez pas à le sacrifier tôt pour abattre un mana dork ou un Stoneforge Mystic avant que l'adversaire ne développe son plan.",
+        "keySynergies": [
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Boucle de récursion",
+            "description": "Coûtant 2 manas et se sacrifiant lui-même, Ember Hauler peut être relancé chaque tour depuis le cimetière avec Lurrus pour 2 dégâts répétables."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Synergie mort",
+            "description": "Son auto-sacrifice déclenche The Meathook Massacre pour drainer un point de vie supplémentaire."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "Tribal Gobelin",
+            "description": "En tant que Gobelin, Ember Hauler gonfle l'attaque de Goblin Rabblemaster lorsqu'il attaque avec lui."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
+            "winrateOrScore": "Score 15.1",
+            "comment": "Option honnête en courbe basse si votre base de mana supporte facilement {R}{R}, surtout pour le reach final."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
             "winrateOrScore": "Score 15.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonne synergie avec Lurrus et les effets de mort, mais exigeant en mana rouge."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil économique",
+            "description": "Si vous êtes engagé sans {1} ouvert, il l'exile proprement ; même en le sacrifiant en réponse, vous perdez votre tour 2 pour seulement 2 dégâts."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "Bloqueur hors portée",
+            "description": "Bloque Ember Hauler indéfiniment et possède trop d'endurance pour être tué par son sacrifice."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donne la protection contre le rouge en réponse à la capacité d'Ember Hauler, rendant son sacrifice stérile si vous visiez une créature."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (met la pression tout en pouvant sacrifier son corps pour tuer un Birds of Paradise ou un Rofellos)",
+            "Azorius Control (apporte 2 dégâts inévitables même face à un sweeper, ou achève un planeswalker bas en loyauté)"
+          ],
+          "unfavorable": [
+            "Golgari Rock & Survival (les créatures à 3-4 d'endurance dominent le corps 2/2 et ignorent les 2 dégâts)",
+            "Tinker & Artifact Ramp (trop lent avec son coût {R}{R} et impuissant contre les monstres artefacts)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

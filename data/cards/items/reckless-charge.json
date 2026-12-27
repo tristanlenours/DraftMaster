@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
+    "summary": "Trois dégâts célérité pour un mana, à refaire depuis le cimetière.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 3.4,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 4.2,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,75 @@
         "repeatable-crime"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de tempo explosif conçu pour transformer une menace statique en kill fulgurant autour du tour pivot (T3-T4) et offrir une deuxième salve depuis le cimetière via Flashback. Dans ce cube, il sert surtout de pont entre l'aggro pur et les decks à synergies de sorts ou de prouesse. Son risque majeur est le 2-pour-1 si la cible est éliminée en réponse, même si le Flashback atténue partiellement cette perte de cartes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Privilégiez son lancement sur une créature fraîchement posée qui possède déjà l'évasion ou l'initiative (ex. Mirran Crusader, Adeline, Resplendent Cathar) plutôt que sur une créature déjà en jeu, afin de maximiser le gain de la célérité. Jouez autour des éphémères ouverts (Swords to Plowshares, Lightning Bolt) en attendant que l'adversaire soit engagé avant d'investir le Flashback à {2}{R}.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Double déclencheur",
+            "description": "Grâce au Flashback, une seule carte déclenche deux fois Young Pyromancer et permet au jeton ou au pyromancien d'attaquer pour +3 dégâts."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "Prouesse explosive",
+            "description": "Donne +4/+1 grâce à la Prouesse dès le tour 2, infligeant 5 dégâts sur une seule attaque pour un mana."
+          },
+          {
+            "cardName": "Dread Wanderer",
+            "synergyType": "Attaquant récursif",
+            "description": "Permet d'envoyer un attaquant récursif ou une menace fraîchement posée avec la célérité sans craindre les échanges."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Carte de niche pour ajouter du reach et de la célérité dans les versions les plus rapides."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Double déclencheur pour Monastery Swiftspear et Young Pyromancer grâce au Flashback."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Réponse en éphémère",
+            "description": "Exiler la créature ciblée en réponse à Reckless Charge crée un 2-pour-1 dévastateur sur la partie principale du sort."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "Contre gratuit",
+            "description": "Punit un séquençage trop gourmand où vous dépensez tout votre mana pour donner la célérité à une menace."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate cimetière",
+            "description": "En exilant les cartes qui iraient au cimetière adverse, il vous prive totalement du Flashback de Reckless Charge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (accélère la pendule pour tuer avant les menaces T4-T5 comme Craterhoof ou Primeval Titan)",
+            "Sneak Attack / Show and Tell (vole la victoire avant que l'adversaire n'assemble sa combo)"
+          ],
+          "unfavorable": [
+            "Azorius Control (les removals instantanés comme Swords to Plowshares et les contre-sorts punissent durement les sorts de boost)",
+            "Dimir Tempo & Disruption (Snuff Out et Counterspell transforment facilement le boost en perte de tempo)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

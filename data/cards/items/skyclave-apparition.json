@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 36.0).",
+    "summary": "Exile un permanent à quatre manas ou moins, sur un corps 2/2.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 2.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,48 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque tout ce qui compte dans une partie équitable coûte quatre manas ou moins : Oko, Bowmasters, Sneak Attack, un Mox. À sa mort, l'adversaire reçoit un jeton, jamais sa carte. Une des meilleures trois manas blanches.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Exilez un jeton non, une réanimation oui si son coût imprimé le permet : la plupart des géants dépassent quatre. Bloquez sans crainte ensuite.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 36.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second exil, et en réponse au premier, un exil définitif sans jeton."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Une réponse que l'on va chercher."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un exil à chaque passage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Huit manas : hors de portée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Rend un jeton à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : exile Rabblemaster et bloque",
+            "Sneak Attack / Show and Tell / Flash : exile l'enchantement"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : leurs monstres coûtent trop cher",
+            "Izzet / Grixis Storm : peu de permanents"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -107,20 +135,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'une des meilleures créatures blanches du cube (Tier A) : elle exile définitivement presque n'importe quelle menace précoce (planeswalker à 4 manas, créature, artefact, enchantement) dès le Tour Pivot tout en laissant un corps 2/2. Contrairement à Oblivion Ring, même si elle meurt, l'adversaire ne récupère jamais sa carte originale — seulement un jeton vanille.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ciblez en priorité les permanents à fort impact continu (Oko, Wrenn and Six, Survival of the Fittest, The One Ring, Urza) plutôt qu'un simple attaquant. Avec Ephemerate ou Flickerwisp, faites-la clignoter pour enchaîner les exils : vous pouvez ensuite gérer facilement le jeton Illusion laissé derrière (notamment en le clignotant avec Flickerwisp).",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Permet d'exiler deux permanents clés adverses tout en sauvant Skyclave Apparition d'un removal."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "blink",
+            "description": "Réinitialise son déclencheur d'arrivée et peut même faire disparaître le jeton Illusion laissé à l'adversaire."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "blink",
+            "description": "La fait clignoter en éphémère pour enchaîner les exils et dominer le tempo."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A+",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Cible prioritaire de blink qui transforme chaque clignotement en exil définitif."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A",
             "winrateOrScore": "Score 36.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Removal polyvalent sur pattes qui se recycle très bien avec Lurrus ou Recurring Nightmare."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue son corps 2/2 pour 1 mana, récupérant au passage un jeton Illusion sur le plateau."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Coupe net toute boucle de blink autour d'Apparition via Ephemerate ou Flickerwisp."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Empêche son ETB dévastateur de se résoudre pour seulement 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival (exile définitivement Survival of the Fittest, Grist ou Oko sans retour possible)",
+            "Azorius Control (gère les planeswalkers à 3-4 manas et les artefacts tout en maintenant la pression)"
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell (ne peut pas cibler les monstres à 5+ manas posés en jeu, seulement Sneak Attack)",
+            "Green Ramp & Natural Order (impuissante face aux finishers à 5+ manas une fois résolus)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -137,10 +220,53 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Skyclave Apparition · ZNR 322 · EN.",
+      "analysis": "Presque tout ce qui compte dans une partie équitable coûte quatre manas ou moins : Oko, Bowmasters, Sneak Attack, un Mox. À sa mort, l'adversaire reçoit un jeton, jamais sa carte. Une des meilleures trois manas blanches.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Exilez un jeton non, une réanimation oui si son coût imprimé le permet : la plupart des géants dépassent quatre. Bloquez sans crainte ensuite.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second exil, et en réponse au premier, un exil définitif sans jeton."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Une réponse que l'on va chercher."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un exil à chaque passage."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Huit manas : hors de portée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Rend un jeton à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : exile Rabblemaster et bloque",
+            "Contrôle Azorius : prend leurs planeswalkers à quatre manas",
+            "Sneak and Show : exile l'enchantement"
+          ],
+          "unfavorable": [
+            "Réanimation : leurs monstres coûtent trop cher",
+            "Grixis Storm : peu de permanents"
+          ]
+        }
+      }
     }
   }
 }

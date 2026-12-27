@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.1).",
+    "summary": "Un Mana Leak de deux, copiable pour un bleu de plus.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 6.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.4,
+      "developing": 3.8,
+      "parity": 3.4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,48 @@
         "cast-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "À deux manas, un contre souple correct ; à trois ou quatre, l'adversaire doit payer deux fois ou trois fois. Il vieillit mieux que les autres contres conditionnels. Une bonne douzième carte pour un deck bleu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Comptez ses manas avant de répliquer : deux copies demandent quatre manas à l'adversaire. Les copies peuvent viser d'autres sorts de la pile.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 31.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "La réplique reste disponible."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Deux taxes dans le même tour."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contrôle",
+            "description": "Le bon contre pour les gros sorts, celui-ci pour le reste."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux manas à payer, déjà là."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Trop rapide pour des contres à deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : chaque mana compte dans la chaîne",
+            "Mono-Green Ramp & Natural Order : leurs gros sorts vident leur mana"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : trop de mana en trop",
+            "Boros / Red Aggro & Initiative : sorts à un mana"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -189,20 +217,75 @@
         "cast-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs contre-sorts flexibles du cube : à 2 manas ({1}{U}), il offre une taxe de {2} très efficace autour du tour pivot T3–T4 avec un coût coloré beaucoup plus tolérant que Counterspell. Grâce à la Réplication ({U}), il ne devient jamais une carte morte en fin de partie (taxe de {4} pour 3 manas, {6} pour 4 manas) et gagne presque toutes les guerres de contre-sorts car chaque copie répliquée doit être contrée séparément. C'est un pilier moderne pour tous les decks bleus bicolores ou tricolores.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez-le sans Réplication dès les tours 2 à 4 pour couper la courbe adverse avec un seul mana bleu requis. En milieu et fin de partie, ou lorsque vous soupçonnez un contre-sort adverse (Force of Will, Counterspell), payez au moins une Réplication ({U}) : l'adversaire devra alors contrer l'original ET la copie, ou payer {4} au total. Comme le Kick, la Réplication est un coût additionnel : vous pouvez donc répliquer Lose Focus quand vous le relancez avec Snapcaster Mage !",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion Sorts",
+            "description": "Vous pouvez payer le coût de Réplication ({U}) en lançant Lose Focus au Flashback, sécurisant un contre décisif en fin de partie."
+          },
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction de Coût",
+            "description": "Réduit le coût de base à {U}, permettant de répliquer Lose Focus dès 2 manas ({U}{U} pour taxer {4})."
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "Finisher Flash",
+            "description": "Relance gratuitement la version de base depuis le cimetière tout en déployant un bloqueur/attaquant 5/6 Flash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A-",
             "winrateOrScore": "Score 31.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Contre fiable au tour 2 qui scale parfaitement en late game et domine les guerres de contres."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 31.1",
+            "comment": "Facile à lancer en bicolore tôt et quasiment impossible à contrer dans un duel de sorts grâce à la Réplication."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémères",
+            "description": "Une fois résolu, interdit totalement le lancement de Lose Focus en éphémère."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Incontrable",
+            "description": "Rend les créatures du type choisi incontrables, annulant Lose Focus et toutes ses copies."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Accélération Mana",
+            "description": "Permet à l'adversaire de payer la taxe de {2} dès les premiers tours quand vous n'avez pas encore de quoi répliquer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Mirrors Bleus : la Réplication rend Lose Focus presque imbattable dans les guerres de contre-sorts.",
+            "Midrange & Combo (T3–T5) : coupe efficacement les planeswalkers et moteurs de combo sur la courbe."
+          ],
+          "unfavorable": [
+            "Boros Aggro : taxer {2} est parfois insuffisant si l'adversaire déploie deux menaces à 1 mana dans le même tour.",
+            "Green Ramp : l'abondance de mana oblige souvent à payer plusieurs Réplications pour sécuriser le contre."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -217,10 +300,52 @@
         "cast-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Lose Focus · MH2 49 · EN.",
+      "analysis": "À deux manas, un contre souple correct ; à trois ou quatre, l'adversaire doit payer deux fois ou trois fois. Il vieillit mieux que les autres contres conditionnels. Une bonne douzième carte pour un deck bleu.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Comptez ses manas avant de répliquer : deux copies demandent quatre manas à l'adversaire. Les copies peuvent viser d'autres sorts de la pile.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "La réplique reste disponible."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Deux taxes dans le même tour."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contrôle",
+            "description": "Le bon contre pour les gros sorts, celui-ci pour le reste."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux manas à payer, déjà là."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Trop rapide pour des contres à deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : chaque mana compte dans la chaîne",
+            "Ramp et Natural Order : leurs gros sorts vident leur mana"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : trop de mana en trop",
+            "Gobelins et jetons : sorts à un mana"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Déconcentration",

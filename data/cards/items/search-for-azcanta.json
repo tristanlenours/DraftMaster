@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.1).",
+    "summary": "Un tri par tour, puis un terrain qui trouve un sort chaque tour.",
     "roles": [
       "mana_ramp"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 5.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3.4,
+      "developing": 3.4,
+      "parity": 5,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs moteurs de sélection de cartes et d'avantage en fin de partie du cube pour seulement {1}{U}. Search for Azcanta lisse chaque pioche dès le tour 3 grâce à Surveil 1, remplit le cimetière pour Réanimator/Delve/Uro, puis se transforme en un terrain qui accélère votre mana et creuse 4 cartes par tour vers vos contres, sweepers et planeswalkers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la dès le tour 2 contre Contrôle ou Midrange pour accumuler le Surveil, mais attendez d'avoir stabilisé le plateau contre Aggro. Notez que la transformation est facultative : gardez-la en enchantement si vous cherchez une créature précise ou voulez continuer à remplir le cimetière, et n'oubliez pas que l'activation d'Azcanta met la carte en main SANS la piocher (elle évite donc Orcish Bowmasters et Narset !).",
+        "keySynergies": [
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "Graveyard Fuel",
+            "description": "Le Surveil répété remplit rapidement le cimetière pour lancer Dig Through Time à prix réduit, et Azcanta transformé peut ensuite le trouver."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Control Engine",
+            "description": "Le +1 de Teferi dégage Azcanta transformé et un terrain, facilitant les activations répétées en fin de tour adverse."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Graveyard Synergy",
+            "description": "Le Surveil alimente l'Échappée d'Uro tout en filtrant vos pioches vers des interactions."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 24.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier de l'archétype : filtre les terrains tôt puis gagne seul les parties longues une fois transformé."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.1",
+            "comment": "Surveil 1 chaque tour place vos monstres au cimetière et trouve vos sorts de réanimation."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Land Destruction",
+            "description": "Une fois Search for Azcanta transformé en terrain, Strip Mine le détruit instantanément pour zéro mana."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Land Destruction",
+            "description": "Punit immédiatement la transformation en terrain non-base en détruisant votre principal moteur de fin de partie."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Permanent Removal",
+            "description": "Détruit l'enchantement de façon incontrable avant qu'il n'ait le temps de se transformer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : domine largement la guerre d'usure une fois transformé en terrain.",
+            "Golgari Rock & Survival : l'avantage en cartes répété finit par submerger leurs échanges 1-pour-1."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : dépenser son tour 2 sans affecter le plateau expose à un démarrage fatal.",
+            "Gruul Haste & Stompy : trop lent pour contenir la pression des tours 2–4 avant que le moteur ne paie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

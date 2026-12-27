@@ -43,7 +43,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2026) ; score calibré sur l'Elo CubeCobra (1237, 3915 picks).",
+    "summary": "Une 3/1 qui récompense jusqu'à trois fois les sorts pairs ou impairs de l'adversaire.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 3.8,
+      "developing": 4,
+      "parity": 3.2,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -68,10 +68,52 @@
         "mana-value-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Trois récompenses seulement, une de chaque : marqueur, drain, carte. Au tour 2, elles arrivent vite. Ensuite, il ne reste qu'une 4/2.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Choisissez impair au début : les sorts à un et trois manas dominent, mais zéro est pair, donc les Mox aussi. Contre un deck à artefacts, pair.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "information",
+            "description": "Vous connaissez les coûts avant de choisir."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Un attaquant de plus pour la porter."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "tempo",
+            "description": "L'adversaire reste sur des sorts légers et prévisibles."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Impair : au moins une récompense."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : trois récompenses en un tour",
+            "Mono-Blue / Colorless Artifacts & Tinker : pair, et les Mox le nourrissent"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une endurance de 1",
+            "Azorius Blink / Value : bloqueurs et exils"
+          ]
+        }
+      }
     }
   }
 }

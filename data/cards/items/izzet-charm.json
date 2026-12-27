@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.3).",
+    "summary": "Un contresort, un petit removal ou un tri : jamais une carte morte.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -50,9 +50,9 @@
     "ceilingRating": 4.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 4,
+      "developing": 4.2,
+      "parity": 3.8,
       "behind": 3.4
     }
   },
@@ -70,21 +70,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Éphémère modal emblématique d'Izzet qui offre trois modes toujours pertinents dans ce cube : Spell Pierce amélioré contre combos/planeswalkers, Shock contre mana dorks et attaquants T1-T2, ou Faithless Looting en éphémère pour creuser vers un combo (Sneak Attack, Show and Tell, Reanimate). Aucun mode n'est optimal seul, mais sa flexibilité à 2 manas garantit qu'il a toujours un rôle décisif autour du tour pivot T3.5.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez {U}{R} ouvert pendant le tour adverse : menacez le contre sur un planeswalker ou un sort clé (Natural Order, Tinker, Show and Tell), tuez un mana dork ou un Dark Confidant si l'occasion se présente, et si rien ne se passe, utilisez le mode pioche/défausse en fin de tour pour lisser votre main. Le troisième mode (piocher 2, défausser 2) est un désavantage de cartes (-1) : ne l'utilisez que pour creuser vers une réponse vitale, éliminer des terrains excédentaires ou mettre un monstre au cimetière en Grixis Reanimator.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff_sorts",
+            "description": "Transforme n'importe lequel des trois modes d'Izzet Charm en un jeton Élémental 1/1 supplémentaire, compensant la perte de carte du mode looting."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "récursion_sorts",
+            "description": "Redonne accès aux trois modes depuis le cimetière en éphémère, maximisant la polyvalence en milieu de partie."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "défausse_combo",
+            "description": "En Grixis, le troisième mode place Griselbrand ou Archon of Cruelty au cimetière en fin de tour adverse pour le réanimer immédiatement au vôtre."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "C+",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 22.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sort polyvalent qui déclenche vos payoffs de sorts tout en couvrant aggro, contrôle et filtrage."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Protège le combo contre un contre-sort ou creuse en fin de tour pour trouver la pièce manquante."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "verrou_éphémère",
+            "description": "Rend les trois modes inutilisables à vitesse d'éphémère, coupant totalement le mode contre-sort."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "anti_pioche",
+            "description": "Punit violemment le troisième mode (piocher 2) en infligeant 2 dégâts et en grossissant l'Armée de +2/+2."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe_sorts",
+            "description": "Fait passer Izzet Charm à 3 manas, rendant le mode contre-sort et le mode 2 dégâts bien trop lents."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (le mode contre-sort stoppe Tinker et les accélérateurs, et le looting trouve vos réponses)",
+            "Green Ramp & Natural Order (tue les mana dorks T1-T2 ou contre Natural Order et Oko)"
+          ],
+          "unfavorable": [
+            "Azorius Control (le contre-sort perd de sa valeur en fin de partie quand l'adversaire a beaucoup de mana)",
+            "Gruul Haste & Stompy (les 2 dégâts ne suffisent pas sur les menaces 3+ d'endurance et le contre ne touche pas les créatures)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

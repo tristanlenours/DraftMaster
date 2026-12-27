@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Reprieve est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Renvoie un sort en main et pioche une carte, en blanc.",
     "roles": [
       "bomb"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 4.2,
+      "parity": 3.4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -153,20 +153,49 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un Remand blanc, qui passe même les sorts impossibles à contrer. Contre un sort à cinq manas, il vaut un tour supplémentaire. Contre des sorts à un mana, il ne fait que se remplacer.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-le pour le plus gros tour adverse, ou pour sauver votre propre sort d'un contre. Il fait aussi échouer un sort lancé depuis le cimetière.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Le sort renvoyé coûte toujours plus cher."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Un tour gagné, deux dégâts de plus."
+          },
+          {
+            "cardName": "Voice of Victory",
+            "synergyType": "tempo",
+            "description": "L'un protège votre tour, l'autre casse le leur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Renvoyer un sort à un mana ne gagne rien."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : renvoie le gros sort",
+            "Sneak Attack / Show and Tell / Flash : un tour gagné",
+            "Izzet / Grixis Storm : renvoie le sort clé, pas les copies"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : sorts légers",
+            "Mono-Blue / Colorless Artifacts & Tinker : relancent grâce à leur mana"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -184,20 +213,75 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Reprieve est l'une des meilleures cartes blanches de ce cube (Tier A) : c'est un Remand blanc, mais supérieur face aux sorts incontrables (Supreme Verdict, Abrupt Decay, Carnage Tyrant, Banefire, Cavern of Souls) car elle renvoie le sort en main sans le contrer ! Autour du tour pivot T3–T4, elle achète un tour entier de tempo contre un sweeper, un planeswalker ou un sort de réanimation tout en se remplaçant immédiatement. Elle s'intègre dans absolument tous les decks blancs, de Boros Aggro à Azorius Control.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans un deck agressif, gardez {1}{W} ouverts au tour 4 pour renvoyer le sweeper adverse (Wrath of God, Supreme Verdict) et achever l'adversaire au tour suivant. Rappelez-vous aussi de ses usages défensifs : vous pouvez cibler votre propre sort en réponse à un contre-sort adverse pour le sauver en main et piocher une carte ! Contre Réanimator ou Sneak Attack, renvoyer un Show and Tell ou un Animate Dead en main au tour 2–3 casse totalement leur fenêtre d'explosion.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Verrou de tempo & Taxe",
+            "description": "Renvoyer un sort non-créature en main alors que Thalia augmente son coût de {1} double la punition de tempo adverse."
+          },
+          {
+            "cardName": "Elite Spellbinder",
+            "synergyType": "Disruption combinée",
+            "description": "Après avoir renvoyé le sort clé adverse en main avec Reprieve, Elite Spellbinder l'exile au tour suivant avec une taxe de {2}."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Moteur de valeur",
+            "description": "En Azorius Tempo/Contrôle, rejouer Reprieve au flashback enchaîne deux tours de tempo pur tout en piochant deux cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Punit un sweeper au tour 4 (même Supreme Verdict !) pour gagner un tour d'attaque létal tout en piochant."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Outil de tempo et de protection exceptionnel qui contourne les sorts incontrables et fluidifie la pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou sur les éphémères",
+            "description": "Sa capacité statique vous interdit de lancer Reprieve en réponse aux sorts adverses, la rendant morte en main."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punition de pioche",
+            "description": "Punit la pioche de Reprieve pendant le tour adverse en infligeant 1 dégât et en créant un jeton Armée Orque."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Verrou de pioche",
+            "description": "Si vous lancez Reprieve pendant votre propre tour après votre phase de pioche, Narset vous empêche de piocher la carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Green Ramp : renvoyer un Supreme Verdict, un Natural Order ou un gros planeswalker au tour 4–5 scelle souvent la partie.",
+            "Sneak Attack / Show and Tell : achète un tour crucial tout en vous rapprochant de vos réponses ou de votre létalité."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Rakdos Sacrifice : contre des sorts à 1 mana, dépenser 2 manas pour simplement les retarder est moins rentable en tempo.",
+            "Azorius Control (avec Teferi, Time Raveler en jeu) : perd toute son utilité tant que Teferi verrouille la pile."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -298,10 +382,53 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Reprieve · LTR 26 · EN.",
+      "analysis": "Un Remand blanc, qui passe même les sorts impossibles à contrer. Contre un sort à cinq manas, il vaut un tour supplémentaire. Contre des sorts à un mana, il ne fait que se remplacer.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-le pour le plus gros tour adverse, ou pour sauver votre propre sort d'un contre. Il fait aussi échouer un sort lancé depuis le cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Le sort renvoyé coûte toujours plus cher."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Un tour gagné, deux dégâts de plus."
+          },
+          {
+            "cardName": "Voice of Victory",
+            "synergyType": "tempo",
+            "description": "L'un protège votre tour, l'autre casse le leur."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Renvoyer un sort à un mana ne gagne rien."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : renvoie le gros sort",
+            "Sneak and Show : un tour gagné",
+            "Grixis Storm : renvoie le sort clé, pas les copies"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : sorts légers",
+            "Tinker et artefacts : relancent grâce à leur mana"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Éclaircie",

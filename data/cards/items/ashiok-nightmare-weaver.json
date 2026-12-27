@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 26.6).",
+    "summary": "Exile trois cartes par tour, puis vole les créatures exilées, pour trois manas.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 5.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3.4,
+      "developing": 3.6,
+      "parity": 5,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -72,21 +72,76 @@
         "mill-opponent"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planeswalker à 3 manas redoutable dans un environnement Vintage Non-Powered rempli de créatures surpuissantes. En montant immédiatement à 5 de loyauté dès le T3 (+2), Ashiok survit à Lightning Bolt et aux petites attaques, détruit le dessus de bibliothèque (punissant Brainstorm, Vampiric Tutor et Mystical Tutor) et vole gratuitement les meilleures créatures adverses pour gagner la partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Ashiok dès le tour 3 sur un board dégagé (idéalement après une défausse T1 ou un Baleful Strix T2) et activez +2 pour passer à 5 de loyauté. N'utilisez le -X que lorsque vous avez exilé une créature impactante et que vous pouvez garder Ashiok en vie (ou si la créature volée le protège immédiatement) ; pensez aussi à son +2 pour détruire une carte placée sur le dessus par un tuteur adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "protection",
+            "description": "Posée au T2, elle protège parfaitement Ashiok au T3 pour lui permettre d'enchaîner les +2 sans être attaqué."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Retire le removal ou la menace rapide au T1 afin qu'Ashiok arrive sur un champ de bataille dégagé au T3."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "sweeper",
+            "description": "Nettoie les créatures adverses au T3-T4 tout en laissant Ashiok intact sur table."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "B+",
             "winrateOrScore": "Score 26.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Menace autonome à 3 manas qui domine les matchs midrange et profite pleinement de la défausse et des bloqueurs Dimir."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "B",
+            "winrateOrScore": "Score 26.6",
+            "comment": "Excellente condition de victoire à bas coût en Esper Contrôle derrière sweepers et contre-sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "planeswalker_hate",
+            "description": "Attaque avec célérité et inflige 4 dégâts directs, menaçant immédiatement Ashiok malgré sa loyauté de 5."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "anti_cheat",
+            "description": "Lancée en Flash en réponse au -X d'Ashiok, elle exile définitivement la créature volée."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Gère proprement Ashiok pour 3 manas malgré sa loyauté qui monte à 5 dès l'arrivée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy / Golgari Rock & Survival (les decks riches en créatures de 2 à 5 manas offrent d'excellentes cibles gratuites au -X)",
+            "Green Ramp & Natural Order (peut voler des accélérateurs ou des menaces clés tout en exilant les cibles de Natural Order)"
+          ],
+          "unfavorable": [
+            "Azorius Control (très peu de créatures dans le deck adverse : Ashiok ne sert alors qu'à meuler lentement)",
+            "Boros Aggro & Equipment (un board déjà large au T3 tue Ashiok avant qu'il ne puisse rentabiliser son -X)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,10 +156,58 @@
         "mill-opponent"
       ],
       "scoreModifier": 0,
-      "analysis": "Ashiok, Nightmare Weaver · THS 188 · EN.",
+      "analysis": "Cinq loyautés au tour 3 et aucune créature à attaquer en face : la partie est presque gagnée. Contre des créatures, Ashiok meurt vite. Le planeswalker le plus fort contre le contrôle.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "+2 jusqu'à ce qu'une bonne créature soit exilée. Avec quatre ou cinq loyautés de reste, prenez-la.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "protection",
+            "description": "Contre la seule menace qui pourrait l'atteindre."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "protection",
+            "description": "Table vide, trois cartes par tour."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "protection",
+            "description": "Un bloqueur dissuasif."
+          },
+          {
+            "cardName": "Fatal Push",
+            "synergyType": "protection",
+            "description": "Tue le premier attaquant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Deux ou trois points avant de jouer."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Trois manas pour trois."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne si on ne l'attaque pas",
+            "Cinq couleurs et légendes : vole leurs géants",
+            "Réanimation : exile leurs cibles depuis la bibliothèque"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop d'attaquants",
+            "Grixis Storm : trois cartes par tour ne les arrêtent pas"
+          ]
+        }
+      }
     }
   }
 }

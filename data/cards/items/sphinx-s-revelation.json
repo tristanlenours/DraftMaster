@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.4).",
+    "summary": "De la vie et des cartes à la taille du mana : la fin de partie du contrôle.",
     "roles": [
       "beater"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.8,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -69,21 +69,65 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sphinx's Revelation est le grand classique de fin de partie d'Azorius Control : un éphémère X qui recharge intégralement votre main tout en remontant votre total de vie hors de portée du burn. Dans un cube rapide au tour pivot T3.5, elle reste une carte morte en début de partie et ne devient vraiment rentable qu'à partir de X=3 ou X=4, ce qui la réserve aux decks contrôle capables de prolonger la partie ou d'accélérer leur mana.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne cherchez pas à forcer un X géant trop tôt : stabilisez d'abord le plateau avec vos removals et sweepers, puis gardez votre mana ouvert pour menacer un contre-sort avant de lancer Sphinx's Revelation à la fin du tour adverse. Méfiez-vous absolument des punisseurs de pioche en Flash (Orcish Bowmasters, Hullbreacher) lorsque l'adversaire laisse du mana bleu ou noir dégagé !",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "engine",
+            "description": "Le +1 de Teferi dégage deux terrains à votre étape de fin, vous offrant du mana supplémentaire pour lancer une Révélation massive."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "enabler",
+            "description": "Le mana incolore généré au tour suivant par Mana Drain alimente directement le coût X pour une Révélation gigantesque dès le tour 4-5."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "enabler",
+            "description": "Nettoie la table au tour 4 pour vous acheter les tours nécessaires afin d'atteindre 6-7 manas et enterrer l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
-            "grade": "D+",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 19.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de fin de partie décisif une fois la table stabilisée, transformant la survie en victoire inévitable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "hate",
+            "description": "Lancé en Flash en réponse, il transforme toute votre pioche en autant de jetons Trésor pour l'adversaire."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Lancé en réponse à X=4+, il inflige une avalanche de dégâts directs tout en créant une Armée d'Orques colossale."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Limite votre pioche à une seule carte maximum, transformant un sort à 7 manas en un gain de vie très médiocre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (si vous survivez jusqu'au tour 5-6, le gain de vie et la pioche scellent immédiatement la partie)",
+            "Orzhov Midrange & Recursion (remporte facilement les longues guerres d'attrition grâce à l'avantage en cartes massif)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (très vulnérable aux contre-sorts bon marché, à Orcish Bowmasters et à Hullbreacher)",
+            "Sneak Attack / Show and Tell (beaucoup trop lente pour interagir avec un combo qui tue autour du tour 3)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

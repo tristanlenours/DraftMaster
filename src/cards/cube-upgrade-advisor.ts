@@ -94,6 +94,9 @@ export interface MaybeboardSuggestion {
   readonly replacesCards?: readonly UpgradeTargetSummary[] | undefined;
   readonly rankingScore: number;
   readonly rankingFactors: readonly RankingFactor[];
+  /** Hand-written opinion, joined from the cube's maybeboard-notes.json by data:sync. */
+  readonly curatorNote?:
+    { readonly verdict: "adopter" | "tester" | "passer"; readonly note: string } | undefined;
 }
 
 export interface RankingFactor {

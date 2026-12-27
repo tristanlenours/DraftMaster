@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Jace, Vryn's Prodigy est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une sélection par tour, puis un planeswalker qui relance vos sorts.",
     "roles": [
       "premium_removal",
       "beater"
@@ -57,10 +57,10 @@
     "ceilingRating": 5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 3.8,
+      "parity": 3.6,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -74,26 +74,9 @@
       ],
       "synergyTags": [],
       "scoreModifier": 8,
-      "analysis": "Essence Scatter est nettement meilleur dans le Titou Tribal Cube que dans un cube classique : presque chaque archétype repose sur des créatures piliers — seigneurs, moteurs de pioche, Dragons, Anges, Elfes ou Vampires — qui arrivent en flux continu du tour 2 au tour 6. Pour {1}{U}, il répond proprement à Krenko, Elvish Archdruid, Tovolar, Kaalia, Miirym ou Atraxa avant même qu'un effet d'arrivée en jeu ne se déclenche. Son unique faiblesse est son impuissance face aux planeswalkers (Sorin), artefacts tribaux (Coat of Arms) et board wipes (Sunfall).",
+      "analysis": "Jace, Vryn's Prodigy améliore votre main chaque tour, puis devient un planeswalker dès que votre cimetière contient cinq cartes. Une fois transformé, il relance un éphémère ou un rituel du cimetière. C'est une excellente carte à deux manas pour un deck à sorts, et il est Sorcier.",
       "pedagogy": {
-        "howToPlay": "Laissez {1}{U} ouvert dès le tour 2 contre les decks tribaux pour couper leur seigneur ou accélérateur clé (Elvish Archdruid, Goblin Warchief, Kaalia, Tovolar). Associez-le dans votre deck à Spell Pierce ou Negate/Disdainful Stroke pour couvrir les sorts non-créatures dangereux. Contre un adversaire qui joue Goblin Lackey ou Sorin, Imperious Bloodlord, n'oubliez pas que les créatures posées directement en jeu depuis la main ne sont pas lancées et ne peuvent donc pas être contrées.",
-        "keySynergies": [
-          {
-            "cardName": "Baral, Chief of Compliance",
-            "synergyType": "Réduction de coût",
-            "description": "Abaisse le coût d'Essence Scatter à {U} et déclenche le pillage sur presque tous les tours adverses."
-          },
-          {
-            "cardName": "Spell Pierce",
-            "synergyType": "Complémentarité",
-            "description": "Couvre exactement l'angle mort d'Essence Scatter (planeswalkers, sweepers, artefacts tribaux) pour un couple de contres complet."
-          },
-          {
-            "cardName": "Snapcaster Mage",
-            "synergyType": "Récursion",
-            "description": "Permet de rejouer Essence Scatter en milieu de partie pour arrêter la bombe finale adverse."
-          }
-        ],
+        "howToPlay": "Posez-le au tour 2 quand l'adversaire n'a pas de mana, puis utilisez-le à chaque tour. Défaussez en priorité un sort que vous voudrez relancer. Ne le transformez pas trop tôt si vous avez besoin de trier : une fois planeswalker, il ne pioche plus.",
         "archetypeFit": [
           {
             "colors": [
@@ -101,9 +84,9 @@
               "R"
             ],
             "archetype": "Izzet Sorciers Spells & Tempo",
-            "grade": "B+",
+            "grade": "A-",
             "winrateOrScore": "Score 25.0",
-            "comment": "Contre très fiable dans un environnement tribal à forte densité de créatures, facile à tenir ouvert dès le T2."
+            "comment": "Le bon type, au bon coût, avec le bon effet."
           },
           {
             "colors": [
@@ -116,34 +99,44 @@
             "archetype": "5-Color Chromatic Legends & Domain",
             "grade": "B",
             "winrateOrScore": "Score 25.0",
-            "comment": "Splash bleu accessible ({1}{U}) pour casser les seigneurs et légendes adverses au tour pivot."
+            "comment": "Une légende qui trie les mains lentes."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "Cimetière",
+            "description": "Une excellente défausse, car elle se relance toute seule plus tard."
+          },
+          {
+            "cardName": "Consider",
+            "synergyType": "Cimetière",
+            "description": "Remplit le cimetière pour un mana et se relance facilement."
+          },
+          {
+            "cardName": "Flame of Anor",
+            "synergyType": "Tribu",
+            "description": "Tant qu'il est un Sorcier en jeu, elle donne deux effets."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Cavern of Souls",
-            "synergyType": "Anti-contre",
-            "description": "La kryptonite directe d'Essence Scatter : chaque créature de la tribu nommée passe à travers sans être contrée."
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal",
+            "description": "Le tue pour un mana avant sa première activation."
           },
           {
-            "cardName": "Allosaurus Shepherd",
-            "synergyType": "Anti-contre",
-            "description": "Immunise toutes les créatures vertes contre Essence Scatter dès le tour 1."
-          },
-          {
-            "cardName": "Teferi, Time Raveler",
-            "synergyType": "Lock tempo",
-            "description": "Verrouille les éphémères adverses et rend Essence Scatter totalement inutile tant qu'il est en jeu."
+            "cardName": "Unlicensed Hearse",
+            "synergyType": "Anti-cimetière",
+            "description": "Empêche d'atteindre les cinq cartes."
           }
         ],
         "matchups": {
           "favorable": [
-            "Temur/5-Color Dragons Ramp & Bombes : contre les Dragons colossaux avant leurs déclencheurs d'arrivée en jeu pour seulement 2 manas.",
-            "Gruul Loups & Garous Midrange : neutralise Tovolar, Immerwolf et Huntmaster of the Fells en cassant le tempo de la meute."
+            "Contre Orzhov/Mono-W Anges & Clercs : ils ont peu de réponses au tour 2, et il a le temps de travailler."
           ],
           "unfavorable": [
-            "Izzet Sorciers Spells & Tempo (contrôle lourd) : peu de créatures à contrer face à des mains orientées éphémères, rituels et planeswalkers.",
-            "Golgari Elfes Ramp & Swarm : Allosaurus Shepherd et Cavern of Souls peuvent rendre Essence Scatter mort en main."
+            "Contre Rakdos Gobelins Aggro & Burn : chaque sort de feu le vise, et il bloque mal."
           ]
         }
       },
@@ -163,20 +156,52 @@
         "repeatable-crime"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Il trie la main, remplit le cimetière et se retourne au tour 5 environ. En réanimation, c'est un moyen gratuit de défausser le monstre. Une 0/2 meurt vite : c'est une bonne nouvelle si elle a pris un removal.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2, puis activez à chaque fin de tour adverse. Retourné, relancez un sort à un ou deux manas plutôt que d'attendre l'ultime.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C+",
-            "winrateOrScore": "Score 25.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière au tour 3, sans autre carte."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "relance",
+            "description": "Retourné, il le rejoue pour deux manas."
+          },
+          {
+            "cardName": "Imperial Recruiter",
+            "synergyType": "recherche",
+            "description": "Force nulle : facile à trouver."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche à chaque activation."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant qu'il ne se retourne."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : prépare la réanimation"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 0/2 ne bloque pas longtemps",
+            "Dimir / Grixis Tempo & Disruption : removals légers"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -195,20 +220,75 @@
         "repeatable-crime"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un moteur à deux manas d'une valeur exceptionnelle : créature looteur qui creuse votre deck et remplit le cimetière dès le tour 3, puis planeswalker qui réduit la pression adverse (+1) et surtout rejoue vos meilleurs éphémères et rituels depuis le cimetière (-3). Dans ce cube, il excelle particulièrement dans Dimir Reanimator (défausse Griselbrand ou Archon, puis flashe Reanimate ou Exhume une fois transformé) ainsi que dans tous les decks bleus riches en fetchlands et cantrips. Sa fragilité (0/2 sans célérité) exige de le protéger ou de le déployer quand la voie est libre autour du T2–T3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Maximisez les fetchlands, les cantrips à 1 mana et la défausse T1 pour atteindre 5 cartes au cimetière et transformer Jace dès sa première ou deuxième activation (T3–T4). Vous pouvez activer son loot en réponse à un removal pour le transformer immédiatement si le cimetière atteint 5 cartes — l'exil/transformation fera échouer le sort adverse ! Une fois en planeswalker, utilisez son -3 pour rejouer un removal, une défausse ou un sort de réanimation, mais rappelez-vous que le sort relancé est exilé ensuite.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Moteur Réanimator",
+            "description": "Jace défausse le monstre au cimetière, se transforme, puis son -3 permet de relancer Reanimate une seconde fois."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Cible Cimetière",
+            "description": "Cible de choix à défausser sur le loot de Jace dès le tour 3 pour préparer une réanimation immédiate."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "Synergie Cimetière",
+            "description": "Aide à remplir le cimetière pour transformer Jace rapidement, et peut être relancé au -3 pour chercher une deuxième menace."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Double rôle parfait : envoie le monstre au cimetière via le loot puis rejoue Reanimate ou Entomb en planeswalker."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
             "grade": "B+",
             "winrateOrScore": "Score 25.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Filtre les terrains excédentaires tôt puis double vos removals et sweepers grâce au -3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal Économique",
+            "description": "Élimine Jace 0/2 pour {R} avant qu'il ne puisse s'engager ou atteindre 5 cartes au cimetière."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate Pioche / Ping",
+            "description": "Tue directement Jace (ou punit son loot en faisant 1 dégât + un second à la pioche) en Flash pour 2 manas."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "Hate Cimetière",
+            "description": "Vide votre cimetière en réponse à l'activation pour empêcher Jace de se transformer ou priver son -3 de cibles."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent & Contrôle : domine les parties d'attrition en recyclant removals, pioche et défausse.",
+            "Decks sans removals T1–T2 (Green Ramp / Combo lent) : se transforme sans encombre au T3–T4 et dicte la partie."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy : un bloqueur 0/2 qui se fait tuer par n'importe quel burn ou écraser par des menaces à célérité.",
+            "Golgari & Dimir (Hate Cimetière / Bowmasters) : Scavenging Ooze, Dauthi Voidwalker et Bowmasters neutralisent son moteur."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -225,10 +305,52 @@
         "repeatable-crime"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation. Jace, Vryn's Prodigy · ORI 60 · EN.",
+      "analysis": "Il trie la main, remplit le cimetière et se retourne au tour 5 environ. En réanimation, c'est un moyen gratuit de défausser le monstre. Une 0/2 meurt vite : c'est une bonne nouvelle si elle a pris un removal.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2, puis activez à chaque fin de tour adverse. Retourné, relancez un sort à un ou deux manas plutôt que d'attendre l'ultime.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière au tour 3, sans autre carte."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "relance",
+            "description": "Retourné, il le rejoue pour deux manas."
+          },
+          {
+            "cardName": "Imperial Recruiter",
+            "synergyType": "recherche",
+            "description": "Force nulle : facile à trouver."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche à chaque activation."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant qu'il ne se retourne."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une meilleure main chaque tour",
+            "Tinker et artefacts : prépare la réanimation"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une 0/2 ne bloque pas longtemps",
+            "Tempo Dimir : removals légers"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Jace, prodige de Vryn // Jace, télépathe libéré",

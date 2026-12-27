@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 35.0).",
+    "summary": "Un planeswalker éclair qui exile un attaquant ou fait un Samouraï.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 1,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,53 @@
         "passive-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Quatre manas ouverts, et l'adversaire ne peut plus attaquer tranquillement. Exil, jeton ou renforcement : chaque activation agit sur la table. Elle s'accorde avec les contres mieux que tout autre planeswalker.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Pendant son attaque pour exiler, en fin de tour pour un Samouraï. Au tour suivant, vous l'activez encore : deux effets avant toute réponse.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 35.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "Le même mana ouvert cache deux réponses."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "mana",
+            "description": "Deux terrains dégagés préparent l'Impératrice."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "éclair",
+            "description": "Encore une menace possible à quatre manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "nombre",
+            "description": "Un attaquant exilé, trois autres passent."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Plus d'éclair."
+          },
+          {
+            "cardName": "Voice of Victory",
+            "synergyType": "vitesse",
+            "description": "Impossible pendant l'attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile le monstre qui attaque",
+            "Dimir / Grixis Tempo & Disruption : gagne chaque échange"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pas d'attaquant",
+            "Boros / Red Aggro & Initiative : trop nombreux"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -103,20 +136,75 @@
         "passive-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un des meilleurs planeswalkers blancs de l'histoire de Magic et un pilier majeur de ce cube grâce au Flash et à ses activations en éphémère le tour de son arrivée. Pour 4 manas, elle sert au choix de removal d'exil instantané (+2 PV) contre un attaquant, de bloqueur surprise 2/2 vigilance, ou de boost +1/+1 initiative qui retourne un combat tout en laissant un planeswalker actif sur la table. Elle s'intègre aussi bien dans Azorius Control que dans les decks Midrange ou Aggro blancs qui veulent punir le jeu adverse à vitesse d'éphémère.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la lancez presque jamais pendant votre propre tour : attendez la phase d'attaque adverse pour exiler sa plus grosse créature engagée avec le −2 (ce qui vous fait gagner 2 PV et la laisse à 1 de loyauté), ou créez un Samouraï 2/2 vigilance (−1) pour bloquer un attaquant à 2 d'endurance ou moins. Si l'adversaire n'attaque pas par peur de l'Empereur, posez-la à son étape de fin pour faire un Samouraï puis boostez-le (+1) dès votre tour.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Synergie Draw-Go",
+            "description": "Partage la posture de mana ouvert pendant le tour adverse : l'adversaire est coincé entre jouer son sort dans Counterspell ou attaquer dans The Wandering Emperor."
+          },
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "Posture 4 Manas Ouverts",
+            "description": "Autre sort clé à 4 manas en éphémère qui vous assure de toujours rentabiliser votre mana si l'adversaire refuse d'attaquer."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Combat Trick & Tempo",
+            "description": "Le +1 de l'Empereur en combat donne l'initiative à Adeline ou à ses jetons pour écraser n'importe quel bloqueur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Azorius Control",
+            "grade": "A",
+            "winrateOrScore": "Score 35.0",
+            "comment": "Pièce maîtresse draw-go : permet de laisser 4 manas ouverts pour représenter un contre-sort puis d'exiler un attaquant ou de créer un Samouraï."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "A-",
             "winrateOrScore": "Score 35.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente interaction Flash qui protège la monarchie et renforce vos créatures en combat."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Anti-Flash",
+            "description": "Supprime son Flash et l'oblige à être jouée à vitesse de rituel, lui faisant perdre l'essentiel de son effet de surprise et de sa valeur."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Vigilance & Anti-PW",
+            "description": "Grâce à la vigilance, elle reste dégagée en attaquant (donc inciblable par le −2 !) et tue l'Empereur sur le coup."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Removal Planeswalker",
+            "description": "Gère l'Empereur à vitesse d'éphémère pour 2 manas même si elle s'est protégée derrière un jeton Samouraï."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy & Boros Aggro : exile un attaquant clé, fait gagner 2 PV et crée des bloqueurs vigilance qui brisent totalement l'agression.",
+            "Sneak Attack / Show and Tell : son −2 en éphémère peut exiler un monstre engagé (comme Blightsteel Colossus ou Archon of Cruelty) qui vient d'attaquer."
+          ],
+          "unfavorable": [
+            "Azorius Control (avec Teferi, Time Raveler) : peu de créatures engagées à exiler et vulnérable aux contre-sorts ainsi qu'au verrou de Teferi.",
+            "Orzhov Midrange : Thoughtseize la retire avant qu'elle ne puisse tendre son embuscade, et Vindicate/Sheoldred's Edict la gèrent proprement."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -133,10 +221,58 @@
         "passive-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Contrôle Azorius. The Wandering Emperor · NEO 316 · EN.",
+      "analysis": "Quatre manas ouverts, et l'adversaire ne peut plus attaquer tranquillement. Exil, jeton ou renforcement : chaque activation agit sur la table. Elle s'accorde avec les contres mieux que tout autre planeswalker.",
       "tier": "A-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Pendant son attaque pour exiler, en fin de tour pour un Samouraï. Au tour suivant, vous l'activez encore : deux effets avant toute réponse.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "Le même mana ouvert cache deux réponses."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "mana",
+            "description": "Deux terrains dégagés préparent l'Impératrice."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "éclair",
+            "description": "Encore une menace possible à quatre manas."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "nombre",
+            "description": "Un attaquant exilé, trois autres passent."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Plus d'éclair."
+          },
+          {
+            "cardName": "Voice of Victory",
+            "synergyType": "vitesse",
+            "description": "Impossible pendant l'attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : jouée dans leur étape de fin",
+            "Réanimation : exile le monstre qui attaque",
+            "Tempo Dimir : gagne chaque échange"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pas d'attaquant",
+            "Gobelins et jetons : trop nombreux"
+          ]
+        }
+      }
     }
   }
 }

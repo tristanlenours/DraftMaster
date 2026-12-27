@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.9).",
+    "summary": "Une source rouge et verte qui grossit à chaque attaque.",
     "roles": [
       "mana_ramp",
       "mana_fixing"
@@ -51,10 +51,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.6,
+      "developing": 4.2,
+      "parity": 4.8,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -72,18 +72,73 @@
         "fun-ruling"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terrain-créature Gruul qui entre engagé mais se transforme en une menace croissante redoutable dès que la partie s'enlise. Dans un cube riche en sweepers (Wrath of God, Damnation, Supreme Verdict) et en 46 planeswalkers, Raging Ravine punit sévèrement les decks Contrôle en attaquant comme 4/4 dès la première attaque puis 5/5, 6/6, tout en échappant aux rituels de gestion. Son coût d'activation élevé ({2}{R}{G}) la destine davantage aux decks Gruul Midrange/Ramp qu'aux versions purement agressives.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 1 uniquement si vous n'avez pas d'accélérateur à 1 mana ; sinon, privilégiez votre mana dork T1 et intercalez Raging Ravine sur un tour creux. Attention au timing face au rouge : elle est 3/3 avant que son déclencheur d'attaque ne résolve, donc un adversaire peut la tuer avec Lightning Bolt en réponse au déclencheur — n'attaquez pas tête baissée dans un mana rouge ouvert si vous ne pouvez pas encaisser la perte d'un terrain. Une fois les premiers marqueurs +1/+1 accumulés, elle devient un finisher autonome qui domine le combat.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Assure un plan de fin de partie résilient contre les sweepers et met une pression immédiate sur les planeswalkers adverses."
+          },
+          {
+            "colors": [
+              "G",
+              "R"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent exutoire à mana en milieu de partie grâce aux accélérateurs qui permettent de l'animer très tôt."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Garruk Wildspeaker",
+            "synergyType": "Accélération de mana",
+            "description": "Le +1 de Garruk dégage deux terrains, permettant d'animer Raging Ravine beaucoup plus tôt tout en gardant du mana disponible."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Récursion de terrain",
+            "description": "Récupère Raging Ravine du cimetière si l'adversaire réussit à la détruire avec Wasteland ou un removal en combat."
+          },
+          {
+            "cardName": "Ignoble Hierarch",
+            "synergyType": "Combat / Tempo",
+            "description": "L'Exaltation offre +1/+1 dès l'attaque, aidant Raging Ravine à survivre à un blocage ou à infliger 5 dégâts dès sa première offensive."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control et Orzhov Midrange : esquive les sweepers rituels et met une pression constante sur les planeswalkers.",
+            "Contre les matchs d'usure : chaque activation la rend plus grosse et difficile à bloquer."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Rakdos : arriver engagée ralentit la défense et payer 5 manas (elle-même + {2}{R}{G}) pour attaquer est trop lent.",
+            "Contre les decks Wasteland / Swords to Plowshares : le risque de perdre un terrain en s'animant est élevé."
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut détruire Raging Ravine avant même qu'elle ne s'anime ou en réponse à son activation pour un 2-pour-1 de tempo massif."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal instantané",
+            "description": "En réponse au déclencheur d'attaque (alors qu'elle est encore 3/3), Lightning Bolt l'élimine pour un seul mana rouge."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil instantané",
+            "description": "Exile définitivement la créature-terrain en éphémère pour {W}, annulant l'investissement de 4 manas d'activation."
           }
         ]
       },
@@ -100,10 +155,49 @@
         "fun-ruling"
       ],
       "scoreModifier": 0,
-      "analysis": "Raging Ravine · UMA 249 · EN.",
+      "analysis": "4/4 à la première attaque, 5/5 à la suivante, et les marqueurs restent. En trois tours, la partie est finie. Le terrain-créature le plus menaçant du cube.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Commencez à attaquer dès six terrains sur une table vide. Chaque attaque compte pour la suite.",
+        "keySynergies": [
+          {
+            "cardName": "Doubling Season",
+            "synergyType": "marqueurs",
+            "description": "Deux marqueurs par attaque."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "équipement",
+            "description": "Le piétinement qui lui manque."
+          },
+          {
+            "cardName": "Garruk Wildspeaker",
+            "synergyType": "mana",
+            "description": "Deux terrains dégagés pour l'animer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Tous les marqueurs perdus."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pendant l'attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : grandit après chaque balayage",
+            "Blink et Kiki-Jiki : gagne la partie longue"
+          ],
+          "unfavorable": []
+        }
+      }
     }
   }
 }

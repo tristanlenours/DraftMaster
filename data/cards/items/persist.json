@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 28.0).",
+    "summary": "Deux manas pour ramener une créature non légendaire, avec un marqueur -1/-1.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 6.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.4,
       "developing": 4.2,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,48 @@
         "card-names"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "La restriction écarte Griselbrand et Emrakul, mais laisse Archon of Cruelty, Grave Titan ou Titan of Industry, qui suffisent largement. Persist est la cinquième ou sixième réanimation à deux manas que tout deck dédié cherche. Construisez vos cibles en conséquence.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Équilibrez vos monstres : au moins la moitié sans légende. Le marqueur -1/-1 reste : une créature à une seule endurance meurt en arrivant.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 28.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Archon of Cruelty",
+            "synergyType": "réanimation",
+            "description": "La meilleure cible autorisée, au tour 2."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Va chercher précisément une créature non légendaire."
+          },
+          {
+            "cardName": "Grave Titan",
+            "synergyType": "réanimation",
+            "description": "Neuf points de force sur trois corps malgré le marqueur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "légende",
+            "description": "Votre propre meilleure cible vous échappe."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Répond en vidant votre cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : rien pour vous interrompre",
+            "Boros / Red Aggro & Initiative : un gros corps au tour 2"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres et exil de cimetière",
+            "Azorius Blink / Value : Containment Priest"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -186,10 +214,52 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation. Persist · SPG 42 · EN.",
+      "analysis": "La restriction écarte Griselbrand et Emrakul, mais laisse Archon of Cruelty, Grave Titan ou Titan of Industry, qui suffisent largement. Persist est la cinquième ou sixième réanimation à deux manas que tout deck dédié cherche. Construisez vos cibles en conséquence.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Équilibrez vos monstres : au moins la moitié sans légende. Le marqueur -1/-1 reste : une créature à une seule endurance meurt en arrivant.",
+        "keySynergies": [
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "réanimation",
+            "description": "La meilleure cible autorisée, au tour 2."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "préparation",
+            "description": "Va chercher précisément une créature non légendaire."
+          },
+          {
+            "cardName": "Grave Titan",
+            "synergyType": "réanimation",
+            "description": "Neuf points de force sur trois corps malgré le marqueur."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "légende",
+            "description": "Votre propre meilleure cible vous échappe."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Répond en vidant votre cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : rien pour vous interrompre",
+            "Boros agression et initiative : un gros corps au tour 2"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : contres et exil de cimetière",
+            "Blink et Kiki-Jiki : Containment Priest"
+          ]
+        }
+      }
     }
   }
 }

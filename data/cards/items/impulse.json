@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.8).",
+    "summary": "La meilleure de quatre cartes, à vitesse d'éphémère, pour deux manas.",
     "roles": [
       "beater"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 2.8,
+      "developing": 3.4,
+      "parity": 3.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,75 @@
         "bottom-deck-manipulation"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sélecteur de cartes en éphémère qui creuse à 4 cartes de profondeur pour {1}{U}, parfaitement adapté aux decks bleus qui jouent à vitesse éphémère. Sa double force dans ce cube est d'une part de se marier idéalement avec les contre-sorts à 2 manas (tenir Counterspell ou Mana Drain ouvert, puis lancer Impulse en fin de tour adverse s'il ne joue rien), et d'autre part de NE PAS faire piocher de carte, échappant ainsi à Orcish Bowmasters, Narset et Sheoldred. Il est légèrement moins efficace en début de partie que les cantrips à 1 mana, mais supérieur pour trouver une réponse précise ou la deuxième pièce d'un combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez votre mana ouvert pendant le tour adverse pour menacer Counterspell, Mana Leak ou Mana Drain, et ne lancez Impulse qu'à son étape de fin s'il ne propose rien d'inquiétant. Profitez de sa rédaction (« put one into your hand ») pour le jouer sans hésitation face à Orcish Bowmasters ou Narset, Parter of Veils. Notez qu'il n'alimente le cimetière que d'une seule carte et met les trois autres au fond, ce qui évite de révéler vos choix à l'adversaire.",
+        "keySynergies": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Jeu en Éphémère",
+            "description": "Partage le même coût à 2 manas en éphémère : l'adversaire doit respecter Counterspell et vous rentabilisez le tour avec Impulse."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Jeu en Éphémère",
+            "description": "Permet de passer le tour avec {U}{U} ouvert sans jamais perdre de tempo si l'adversaire n'engage pas de sort."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Assemblage Combo",
+            "description": "Creuse à 4 cartes en fin de tour pour trouver la pièce de combo manquante avant votre tour principal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Utilise parfaitement le mana bleu laissé ouvert en fin de tour adverse tout en évitant la haine anti-pioche."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Creuse 4 cartes en éphémère pour assembler le moteur et le monstre sans craindre Narset ni Bowmasters."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe Non-Créature",
+            "description": "Monte son coût à {2}{U}, le rendant beaucoup trop lent face à une pression agressive."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémères",
+            "description": "Supprime son plus grand atout — la vitesse éphémère — et vous force à vous engager à votre propre tour."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre Précoce",
+            "description": "Punit un Impulse lancé tôt pour chercher un terrain ou une réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Dimir Tempo : brille dans les parties à vitesse éphémère et contourne totalement Orcish Bowmasters et Narset.",
+            "Combo (Sneak/Show) : sélection profonde pour trouver contre-sort ou pièce manquante au tour 2–4."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy : dépenser 2 manas sans toucher le plateau est dangereux face à une sortie rapide.",
+            "Decks à Teferi, Time Raveler : perd sa synergie avec le jeu réactif en éphémère."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -186,10 +241,48 @@
         "bottom-deck-manipulation"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Impulse · V13 5 · EN.",
+      "analysis": "Elle trouve une pièce précise mieux que Ponder ou Preordain, et sans piocher. Les autres cartes disparaissent sous la bibliothèque. Bonne dans une combo ou un deck à contres.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse, après avoir gardé deux manas pour un contre.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "recherche",
+            "description": "Quatre cartes pour trouver la pièce."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "éclair",
+            "description": "Le même mana pour les deux."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Quatre cartes de plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "En rituel seulement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Roues et restriction de pioche : n'est pas une pioche : Narset n'y peut rien",
+            "Contrôle Azorius : trouve la réponse",
+            "Temur toucheterre : trouve la combo"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : n'agit pas sur la table",
+            "Boros agression et initiative : même problème"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Impulsion",

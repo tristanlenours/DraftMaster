@@ -44,7 +44,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 33.1).",
+    "summary": "Gagne la partie si votre bibliothèque est presque vide ; sinon, trie quelques cartes.",
     "roles": [
       "card_advantage"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.8,
+      "developing": 2.4,
+      "parity": 4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,49 @@
         "alternate-win-condition"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Sans moyen de vider la bibliothèque, c'est un 1/3 qui choisit la prochaine pioche. Avec Brain Freeze visé sur soi, elle remplace une condition de victoire. À ne prendre que dans une combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez-la une fois la bibliothèque réduite à sa dévotion : elle seule en vaut deux. L'effet a lieu à l'arrivée, un removal ne change que la dévotion.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 33.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Brain Freeze",
+            "synergyType": "combo",
+            "description": "Visez-vous avec une grosse mélopée, puis lancez l'Oracle."
+          },
+          {
+            "cardName": "Underworld Breach",
+            "synergyType": "combo",
+            "description": "Meule tout le deck et relance ce qu'il faut."
+          },
+          {
+            "cardName": "Tamiyo, Inquisitive Student",
+            "synergyType": "soutien",
+            "description": "Un bloqueur de plus dans l'attente."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Votre bibliothèque est vide : la partie est perdue."
+          },
+          {
+            "cardName": "Tishana's Tidebinder",
+            "synergyType": "contre",
+            "description": "Contre le déclenchement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : rien pour l'interrompre",
+            "Gruul / Jund Lands & Dark Depths : même chose",
+            "Azorius Blink / Value : peu de contres"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres à un mana",
+            "Roues & Punition de Pioche : force à piocher sur une bibliothèque vide"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

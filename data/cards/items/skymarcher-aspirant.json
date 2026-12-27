@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.5).",
+    "summary": "Un 2/1 à un mana qui finit par voler dans les longues parties.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.4,
+      "developing": 3.8,
+      "parity": 3.8,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "evasion"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Skymarcher Aspirant est un attaquant 2/1 pour {W} honnête qui se démarque des autres tours 1 vanilles par sa capacité Ascend : dès que vous atteignez 10 permanents (terrains, jetons, équipements et créatures compris), il gagne le vol pour le reste de la partie. Dans Boros Aggro ou Selesnya Tokens, il remplit bien la courbe T1 et retrouve de l'utilité en milieu de partie pour achever l'adversaire ou les planeswalkers par les airs, malgré sa fragilité à 1 d'endurance.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-le T1 pour entamer immédiatement l'horloge. Comptez attentivement vos permanents : les jetons créatures, Indices (Thraben Inspector), équipements et terrains comptent tous pour atteindre 10, et une fois la bénédiction de la cité obtenue, vous la gardez même si vos permanents sont détruits ensuite. Ne le sacrifiez pas bêtement en combat si vous êtes à 1 ou 2 permanents d'Ascend.",
+        "keySynergies": [
+          {
+            "cardName": "Spectral Procession",
+            "synergyType": "enabler",
+            "description": "Ajoute trois permanents d'un coup pour {W}{W}{W}, déclenchant Ascend dès le tour 3 ou 4."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "equipment",
+            "description": "Ajoute un permanent pour Ascend et devient redoutable sur un attaquant volant à 1 mana."
+          },
+          {
+            "cardName": "Thraben Inspector",
+            "synergyType": "enabler",
+            "description": "Apporte deux permanents (créature + jeton Indice) pour un seul mana afin d'accélérer Ascend."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "C+",
             "winrateOrScore": "Score 21.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon 2/1 de courbe basse qui profite des équipements et jetons pour devenir un attaquant volant."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.5",
+            "comment": "Les producteurs de jetons déclenchent très vite Ascend pour lui offrir l'évasion."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "ping",
+            "description": "Son point de dégât à l'arrivée élimine Skymarcher Aspirant (2/1) gratuitement tout en créant un bloqueur."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "blocker",
+            "description": "Bloque et détruit Skymarcher Aspirant même après qu'il a obtenu le vol."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "ping",
+            "description": "Élimine facilement toutes les créatures agressives à 1 d'endurance dès qu'elles menacent d'attaquer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : met la pression dès le T1 puis passe au-dessus des bloqueurs au sol grâce au vol contre les planeswalkers.",
+            "Green Ramp & Natural Order : le vol permet de contourner les gros bloqueurs terrestres verts en milieu de partie."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : Orcish Bowmasters et Baleful Strix le neutralisent complètement.",
+            "Rakdos Sacrifice & Recursive Threats : trop fragile face aux pings et aux nombreux petits bloqueurs."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

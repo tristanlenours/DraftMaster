@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.7).",
+    "summary": "Une 3/4 volante qui fait revenir vos créatures mortes avec des ailes.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 1.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,57 @@
         "virtual-legendary"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chaque créature sans vol a droit à une seconde vie, effet d'arrivée compris. L'adversaire doit tuer Mothra d'abord, ce que ses 4 d'endurance compliquent. Un corps solide même sans autre créature.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-la avant les échanges au combat, pas après. Avec un moyen de sacrifier, chaque créature à effet compte double.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Chaque créature : deux dégâts, un retour en vol."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Deux cartes, et la créature revient."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "retour",
+            "description": "Un second prisonnier s'il meurt."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "La créature sacrifiée revient aussi."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Mothra ou la créature : rien ne revient de l'exil."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Les créatures qui reviennent sont exilées."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : chaque échange est perdu pour eux"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : quatre manas sans gêne pour eux",
+            "Azorius Blink / Value : Swords et Solitude"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -106,20 +143,75 @@
         "virtual-legendary"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version alternative de Luminous Broodmoth, cette 3/4 vol à 4 manas offre une assurance spectaculaire contre les removals et les sweepers en ramenant en jeu avec le vol chaque créature non-volante qui meurt. Dans ce cube orienté attrition midrange, elle transforme chaque échange de combat en 2-pour-1 et débloque des boucles redoutables avec les moteurs de sacrifice ou les créatures à effet d'arrivée. Sa faiblesse réside dans le fait qu'elle ne se protège pas elle-même (car elle a le vol) et qu'elle n'impacte pas le plateau si vous n'avez pas d'autres créatures au sol.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Mothra lorsque vous contrôlez déjà 2 à 3 créatures au sol pour dissuader immédiatement les sweepers (si un Wrath of God résout, Mothra voit toutes vos créatures non-volantes mourir en même temps qu'elle et les ramène toutes avec le vol). En combat, attaquez agressivement avec vos créatures terrestres : si l'adversaire bloque et tue vos créatures, elles reviennent immédiatement plus dangereuses avec l'évasion.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Moteur de Sacrifice",
+            "description": "Permet de sacrifier chaque créature non-volante deux fois pour infliger des dégâts directs tout en redéclenchant leurs effets d'arrivée en jeu."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Combo Évocation",
+            "description": "Invoquée par Évocation (0 mana), Solitude se sacrifie sans avoir le vol puis revient immédiatement avec Mothra comme une 3/2 vol lien de vie qui exile une deuxième créature !"
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Moteur de Pioche",
+            "description": "Équipez vos créatures non-volantes pour les sacrifier, piocher deux cartes et les voir revenir avec un marqueur vol prêtes à être équipées à nouveau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "B",
             "winrateOrScore": "Score 23.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Double les déclencheurs ETB de vos créatures non-volantes tout en offrant un bloqueur aérien solide à 4 d'endurance."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
+            "winrateOrScore": "Score 23.7",
+            "comment": "Punit sévèrement les sweepers et synergise avec les effets de sacrifice et les créatures à valeur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal Exil",
+            "description": "Exile directement Mothra (ou vos autres créatures), empêchant sa capacité déclenchée à la mort de fonctionner."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Récursion",
+            "description": "Lancée en Flash, elle exile définitivement toutes les créatures que Mothra tente de ramener du cimetière sur le champ de bataille."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Hate Cimetière",
+            "description": "Remplace la mort de vos créatures par un exil avec un marqueur vide, désactivant totalement la capacité de Mothra."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (sweepers de destruction) : rend Wrath of God et Damnation contre-productifs en renvoyant toute votre armée au sol avec le vol.",
+            "Gruul Stompy : bloque bien les menaces et rend vos chump-blocks extrêmement rentables."
+          ],
+          "unfavorable": [
+            "Orzhov & Azorius (exil) : Swords to Plowshares, Path to Exile, Skyclave Apparition et Solitude contournent entièrement son déclencheur de mort.",
+            "Dimir Reanimator : ne bloque pas efficacement les combos précoces qui ignorent le combat terrestre."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -134,10 +226,57 @@
         "virtual-legendary"
       ],
       "scoreModifier": 0,
-      "analysis": "Mothra, Supersonic Queen (Luminous Broodmoth) · IKO 371 · EN.",
+      "analysis": "Chaque créature sans vol a droit à une seconde vie, effet d'arrivée compris. L'adversaire doit tuer Mothra d'abord, ce que ses 4 d'endurance compliquent. Un corps solide même sans autre créature.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-la avant les échanges au combat, pas après. Avec un moyen de sacrifier, chaque créature à effet compte double.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Chaque créature : deux dégâts, un retour en vol."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "équipement",
+            "description": "Deux cartes, et la créature revient."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "retour",
+            "description": "Un second prisonnier s'il meurt."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "La créature sacrifiée revient aussi."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Mothra ou la créature : rien ne revient de l'exil."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Les créatures qui reviennent sont exilées."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un balayage laisse vos créatures en vol",
+            "Tempo Dimir : chaque échange est perdu pour eux"
+          ],
+          "unfavorable": [
+            "Grixis Storm : quatre manas sans gêne pour eux",
+            "Blink et Kiki-Jiki : Swords et Solitude"
+          ]
+        }
+      }
     }
   }
 }

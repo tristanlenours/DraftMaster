@@ -46,7 +46,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 15.0).",
+    "summary": "Un petit corps et une défausse, si vous avez déjà attaqué.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 3.6,
+      "developing": 3.8,
+      "parity": 2.8,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -74,36 +74,19 @@
         "discard-with-set-s-mechanic"
       ],
       "scoreModifier": 0,
-      "analysis": "Hymn to Tourach est l'une des cartes les plus punitives de Huge's Pauper Cube : pour deux mana noirs, il arrache un 2-pour-1 immédiat avant le tour pivot et sa défausse aléatoire peut détruire des terrains essentiels en créant des débuts de partie sans appel. Même si son coût {B}{B} demande une base de mana disciplinée, son impact au tour 2 ou 3 en fait un premier choix de draft.",
+      "analysis": "Mardu Skullhunter est un 2/1 pour deux manas qui fait défausser une carte si vous avez attaqué dans le tour. Il faut donc une première créature au tour 1 ou un attaquant évasif. Quand la condition est remplie, vous prenez une carte et gardez un corps ; sinon, c'est une créature très ordinaire.",
       "pedagogy": {
-        "howToPlay": "Lance-le idéalement au tour 2 ou 3 quand l'adversaire a encore 4 à 6 cartes en main, maximisant la probabilité de toucher un terrain ou son sort pivot. Contre un deck bleu, essaie d'attirer d'abord un Daze ou un Mana Leak avec une menace avant de résoudre Hymn to Tourach, et évite de le garder trop tard quand l'adversaire vide sa main.",
-        "keySynergies": [
-          {
-            "cardName": "Chittering Rats",
-            "synergyType": "tempo",
-            "description": "Enchaîner Hymn to Tourach au tour 2 puis Chittering Rats au tour 3 verrouille totalement les ressources et la pioche adverses."
-          },
-          {
-            "cardName": "Liliana's Specter",
-            "synergyType": "défausse",
-            "description": "Combine défausse aléatoire et menace volante pour vider complètement la main adverse dès le tour 3."
-          },
-          {
-            "cardName": "Thorn of the Black Rose",
-            "synergyType": "moteur",
-            "description": "En privant l'adversaire de ses réponses tôt, Hymn to Tourach garantit que tu conserves la Monarchie sans contestation."
-          }
-        ],
+        "howToPlay": "Attaquez d'abord, puis lancez-le après le combat. L'adversaire choisit la carte défaussée : l'effet est donc plus fort quand sa main est petite. Au tour 2, une attaque avec une créature à un mana suffit, même sans infliger de dégâts.",
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "R"
+              "W",
+              "B"
             ],
-            "archetype": "Rakdos Pestilence Attrition",
-            "grade": "A",
+            "archetype": "Orzhov Extort & Drain",
+            "grade": "B-",
             "winrateOrScore": "Score 15.0",
-            "comment": "Écrase la main adverse dès le tour 2 et prépare parfaitement les échanges d'attrition."
+            "comment": "Un corps et une carte prise, dans un deck qui aime échanger."
           },
           {
             "colors": [
@@ -111,36 +94,56 @@
               "B"
             ],
             "archetype": "Dimir Evasion & Ninjutsu Tempo",
-            "grade": "A-",
+            "grade": "B",
             "winrateOrScore": "Score 15.0",
-            "comment": "Dévastateur si le mana supporte {B}{B} tôt : prive l'adversaire des réponses à tes créatures évasives."
+            "comment": "Les créatures évasives remplissent la condition à chaque tour."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "C",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Le deck attaque peu et tue ses propres petites créatures."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Vampire Lacerator",
+            "synergyType": "Raid",
+            "description": "Une créature à un mana qui attaque dès le tour 2."
+          },
+          {
+            "cardName": "Dauthi Horror",
+            "synergyType": "Raid",
+            "description": "Attaque chaque tour sans craindre les bloqueurs."
+          },
+          {
+            "cardName": "Unearth",
+            "synergyType": "Récursion",
+            "description": "Le ramène pour un mana et redonne la défausse si vous avez attaqué."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Daze",
-            "synergyType": "contre",
-            "description": "Contre Hymn to Tourach gratuitement au tour 2, faisant disparaître ton avantage de cartes et ton tour entier."
+            "cardName": "Lava Dart",
+            "synergyType": "Dégâts",
+            "description": "Le tue pour un mana et garde une seconde utilisation."
           },
           {
-            "cardName": "Counterspell",
-            "synergyType": "contre",
-            "description": "Échange proprement 1-pour-1 à parité de mana et protège la main adverse."
-          },
-          {
-            "cardName": "Deep Analysis",
-            "synergyType": "résilience",
-            "description": "Se faire défausser Deep Analysis au hasard offre à l'adversaire un Flashback rentable pour recharger sa main."
+            "cardName": "Mogg War Marshal",
+            "synergyType": "Blocage",
+            "description": "Deux bloqueurs pour deux manas arrêtent vos attaques du début."
           }
         ],
         "matchups": {
           "favorable": [
-            "Green Ramp & Big Bodies : brise la fragile cohérence entre accélérateurs et grosses menaces en retirant aléatoirement la moitié du plan.",
-            "Selesnya Auras & Hexproof : retire Silhana Ledgewalker ou les auras avant qu'elles ne touchent la table, contournant Défense talismanique."
+            "Contre Izzet Burn & Spells : chaque carte défaussée est un sort de dégâts en moins."
           ],
           "unfavorable": [
-            "Red Deck Wins : vide sa main très vite, réduisant l'impact d'Hymn to Tourach dès le tour 3 ou 4.",
-            "Golgari Recursion & Tortured Existence : envoyer des créatures au cimetière peut parfois alimenter Tortured Existence ou Death Denied."
+            "Contre Red Deck Wins : arriver engagé et bloquer mal coûte trop de points de vie."
           ]
         }
       },

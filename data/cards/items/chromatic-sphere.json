@@ -41,7 +41,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Filtre un mana et se remplace.",
     "roles": [
       "card_advantage"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3,
+      "developing": 3.2,
+      "parity": 2.6,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,53 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un artefact gratuit en cartes, qui répare une couleur. Il compte pour la métallurgie, Welder et la mélopée. Sans thème d'artefacts, une perte de temps.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "La pioche fait partie de l'activation : on ne peut pas y répondre. Servez-vous-en pendant un tour décisif sans craindre d'interruption.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Un artefact déjà rentabilisé."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Un mana bleu de plus."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "copies",
+            "description": "Un sort de plus, avec le mana noir."
+          },
+          {
+            "cardName": "Emry, Lurker of the Loch",
+            "synergyType": "relance",
+            "description": "Une carte par tour pour deux manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Parfois aucune carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : nourrit les moteurs",
+            "Izzet / Grixis Storm : un sort de plus"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux manas pour une carte",
+            "Dimir / Grixis Tempo & Disruption : lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

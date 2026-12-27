@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Ephemerate est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux clignotements pour un seul mana.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,9 +53,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 2.4,
+      "developing": 4.2,
+      "parity": 4.2,
       "behind": 3
     }
   },
@@ -153,20 +153,59 @@
         "unexile"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chaque effet d'arrivée est répété deux fois, et une créature est sauvée d'un removal au passage. Avec une créature évoquée, le corps reste en jeu. Sans bons effets d'arrivée, une simple protection.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En réponse à un removal ou à un déclenchement d'évocation. Le rebond joue à votre entretien : gardez une cible.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 9.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Solitude",
+            "synergyType": "évocation",
+            "description": "Trois exils et un 3/2 pour un mana et deux cartes."
+          },
+          {
+            "cardName": "Quantum Riddler",
+            "synergyType": "distorsion",
+            "description": "Un 4/6 qui reste au tour 3."
+          },
+          {
+            "cardName": "Grief",
+            "synergyType": "évocation",
+            "description": "Trois défausses au premier tour."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "clignotement",
+            "description": "Deux prisonniers de plus."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "boucle",
+            "description": "Reprend le sort au moment du rebond."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Sans rebond."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature ne revient pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : annule leurs removals",
+            "Mono-Green Ramp & Natural Order : deux effets d'arrivée de plus",
+            "Dimir / Grixis Reanimator : Solitude ou Jailer répétés"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : peu d'impact",
+            "Boros / Red Aggro & Initiative : une cible fragile"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -185,20 +224,75 @@
         "unexile"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ephemerate est le moteur le plus explosif de l'archétype Azorius Blink : pour un seul mana blanc, elle protège une créature d'un removal ciblé tout en déclenchant deux fois de plus son effet d'arrivée en jeu grâce au Rebond. Avec les Incarnations à Évocation (Solitude, Grief), elle produit l'un des départs les plus injustes du cube dès le tour 1-2.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avec Solitude ou Grief, lancez l'Incarnation par Évocation (0 mana), puis en réponse au déclencheur de sacrifice, lancez Ephemerate sur elle : elle revient comme nouvel objet, ne se sacrifie pas, déclenche son ETB une 2e fois, puis une 3e fois à votre prochain entretien via le Rebond ! En dehors des combos, gardez {W} ouvert pour répondre à un removal adverse et faire échouer son sort tout en récupérant deux ETB.",
+        "keySynergies": [
+          {
+            "cardName": "Solitude",
+            "synergyType": "combo",
+            "description": "Combo emblématique dès le tour 1 : Évocation + Ephemerate garde la 3/2 lien de vie en jeu et exile jusqu'à trois créatures adverses !"
+          },
+          {
+            "cardName": "Grief",
+            "synergyType": "combo",
+            "description": "Évocation tour 1 + Ephemerate dépouille trois cartes de la main adverse tout en laissant une 3/2 Menace sur table."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "combo",
+            "description": "À l'entretien du Rebond, Ephemerate va au cimetière avant que l'ETB de Witness ne se résolve, permettant à Witness de reprendre Ephemerate en boucle chaque tour !"
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A+",
             "winrateOrScore": "Score 9.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Carte signature de l'archétype : transforme chaque créature à ETB en avalanche de 3-pour-1 pour {W}."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B+",
+            "winrateOrScore": "Score 9.0",
+            "comment": "Brutale avec Grief, Solitude, Palace Jailer ou Ravenous Chupacabra pour dominer la guerre d'usure."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à Ephemerate, elle remplace le retour de votre créature par un exil définitif !"
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Empêche de jouer Ephemerate en réponse à un removal ET bloque totalement le lancer gratuit du Rebond à l'entretien."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contrer Ephemerate en réponse à une Évocation inflige un 2-pour-1 sévère et envoie l'Incarnation au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival / Gruul Haste & Stompy : protège vos créatures des removals ciblés et génère un card advantage écrasant.",
+            "Dimir Reanimator : avec Solitude ou Skyclave Apparition, exile instantanément les monstres réanimés."
+          ],
+          "unfavorable": [
+            "Azorius Control (avec Teferi, Time Raveler) : Teferi désactive le Rebond et les contres punissent les tentatives all-in.",
+            "Azorius Blink & ETB Value (miroir avec Containment Priest) : un seul Containment Priest retourne la carte contre vous."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

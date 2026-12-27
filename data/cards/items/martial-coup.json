@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Martial Coup est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Des Soldats, et un balayage à partir de sept manas.",
     "roles": [
       "synergy_enabler"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.2,
+      "parity": 4.2,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,75 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Martial Coup combine deux fonctions en une seule carte : un sweeper total et une condition de victoire immédiate qui laisse au moins cinq jetons Soldats 1/1 sur une table vide. Dans un cube au tour pivot T3.5, son seuil de 7 manas (X=5) la réserve aux decks contrôle capables de stabiliser longtemps ou aux decks blancs accélérés par des artefacts ou du vert. Sa capacité à créer quelques bloqueurs d'urgence pour 4 à 6 manas évite qu'elle ne soit totalement morte en milieu de partie, mais elle reste nettement plus lente que Wrath of God ou Supreme Verdict.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la gardez pas en main de départ contre un deck agressif sans autre interaction précoce : 7 manas arrivent bien après le tour pivot T3–T4. Utilisez vos accélérateurs (Thran Dynamo, Gilded Lotus, Gaea's Cradle) pour atteindre X=5 dès le tour 4 ou 5 et inverser brutalement l'initiative. Contre les decks bleus, attirez d'abord leurs contres sur des planeswalkers ou des menaces intermédiaires avant d'engager 7 manas dans Martial Coup.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Accélérateur de mana",
+            "description": "Accélère l'accès au seuil de 7 manas et génère immédiatement 5+ manas verts grâce aux jetons Soldats laissés après le nettoyage."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "Ramp artefact",
+            "description": "Permet aux decks contrôle ou blanc ramp d'atteindre 7 manas dès le tour 4–5 pour raser la table tout en prenant l'avantage."
+          },
+          {
+            "cardName": "Elspeth, Sun's Champion",
+            "synergyType": "Plan contrôle & jetons",
+            "description": "S'inscrit dans le même plan de jeu tardif : nettoyer les menaces adverses tout en submergeant la table de jetons Soldats."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C-",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Finisseur-sweeper de fin de partie qui retourne instantanément la table à 7+ manas, mais trop lent sans sweepers à 4 manas en soutien."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "D+",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "C-",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Intéressante avec l'accélération verte (Gaea's Cradle, Nissa) pour nettoyer le plateau tout en gardant une armée de jetons."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Contrer un rituel à 7 manas pour 2 manas crée une perte de tempo quasi irrécupérable."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe de mana",
+            "description": "Repousse le seuil de sweeper à 8 manas, rendant Martial Coup pratiquement injouable à temps contre aggro."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse ciblée",
+            "description": "Retire votre bouton panique de fin de partie bien avant que vous n'atteigniez 7 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Orzhov Midrange : dans les parties d'usure qui durent, un Martial Coup à X=5+ retourne définitivement le plateau.",
+            "Selesnya Tokens & Gruul Stompy (si vous survivez jusqu'à 7 manas) : rase toute l'armée adverse tout en vous donnant l'horloge gagnante."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Rakdos Sacrifice : vous mourez souvent bien avant d'atteindre le 7e mana nécessaire au sweeper.",
+            "Azorius Control & Izzet Tempo : un sort aussi coûteux en rituel est une cible rêvée pour les contre-sorts bon marché."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -182,10 +237,58 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Martial Coup · V14 9 · EN.",
+      "analysis": "À sept manas, table vide et cinq Soldats pour vous : la partie se retourne. Avant, quelques jetons au prix fort. Lente, mais elle gagne et défend à la fois.",
       "tier": "D",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attendez sept manas si vous le pouvez. En urgence, deux ou trois Soldats bloquent un tour.",
+        "keySynergies": [
+          {
+            "cardName": "Gilded Lotus",
+            "synergyType": "mana",
+            "description": "Sept manas au tour 5 ou 6."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Dix cartes."
+          },
+          {
+            "cardName": "Intrepid Adversary",
+            "synergyType": "équipe",
+            "description": "Des Soldats renforcés, posé après le balayage."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Un X de cinq au tour 5."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Sept manas offerts."
+          },
+          {
+            "cardName": "Massacre Wurm",
+            "synergyType": "balayage",
+            "description": "Les cinq Soldats, dix points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : balaye et repart avec cinq corps",
+            "Anges et résurrection : même chose",
+            "Contrôle Azorius : cinq menaces en un sort"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sept manas",
+            "Gobelins et jetons : trop lente"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Coup d'état militaire",

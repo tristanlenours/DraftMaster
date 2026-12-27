@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.9).",
+    "summary": "Endort le meilleur permanent adverse à chaque tour.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.8,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "draw-engine"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tamiyo, the Moon Sage est un planeswalker de contrôle à 5 manas conçu pour verrouiller la meilleure menace ou le meilleur terrain adverse (Ancient Tomb, Gaea's Cradle, Blightsteel Colossus) avec son +1. Dans un cube au rythme midrange d'attrition, sa vraie force réside dans sa polyvalence défensive et son -2 qui peut recharger la main contre les decks créatures, bien qu'elle soit lente contre les sorties explosives T2-T3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Stabilisez d'abord le plateau avec un sweeper ou un bloqueur avant de la poser : son +1 ne gère qu'un seul permanent par tour et ne vous sauve pas d'un plateau large. N'hésitez pas à engager un terrain adverse (comme un biland de couleur rare ou Gaea's Cradle) à son entretien ou pendant votre tour pour couper son mana, et profitez du -2 après une attaque adverse massive.",
+        "keySynergies": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "synergie",
+            "description": "Nettoie les plateaux larges au tour 4 pour que Tamiyo au tour 5 verrouille facilement la prochaine menace isolée."
+          },
+          {
+            "cardName": "Gideon Jura",
+            "synergyType": "combo",
+            "description": "Son +2 force toutes les créatures adverses à attaquer et s'engager, transformant le -2 de Tamiyo en pioche colossale."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "enabler",
+            "description": "Permet de contrer un sort T2-T3 puis d'accélérer Tamiyo dès le tour 3-4 avant que l'adversaire ne se développe."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 19.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bon moteur de verrouillage après un sweeper, capable de neutraliser un monstre solitaire ou un terrain clé."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Arrivée au tour 3-4 grâce aux accélérateurs, elle immobilise les réponses adverses et creuse vers les finishers."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "removal",
+            "description": "Arrive avec la célérité et inflige des dégâts directs à Tamiyo même si une attaque passe sur vous."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit lourdement le -2 de Tamiyo en transformant chaque carte piochée en dégâts directs sur elle."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "La détruit proprement pour trois manas avant qu'elle ne puisse accumuler de la valeur sur plusieurs tours."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp / Sneak Attack : son +1 gèle indéfiniment Blightsteel Colossus, Wurmcoil Engine ou un gros monstre solitaire.",
+            "Golgari Rock & Survival : neutralise une menace midrange coûteuse par tour et finit par gagner la guerre d'usure."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment / Selesnya Tokens & Anthems : trop de petits corps attaquants débordent son +1 monocible.",
+            "Gruul Haste & Stompy : les menaces à célérité (Minsc & Boo, Questing Beast, Glorybringer) l'éliminent immédiatement."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

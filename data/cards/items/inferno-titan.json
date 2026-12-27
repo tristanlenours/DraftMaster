@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.8).",
+    "summary": "Un 6/6 qui inflige trois dégâts à l'arrivée et à chaque attaque.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 5,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "titan-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Inferno Titan est une 6/6 qui inflige 3 dégâts répartis comme vous le souhaitez à son arrivée puis à chaque attaque, offrant un impact immédiat même s'il est géré dès le tour suivant. Dans cedric_cube, il brille à la fois comme cible secondaire de Sneak Attack / Reanimator (où il nettoie les mana dorks, les jetons et les petits planeswalkers tout en frappant pour 6+) et comme sommet de courbe jouable au mana dans Big Red ou Ramp. À 6 manas, il reste moins écrasant qu'Archon of Cruelty ou Griselbrand en pure triche, mais son avantage majeur est d'être facilement lançable à la main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "À son arrivée, répartissez les 3 dégâts pour éliminer les bloqueurs à faible endurance, les mana dorks ou les planeswalkers adverses plutôt que de viser systématiquement le joueur. Si vous le posez via Sneak Attack, gardez quelques manas rouges pour son effet soufle de feu ({R}: +1/+0) afin de maximiser les dégâts après les deux déclencheurs de 3 dégâts (ETB + attaque). Face à un deck à removals directs, il garantit toujours au minimum un 2-pour-1 grâce à son déclencheur d'arrivée.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Combo",
+            "description": "Met Inferno Titan en jeu avec la célérité pour {R}, déclenchant 3 dégâts à l'arrivée, 3 dégâts à l'attaque et 6+ dégâts de combat dans le même tour."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Récursion",
+            "description": "Réanimer Inferno Titan en boucle inflige 3 dégâts répartis à chaque cycle, verrouillant totalement le plateau adverse."
+          },
+          {
+            "cardName": "Grim Monolith",
+            "synergyType": "Ramp",
+            "description": "Permet de lancer Inferno Titan à la main dès le tour 4, prenant de vitesse les decks midrange."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B+",
             "winrateOrScore": "Score 19.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente cible rouge lançable à la main : via Sneak Attack, il inflige 3 dégâts à l'arrivée + 3 à l'attaque + 6 de combat (12 dégâts !)."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.8",
+            "comment": "Cible de secours solide contre les decks aggro/jetons grâce aux 3 dégâts répartis dès l'ETB."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Triche",
+            "description": "Arrivée en Flash, elle exile Inferno Titan lorsqu'il est posé via Sneak Attack, Show and Tell ou Reanimate, annulant même son déclencheur d'arrivée."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "L'exile pour 1 mana avant qu'il ne puisse attaquer, limitant son impact aux 3 premiers dégâts."
+          },
+          {
+            "cardName": "Gilded Drake",
+            "synergyType": "Vol de créature",
+            "description": "Pour 2 manas bleus, vole cette 6/6 et retourne son déclencheur d'attaque contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro, Selesnya Tokens & Green Ramp (mana dorks) : les 3 dégâts répartis rasent plusieurs créatures dès l'arrivée.",
+            "Decks Planeswalkers : son ETB + son déclencheur d'attaque mettent rapidement fin aux planeswalkers."
+          ],
+          "unfavorable": [
+            "Azorius Control : contrer ou exiler un sort à 6 manas sans protection laisse peu de traces.",
+            "Reanimator / Sneak Attack pur : surclassé en combat direct par Griselbrand, Emrakul ou Blightsteel Colossus."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,10 +159,58 @@
         "titan-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show. Inferno Titan · PDP12 3 · EN.",
+      "analysis": "Il nettoie deux ou trois petites créatures, puis recommence. Le surplus de mana augmente sa force. L'un des meilleurs six manas du cube, bon dans toutes les situations.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Répartissez les dégâts pour tuer plusieurs corps. Attaquez même dans un bloqueur : les trois points tombent quand même.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Six dégâts à la tête et six autres en deux déclenchements."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Au tour 2 ou 3."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Trois dégâts à chaque arrivée."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Trois dégâts de plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les premiers dégâts sont acquis."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : deux ou trois morts par tour",
+            "Humains et taxation : même chose",
+            "Selesnya et mana infini : tous les elfes"
+          ],
+          "unfavorable": [
+            "Grixis Storm : six manas",
+            "Réanimation : géants volants"
+          ]
+        }
+      }
     }
   }
 }

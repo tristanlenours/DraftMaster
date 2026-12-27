@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Force of Will est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un contre gratuit pour un point de vie et une carte bleue.",
     "roles": [
       "bomb",
       "premium_removal"
@@ -53,10 +53,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 4.6,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -158,20 +158,49 @@
         "alternate-cost-life"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "C'est elle qui empêche les parties de finir au premier tour. Elle coûte une carte de plus, donc elle déçoit dans une partie équitable, mais aucun deck bleu ne s'en passe dans un cube Vintage. Il faut une quinzaine de cartes bleues pour la payer sûrement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contrez ce qui vous ferait perdre, pas ce qui vous ennuie. Dans un deck combo, elle protège votre propre tour décisif.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "protection",
+            "description": "Vous engagez trois manas et restez protégé."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "cartes",
+            "description": "Paye facilement la carte perdue."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "matière",
+            "description": "Bleue et utile, exilable en dernier recours."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "échange",
+            "description": "Deux cartes contre un sort à un mana."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "cartes",
+            "description": "Une main déjà réduite ne la paye plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : arrête le sort décisif sans mana",
+            "Sneak Attack / Show and Tell / Flash : même chose",
+            "Dimir / Grixis Reanimator : même chose"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux cartes contre une petite créature",
+            "Dimir / Grixis Tempo & Disruption : ils gagnent les échanges"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -190,20 +219,75 @@
         "alternate-cost-life"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Force of Will est la carte d'assurance ultime de ce cube Vintage non-powered : elle permet d'interrompre n'importe quelle sortie injuste dès le tour 1-2 (Reanimate, Entomb, Sneak Attack, Show and Tell, Tinker, Channel, Natural Order) même lorsque vous êtes totalement engagé. Elle joue aussi un rôle offensif capital en protégeant vos propres combos ou planeswalkers au tour pivot T3-T4. Son coût en désavantage de cartes (2-pour-1) exige cependant un deck riche en cartes bleues (idéalement 14+ autres cartes bleues) et une vraie discipline dans le choix des sorts à contrer.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne gaspillez jamais Force of Will en mode gratuit sur une carte mineure : dans un matchup midrange ou contrôle d'attrition, le 2-pour-1 vous fera perdre la guerre de ressources — n'hésitez d'ailleurs pas à la garder pour la lancer à 5 manas en fin de partie (ou à la sider dehors contre un deck purement midrange sans combo). Contre Reanimator, Tinker ou Sneak/Show, gardez-la jalousement pour le sort qui fait basculer la partie. Attention à la règle des taxes : si Thalia, Guardian of Thraben est en jeu, vous devrez quand même payer {1} en plus du coût alternatif !",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Sélection / Carburant",
+            "description": "Aide à trouver Force of Will ou une carte bleue à exiler en urgence tout en compensant le désavantage de cartes."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Card Advantage / Protection",
+            "description": "Regénère rapidement les cartes sacrifiées à Force of Will et peut être posé en sécurité au T4 sous sa protection."
+          },
+          {
+            "cardName": "Consecrated Sphinx",
+            "synergyType": "Protection / Finisher",
+            "description": "Force of Will protège le tour critique d'arrivée de la Sphinx, qui rembourse instantanément le 2-pour-1 dès la pioche adverse suivante."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de se développer ou de jouer un planeswalker tout en gardant un bouclier gratuit contre les combos adverses."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Protège la résolution de Show and Tell ou Sneak Attack le tour même où vous engagez tout votre mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe de coût",
+            "description": "Ajoute une taxe de {1} même lorsque vous payez le coût alternatif de Force of Will, brisant votre protection quand vous êtes engagé."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou instantané",
+            "description": "Empêche totalement de lancer Force of Will pendant le tour adverse, rendant sa protection caduque."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse ciblée",
+            "description": "Retire Force of Will de votre main dès le tour 1 avant que l'adversaire ne déclenche sa combo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator, Sneak Attack / Show and Tell et Tinker : stoppe leurs tours explosifs T1-T3 même sur la pioche.",
+            "Green Ramp & Natural Order : contre Natural Order ou Channel au moment précis où l'adversaire sacrifie ses ressources."
+          ],
+          "unfavorable": [
+            "Golgari Rock et Orzhov Midrange : les decks d'attrition sans combo punissent durement le 2-pour-1 de Force of Will.",
+            "Boros Aggro : perdre deux cartes contre une menace redondante à 1-2 manas est souvent défavorable, et Thalia complique son coût alternatif."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -221,10 +305,53 @@
         "alternate-cost-life"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius, Tempo Dimir. Force of Will · 2XM 340 · EN.",
+      "analysis": "C'est elle qui empêche les parties de finir au premier tour. Elle coûte une carte de plus, donc elle déçoit dans une partie équitable, mais aucun deck bleu ne s'en passe dans un cube Vintage. Il faut une quinzaine de cartes bleues pour la payer sûrement.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Contrez ce qui vous ferait perdre, pas ce qui vous ennuie. Dans un deck combo, elle protège votre propre tour décisif.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "protection",
+            "description": "Vous engagez trois manas et restez protégé."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "cartes",
+            "description": "Paye facilement la carte perdue."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "matière",
+            "description": "Bleue et utile, exilable en dernier recours."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "échange",
+            "description": "Deux cartes contre un sort à un mana."
+          },
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "cartes",
+            "description": "Une main déjà réduite ne la paye plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : arrête le sort décisif sans mana",
+            "Sneak and Show : même chose",
+            "Réanimation : même chose"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux cartes contre une petite créature",
+            "Tempo Dimir : ils gagnent les échanges"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Force de volonté",

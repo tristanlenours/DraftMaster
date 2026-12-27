@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 15.0).",
+    "summary": "Un Chevalier 2/2 par tour, ou un emblème immédiat, pour quatre manas.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 2.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.4,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,54 @@
         "toughness-boost-to-all"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chaque tour, une 2/2 gratuite ; ou il attaque lui-même en 5/5 indestructible. Il se protège seul et ne demande aucune synergie. Un standard du blanc à quatre manas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Deux Chevaliers d'abord, l'attaque ensuite. L'emblème immédiat vaut surtout avec quatre jetons déjà en jeu.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 15.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Lingering Souls",
+            "synergyType": "emblème",
+            "description": "Quatre Esprits 2/2."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Deux corps par tour."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "verrou",
+            "description": "Un planeswalker qui gagne seul après."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "accélération",
+            "description": "Au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "renvoi",
+            "description": "Un tour perdu et des attaques volantes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : une 2/2 par tour",
+            "Azorius Blink / Value : résiste aux balayages",
+            "Gruul / Jund Lands & Dark Depths : peu de pression en face"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : lent",
+            "Dimir / Grixis Reanimator : un géant l'ignore"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,20 +136,75 @@
         "toughness-boost-to-all"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planeswalker polyvalent à 4 manas qui arrive juste après le tour pivot (T3.5) pour imposer une pression immédiate ou stabiliser le plateau avec des jetons 2/2. Dans un environnement vintage non-powered riche en removals et en sweepers, sa capacité à créer un emblème +1/+1 dès son arrivée ou à frapper en 5/5 indestructible lui permet de punir autant les decks Contrôle que les guerres d'attrition midrange. Sa limite reste son coût double blanc et sa vulnérabilité aux menaces rapides à célérité qui le tuent avant qu'il ne rentabilise ses activations.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Face à un deck Contrôle muni de Wrath of God ou Supreme Verdict, créez d'abord un jeton 2/2 (0) plutôt que de surcharger la table, ou utilisez directement le −4 si votre plateau est déjà large pour rendre l'emblème permanent. N'utilisez le +1 que lorsque la voie est libre ou pour mettre la pression sur un planeswalker adverse, en gardant à l'esprit qu'il ne reste créature que durant votre tour.",
+        "keySynergies": [
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Anthem & Protection",
+            "description": "Quatre esprits volants qui profitent immédiatement de l'emblème −4 de Gideon et le protègent efficacement contre les attaquants adverses."
+          },
+          {
+            "cardName": "Spectral Procession",
+            "synergyType": "Go-Wide Payoff",
+            "description": "Remplit le champ de bataille au tour 3 pour que l'emblème de Gideon au tour 4 transforme trois 1/1 vol en une menace de 6 dégâts aériens par tour."
+          },
+          {
+            "cardName": "Elspeth, Knight-Errant",
+            "synergyType": "Planeswalker Curve",
+            "description": "Double la pression de planeswalkers résilients aux sweepers tout en pouvant donner le vol et +3/+3 au jeton Chevalier ou à Gideon animé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "F",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
             "winrateOrScore": "Score 15.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Offre au choix un générateur de jetons récurrent ou un emblème +1/+1 impossible à gérer pour conclure la partie."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B",
+            "winrateOrScore": "Score 15.0",
+            "comment": "Sommet de courbe résilient aux sweepers qui met une horloge de 5 dégâts par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Anti-Planeswalker",
+            "description": "Arrive avec la célérité dès le tour 4 et inflige 4 blessures directes à Gideon sans que vos petits jetons puissent la bloquer (puissance ≤ 2)."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Removal Polyvalent",
+            "description": "Gère proprement Gideon pour 3 manas avant qu'il n'accumule de la valeur, même s'il vient de créer un jeton."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Removal Éphémère",
+            "description": "Élimine Gideon à vitesse d'éphémère pour 2 manas en forçant le sacrifice d'un planeswalker, contournant ses bloqueurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : survit aux sweepers de créatures (Wrath of God, Supreme Verdict) et force l'adversaire à dépenser ses rares réponses à planeswalkers.",
+            "Orzhov Midrange : ses jetons 2/2 gratuits à chaque tour gagnent la guerre d'usure contre les removals 1-pour-1."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy : des menaces rapides comme Questing Beast ou Glorybringer l'éliminent immédiatement sans perte de tempo.",
+            "Dimir Reanimator & Sneak/Show : trop lent à 4 manas pour empêcher un monstre triché dès le tour 2-3."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Reflecting Pool est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Toutes les couleurs que vos autres terrains savent produire.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.4,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,74 @@
         "rainbow-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terrain utilitaire qui entre dégagé sans perte de points de vie et duplique les couleurs que vos autres terrains peuvent produire. Contrairement aux terrains arc-en-ciel comme City of Brass, Reflecting Pool ne produit aucun mana seule au tour 1 et ne corrige pas une couleur que vous n'avez pas encore sur table, ce qui limite son plancher. Elle brille en revanche dans les decks exigeants en coûts doubles ou triples (Cryptic Command, Vindicate, planeswalkers multicolores) et dans les bases de mana riches en bilandes, Triomes ou terrains arc-en-ciel.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne gardez jamais une main à un terrain dont l'unique terrain est Reflecting Pool, et évitez de la poser au tour 1 sauf si vous n'avez aucun sort à jouer. Sa vraie force apparaît dès le tour 2 à côté d'une bilande, d'un Triome ou surtout d'un City of Brass / Mana Confluence : elle produit alors n'importe quelle couleur gratuitement sans vous faire perdre de vie. Méfiez-vous des decks Wasteland : si votre autre terrain est détruit, Reflecting Pool devient un terrain mort qui ne produit plus aucun mana.",
+        "keySynergies": [
+          {
+            "cardName": "City of Brass",
+            "synergyType": "Fixation arc-en-ciel",
+            "description": "Tant que City of Brass est en jeu, Reflecting Pool produit n'importe quelle couleur de mana sans aucune perte de points de vie."
+          },
+          {
+            "cardName": "Mana Confluence",
+            "synergyType": "Fixation arc-en-ciel",
+            "description": "Transforme Reflecting Pool en source pentacolore gratuite et indolore pour le reste de la partie."
+          },
+          {
+            "cardName": "Cryptic Command",
+            "synergyType": "Coût coloré exigeant",
+            "description": "Aide à atteindre aisément le triple bleu {1}{U}{U}{U} au tour 4 tout en laissant vos autres terrains couvrir vos couleurs secondaires."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Facilite grandement les doubles coûts blancs et triples coûts bleus (Cryptic Command, Supreme Verdict, Teferi) sans perdre de vie."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Utile dans les shells gourmands en coûts colorés (Liliana of the Veil, Vindicate, Spectral Procession) une fois un premier terrain posé."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Peut détruire soit Reflecting Pool, soit le seul autre terrain coloré qui l'alimente, la rendant alors totalement inutilisable."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "En détruisant votre autre terrain en début de partie, Strip Mine peut réduire Reflecting Pool à zéro mana produit."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Terrain non-base forcé d'arriver engagé, ce qui supprime son avantage d'entrée dégagée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle et Midrange : permet de lancer des sorts à coûts colorés lourds sans s'infliger les dégâts des shocklands."
+          ],
+          "unfavorable": [
+            "Contre les decks Strip Mine / Wasteland : sa dépendance aux autres terrains la rend très fragile face à la destruction de mana.",
+            "Contre Aggro : ne permet pas de jouer un drop à 1 mana si c'est votre seul terrain utilisable au tour 1."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Charming Prince est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 qui offre un regard, trois points de vie ou un clignotement.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.2,
+      "developing": 3.8,
+      "parity": 3.6,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -159,20 +159,53 @@
         "hate"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Jamais un mauvais tour 2, et une vraie carte dès que vos créatures ont un effet d'arrivée. Le clignotement revient en fin de tour, donc la créature échappe aussi à un balayage. Un bon soldat, pas une vedette.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Regard au tour 2, vie contre l'aggro, clignotement après le tour 4. La cible doit vous appartenir : même volée par l'adversaire, elle rentre chez vous.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Karmic Guide",
+            "synergyType": "clignotement",
+            "description": "Deux réanimations et plus d'écho."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "clignotement",
+            "description": "Un second exil à la fin du tour."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "clignotement",
+            "description": "Un second prisonnier."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Endurance de 2 : trouvable."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux petites flèches."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature clignotée ne revient pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : un corps et trois points de vie",
+            "Azorius Blink / Value : un effet de plus qu'eux"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : rien qui les gêne",
+            "Dimir / Grixis Reanimator : trop petite"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -191,20 +224,75 @@
         "hate"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Charming Prince est un tour 2 modal très flexible conçu pour Azorius Blink & ETB Value. Il lisse vos sorties au tour 2 grâce à Regard 2, stabilise face à l'aggro en rendant 3 points de vie, ou fait clignoter une créature à effet d'arrivée (Palace Jailer, Skyclave Apparition, Mulldrifter) pour générer du 2-pour-1 autour du tour pivot T3-T4. Hors d'un deck riche en créatures à ETB, son impact brut reste toutefois modeste.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Au tour 2 sans cible de blink, privilégiez Regard 2 pour sécuriser votre 3e/4e terrain ou votre payoff, ou 3 PV contre Boros/Gruul. Plus tard, utilisez son troisième mode pour réinitialiser une créature à ETB (ou récupérer une créature volée par Control Magic / Gilded Drake, car il cible une créature que vous POSSÉDEZ !). Notez qu'il revient à l'étape de fin, ce qui permet de faire une boucle infinie de valeur avec Flickerwisp.",
+        "keySynergies": [
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "blink",
+            "description": "Fait clignoter Palace Jailer pour exiler une seconde créature adverse et reprendre la monarchie si besoin."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "blink",
+            "description": "Réinitialise Skyclave Apparition pour exiler une seconde menace permanente (l'adversaire récupère un jeton pour la première, mais vous gérez sa nouvelle meilleure carte)."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "blink_loop",
+            "description": "Charming Prince blinke Flickerwisp, qui revient en fin de tour et blinke Charming Prince, créant une boucle de clignotement à chaque tour (ou un Regard 2 / 3 PV infini)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.9",
+            "comment": "Moteur de blink polyvalent qui crée même des boucles de fin de tour avec Flickerwisp."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "C+",
             "winrateOrScore": "Score 21.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Correct s'il y a assez de créatures à ETB (Grief, Ravenous Chupacabra, Palace Jailer)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "blink_hate",
+            "description": "Si l'adversaire joue Containment Priest en Flash en réponse au retour de votre créature clignotée en fin de tour, celle-ci est exilée définitivement !"
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine facilement son corps 2/2 pour un mana."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "sweeper",
+            "description": "Nettoie Charming Prince et les petites créatures à ETB du début de partie pour 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : les 3 PV plus un bloqueur 2/2 au tour 2 freinent efficacement les sorties rapides.",
+            "Orzhov Midrange & Recursion : les réactivations d'ETB créent un avantage de cartes décisif dans les parties longues."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : un 2/2 de valeur au T2 est trop lent pour rivaliser avec un monstre réanimé.",
+            "Sneak Attack / Show and Tell : n'offre ni pression suffisante ni interaction rapide contre le combo."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -222,10 +310,57 @@
         "hate"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Blink et Kiki-Jiki. Soutien pour Humains et taxation. Charming Prince · ELD 8 · EN.",
+      "analysis": "Jamais un mauvais tour 2, et une vraie carte dès que vos créatures ont un effet d'arrivée. Le clignotement revient en fin de tour, donc la créature échappe aussi à un balayage. Un bon soldat, pas une vedette.",
       "tier": "C",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Regard au tour 2, vie contre l'aggro, clignotement après le tour 4. La cible doit vous appartenir : même volée par l'adversaire, elle rentre chez vous.",
+        "keySynergies": [
+          {
+            "cardName": "Karmic Guide",
+            "synergyType": "clignotement",
+            "description": "Deux réanimations et plus d'écho."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "clignotement",
+            "description": "Un second exil à la fin du tour."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "clignotement",
+            "description": "Un second prisonnier."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Endurance de 2 : trouvable."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux petites flèches."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature clignotée ne revient pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : un corps et trois points de vie",
+            "Blink et Kiki-Jiki : un effet de plus qu'eux"
+          ],
+          "unfavorable": [
+            "Grixis Storm : rien qui les gêne",
+            "Réanimation : trop petite"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Prince charmant",

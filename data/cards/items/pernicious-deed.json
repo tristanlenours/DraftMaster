@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.7).",
+    "summary": "Un balayage réglable, prêt à partir au pire moment pour l'adversaire.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 2.6,
+      "parity": 4.2,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -69,21 +69,65 @@
         "mana-value-matters"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pernicious Deed est un sweeper modulable qui rase simultanément artefacts, créatures et enchantements jusqu'au coût X tout en laissant intacts les terrains et surtout les planeswalkers. Dans ce cube rempli de 46 planeswalkers, de jetons et d'accélérateurs artefacts, Deed à X=0 nettoie gratuitement les jetons et Mox Diamond, tandis qu'à X=3 ou 4 il réinitialise complètement le plateau au moment choisi. Sa limite est son coût total élevé (3 manas à poser + X à activer), ce qui le rend lent face aux sorties rapides avant le Tour Pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Pernicious Deed tôt (tour 3) pour paralyser le développement adverse : l'adversaire hésitera à surjouer ses créatures ou artefacts sous la menace d'une activation en éphémère. Activez-la idéalement à la fin du tour adverse ou après la déclaration des attaquants pour reprendre l'initiative sur votre tour avec un planeswalker. Rappelez-vous qu'une activation à X=0 détruit tous les jetons (coût de mana 0) et les artefacts à 0 mana sans dépenser le moindre mana supplémentaire !",
+        "keySynergies": [
+          {
+            "cardName": "Vraska, Golgari Queen",
+            "synergyType": "synergy",
+            "description": "Les planeswalkers ne sont pas détruits par Pernicious Deed : rasez les créatures et artefacts adverses tout en gardant Vraska intacte."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "synergy",
+            "description": "Survit totalement à Pernicious Deed pour reconstruire immédiatement votre avantage après le nettoyage du plateau."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "combo",
+            "description": "Ramène Pernicious Deed du cimetière sur le champ de bataille dans un deck Abzan, créant un verrou de plateau récurrent."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "D+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
             "winrateOrScore": "Score 19.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sweeper asymétrique redoutable quand vous construisez autour de planeswalkers (Grist, Vraska, Liliana) qui survivent à l'explosion."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "counter",
+            "description": "En nommant Pernicious Deed, interdit totalement d'activer sa capacité de sacrifice et la transforme en carte morte."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "counter",
+            "description": "Détruit Pernicious Deed de façon incontestable, vous forçant à l'activer immédiatement avec le peu de mana disponible."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Exile l'enchantement sur la pile avant qu'il ne puisse menacer le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens et Boros Aggro & Equipment : X=0 balaie tous les jetons et X=2 ou 3 efface à la fois les attaquants et leurs équipements (Jitte, épées).",
+            "Tinker & Artifact Ramp : détruit les monolithes et accélérateurs artefacts en même temps que les menaces non-indestructibles."
+          ],
+          "unfavorable": [
+            "Azorius Control : faible impact contre un deck qui gagne avec des planeswalkers et des sorts sans permanents à raser.",
+            "Dimir Reanimator : payer X=7 ou 8 pour détruire Archon of Cruelty ou Griselbrand est totalement irréaliste."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

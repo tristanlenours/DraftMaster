@@ -49,7 +49,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Dragonlord Ojutai est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un 5/4 volant intouchable au repos, qui pioche à chaque attaque.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 5,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -164,21 +164,65 @@
         "repeatable-impulse"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher d'Azorius Control arrivant juste après le tour pivot T3.5, Dragonlord Ojutai combine une horloge aérienne 5/4 et un moteur de sélection de cartes à chaque connexion. Sa défense talismanique tant qu'il est dégagé le rend très fiable pour stabiliser puis clore la partie, mais sa fenêtre de vulnérabilité dès qu'il attaque impose de jouer avec du mana ouvert.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de l'engager à l'aveugle au tour 6 face à du mana ouvert : attendez d'avoir un contre-sort (Counterspell, Mana Drain, Force of Will) ou Teferi, Time Raveler en jeu pour couvrir sa phase d'attaque. Contre les decks sans éphémères, attaquez immédiatement pour enchaîner les sélections de 3 cartes et verrouiller la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "protection",
+            "description": "Empêche l'adversaire de lancer des éphémères pendant votre combat, supprimant totalement la fenêtre où Ojutai engagé perd sa défense talismanique."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "protection",
+            "description": "Couvre Ojutai au moment critique où il attaque et devient ciblable par un removal instantané."
+          },
+          {
+            "cardName": "Sword of Feast and Famine",
+            "synergyType": "equipment",
+            "description": "Dégage tous vos terrains après la connexion d'Ojutai, vous permettant de tenir vos contre-sorts ouverts tout en accélérant l'horloge."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
+            "archetype": "Azorius Control",
             "grade": "B",
             "winrateOrScore": "Score 24.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher aérien solide qui protège son propre déploiement et enterre les decks midrange s'il connecte deux fois."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "sweeper",
+            "description": "Ignore la défense talismanique et ne peut pas être contré, nettoyant Ojutai même s'il reste dégagé."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "edict",
+            "description": "Son -2 force le sacrifice sans cibler, contournant complètement la défense talismanique d'Ojutai."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Punit immédiatement Ojutai en éphémère pour un seul mana dès qu'il est déclaré attaquant et engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock et Gruul Stompy, qui peinent à bloquer une 5/4 volante et manquent souvent de removals instantanés propres.",
+            "Green Ramp, dépassé par l'horloge aérienne et la sélection de cartes vers vos contre-sorts."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange et Dimir Tempo, riches en édits, défausse et removals instantanés.",
+            "Miroirs d'Azorius Control dotés de Supreme Verdict et de Swords to Plowshares."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Une 1/2 célérité qui grandit à chaque sort non-créature.",
     "roles": [
       "engine"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.8,
+      "developing": 3.6,
+      "parity": 1.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -78,20 +78,52 @@
         "cast-trigger-you"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec huit sorts légers ou plus, Swiftspear frappe pour deux ou trois dès le tour 2. L'endurance de 2 l'aide à survivre à Bowmasters. Dans un deck de créatures, elle ne fait qu'un point par tour : ne la prenez pas pour sa réputation.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez vos sorts pendant votre propre attaque, avant les blocages ou après selon l'effet voulu. Les Mox comptent comme sorts.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Lightning Bolt",
+            "synergyType": "prouesse",
+            "description": "Trois dégâts plus un pour un mana."
+          },
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "prouesse",
+            "description": "Gratuit, une carte et un dégât."
+          },
+          {
+            "cardName": "Chain Lightning",
+            "synergyType": "prouesse",
+            "description": "Encore un sort à un mana qui dégage la voie."
+          },
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "prouesse",
+            "description": "Un artefact gratuit déclenche aussi la prouesse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Arrête l'attaque et rend de la vie."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "bloqueur",
+            "description": "Un contact mortel qui a déjà pioché."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : pression dès le premier tour"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : trop de bons bloqueurs",
+            "Mono-Green Ramp & Natural Order : une 2/4 la stoppe"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -110,20 +142,75 @@
         "cast-trigger-you"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Attaquant à 1 mana avec célérité et Prouesse (Prowess) qui fait le pont entre Boros Aggro et Izzet Spells & Tempo. Son profil 1/2 lui permet de résister aux pings à 1 dégât (Wrenn and Six, Orcish Bowmasters) tout en menaçant des tours explosifs à 3 ou 4 dégâts dès le T2-T3 grâce aux burns et cantrips peu coûteux du cube. Elle brille d'autant plus que votre courbe de sorts non-créature est basse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la tour 1 pour attaquer tout de suite. Au tour 2 et suivants, lancez vos rituels non-créature (Ponder, Chain Lightning, Thoughtseize) en phase principale pré-combat pour maximiser ses dégâts, mais gardez vos éphémères (Lightning Bolt, Burst Lightning) après la déclaration des bloqueurs pour piéger un bloqueur 2/2 ou 3/3 en combat !",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "synergy",
+            "description": "Éphémère à 1 mana qui déclenche Prowess en combat et ajoute 4 dégâts potentiels d'un coup."
+          },
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "enabler",
+            "description": "Déclenche Prowess pour 0 mana tout en vérifiant si la voie est libre avant de s'engager."
+          },
+          {
+            "cardName": "Chain Lightning",
+            "synergyType": "synergy",
+            "description": "Rituel à 1 mana idéal en pré-combat pour gonfler Swiftspear tout en dégageant un bloqueur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Pression T1 immédiate amplifiée par vos burns, équipements et anti-créatures à 1 mana."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente menace précoce qui grossit gratuitement sur chaque Brainstorm, Ponder et burn."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile proprement pour 1 mana en éphémère avant que Prowess ne prenne de l'ampleur."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "counter",
+            "description": "Son contact mortel tue Swiftspear quelle que soit la taille atteinte grâce à Prowess."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Taxe tous vos sorts non-créature de {1}, étouffant les tours explosifs à plusieurs déclencheurs de Prowess."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : sa célérité T1 et ses pointes de dégâts à 3-4 par tour punissent les mains lentes.",
+            "Sneak Attack / Show and Tell : met une pression très rapide avant l'assemblage du combo."
+          ],
+          "unfavorable": [
+            "Golgari Rock & Survival : la densité d'anti-créatures efficaces et de bloqueurs stoppe vite son effet boule de neige.",
+            "Orzhov Midrange & Recursion : les échanges 1-pour-1 économiques et les jetons d'esprits freinent sa course."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -140,10 +227,52 @@
         "cast-trigger-you"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative. Monastery Swiftspear · 2X2 362 · EN.",
+      "analysis": "Avec huit sorts légers ou plus, Swiftspear frappe pour deux ou trois dès le tour 2. L'endurance de 2 l'aide à survivre à Bowmasters. Dans un deck de créatures, elle ne fait qu'un point par tour : ne la prenez pas pour sa réputation.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez vos sorts pendant votre propre attaque, avant les blocages ou après selon l'effet voulu. Les Mox comptent comme sorts.",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "prouesse",
+            "description": "Trois dégâts plus un pour un mana."
+          },
+          {
+            "cardName": "Chain Lightning",
+            "synergyType": "prouesse",
+            "description": "Encore un sort à un mana qui dégage la voie."
+          },
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "prouesse",
+            "description": "Un artefact gratuit déclenche aussi la prouesse."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Arrête l'attaque et rend de la vie."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "bloqueur",
+            "description": "Un contact mortel qui a déjà pioché."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : pression dès le premier tour",
+            "Contrôle Azorius : oblige à répondre à une carte à un mana"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : trop de bons bloqueurs",
+            "Ramp et Natural Order : une 2/4 la stoppe"
+          ]
+        }
+      }
     }
   }
 }

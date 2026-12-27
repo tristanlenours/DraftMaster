@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
+    "summary": "Trois cartes en main, deux remises au-dessus, pour un mana.",
     "roles": [
       "card_advantage"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.4,
+      "developing": 3.4,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,47 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec une fetchland, deux mauvaises cartes repartent dans la bibliothèque : c'est presque un Ancestral Recall. Sans moyen de mélanger, on repioche ce qu'on a rendu. La carte la plus technique du bleu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la pour le moment où vous avez une fetchland et deux cartes inutiles. Elle cache aussi une bonne carte d'une défausse adverse.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Efface les deux cartes remises."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "main",
+            "description": "Remet un monstre pioché dans le deck pour Oath ou Tinker."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "sélection",
+            "description": "Les deux cartes remises sont vues par son -2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches pour un mana dépensé."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "En face, vous piochez une carte et en rendez deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : trouve la seconde moitié"
+          ],
+          "unfavorable": [
+            "Roues & Punition de Pioche : Narset la retourne contre vous",
+            "Boros / Red Aggro & Initiative : un mana sans effet sur la table"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,20 +131,75 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Brainstorm est le cantrip bleu le plus technique du cube : pour {U} en éphémère, il creuse trois cartes et en repose deux sur le dessus de la bibliothèque, ce qui devient un véritable Ancestral Recall de sélection dès qu'il est couplé à un fetchland pour mélanger les deux cartes inutiles. Dans cedric_cube, il est indispensable pour cacher une cible de Show and Tell ou de Tinker, protéger ses cartes clés contre Thoughtseize ou configurer un Miracle (Terminus, Bonfire of the Damned). Joué sans moyen de mélanger, il risque toutefois de vous « Brainstorm-lock » pendant deux tours.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de lancer Brainstorm au tour 1 sans raison urgente : attendez d'avoir un fetchland (Scalding Tarn, Polluted Delta, Flooded Strand, etc.) ou un tuteur pour mélanger les deux cartes excédentaires (terrains en trop, cartes mortes). Contre Noir, lancez Brainstorm en réponse à Thoughtseize ou Inquisition of Kozilek pour cacher vos deux meilleures cartes sur le dessus de votre bibliothèque ! Si vous jouez Tinker, reposer Blightsteel Colossus sur le dessus de la bibliothèque permet de le remettre dans le deck pour le tutoriser.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "Mélange",
+            "description": "Sacrifier un fetchland juste après Brainstorm mélange les deux pires cartes de votre main, générant un énorme avantage de qualité."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Combo",
+            "description": "Permet de replacer Terminus de votre main sur le dessus de la bibliothèque pendant le tour adverse ou avant votre étape de pioche pour le lancer à son coût de Miracle ({W})."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Payoff",
+            "description": "Génère un jeton Élémentaire en éphémère pour {U} tout en sculptant votre main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Assemble la paire moteur + monstre et cache vos pièces clés contre la défausse noire T1."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Cantrip éphémère à 1 mana qui déclenche Young Pyromancer, Thing in the Ice et optimise chaque pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Lancés en réponse à Brainstorm, ils infligent 3 dégâts (un par carte piochée) et créent une Armée 3/3 pour seulement 2 manas !"
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-Pioche",
+            "description": "Réduit Brainstorm à piocher une seule carte (ou zéro si vous avez déjà pioché ce tour-ci) tout en vous obligeant quand même à reposer deux cartes sur le dessus !"
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Anti-Pioche",
+            "description": "En réponse à Brainstorm, remplace vos pioches par des jetons Trésor pour l'adversaire tout en vous forçant à reposer deux cartes de votre main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Golgari Rock : cache vos cartes clés en réponse à Thoughtseize, Hymn to Tourach et Liliana.",
+            "Decks midrange lents : offre une constance inégalée pour trouver exactement la réponse ou la pièce de combo au tour pivot."
+          ],
+          "unfavorable": [
+            "Dimir Tempo (Orcish Bowmasters, Narset, Hullbreacher, Leovold) : ces cartes transforment Brainstorm en catastrophe si vous le lancez sans vigilance.",
+            "Boros Aggro avec Thalia, Guardian of Thraben : taxé à {1}{U}, le cantrip perd beaucoup de fluidité."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -223,10 +305,52 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Brainstorm · SLP 1 · EN.",
+      "analysis": "Avec une fetchland, deux mauvaises cartes repartent dans la bibliothèque : c'est presque un Ancestral Recall. Sans moyen de mélanger, on repioche ce qu'on a rendu. La carte la plus technique du bleu.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la pour le moment où vous avez une fetchland et deux cartes inutiles. Elle cache aussi une bonne carte d'une défausse adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Efface les deux cartes remises."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "main",
+            "description": "Remet un monstre pioché dans le deck pour Oath ou Tinker."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "sélection",
+            "description": "Les deux cartes remises sont vues par son -2."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches pour un mana dépensé."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "En face, vous piochez une carte et en rendez deux."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : cache vos meilleures cartes",
+            "Sneak and Show : trouve la seconde moitié"
+          ],
+          "unfavorable": [
+            "Roues et restriction de pioche : Narset la retourne contre vous",
+            "Gobelins et jetons : un mana sans effet sur la table"
+          ]
+        }
+      }
     }
   }
 }

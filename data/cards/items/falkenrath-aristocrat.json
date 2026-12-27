@@ -49,7 +49,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.7).",
+    "summary": "Quatre dégâts volants célérité, presque impossibles à arrêter.",
     "roles": [
       "beater"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.8,
+      "parity": 4.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -77,21 +77,76 @@
         "free-sacrifice-outlet"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher agressif à 4 manas combinant vol, célérité, 4 de force et un outlet de sacrifice gratuit donnant l'indestructible. Au Tour Pivot de ce cube, elle met immédiatement sous pression les 46 planeswalkers et punit les sweepers de destruction (Wrath of God, Damnation, Supreme Verdict), tout en servant de moteur central dans Rakdos Sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la sur un plateau contenant déjà une créature récursive ou des jetons pour la rendre immédiatement indestructible face aux removals de destruction et aux bloqueurs volants. Si vous sacrifiez un Humain (comme Bloodsoaked Champion), elle gagne un marqueur +1/+1 définitif qui accélère drastiquement le compte à rebours.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "recursion",
+            "description": "Fournit un corps récursif gratuit à chaque landfall pour rendre Falkenrath Aristocrat indestructible à volonté."
+          },
+          {
+            "cardName": "Bloodsoaked Champion",
+            "synergyType": "recursion",
+            "description": "Est à la fois un Humain (donnant un marqueur +1/+1 à l'Aristocrat) et une créature récursive via Raid pour répéter l'opération."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "token_generator",
+            "description": "Crée un jeton Serpent à chaque entretien, garantissant un bouclier indestructible permanent pour Falkenrath Aristocrat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "D+",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
             "winrateOrScore": "Score 19.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Outlet de sacrifice gratuit et finisher évasif idéal pour clore les parties après une courbe basse."
+          },
+          {
+            "colors": [
+              "R",
+              "W",
+              "B"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.7",
+            "comment": "Très forte en Mardu Aggro grâce aux nombreux Humains blancs qui la font grossir définitivement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile_removal",
+            "description": "Exile Falkenrath Aristocrat pour 1 mana en contournant totalement sa capacité d'indestructible."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "sweeper",
+            "description": "Réduit son endurance à 0 via -X/-X, ce qui contourne l'indestructible et nettoie aussi ses créatures à sacrifier."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "exile_removal",
+            "description": "Exile Falkenrath Aristocrat en Flash même si vous avez des créatures prêtes à être sacrifiées."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (la célérité et l'indestructible punissent Supreme Verdict, Wrath of God et les planeswalkers)",
+            "Golgari Rock & Survival (difficile à gérer avec les removals de destruction classiques comme Abrupt Decay ou Assassin's Trophy)"
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Recursion (Swords to Plowshares, Solitude et Toxic Deluge ignorent l'indestructible)",
+            "Dimir Reanimator (un attaquant 4/1 au T4 ne fait pas le poids face à un monstre réanimé T2)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

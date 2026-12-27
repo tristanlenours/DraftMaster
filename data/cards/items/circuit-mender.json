@@ -41,7 +41,7 @@
     "titou_arena_peasant_plus"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Un bloqueur, deux points de vie et une carte à son départ.",
     "roles": [
       "card_advantage"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 3.8,
+      "parity": 3.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,73 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature artefact 2/3 pour {3} qui fait gagner 2 PV à l'arrivée et piocher une carte dès qu'elle quitte le champ de bataille, Circuit Mender est un bloqueur de stabilisation qui se remplace systématiquement. Sa force réelle dans ce cube vient de la formulation « quitte le champ de bataille » : elle pioche aussi bien sur un blink (Ephemerate, Flickerwisp, Restoration Angel), un sacrifice (Goblin Bombardment, Tinker) qu'un exil (Swords to Plowshares). Sans synergie blink ou sacrifice, son impact au tour pivot T3 reste cependant modeste face aux menaces de niveau Vintage Unpowered.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Circuit Mender au T3 contre aggro pour encaisser une attaque, gagner 2 PV et piocher en mourant au combat ou sur un removal. Dans Azorius Blink, ciblez-le avec Ephemerate ou Flickerwisp : vous piochez immédiatement quand il quitte la table puis regagnez 2 PV quand il revient ! Dans un deck artefacts, sacrifiez-le à Tinker ou Goblin Bombardment pour transformer l'opération en avantage de cartes pur.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Moteur de Blink",
+            "description": "Fait quitter puis revenir Circuit Mender deux fois (avec le Rebond) pour un total de 2 cartes piochées et 4 points de vie pour 1 seul mana blanc."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Sacrifice sans perte de carte",
+            "description": "Sacrifier Circuit Mender pour Tinker déclenche sa pioche et annule le désavantage en cartes du tuteur."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink & Tempo",
+            "description": "Blink Circuit Mender en éphémère pour piocher une carte, gagner 2 PV et embusquer un attaquant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Chaque blink déclenche à la fois la pioche (sortie) et le gain de 2 PV (entrée), stabilisant le board tout en rechargeant la main."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Bon corps de valeur à sacrifier à Goblin Bombardment ou Falkenrath Aristocrat pour piocher et temporiser."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-pioche",
+            "description": "Punit la pioche de sortie de Circuit Mender si elle a lieu en dehors de votre étape de pioche."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Anti-gain de vie",
+            "description": "Annule le gain de 2 points de vie d'arrivée, réduisant son rôle défensif contre aggro rouge."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Restriction de pioche",
+            "description": "Empêche la pioche si Circuit Mender quitte le champ de bataille pendant votre tour après votre étape de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : bloque les petits attaquants, amortit le burn de 2 PV et se remplace au combat ou sur un removal."
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell et Dimir Reanimator : beaucoup trop lent et sans pression face aux combos du tour 2–3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.1).",
+    "summary": "Vos sorts coûtent moins, les leurs coûtent plus.",
     "roles": [
       "beater"
     ],
@@ -55,9 +55,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.4,
       "behind": 3.4
     }
   },
@@ -73,19 +73,68 @@
         "cycle-rav-guildmaster"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Grand Arbiter Augustin IV est un seigneur fiscal Azorius à 4 manas qui crée un différentiel de deux manas sur chaque échange : vos sorts blancs et bleus coûtent {1} de moins (et les bicolores {2} de moins !) tandis que tous les sorts adverses coûtent {1} de plus. Bien qu'il n'ait qu'un corps 2/3 fragile sans effet immédiat à l'arrivée, s'il survit ne serait-ce qu'un tour autour du tour pivot, il dérègle complètement la courbe adverse et accélère vos planeswalkers et sweepers.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de poser Grand Arbiter Augustin IV au tour 4 sur un plateau vide contre un deck rouge ou noir qui a 2 manas ouverts : attendez plutôt d'avoir un contre-sort (Mana Drain, Counterspell) ou une protection, ou utilisez-le au tour 5 pour enchaîner directement avec un sort blanc/bleu à coût réduit. N'oubliez pas que les sorts à la fois blancs ET bleus (comme Teferi, Time Raveler ou Supreme Verdict) bénéficient des deux réductions et coûtent {2} incolores de moins !",
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
+            "archetype": "Azorius Control",
             "grade": "B-",
             "winrateOrScore": "Score 23.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélère vos planeswalkers et contre-sorts tout en taxant les menaces adverses dans les matchs midrange et contrôle."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "C+",
+            "winrateOrScore": "Score 23.1",
+            "comment": "Réduit le coût de vos créatures blanches/bleues tout en ralentissant les réponses adverses, mais reste fragile au removal."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "payoff",
+            "description": "Ne coûte plus que {W}{U} grâce aux deux réductions d'Augustin et verrouille encore davantage le tempo adverse."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "engine",
+            "description": "Empile une taxe de {2} sur tous les sorts non-créatures adverses, rendant les contre-sorts et combos presque impossibles à lancer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Spells & Tempo (la taxe de {1} sur chaque cantrip et contre-sort brise totalement leur séquence de sorts)",
+            "Sneak Attack / Show and Tell (ralentit d'un tour leurs tuteurs et moteurs de combo tout en facilitant vos contre-sorts)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (souvent trop lent au tour 4 et meurt instantanément sur le moindre burn à 3 dégâts)",
+            "Dimir Tempo & Disruption (les removals peu coûteux punissent durement un investissement de 4 manas sans ETB)"
+          ]
+        },
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Élimine Augustin (3 d'endurance) pour seulement 2 manas malgré la taxe, générant un gros gain de tempo."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Augustin pour 2 manas malgré la taxe avant que vous ne puissiez rentabiliser la réduction de coût."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "removal",
+            "description": "Peut être évoqué en payant simplement la taxe de {1} pour tuer Augustin et éventuellement une autre créature."
           }
         ]
       },

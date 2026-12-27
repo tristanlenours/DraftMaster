@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Une 10/10 indestructible qui exile deux permanents au lancement et vingt cartes par attaque.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 1.4,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sans doute le Titan Eldrazi le plus polyvalent de ce cube, Ulamog, la Faim incessante est indestructible, exile deux permanents dès son lancement et meule 20 cartes à chaque attaque pour tuer en deux phases de combat. Contrairement aux anciens Eldrazi, il n'a PAS de déclencheur de remélange du cimetière : il fonctionne donc aussi bien en Dimir Reanimator qu'en Sneak Attack / Show and Tell, Channel ou Ramp !",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Exploitez sa compatibilité unique avec le cimetière (Entomb + Reanimate/Animate Dead) autant qu'avec Sneak Attack, Show and Tell ou Channel. Si vous le lancez avec Channel ou du ramp, son déclencheur d'exil de deux permanents se résout même s'il est contré, ce qui garantit un 2-pour-1 immédiat sur les terrains ou bloqueurs clés adverses.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Ramène Ulamog au tour 2 sans le problème du remélange du cimetière (attention aux 10 points de vie perdus !), pour une 10/10 indestructible quasi ingérable."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Attaque immédiatement pour exiler les 20 premières cartes de la bibliothèque adverse (souvent plus de la moitié du deck en 40 cartes !)."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "combo",
+            "description": "Lance Ulamog dès le tour 2–3 en exilant immédiatement deux terrains adverses, verrouillant instantanément la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Indestructible et tue à la meule en deux attaques même face à des bloqueurs infinis ou du gain de vie."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Contrairement à Kozilek et Emrakul, Ulamog reste au cimetière et peut être réanimé normalement dès le tour 2 !"
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Contourne l'indestructibilité en exilant Ulamog pour un mana avant qu'il ne puisse attaquer et meuler 20 cartes."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Coupe net toute tentative de triche via Reanimate, Sneak Attack ou Show and Tell en exilant Ulamog en Flash."
+          },
+          {
+            "cardName": "Gilded Drake",
+            "synergyType": "counter",
+            "description": "Échange votre 10/10 indestructible contre une 3/3 Vol pour seulement 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival : l'indestructibilité rend les removals noirs/verts destructeurs inutiles, et la meule de 20 cartes ignore les bloqueurs.",
+            "Selesnya Tokens & Anthems : même un mur de jetons ne bloque pas l'exil de 20 cartes par attaque en deck de 40 cartes."
+          ],
+          "unfavorable": [
+            "Azorius Control : dispose de Swords to Plowshares, Solitude, Path to Exile et Containment Priest pour répondre proprement.",
+            "Boros Aggro & Equipment : reste une carte morte si votre moteur de triche ou de réanimation est perturbé."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,10 +157,58 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show. Ulamog, the Ceaseless Hunger · CMM 1059 · EN.",
+      "analysis": "Deux attaques vident la bibliothèque. Le lancement règle deux problèmes, contré ou non. Triché, il lui reste l'indestructible et l'attaque.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-le si vous avez dix manas : les deux exils valent le prix. Après la seconde attaque, l'adversaire perd à sa prochaine pioche.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "mana",
+            "description": "Au tour 2 avec dix points de vie."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Dix dégâts et vingt cartes."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Dix manas au tour 6."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Triché, il part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux exils incontrables",
+            "Ramp et Natural Order : indestructible",
+            "Cinq couleurs et légendes : exile deux terrains"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lent sans triche",
+            "Tempo Dimir : contrent la triche"
+          ]
+        }
+      }
     }
   }
 }

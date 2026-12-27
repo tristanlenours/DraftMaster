@@ -71,7 +71,8 @@ describe("choosing voices", () => {
   it("lets each card speak before one speaks twice, and never repeats a voice", () => {
     const pack = voicesForPack(["Karakas", "Sol Ring", "Mana Crypt", "Forest"]);
 
-    expect(pack.map(({ name }) => name)).toEqual(["Karakas", "Sol Ring", "Karakas"]);
+    expect(pack.map(({ name }) => name)).toEqual(["Karakas", "Sol Ring", "Karakas", "Sol Ring"]);
+    expect(new Set(pack.map(({ voice }) => voice)).size).toBe(pack.length);
   });
 
   it("falls back on a principle that stays the same for a given pack", () => {

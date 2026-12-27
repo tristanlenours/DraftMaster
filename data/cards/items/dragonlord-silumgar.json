@@ -50,7 +50,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Dragonlord Silumgar est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Vole la meilleure créature ou le meilleur planeswalker adverse.",
     "roles": [
       "synergy_enabler"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -163,21 +163,76 @@
         "theft"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Dragonlord Silumgar est un stabilisateur de fin de partie taillé pour l'environnement midrange d'attrition de ce cube, où 46 planeswalkers et de nombreux monstres trichés (Reanimate, Sneak Attack, Natural Order) dominent les tables. À 6 manas, il arrive après le tour pivot (T3-T4) pour retourner instantanément la partie en volant la meilleure menace adverse tout en laissant un bloqueur 3/5 vol contact mortel. Sa fragilité reste que son contrôle disparaît s'il quitte le champ de bataille, exposant votre plan à un removal rapide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Silumgar comme réponse décisive à un planeswalker prêt à lancer son ultime ou à un monstre réanimé, plutôt que de le jouer à vide pour voler une créature mineure. Si vous volez un planeswalker adverse, activez immédiatement sa capacité de loyauté avant que l'adversaire ne puisse répondre avec un removal sur Silumgar. Protégez-le avec un contre-sort (Counterspell, Force of Will) ou clignotez-le avec Flickerwisp pour changer de cible en cours de partie.",
+        "keySynergies": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Protège Silumgar dès le tour où vous tapez 6 manas, verrouillant ainsi le vol de la menace adverse."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "blink",
+            "description": "En Esper, permet de clignoter Silumgar pour relâcher une cible devenue obsolète et voler une menace adverse plus dangereuse."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Nettoie la main adverse de ses removals ou contre-sorts avant de résoudre Silumgar en toute sécurité."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.6",
+            "comment": "Excellent sommet de courbe pour reprendre l'avantage contre les decks Ramp, Reanimator et Planeswalkers."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
             "grade": "B",
             "winrateOrScore": "Score 24.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Splash noir très rentable en Esper Control pour punir les planeswalkers et les gros thons adverses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Silumgar pour un seul mana blanc en éphémère, rendant immédiatement le permanent volé à son propriétaire."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "removal",
+            "description": "Peut être évoquée gratuitement pour exiler Silumgar et récupérer le monstre ou le planeswalker volé sans perdre de tempo."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterspell",
+            "description": "Échange un sort à 2 manas contre un dragon à 6 manas, créant un énorme différentiel de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order (vole facilement un Craterhoof, un Titan ou un planeswalker clé tout en bloquant au sol et dans les airs)",
+            "Azorius Control / Superfriends (punit sévèrement les 46 planeswalkers du cube, parfois en déclenchant leur ultime à votre profit)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (trop lent à 6 manas face à une courbe agressive qui menace de tuer au T4)",
+            "Azorius Blink & ETB Value (Swords to Plowshares, Solitude et les effets de blink annulent le vol de permanent)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -51,7 +51,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.3).",
+    "summary": "Une 7/5 et deux sorts gratuits, le tout avec célérité.",
     "roles": [
       "premium_removal"
     ],
@@ -59,10 +59,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 5,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -77,22 +77,66 @@
         "cast-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Maelstrom Wanderer est le payoff ultime des decks Temur Ramp : pour 8 manas, il déclenche deux Cascades jusqu'au coût 7 (qui se résolvent même s'il est contré) et donne la célérité à toute votre armée, créant des tours explosifs capables de tuer sur-le-champ. Contrairement aux monstres de Reanimator ou Sneak Attack, il exige impérativement d'être lancé (Cascade est un déclencheur de lancement), ce qui le réserve aux decks dotés d'une forte accélération de mana et d'une densité élevée de sorts proactifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne mettez jamais Maelstrom Wanderer dans un deck Sneak Attack ou Reanimator : tricher son arrivée en jeu sans le lancer vous prive totalement de ses deux Cascades. Avant de le lancer, utilisez Brainstorm ou Sensei's Divining Top pour placer deux bombes coûteuses (planeswalkers, gros monstres, sorts de valeur) au sommet de votre bibliothèque. Évitez de le jouer dans une liste remplie de contre-sorts ou de sorts à X qui gaspilleraient ses cascades.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "setup",
+            "description": "Permet de replacer deux cartes à fort impact (coût ≤7) sur le dessus de la bibliothèque juste avant de lancer Maelstrom Wanderer."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "ramp",
+            "description": "Fournit l'explosion de mana verte nécessaire pour lancer Maelstrom Wanderer dès le tour 4-5."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "ramp",
+            "description": "Accélère massivement vers les 8 manas tout en restant une cible de ramp utile si vous ne touchez pas d'elfes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "C-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
             "winrateOrScore": "Score 20.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sommet de courbe spectaculaire en Temur Ramp qui génère un 3-pour-1 immédiat insensible aux contre-sorts classiques."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Empêche totalement de lancer les deux sorts exilés par Cascade, neutralisant l'essentiel de la puissance de la carte."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax",
+            "description": "Retarde le lancement à 8 manas et taxe de {1} tout sort non-créature révélé par les cascades."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Élimine la 7/5 célérité pour 1 mana (mais n'empêche pas les deux cascades déjà résolues)."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (les deux cascades au lancement débordent les contre-sorts uniques et la célérité punit les planeswalkers)",
+            "Orzhov Midrange & Recursion (génère trois menaces en un seul sort, submergeant les removals 1-pour-1)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (8 manas tricolores arrivent bien trop tard face à une sortie aggro rapide)",
+            "Sneak Attack / Show and Tell (beaucoup plus lent à assembler que les combos tour 2-3 du cube)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -109,10 +153,58 @@
         "cast-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Maelstrom Wanderer · CMM 684 · EN.",
+      "analysis": "Trois cartes pour huit manas, et sept dégâts immédiats. Un contre n'arrête que la créature : les deux cascades ont lieu. Trichée, elle perd les cascades mais donne encore la célérité.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-la dès huit manas. Évitez les contres et les sorts à X dans le deck.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Huit manas au tour 5."
+          },
+          {
+            "cardName": "Time Warp",
+            "synergyType": "cascade",
+            "description": "Une seconde attaque aussitôt."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "cascade",
+            "description": "Une armée avec célérité."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "triche",
+            "description": "Verte : une 7/5 célérité au tour 4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Huit manas offerts, malgré les cascades."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les cascades sont acquises."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trois menaces pour un contre",
+            "Blink et Kiki-Jiki : gagne la partie longue",
+            "Temur toucheterre : sept points immédiats"
+          ],
+          "unfavorable": [
+            "Grixis Storm : huit manas",
+            "Gobelins et jetons : trop lente"
+          ]
+        }
+      }
     }
   }
 }

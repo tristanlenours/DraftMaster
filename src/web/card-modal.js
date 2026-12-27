@@ -261,6 +261,28 @@ function configureComparisonPane(pane, status, isCurrent, onSelect) {
       };
 }
 
+const VERDICTS = { adopter: "à adopter", tester: "à essayer", passer: "à laisser" };
+
+/** The studied verdict about a suggested card, whichever side of the comparison is shown. */
+function renderCuratorNote(suggestedCard, cubeKey) {
+  const slot = document.getElementById("modal-curator-note");
+  const curatorNote = state.cubesSuggestions[cubeKey]?.maybeboard?.find(
+    ({ card }) => card.name === suggestedCard.name,
+  )?.curatorNote;
+  slot.hidden = !curatorNote;
+  if (!curatorNote) return;
+  slot.dataset.verdict = curatorNote.verdict;
+  const verdict = document.createElement("b");
+  verdict.textContent = `${getCardDisplayName(suggestedCard, state.cardLanguage)}, ${VERDICTS[curatorNote.verdict]} :`;
+  slot.replaceChildren(verdict, ` ${curatorNote.note}`);
+}
+
+/** Shows a section with its text, or hides it: an empty sentence teaches nothing. */
+function fillSection(sectionId, textId, text) {
+  document.getElementById(sectionId).hidden = !text;
+  document.getElementById(textId).textContent = text || "";
+}
+
 // Open Educational Card Detail Modal with Bidirectional Upgrade Switcher
 export function openCardModal(card, comparisonOverride) {
   const cardChanged = state.selectedCard?.name !== card.name;
@@ -590,6 +612,7 @@ export function openCardModal(card, comparisonOverride) {
       if (elements.modalUpgradeReason) {
         elements.modalUpgradeReason.textContent = comparison.proposal.reason;
       }
+      renderCuratorNote(comparison.suggCard, cubeKey);
 
       // Badges (Nouveauté & CubeCobra Benchmark)
       const isRecent = Boolean(
@@ -717,6 +740,7 @@ export function openCardModal(card, comparisonOverride) {
       if (elements.modalUpgradeMultiTargetsWrap)
         elements.modalUpgradeMultiTargetsWrap.hidden = true;
       if (elements.modalUpgradeReason) elements.modalUpgradeReason.textContent = mb.rationale;
+      renderCuratorNote(comparison.suggCard || mb.card, cubeKey);
 
       const isRecent = Boolean(mb.isRecent || (mb.releaseYear && mb.releaseYear >= 2023));
       if (elements.modalUpgradeRecencyPill) {
@@ -797,11 +821,10 @@ export function openCardModal(card, comparisonOverride) {
     }
   });
 
-  // "Comment la jouer"
-  elements.modalPedagogyPlay.textContent =
-    pedagogy?.howToPlay ||
-    analysis?.analysis ||
-    `Dans ce cube, ${card.name} joue un rôle tactique essentiel sur courbe de mana.`;
+  // What the card is, its role in this cube, then how to play it
+  fillSection("modal-summary-section", "modal-card-summary", card.objectiveAnalysis?.summary);
+  fillSection("modal-cube-role-section", "modal-cube-role", analysis?.analysis);
+  fillSection("modal-pedagogy-section", "modal-pedagogy-play", pedagogy?.howToPlay);
 
   // Archetypes breakdown table
   renderModalArchetypeRows(card, analysis);
@@ -828,6 +851,8 @@ export function openCardModal(card, comparisonOverride) {
 // Render Modal Archetype breakdown table
 function renderModalArchetypeRows(card, analysis) {
   elements.modalArchetypeRows.innerHTML = "";
+  document.getElementById("modal-archetype-section").hidden = !analysis;
+  if (!analysis) return;
   const rows = analysis?.pedagogy?.archetypeFit;
 
   if (rows && rows.length > 0) {
@@ -851,10 +876,15 @@ function renderModalArchetypeRows(card, analysis) {
     const pipsHtml = renderGuildPips(card.colors || []);
     const tier = analysis?.tier || "B";
     const metaBonus = analysis?.metaBonus ?? analysis?.scoreModifier ?? 0;
+    const known = state.cubesMeta[state.activeCubeKey]?.archetypes || [];
+    const decks = known
+      .filter(({ id }) => analysis.archetypes?.includes(id))
+      .map(({ name }) => name)
+      .join(" · ");
     tr.innerHTML = `
       <td class="deck-cell">
         <span class="guild-mana-pips">${pipsHtml}</span>
-        <span>${(analysis?.archetypes && analysis.archetypes[0]) || "Archétype Principal"}</span>
+        <span>${escapeHtml(decks || "Carte utile à plusieurs decks")}</span>
       </td>
       <td><span class="table-grade-badge tier-${toTierCssClass(tier)}-row">${tier}</span></td>
       <td style="font-weight: 700; color: var(--tier-s);">Bonus Méta ${metaBonus >= 0 ? "+" : ""}${metaBonus}</td>

@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Path to Exile est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Exile n'importe quelle créature pour un mana ; l'adversaire gagne un terrain de base.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 7.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.6,
+      "developing": 4.2,
+      "parity": 4.2,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -145,20 +145,44 @@
         "removal-exile"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le terrain offert coûte cher au tour 2 et rien au tour 7. Contre un géant réanimé, la question ne se pose pas. Beaucoup de decks jouent peu de terrains de base, donc le cadeau est parfois vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Évitez d'exiler un elfe au premier tour, sauf si la partie en dépend. Gardez-le pour la créature qui gagne.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Un second exil pour trois manas."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "pression",
+            "description": "La voie est libre pour l'équipement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Skrelv, Defector Mite",
+            "synergyType": "protection",
+            "description": "Le défense talismanique contre le blanc suffit."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Même parade."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : un mana contre leur tour entier",
+            "Mono-Blue / Colorless Artifacts & Tinker : exile Blightsteel",
+            "Mono-Green Ramp & Natural Order : retire le géant"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucune cible",
+            "Boros / Red Aggro & Initiative : une carte pour un sort à un mana"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -177,20 +201,75 @@
         "removal-exile"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Path to Exile est un anti-bête instantané d'exil à {W}, indispensable dans un cube rempli de monstres de Réanimator, Sneak Attack, Tinker (Blightsteel Colossus, Griselbrand, Archon of Cruelty) et de menaces récursives. Offrir un terrain de base engagé à l'adversaire est un vrai coût aux tours 1-2 car cela l'accélère vers le tour pivot T3-T4, mais c'est un prix dérisoire face à un monstre triché ou en milieu de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de lancer Path to Exile sur un mana dork au tour 1 sauf urgence absolue : vous remplaceriez une créature fragile par un terrain permanent. Réservez-le en priorité pour les menaces que l'exil punit (Blightsteel Colossus, Wurmcoil Engine, Uro, Griselbrand) ou utilisez-le en fin de tour / réponse à un équipement. En cas de désespoir de mana, vous pouvez même exiler l'un de vos propres jetons pour chercher un terrain de base !",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Permet de rejouer Path to Exile depuis le cimetière en éphémère pour seulement 3 manas au total."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "combo",
+            "description": "Lancé en Flash en réponse à Path to Exile, Opposition Agent vous permet de fouiller la bibliothèque adverse et d'exiler sa meilleure carte au lieu de lui donner un terrain !"
+          },
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "recursion",
+            "description": "Rejoue gratuitement Path to Exile en éphémère tout en posant une 5/6 pour stabiliser le plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Exil inconditionnel à 1 mana pour répondre aux menaces indestructibles et récursives."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Complète Swords to Plowshares pour ne jamais perdre sur une menace triché tôt."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le blanc en réponse et fait échouer Path to Exile."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "countermagic",
+            "description": "Protège une menace clé (ex. Show and Tell / Consecrated Sphinx) contre votre exil à 1 mana."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "protection",
+            "description": "Sa protection contre le joueur choisi empêche totalement de le cibler avec Path to Exile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator : exiler un Griselbrand ou Archon of Cruelty pour {W} empêche toute nouvelle réanimation.",
+            "Tinker & Artifact Ramp : gère proprement Blightsteel Colossus (indestructible) et Wurmcoil Engine sans déclencher les jetons à la mort."
+          ],
+          "unfavorable": [
+            "Green Ramp & Natural Order : donner un terrain supplémentaire tôt accélère encore plus leurs menaces à 5-6 manas.",
+            "Azorius Control : peu de cibles pertinentes, souvent une carte morte contre les decks basés sur les planeswalkers."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -208,10 +287,48 @@
         "removal-exile"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative, Contrôle Azorius. Path to Exile · OTP 6 · EN.",
+      "analysis": "Le terrain offert coûte cher au tour 2 et rien au tour 7. Contre un géant réanimé, la question ne se pose pas. Beaucoup de decks jouent peu de terrains de base, donc le cadeau est parfois vide.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Évitez d'exiler un elfe au premier tour, sauf si la partie en dépend. Gardez-le pour la créature qui gagne.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Un second exil pour trois manas."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "pression",
+            "description": "La voie est libre pour l'équipement."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Skrelv, Defector Mite",
+            "synergyType": "protection",
+            "description": "Le défense talismanique contre le blanc suffit."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Même parade."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : un mana contre leur tour entier",
+            "Tinker et artefacts : exile Blightsteel",
+            "Ramp et Natural Order : retire le géant"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucune cible",
+            "Gobelins et jetons : une carte pour un sort à un mana"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Chemin vers l'exil",

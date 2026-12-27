@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Edric, Spymaster of Trest est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 qui fait piocher une carte par créature qui touche l'adversaire.",
     "roles": [
       "synergy_enabler"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -156,21 +156,76 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de pioche explosif en Simic Tempo ou Bant Tokens, Edric transforme chaque petit attaquant évasif ou mana dork en source de cartes dès le tour 3 (juste avant le tour pivot T3.5). En 1v1, sa capacité ne profite qu'à vous (contrairement au multijoueur), mais son corps fragile 2/2 et son absence d'impact immédiat sur un plateau vide limitent son plancher quand vous êtes sur la défensive.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne posez jamais Edric tour 3 sur un plateau vide contre un deck interactif : déployez d'abord des créatures à 1-2 manas (mana dorks, volants, jetons) pour piocher immédiatement le tour où il arrive en jeu. En phase principale 2, gardez idéalement un contre-sort léger (Daze, Spell Pierce) pour le protéger, ou acceptez qu'il absorbe un removal après vous avoir déjà fait piocher 2 à 3 cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "accélérateur_évasif",
+            "description": "Accélère Edric dès le tour 2 tout en offrant un attaquant avec le vol prêt à connecter dès qu'il touche la table."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "attaquant_évasif",
+            "description": "Attaquant imblocable et quasi impossible à cibler qui garantit une carte piochée par tour aux côtés d'Edric."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "producteur_jetons",
+            "description": "Génère un flot continu de jetons Fée 1/1 vol qui transforment Edric en usine à cartes en Sultai Tempo."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B-",
             "winrateOrScore": "Score 23.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Transforme vos accélérateurs et créatures évasives en moteur de pioche pour enchaîner contres et menaces."
+          },
+          {
+            "colors": [
+              "G",
+              "W",
+              "U"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B",
+            "winrateOrScore": "Score 23.2",
+            "comment": "Excellent splash bleu dans un deck large en jetons volants pour recharger la main d'un coup."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "anti_pioche",
+            "description": "Punit violemment chaque carte piochée via Edric en tuant vos petits attaquants (et Edric lui-même) tout en gonflant son Armée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal_économique",
+            "description": "Élimine Edric (2/2) en éphémère avant l'étape des blessures de combat pour un seul mana, vous privant de toute pioche."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "sweeper",
+            "description": "Rase d'un coup Edric et la meute de petits attaquants dont il dépend pour fonctionner."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (peu de bloqueurs au sol et en l'air, submergé par le flot de cartes dès T3)",
+            "Golgari Rock & Survival (les échanges 1-pour-1 ne suivent pas le rythme de pioche d'Edric)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (Orcish Bowmasters et removals à bas coût cassent le moteur avant la pioche)",
+            "Boros Aggro & Equipment (Edric ne bloque pas bien et vous force à courir plutôt qu'à stabiliser)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -185,10 +240,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Edric, Spymaster of Trest · CNS 187 · EN.",
+      "analysis": "Avec trois petits attaquants, trois cartes au tour 4. Fragile, et sans effet sur une table bloquée. Excellent avec des elfes et des volants.",
       "tier": "B-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attaquez avec tout ce qui passe. Posez-le le tour où les attaquants sont prêts.",
+        "keySynergies": [
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "évasion",
+            "description": "Une carte par Fée."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "évasion",
+            "description": "Une carte garantie."
+          },
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "courbe",
+            "description": "Edric au tour 2, une carte au tour 3."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "évasion",
+            "description": "Un elfe qui passe et pioche."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche sur lui, une autre par carte."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : beaucoup de cartes, peu de bloqueurs",
+            "Temur toucheterre : même chose",
+            "Grixis Storm : trouve les réponses en attaquant"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop de bloqueurs",
+            "Sacrifice et récursion : petits dégâts"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Edric, Spymaster of Trest",

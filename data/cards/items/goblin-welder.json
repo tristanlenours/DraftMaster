@@ -44,7 +44,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Échange chaque tour un artefact en jeu contre un artefact du cimetière.",
     "roles": [
       "engine"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.4,
+      "developing": 4.8,
+      "parity": 4.6,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,59 @@
         "recursion"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un Mox devient Portal to Phyrexia, Battlesphere ou Wurmcoil Engine, à condition que le géant soit déjà au cimetière. Un mana pour le moteur le plus fort des artefacts rouges. Il peut aussi défaire la table adverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour, puis remplissez le cimetière. Activez en fin de tour adverse ou en réponse à une destruction. Visez aussi l'adversaire : échangez son meilleur artefact contre son pire.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D",
-            "winrateOrScore": "Score 18.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "échange",
+            "description": "Trois créatures sacrifiées en face pour un Mox."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "cimetière",
+            "description": "Place exactement la bonne cible."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "échange",
+            "description": "Cinq corps au tour 3."
+          },
+          {
+            "cardName": "Thirst for Knowledge",
+            "synergyType": "cimetière",
+            "description": "Défausse le géant et pioche trois cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Au tour où il arrive."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Plus rien à échanger."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : défait leur table et refait la vôtre",
+            "Azorius Blink / Value : un géant par tour",
+            "Mono-Green Ramp & Natural Order : trop rapide pour eux"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 1/1 à protéger",
+            "Dimir / Grixis Tempo & Disruption : removals légers"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

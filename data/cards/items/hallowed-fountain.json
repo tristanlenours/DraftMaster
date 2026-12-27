@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Hallowed Fountain est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Blanc et bleu sur un terrain à deux types ; deux points de vie pour l'avoir dégagé.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -59,10 +59,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,42 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. En contrôle, engagez-la en fin de tour adverse grâce à une fetchland, sans rien payer. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Flooded Strand",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "couleurs",
+            "description": "Au tour 3 sans détour."
+          },
+          {
+            "cardName": "Fractured Identity",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs au tour 5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie de moins",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,20 +213,73 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Hallowed Fountain est la pierre angulaire des bases de mana Azorius, Esper, Bant et Jeskai du cube. Pouvoir produire {W} ou {U} dégagé dès le tour 1 ou 2 est essentiel pour tenir Swords to Plowshares, Counterspell ou Ephemerate avant le tour pivot T3.5. Comme tout shockland, ses types de terrain de base (Plaine et Île) démultiplient la valeur de chaque fetchland de votre deck.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Cherchez Hallowed Fountain en fin de tour adverse via Flooded Strand ou un autre fetchland pour le poser engagé gratuitement. Ne payez les 2 points de vie que si le mana immédiat change réellement votre tour (lancer un cantrip, contrer une menace clé ou poser un bloqueur). Contre les decks bleus, garder l'option de le chercher dégagé en éphémère permet de bluffer Counterspell ou Mana Drain.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "fixation",
+            "description": "Tutorise Hallowed Fountain à la demande pour sécuriser vos deux couleurs dès le premier tour."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "fixation",
+            "description": "Couvre simultanément les exigences {W}{W} et {U} du meilleur sweeper du cube au tour 4."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "fixation",
+            "description": "Assure le mana {1}{W}{U} au tour 3 pour verrouiller les contre-sorts et les combos adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Indispensable pour tenir Swords to Plowshares T1, Counterspell T2 et Supreme Verdict T4."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A+",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Fixe parfaitement les coûts exigeants de Flickerwisp, Restoration Angel et Ephemerate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Détruit votre principale source bicolore, pouvant vous priver de double bleu ou double blanc au pire moment."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "tempo",
+            "description": "Impose l'arrivée engagée de Hallowed Fountain, retardant vos sweepers et vos réponses d'un tour crucial."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Rend le paiement des 2 points de vie très coûteux dans les premiers tours de la partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Combos (Reanimator, Sneak/Show) et Midrange : permet d'avoir vos réponses blanches et bleues disponibles dès le tour 1-2."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : payer 2 points de vie pour répondre tôt réduit votre marge avant le burn final."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -296,10 +371,47 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Hallowed Fountain · EXP 6 · EN.",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. En contrôle, engagez-la en fin de tour adverse grâce à une fetchland, sans rien payer. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "couleurs",
+            "description": "Au tour 3 sans détour."
+          },
+          {
+            "cardName": "Fractured Identity",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs au tour 5."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs prêtes et peu de pression",
+            "Tempo Dimir : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux points de vie de moins",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Fontaine sacrée",

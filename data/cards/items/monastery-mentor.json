@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 14.0).",
+    "summary": "Un Moine de plus par sort non-créature : la partie bascule en deux tours.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.4,
+      "developing": 4.8,
+      "parity": 5,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Payoff explosif de sorts non-créatures capable d'emporter une partie seul en deux tours si vous enchaînez cantrips et contre-sorts gratuits. Dans ce cube Vintage non-powered sans Moxen classiques, il est cependant plus difficile à rentabiliser immédiatement au T3 qu'en environnement Powered, ce qui expose son corps 2/2 au Tour Pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de le poser à nu au tour 3 face à du mana ouvert : attendez le tour 4 ou un sort gratuit (Gitaxian Probe, Force of Will, Daze) pour créer au moins un Moine avant qu'il ne prenne un removal. En combat, lancez vos éphémères après les bloqueurs pour maximiser la Prouesse sur tout votre board.",
+        "keySynergies": [
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "engine",
+            "description": "Sort gratuit qui crée immédiatement un Moine, déclenche la Prouesse et remplace la carte."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "engine",
+            "description": "Cantrip à 1 mana en éphémère qui gonfle l'armée en combat tout en creusant vers d'autres sorts."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Protège Monastery Mentor gratuitement tout en générant un jeton Moine supplémentaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "F",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Win condition explosive dans les versions riches en cantrips et contre-sorts gratuits."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Splash blanc envisageable si la base de mana suit, mais plus fragile qu'un payoff natif bleu/rouge."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue son corps 2/2 pour 1 mana si vous n'avez pas de sort en éphémère pour le sauver."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "sweeper",
+            "description": "Rase Mentor et ses jetons Moines dès le début avant qu'ils ne puissent grossir."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit les cantrips qui alimentent Mentor tout en éliminant ses jetons Moines 1/1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (submerge les contres un-pour-un dès qu'il résout avec un cantrip en appui)",
+            "Golgari Rock & Survival (les jetons Moines débordent rapidement les removals ciblés)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (trop lent au T3 sans board établi face à la pression rapide)",
+            "Dimir Tempo & Disruption (défausse, removals pas chers et Bowmasters coupent son moteur)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
