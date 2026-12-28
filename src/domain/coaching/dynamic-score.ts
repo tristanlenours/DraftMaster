@@ -10,6 +10,8 @@ import { MAX_POWER_SCORE, MIN_POWER_SCORE } from "../../cards/power-harmonizer.t
 import type { CubeMetaRegistry } from "../../cubes/cube-meta.ts";
 import { generateCoachingExplanation } from "./coaching-explainer.ts";
 import { analyzeArchetypePick } from "./archetype-pick-analysis.ts";
+import { gradeColorFit, gradeLand, weighPoolColors } from "./graded-colors.ts";
+import { COMMUNITY_CUBES_CALIBRATION, type PackCalibration } from "./pack-calibration.ts";
 import {
   isTribalCube,
   detectDraftedTribalContext,
@@ -45,6 +47,22 @@ export function computeCommitment(packNumber: number, pickNumber: number): numbe
   }
   const progress = Math.min(1, Math.max(0, (t - 1) / 44));
   return Math.min(0.95, 0.15 + 0.8 * Math.pow(progress, 0.65));
+}
+
+/** Share of an off-color card's value at stake, and how settled the pool is, both from 0 to 1. */
+function readCommitment(
+  calibration: PackCalibration,
+  { packNumber, pickNumber, priorPool }: PackEvaluationContext,
+): { readonly commitment: number; readonly progress: number } {
+  const rule = calibration.commitment;
+  if (rule.kind === "pick-progress") {
+    const commitment = computeCommitment(packNumber, pickNumber);
+    return { commitment, progress: commitment };
+  }
+  const spells = priorPool.filter((card) => !card.isLand).length;
+  const progress = Math.min(1, spells / rule.settledAt);
+  const commitment = spells === 0 ? 0 : rule.open + (rule.settled - rule.open) * progress;
+  return { commitment, progress };
 }
 
 /**
@@ -210,6 +228,7 @@ export function evaluateCard(
   context: PackEvaluationContext,
 ): CardEvaluation {
   const { packNumber, pickNumber, priorPool } = context;
+  const calibration = context.calibration ?? COMMUNITY_CUBES_CALIBRATION;
   const isP1P1 = packNumber === 1 && pickNumber === 1;
 
   // Referentials: Master Card Catalog & Cube Meta
@@ -293,18 +312,22 @@ export function evaluateCard(
     };
   }
 
-  const commitment = computeCommitment(packNumber, pickNumber);
+  const { commitment, progress } = readCommitment(calibration, context);
+  const graded = calibration.colorFit.kind === "graded" ? calibration.colorFit : undefined;
   const profile = buildColorProfile(priorPool);
   const dominantColors = profile.dominant;
   const totalColorPicks = profile.totalColorCards;
 
-  const overlap = calculateColorOverlap(
-    card,
-    dominantColors,
-    profile.totalCommittedColorCards,
-    profile.splashColor,
-    profile.supportedColors,
-  );
+  const overlap =
+    graded && !card.isLand
+      ? gradeColorFit(card, weighPoolColors(priorPool), graded.furtherColorWeight)
+      : calculateColorOverlap(
+          card,
+          dominantColors,
+          profile.totalCommittedColorCards,
+          profile.splashColor,
+          profile.supportedColors,
+        );
 
   // 1. Color Affinity & Penalty
   let colorAffinityFactor = 1.0;
@@ -314,27 +337,43 @@ export function evaluateCard(
 
   // 1-drops with colored mana requirements cannot be splashed; if off-color from pool, heavily penalize
   const isColoredOneDrop = (card.cmc ?? 0) <= 1 && !card.isLand && card.colors.length > 0;
-  if (isColoredOneDrop && overlap < 0.5 && dominantColors.length > 0) {
-    colorAffinityFactor = Math.min(colorAffinityFactor, 0.4);
+  const oneDropCap = calibration.offColorOneDropCap;
+  if (oneDropCap !== null && isColoredOneDrop && overlap < 0.5 && dominantColors.length > 0) {
+    colorAffinityFactor = Math.min(colorAffinityFactor, oneDropCap);
   }
 
   // Colored lands that produce zero mana in the player's colors are completely unplayable.
   // A player drafting U/B should never pick or splash a R/W tapped land.
-  const isOffColorLand = Boolean(card.isLand) && overlap === 0.0 && totalColorPicks > 0;
+  const isOffColorLand = !graded && Boolean(card.isLand) && overlap === 0.0 && totalColorPicks > 0;
   if (isOffColorLand) {
     colorAffinityFactor = 0.05;
   }
 
-  // Natural decay factor for being in early packs vs locked in
-  const naturalDecay = packNumber === 1 && pickNumber > 1 ? 0.92 : 0.95;
-  const effectiveMultiplier = overlap === 1.0 ? naturalDecay : colorAffinityFactor;
+  const gradedLand =
+    graded && card.isLand
+      ? gradeLand(card, priorPool, {
+          commitment,
+          progress,
+          strayLandShare: graded.strayLandShare,
+        })
+      : undefined;
+  if (gradedLand) colorAffinityFactor = gradedLand.factor;
 
-  const colorPenalty = Math.max(0, card.staticScore * (1 - colorAffinityFactor));
-  const scoreAfterColor = card.staticScore * effectiveMultiplier;
+  // Natural decay factor for being in early packs vs locked in
+  const { firstPack, later } = calibration.onColorFactor;
+  const naturalDecay = packNumber === 1 && pickNumber > 1 ? firstPack : later;
+  const effectiveMultiplier = overlap === 1.0 && !gradedLand ? naturalDecay : colorAffinityFactor;
+
+  const floor = Math.min(calibration.valueFloor, card.staticScore);
+  const valueAtStake = card.staticScore - floor;
+  const colorPenalty = Math.max(0, valueAtStake * (1 - colorAffinityFactor));
+  const scoreAfterColor = floor + valueAtStake * effectiveMultiplier;
 
   // 2. Mana Fixing Bonus
   let manaFixingBonus = 0;
-  if (card.isLand && totalColorPicks > 0) {
+  if (graded) {
+    manaFixingBonus = gradedLand?.makesBothColors ? graded.dualLandBonus * progress : 0;
+  } else if (card.isLand && totalColorPicks > 0) {
     const produced = getEffectiveProducingColors(card);
     const [c1, c2] = dominantColors;
     const producesBoth = c1 && c2 && produced.includes(c1) && produced.includes(c2);
@@ -356,7 +395,7 @@ export function evaluateCard(
       manaFixingBonus = 1.0; // Half-color dual when flexible / exploring a 2nd color
     }
   }
-  if (manaFixingBonus > 0) {
+  if (!graded && manaFixingBonus > 0) {
     manaFixingBonus =
       Math.round(
         (manaFixingBonus + (cubeMeta?.meta.scoringProfile.fixingPriorityBonus ?? 0)) * 10,
@@ -365,10 +404,15 @@ export function evaluateCard(
 
   // 3. Curve Bonus: reward the mana-value bucket that is actually missing from the pool.
   const curveBonus =
-    overlap >= 0.5 || card.colors.length === 0 ? computeCurveBonus(card, priorPool, cubeMeta) : 0;
+    overlap >= 0.5 || card.colors.length === 0
+      ? computeCurveBonus(card, priorPool, cubeMeta) * calibration.curveWeight
+      : 0;
 
   const archetypeAnalysis = analyzeArchetypePick(card, priorPool, context.synergyProfile);
-  const archetypeSynergyBonus = archetypeAnalysis.bonus;
+  const archetypeSynergyBonus = Math.min(
+    archetypeAnalysis.bonus,
+    calibration.planBonusCap ?? Number.POSITIVE_INFINITY,
+  );
 
   // 4. Tribal Synergy & Incompatibility (on tribal cubes like Titou Tribal)
   // When a synergyProfile is present, archetype scoring handles tribal guidance.
