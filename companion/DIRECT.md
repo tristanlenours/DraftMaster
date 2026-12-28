@@ -35,6 +35,8 @@ La référence « toujours attaquer » est évaluée sur les mêmes décisions. 
 
 Dans le panneau, choisis Codex, Claude ou Antigravity (Gemini Neon High). La liste conserve le dernier choix dans le profil Edge. **Envoyer** partage avec ce service la question, le contexte de jeu affiché (dont la main ou le pool) et jusqu’à deux échanges récents. Les réponses s’affichent sous le libellé de la situation de départ. Elles peuvent arriver après le pick. Aucun envoi automatique ni changement automatique de fournisseur. Les raccourcis utilisent les calculs sur le PC, sans quota externe. Ne partage pas de données sensibles dans les questions.
 
+Codex utilise le programme livré avec l’application Codex, sans installation à part. DeepSeek passe par le site DraftMaster. Si Lumen est relié à http://localhost:3000, il lance ce site lui-même, sans fenêtre, quand tu choisis DeepSeek ou lui poses une question, puis l’arrête à sa fermeture. Un site que tu as lancé toi-même est utilisé tel quel et reste ouvert.
+
 Les commandes de connexion sont codex login, claude auth login et agy login dans un nouveau terminal. Les comptes des applications et des CLI peuvent être distincts. Pour les quotas Antigravity, utilise agy usage. Le chat du lanceur normal ne sollicite pas Ollama, réservé au commentaire du draft. Le paramètre --ollama est réservé à un lancement exceptionnel de l’ancien chat.
 
 ## Pendant et après le draft

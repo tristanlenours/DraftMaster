@@ -16,7 +16,7 @@ import jumeau
 import habitudes
 import assistants,construction,echanges
 import commentaire,flux,guide,incrustation,lecture,narration,revue
-import archetypes,contexte,nuage
+import archetypes,contexte,nuage,serveur
 import os
 
 ROOT=Path(__file__).parent
@@ -359,6 +359,7 @@ class Studio:
     def call(self,op,d):
         if op=='mode':return {k:bool(assistants.binary(k)) for k in assistants.NAMES}|{assistants.CLOUD:self.cloud.linked}
         if op=='cloud':return self.cloud.status()
+        if op=='warm':return self.cloud.warm()
         if op=='unlink':
             self.cloud.unlink()
             return self.cloud.status()
@@ -552,4 +553,5 @@ def run(desktop=None):
     if app.narrator:app.narrator.close()
     srv.shutdown()
     srv.server_close()
+    serveur.stop()
 if __name__=='__main__':run()

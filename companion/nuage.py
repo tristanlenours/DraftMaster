@@ -7,7 +7,7 @@ import urllib.error,urllib.parse,urllib.request
 from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
-import ladder
+import ladder,serveur
 from assistants import Failure,Quick
 from coach import PALETTE,lookup,profile
 from parcours import picks
@@ -47,6 +47,7 @@ def post(url,path,data,token='',timeout=20):
         except (ValueError,AttributeError,OSError):message=''
         raise Refused(message or f'DraftMaster a répondu {err.code}.',err.code) from None
     except (OSError,ValueError):
+        if serveur.local(url):raise Refused(serveur.OFF) from None
         raise Refused('DraftMaster est injoignable.') from None
 
 def painted(cards,least=1):
@@ -131,6 +132,7 @@ class Cloud:
             self.save()
     def ask(self,context,question,history,image=None):
         if not self.linked:return Failure('Connecte d’abord Lumen à DraftMaster, dans Mon compte.')
+        if problem:=serveur.ensure(self.state['url']):return Failure(problem)
         # Le début du contexte guide le serveur : la consigne se place juste après.
         head,cut,rest=context.partition('\n')
         context=head+'\nNomme toujours les cartes en anglais, comme dans Arena.'+cut+rest
@@ -141,6 +143,9 @@ class Cloud:
         # Le site peut passer par son modèle de secours : on nomme celui qui a répondu.
         text=reply['answer'] if 'DeepSeek' in reply['provider'] else f"[{reply['provider']}] {reply['answer']}"
         return Quick(text) if reply.get('hurried') else text
+    def warm(self):
+        """DeepSeek choisi dans la liste : le site de ce PC démarre sans attendre la question."""
+        if self.linked:threading.Thread(target=serveur.ensure,args=(self.state['url'],),daemon=True).start()
     def explain(self,err):
         return 'Lumen n’est plus connecté à DraftMaster. Reconnecte-le dans Mon compte.' if err.status==401 else str(err)
     def tick(self,studio):

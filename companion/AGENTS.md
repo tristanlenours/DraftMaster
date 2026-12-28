@@ -39,6 +39,7 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 | cube.py, resume_cube.py, stats/cube/ | Main de départ et risques par famille en partie de Powered Cube. resume_cube.py refait le résumé et demande numpy |
 | construit.py, vigilance.py, ladder.py | Reconnaissance du deck joué, main initiale, pile et combat, hypothèses adverses, résultats par version, matchups et suggestions |
 | replay.py, exercices.py | États successifs par tour, alternatives, exercices, tentatives et révisions |
+| serveur.py | Site DraftMaster de ce PC : lancé sans fenêtre pour DeepSeek, arrêté avec Lumen. Ne jamais arrêter un site que Lumen n’a pas lancé, ni appeler ensure depuis la boucle de suivi |
 | nuage.py | Lien avec DraftMaster : connexion par code, envoi des parties sur un thread à part, coach DeepSeek V4.1. Réglages dans `%LOCALAPPDATA%\Lumen-MTGA\draftmaster.json` |
 | archetypes.py | Fiche du Powered Cube lue dans `../data/arena-cubes/arena_powered/`. Plan affiché et transmis à tous les assistants. Il départage des cartes proches, 0,3 point au plus |
 | contexte.py | Situation complète remise aux assistants : PV, phase, pile, mana, plateau, cimetières, actions proposées, deck, textes. S’arrête à l’instant affiché, en direct comme en relecture |
@@ -60,7 +61,7 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 Depuis ce dossier avec Python 3.11, l’installation locale de MTGA et sa base Raw_CardDatabase disponible, exécuter les contrôles concernés.
 
 ~~~powershell
-python -m unittest test_moteur test_reactivite test_contexte test_assistants test_capture test_flux test_incrustation test_commentaire test_lecture test_guide test_revue test_noms test_cube test_live test_stats test_parcours test_replay test_exercices test_ladder test_vigilance test_azorius test_sessions test_nuage
+python -m unittest test_moteur test_reactivite test_contexte test_assistants test_capture test_flux test_incrustation test_commentaire test_lecture test_guide test_revue test_noms test_cube test_live test_stats test_parcours test_replay test_exercices test_ladder test_vigilance test_azorius test_sessions test_nuage test_serveur
 python verifier_studio.py
 ~~~
 

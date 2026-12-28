@@ -64,6 +64,7 @@ document.addEventListener('change',e=>{
  if(e.target.id!=='provider')return
  provider=e.target.value
  localStorage.setItem('lumen-provider',provider)
+ if(provider==='deepseek')api('warm').catch(()=>{})
  historyChat=[]
  showProvider()
 })

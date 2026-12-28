@@ -27,6 +27,10 @@ def binary(key):
     for path in [HOME/'outils'/name,Path(os.environ['LOCALAPPDATA'])/'Microsoft/WinGet/Links'/name,
                  Path.home()/'.local/bin'/name]:
         if path.is_file():return str(path)
+    if key=='codex':
+        # L’application Codex livre son CLI dans un dossier qui change à chaque version : on prend le plus récent.
+        found=list((Path(os.environ['LOCALAPPDATA'])/'OpenAI/Codex/bin').glob('*/'+name))
+        if found:return str(max(found,key=lambda p:p.stat().st_mtime))
     if key in ('agy','claude'):
         pkg='Google.AntigravityCLI' if key=='agy' else 'Anthropic.ClaudeCode'
         path=Path(os.environ['LOCALAPPDATA'])/'Microsoft/WinGet/Packages'/(pkg+'_Microsoft.Winget.Source_8wekyb3d8bbwe')/name
@@ -53,8 +57,8 @@ def answer(key,ctx,q,history,image=None):
             output=Path(folder)/'reponse.txt'
             flags={
                 'codex':['exec','--ephemeral','--skip-git-repo-check','--sandbox','read-only',
-                         '--no-read-memories','--no-subagents','--web-search','disabled',
-                         '--ignore-user-config','-o',str(output),'-'],
+                         '--ignore-user-config','--strict-config','--disable','memories','--disable','multi_agent',
+                         '-c','web_search="disabled"','-o',str(output),'-'],
                 'claude':['-p','--tools','','--no-session-persistence','--output-format','text'],
                 'agy':['--sandbox','--disable-slash-commands','--model','gemini-4-neon-high',
                        '--print-timeout','90s','--input-format','stream-json','--output-format','stream-json']}

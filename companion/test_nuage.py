@@ -28,6 +28,12 @@ class Address(unittest.TestCase):
         for text in ('','ABCD-EFGH','https://draft.example.test','http://draft.example.test#ABCD-EFGH','file:///c:/x#ABCD-EFGH','https://moi:secret@draft.example.test#ABCD-EFGH'):
             with self.subTest(text),self.assertRaises(nuage.Refused):nuage.address(text)
 
+class Unreachable(unittest.TestCase):
+    def test_says_when_the_local_site_is_off(self):
+        with mock.patch.object(nuage.opener,'open',side_effect=OSError):
+            with self.assertRaisesRegex(nuage.Refused,'pas lancé sur ce PC'):nuage.post('http://localhost:3000','/coach',{})
+            with self.assertRaisesRegex(nuage.Refused,'injoignable'):nuage.post('https://exemple.test','/coach',{})
+
 class Pending(unittest.TestCase):
     def test_finished_only(self):
         rows=[game(),game('c'*32,result='?'),draft(),draft('d'*32,done=False)]
