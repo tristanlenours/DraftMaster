@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 7.0).",
+    "summary": "Met n'importe quel artefact au cimetière, puis en échange un petit contre un autre.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.6,
+      "developing": 4,
+      "parity": 3.6,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,47 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Entomb pour artefacts et moteur de récursion à la fois. Avec Goblin Welder ou un sort de réanimation, il prépare Blightsteel Colossus ou Portal to Phyrexia. Sans cible valable, il reste une 1/2 : à drafter après les pièces, pas avant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Décidez de la cible avant de le lancer. Son activation ne ramène que les artefacts de valeur 3 ou moins : pour les géants, il faut une autre carte.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 7.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Un artefact-créature géant au cimetière au tour 2, en jeu au tour 3."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "récursion",
+            "description": "Sacrifie un artefact inutile, ramène trois manas."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "cimetière",
+            "description": "Une excellente cible pour la réanimation, à huit corps et plus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "L'artefact cherché part en exil."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches et le moteur s'arrête."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : peu de réponses au cimetière"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : haine de cimetière et removals légers",
+            "Boros / Red Aggro & Initiative : trop lent"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,10 +131,52 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tinker et artefacts, Gobelins et jetons. Goblin Engineer · MH1 128 · EN.",
+      "analysis": "Entomb pour artefacts et moteur de récursion à la fois. Avec Goblin Welder ou un sort de réanimation, il prépare Blightsteel Colossus ou Portal to Phyrexia. Sans cible valable, il reste une 1/2 : à drafter après les pièces, pas avant.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Décidez de la cible avant de le lancer. Son activation ne ramène que les artefacts de valeur 3 ou moins : pour les géants, il faut une autre carte.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Un artefact-créature géant au cimetière au tour 2, en jeu au tour 3."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "récursion",
+            "description": "Sacrifie un artefact inutile, ramène trois manas."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "cimetière",
+            "description": "Une excellente cible pour la réanimation, à huit corps et plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "L'artefact cherché part en exil."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches et le moteur s'arrête."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un moteur difficile à contrer",
+            "Ramp et Natural Order : peu de réponses au cimetière"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : haine de cimetière et removals légers",
+            "Gobelins et jetons : trop lent"
+          ]
+        }
+      }
     }
   }
 }

@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.1).",
+    "summary": "Double initiative pour chaque porteur d'aura ou d'équipement.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.8,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "death-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Carte modale double face qui offre soit un équipement de valeur au tour 2 (Épée des royaumes, {1}{W}) qui recycle vos créatures mortes en main, soit un corps 4/4 au tour 4 qui octroie la double initiative à vos créatures équipées ou enchantées et déplace vos équipements gratuitement à chaque combat. Dans ce cube doté d'équipements dominants (Umezawa's Jitte, Kaldra Compleat, Batterskull), Halvar transforme n'importe quel attaquant en menace létale tout en lissant votre courbe de mana. Attention toutefois : sa face recto étant une créature, Stoneforge Mystic ne peut pas le tutoriser depuis la bibliothèque.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez la face verso (Épée des royaumes) tôt dans la partie contre les decks chargés en removals pour protéger vos créatures clés (comme Mother of Runes ou Skyclave Apparition) et les récupérer en main à leur mort. Posez la face recto (Halvar) lorsque vous avez déjà un équipement fort ou une aura comme Rancor en jeu : sa capacité au début du combat permet d'esquiver les coûts d'équipement prohibitifs de Batterskull ou Kaldra Compleat.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Multiplicateur d'Équipement",
+            "description": "La double initiative d'Halvar permet à la créature équipée d'infliger des blessures de combat deux fois, générant 4 marqueurs charge par attaque."
+          },
+          {
+            "cardName": "Batterskull",
+            "synergyType": "Triche de Coût d'Équipement",
+            "description": "Halvar transfère gratuitement Batterskull sur un attaquant au début du combat sans payer le coût d'équipement de {5}, tout en lui donnant la double initiative."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "Synergie Aura",
+            "description": "Donne immédiatement piétinement et double initiative pour un seul mana vert, transformant Halvar lui-même en 6/4 piétinement double initiative."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.1",
+            "comment": "Multiplie l'impact de Jitte et Batterskull avec la double initiative gratuite tout en offrant un plan B d'attrition côté Épée."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
             "grade": "B-",
             "winrateOrScore": "Score 23.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet d'équiper gratuitement un jeton ou une créature boostée et de recycler vos créatures à ETB."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'Artefact",
+            "description": "Vole la face Épée des royaumes (ou les équipements qui rendent Halvar menaçant) pour retourner complètement la partie."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal Exil",
+            "description": "Exile Halvar pour un seul mana blanc au tour 4 sans déclencher la moindre valeur d'arrivée, et contourne la récursion de la face Épée."
+          },
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Anti-Artefact",
+            "description": "Détruit de manière incontrable la face Épée des royaumes au tour 2, brisant votre moteur de valeur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange : la face Épée des royaumes transforme les échanges 1-pour-1 en avantage de cartes en renvoyant vos créatures en main.",
+            "Selesnya Tokens : la double initiative sur un porteur d'équipement domine totalement les combats de créatures."
+          ],
+          "unfavorable": [
+            "Azorius Control : un corps 4/4 sans effet d'arrivée à 4 manas s'expose facilement aux contre-sorts et aux sweepers.",
+            "Izzet Spells & Tempo : les renvois en main (Brazen Borrower) et les vols d'artefact (Dack Fayden) cassent son tempo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

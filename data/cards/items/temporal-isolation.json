@@ -44,7 +44,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
+    "summary": "Une créature sans aucun dégât, neutralisée en plein combat.",
     "roles": [
       "beater"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 3.6,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -72,31 +72,28 @@
         "cycle"
       ],
       "scoreModifier": 0,
-      "analysis": "Un bloqueur défensif 1/3 pour 2 mana qui rend 3 points de vie à son arrivée. Dans ce cube, son rôle est ciblé : freiner les sorties rapides de Red Deck Wins et White Weenie avant le Tour Pivot T4-T5, tout en servant de cible récurrente pour les moteurs de blink/rejeu d'Azorius.",
+      "analysis": "Temporal Isolation est un removal blanc à deux manas avec le flash : la créature enchantée ne fait plus de dégâts et ne bloque presque plus rien. Elle reste en jeu, donc ses capacités continuent de fonctionner. C'est l'un des meilleurs Pacifism du cube grâce à la vitesse d'éphémère.",
       "pedagogy": {
-        "howToPlay": "Jouez-le tour 2 contre aggro pour bloquer les 2/1 et absorber 3 points de dégâts gratuits. En milieu de partie, remontez-le avec Kor Skyfisher ou Deputy of Acquittals pour gagner à nouveau 3 points de vie et étouffer complètement les espoirs de burn adverse.",
-        "keySynergies": [
-          {
-            "cardName": "Kor Skyfisher",
-            "synergyType": "etb_bounce",
-            "description": "Remonte Temple Acolyte en main pour rejouer son gain de 3 PV à répétition contre les decks agressifs."
-          },
-          {
-            "cardName": "Deputy of Acquittals",
-            "synergyType": "etb_bounce",
-            "description": "Permet de sauver Temple Acolyte en combat tout en relançant son déclencheur de gain de vie."
-          }
-        ],
+        "howToPlay": "Lancez-la pendant le combat, après la déclaration des attaquants ou des bloqueurs : l'attaque prévue ne fait plus rien. Évitez de viser une créature dont la valeur vient d'une capacité, comme un Merfolk Looter. Posée sur un bloqueur, elle annule ses dégâts, mais votre attaquant reste bloqué.",
         "archetypeFit": [
+          {
+            "colors": [
+              "W"
+            ],
+            "archetype": "White Weenie & Equipment",
+            "grade": "A-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Retire un bloqueur à petit prix et garde l'initiative."
+          },
           {
             "colors": [
               "W",
               "U"
             ],
             "archetype": "Azorius Fliers & ETB Value",
-            "grade": "C+",
+            "grade": "A-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Bloqueur tôt dans la partie qui devient une source répétable de points de vie avec Kor Skyfisher."
+            "comment": "En flash, elle se joue avec le mana des contresorts."
           },
           {
             "colors": [
@@ -104,31 +101,46 @@
               "B"
             ],
             "archetype": "Orzhov Extort & Drain",
-            "grade": "C",
+            "grade": "B+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Aide à tenir contre les decks agressifs jusqu'à l'arrivée des removals et de Gray Merchant."
+            "comment": "Un sort bon marché qui laisse du mana pour l'extorsion."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Totem-Guide Hartebeest",
+            "synergyType": "Recherche",
+            "description": "Va la chercher quand il arrive, puisque c'est une aura."
+          },
+          {
+            "cardName": "Kor Skyfisher",
+            "synergyType": "Rebond",
+            "description": "La reprend en main pour la poser sur une menace plus grosse."
+          },
+          {
+            "cardName": "Ethereal Armor",
+            "synergyType": "Enchantements",
+            "description": "Compte comme un enchantement de plus de votre côté."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Flame Slash",
-            "synergyType": "removal",
-            "description": "Passe facilement à travers ses 3 d'endurance pour un mana afin de dégager la voie aux attaquants rouges."
+            "cardName": "Kor Sanctifiers",
+            "synergyType": "Destruction d'enchantement",
+            "description": "Libère la créature et ajoute un corps."
           },
           {
-            "cardName": "Rancor",
-            "synergyType": "trample",
-            "description": "Permet aux créatures vertes de piétiner largement à travers son corps 1/3."
+            "cardName": "Qasali Pridemage",
+            "synergyType": "Destruction d'enchantement",
+            "description": "Un sacrifice suffit pour la détruire."
           }
         ],
         "matchups": {
           "favorable": [
-            "Red Deck Wins : annule l'équivalent d'un Lightning Bolt tout en bloquant Jackal Pup et Kird Ape.",
-            "White Weenie & Equipment : ralentit efficacement les créatures à 1 ou 2 de force en début de partie."
+            "Contre Gruul Stompy : deux manas contre leur plus grosse créature, même au milieu d'un combat."
           ],
           "unfavorable": [
-            "Green Ramp & Big Bodies : son corps 1/3 n'exerce aucune pression et devient vite insignifiant.",
-            "Rakdos Pestilence Attrition : ne menace pas la monarchie ni les plans de contrôle lents."
+            "Contre Selesnya Auras & Hexproof : elle cible, donc la défense talismanique l'arrête."
           ]
         }
       },

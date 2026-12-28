@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 12.0).",
+    "summary": "Chaque joueur pose un permanent de sa main ; le vôtre est Emrakul.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 2.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.8,
+      "developing": 3.6,
+      "parity": 4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,58 @@
         "cost-ignorer"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois manas pour le plus gros monstre du cube, sans passer par le cimetière. L'adversaire pose aussi quelque chose : le plus souvent un terrain, parfois votre défaite. Elle demande une main précise, et déçoit sans sélection ni protection.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Emrakul posée ainsi ne donne pas de tour supplémentaire : elle attaque au prochain. Griselbrand pioche tout de suite, souvent le meilleur choix. Vérifiez la main adverse avant.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 12.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "triche",
+            "description": "Une attaque au tour suivant et c'est terminé."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "triche",
+            "description": "Sept cartes immédiatement."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "La combo protégée au tour 3."
+          },
+          {
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "triche",
+            "description": "Neuf manas d'artefact pour trois."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Déjà en jeu, elle exile votre monstre à son arrivée."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Posée en réponse, elle renvoie Emrakul ou Griselbrand."
+          },
+          {
+            "cardName": "Ashen Rider",
+            "synergyType": "symétrie",
+            "description": "L'adversaire peut avoir mieux que vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : rien pour arrêter Emrakul",
+            "Boros / Red Aggro & Initiative : un monstre les arrête net"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : ils posent aussi un monstre",
+            "Azorius Blink / Value : Containment Priest, Karakas, Palace Jailer"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -101,20 +139,65 @@
         "cost-ignorer"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Show and Tell est l'un des deux moteurs centraux de l'archétype Sneak Attack / Show and Tell, permettant de poser Emrakul, the Aeons Torn, Griselbrand ou Ulamog dès le tour 2–3 (notamment via Ancient Tomb ou mana dorks). C'est une carte purement binaire : catastrophique sans monstre en main, mais dévastatrice quand votre deck est construit autour (cantrips, tuteurs, 3–4 cibles colossales). Sa nature symétrique exige toutefois une lecture fine de la main adverse avant de la résoudre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'engagez jamais Show and Tell à l'aveugle contre un adversaire bleu ou blanc ayant du mana ouvert ou une main pleine : sécurisez la voie avec Thoughtseize, Duress, Vendilion Clique ou un contre-sort (Force of Will, Pact of Negation, Daze). Méfiez-vous des permanents que l'adversaire peut poser en même temps que votre monstre (Gilded Drake, Control Magic, Treachery, Oblivion Ring, Archon of Cruelty, Solitude) ainsi que de Containment Priest lancé en Flash en réponse au sort. Priorisez Griselbrand ou Emrakul, qui offrent un avantage immédiat ou une protection intégrée.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "payoff",
+            "description": "La cible la plus difficile à gérer du cube grâce à sa protection contre les sorts colorés et son Annihilator 6."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "payoff",
+            "description": "Permet de piocher 7 à 14 cartes immédiatement avant même que l'adversaire ne puisse réagir, sécurisant contre-sorts et fin de partie."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "ramp",
+            "description": "Permet de lancer Show and Tell dès le tour 2, avant que les contre-sorts à 2–3 manas ne soient en ligne."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A-",
             "winrateOrScore": "Score 12.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de triche emblématique capable de clore la partie au T2–T3 avec Emrakul ou Griselbrand."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à Show and Tell, elle exile définitivement la créature que vous tentez de poser gratuitement."
+          },
+          {
+            "cardName": "Gilded Drake",
+            "synergyType": "counter",
+            "description": "L'adversaire peut poser Gilded Drake gratuitement sur votre propre Show and Tell et voler immédiatement votre monstre."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre et exile Show and Tell gratuitement dès le tour 2 même si l'adversaire s'est engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Stompy : ont rarement de quoi punir un Emrakul ou un Griselbrand T3 sur le board.",
+            "Golgari Rock : peu de contre-sorts pour empêcher la résolution du sort au T2–T3."
+          ],
+          "unfavorable": [
+            "Azorius Control & Azorius Blink : disposent de contre-sorts gratuits, Containment Priest, Solitude et Oblivion Ring.",
+            "Dimir Tempo & Disruption : la combinaison de défausse T1 (Thoughtseize) et de contre-sorts rend la résolution très périlleuse."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -131,10 +214,52 @@
         "ramp"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sneak and Show. Show and Tell · J13 8 · EN.",
+      "analysis": "Trois manas pour le plus gros monstre du cube, sans passer par le cimetière. L'adversaire pose aussi quelque chose : le plus souvent un terrain, parfois votre défaite. Elle demande une main précise, et déçoit sans sélection ni protection.",
       "tier": "F",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Emrakul posée ainsi ne donne pas de tour supplémentaire : elle attaque au prochain. Griselbrand pioche tout de suite, souvent le meilleur choix. Vérifiez la main adverse avant.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "triche",
+            "description": "Une attaque au tour suivant et c'est terminé."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "triche",
+            "description": "Sept cartes immédiatement."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "La combo protégée au tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Déjà en jeu, elle exile votre monstre à son arrivée."
+          },
+          {
+            "cardName": "Ashen Rider",
+            "synergyType": "symétrie",
+            "description": "L'adversaire peut avoir mieux que vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : rien pour arrêter Emrakul",
+            "Gobelins et jetons : un monstre les arrête net"
+          ],
+          "unfavorable": [
+            "Réanimation : ils posent aussi un monstre",
+            "Blink et Kiki-Jiki : Containment Priest, Karakas, Palace Jailer"
+          ]
+        }
+      }
     }
   }
 }

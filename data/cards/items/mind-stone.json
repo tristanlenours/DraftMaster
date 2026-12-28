@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Mind Stone est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une pierre à deux manas qui se change en carte.",
     "roles": [
       "synergy_enabler"
     ],
@@ -49,9 +49,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 3.4,
+      "developing": 3.8,
+      "parity": 3,
       "behind": 3
     }
   },
@@ -143,20 +143,47 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Du tour 2 au tour 4, puis une carte quand le mana ne manque plus : elle n'est jamais une mauvaise pioche. Incolore, elle convient à tous les decks lents ou à artefacts. Un choix sûr au milieu du draft.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2 en priorité. Sacrifiez-la dès que votre sixième mana est assuré, ou en réponse à une destruction.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "accélération",
+            "description": "Au tour 3, et un artefact de plus."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Au tour 3, sans perdre de vraie carte."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Son mana devient bleu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Sacrifiez-la en réponse."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Un tour 2 sans bloqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : joue ses quatre manas en premier"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : ne défend pas",
+            "Dimir / Grixis Tempo & Disruption : ils gagnent le tour"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -256,20 +283,72 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Accélérateur artefact à 2 manas capable de se recycler en fin de partie, Mind Stone est un pilier sobre mais fiable pour atteindre 4 manas dès le tour pivot T3. Contrairement aux cailloux purement explosifs comme Mana Vault, elle évite de devenir une pioche morte au tour 7 grâce à sa capacité de pioche. Elle sert aussi de carburant idéal pour Tinker, Urza et les synergies artefacts sans fixer les couleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez Mind Stone au T2 pour accélérer vers vos planeswalkers ou menaces à 4 manas dès le T3. Conservez-la sur table tant que vous avez besoin de mana ou de Tinker, puis sacrifiez-la en fin de tour adverse lorsque vous êtes en manque de gaz. Attention aux effets punitifs de pioche (Orcish Bowmasters, Narset, Parter of Veils) avant d'activer son sacrifice pendant le tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "Carburant de combo",
+            "description": "Sacrifie Mind Stone dès le tour 3 pour aller chercher Blightsteel Colossus, Wurmcoil Engine ou Sphinx of the Steel Wind."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie Artefacts",
+            "description": "Transforme Mind Stone en source de mana bleu tout en grossissant le jeton Construct d'Urza."
+          },
+          {
+            "cardName": "Syr Ginger, the Meal Ender",
+            "synergyType": "Sacrifice d'artefact",
+            "description": "Sacrifier Mind Stone pour piocher déclenche le marqueur +1/+1 et le Regard 1 de Syr Ginger."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélère au T2, sert de matériel à sacrifier sur Tinker et produit du bleu sous Urza."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Permet de lancer Jace, Teferi ou un sweeper un tour plus tôt puis se cycle en milieu/fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Vole votre accélérateur au tour 3 et vous prive à la fois du mana et de la pioche de secours."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Destruction d'artefact",
+            "description": "Casse Mind Stone au T2 pour casser votre courbe avant que vous ne profitiez de l'accélération."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Restriction de pioche",
+            "description": "Empêche de rentabiliser le sacrifice de Mind Stone pendant le tour adverse si vous avez déjà pioché à votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : permet de déployer ses planeswalkers avant l'adversaire puis se remplace dans les guerres d'usure."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Stompy : investir le T2 dans un caillou sans impact sur le board expose à perdre trop vite la course aux points de vie."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -286,10 +365,52 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tinker et artefacts. Mind Stone · PLST WTH-153 · EN.",
+      "analysis": "Du tour 2 au tour 4, puis une carte quand le mana ne manque plus : elle n'est jamais une mauvaise pioche. Incolore, elle convient à tous les decks lents ou à artefacts. Un choix sûr au milieu du draft.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2 en priorité. Sacrifiez-la dès que votre sixième mana est assuré, ou en réponse à une destruction.",
+        "keySynergies": [
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "accélération",
+            "description": "Au tour 3, et un artefact de plus."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Au tour 3, sans perdre de vraie carte."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Son mana devient bleu."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Sacrifiez-la en réponse."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Un tour 2 sans bloqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un mana et une carte",
+            "Blink et Kiki-Jiki : joue ses quatre manas en premier"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne défend pas",
+            "Tempo Dimir : ils gagnent le tour"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Pierre de l'esprit",

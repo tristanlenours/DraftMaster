@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
+    "summary": "Quatre dégâts gratuits, contre deux Montagnes sacrifiées.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 1.4,
+      "developing": 3.4,
+      "parity": 3.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,75 @@
         "single-english-word-name"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fireblast est l'ultime coup de grâce gratuit des decks rouges agressifs : 4 dégâts à n'importe quelle cible pour 0 mana en sacrifiant deux Montagnes, permettant d'achever un adversaire tapé au tour 3-4 juste avant qu'il ne stabilise. Dans cedric_cube, sa présence garantit que les decks Boros Aggro et Mono-Red disposent d'une portée hors-combat redoutable même sous pression de contre-sorts ou de bloqueurs. En contrepartie, son coût alternatif exige une base de mana très riche en Montagnes (idéalement 9+ incluant les bilands/shocklands avec le type Montagne) et la carte devient un lourd risque si elle est contrée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne sacrifiez vos deux Montagnes que si Fireblast tue l'adversaire immédiatement, ou dans une situation d'urgence absolue (éliminer une menace létale ou un planeswalker gagnant la partie). Utilisez d'abord vos Montagnes pour produire du mana (par exemple pour lancer Lightning Bolt ou attaquer) puis sacrifiez-les engagées pour lancer Fireblast gratuitement ! Contre un deck bleu avec du mana ouvert, attendez qu'il se tape ou lancez Fireblast pendant son tour en réponse à un sort important pour ne pas subir un 3-pour-1 dévastateur sur un contre-sort.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "Aggro",
+            "description": "Descend rapidement les points de vie adverses dès le T1-T2 pour mettre l'adversaire à portée de Fireblast dès le tour 4."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "Prouesse",
+            "description": "Gagne +1/+1 grâce à la Prouesse lorsque vous lancez Fireblast gratuitement en combat, ajoutant 5 dégâts d'un coup."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn",
+            "description": "Combiné à Fireblast, permet d'infliger 7 dégâts en éphémère pour seulement {R}, punissant tout adversaire qui croit avoir stabilisé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Finisher gratuit à 4 dégâts pour clore la partie au T3-T4, à condition d'avoir assez de Montagnes (Plateau, Sacred Foundry)."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente portée finale dans les versions très agressives à dominante rouge (Badlands, Blood Crypt)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre-sort",
+            "description": "Contre Fireblast gratuitement après que vous avez déjà sacrifié deux Montagnes (le sacrifice est un coût), vous infligeant un retard de mana catastrophique."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Pour 1 mana bleu, punit brutalement Fireblast alors que vous venez de sacrifier vos terrains."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Gain de vie",
+            "description": "Ses gains de vie répétés (+3 PV à l'arrivée et à l'attaque) placent l'adversaire hors de portée de votre burn final."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks lents ou gourmands en points de vie (Thoughtseize, Fetchlands, Ancient Tomb, Reanimate) : Fireblast punit impitoyablement leurs propres pertes de PV.",
+            "Green Ramp : permet de conclure au-dessus des bloqueurs massifs avant qu'ils ne retournent la course."
+          ],
+          "unfavorable": [
+            "Azorius Control avec contres ouverts : se faire contrer Fireblast après avoir sacrifié deux terrains coûte souvent la partie.",
+            "Decks riches en gain de vie (Baneslayer Angel, Batterskull, Wurmcoil Engine, Uro) : 4 dégâts ne suffisent plus à finir."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -186,10 +241,58 @@
         "single-english-word-name"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative. Fireblast · PD2 26 · EN.",
+      "analysis": "La dernière carte de la partie : quatre points quand l'adversaire croit être en sécurité. Il faut dix Montagnes environ, doubles terrains compris. Avant la fin, elle coûte trop cher.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Engagez d'abord les Montagnes pour leur mana, puis sacrifiez-les. À utiliser pour tuer, presque jamais avant.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "dégâts",
+            "description": "Rapproche vite des quatre derniers points."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Sept points pour un mana."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "dégâts",
+            "description": "L'adversaire ne peut plus regagner les points perdus."
+          },
+          {
+            "cardName": "Detective's Phoenix",
+            "synergyType": "cimetière",
+            "description": "Six manas de preuves."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Deux terrains perdus."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "vie",
+            "description": "Deux points à rattraper, deux fois."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne en réponse à leur sort",
+            "Grixis Storm : gagne un tour plus tôt",
+            "Temur toucheterre : même chose"
+          ],
+          "unfavorable": [
+            "Anges et résurrection : lien de vie",
+            "Ramp et Natural Order : points de vie et gros bloqueurs"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Salve de feu",

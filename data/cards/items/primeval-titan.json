@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 25.0).",
+    "summary": "Un 6/6 qui va chercher deux terrains à l'arrivée et à chaque attaque.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 5.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.8,
+      "parity": 4.6,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,47 @@
         "titan-trigger"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Sa valeur dépend de vos terrains : sans rien à trouver, c'est un gros corps ; avec des terrains qui gagnent, c'est une combo sur pattes. Gaea's Cradle, Urza's Saga ou un terrain-créature suffisent à le justifier. Chez Nico, Field of the Dead manque, mais Dark Depths, Tolarian Academy et les manlands Restless donnent assez de cibles.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prenez d'abord Dark Depths et Thespian's Stage si vous les avez : la combo est prête au tour suivant. Sinon, Cradle et un terrain-créature.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 25.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Va chercher les deux terrains de la combo d'un seul coup."
+          },
+          {
+            "cardName": "Thespian's Stage",
+            "synergyType": "combo",
+            "description": "Copie Dark Depths sans marqueurs et fait venir Marit Lage."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Six manas de terrains et un corps pour quatre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les terrains restent, le Titan part."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas pour l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : vous trouvez les vôtres plus vite"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : lent",
+            "Boros / Red Aggro & Initiative : il ne défend qu'une fois par tour"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -107,20 +134,75 @@
         "titan-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de ramp et de valeur emblématique à 6 manas : même s'il meurt immédiatement, il a déjà cherché les deux meilleurs terrains utilitaires de votre deck (Gaea's Cradle, Strip Mine, Wasteland, Ancient Tomb, Maze of Ith) et épuré votre bibliothèque. Dans ce cube, il sert de pont explosif vers les sorts à 7-10 manas (Craterhoof, Ugin, Emrakul, Tooth and Nail) tout en imposant un corps 6/6 piétinement menaçant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de lancer Primeval Titan, sachez exactement quels deux terrains vous voulez chercher selon la situation : Gaea's Cradle + Ancient Tomb pour exploser en mana, Strip Mine + Wasteland pour punir un deck contrôle, ou Maze of Ith contre une grosse menace solitaire. S'il est posé via Natural Order ou Sneak Attack, vous déclenchez quand même la recherche à l'arrivée (et une seconde fois à l'attaque avec Sneak Attack !). Pensez aussi aux terrains-créatures (Raging Ravine, Treetop Village) pour contourner les sweepers.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Cible",
+            "description": "La cible numéro un de Primeval Titan dans les decks verts pour générer immédiatement un mana colossal au tour suivant."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Cible",
+            "description": "Tutorisable dès l'arrivée du Titan pour détruire le terrain clé adverse (et à recommencer à chaque attaque avec Wasteland)."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Tuteur",
+            "description": "Met Primeval Titan en jeu dès le tour 3-4 pour un bond de mana et de terrains utilitaires quasi insurmontable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.0",
+            "comment": "Pièce maîtresse qui fixe, accélère et tutorise Gaea's Cradle ou Strip Mine dès le tour 4."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B+",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B",
             "winrateOrScore": "Score 25.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente menace de haut de courbe qui va chercher Raging Ravine et Strip Mine pour verrouiller la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Hate",
+            "description": "Lancée en Flash en réponse à Natural Order ou Sneak Attack, elle exile Primeval Titan avant même qu'il ne touche le plateau."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre",
+            "description": "Empêche le Titan de se résoudre pour éviter qu'il ne génère son 3-pour-1 immédiat en terrains."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Hate",
+            "description": "Flashé en réponse à la capacité d'arrivée du Titan, il vole vos deux meilleurs terrains (comme Gaea's Cradle et Strip Mine) directement depuis votre bibliothèque !"
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Orzhov Midrange : même tué sur le champ, les deux terrains utilitaires (Strip Mine, créatures-terrains) génèrent un énorme avantage de cartes.",
+            "Golgari Rock & Survival : domine le milieu de partie en valeur pure et en pression 6/6 piétinement."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack / Show and Tell : trop lent si la partie se joue avant le tour 4 sur un monstre encore plus gros.",
+            "Boros Aggro & Equipment : un 6/6 au tour 5-6 ne suffit parfois pas à stabiliser si vos points de vie sont déjà critiques."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -138,10 +220,52 @@
         "titan-trigger"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Ramp et Natural Order, Golgari Dark Depths. Primeval Titan · TSR 365 · EN.",
+      "analysis": "Sa valeur dépend de vos terrains : sans rien à trouver, c'est un gros corps ; avec des terrains qui gagnent, c'est une combo sur pattes. Gaea's Cradle, Urza's Saga ou un terrain-créature suffisent à le justifier. Chez Papayou, Dark Depths, Thespian's Stage, Raging Ravine et Kessig font de lui le meilleur chercheur du cube.",
       "tier": "B",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Prenez d'abord Dark Depths et Thespian's Stage si vous les avez : la combo est prête au tour suivant. Sinon, Cradle et un terrain-créature.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Va chercher les deux terrains de la combo d'un seul coup."
+          },
+          {
+            "cardName": "Thespian's Stage",
+            "synergyType": "combo",
+            "description": "Copie Dark Depths sans marqueurs et fait venir Marit Lage."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Six manas de terrains et un corps pour quatre."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les terrains restent, le Titan part."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas pour l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : ils ne contrent pas les terrains",
+            "Temur toucheterre : vous trouvez les vôtres plus vite"
+          ],
+          "unfavorable": [
+            "Grixis Storm : lent",
+            "Gobelins et jetons : il ne défend qu'une fois par tour"
+          ]
+        }
+      }
     }
   }
 }

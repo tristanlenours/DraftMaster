@@ -37,7 +37,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Tarkir: Dragonstorm (2025) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1576, 18481 picks).",
+    "summary": "Exile un permanent coloré au lancement, puis à chaque sort incolore.",
     "roles": [
       "situational_removal",
       "engine",
@@ -49,10 +49,10 @@
     "ceilingRating": 7.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.4,
-      "developing": 3.6,
-      "parity": 3.3,
-      "behind": 2.9
+      "opening": 1,
+      "developing": 3,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -66,10 +66,59 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "L'exil a lieu même si Ugin est contré. Ensuite, chaque Mox ou Bauble devient un removal. Sept manas incolores, que les decks à artefacts atteignent au tour 4. Presque impossible à remonter.",
       "tier": "D+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Lancez-le, il ne se triche pas : c'est le lancement qui exile. Le zéro donne trois manas pour un autre sort incolore, donc un second exil.",
+        "keySynergies": [
+          {
+            "cardName": "Metalworker",
+            "synergyType": "mana",
+            "description": "Sept manas au tour 4."
+          },
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "sort incolore",
+            "description": "Un exil pour zéro mana."
+          },
+          {
+            "cardName": "Basalt Monolith",
+            "synergyType": "mana",
+            "description": "Un exil et du mana."
+          },
+          {
+            "cardName": "Mox Opal",
+            "synergyType": "sort incolore",
+            "description": "Un exil gratuit."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "incolore",
+            "description": "Hors d'atteinte des exils."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Sept manas offerts, mais l'exil a lieu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : exile leur table pièce par pièce",
+            "Azorius Blink / Value : les contres ne suffisent pas",
+            "Dimir / Grixis Reanimator : exile le géant coloré"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sept manas",
+            "Boros / Red Aggro & Initiative : un seul exil au départ",
+            "Mono-Blue / Colorless Artifacts & Tinker : leurs cartes sont incolores"
+          ]
+        }
+      }
     }
   }
 }

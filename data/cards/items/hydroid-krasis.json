@@ -50,7 +50,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.4).",
+    "summary": "Des cartes, de la vie et un corps volant, à la taille du mana.",
     "roles": [
       "beater"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.2,
+      "developing": 3.8,
+      "parity": 5,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -78,21 +78,65 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Hydroid Krasis est l'un des meilleurs payoffs flexibles de Green Ramp & Natural Order : sa capacité à gagner des points de vie et piocher des cartes se déclenche AU LANCEMENT, garantissant une valeur massive même face aux contre-sorts d'Azorius ou de Dimir. Flexible dès X=4 (4/4 vol piétinement, +2 PV, +2 cartes), elle devient totalement écrasante à X=6 ou X=8 en stabilisant vos points de vie tout en rechargeant votre main. Dans ce cube, son vrai danger vient des punisseurs de pioche bleus et noirs (Orcish Bowmasters, Sheoldred, Narset).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Visez idéalement un X pair (X=4, 6 ou 8) car les divisions par deux sont arrondies à l'inférieur : X=4 donne 2 cartes et 2 PV, alors que X=5 ne donne rien de plus en pioche ni en vie. Contre Contrôle, n'hésitez pas à la lancer même si l'adversaire a un contre-sort ouvert : vous piocherez et gagnerez vos PV malgré tout. En revanche, méfiez-vous du mana ouvert en noir ou bleu avant de lancer un gros X : un Orcish Bowmasters ou une Narset en jeu transforme votre meilleure carte en piège mortel.",
+        "keySynergies": [
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "ramp",
+            "description": "Double la production de vos Forêts pour lancer facilement des Hydroid Krasis à X=6 ou X=8 dès le tour 5."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "ramp",
+            "description": "Génère l'explosion de mana verte nécessaire pour transformer Krasis en moteur de pioche géant très tôt dans la partie."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "ramp",
+            "description": "Convertit un plateau rempli de mana dorks en une Krasis colossale qui verrouille la partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
             "winrateOrScore": "Score 23.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Payoff de premier plan qui récompense l'accélération de mana par un mélange irrésistible de menace volante, pioche et gain de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "draw_punisher",
+            "description": "Lancé en Flash en réponse au déclencheur de lancement de Krasis, il punit chaque carte piochée par un dégât et grossit une armée gigantesque."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "draw_punisher",
+            "description": "Inflige 2 dégâts par carte piochée, annulant totalement le gain de vie de Krasis et transformant un gros X en suicide."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "draw_punisher",
+            "description": "Limite votre pioche à une seule carte maximum, réduisant drastiquement l'impact du déclencheur de lancement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (la pioche au lancement contourne les contre-sorts et la menace volante met une pression immédiate)",
+            "Boros Aggro & Equipment (le gain de vie au lancement et le bloqueur volant stabilisent les fins de course)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (Orcish Bowmasters, Sheoldred et Narset punissent sévèrement la pioche massive)",
+            "Sneak Attack / Show and Tell (souvent trop lente si l'adversaire pose Emrakul ou Griselbrand avant un gros X)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

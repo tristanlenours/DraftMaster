@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 37.0).",
+    "summary": "Un contre gratuit contre les sorts non-créature, pendant le tour adverse.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,49 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle protège contre tout ce qui gagne vite : Tinker, Show and Tell, réanimation, planeswalkers. Exiler le sort contré évite son retour. Elle ne protège pas votre propre combo gratuitement et ne touche aucune créature.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Deux cartes pour une : réservez l'usage gratuit aux sorts qui décident de la partie. À trois manas, contrez normalement.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "sort léger",
+            "description": "À trois manas, jouable depuis le cimetière."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "cartes",
+            "description": "Rembourse la carte bleue exilée."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "contrôle",
+            "description": "Retrouve des cartes pour payer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "type",
+            "description": "Une créature : hors sujet."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Vous ne pouvez plus rien contrer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : gratuite au tour décisif",
+            "Sneak Attack / Show and Tell / Flash : contre et exile la pièce maîtresse",
+            "Dimir / Grixis Reanimator : arrête le sort, pas le monstre"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : presque que des créatures",
+            "Mono-Green Ramp & Natural Order : même problème"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -103,20 +132,75 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Force of Negation est le filet de sécurité ultime contre les sorties explosives T1–T3 du cube (Reanimate, Show and Tell, Tinker, Natural Order ou planeswalkers T3). Son coût alternatif gratuit pendant le tour adverse permet de se développer au tour pivot T3–T4 tout en restant protégé, et sa clause d'exil coupe net la récursion (Unburial Rites, Snapcaster Mage, Flashback). Sa limite : elle ne cible que les sorts non-créatures et ne peut pas être lancée gratuitement durant votre propre tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez toujours un décompte d'au moins une autre carte bleue en main avant de vous engager à fond sur un planeswalker ou un moteur. Ne la gaspillez pas sur un cantrip : réservez le mode gratuit aux sorts qui retournent la partie (Tinker, Show and Tell, Wrath, planeswalkers) et privilégiez le lancer à 3 manas en fin de partie pour préserver votre avantage en cartes. N'oubliez pas qu'elle ne protège pas vos propres sorts gratuitement pendant votre tour.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "enabler",
+            "description": "Fournit à la fois du carburant bleu à exiler et creuse pour trouver Force of Negation au bon moment."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "payoff",
+            "description": "Vous permet de poser Jace au T4 en tap-out tout en restant protégé contre un removal ou un planeswalker adverse au tour suivant."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "payoff",
+            "description": "Le +1 compense le désavantage en cartes du lancer alternatif et dégage deux terrains pour les tours suivants."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "A",
             "winrateOrScore": "Score 37.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de poser un planeswalker ou un sweeper tout en gardant un contre gratuit contre les combos et menaces non-créatures."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Protège votre avance de tempo contre les sweepers et moteurs adverses sans sacrifier votre développement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "counter",
+            "description": "Rend les menaces tribales/créatures impossibles à contrer, dans un format où Force of Negation ignore déjà toutes les créatures."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Une fois résolu, son effet statique interdit totalement de lancer Force of Negation pendant le tour adverse."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Retire Force of Negation au tour 1 avant que le combo ou le planeswalker adverse ne soit lancé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Combo (Dimir Reanimator, Sneak/Show, Tinker) : coupe net leurs sorts clés dès le T1–T2 et exile Reanimate ou Tinker.",
+            "Azorius Control & Superfriends : exile leurs planeswalkers et sweepers tout en vous laissant investir votre mana."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Stompy : beaucoup de menaces sont des créatures, rendant la carte étroite et coûteuse en cartes.",
+            "Selesnya Tokens : face à des decks orientés créatures, le mode 2-pour-1 vous met rapidement à court de ressources."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -134,10 +218,53 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius, Tempo Dimir. Force of Negation · MH1 52 · EN.",
+      "analysis": "Elle protège contre tout ce qui gagne vite : Tinker, Show and Tell, réanimation, planeswalkers. Exiler le sort contré évite son retour. Elle ne protège pas votre propre combo gratuitement et ne touche aucune créature.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Deux cartes pour une : réservez l'usage gratuit aux sorts qui décident de la partie. À trois manas, contrez normalement.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "sort léger",
+            "description": "À trois manas, jouable depuis le cimetière."
+          },
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "cartes",
+            "description": "Rembourse la carte bleue exilée."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "contrôle",
+            "description": "Retrouve des cartes pour payer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "type",
+            "description": "Une créature : hors sujet."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Vous ne pouvez plus rien contrer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : gratuite au tour décisif",
+            "Sneak and Show : contre et exile la pièce maîtresse",
+            "Réanimation : arrête le sort, pas le monstre"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : presque que des créatures",
+            "Ramp et Natural Order : même problème"
+          ]
+        }
+      }
     }
   }
 }

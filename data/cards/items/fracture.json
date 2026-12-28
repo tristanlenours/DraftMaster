@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.1).",
+    "summary": "Détruit un artefact, un enchantement ou un planeswalker pour deux manas.",
     "roles": [
       "premium_removal"
     ],
@@ -50,9 +50,9 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 3.4,
+      "developing": 3.8,
+      "parity": 3.6,
       "behind": 3.4
     }
   },
@@ -70,21 +70,55 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fracture est un outil de réponse chirurgical à 2 manas en éphémère pensé pour les menaces non-créatures omniprésentes dans ce cube : les 46 planeswalkers, les équipements tutorisés par Stoneforge Mystic (Batterskull, Kaldra Compleat, Umezawa's Jitte), les accélérateurs artefacts et les enchantements moteurs (Sneak Attack, Survival of the Fittest, Bitterblossom). Son efficacité en tempo autour du tour pivot est remarquable, mais son incapacité à toucher les créatures en fait une carte situationnelle à ne pas surjouer en main deck sans cibles garanties.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Fracture ouverte en fin de tour adverse pour détruire un accélérateur artefact avant qu'il ne paie son investissement, ou en réponse à une activation d'équipement / de Sneak Attack. Contre un planeswalker, lancez-la avant qu'il n'accumule plusieurs activations, mais attendez la priorité après sa résolution s'il vient d'arriver en jeu. En Bo3, rentrez-la systématiquement contre Tinker, Superfriends, Boros Equipment et les decks à enchantements moteurs.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "information",
+            "description": "Dévoile la main adverse pour savoir exactement quel planeswalker, artefact ou enchantement garder dans le viseur de Fracture."
+          },
+          {
+            "cardName": "Dark Confidant",
+            "synergyType": "curve",
+            "description": "Son coût de 2 manas minimise les pertes de vie tout en offrant une réponse souple aux permanents non-créatures."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ORZHOV ATTRITION TOKENS",
-            "grade": "D",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente carte de réserve ou 23e carte main deck qui couvre tout ce que les anti-créatures noirs ratent."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterspell",
+            "description": "Empêche Fracture de détruire un planeswalker ou un artefact clé à coûts égaux."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "tax",
+            "description": "Taxe Fracture à 3 manas et incarne les decks créatures contre lesquels Fracture risque de rester morte en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (détruit à vitesse d'éphémère les monolithes, Kaldra Compleat, Batterskull et planeswalkers incolores)",
+            "Azorius Control (répond pour 2 manas en éphémère à Jace, Teferi et aux enchantements d'exil comme Detention Sphere)"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy (souvent sans cible pertinente si l'adversaire aligne surtout des créatures à célérité)",
+            "Selesnya Tokens & Anthems (peu utile face à un plateau large de créatures et de jetons si aucun anthem ou planeswalker n'est posé)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -99,10 +133,53 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Fracture · STX 188 · EN.",
+      "analysis": "Trois types de cibles à vitesse d'éphémère : presque chaque deck du cube en offre. Elle ne touche pas les créatures, d'où la nécessité d'autres removals. Une excellente carte blanc-noir de soutien.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Laissez passer les petites pierres de mana si un planeswalker ou un équipement peut suivre.",
+        "keySynergies": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "complément",
+            "description": "L'une prend les créatures, l'autre le reste."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "complément",
+            "description": "La main d'abord, la table ensuite."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Une seconde destruction."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "type",
+            "description": "Aucune cible chez les créatures."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : une cible à chaque tour",
+            "Stoneforge et équipements : détruit l'épée avant l'attaque",
+            "Contrôle Azorius : prend leur planeswalker en éphémère"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : peu de cibles",
+            "Ramp et Natural Order : surtout des créatures"
+          ]
+        }
+      }
     }
   }
 }

@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Godless Shrine est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Blanc et noir sur un terrain à deux types ; deux points de vie pour l'avoir dégagé.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -59,10 +59,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,42 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. Entre les fetchlands, Thoughtseize et elle, surveillez votre total. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Marsh Flats",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Les deux moitiés de la carte."
+          },
+          {
+            "cardName": "Priest of Fell Rites",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, réanimation au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie de moins",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -188,20 +210,73 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Godless Shrine est un pilier de fixation pour toutes les stratégies blanches et noires du cube, offrant un accès immédiat et dégagé à deux couleurs majeures contre 2 points de vie. Ses types Plaine et Marais le rendent tutélisable par sept fetchlands différents ainsi que par Farseek, garantissant un mana fluide avant le tour pivot T3.5. Il s'intègre aussi bien dans Orzhov Midrange que dans les splashes de removal (Swords to Plowshares, Vindicate) ou de défausse (Thoughtseize).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Allez le chercher en fin de tour adverse avec un fetchland pour le faire arriver engagé et économiser 2 points de vie dès que vous n'avez pas besoin de son mana immédiatement. Contre les decks aggro (Boros, Rakdos), préservez vos points de vie au maximum en évitant de le payer dégagé sauf si cela vous permet de lancer un removal vital comme Swords to Plowshares ou Toxic Deluge. N'hésitez pas à le drafter tôt pour sécuriser une base de mana tricolore (Esper ou Mardu).",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "fixation",
+            "description": "Va chercher Godless Shrine au moment opportun, engagé en fin de tour adverse ou dégagé pour un sort immédiat."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "fixation",
+            "description": "Sécurise le coût exigeant {1}{W}{B} dès le tour 3 pour gérer n'importe quel permanent adverse."
+          },
+          {
+            "cardName": "Farseek",
+            "synergyType": "accélération",
+            "description": "Peut aller chercher Godless Shrine grâce à ses types Plaine et Marais pour stabiliser un deck tricolore."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixation incontournable pour enchaîner Thoughtseize T1 et les sorts exigeants en {W}{B}."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Facilite un splash blanc propre pour Unburial Rites ou Swords to Plowshares via les fetchlands."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Punit les bases de mana gourmandes en terrains non-base en détruisant votre source bicolore."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Sanctionne sévèrement la perte de 2 points de vie si vous devez poser Godless Shrine dégagé pour suivre le rythme."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "tempo",
+            "description": "Force Godless Shrine à arriver engagé même si vous vouliez payer 2 points de vie, cassant votre tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks Midrange et Contrôle : les 2 points de vie sont négligeables face à la fluidité d'une base de mana parfaite."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : chaque choc à 2 points de vie rapproche dangereusement votre adversaire du létal au burn."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -293,10 +368,47 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Godless Shrine · EXP 11 · EN.",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. Entre les fetchlands, Thoughtseize et elle, surveillez votre total. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "tier": "A+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Les deux moitiés de la carte."
+          },
+          {
+            "cardName": "Priest of Fell Rites",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, réanimation au tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs prêtes et peu de pression",
+            "Tempo Dimir : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux points de vie de moins",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Reliquaire impie",

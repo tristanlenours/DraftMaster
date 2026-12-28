@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.9).",
+    "summary": "Le meilleur de trois cartes adverses, volé à chaque attaque.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -56,10 +56,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.2,
+      "developing": 4.8,
+      "parity": 4.8,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -76,21 +76,76 @@
         "mill-opponent"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Menace tempo-midrange explosive à 3 manas qui prend littéralement le contrôle de la partie dès sa première attaque réussie. Dans ce cube Vintage Non-Powered où chaque carte du deck adverse est une bombe (planeswalkers, sorts de triche, removals premium), voler la meilleure carte parmi les trois du dessus et pouvoir la lancer avec n'importe quel mana génère un avantage écrasant. Son seul défaut est son endurance fragile de 2.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de le lancer à l'aveugle au T3 si l'adversaire a du mana rouge ou blanc ouvert ; préférez nettoyer la main avec Thoughtseize au T1-T2 ou attendre de pouvoir le protéger avec Force of Will ou Daze. Une fois une carte exilée face cachée, vous pouvez la jouer même si Thief of Sanity meurt ensuite ; attention toutefois face à Réanimator, car les deux autres cartes vont dans le cimetière adverse !",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Élimine le removal adverse au tour 1 pour garantir que Thief of Sanity survive au tour 3 et connecte au tour 4."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Protège Thief of Sanity dès le tour où vous vous engagez pour le poser, sécurisant son déclencheur décisif."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "En Esper Tempo, rend Thief of Sanity quasi impossible à gérer au removal ou au combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.9",
+            "comment": "Menace évasive phare de l'archétype : une seule connexion suffit souvent à faire basculer la partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
             "grade": "B",
             "winrateOrScore": "Score 23.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellente menace de milieu de partie ou de sideboard en Esper Contrôle une fois les removals adverses épuisés."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue Thief of Sanity pour 1 mana avant qu'il ne puisse attaquer, créant un gros retard de tempo."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "blocker",
+            "description": "Bloque Thief of Sanity en vol avec le contact mortel pour 2 manas tout en piochant une carte."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile_removal",
+            "description": "Exile Thief of Sanity pour 1 mana en éphémère avant les dégâts de combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Green Ramp & Natural Order (peu de bloqueurs volants et des bibliothèques bourrées de bombes à voler)",
+            "Tinker & Artifact Ramp (voler des accélérateurs ou des menaces incolores casse le plan de jeu adverse)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (les burns à 1-2 manas tuent facilement sa 2/2 avant qu'elle ne connecte)",
+            "Dimir Reanimator (mettre 2 cartes dans le cimetière adverse à chaque attaque risque d'aider l'adversaire à réanimer un monstre)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

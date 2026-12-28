@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 41.0).",
+    "summary": "Accroché à une créature, il en fait une copie à chaque terrain joué.",
     "roles": [
       "engine"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 4,
+      "parity": 4.4,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -78,20 +78,47 @@
         "type-change"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Pour deux manas de plus par terrain, votre meilleure créature se dédouble ; sinon, un Insecte 1/1 vient quand même. Posé seul, ce n'est qu'une petite créature qui fabrique des jetons. Avec une fetchland et quatre manas, un tour suffit à prendre le contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Enchantez une créature à effet d'arrivée, et attendez d'avoir un terrain à poser dans le même tour. Si la créature meurt, Nantuko reste en 1/1.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "copies",
+            "description": "La copie meurt par la règle des légendes, mais son effet ramène un terrain et relance."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "mana",
+            "description": "Chaque terrain rembourse une partie de la copie."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "copies",
+            "description": "Une carte rendue par terrain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse au don, la créature meurt et la copie avec."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Même punition, plus propre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : les jetons usent leurs réponses"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : lent à installer",
+            "Izzet / Grixis Storm : pas d'interaction"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -108,10 +135,52 @@
         "type-change"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Springheart Nantuko · MH3 341 · EN.",
+      "analysis": "Pour deux manas de plus par terrain, votre meilleure créature se dédouble ; sinon, un Insecte 1/1 vient quand même. Posé seul, ce n'est qu'une petite créature qui fabrique des jetons. Avec une fetchland et quatre manas, un tour suffit à prendre le contrôle.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Enchantez une créature à effet d'arrivée, et attendez d'avoir un terrain à poser dans le même tour. Si la créature meurt, Nantuko reste en 1/1.",
+        "keySynergies": [
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "copies",
+            "description": "La copie meurt par la règle des légendes, mais son effet ramène un terrain et relance."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "mana",
+            "description": "Chaque terrain rembourse une partie de la copie."
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "copies",
+            "description": "Une carte rendue par terrain."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse au don, la créature meurt et la copie avec."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Même punition, plus propre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une armée sans relancer de sorts",
+            "Tempo Dimir : les jetons usent leurs réponses"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : lent à installer",
+            "Grixis Storm : pas d'interaction"
+          ]
+        }
+      }
     }
   }
 }

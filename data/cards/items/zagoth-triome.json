@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Zagoth Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Noir, vert et bleu sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 5.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Noir, vert et bleu : pour la valeur au cimetière et les tuteurs. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Verdant Catacombs, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C",
-            "winrateOrScore": "Score 23.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "couleurs",
+            "description": "Ses trois couleurs sur un seul terrain."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le bleu."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -193,20 +220,68 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Zagoth Triome est Marais, Forêt et Île. Elle relie Golgari et Dimir, et permet à un deck vert-bleu d'ajouter les removals noirs. Comme tous les Triomes, elle arrive engagée et se recycle : bonne avec trois couleurs, facultative avec deux.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Polluted Delta, Misty Rainforest et Verdant Catacombs peuvent la trouver par deux types chacun : cherchez-la à la fin du tour adverse. Évitez de la garder comme seul terrain de départ dans une main à un mana.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Ouvre le bleu pour Uro, Oko ou quelques contresorts."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Un splash vert pour Leovold ou Abrupt Decay."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "Fetch",
+            "description": "La trouve quand il vous manque plus d'une couleur."
+          },
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "Fixation",
+            "description": "Fournit ses trois couleurs avec un seul terrain."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Synergie",
+            "description": "Le recyclage remplit le cimetière et prolonge la partie jusqu'à son évasion."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          },
+          {
+            "cardName": "Sinkhole",
+            "synergyType": "Destruction de terrain",
+            "description": "La détruit juste après le tour passé à la poser."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control : rien ne presse et le recyclage devient une carte."
+          ],
+          "unfavorable": [
+            "Contre Gruul Haste & Stompy : un terrain engagé face à la célérité coûte des points de vie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -223,10 +298,52 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Zagoth Triome · IKO 313 · EN.",
+      "analysis": "Noir, vert et bleu : pour la valeur au cimetière et les tuteurs. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Verdant Catacombs, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Leovold, Emissary of Trest",
+            "synergyType": "couleurs",
+            "description": "Ses trois couleurs sur un seul terrain."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le bleu."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Triome de Zagoth",

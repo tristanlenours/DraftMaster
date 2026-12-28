@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 45.0).",
+    "summary": "Exile un permanent et vous en donne une copie.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.4,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -70,21 +70,53 @@
         "copy-enchantment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un removal et la meilleure carte adverse pour cinq manas. Effet d'arrivée compris : copier un Titan vaut deux cartes. Il faut arriver au tour 5 et que l'adversaire ait posé quelque chose de bon.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez une vraie cible : un planeswalker neuf, un géant, un artefact majeur. Sur l'un de vos permanents, l'adversaire aurait la copie.",
+        "keySynergies": [
           {
-            "colors": [
-              "U",
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Au tour 4, avec le mana du contre."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Au tour adverse, le jeton est prêt à attaquer au vôtre."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "Laissez passer la bonne menace, volez-la ensuite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "protection",
+            "description": "Protection contre les sorts colorés."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "cible",
+            "description": "Cinq manas pour une 2/2."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Cinq manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile leur géant et vous en donne un",
+            "Mono-Blue / Colorless Artifacts & Tinker : prend la pièce principale"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop chère",
+            "Izzet / Grixis Storm : peu de permanents"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,10 +133,58 @@
         "copy-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Fractured Identity · WHO 1068 · EN.",
+      "analysis": "Un removal et la meilleure carte adverse pour cinq manas. Effet d'arrivée compris : copier un Titan vaut deux cartes. Il faut arriver au tour 5 et que l'adversaire ait posé quelque chose de bon.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attendez une vraie cible : un planeswalker neuf, un géant, un artefact majeur. Sur l'un de vos permanents, l'adversaire aurait la copie.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Au tour 4, avec le mana du contre."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Au tour adverse, le jeton est prêt à attaquer au vôtre."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "Laissez passer la bonne menace, volez-la ensuite."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "protection",
+            "description": "Protection contre les sorts colorés."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "cible",
+            "description": "Cinq manas pour une 2/2."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Cinq manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile leur géant et vous en donne un",
+            "Contrôle Azorius : copie leur planeswalker",
+            "Tinker et artefacts : prend la pièce principale"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop chère",
+            "Grixis Storm : peu de permanents"
+          ]
+        }
+      }
     }
   }
 }

@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 24.0).",
+    "summary": "Un 4/6 volant qui pioche deux cartes à chaque carte adverse.",
     "roles": [
       "card_advantage"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3,
+      "parity": 5,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Consecrated Sphinx est l'un des finishers de contrôle les plus explosifs du cube : s'il survit ne serait-ce qu'à une étape de pioche adverse, il vous fait piocher deux cartes gratuitement, et deux tours suffisent à rendre la partie mathématiquement ingagnable. À 6 manas sans protection intrinsèque, il exige toutefois d'être protégé ou posé après avoir épuisé les anti-créatures adverses.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le lancez pas à l'aveugle tour 6 si vous pouvez attendre un tour avec Counterspell, Force of Will ou Mana Drain en protection. N'oubliez pas que sa capacité est facultative (« you may draw two cards ») : refusez de piocher si l'adversaire contrôle Sheoldred, the Apocalypse ou Orcish Bowmasters, ou si votre bibliothèque approche de zéro.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "enabler",
+            "description": "Contre une menace T3-T4 puis accélère Consecrated Sphinx dès le tour suivant avec du mana ouvert."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Protège gratuitement le Sphinx le tour où vous tapez tout votre mana, garantissant au moins deux cartes piochées."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "synergie",
+            "description": "Cible de réanimation de secours très respectable qui survit à la perte de vie en noyant l'adversaire sous le card advantage."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher emblématique : une seule survie d'un tour vous enterre sous la pioche et verrouille la partie."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Sorti au tour 4 grâce aux accélérateurs verts, il écrase les decks midrange qui n'ont pas de réponse immédiate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Transforme votre moteur de pioche en rafale de dégâts directs et d'armée géante, vous forçant à décliner le déclencheur."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "hate",
+            "description": "Vous inflige 4 points de vie perdus par déclencheur si vous choisissez de piocher, neutralisant l'avantage du Sphinx."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile le Sphinx pour un mana avant même la phase de pioche adverse, vous laissant à 0 carte piochée pour 6 manas investis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet Spells & Tempo / Azorius Control (sans removal immédiat) : punit chaque cantrip adverse en piochant deux cartes à chaque fois.",
+            "Green Ramp & Natural Order : le vert pur manque d'anti-créatures instantanés propres pour tuer une 4/6 volante."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Recursion / Dimir Tempo & Disruption : regorgent d'exils et de removals à 0-2 manas (Solitude, Snuff Out, Swords) ainsi que d'anti-pioche.",
+            "Boros Aggro & Equipment : un tour 6 sans gain de vie ni effet immédiat en défense arrive souvent trop tard."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -105,10 +160,63 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Consecrated Sphinx · SLD 165 · EN.",
+      "analysis": "Deux cartes par tour adverse, au minimum. Si elle survit un tour, elle a remplacé tous vos sorts. Six manas, ou bien moins par la triche. La fin de partie du contrôle.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Lancez-la avec un contre en réserve. L'effet est facultatif : ne videz pas votre bibliothèque avec deux Sphinx face à face.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Au tour 3, sept cartes d'avance en trois tours."
+          },
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "pioche",
+            "description": "Quatorze cartes pour vous."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "accélération",
+            "description": "Au tour 4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana avant la première pioche."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches par carte adverse piochée."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une seule carte par tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne si elle survit un tour",
+            "Blink et Kiki-Jiki : chaque pioche se paye",
+            "Ramp et Natural Order : bloque et pioche"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : six manas",
+            "Grixis Storm : arrive trop tard"
+          ]
+        }
+      }
     }
   }
 }

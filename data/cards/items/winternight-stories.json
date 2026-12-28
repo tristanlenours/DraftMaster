@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2025) ; score calibré sur l'Elo CubeCobra (1334, 4570 picks).",
+    "summary": "Trois cartes et deux défaussées, ou une seule si c'est une créature, avec un second usage.",
     "roles": [
       "card_advantage",
       "synergy_enabler"
@@ -50,10 +50,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 1.4,
+      "developing": 3.2,
+      "parity": 3.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -67,10 +67,56 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Dans un deck de réanimation, défausser un géant et garder deux cartes est exactement le but. Le second usage coûte moins cher en engageant une grosse créature. Dans un deck sans créatures, elle est trop chère pour ce qu'elle fait.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez une créature à défausser avant de la lancer. Pour l'harmonisation, engagez votre plus grosse créature : même tout juste arrivée, elle réduit le coût.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Une défausse au lieu de deux, et la cible est prête."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Au tour 4, le géant revient."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "défausse",
+            "description": "Même rôle ; engagé, il paye presque tout le second lancer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte piochée, puis défaussée."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Géant et second usage perdus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : prépare la réanimation"
+          ],
+          "unfavorable": [
+            "Roues & Punition de Pioche : verrous de pioche",
+            "Boros / Red Aggro & Initiative : trois manas sans défense"
+          ]
+        }
+      }
     },
     "papayou_cube": {
       "cubeKey": "papayou_cube",
@@ -82,10 +128,57 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Winternight Stories · TDM 336 · EN.",
+      "analysis": "Dans un deck de réanimation, défausser un géant et garder deux cartes est exactement le but. Le second usage coûte moins cher en engageant une grosse créature. Dans un deck sans créatures, elle est trop chère pour ce qu'elle fait.",
       "tier": "C+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez une créature à défausser avant de la lancer. Pour l'harmonisation, engagez votre plus grosse créature : même tout juste arrivée, elle réduit le coût.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Une défausse au lieu de deux, et la cible est prête."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Au tour 4, le géant revient."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "défausse",
+            "description": "Même rôle ; engagé, il paye presque tout le second lancer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte piochée, puis défaussée."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Géant et second usage perdus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux usages dans une carte",
+            "Tinker et artefacts : prépare la réanimation"
+          ],
+          "unfavorable": [
+            "Roues et restriction de pioche : verrous de pioche",
+            "Gobelins et jetons : trois manas sans défense"
+          ]
+        }
+      }
     }
   }
 }

@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Une 5/3 qui taxe tous les sorts non-artefact.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,53 @@
         "synergy-artifact"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un deck d'artefacts, la taxe ne touche que l'adversaire, et cinq de force ferment la partie en quatre tours. Dans un autre deck, elle vous gêne autant que lui. Il faut arriver avant qu'il ne se développe.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2 ou 3 grâce à Sol Ring ou Mana Vault. Ensuite, attaquez : chaque tour gagné compte double.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D",
-            "winrateOrScore": "Score 18.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 2, presque un verrou."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Deux manas de plus sur chaque sort non-créature."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "taxe",
+            "description": "Moins de terrains, sorts plus chers."
+          },
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "asymétrie",
+            "description": "Vos artefacts ne payent rien."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux manas pour l'enlever, c'est encore bon marché."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Quatre manas contre quatre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : toute leur chaîne coûte un de plus",
+            "Dimir / Grixis Reanimator : leurs sorts à deux coûtent trois"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : aucune taxe pour eux",
+            "Boros / Red Aggro & Initiative : sorts légers et petites créatures"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -95,10 +128,58 @@
         "synergy-artifact"
       ],
       "scoreModifier": 0,
-      "analysis": "Lodestone Golem · MM2 219 · EN.",
+      "analysis": "Dans un deck d'artefacts, la taxe ne touche que l'adversaire, et cinq de force ferment la partie en quatre tours. Dans un autre deck, elle vous gêne autant que lui. Il faut arriver avant qu'il ne se développe.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au tour 2 ou 3 grâce à Sol Ring ou Mana Vault. Ensuite, attaquez : chaque tour gagné compte double.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 2, presque un verrou."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Deux manas de plus sur chaque sort non-créature."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "taxe",
+            "description": "Moins de terrains, sorts plus chers."
+          },
+          {
+            "cardName": "Mox Ruby",
+            "synergyType": "asymétrie",
+            "description": "Vos artefacts ne payent rien."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux manas pour l'enlever, c'est encore bon marché."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Quatre manas contre quatre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : toute leur chaîne coûte un de plus",
+            "Contrôle Azorius : leurs contres arrivent trop tard",
+            "Réanimation : leurs sorts à deux coûtent trois"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : aucune taxe pour eux",
+            "Gobelins et jetons : sorts légers et petites créatures"
+          ]
+        }
+      }
     }
   }
 }

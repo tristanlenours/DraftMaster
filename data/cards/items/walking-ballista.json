@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Une créature en X qui tire ses marqueurs, au moment choisi.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.8,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,49 @@
         "pinger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Pour deux manas, elle tue un elfe ; pour quatre, deux créatures ; avec du mana infini, le joueur. Elle ne se fait jamais vraiment tuer : elle tire en réponse. Incolore, donc pour tout le monde.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la pour quatre manas si la partie le permet. En réponse à un removal, tirez tous les marqueurs.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "marqueurs",
+            "description": "Un dégât gratuit par tour."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Avec Vizier of Remedies, dégâts infinis."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X de six ou huit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "taille",
+            "description": "Ses Constructs dépassent vite ses tirs."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Des marqueurs qui ne suffisent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : tue leurs elfes",
+            "Boros / Red Aggro & Initiative : tue les jetons",
+            "Dimir / Grixis Tempo & Disruption : Bowmasters et Clique"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : trop petite",
+            "Izzet / Grixis Storm : quelques dégâts seulement"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,20 +131,72 @@
         "pinger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Puits à mana incolore, removal modulable et finisher hors combat en une seule carte. Dans ce cube, Walking Ballista excelle pour nettoyer les mana dorks T1, les jetons et les menaces à 1 d'endurance (Orcish Bowmasters, Ragavan, Mother of Runes) tout en achevant les 46 planeswalkers ou l'adversaire dès que votre mana décolle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 2 pour X=1 contre les decks à mana dorks ou Boros Aggro afin de tuer une créature clé, ou gardez-la pour X=2 ou 3 en milieu de partie avec vos accélérateurs. Retirez toujours vos marqueurs en réponse à un removal adverse pour ne jamais gaspiller de dégâts, et veillez à laisser au moins un marqueur si vous prévoyez de la gonfler à {4}.",
+        "keySynergies": [
+          {
+            "cardName": "Basilisk Collar",
+            "synergyType": "combo",
+            "description": "Donne le contact mortel et le lien de vie à Walking Ballista : chaque marqueur retiré détruit n'importe quelle créature du plateau tout en vous soignant."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "ramp",
+            "description": "Génère assez de mana pour poser une Ballista énorme ou la gonfler tour après tour jusqu'à tuer l'adversaire directement."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "ramp",
+            "description": "L'excès de mana généré par vos artefacts alimente la capacité à {4} de Ballista pour dominer le champ de bataille."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Puits à mana idéal pour vos monolithes et Urza, doublé d'un excellent outil anti-aggro."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
             "grade": "B",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Convertit Gaea's Cradle et Rofellos en nettoyage de plateau ou en victoire directe aux dégâts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "hate",
+            "description": "En nommant Walking Ballista, il bloque totalement ses deux capacités activées et la rend inoffensive."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole la Ballista et force souvent à dépenser ses marqueurs prématurément sur des cibles sous-optimales en réponse."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "artifact_hate",
+            "description": "Détruit la Ballista pour deux manas avant qu'elle ne puisse grossir et verrouiller le plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Gruul Stompy et Boros/Rakdos Aggro, dont elle élimine les accélérateurs et menaces fragiles dès le tour 2."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak/Show, où ses petits dégâts pèsent peu face à des monstres gigantesques posés au tour 2-3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -132,10 +213,58 @@
         "pinger"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Selesnya et mana infini. Walking Ballista · SLD 58 · EN.",
+      "analysis": "Pour deux manas, elle tue un elfe ; pour quatre, deux créatures ; avec du mana infini, le joueur. Elle ne se fait jamais vraiment tuer : elle tire en réponse. Incolore, donc pour tout le monde.",
       "tier": "B-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez-la pour quatre manas si la partie le permet. En réponse à un removal, tirez tous les marqueurs.",
+        "keySynergies": [
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "marqueurs",
+            "description": "Un dégât gratuit par tour."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Avec Vizier of Remedies, dégâts infinis."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X de six ou huit."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "taille",
+            "description": "Ses Constructs dépassent vite ses tirs."
+          },
+          {
+            "cardName": "Sire of Seven Deaths",
+            "synergyType": "taille",
+            "description": "Trop gros pour ses tirs."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Des marqueurs qui ne suffisent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : tue leurs elfes",
+            "Gobelins et jetons : tue les jetons",
+            "Tempo Dimir : Bowmasters et Clique"
+          ],
+          "unfavorable": [
+            "Réanimation : trop petite",
+            "Grixis Storm : quelques dégâts seulement"
+          ]
+        }
+      }
     }
   }
 }

@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 27.8).",
+    "summary": "Toutes les couleurs, au prix d'un point de vie à chaque fois.",
     "roles": [
       "mana_ramp",
       "mana_fixing"
@@ -51,9 +51,9 @@
     "tempoImpact": "high",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "developing": 3.2,
+      "parity": 2.6,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,68 @@
         "tapland"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Grand Coliseum est un terrain pentacolore de soutien qui offre du mana incolore gratuitement ou n'importe quelle couleur au prix d'1 point de vie, mais il arrive toujours engagé. Dans un cube de 720 cartes au tour pivot T3.5, il sert surtout à lisser les decks tricolores ou quadrircolores qui manquent de bilands ou de fetchlands. Sa lenteur au tour 1 le rend nettement inférieur aux fetchlands et shocklands dans les decks agressifs, mais il reste précieux dans les stratégies midrange ou contrôle gourmandes en couleurs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Grand Coliseum durant un tour creux (souvent le tour 1 dans un deck contrôle ou un tour où vous n'avez pas besoin de tout votre mana) pour absorber le tempo perdu. Utilisez en priorité sa capacité incolore afin d'économiser vos points de vie, et ne payez le dégât que pour les symboles colorés strictement nécessaires. Évitez de le jouer dans un deck aggro bicolore à courbe basse où un terrain engagé ruine votre départ.",
+        "keySynergies": [
+          {
+            "cardName": "Nicol Bolas, Planeswalker",
+            "synergyType": "fixation",
+            "description": "Aide à réunir les quatre symboles colorés très exigeants {U}{B}{B}{R} dans un deck Grixis contrôle."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "synergie",
+            "description": "Permet de poser Grand Coliseum en terrain supplémentaire tout en compensant ses dégâts par du gain de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Aide à splasher une troisième couleur (noir ou rouge) tout en produisant de l'incolore sans douleur."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Permet d'intégrer des splashes puissants (Wrenn and Six, Vindicate) lorsque les fetchlands manquent."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Cible facilement ce terrain non-base qui vient déjà de vous coûter un tour de tempo en arrivant engagé."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "pression",
+            "description": "Combine la pression des dégâts automatiques avec la perte de vie répétée de Grand Coliseum tout en bloquant le soin."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Exploite le tour de retard causé par un terrain qui arrive engagé dès le début de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle et Midrange lent : le tour perdu en arrivant engagé est rarement puni et la fixation pentacolore sécurise vos bombes."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Haste : perdre un tour de tempo puis des points de vie accélère votre défaite."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

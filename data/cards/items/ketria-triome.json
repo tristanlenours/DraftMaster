@@ -52,7 +52,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Ketria Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Vert, bleu et rouge sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -60,10 +60,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Vert, bleu et rouge : il réunit la rampe et les sorts qu'elle finance. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Misty Rainforest, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D",
-            "winrateOrScore": "Score 19.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "couleurs",
+            "description": "Trois de ses quatre couleurs."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "couleurs",
+            "description": "Deux couleurs, et le rouge pour la suite."
+          },
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,20 +218,73 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ketria Triome combine les trois couleurs Temur (Vert, Bleu, Rouge) avec les types Forêt, Île et Montagne, ce qui en fait une cible privilégiée pour les fetchlands des decks Ramp, Sneak/Show ou Tempo tricolores. Malgré son arrivée engagée, il débloque les splashes les plus puissants du cube (Oko, Wrenn and Six, Dack Fayden, Minsc & Boo) et se recycle pour {3} lorsque vous avez assez de terrains. Il est particulièrement utile dans les decks bleus/verts qui jouent à vitesse éphémère et peuvent absorber un terrain engagé tôt.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Allez chercher Ketria Triome en fin de tour 1 ou 2 avec Misty Rainforest, Scalding Tarn ou Wooded Foothills pour ne jamais perdre de tempo pendant votre propre tour. Si vous le tenez en main de départ, posez-le au tour 1 dans un deck contrôle ou ramp qui n'a pas d'accélérateur à 1 mana. En fin de partie, recyclez-le en fin de tour adverse pour alimenter vos moteurs de sorts ou trouver votre combo.",
+        "keySynergies": [
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "fixation",
+            "description": "Va chercher Ketria Triome en fin de tour adverse pour fixer simultanément le bleu, le vert et le rouge."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "moteur",
+            "description": "Remonte Ketria Triome du cimetière après son recyclage pour générer un flux constant de cartes."
+          },
+          {
+            "cardName": "Nissa, Who Shakes the World",
+            "synergyType": "accélération",
+            "description": "Son type Forêt permet à Nissa de doubler le mana produit par Ketria Triome et de l'animer en 3/3 vigilance."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "G",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
             "winrateOrScore": "Score 19.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Ouvre un splash rouge gratuit pour Wrenn and Six, Minsc & Boo ou Dragonlord Atarka."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.0",
+            "comment": "Permet de splasher Oko, Uro ou Wrenn and Six sans sacrifier la stabilité de la base de mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "anti-terrain",
+            "description": "Coupe net l'accès à vos trois couleurs et punit les mains qui reposent sur un seul Triome pour fixer."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Exploite le retard de tempo d'un terrain arrivant engagé pour mettre la pression dès le tour 1."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "hate",
+            "description": "Punira le fetchland utilisé pour aller chercher Ketria Triome en volant le terrain à votre place."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle et Midrange : le format laisse le temps de fixer trois couleurs et le recyclage brille dans les parties longues."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Haste : arriver engagé ralentit vos contre-sorts ou vos bloqueurs clés."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -221,10 +301,52 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Ketria Triome · IKO 310 · EN.",
+      "analysis": "Vert, bleu et rouge : il réunit la rampe et les sorts qu'elle finance. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Misty Rainforest, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "couleurs",
+            "description": "Trois de ses quatre couleurs."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "couleurs",
+            "description": "Deux couleurs, et le rouge pour la suite."
+          },
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Triome de Ketria",

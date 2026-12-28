@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Bloodstained Mire est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher un Marais ou une Montagne, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -64,66 +64,75 @@
       "archetypes": [],
       "synergyTags": [],
       "scoreModifier": 0,
-      "analysis": "Blood Crypt est le shockland Rouge/Noir du cube : doté des types Marais et Montagne, il est tutorisable par tous les fetchlands rouges ou noirs et peut arriver dégagé moyennant 2 PV. Il double la fiabilité de Badlands pour Rakdos Gobelins, Mardu Vampires, Jund Dragons et 5-Color Legends, garantissant des sorties fluides dès le tour 1 jusqu'au tour pivot T4. Sa seule limite face au biland original est le coût de 2 PV pour entrer dégagé, ce qui demande un peu de discipline face aux decks burn et aggro.",
+      "analysis": "Bloodstained Mire trouve un Marais ou une Montagne : Badlands et Blood Crypt pour les Gobelins et les Vampires, mais aussi n'importe quel Triome rouge ou noir. Les tribus demandent souvent deux manas de la même couleur au tour 2 ou 3, et ce terrain évite les mains bancales. Il est encore meilleur dans un deck à trois couleurs.",
       "pedagogy": {
-        "howToPlay": "Faites entrer Blood Crypt engagé chaque fois que vous n'avez pas besoin de son mana le tour même (notamment si vous le tuteurez en fin de tour adverse avec un fetchland), afin d'économiser 2 PV gratuitement. Dans Mardu Vampires, les 2 PV payés pour l'avoir dégagé au tour 1 ou 2 sont très vite remboursés par Gifted Aetherborn, Sorin ou Vein Ripper. Contre Rakdos Gobelins ou Mono-W Humains, soyez prudent avant de payer 2 PV si un terrain de base suffit pour votre jeu du tour.",
-        "keySynergies": [
-          {
-            "cardName": "Sorin, Imperious Bloodlord",
-            "synergyType": "enabler",
-            "description": "Fixe le mana noir tout en permettant de jouer les Vampires rouges, pendant que Sorin regagne aisément les 2 PV perdus."
-          },
-          {
-            "cardName": "Kolaghan's Command",
-            "synergyType": "payoff",
-            "description": "Assure le mana {1}{B}{R} au tour 3 en éphémère pour répondre aux artefacts et créatures adverses."
-          }
-        ],
+        "howToPlay": "Cherchez une bilande au tour 1 si vous avez une créature à un mana, un Triome si vous n'avez rien à lancer. Si Wasteland est en face, un terrain de base peut suffire. Gardez-le pour profiter d'un mélange si vous venez de regarder le dessus de votre bibliothèque.",
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "B"
+              "R"
             ],
             "archetype": "Rakdos Gobelins Aggro & Burn",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Double la consistance rouge/noir pour jouer Goblin Guide T1 puis vos sorts Rakdos sans jamais rater la courbe."
+            "comment": "Une couleur sûre au tour 1, la seconde au tour 2."
           },
           {
             "colors": [
-              "B",
-              "R"
+              "B"
             ],
             "archetype": "Mardu Vampires Aristocrates & Drain",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Fixeur essentiel pour enchaîner les Vampires noirs et rouges tout en compensant les 2 PV perdus par le drain et le lien de vie."
+            "comment": "Trouve aussi Savai Triome pour les trois couleurs."
+          },
+          {
+            "colors": [
+              "R",
+              "G",
+              "U"
+            ],
+            "archetype": "Temur/5-Color Dragons Ramp & Bombes",
+            "grade": "B",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Ketria Triome ou Steam Vents par le type Montagne."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Badlands",
+            "synergyType": "Cible de fetch",
+            "description": "Deux couleurs sans payer 2 points de vie de plus."
+          },
+          {
+            "cardName": "Grim Lavamancer",
+            "synergyType": "Cimetière",
+            "description": "Le terrain sacrifié paye la moitié d'une activation."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Mana",
+            "description": "Le terrain au cimetière devient un mana de n'importe quelle couleur."
           }
         ],
         "kryptonites": [
           {
             "cardName": "Wasteland",
-            "synergyType": "counter",
-            "description": "Détruit Blood Crypt après que vous ayez éventuellement déjà payé 2 PV pour le faire entrer dégagé."
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit la bilande que vous venez de chercher."
           },
           {
-            "cardName": "Strip Mine",
-            "synergyType": "counter",
-            "description": "Élimine ce fixeur non-base dès son arrivée pour briser votre base de mana."
-          },
-          {
-            "cardName": "Goblin Guide",
-            "synergyType": "counter",
-            "description": "Met une pression telle sur vos points de vie que payer 2 PV pour Blood Crypt devient un vrai risque létal."
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "Pression",
+            "description": "Chaque point de vie payé devient définitif."
           }
         ],
         "matchups": {
           "favorable": [
-            "Decks midrange et contrôle lents où payer 2 PV au début de partie n'a presque aucun impact en échange d'un tempo parfait."
+            "Contre Izzet Sorciers Spells & Tempo : un mana régulier permet de jouer deux menaces par tour."
           ],
           "unfavorable": [
-            "Rakdos Gobelins Aggro & Burn, où chaque shockland à -2 PV aide directement le plan de dégâts directs adverse."
+            "Contre Mono-W / Selesnya Humains Aggro : la vie payée compte dans une course."
           ]
         }
       },
@@ -143,20 +152,34 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Les decks noir et rouge manquent de bons terrains : elle passe avant presque tous. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Grim Lavamancer",
+            "synergyType": "cimetière",
+            "description": "La moitié d'une activation."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "cimetière",
+            "description": "Un mana au tour 2."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "vie",
+            "description": "Un point de vie ici, un par tour là : comptez."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -174,20 +197,68 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Bloodstained Mire cherche un Marais ou une Montagne, donc toutes les bilandes, tous les shocklands et tous les Triomes qui portent l'un de ces types. Elle sert les decks noirs et rouges, mais trouve aussi Underground Sea, Bayou ou Taiga pour une troisième couleur. En plus, elle remplit le cimetière, ce que beaucoup de decks noirs recherchent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Avant de l'activer, regardez les deux tours suivants et cherchez le terrain qui permet les deux. Gardez-la en jeu si vous attendez Brainstorm ou si Bloodghast est au cimetière : elle fait entrer un terrain au moment que vous choisissez.",
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "B",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe les couleurs et réveille Bloodghast et Skyclave Shade."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Underground Sea ou Watery Grave et met une carte au cimetière."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Landfall",
+            "description": "La poser puis l'activer donne deux retours possibles dans le même tour."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "Mana",
+            "description": "Un fetchland au cimetière devient un mana de n'importe quelle couleur."
+          },
+          {
+            "cardName": "Badlands",
+            "synergyType": "Cible de fetch",
+            "description": "La cible idéale : deux couleurs, dégagée, sans autre point de vie à payer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-recherche",
+            "description": "L'adversaire exile le terrain trouvé et peut le jouer à votre place."
+          },
+          {
+            "cardName": "Nimble Obstructionist",
+            "synergyType": "Contre-capacité",
+            "description": "Son recyclage contre l'activation : vous perdez le terrain et le point de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Tempo & Disruption : votre mana reste régulier même après une défausse."
+          ],
+          "unfavorable": [
+            "Contre une aggro rouge : le point de vie s'ajoute à celui des shocklands."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -202,8 +273,120 @@
         "tutor"
       ],
       "scoreModifier": 0,
-      "analysis": "Bloodstained Mire · EXP 18 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Les decks noir et rouge manquent de bons terrains : elle passe avant presque tous. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A+",
+      "metaBonus": 0,
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Grim Lavamancer",
+            "synergyType": "cimetière",
+            "description": "La moitié d'une activation."
+          },
+          {
+            "cardName": "Deathrite Shaman",
+            "synergyType": "cimetière",
+            "description": "Un mana au tour 2."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "vie",
+            "description": "Un point de vie ici, un par tour là : comptez."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Bloodstained Mire cherche un Marais ou une Montagne et trouve Blood Crypt, le cœur du mana Rakdos. Elle trouve aussi Watery Grave, Overgrown Tomb, Steam Vents ou Stomping Ground, ce qui la rend utile à presque tout deck noir ou rouge. Son passage au cimetière compte pour le délire et pour le seuil.",
+      "pedagogy": {
+        "howToPlay": "Cherchez Blood Crypt en premier. Si vos deux couleurs sont assurées, prenez un terrain de base et économisez 2 points de vie. Avec Osseous Sticktwister ou Dragon's Rage Channeler, activez-la tôt : le terrain au cimetière compte tout de suite.",
+        "keySynergies": [
+          {
+            "cardName": "Blood Crypt",
+            "synergyType": "Cible de fetch",
+            "description": "La raison principale de la jouer."
+          },
+          {
+            "cardName": "Osseous Sticktwister",
+            "synergyType": "Délire",
+            "description": "Fournit le type terrain au cimetière sans effort."
+          },
+          {
+            "cardName": "Gollum the Abandoned",
+            "synergyType": "Fixation",
+            "description": "Donne le noir au tour 2 et garde le rouge pour la suite."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Couleurs parfaites et cimetière alimenté."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Watery Grave et aide le seuil de Dreadwing Scavenger."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Food, Sacrifice & Graveyard",
+            "grade": "B+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Trouve Overgrown Tomb."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Coruscation Mage",
+            "synergyType": "Dégâts directs",
+            "description": "Rend chaque point de vie précieux."
+          },
+          {
+            "cardName": "Thraben Charm",
+            "synergyType": "Anti-cimetière",
+            "description": "Peut exiler votre cimetière en éphémère et couper le délire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Fliers & Bounce Value : un mana sans accroc permet d'utiliser vos removals à temps."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : évitez de cumuler fetch et shockland payé."
+          ]
+        }
+      },
       "metaBonus": 0,
       "metaRole": "neutral"
     }

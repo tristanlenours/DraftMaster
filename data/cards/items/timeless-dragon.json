@@ -50,7 +50,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.9).",
+    "summary": "Une Plaine au besoin, un Dragon ensuite, puis un second au cimetière.",
     "roles": [
       "premium_removal"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3.2,
+      "developing": 3.2,
+      "parity": 5,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "exile-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Timeless Dragon est une carte utilitaire très flexible dans un cube midrange de 720 cartes : son Recyclage de Plaine à {2} sécurise vos couleurs dès le tour 2 en allant chercher un biland ou un triome, puis son Éternalisation offre une 4/4 vol gratuite en cartes une fois la partie stabilisée. Il est nettement plus lent que le Tour Pivot T3.5, ce qui explique son rôle modeste de carte de soutien plutôt que de pilier. Sa vraie force est d'être un fixeur précoce qui se transforme en finisseur résilient dans les parties longues d'attrition.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans la majorité des parties, recyclez Timeless Dragon à la fin du tour 2 adverse pour aller chercher un biland ou un triome contenant le type Plaine (Tundra, Scrubland, Spara's Headquarters) et ne manquez aucun land drop. Laissez-le ensuite dormir au cimetière pendant que vous nettoyez le plateau, puis activez l'Éternalisation à 4 manas quand l'adversaire est à court de réponses. Attention : le jeton créé est un Dragon Zombie noir 4/4, il reste vulnérable à l'exil mais ignore les anti-créatures qui ne ciblent pas les créatures noires.",
+        "keySynergies": [
+          {
+            "cardName": "Tundra",
+            "synergyType": "synergy",
+            "description": "Le Recyclage de Plaine va chercher directement ce biland non-base, fixant à la fois le blanc et le bleu dès le tour 2."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "synergy",
+            "description": "Vous recyclez le dragon tôt, rasez le plateau au tour 4, puis éternalisez une 4/4 vol sur un champ de bataille vide."
+          },
+          {
+            "cardName": "Spara's Headquarters",
+            "synergyType": "synergy",
+            "description": "Triome portant le type Plaine, idéal pour fixer trois couleurs d'un coup via le Recyclage de Plaine."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 19.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe le mana sur Tundra en début de partie, survit à vos sweepers au cimetière et revient clore la partie en 4/4 vol."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C",
+            "winrateOrScore": "Score 19.9",
+            "comment": "Bon outil d'attrition qui lisse la manabase sur Scrubland et fournit un corps évasif tardif sans coûter de carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile Timeless Dragon dès que vous le recyclez au lieu de le mettre au cimetière, supprimant totalement la moitié Éternalisation."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Mange le dragon dans votre cimetière en éphémère avant que vous ne puissiez activer l'Éternalisation à vitesse de rituel."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile proprement la version lancée pour 5 manas comme le jeton 4/4 éternalisé pour un seul mana blanc."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Golgari Rock : le 2-pour-1 naturel (terrain + 4/4 vol) brille dans les matchs longs d'attrition.",
+            "Orzhov Midrange : difficile à épuiser en cartes et résistant aux anti-créatures ciblant les créatures non-noires une fois éternalisé."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack / Show and Tell : beaucoup trop lent pour interagir avec des combos qui ferment la partie avant le tour 4.",
+            "Boros Aggro & Equipment : payer 2 manas au tour 2 sans impacter le plateau vous met dangereusement en retard de tempo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

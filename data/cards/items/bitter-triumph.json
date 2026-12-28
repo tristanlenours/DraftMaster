@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 39.0).",
+    "summary": "Tuer n'importe quelle créature ou planeswalker pour deux manas, contre une carte ou trois points de vie.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 2.8,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.2,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,48 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Peu de removals noirs sont aussi larges pour deux manas. Le coût supplémentaire devient un avantage dans un deck de réanimation, où défausser un monstre est exactement ce qu'on cherche. Dans un deck classique, on paye trois points de vie et on ne s'en plaint pas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Décidez du coût selon la partie : la carte quand vous avez un terrain en trop ou un monstre en main, la vie quand vous êtes devant. Contre l'aggro, la défausse est presque toujours meilleure.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 39.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Tue une créature et met votre cible au cimetière dans le même sort."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Enchaîne au tour suivant sur le monstre défaussé."
+          },
+          {
+            "cardName": "Barrowgoyf",
+            "synergyType": "cimetière",
+            "description": "Ajoute un éphémère et un autre type d'un seul coup."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Le coût supplémentaire est déjà payé quand le sort est contré."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "La protection contre le noir sauve la cible et vous laisse le coût."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : répond à tout ce qui tombe tôt",
+            "Dimir / Grixis Tempo & Disruption : deux manas, à vitesse d'éphémère"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : rien à viser",
+            "Boros / Red Aggro & Initiative : trois points de vie coûtent cher contre eux"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -190,10 +218,52 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation, Anges et résurrection. Bitter Triumph · SCH 42 · EN.",
+      "analysis": "Peu de removals noirs sont aussi larges pour deux manas. Le coût supplémentaire devient un avantage dans un deck de réanimation, où défausser un monstre est exactement ce qu'on cherche. Dans un deck classique, on paye trois points de vie et on ne s'en plaint pas.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Décidez du coût selon la partie : la carte quand vous avez un terrain en trop ou un monstre en main, la vie quand vous êtes devant. Contre l'aggro, la défausse est presque toujours meilleure.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Tue une créature et met votre cible au cimetière dans le même sort."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Enchaîne au tour suivant sur le monstre défaussé."
+          },
+          {
+            "cardName": "Barrowgoyf",
+            "synergyType": "cimetière",
+            "description": "Ajoute un éphémère et un autre type d'un seul coup."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Le coût supplémentaire est déjà payé quand le sort est contré."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "La protection contre le noir sauve la cible et vous laisse le coût."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : répond à tout ce qui tombe tôt",
+            "Tempo Dimir : deux manas, à vitesse d'éphémère"
+          ],
+          "unfavorable": [
+            "Grixis Storm : rien à viser",
+            "Boros agression et initiative : trois points de vie coûtent cher contre eux"
+          ]
+        }
+      }
     }
   }
 }

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
+    "summary": "Quatre dégâts répartis comme vous voulez, gratuitement si vous exilez une carte rouge.",
     "roles": [
       "premium_removal"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 8.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.8,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -79,20 +79,48 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Contre les decks à petites créatures, Fury tue deux ou trois cartes pour une, avant même votre premier terrain. À cinq manas, le corps 3/3 double initiative gagne la partie ensuite. Contre les combos, elle n'est qu'une grosse créature.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Évoquez-la seulement si elle tue au moins deux créatures ou celle qui vous bat. Sinon, attendez cinq manas.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Évoquée puis ramenée : quatre dégâts de plus et une 3/3 double initiative pour un mana."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Quatre dégâts répartis chaque tour."
+          },
+          {
+            "cardName": "Through the Breach",
+            "synergyType": "triche",
+            "description": "Six dégâts au joueur et quatre à répartir."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          },
+          {
+            "cardName": "Barrowgoyf",
+            "synergyType": "taille",
+            "description": "Dépasse souvent les quatre dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : balaye les elfes pour zéro mana",
+            "Boros / Red Aggro & Initiative : trois ou quatre jetons"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pas de cibles",
+            "Mono-Blue / Colorless Artifacts & Tinker : peu de cibles"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -110,20 +138,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sommet absolu du rouge dans ce cube (Tier A+) : un sweeper gratuit à 4 dégâts répartis dès le tour 1 en Évocation qui pulvérise les sorties Aggro, les accélérateurs verts et les planeswalkers, tout en restant un finisher 3/3 double initiative (6 dégâts par attaque) au tour 5. Dans un format à tour pivot T3.5, son tempo gratuit et ses combos de blink en font un premier choix systématique.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En Évocation, n'hésitez pas à exiler une carte rouge redondante pour tuer deux ou trois créatures (ou un planeswalker) dès les premiers tours et prendre un avantage de tempo décisif. Avec Ephemerate, ciblez Fury en réponse au déclencheur de sacrifice d'Évocation : elle revient définitivement en jeu comme une 3/3 double initiative et déclenche une 2e fois ses 4 dégâts (puis une 3e fois au Rebond) !",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Combo dévastatrice : garde Fury définitivement en jeu à 1 mana tout en infligeant jusqu'à 12 dégâts répartis."
+          },
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "combo",
+            "description": "La face transformée copie Fury chaque tour pour raser intégralement le plateau adverse."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "aggro",
+            "description": "La double initiative double chaque point de force : Rancor transforme Fury en 5/3 double initiative piétinement (10 dégâts)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Nettoie les bloqueurs à 0 mana ou termine la partie en un tour avec un équipement ou Ephemerate."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "A+",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Protège vos menaces ou rase le plateau adverse gratuitement avant d'enchaîner un T3-T4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "En Flash en réponse à Ephemerate ou Sneak Attack, exile Fury définitivement avant son retour."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Gère proprement la 3/3 double initiative pour 1 mana si elle est lancée à son coût complet."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue le corps 3/3 pour un seul mana rouge lorsqu'il reste en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens & Anthems, Boros Aggro et Green Ramp : rase gratuitement deux à quatre créatures clés dès le début de partie.",
+            "Azorius Control : gère les planeswalkers à faible loyauté et met 6 dégâts par tour si lancée à 5 manas."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack : 4 dégâts répartis ne suffisent pas contre un Griselbrand ou un titan Eldrazi.",
+            "Tinker & Artifact Ramp : peu de cibles pertinentes si l'adversaire rampe uniquement sur artefacts vers Blightsteel Colossus."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -138,10 +221,53 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Fury · MH2 313 · EN.",
+      "analysis": "Contre les decks à petites créatures, Fury tue deux ou trois cartes pour une, avant même votre premier terrain. À cinq manas, le corps 3/3 double initiative gagne la partie ensuite. Contre les combos, elle n'est qu'une grosse créature.",
       "tier": "A+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Évoquez-la seulement si elle tue au moins deux créatures ou celle qui vous bat. Sinon, attendez cinq manas.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Évoquée puis ramenée : quatre dégâts de plus et une 3/3 double initiative pour un mana."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "copies",
+            "description": "Quatre dégâts répartis chaque tour."
+          },
+          {
+            "cardName": "Through the Breach",
+            "synergyType": "triche",
+            "description": "Six dégâts au joueur et quatre à répartir."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          },
+          {
+            "cardName": "Barrowgoyf",
+            "synergyType": "taille",
+            "description": "Dépasse souvent les quatre dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : balaye les elfes pour zéro mana",
+            "Humains et taxation : deux ou trois morts",
+            "Gobelins et jetons : trois ou quatre jetons"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pas de cibles",
+            "Tinker et artefacts : peu de cibles"
+          ]
+        }
+      }
     }
   }
 }

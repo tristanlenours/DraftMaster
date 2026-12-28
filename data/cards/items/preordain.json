@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Cantrip ultra-régulier offrant une sélection de 3 cartes profondes.",
+    "summary": "Regard 2, puis une carte, pour un mana.",
     "roles": [
       "cantrip"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 9.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.9,
-      "developing": 4.7,
-      "parity": 4.5,
-      "behind": 3.8
+      "opening": 3.6,
+      "developing": 3.2,
+      "parity": 2.8,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -244,20 +244,47 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un peu moins profond que Ponder, plus simple et plus propre : les mauvaises cartes partent au fond. Il n'a besoin d'aucune fetchland. Les decks combo le prennent dès la première moitié du draft.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez un terrain ou une pièce, pas les deux. Un cantrip en main permet de garder une main de deux terrains.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 26.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Young Pyromancer",
+            "synergyType": "sort léger",
+            "description": "Un Élémental en prime."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "recherche",
+            "description": "Creuse vers le monstre ou le sort."
+          },
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "cimetière",
+            "description": "Nourrit l'exploration pour un mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Le regard reste, la carte non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : trouve la combo"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tempo perdu",
+            "Roues & Punition de Pioche : Narset"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -276,20 +303,75 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Preordain est le cantrip bleu le plus propre et le moins punitif du cube : Regard 2 suivi d'une pioche pour un seul mana bleu, permettant d'envoyer immédiatement les cartes indésirables au fond de la bibliothèque sans avoir besoin de fetchland. Dans cedric_cube, il brille dans Izzet Spells, Azorius Control, Dimir Tempo et les decks combo en offrant une sélection chirurgicale des tours 1 à 4 pour sécuriser le tour pivot T3.5. Légèrement moins profond que Ponder (2-3 cartes vues contre 3-4), il a en revanche l'avantage de pouvoir garder une bonne carte tout en éliminant la mauvaise sans mélanger.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez Preordain dès le tour 1 pour lisser votre développement, ou gardez-le pour le tour où vous posez un payoff de sorts (Young Pyromancer, Thing in the Ice, Monastery Mentor). Soyez discipliné sur le Regard 2 : envoyez au fond toute carte qui ne correspond pas à votre plan immédiat (terrains en trop après le T4, ou gros sorts trop lents si vous manquez de terrains) plutôt que de garder des cartes « correctes » par timidité. Comme c'est un rituel, planifiez-le avant de laisser du mana ouvert pour vos contre-sorts.",
+        "keySynergies": [
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "Payoff",
+            "description": "Retire un marqueur glace pour {U} tout en filtrant vos pioches vers d'autres sorts peu coûteux pour retourner la créature rapidement."
+          },
+          {
+            "cardName": "Monastery Mentor",
+            "synergyType": "Payoff",
+            "description": "Génère un jeton Moine et déclenche la Prouesse pour {U} tout en éliminant les terrains morts du dessus du deck."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Sélection",
+            "description": "Creuse proprement jusqu'à 3 cartes pour trouver la pièce manquante du combo tout en écartant les cartes inutiles."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A",
+            "winrateOrScore": "Score 26.0",
+            "comment": "Cantrip ultra-fluide à 1 mana qui déclenche Young Pyromancer, Monastery Mentor et Thing in the Ice."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 26.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Garantit les premiers terrains puis élimine les terrains excédentaires en fin de partie pour trouver des réponses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-Pioche",
+            "description": "Empêche de piocher la carte de Preordain si vous avez déjà pioché ce tour-ci, ne laissant qu'un simple Regard 2."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Punissent la pioche supplémentaire pendant votre tour en infligeant un dégât et en grossissant l'Armée."
+          },
+          {
+            "cardName": "Spirit of the Labyrinth",
+            "synergyType": "Anti-Pioche",
+            "description": "Bloque totalement la pioche de Preordain pendant votre tour après votre étape de pioche normale."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Contrôle : améliore la qualité de chaque tour et évite les sorties inconsistantes sans nécessiter de fetchland.",
+            "Combo : permet de trouver rapidement ses pièces ou ses réponses ciblées (Containment Priest, contre-sorts)."
+          ],
+          "unfavorable": [
+            "Decks avec hate anti-pioche (Narset, Parter of Veils, Orcish Bowmasters, Spirit of the Labyrinth, Leovold).",
+            "Boros Aggro avec Thalia, Guardian of Thraben : payer {1}{U} pour un cantrip rituel ralentit trop face à une sortie agressive."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -394,10 +476,52 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Preordain · SLD 186 · EN.",
+      "analysis": "Un peu moins profond que Ponder, plus simple et plus propre : les mauvaises cartes partent au fond. Il n'a besoin d'aucune fetchland. Les decks combo le prennent dès la première moitié du draft.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Cherchez un terrain ou une pièce, pas les deux. Un cantrip en main permet de garder une main de deux terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "sort léger",
+            "description": "Un Élémental en prime."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "recherche",
+            "description": "Creuse vers le monstre ou le sort."
+          },
+          {
+            "cardName": "Dig Through Time",
+            "synergyType": "cimetière",
+            "description": "Nourrit l'exploration pour un mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Le regard reste, la carte non."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : lisse toutes les mains",
+            "Sneak and Show : trouve la combo"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tempo perdu",
+            "Roues et restriction de pioche : Narset"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Prédestination",

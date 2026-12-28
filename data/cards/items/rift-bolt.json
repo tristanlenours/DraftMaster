@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 18.1).",
+    "summary": "Trois dégâts pour un mana, un tour plus tard.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4,
+      "developing": 3.6,
+      "parity": 3.2,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,75 @@
         "unexile"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un substitut de Lightning Bolt qui inflige 3 dégâts à n'importe quelle cible pour un seul mana rouge via la Suspension 1, mais au prix d'un délai d'un tour et d'une visibilité totale pour l'adversaire. Dans un cube aussi interactif que cedric_cube, ce décalage empêche de tuer une créature à célérité en réponse ou de piéger un combat, ce qui explique sa note modeste comparée aux vrais éphémères à 1 mana. Il reste néanmoins un outil solide pour les decks Burn/Aggro qui veulent maximiser la densité de dégâts à 1 mana et tuer les accélérateurs ou planeswalkers au tour 2.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Suspendez Rift Bolt au tour 1 quand vous n'avez pas de créature à 1 mana : au début de votre tour 2, il se résoudra gratuitement pour éliminer le mana dork ou le T2 adverse tout en vous laissant vos deux terrains dégagés pour déployer une menace. Attention aux deux pièges de règles majeurs du cube : si Teferi, Time Raveler est en jeu chez l'adversaire, vous NE POURREZ PAS lancer Rift Bolt à la fin de la suspension (car l'entretien n'est pas une phase principale), et Thalia, Guardian of Thraben vous obligera à payer {1} à la sortie de suspension ! En fin de partie, n'hésitez pas à le lancer directement pour {2}{R} afin d'éviter qu'un adversaire ne joue autour.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Suspendu au tour 1, Rift Bolt se lance gratuitement à l'entretien du tour 3 (ou après Pyromancer au T2) pour déclencher un jeton gratuit."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "payoff",
+            "description": "La sortie de suspension déclenche Prouesse gratuitement à votre entretien, permettant une attaque surprise à pleine puissance."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "enabler",
+            "description": "Peut être recyclé pour {2}{R} (le Flashback n'autorise pas la suspension) afin d'achever un adversaire ou un planeswalker."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Bon complément de Lightning Bolt pour maintenir une courbe très basse et nettoyer les bloqueurs dès le tour 2."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "D+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Déclenche Young Pyromancer et Thing in the Ice au tour suivant sans dépenser de mana, mais manque de réactivité."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "counter",
+            "description": "Empêche purement et simplement de lancer le sort suspendu lors de l'entretien : Rift Bolt reste exilé pour rien !"
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Impose de payer {1} au moment où le dernier marqueur temps est retiré, brisant la gratuité de la suspension."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "counter",
+            "description": "Comme le sort suspendu est annoncé un tour à l'avance, l'adversaire peut garder un contre-sort gratuit prêt à l'entretien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order, où suspendre Rift Bolt T1 met une pression immédiate sur les mana dorks T1/T2.",
+            "Azorius Control, où il s'ajoute à la masse critique de brûlure directe difficile à contrer intégralement."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption, qui voit arriver le sort un tour en avance et choisit sereinement de le contrer ou de ne pas exposer sa cible.",
+            "Azorius Blink & ETB Value avec Teferi, Time Raveler, qui invalide totalement la mécanique de suspension."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -185,10 +240,48 @@
         "unexile"
       ],
       "scoreModifier": 0,
-      "analysis": "Rift Bolt · IMA 143 · EN.",
+      "analysis": "Un éclair que l'on prépare la veille. Au tour 1, il dégage la route du tour 2. En urgence, trois manas. Un bon complément des sorts rouges à un mana.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Suspendez-le quand il reste un mana en fin de tour. Le coût imprimé de trois compte pour certaines cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Le premier bloqueur part au tour 2."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Le lancement au retour compte."
+          },
+          {
+            "cardName": "Slickshot Show-Off",
+            "synergyType": "sort gratuit",
+            "description": "Deux dégâts de plus sans mana ce tour-là."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Hors de portée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : un mana, une créature",
+            "Selesnya et mana infini : tue la pièce de combo, un tour après",
+            "Contrôle Azorius : trois points pour un mana"
+          ],
+          "unfavorable": [
+            "Grixis Storm : un tour de retard",
+            "Gobelins et jetons : trop lent en défense"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Éclair de faille",

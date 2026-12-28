@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Moteur de victoire combo récursif permettant de rejouer tout son cimetière en boucle.",
+    "summary": "Pendant un tour, tout votre cimetière se rejoue contre trois cartes exilées par sort.",
     "roles": [
       "engine",
       "bomb"
@@ -51,10 +51,10 @@
     "ceilingRating": 10,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.5,
-      "developing": 5,
-      "parity": 5,
-      "behind": 4.8
+      "opening": 1,
+      "developing": 3,
+      "parity": 4.2,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,47 @@
         "graveyard"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec Brain Freeze et Lion's Eye Diamond, Breach gagne sur place : chaque Freeze remplit le cimetière qui paye la suite. Sans ces pièces, elle rejoue deux ou trois bons sorts au tour 5, ce qui reste correct. À prendre comme combo, à garder comme valeur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez un cimetière d'au moins neuf cartes hors combo. Elle est sacrifiée au début de l'étape de fin : tout doit se passer dans le tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 37.2",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Brain Freeze",
+            "synergyType": "combo",
+            "description": "Se meule soi-même pour payer chaque relance."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "combo",
+            "description": "Trois manas à chaque relance contre trois cartes exilées."
+          },
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "combo",
+            "description": "Même rôle que le Diamant, sans vider la main."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse à Breach, plus rien à rejouer."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière reste vide tant qu'il est là."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : pas de réponse sur la pile"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : haine de cimetière et contres légers",
+            "Dimir / Grixis Reanimator : leurs réponses au miroir vous touchent"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -101,10 +128,52 @@
         "recursion"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Grixis Storm. Underworld Breach · SPG 9 · EN.",
+      "analysis": "Avec Brain Freeze et Lion's Eye Diamond, Breach gagne sur place : chaque Freeze remplit le cimetière qui paye la suite. Sans ces pièces, elle rejoue deux ou trois bons sorts au tour 5, ce qui reste correct. À prendre comme combo, à garder comme valeur.",
       "tier": "A-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Attendez un cimetière d'au moins neuf cartes hors combo. Elle est sacrifiée au début de l'étape de fin : tout doit se passer dans le tour.",
+        "keySynergies": [
+          {
+            "cardName": "Brain Freeze",
+            "synergyType": "combo",
+            "description": "Se meule soi-même pour payer chaque relance."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "combo",
+            "description": "Trois manas à chaque relance contre trois cartes exilées."
+          },
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "combo",
+            "description": "Même rôle que le Diamant, sans vider la main."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse à Breach, plus rien à rejouer."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière reste vide tant qu'il est là."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : recommence chaque sort contré",
+            "Ramp et Natural Order : pas de réponse sur la pile"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : haine de cimetière et contres légers",
+            "Réanimation : leurs réponses au miroir vous touchent"
+          ]
+        }
+      }
     }
   }
 }

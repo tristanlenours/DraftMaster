@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.7).",
+    "summary": "Un terrain en moins et deux dégâts, surtout contre les mana gourmands.",
     "roles": [
       "premium_removal"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.6,
+      "developing": 3.8,
+      "parity": 2.4,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,75 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un sort de destruction de terrain agressif qui punit les bases de mana gourmandes de cedric_cube (bilands originaux, Triomes, Ancient Tomb, Gaea's Cradle et manlands) tout en grattant 2 points de vie sur les terrains non-base. Dans un environnement de 720 cartes où de nombreux decks jouent 3 couleurs ou comptent sur un terrain clé pour passer le Tour Pivot T3.5, Molten Rain au tour 3 (ou tour 2 avec un accélérateur) crée un véritable « Time Walk » tactique. Il reste cependant situationnel et perd de sa valeur si vous êtes déjà en retard sur le board.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ciblez en priorité les terrains qui produisent la couleur rare d'un deck tricolore, ou les terrains utilitaires surpuissants comme Ancient Tomb, Gaea's Cradle, Maze of Ith ou Celestial Colonnade. Molten Rain est infiniment meilleur sur le play (tour 3 avant le tour 3 adverse) ou accéléré au tour 2 en Gruul derrière Birds of Paradise/Llanowar Elves. En milieu de partie, combinez-le à Wasteland, Strip Mine ou Ravages of War pour asphyxier complètement un deck Contrôle ou Ramp.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "enabler",
+            "description": "Permet de lancer Molten Rain dès le tour 2 sur le play, punissant brutalement un adversaire qui n'a qu'un seul terrain en jeu."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "engine",
+            "description": "Empile la destruction de terrains non-base pour couper totalement l'adversaire de ses couleurs clés."
+          },
+          {
+            "cardName": "Goblin Dark-Dwellers",
+            "synergyType": "engine",
+            "description": "Relance gratuitement Molten Rain depuis le cimetière au tour 5 pour briser définitivement la base de mana adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
             "grade": "C+",
             "winrateOrScore": "Score 21.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Joué dès le tour 2 derrière un mana dork, il bloque le développement adverse tout en mettant 2 dégâts."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.7",
+            "comment": "Prolonge le plan de déni de mana avec Strip Mine, Wasteland et Armageddon tout en ajoutant du reach."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Daze",
+            "synergyType": "counter",
+            "description": "Contre Molten Rain pour 0 mana en remontant le terrain ciblé en main, retournant complètement le tempo."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Arrête un rituel à 3 manas pour un seul mana bleu en début de partie."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "counter",
+            "description": "Récupère immédiatement le terrain détruit depuis le cimetière avec son -1, annulant votre plan de déni de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et decks tricolores (Triomes/bilands), très sensibles au déni de couleur et à la destruction de manlands.",
+            "Tinker & Artifact Ramp / Green Ramp s'appuyant sur Ancient Tomb ou Gaea's Cradle."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment monocolore ou courbe très basse, qui fonctionne très bien sur 2 terrains et vous punit sur le board.",
+            "Dimir Reanimator, qui peut gagner dès le tour 2 sur un seul terrain avec Dark Ritual ou Entomb."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

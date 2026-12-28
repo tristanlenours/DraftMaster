@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Trois dégâts par tour ou la disparition de tout ce qui a une couleur.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -49,10 +49,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.8,
+      "parity": 4.8,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,53 @@
         "lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "À huit manas, il nettoie la table et reste en jeu : la partie est renversée. Vos artefacts incolores survivent. Il demande de la rampe ou des pierres de mana, et il la mérite.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Choisissez X au plus juste pour garder de la loyauté. Table vide, montez à trois dégâts par tour jusqu'à l'ultime.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Channel",
+            "synergyType": "mana",
+            "description": "Huit points de vie au tour 2."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "mana",
+            "description": "Au tour 5."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "asymétrie",
+            "description": "Incolore : elle reste après le nettoyage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Huit manas offerts."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "incolore",
+            "description": "Survit au nettoyage."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "incolore",
+            "description": "Les Mox restent en face."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : toute leur table",
+            "Boros / Red Aggro & Initiative : si vous vivez jusque-là"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : incolores, ils survivent",
+            "Izzet / Grixis Storm : huit manas"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -102,20 +135,74 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ultime nettoyeur de plateau du cube, Ugin le Dragon-Esprit exile d'un seul coup tous les permanents colorés jusqu'au coût X (créatures, planeswalkers, enchantements) puis achève l'adversaire à coup de Foudres gratuites via son +2. À 8 manas, il constitue le sommet de courbe absolu des decks Ramp et Artifact Ramp : s'il résout au tour 4–5 grâce à l'accélération, presque aucun deck coloré ne s'en remet.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Choisissez la valeur minimale de X qui élimine les menaces colorées adverses afin de conserver Ugin en jeu, puis basculez sur son +2 pour contrôler les nouvelles menaces ou viser directement les points de vie adverses. N'oubliez jamais que son -X n'exile que les permanents d'une ou plusieurs couleurs : il épargne vos accélérateurs artefacts, mais aussi les artefacts, Eldrazi et terrains-créatures incolores adverses !",
+        "keySynergies": [
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "enabler",
+            "description": "Propulse Ugin dès le tour 5 tout en restant intact sur le champ de bataille après le -X."
+          },
+          {
+            "cardName": "Ugin, the Ineffable",
+            "synergyType": "enabler",
+            "description": "Réduit Ugin le Dragon-Esprit à 6 manas et survit également à son -X puisqu'il est incolore."
+          },
+          {
+            "cardName": "Gilded Lotus",
+            "synergyType": "enabler",
+            "description": "Fournit le saut de mana nécessaire pour atteindre 8 manas rapidement et survit au nettoyage coloré."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher de premier ordre qui rase les plateaux colorés adverses tout en épargnant vos propres artefacts et cailloux à mana."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Bouton nucléaire ultime pour réinitialiser la partie après avoir rampé, puis fermer via +2."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "counter",
+            "description": "Contre Ugin pour 2 manas et procure 8 manas incolores gratuits à l'adversaire au tour suivant."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Retire Ugin de votre main dès le tour 1 avant que votre rampe ne puisse le déployer."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "counter",
+            "description": "Met une pression rapide avant le tour 8 et peut achever Ugin dès le tour où il descend bas en loyauté après un -X."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens & Anthems : un simple -0 exile tous les jetons colorés, ou -3/-4 nettoie tout le plateau et les planeswalkers d'un coup.",
+            "Orzhov Midrange & Recursion : l'exil de masse contourne totalement la récursion de Lurrus, Lingering Souls et des menaces noires."
+          ],
+          "unfavorable": [
+            "Tinker & Artifact Ramp : le -X ne touche aucun artefact ni Eldrazi incolore, rendant Ugin très faible dans le miroir.",
+            "Dimir Tempo & Disruption : difficile de résoudre un sort à 8 manas face à défausse T1 et contre-sorts bon marché."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -130,10 +217,58 @@
         "lifegain"
       ],
       "scoreModifier": 0,
-      "analysis": "Ugin, the Spirit Dragon · M21 279 · EN.",
+      "analysis": "À huit manas, il nettoie la table et reste en jeu : la partie est renversée. Vos artefacts incolores survivent. Il demande de la rampe ou des pierres de mana, et il la mérite.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Choisissez X au plus juste pour garder de la loyauté. Table vide, montez à trois dégâts par tour jusqu'à l'ultime.",
+        "keySynergies": [
+          {
+            "cardName": "Channel",
+            "synergyType": "mana",
+            "description": "Huit points de vie au tour 2."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "mana",
+            "description": "Au tour 5."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "asymétrie",
+            "description": "Incolore : elle reste après le nettoyage."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Huit manas offerts."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "incolore",
+            "description": "Survit au nettoyage."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "incolore",
+            "description": "Les Mox restent en face."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : toute leur table",
+            "Gobelins et jetons : si vous vivez jusque-là",
+            "Contrôle Azorius : trois dégâts par tour"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : incolores, ils survivent",
+            "Grixis Storm : huit manas"
+          ]
+        }
+      }
     }
   }
 }

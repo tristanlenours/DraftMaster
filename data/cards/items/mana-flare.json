@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Tous les terrains produisent double, pour les deux joueurs.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.4,
+      "parity": 2.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,47 @@
         "ramp"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le jumeau rouge de Heartbeat of Spring : superbe dans le tour où vous gagnez, désastreux si vous passez la main. L'adversaire est le premier à en profiter pleinement. À réserver à un deck combo ou à une rampe qui en a besoin tout de suite.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le avec encore assez de terrains dégagés pour en tirer parti. Un sort en X ou une série de rituels doit suivre.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Time Spiral",
+            "synergyType": "combo",
+            "description": "Six terrains dégagés donnent douze manas."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "mana",
+            "description": "Transforme tout le surplus en dégâts."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "combo",
+            "description": "Lancée avec trois terrains."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "L'adversaire garde l'avance sans le risque."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : s'ils sont engagés, vous gagnez la course"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : leurs contres",
+            "Boros / Red Aggro & Initiative : ils videront leur main plus vite"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,10 +129,52 @@
         "ramp"
       ],
       "scoreModifier": 0,
-      "analysis": "Mana Flare · WOT 46 · EN.",
+      "analysis": "Le jumeau rouge de Heartbeat of Spring : superbe dans le tour où vous gagnez, désastreux si vous passez la main. L'adversaire est le premier à en profiter pleinement. À réserver à un deck combo ou à une rampe qui en a besoin tout de suite.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-le avec encore assez de terrains dégagés pour en tirer parti. Un sort en X ou une série de rituels doit suivre.",
+        "keySynergies": [
+          {
+            "cardName": "Time Spiral",
+            "synergyType": "combo",
+            "description": "Six terrains dégagés donnent douze manas."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "mana",
+            "description": "Transforme tout le surplus en dégâts."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "combo",
+            "description": "Lancée avec trois terrains."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "L'adversaire garde l'avance sans le risque."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : s'ils sont engagés, vous gagnez la course",
+            "Contrôle Azorius : une menace soudaine"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : leurs contres",
+            "Gobelins et jetons : ils videront leur main plus vite"
+          ]
+        }
+      }
     }
   }
 }

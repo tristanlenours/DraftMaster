@@ -51,7 +51,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 14.0).",
+    "summary": "Une 7/7 qui lance gratuitement un sort de chaque bibliothèque en arrivant.",
     "roles": [
       "premium_removal"
     ],
@@ -59,10 +59,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3,
+      "parity": 5,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -81,20 +81,54 @@
         "fun-ruling"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux sorts gratuits, dont un adverse, et un corps immense. Le résultat varie, mais il est rarement mauvais dans un cube si puissant. Bonne lancée, meilleure trichée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Avec Sneak Attack, attaquez aussi : sept dégâts et deux sorts pour un mana. À onze manas, sa forme retournée tue par le poison en deux coups.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 14.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Sept dégâts et deux sorts."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Deux sorts et un 7/7 pour un mana et sept points de vie."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Quatre sorts de plus en deux tours."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Trichée, elle part en exil sans effet."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire ; les sorts sont lancés."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contre le sort qui la met en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : deux sorts et un géant",
+            "Mono-Green Ramp & Natural Order : plus rentable que leurs géants",
+            "Mono-Blue / Colorless Artifacts & Tinker : lance parfois leur meilleure carte"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres",
+            "Boros / Red Aggro & Initiative : sept manas ou une combo à trouver"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -113,20 +147,75 @@
         "fun-ruling"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Etali, Primal Conqueror est une 7/7 piétinement à 7 manas qui, dès son arrivée, lance gratuitement le premier sort non-terrain de chaque bibliothèque, générant instantanément un énorme avantage de tempo et de cartes même si elle est détruite dans la foulée. Dans cedric_cube, son coût de {5}{R}{R} en fait surtout une cible de triche (Sneak Attack, Show and Tell, Reanimate) ou un payoff de gros ramp vert/rouge, avec en bonus sa face transformée (indestructible, poison) qui clôt les parties longues. Sa limite évidente est la variance des cartes exilées et son coût prohibitif sans moteur d'accélération ou de triche.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Cherchez avant tout à tricher Etali en jeu (Sneak Attack, Show and Tell, Reanimate) ou à la clignoter (Ephemerate, Restoration Angel) pour multiplier son déclencheur d'arrivée. Lorsque son ETB se résout, souvenez-vous que vous pouvez lancer les deux sorts gratuits dans l'ordre que vous choisissez (utile si l'un est un contre-sort inutile que vous préférez ne pas lancer, ou si l'un booste l'autre). Ne comptez sur sa transformation ({9}{G/P}) qu'en fin de partie de Ramp pour tuer instantanément en un coup de poison (11/11 indestructible piétinement).",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "Combo",
+            "description": "Pose Etali pour {R} avec célérité : vous attaquez pour 7 piétinement ET lancez gratuitement deux sorts avant qu'elle ne soit sacrifiée."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink",
+            "description": "Clignoter Etali déclenche à nouveau l'exil de deux sorts gratuits dès ce tour puis encore une fois au tour suivant via Rebond !"
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "Combo",
+            "description": "Met Etali en jeu dès le tour 3, déclenchant immédiatement deux sorts gratuits pour prendre l'ascendant même si l'adversaire pose une grosse menace."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible explosive qui garantit deux sorts gratuits dès l'arrivée, même si Etali meurt à la fin du tour via Sneak Attack."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Payoff de haut de courbe dans les builds Big Gruul / Ramp capables d'atteindre 7 manas (et de payer la transformation verte)."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Triche",
+            "description": "En Flash face à Sneak Attack, Show and Tell ou Reanimate, elle exile Etali avant qu'elle ne touche le plateau, empêchant tout déclencheur ETB."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock",
+            "description": "Sa capacité statique vous empêche de lancer les sorts gratuits exilés par Etali, car le déclencheur se résout pendant que la pile n'est pas vide !"
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil",
+            "description": "Exile la 7/7 pour un mana avant qu'elle n'attaque ou ne menace de se transformer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange & Ramp : les bibliothèques adverses regorgent de gros sorts et de planeswalkers rentables à voler gratuitement.",
+            "Decks à removals un-pour-un : même gérée immédiatement, Etali laisse deux sorts gratuits en avance."
+          ],
+          "unfavorable": [
+            "Azorius Control avec Teferi, Time Raveler et contre-sorts : Teferi annule complètement son ETB et les contres punissent son coût de 7 manas.",
+            "Boros Aggro : 7 manas est beaucoup trop lent et exiler un petit sort à 1 mana adverse ne stabilise pas toujours."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

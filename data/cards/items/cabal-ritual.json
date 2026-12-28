@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Deux manas en donnent trois, puis cinq quand sept cartes dorment au cimetière.",
     "roles": [
       "mana_ramp"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.8,
+      "developing": 2.6,
+      "parity": 2.2,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,48 @@
         "cards-in-graveyard-matter"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Sans le seuil, un gain d'un seul mana ; avec lui, le meilleur rituel noir à ce prix. Il n'a sa place que dans Storm, où les cantrips et les autres rituels remplissent vite le cimetière. Ailleurs, laissez-le passer : il ne fait rien seul.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Comptez votre cimetière avant de lancer le premier sort du tour décisif, et placez Cabal Ritual en dernier parmi les rituels. Fetchlands, Mox défaussés et cantrips comptent tous.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D",
-            "winrateOrScore": "Score 18.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Yawgmoth's Will",
+            "synergyType": "combo",
+            "description": "Rejoué depuis le cimetière avec le seuil, il rend cinq manas de plus."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Le premier paye le second et avance le compte de storm."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "fin de partie",
+            "description": "Un rituel de plus, c'est deux points de vie en moins et le mana pour conclure."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière reste vide : le seuil n'arrive jamais."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Coupe la chaîne au moment où vous n'avez plus de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : ils ne peuvent pas vous interrompre",
+            "Azorius Blink / Value : peu d'interaction sur la pile"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : un contre au bon moment suffit",
+            "Roues & Punition de Pioche : Narset et Hullbreacher tarissent la pioche"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,10 +130,52 @@
         "cards-in-graveyard-matter"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Grixis Storm. Cabal Ritual · V16 2 · EN.",
+      "analysis": "Sans le seuil, un gain d'un seul mana ; avec lui, le meilleur rituel noir à ce prix. Il n'a sa place que dans Storm, où les cantrips et les autres rituels remplissent vite le cimetière. Ailleurs, laissez-le passer : il ne fait rien seul.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Comptez votre cimetière avant de lancer le premier sort du tour décisif, et placez Cabal Ritual en dernier parmi les rituels. Fetchlands, Mox défaussés et cantrips comptent tous.",
+        "keySynergies": [
+          {
+            "cardName": "Yawgmoth's Will",
+            "synergyType": "combo",
+            "description": "Rejoué depuis le cimetière avec le seuil, il rend cinq manas de plus."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Le premier paye le second et avance le compte de storm."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "fin de partie",
+            "description": "Un rituel de plus, c'est deux points de vie en moins et le mana pour conclure."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière reste vide : le seuil n'arrive jamais."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Coupe la chaîne au moment où vous n'avez plus de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : ils ne peuvent pas vous interrompre",
+            "Blink et Kiki-Jiki : peu d'interaction sur la pile"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : un contre au bon moment suffit",
+            "Roues et restriction de pioche : Narset et Hullbreacher tarissent la pioche"
+          ]
+        }
+      }
     }
   }
 }

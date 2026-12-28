@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.0).",
+    "summary": "Ramène la créature du dessus du cimetière pour un tour, avec rachat.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.2,
+      "developing": 3.2,
+      "parity": 4.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,58 @@
         "graveyard-order-matters"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois manas pour un effet d'arrivée et une attaque ; cinq manas, à chaque tour. Avec Griselbrand, sept ou quatorze cartes suffisent. L'ordre du cimetière compte : la dernière créature arrivée est celle qui revient.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez-la dans l'étape de fin adverse et la créature reste jusqu'à la fin du tour suivant. Le rachat rend la partie longue très favorable.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "réanimation",
+            "description": "Sept dégâts et au moins sept cartes."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "réanimation",
+            "description": "Deux déclenchements en un tour."
+          },
+          {
+            "cardName": "Ashen Rider",
+            "synergyType": "réanimation",
+            "description": "Un exil par tour avec le rachat."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "cimetière",
+            "description": "Place le bon géant au-dessus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature part en exil."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Rachat perdu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : une menace par tour, sans cible à exiler longtemps",
+            "Mono-Green Ramp & Natural Order : gagne les parties longues"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres et haine de cimetière",
+            "Boros / Red Aggro & Initiative : trois manas sans bloqueur durable"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

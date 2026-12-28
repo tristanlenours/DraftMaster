@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.0).",
+    "summary": "Cinq volants contact mortel pour sept manas.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 4.8,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature verte défensive à 7 manas ({4}{G}{G}{G}) qui déploie cinq corps volants avec contact mortel (une 2/2 et quatre jetons 1/1), verrouillant instantanément le sol comme les airs contre presque n'importe quelle menace du cube, y compris les monstres réanimés ou posés via Sneak Attack. Son coût lourd et son triple vert la rendent lente à lancer à la main, mais elle brille en tant que cible de Natural Order, Recurring Nightmare ou effets de blink.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez-la principalement comme stabilisateur ultime via Natural Order (tour 3-4) ou comme cible de récursion/blink : la faire clignoter avec Ephemerate ou la sacrifier à Recurring Nightmare crée une armée d'insectes ingérable. En attaque, n'hésitez pas à envoyer 3 ou 4 insectes pour mettre une horloge volante tout en gardant un ou deux bloqueurs contact mortel en défense contre une créature géante. Attention au triple mana vert si vous jouez plus de deux couleurs.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "Tuteur",
+            "description": "Permet d'aller chercher Hornet Queen dès le tour 3-4 pour stopper net un Griselbrand, un dragon ou une sortie Gruul agressive."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "Combo",
+            "description": "Sacrifiez un jeton Insecte pour ramener Hornet Queen du cimetière et produire quatre nouveaux insectes volants contact mortel chaque tour."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Synergie",
+            "description": "Fait clignoter Hornet Queen deux fois avec le Rebond pour générer 12 jetons 1/1 vol contact mortel pour un seul mana blanc."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.0",
+            "comment": "Excellente cible défensive pour Natural Order afin de stopper net un monstre géant ou une armée volante, puis de contre-attaquer."
+          },
+          {
+            "colors": [
+              "B",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Combote formidablement avec Recurring Nightmare et Survival of the Fittest pour submerger le plateau de bloqueurs contact mortel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "Hate",
+            "description": "En nommant Insecte, rase immédiatement les quatre jetons 1/1 et réduit Hornet Queen à une 1/1 presque inoffensive."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "Sweeper",
+            "description": "Nettoie d'un seul coup la Reine (2/2) et ses quatre jetons (1/1) pour seulement 2 manas."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "Sweeper",
+            "description": "Élimine tous les jetons dès X=1 (et la Reine à X=2) tout en vous infligeant 4 à 5 points de perte de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Dimir Reanimator (hors Massacre Wurm/Elesh Norn) : cinq bloqueurs volants contact mortel arrêtent net les dragons et monstres sans piétinement massif.",
+            "Orzhov Midrange & Dimir Tempo : impossible à gérer proprement avec des removals ciblés un-pour-un."
+          ],
+          "unfavorable": [
+            "Azorius Control et Rakdos/Golgari avec sweepers : vulnérable au moindre balayage de plateau à bas coût.",
+            "Sneak Attack (Emrakul) : Annihilateur 6 détruit les insectes avant même qu'ils ne puissent bloquer."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -106,10 +161,58 @@
         "virtual-french-vanilla"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order. Hornet Queen · M15 178 · EN.",
+      "analysis": "Personne n'attaque plus, ni au sol ni en l'air. Cinq points d'évasion par tour en plus. La meilleure cible verte pour reprendre une partie perdue.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez deux Insectes en défense, attaquez avec les autres. Un géant adverse meurt au premier blocage.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Au tour 3 ou 4."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Quatre Insectes à échanger."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "jetons",
+            "description": "Cinq volants immenses."
+          },
+          {
+            "cardName": "Defense of the Heart",
+            "synergyType": "recherche",
+            "description": "Avec un second géant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Quatre Insectes sur cinq."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Un Insecte par flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Anges et résurrection : chaque Ange échange avec un jeton",
+            "Ramp et Natural Order : leurs géants n'attaquent plus",
+            "Boros agression et initiative : un mur parfait"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sept manas",
+            "Gobelins et jetons : Goblin Bombardment nettoie les Insectes"
+          ]
+        }
+      }
     }
   }
 }

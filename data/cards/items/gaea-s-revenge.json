@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.4).",
+    "summary": "Huit dégâts célérité que seuls les sorts verts peuvent viser.",
     "roles": [
       "beater"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3.2,
+      "parity": 4.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,75 @@
         "namesake-spell"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisseur anti-contrôle brutal à 7 manas (8/5 célérité, incontestable, inciblable par tout ce qui n'est pas vert) conçu pour punir les decks bleus, blancs et noirs qui comptent sur les contre-sorts et les anti-bêtes ciblés. Toutefois, sans piétinement ni valeur à l'arrivée, il reste nettement en retrait par rapport à Carnage Tyrant dans ce cube de haut niveau : une simple 1/1 ou un bloqueur contact mortel suffit à le stopper net.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le draftez que si votre deck vert manque de finisseurs contre Azorius Control ou Dimir Tempo, ou comme carte de réserve contre les decks remplis de contre-sorts et de Swords to Plowshares. Jouez-le sur un plateau vide (après un sweeper adverse, par exemple) pour infliger 8 dégâts immédiats ou éliminer un planeswalker d'un coup. Rappelez-vous qu'il peut être ciblé par vos propres sorts verts (comme Rancor pour lui donner le piétinement !), mais aussi par un Beast Within adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Rancor",
+            "synergyType": "Synergie",
+            "description": "Étant un sort vert, Rancor peut cibler Gaea's Revenge pour combler sa plus grosse faiblesse en lui donnant le piétinement (+2/+0)."
+          },
+          {
+            "cardName": "Rofellos, Llanowar Emissary",
+            "synergyType": "Accélération",
+            "description": "Accélère suffisamment vite pour poser cette 8/5 célérité dès le tour 4, avant que l'adversaire ne stabilise."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "Accélération",
+            "description": "Fournit le mana explosif nécessaire pour lancer un sort à 7 manas en début de milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.4",
+            "comment": "Option de fin de courbe anti-contrôle correcte pour punir un adversaire sans bloqueurs, mais largement surclassée par Carnage Tyrant et Craterhoof."
+          },
+          {
+            "colors": [
+              "R",
               "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "D+",
             "winrateOrScore": "Score 18.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Peut surprendre un deck contrôle à 8 points de vie, mais son coût de 7 manas et l'absence de piétinement limitent son impact."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "Sweeper",
+            "description": "Détruit Gaea's Revenge sans la cibler, réglant le problème pour 4 manas dès le tour suivant."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Removal",
+            "description": "Force le sacrifice sans cibler la créature, contournant totalement sa protection contre les sorts non-verts."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Bloqueur",
+            "description": "Un simple bloqueur 1/1 vol contact mortel à 2 manas échange tranquillement contre cette 8/5 à 7 manas dépourvue de piétinement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (sans Wrath en main) et Izzet Spells : ignore Mana Drain, Counterspell, Swords to Plowshares et Solitude pour punir un plateau vide.",
+            "Dimir Tempo & Disruption : difficile à gérer sans édit ni bloqueur contact mortel."
+          ],
+          "unfavorable": [
+            "Selesnya Tokens & Orzhov Midrange : se fait chump-bloquer indéfiniment par le moindre jeton 1/1.",
+            "Boros Aggro & Equipment : beaucoup trop lent à 7 manas et facilement échangé ou ignoré."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

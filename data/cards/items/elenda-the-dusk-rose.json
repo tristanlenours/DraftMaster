@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte tribale Vampire issue d'EDHREC (synergie +68 %, 4447 decks Commander) ; score calibré sur l'Elo CubeCobra (1260, 7883 picks).",
+    "summary": "Une 1/1 lien de vie qui grandit à chaque mort et laisse autant de Vampires.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1,
+      "developing": 4.2,
+      "parity": 5,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -72,10 +72,63 @@
         "splits-on-death"
       ],
       "scoreModifier": 0,
-      "analysis": "Elenda, the Dusk Rose · LCC 268 · EN.",
+      "analysis": "Avec un moteur de sacrifice, elle devient énorme en un tour. Tuée ou balayée avec d'autres, elle laisse une armée. L'exil est la seule bonne réponse.",
       "tier": "D+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-la avant un balayage ou un tour de sacrifices. À une endurance, protégez-la un tour.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Une 1/1 de plus par corps, puis ses jetons en dégâts."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "Autant de Vampires que de morts, plus un."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Des corps à sacrifier chaque tour."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Deux cartes par Vampire."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Son armée arrive avec le géant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Aucun jeton."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche, un seul Vampire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sacrifice et récursion : chaque mort la nourrit",
+            "Contrôle Azorius : résiste aux balayages",
+            "Gobelins et jetons : lien de vie et corps en nombre"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lente",
+            "Anges et résurrection : exils"
+          ]
+        }
+      }
     }
   }
 }

@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.9).",
+    "summary": "Une créature renvoyée et un point de vie, pour un mana.",
     "roles": [
       "bomb"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.6,
+      "developing": 4,
+      "parity": 3,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,75 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort de tempo pur à un mana qui renvoie une créature en main tout en infligeant 1 point de perte de vie, utile pour ouvrir le passage, sauver sa propre menace ou punir une triche coûteuse. Il est en désavantage de cartes natif (-1 carte), ce qui le cantonne aux decks agressifs-tempo ou aux réponses d'urgence contre Réanimator et Équipements (jeton Germe de Batterskull ou Kaldra Compleat). Dans un cube dominé par les créatures à forts effets d'arrivée (ETB), son timing doit être irréprochable sous peine d'offrir de la valeur à l'adversaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Visez en priorité les jetons (Kaldra Compleat, Batterskull, jetons d'Oko), les créatures réanimées ou les créatures équipées/enchantées pour annuler le désavantage de cartes. Vous pouvez aussi le lancer sur votre propre créature en réponse à un removal pour la sauver et rejouer son ETB. Évitez absolument de renvoyer en main une créature à ETB dévastateur (Archon of Cruelty, Solitude, Palace Jailer) sauf si cela vous fait gagner la partie ce tour-ci.",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Tempo / Sorts",
+            "description": "Un éphémère à {U} qui crée un jeton tout en retirant un bloqueur pour pousser les dégâts."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion / Valeur",
+            "description": "Permet de rejouer Vapor Snag ou même de remonter son propre Snapcaster en main pour réutiliser son ETB."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "Ouverture Tempo",
+            "description": "Dégage le bloqueur adverse au tour 2 pour garantir la connexion de Ragavan et son Trésor."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
             "winrateOrScore": "Score 20.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Gagne un tour décisif contre un gros bloqueur ou un monstre réanimé, tout en grattant 1 PV."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.9",
+            "comment": "Déclenche Young Pyromancer et Thing in the Ice pour {U} en éphémère tout en dégageant la voie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection Créature",
+            "description": "Donne la protection contre le bleu en réponse et fait échouer Vapor Snag en un-pour-zéro."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "ETB Punitif",
+            "description": "Renvoyer une créature à ETB gratuit comme Solitude offre à l'adversaire un deuxième exil gratuit."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "ETB Punitif",
+            "description": "Remonter une créature qui génère des cartes à l'arrivée aggrave fortement le désavantage de cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator & Boros Équipements : détruit les jetons de Kaldra/Batterskull et renvoie un monstre réanimé en main où il est injouable.",
+            "Gruul Stompy : brise le tempo d'un accélérateur suivi d'une grosse menace à célérité."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : presque toutes les créatures adverses veulent être rejouées pour leur ETB.",
+            "Azorius Control : très peu de cibles pertinentes, la carte reste souvent morte en main."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

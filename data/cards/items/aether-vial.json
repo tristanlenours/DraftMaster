@@ -34,7 +34,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2004) ; score calibré sur l'Elo CubeCobra (1312, 18785 picks).",
+    "summary": "Met une créature en jeu chaque tour, sans mana ni contre possible.",
     "roles": [
       "synergy_payoff"
     ],
@@ -42,10 +42,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 4.6,
+      "developing": 3.8,
+      "parity": 2.8,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -61,10 +61,58 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Humains et taxation. Aether Vial · MPS 6 · EN.",
+      "analysis": "Au tour 1 dans un deck plein de petites créatures, trois ou quatre manas gagnés par partie. Au tour 5, une carte morte. Les créatures arrivent à vitesse d'éphémère.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Arrêtez-la à deux ou trois marqueurs selon votre courbe. Activez pendant le combat ou en fin de tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "taxe",
+            "description": "Vos créatures n'en souffrent pas."
+          },
+          {
+            "cardName": "Thalia's Lieutenant",
+            "synergyType": "humain",
+            "description": "En plein combat, un marqueur pour tous."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "verrou",
+            "description": "Continue à poser des créatures sans terrain."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "cartes",
+            "description": "Garde la main pleine."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Une carte entière de perdue."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Vos créatures partent en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : aucun contre n'arrête vos créatures",
+            "Tempo Dimir : même chose",
+            "Temur toucheterre : résiste à Wasteland"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un premier tour sans corps",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

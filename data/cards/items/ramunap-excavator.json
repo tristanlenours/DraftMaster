@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.2).",
+    "summary": "Une 2/3 qui permet de jouer les terrains du cimetière.",
     "roles": [
       "engine"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 2,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -72,10 +72,58 @@
         "reanimate"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Temur toucheterre. Soutien pour Golgari Dark Depths. Ramunap Excavator · OTC 202 · EN.",
+      "analysis": "Ramunap Excavator, c'est Crucible of Worlds sur un corps que tous les tuteurs verts trouvent. Une fetchland chaque tour, ou Strip Mine à répétition. Plus facile à tuer que l'artefact.",
       "tier": "B-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Au tour 3 avec une fetchland déjà utilisée. Contre un deck sans base, Strip Mine chaque tour gagne.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "cimetière",
+            "description": "Un terrain détruit par tour."
+          },
+          {
+            "cardName": "Azusa, Lost but Seeking",
+            "synergyType": "terrains",
+            "description": "Trois terrains du cimetière par tour."
+          },
+          {
+            "cardName": "Verdant Catacombs",
+            "synergyType": "cimetière",
+            "description": "Un terrain par tour, sans fin."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "combo",
+            "description": "Rejoue la pièce perdue."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide la réserve."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : Strip Mine à chaque tour",
+            "Cinq couleurs et légendes : leurs couleurs disparaissent",
+            "Tempo Dimir : un corps et un avantage"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lente",
+            "Grixis Storm : sans interaction rapide"
+          ]
+        }
+      }
     }
   }
 }

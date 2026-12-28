@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Secrets of Strixhaven (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1457, 4012 picks).",
+    "summary": "Une 5/5 volante, garde deux, qui permet de lancer un Ancestral Recall.",
     "roles": [
       "engine"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 3.2,
-      "parity": 2.9,
-      "behind": 2.6
+      "opening": 1,
+      "developing": 4,
+      "parity": 5,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -75,10 +75,51 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Cinq manas pour un corps qui gagne en quatre attaques et trois cartes pour un mana de plus. Attaquer avec huit cartes au cimetière prépare un nouveau sort. L'une des meilleures créatures bleues à lancer honnêtement ou à réanimer.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Six manas permettent le corps et les trois cartes dans le même tour. Prête dès son arrivée, elle garde son sort même si vous attendez.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Un 5/5 volant et trois cartes pour deux manas."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Elle revient prête : trois cartes de plus."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Une cible solide au tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "La garde coûte deux, mais il reste jouable."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une seule des trois cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : trop grosse et protégée"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lente sans triche",
+            "Boros / Red Aggro & Initiative : cinq manas sous pression"
+          ]
+        }
+      }
     },
     "papayou_cube": {
       "cubeKey": "papayou_cube",
@@ -90,10 +131,52 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Emeritus of Ideation · SOS 315 · EN.",
+      "analysis": "Cinq manas pour un corps qui gagne en quatre attaques et trois cartes pour un mana de plus. Attaquer avec huit cartes au cimetière prépare un nouveau sort. L'une des meilleures créatures bleues à lancer honnêtement ou à réanimer.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Six manas permettent le corps et les trois cartes dans le même tour. Prête dès son arrivée, elle garde son sort même si vous attendez.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Un 5/5 volant et trois cartes pour deux manas."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Elle revient prête : trois cartes de plus."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Une cible solide au tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "La garde coûte deux, mais il reste jouable."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une seule des trois cartes."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : pioche et menace dans une carte",
+            "Tempo Dimir : trop grosse et protégée"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lente sans triche",
+            "Gobelins et jetons : cinq manas sous pression"
+          ]
+        }
+      }
     }
   }
 }

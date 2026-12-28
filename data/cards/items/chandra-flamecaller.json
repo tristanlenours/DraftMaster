@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.5).",
+    "summary": "Six dégâts par tour, une main neuve ou un balayage.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 5,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Chandra, Flamecaller est un planeswalker rouge à 6 manas d'une grande polyvalence : son +1 met une horloge fulgurante de 6 dégâts par tour via deux Élémentaires 3/1 célérité, son -X nettoie les plateaux larges (jusqu'à 4 dégâts à toutes les créatures) et son 0 recharge votre main en fin de partie. Dans cedric_cube, elle sert de stabilisateur et de finisher pour les decks Big Red, Rakdos Midrange ou Izzet Control qui dépassent le tour pivot T3.5. Son coût élevé de {4}{R}{R} exige toutefois de l'accélération ou un deck suffisamment interactif pour survivre jusque-là.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez immédiatement l'état du plateau à l'arrivée : utilisez -X (souvent X=2 ou 3) pour raser les petites menaces tout en gardant Chandra en vie, ou activez +1 sur un plateau dégagé pour attaquer les points de vie ou un planeswalker adverse. Son 0 défausse toute votre main avant de piocher ce nombre +1 : c'est donc une excellente pioche gratuite quand votre main est vide (vous piochez 1 carte), et un bon filtre quand vous avez des terrains en trop. Attention : ne lancez pas le 0 si l'adversaire contrôle Orcish Bowmasters ou Narset, Parter of Veils !",
+        "keySynergies": [
+          {
+            "cardName": "Grim Monolith",
+            "synergyType": "Ramp",
+            "description": "Accélère Chandra dès le tour 4, moment où un sweeper -3 ou 6 dégâts par tour retournent totalement la partie."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Ramp",
+            "description": "Permet de jouer Chandra un à deux tours plus tôt dans les archétypes Big Red et Contrôle rouge."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Sacrifice",
+            "description": "Si vous équipez les jetons 3/1 avant qu'ils ne soient exilés, ou utilisez Goblin Bombardment pour les sacrifier en fin de combat, vous maximisez leur valeur (note : Skullclamp est sorcery speed, donc utile avant le combat)."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.5",
+            "comment": "Sommet de courbe puissant dans les versions Big Gruul avec ramp, capable de raser le board ou finir vite."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
             "winrateOrScore": "Score 20.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Option contrôle/midrange qui fournit un sweeper rouge, de la pioche et une horloge rapide contre Contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Contre-sort",
+            "description": "Contrer Chandra à 6 manas offre 6 manas incolores au tour suivant, un swing quasi irrécupérable."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Punissent brutalement son 0 (pioche multiple) tout en fournissant des bloqueurs gratuits contre ses Élémentaires 3/1."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Anti-Planeswalker",
+            "description": "Arrive avec la célérité et inflige des dégâts à Chandra tout en attaquant le joueur, l'éliminant très vite."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens & Boros Aggro (si vous atteignez 6 manas) : le -X rase tout le plateau d'un coup et le +1 clôt la partie en trois tours.",
+            "Azorius Control : le +1 met une pression constante qui ignore les sweepers rituels comme Supreme Verdict."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Azorius Control avec contres ouverts : un sort à 6 manas est très facile à punir par Counterspell, Mana Drain ou Force of Negation.",
+            "Combo rapide (Reanimator, Sneak Attack) : 6 manas est bien trop lent et ses 4 dégâts max ne tuent pas les gros monstres."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

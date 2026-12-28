@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 14.0).",
+    "summary": "Trois cartes pour un seul bleu, si le cimetière contient sept cartes.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -53,10 +53,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 1,
+      "developing": 3,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,52 @@
         "discount-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un deck à sorts légers et fetchlands, elle coûte deux ou trois manas au tour 5. Sans cimetière, elle reste en main des tours entiers. Moins sélective que Dig Through Time, plus généreuse d'une carte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Une seule carte à exploration par deck, deux au plus. Comptez ce que vous exilez : Yawgmoth's Will et le délire voudraient les mêmes cartes.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "F",
-            "winrateOrScore": "Score 14.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Frantic Search",
+            "synergyType": "cimetière",
+            "description": "Trois cartes de plus à exiler."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "Un mana de moins par fetchland."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Remplit vite."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le coût remonte à huit."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "pioche",
+            "description": "Trois Trésors en face."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : recharge avant eux"
+          ],
+          "unfavorable": [
+            "Roues & Punition de Pioche : leurs verrous l'annulent",
+            "Boros / Red Aggro & Initiative : trop lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -105,36 +137,36 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Errant Ephemeron est un classique du Pauper Cube : suspendu T2 pour {1}{U}, il entre en jeu gratuitement T6 avec la célérité en 4/4 volant, permettant de garder tout son mana ouvert ce tour-là pour contrer ou gérer le board. C'est un investissement de tempo remarquable qui contourne le goulot d'étranglement du tour pivot T4.5, même si son arrivée télégraphiée laisse le temps à l'adversaire de s'y préparer.",
+      "analysis": "Treasure Cruise est le moteur de recharge ultime des decks riches en cantrips, burns, fetchs et défausse : payer {U} ou {1}{U} pour piocher trois cartes brise instantanément la symétrie en milieu de partie après le tour pivot T4.5. Sa seule vraie limite en cube est la construction : sans assez de sorts bon marché pour remplir le cimetière, elle reste coincée en main trop longtemps.",
       "pedagogy": {
-        "howToPlay": "Suspendez-le dès le tour 2 contre les decks lents ou midrange pour que son arrivée T6 avec la célérité punisse un tapout adverse. Attention : lorsqu'il quitte l'exil, il est lancé comme un sort (donc contrable par Counterspell ou Exclude), mais vous disposez de tous vos terrains dégagés ce tour-là pour remporter la bataille de contres. En topdeck tardif, il reste faible : gardez-le surtout en main de départ ou via rampe.",
+        "howToPlay": "Allez chercher des cantrips (Ponder, Preordain), du burn à 1 mana, des fetchs (Evolving Wilds, Terramorphic Expanse) et Faithless Looting lors du draft pour la lancer à 1 ou 2 mana dès le T5-T6. Lorsque vous payez Delve, exilez d'abord les terrains et sorts sans utilité au cimetière, et gardez vos cartes à Flashback (Firebolt, Deep Analysis) ou vos cibles d'Izzet Chronarch. Évitez de la jouer dans un deck à forte densité de permanents lents.",
         "keySynergies": [
           {
-            "cardName": "Counterspell",
-            "synergyType": "Protection",
-            "description": "Le tour où l'Ephemeron arrive gratuitement, tout votre mana reste disponible pour le protéger."
-          },
-          {
-            "cardName": "Mana Leak",
-            "synergyType": "Protection",
-            "description": "Empêche l'adversaire de répondre au 4/4 célérité lors de son tour d'arrivée gratuit."
+            "cardName": "Faithless Looting",
+            "synergyType": "Enabler",
+            "description": "Remplit le cimetière de trois cartes en un seul tour pour réduire drastiquement le coût de Delve."
           },
           {
             "cardName": "Ponder",
-            "synergyType": "Synergie",
-            "description": "Aide à le trouver tôt ou à l'écarter en fin de partie lorsque Suspend 4 est trop lent."
+            "synergyType": "Enabler",
+            "description": "Creuse vers Treasure Cruise tout en alimentant le cimetière d'une carte pour {U}."
+          },
+          {
+            "cardName": "Evolving Wilds",
+            "synergyType": "Enabler",
+            "description": "Un terrain fetch gratuit qui ajoute une carte au cimetière dès les premiers tours pour accélérer Delve."
           }
         ],
         "archetypeFit": [
           {
             "colors": [
-              "W",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "Azorius Fliers & ETB Value",
-            "grade": "B",
+            "archetype": "Izzet Burn & Spells",
+            "grade": "A-",
             "winrateOrScore": "Score 14.0",
-            "comment": "Finisseur aérien 4/4 célérité qui tombe gratuitement T6 pendant que vous gardez vos réponses ouvertes."
+            "comment": "Ancestral Recall de fin de partie dans le deck rempli de cantrips, burns et Faithless Looting."
           },
           {
             "colors": [
@@ -142,36 +174,36 @@
               "B"
             ],
             "archetype": "Dimir Evasion & Ninjutsu Tempo",
-            "grade": "B-",
+            "grade": "B+",
             "winrateOrScore": "Score 14.0",
-            "comment": "Excellente pression différée qui arrive avec Mana Leak ou Snuff Out en protection."
+            "comment": "Recharge complètement la main après avoir échangé contres et removals à bas coût."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Exclude",
+            "cardName": "Counterspell",
             "synergyType": "Contre",
-            "description": "L'arrivée étant télégraphiée quatre tours à l'avance, l'adversaire peut simplement garder Exclude ouvert le tour T6."
+            "description": "Si Treasure Cruise est contrée, les cartes exilées par Delve restent perdues définitivement."
           },
           {
-            "cardName": "Journey to Nowhere",
-            "synergyType": "Removal",
-            "description": "Gère facilement le 4/4 dès son arrivée pour 2 mana, annulant l'investissement de temps."
+            "cardName": "Mana Tithe",
+            "synergyType": "Contre",
+            "description": "Punit sévèrement un joueur qui se tape exactement pour {U} en pensant résoudre une pioche à 1 mana."
           },
           {
-            "cardName": "Snuff Out",
-            "synergyType": "Removal",
-            "description": "Élimine le 4/4 célérité avant même qu'il ne puisse infliger ses 4 dégâts."
+            "cardName": "Chittering Rats",
+            "synergyType": "Tempo",
+            "description": "Ralentit le développement et menace de priver le deck de ses outils avant qu'il ne puisse remplir le cimetière."
           }
         ],
         "matchups": {
           "favorable": [
-            "Rakdos Pestilence Attrition : arrive gratuitement avec du mana de protection ouvert et résiste à 3 points de Pestilence.",
-            "Gruul Stompy : 4/4 volant célérité surclasse le sol et clôt la course brutalement."
+            "Rakdos Pestilence Attrition : refait le plein de trois cartes pour un mana après une guerre d'échanges 1-pour-1.",
+            "Orzhov Extort & Drain : écrase les parties longues en écrasant l'adversaire sous l'avantage de cartes."
           ],
           "unfavorable": [
-            "Red Deck Wins : suspendre T2 ne bloque rien pendant 4 tours, vous risquez de mourir avant son arrivée.",
-            "White Weenie & Equipment : trop lent face à une sortie agressive T1-T3."
+            "Red Deck Wins : peut rester morte en main dans les premiers tours décisifs si le cimetière n'est pas encore plein.",
+            "White Weenie & Equipment : un tour passé à remplir le cimetière sans bloquer coûte cher contre aggro rapide."
           ]
         }
       },
@@ -192,20 +224,75 @@
         "discount-self"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Treasure Cruise est un Ancestral Recall déguisé pour les decks riches en fetchlands, cantrips et burn peu chers : piocher trois cartes pour {U} ou {1}{U} au tour 4-5 recharge complètement la main d'un deck Izzet Tempo ou Dimir. Contrairement à Dig Through Time, elle se joue en rituel et fait réellement piocher, ce qui la rend vulnérable aux redoutables anti-pioches du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Construisez votre deck avec un maximum de sorts à 1 mana, de fetchlands et de défausse/looting (Faithless Looting) pour la lancer pour {U} ou {1}{U} en milieu de partie. Avant de la résoudre, assurez-vous que l'adversaire n'a pas deux manas noirs ouverts pour flasher Orcish Bowmasters ou trois manas bleus pour Hullbreacher !",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Remplit le cimetière de trois cartes dès le tour 1 pour réduire drastiquement le coût de Treasure Cruise."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "enabler",
+            "description": "Les fetchlands réduisent gratuitement le coût de Fouille sans vous faire perdre de cartes en main."
+          },
+          {
+            "cardName": "Shark Typhoon",
+            "synergyType": "combo",
+            "description": "Même payée {U} grâce à la Fouille, sa valeur de mana reste 8 et génère un Requin 8/8 volant si l'enchantement est en jeu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A-",
             "winrateOrScore": "Score 14.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Rechargement explosif pour {U} après avoir vidé sa main en cantrips, Lightning Bolt et fetchlands."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 14.0",
+            "comment": "Convertit la défausse et les removals bon marché du cimetière en trois cartes fraîches pour un mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Flashez-le en réponse à Treasure Cruise pour infliger 3 dégâts et créer une Armée 4/4 dès la résolution."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "hate",
+            "description": "Remplace les trois cartes piochées par trois jetons Trésor pour l'adversaire, transformant votre Cruise en catastrophe."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "hate",
+            "description": "Vous coûte immédiatement 6 points de vie à la résolution, souvent létal en milieu de partie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival / Orzhov Midrange & Recursion (sans hate cimetière) : recharge la main pour un mana après les échanges 1-pour-1.",
+            "Gruul Haste & Stompy : ne joue pas d'anti-pioche et peine à suivre un tel avantage de cartes."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : Orcish Bowmasters, Sheoldred et Dauthi Voidwalker punissent chaque aspect de la carte.",
+            "Azorius Control (avec Narset) : Narset, Parter of Veils limite la pioche à une seule carte maximum."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -220,10 +307,57 @@
         "discount-self"
       ],
       "scoreModifier": 0,
-      "analysis": "Treasure Cruise · TSR 319 · EN.",
+      "analysis": "Dans un deck à sorts légers et fetchlands, elle coûte deux ou trois manas au tour 5. Sans cimetière, elle reste en main des tours entiers. Moins sélective que Dig Through Time, plus généreuse d'une carte.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Une seule carte à exploration par deck, deux au plus. Comptez ce que vous exilez : Yawgmoth's Will et le délire voudraient les mêmes cartes.",
+        "keySynergies": [
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "cimetière",
+            "description": "Trois cartes de plus à exiler."
+          },
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "cimetière",
+            "description": "Un mana de moins par fetchland."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "cimetière",
+            "description": "Remplit vite."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Le coût remonte à huit."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "pioche",
+            "description": "Trois Trésors en face."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trois cartes pour presque rien",
+            "Blink et Kiki-Jiki : recharge avant eux"
+          ],
+          "unfavorable": [
+            "Roues et restriction de pioche : leurs verrous l'annulent",
+            "Gobelins et jetons : trop lente"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Fortune des mers",

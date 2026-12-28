@@ -40,7 +40,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2024) ; score calibré sur l'Elo CubeCobra (1374, 9761 picks).",
+    "summary": "Une 3/2 qui fait piocher tout le monde et punit les pioches adverses.",
     "roles": [
       "engine"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 2.4,
+      "developing": 4.4,
+      "parity": 4,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -65,10 +65,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Chaque tour adverse coûte au moins deux points de vie avec sa carte à votre entretien. Vous piochez aussi. Avec une roue, sept dégâts. Les deux camps ont plus de cartes : il faut être celui qui attaque.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Dans un deck agressif ou avec un verrou de pioche. Évitez-la contre un deck qui a besoin de cartes pour gagner.",
+        "keySynergies": [
+          {
+            "cardName": "Wheel of Fortune",
+            "synergyType": "pioche",
+            "description": "Sept points de vie."
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "verrou",
+            "description": "Leur carte devient votre Trésor."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "Vous seul piochez en plus, pendant votre tour ils gardent une carte."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux points par carte supplémentaire."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Ou deux dégâts."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Votre propre carte supplémentaire se paye."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Roues & Punition de Pioche : chaque roue leur coûte sept points",
+            "Azorius Blink / Value : leurs pioches se payent",
+            "Gruul / Jund Lands & Dark Depths : une horloge sans attaquer"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : une carte par tour offerte",
+            "Boros / Red Aggro & Initiative : peu de cartes, vite jouées"
+          ]
+        }
+      }
     }
   }
 }

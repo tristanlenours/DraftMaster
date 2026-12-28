@@ -39,7 +39,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Dégage tous vos terrains ou artefacts, ou engage ceux d'en face.",
     "roles": [
       "engine"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.4,
+      "parity": 4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -67,20 +67,53 @@
         "untapper-artifact"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec six terrains, elle rend plus de mana qu'elle ne coûte. Avec Tolarian Academy ou High Tide, elle en rend beaucoup plus. Une pièce de Storm, pas une carte générale.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Pendant le tour décisif, une fois cinq sources ou plus engagées. En défense, engagez les créatures ou les terrains adverses à leur entretien.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D",
-            "winrateOrScore": "Score 18.1",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tolarian Academy",
+            "synergyType": "mana",
+            "description": "Dégage aussi les artefacts ou l'Académie, selon le besoin."
+          },
+          {
+            "cardName": "High Tide",
+            "synergyType": "mana",
+            "description": "Chaque Île rend deux manas."
+          },
+          {
+            "cardName": "Mind's Desire",
+            "synergyType": "combo",
+            "description": "Un sort et du mana de plus."
+          },
+          {
+            "cardName": "Brain Freeze",
+            "synergyType": "combo",
+            "description": "Un sort de plus au compteur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Contrée au milieu du tour, elle l'arrête."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Moins de terrains, moins de mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : engage leurs créatures et leurs terrains",
+            "Gruul / Jund Lands & Dark Depths : prive leur tour de mana"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas pour un répit",
+            "Dimir / Grixis Tempo & Disruption : contres"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

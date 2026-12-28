@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.0).",
+    "summary": "Range un permanent dans la bibliothèque adverse, à la profondeur payée.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3,
+      "developing": 4,
+      "parity": 4,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,44 @@
         "tuck"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Pour deux manas, le permanent revient à la prochaine pioche ; avec une fetchland adverse, il disparaît. Elle touche tout sauf les terrains, à vitesse d'éphémère. Un jeton ne revient jamais.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Mettez X à zéro en réponse à une recherche ou à une fetchland. Sinon, cinq ou six suffisent à l'oublier.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "La carte rendue est leur seule pioche."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Du mana pour un grand X."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Demonic Tutor",
+            "synergyType": "recherche",
+            "description": "Cherche et mélange, sans les gêner."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Protection en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : range le géant dans la bibliothèque",
+            "Mono-Blue / Colorless Artifacts & Tinker : touche même Blightsteel",
+            "Sneak Attack / Show and Tell / Flash : enchantement ou monstre"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux manas pour un sort à un",
+            "Izzet / Grixis Storm : peu de permanents"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +124,65 @@
         "tuck"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Unexpectedly Absent est un anti-permanent polyvalent en éphémère capable de gérer n'importe quel non-terrain — créature réanimée, planeswalker ou artefact de Tinker — dès le tour 2. Lancé pour X=0 ({W}{W}), il agit comme une perte de tempo brutale en renvoyant la menace sur le dessus de la bibliothèque ; avec X≥2 en fin de partie, il équivaut presque à un exil définitif.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Conservez {W}{W} ouvert pour répondre à une activation de fetchland adverse (Polluted Delta, Flooded Strand) ou à un tuteur : avec X=0, le permanent est placé au-dessus puis immédiatement mélangé dans la bibliothèque ! Contre un monstre de Sneak Attack ou Reanimate, X=0 suffit souvent à acheter un tour crucial ou à le renvoyer définitivement hors de portée de la main.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Synergie",
+            "description": "Permet de relancer Unexpectedly Absent depuis le cimetière en éphémère pour X=0 ou plus afin de verrouiller deux tours de suite le haut de la bibliothèque adverse."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Combo",
+            "description": "Après avoir posé un permanent adverse au-dessus de sa bibliothèque pour X=0, le +2 de Jace peut l'envoyer directement au-dessous."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 20.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse instantanée attrape-tout qui sécurise le T2-T3 contre les menaces non-créatures et les monstres trichés."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.0",
+            "comment": "Complète la défausse et le removal en gérant planeswalkers et artefacts gênants en éphémère."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort",
+            "description": "Sort non-créature gourmand en mana (souvent lancé avec tout le mana disponible pour X), il est très vulnérable aux contresorts légers."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Punition",
+            "description": "Interdit de jouer Unexpectedly Absent en éphémère, ruinant le piège en réponse à un fetchland ou à Sneak Attack."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator & Sneak Attack : répond en éphémère à Griselbrand ou Emrakul (sur Sneak/Show) sans les renvoyer au cimetière où ils seraient réanimés à nouveau.",
+            "Tinker & Artifact Ramp : retire proprement Blightsteel Colossus, Kaldra Compleat ou un planeswalker massif malgré l'indestructible."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Selesnya Tokens : le coût {W}{W} pour un simple gain de tempo (X=0) est trop coûteux et désavantageux en cartes contre des menaces bon marché.",
+            "Azorius Blink & ETB Value : renvoyer une créature à ETB (Mulldrifter, Solitude) sur le dessus du deck permet à l'adversaire de réutiliser son effet au tour suivant."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -128,10 +197,48 @@
         "tuck"
       ],
       "scoreModifier": 0,
-      "analysis": "Unexpectedly Absent · CMA 27 · EN.",
+      "analysis": "Pour deux manas, le permanent revient à la prochaine pioche ; avec une fetchland adverse, il disparaît. Elle touche tout sauf les terrains, à vitesse d'éphémère. Un jeton ne revient jamais.",
       "tier": "D+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Mettez X à zéro en réponse à une recherche ou à une fetchland. Sinon, cinq ou six suffisent à l'oublier.",
+        "keySynergies": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "verrou",
+            "description": "La carte rendue est leur seule pioche."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Du mana pour un grand X."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Demonic Tutor",
+            "synergyType": "recherche",
+            "description": "Cherche et mélange, sans les gêner."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Protection en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : range le géant dans la bibliothèque",
+            "Tinker et artefacts : touche même Blightsteel",
+            "Sneak and Show : enchantement ou monstre"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux manas pour un sort à un",
+            "Grixis Storm : peu de permanents"
+          ]
+        }
+      }
     }
   }
 }

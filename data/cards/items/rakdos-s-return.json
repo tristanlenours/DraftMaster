@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.1).",
+    "summary": "Des dégâts et une main vidée, à la taille du mana.",
     "roles": [
       "beater"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.4,
+      "developing": 3.8,
+      "parity": 5,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -67,21 +67,76 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher et destructeur de main emblématique pour les decks Rakdos, Grixis ou Jund midrange/ramp. Au-delà du Tour Pivot (T4+), il punit sévèrement les decks Contrôle ou Ramp qui conservent une main fournie en éliminant un planeswalker tout en vidant la main adverse en une seule carte. Sa vitesse rituel et sa faible utilité contre les decks aggro qui vident vite leur main en font toutefois une carte de milieu/fin de partie situationnelle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de le lancer pour X=1 ou X=2 sauf urgence absolue sur un planeswalker ; cherchez plutôt à atteindre X=3 ou plus (idéalement avec des accélérateurs artefacts ou verts) pour générer un véritable 3-pour-1 décisif. Testez d'abord les contre-sorts adverses avec une défausse ciblée ou une menace moins coûteuse avant d'engager tout votre mana dans Rakdos's Return.",
+        "keySynergies": [
+          {
+            "cardName": "Grim Monolith",
+            "synergyType": "ramp",
+            "description": "Propulse le mana disponible dès le T3-T4 pour résoudre un Rakdos's Return à X=4+ dévastateur avant que Contrôle ne se stabilise."
+          },
+          {
+            "cardName": "Chandra, Torch of Defiance",
+            "synergyType": "ramp",
+            "description": "Génère {R}{R} avec son second +1 pour gonfler X tout en mettant la pression sur les points de vie adverses."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Retire le contre-sort adverse avant le tour décisif pour garantir la résolution d'un Rakdos's Return massif."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "G",
+              "R"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.1",
+            "comment": "Très bon finisher en Jund ramp/midrange où les accélérateurs permettent de le lancer pour X=4+ très tôt."
+          },
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
             "grade": "C",
             "winrateOrScore": "Score 21.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Courbe haute de secours dans les versions plus midrange de Rakdos pour punir contrôle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange un sort à 2 manas contre tout le mana investi dans Rakdos's Return, créant une perte de tempo catastrophique."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre gratuitement ce sort rituel même quand l'adversaire est engagé, ruinant votre tour clé."
+          },
+          {
+            "cardName": "Obstinate Baloth",
+            "synergyType": "anti_discard",
+            "description": "S'il est défaussé sur Rakdos's Return, il arrive gratuitement en jeu et fait gagner 4 PV, annulant l'essentiel des dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (vide la main de réponses et élimine un planeswalker d'un seul coup une fois résolu)",
+            "Green Ramp & Natural Order (détruit les payoffs coûteux encore en main avant qu'ils ne touchent la table)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (trop lent : au tour 4-5, l'adversaire n'a plus de cartes en main et vous met déjà sous pression)",
+            "Dimir Reanimator (faire défausser une grosse créature à l'adversaire peut l'aider à remplir son cimetière)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.8).",
+    "summary": "Une 1/2 souvent à un mana qui relance un artefact du cimetière chaque tour.",
     "roles": [
       "engine"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.8,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,57 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec un ou deux artefacts, Emry arrive au premier ou au deuxième tour et meule quatre cartes. Ensuite, elle relance un Lotus ou un Diamant à chaque tour. Le moteur est puissant et fragile : protégez-le ou attendez-vous à la perdre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Elle donne la permission de lancer, pas la gratuité : payez le coût. Meuler quatre cartes sert aussi les réanimations.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C",
-            "winrateOrScore": "Score 22.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Black Lotus",
+            "synergyType": "relance",
+            "description": "Trois manas à chaque tour."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "relance",
+            "description": "Même chose, main vide de préférence."
+          },
+          {
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "cimetière",
+            "description": "Meulé, il se relance quand le mana suit."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "relance",
+            "description": "Une menace qui revient toujours."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches, et c'est fini."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire, mais la relancer meule encore quatre cartes."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière reste vide."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : avantage au miroir"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : removals et haine de cimetière",
+            "Boros / Red Aggro & Initiative : petite et lente"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -107,10 +144,52 @@
         "recursion"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Tinker et artefacts. Emry, Lurker of the Loch · ELD 342 · EN.",
+      "analysis": "Avec un ou deux artefacts, Emry arrive au premier ou au deuxième tour et meule quatre cartes. Ensuite, elle relance un Lotus ou un Diamant à chaque tour. Le moteur est puissant et fragile : protégez-le ou attendez-vous à la perdre.",
       "tier": "C+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Elle donne la permission de lancer, pas la gratuité : payez le coût. Meuler quatre cartes sert aussi les réanimations.",
+        "keySynergies": [
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "relance",
+            "description": "Trois manas à chaque tour."
+          },
+          {
+            "cardName": "Lion's Eye Diamond",
+            "synergyType": "relance",
+            "description": "Même chose, main vide de préférence."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "relance",
+            "description": "Une menace qui revient toujours."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches, et c'est fini."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le cimetière reste vide."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : chaque artefact contré revient",
+            "Tinker et artefacts : avantage au miroir"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : removals et haine de cimetière",
+            "Gobelins et jetons : petite et lente"
+          ]
+        }
+      }
     }
   }
 }

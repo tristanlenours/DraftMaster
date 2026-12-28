@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.4).",
+    "summary": "Un sacrifice au choix : artefact, créature ou planeswalker.",
     "roles": [
       "beater"
     ],
@@ -50,9 +50,9 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "developing": 4.4,
+      "parity": 4,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -67,21 +67,76 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Édit modal économique à 2 manas capable de répondre aux trois types de menaces les plus dangereux du cube : les 46 planeswalkers, les monstres intouchables (True-Name Nemesis, Blightsteel Colossus, Emrakul) et les artefacts clés (Batterskull, Monolithes). Sa limite majeure est sa vitesse rituel et le choix laissé à l'adversaire, ce qui le rend faible contre les boards larges ou les jetons.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Conservez-le pour les situations où l'adversaire ne contrôle qu'un seul permanent du type visé, typiquement juste après une réanimation, un Tinker ou l'arrivée d'un planeswalker solitaire. Contre les decks à créatures multiples, nettoyez d'abord les petits corps ou mana dorks avec un burn ou un sweeper avant de forcer le sacrifice de la vraie menace.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Permet de relancer Angrath's Rampage depuis le cimetière en milieu de partie pour éliminer un second planeswalker ou artefact problématique."
+          },
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "sweeper",
+            "description": "Nettoie les petits bloqueurs, mana dorks et jetons afin qu'Angrath's Rampage force à coup sûr le sacrifice de la menace principale."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Génère un jeton Élémentaire pour 2 manas tout en éliminant un permanent clé adverse dans les builds Rakdos/Grixis."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "D",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C",
             "winrateOrScore": "Score 18.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Option polyvalente pour gérer planeswalkers et artefacts, surtout précieuse en build midrange ou en sideboard."
+          },
+          {
+            "colors": [
+              "W",
+              "B",
+              "R"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.4",
+            "comment": "Splash rouge utile en Mardu/Grixis contrôle pour compléter les removals ciblés contre les menaces protégées."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "token_generator",
+            "description": "Produit un jeton Serpent à chaque entretien, rendant le mode sacrifice de créature quasiment inutile."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "token_generator",
+            "description": "Inonde le plateau de jetons Esprit volants qui absorbent sans peine l'édit de créature."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "token_generator",
+            "description": "Fournit chaque tour un jeton Fée sacrifiable qui neutralise totalement la pression d'Angrath's Rampage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator / Tinker & Artifact Ramp (contourne l'indestructible, la défense talismanique et la protection de Blightsteel Colossus ou True-Name Nemesis)",
+            "Azorius Control (gère proprement un planeswalker solitaire pour 2 manas)"
+          ],
+          "unfavorable": [
+            "Selesnya Tokens & Anthems / Orzhov Midrange & Recursion (les producteurs de jetons rendent l'édit presque inopérant)",
+            "Rakdos Sacrifice & Recursive Threats (sacrifier un Bloodghast ou un Gravecrawler n'est pas une vraie punition)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -39,7 +39,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.6).",
+    "summary": "Une armée en fin de tour adverse, à la taille du mana.",
     "roles": [
       "beater"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.6,
+      "developing": 3.6,
+      "parity": 4.8,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -65,20 +65,75 @@
         "multiple-bodies"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Secure the Wastes est un générateur de jetons en éphémère qui sert de puits à mana flexible, capable d'embusquer des attaquants tôt ou de créer une armée entière en fin de tour adverse. Dans ce cube, sa vitesse éphémère est sa vraie force : elle contourne parfaitement les sweepers rituels (Wrath of God, Damnation) et prépare un tour létal avec un anthem ou Craterhoof Behemoth. Sa rentabilité reste toutefois modeste avant le tour 4-5 sans synergie dédiée.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attendez presque toujours l'étape de fin de tour adverse pour le lancer, afin d'esquiver les sweepers rituels et de pouvoir attaquer immédiatement à votre tour (ou d'enchaîner directement sur un anthem / Craterhoof Behemoth). Contre un deck avec contre-sorts, lancez-le en fin de tour pour forcer un contre avant de résoudre votre vraie menace en phase principale.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "card_advantage",
+            "description": "Chaque jeton Guerrier 1/1 se transforme en 2 cartes piochées pour {1}, offrant une pioche explosive."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana_acceleration",
+            "description": "Gaea's Cradle finance un énorme X, et les jetons créés démultiplient ensuite le mana produit par le terrain."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "finisher",
+            "description": "Créer 4 ou 5 jetons en fin de tour puis résoudre Craterhoof Behemoth garantit presque toujours une attaque létale."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "C-",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B-",
             "winrateOrScore": "Score 20.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Puits à mana idéal pour Gaea's Cradle et tremplin parfait vers Craterhoof ou un anthem."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.6",
+            "comment": "Permet de garder du mana pour contrer puis de convertir le mana libre en armée en fin de tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "hate",
+            "description": "En nommant Guerrier, Plague Engineer détruit instantanément tous les jetons 1/1 dès leur arrivée."
+          },
+          {
+            "cardName": "The Meathook Massacre",
+            "synergyType": "sweeper",
+            "description": "Balaie toute l'armée de 1/1 pour seulement {B}{B}{1} tout en infligeant autant de pertes de points de vie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "countermagic",
+            "description": "Contrer un gros investissement de mana dans Secure the Wastes représente une énorme perte de tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : l'éphémère punit les sweepers rituels et met rapidement la pression sur les planeswalkers.",
+            "Orzhov Midrange & Recursion : submerge les removals 1-pour-1 (Swords to Plowshares, Vindicate)."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Recursive Threats : Goblin Bombardment et les effets -1/-1 nettoient facilement les jetons 1/1.",
+            "Izzet Spells & Tempo : les contre-sorts et petits sweepers rouges (Pyroclasm, Fiery Confluence) punissent sévèrement la carte."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

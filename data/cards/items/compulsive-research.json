@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Trois cartes contre un terrain, ou un tri profond.",
     "roles": [
       "card_advantage"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 1.8,
+      "developing": 3.8,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Piocheur classique à 3 manas à double emploi dans ce cube : dans Contrôle, piocher 3 et défausser un terrain superflu produit un pur 2-pour-1 (net +1 carte) ; dans Dimir Reanimator, choisir volontairement de défausser deux cartes permet de placer Griselbrand ou Archon of Cruelty au cimetière tout en creusant vers un sort de réanimation. Son statut de rituel impose toutefois de choisir le bon tour pour se dégager.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans un deck Contrôle, gardez un terrain en main avant de lancer Compulsive Research afin de n'avoir qu'une seule carte à défausser (un terrain) et maximiser votre avantage en cartes. En Réanimator, n'hésitez pas à refuser de défausser un terrain pour jeter deux cibles de réanimation (ou un monstre + une carte à Flashback/Échappée) ; notez aussi que le sort cible un joueur (utile dans de rares cas pour achever un adversaire à bibliothèque vide).",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Reanimator Setup",
+            "description": "Permet de défausser Griselbrand ou Archon of Cruelty au tour 3 puis de le réanimer immédiatement au tour 4 (ou au même tour avec 4 manas)."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Discard Payoff",
+            "description": "Cible idéale à défausser avec Compulsive Research tout en piochant vers vos sorts de réanimation."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "Graveyard Fuel",
+            "description": "Remplit le cimetière pour l'Échappée d'Uro tout en recyclant les terrains excédentaires piochés grâce à lui."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent moteur de pioche ET de défausse pour mettre vos gros monstres au cimetière au tour 3."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Pioche efficace en milieu de partie en défaussant un terrain en trop pour refaire le plein de réponses."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Draw Punisher",
+            "description": "Inflige 3 dégâts et crée une armée 3/3 en réponse à la pioche de trois cartes : un désastre absolu."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Draw Hate",
+            "description": "Vous limite à une seule carte piochée tout en vous obligeant quand même à défausser ensuite !"
+          },
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "Draw Theft",
+            "description": "En réponse à Compulsive Research (rituel), vole vos 3 pioches pour créer 3 Trésors et vous laisse avec la défausse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion et Golgari Rock : génère un avantage en cartes propre dans les parties d'usure sans anti-pioche bleu.",
+            "Selesnya Tokens & Anthems : permet de creuser profondément vers vos sweepers dès le tour 3."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : s'engager en rituel au tour 3 face à Orcish Bowmasters ou Hullbreacher est très risqué.",
+            "Boros Aggro & Equipment : dépenser 3 manas sans affecter le plateau au tour 3 peut vous coûter la partie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -96,10 +151,52 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Compulsive Research · STA 14 · EN.",
+      "analysis": "Trois manas pour deux vraies cartes si vous défaussez un terrain. Sinon, deux cartes au cimetière. Un sort commun qui fait son travail dans les decks lents et la réanimation.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au tour 3 sans pression. Défaussez deux créatures si vous réanimez.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière au tour 3."
+          },
+          {
+            "cardName": "Living Death",
+            "synergyType": "cimetière",
+            "description": "Deux créatures à ramener."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "cimetière",
+            "description": "Le terrain défaussé se rejoue."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Trois flèches."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte, et des défausses."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : avance de cartes",
+            "Cinq couleurs et légendes : trouve les terrains"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trois manas sans effet",
+            "Roues et restriction de pioche : verrous de pioche"
+          ]
+        }
+      }
     }
   }
 }

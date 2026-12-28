@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.6).",
+    "summary": "Une source blanche et noire qui devient une 2/3 lien de vie.",
     "roles": [
       "mana_ramp",
       "mana_fixing"
@@ -51,10 +51,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.8,
+      "developing": 3.4,
+      "parity": 3.8,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,76 @@
         "gains-lifelink"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terrain-créature Orzhov qui entre engagé et peut s'animer pour {1}{W}{B} en 2/3 Lien de vie. Son gabarit modeste et son arrivée engagée limitent son impact dans un cube aussi puissant au tour pivot T3-T4, ce qui explique son classement bas. Elle garde néanmoins une niche réelle dans Orzhov Midrange & Recursion ou Esper Control : elle survit aux sweepers (Damnation, Wrath of God), bloque les petits attaquants agressifs et regagne les points de vie dépensés par Thoughtseize, Dark Confidant ou Phyrexian Arena.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la sur un tour où vous n'avez pas besoin de tout votre mana (souvent au tour 1 sans Thoughtseize ni Swords to Plowshares). Ne l'animez pas imprudemment dans un mana rouge ou blanc ouvert : perdre un terrain sur Lightning Bolt ou Swords to Plowshares est un énorme recul de tempo. Elle est à son meilleur après un sweeper de plateau ou en défense face à un attaquant à 2 de force pour regagner 2 points de vie tout en bloquant.",
+        "keySynergies": [
+          {
+            "cardName": "Damnation",
+            "synergyType": "Résilience aux sweepers",
+            "description": "Reste indemne en tant que terrain pendant le sweeper, puis s'anime au tour suivant pour attaquer sur table vide et regagner des PV."
+          },
+          {
+            "cardName": "Dark Confidant",
+            "synergyType": "Gestion des PV",
+            "description": "Le Lien de vie compense directement la perte de points de vie induite par les révélations de Dark Confidant."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Porteur d'équipement",
+            "description": "Équiper Shambling Vent transforme une 2/3 Lien de vie en moteur de gain de vie et de contrôle du plateau redoutable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C",
             "winrateOrScore": "Score 18.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Permet de stabiliser les points de vie après Thoughtseize/Dark Confidant et de grignoter les planeswalkers après un sweeper."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.6",
+            "comment": "Option de fin de partie résiliente aux sweepers dans un shell Esper, mais lente en début de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit le terrain en réponse à son activation ou avant même qu'il ne serve, punissant l'arrivée engagée."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal instantané",
+            "description": "Avec seulement 3 d'endurance, elle meurt sur un simple Lightning Bolt pour {R} dès qu'elle est animée."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil instantané",
+            "description": "Exile la créature-terrain en éphémère pour un seul mana blanc après votre investissement de 4 manas (elle-même + {1}{W}{B})."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle : échappe aux sweepers rituels et met une pression régulière sur les planeswalkers.",
+            "Contre les matchs d'usure serrés : les 2 points de vie gagnés à chaque combat finissent par faire basculer la course."
+          ],
+          "unfavorable": [
+            "Contre Gruul Stompy et Ramp : une 2/3 pour 4 manas d'activation est totalement dépassée par des menaces 4/4 et plus.",
+            "Contre les decks Burn/Izzet : trop vulnérable à Lightning Bolt lorsqu'elle s'anime."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -99,10 +155,50 @@
         "gains-lifelink"
       ],
       "scoreModifier": 0,
-      "analysis": "Shambling Vent · BFZ 244 · EN.",
+      "analysis": "Quatre points d'écart par attaque, ou un bloqueur qui soigne. Peu menaçante, mais jamais inutile. Une bonne base de mana pour les decks blanc-noir lents.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "En défense contre l'aggro à partir du tour 4 ou 5. En attaque après un balayage.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Lien de vie et marqueurs."
+          },
+          {
+            "cardName": "Batterskull",
+            "synergyType": "équipement",
+            "description": "Un second porteur."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "N'est pas touchée."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Sans même l'animer."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Pendant le combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : bloque et soigne",
+            "Boros agression et initiative : même chose",
+            "Contrôle Azorius : une menace hors des balayages"
+          ],
+          "unfavorable": []
+        }
+      }
     }
   }
 }

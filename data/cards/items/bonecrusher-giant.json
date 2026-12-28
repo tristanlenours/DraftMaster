@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 30.0).",
+    "summary": "Deux dégâts pour deux manas, puis une 4/3 que l'on paye pour viser.",
     "roles": [
       "premium_removal"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 6.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.4,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,43 @@
         "unexile"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un deux pour un qui suit la courbe : Stomp au tour 2, la Géante au tour 3. Même un removal adverse coûte deux points de vie à celui qui le lance. Tous les decks rouges la veulent, du plus agressif au plus lent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez Stomp sans attendre, un elfe suffit comme cible. Les dégâts ne peuvent pas être prévenus ce tour : utile contre les protections.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 30.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "courbe",
+            "description": "Le retournement copie une 4/3 chaque tour."
+          },
+          {
+            "cardName": "Seasoned Pyromancer",
+            "synergyType": "valeur",
+            "description": "Deux cartes qui remplacent ce qu'elles coûtent."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "Pas de ciblage, pas de dégâts."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Bloque deux fois et rend de la vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : Stomp tue l'elfe, la 4/3 suit",
+            "Dimir / Grixis Tempo & Disruption : leurs removals leur coûtent des points de vie"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pression modeste",
+            "Dimir / Grixis Reanimator : trop petite"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -105,20 +128,75 @@
         "unexile"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Bonecrusher Giant est l'une des cartes rouges les plus complètes et fiables du cube : un 2-pour-1 intégré qui élimine une menace à 2 d'endurance (ou pique un planeswalker) en éphémère au tour 2 via Stomp, puis déploie une 4/3 au tour 3 pile pour le tour pivot T3.5. Sa punition de 2 dégâts dès qu'on le cible et la clause « les blessures ne peuvent pas être prévenues » de Stomp en font un cauchemar pour les decks Tempo, Aggro et Protection.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne lancez Stomp sur une créature que si elle ne peut pas être sacrifiée ou clignotée en réponse : si la cible de Stomp devient illégale, l'Aventure est contrée et le Géant va au cimetière au lieu d'aller en exil prêt à être lancé ! Astuce clé des règles : si l'adversaire a une créature avec la protection contre le rouge (comme True-Name Nemesis ou Mirran Crusader), lancez Stomp sur le joueur adverse avant les dégâts de combat pour que la prévention de blessures de la protection soit désactivée ce tour-là.",
+        "keySynergies": [
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "Midrange",
+            "description": "Copier Bonecrusher Giant avec Reflection of Kiki-Jiki impose des 4/3 massives qui punissent chaque sort de gestion."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "Aggro",
+            "description": "Stomp nettoie la table au tour 2, la 4/3 sécurise le tour 3, et Minsc & Boo conclut au tour 4 sur un plateau déjà dominé."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink",
+            "description": "Peut clignoter le Géant en réponse à un removal (après que le Géant a déjà infligé 2 dégâts au lanceur du removal) pour le sauver."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
             "grade": "A-",
             "winrateOrScore": "Score 30.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Courbe parfaite T2 Stomp puis T3 4/3 massive qui punit les removals adverses."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A-",
+            "winrateOrScore": "Score 30.0",
+            "comment": "Gère un bloqueur tôt puis fournit un corps 4/3 résistant qui inflige 2 dégâts même face à un removal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal",
+            "description": "Exile la 4/3 pour 1 mana et offre 4 points de vie, compensant largement les 2 dégâts infligés par le déclencheur du Géant."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink",
+            "description": "En réponse à Stomp sur une créature adverse, rend la cible illégale et envoie Bonecrusher Giant directement au cimetière !"
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Removal",
+            "description": "Comme c'est une capacité déclenchée (et non un sort), Solitude exile Bonecrusher Giant SANS subir les 2 dégâts de ciblage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : Stomp tue un tour 1–2 en éphémère puis la 4/3 domine tout le combat au sol.",
+            "Dimir Tempo & Disruption : Stomp gère Orcish Bowmasters ou Dark Confidant et la 4/3 punit chaque removal ciblé par 2 dégâts gratuits."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : 2 dégâts et une 4/3 sont trop lents pour répondre à Griselbrand ou Archon of Cruelty au tour 2.",
+            "Sneak Attack / Show and Tell : n'interagit pas avec les combos de triche et ne ferme pas assez vite seul."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -133,10 +211,47 @@
         "unexile"
       ],
       "scoreModifier": 0,
-      "analysis": "Bonecrusher Giant · ELD 115 · EN.",
+      "analysis": "Un deux pour un qui suit la courbe : Stomp au tour 2, la Géante au tour 3. Même un removal adverse coûte deux points de vie à celui qui le lance. Tous les decks rouges la veulent, du plus agressif au plus lent.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Lancez Stomp sans attendre, un elfe suffit comme cible. Les dégâts ne peuvent pas être prévenus ce tour : utile contre les protections.",
+        "keySynergies": [
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "courbe",
+            "description": "Le retournement copie une 4/3 chaque tour."
+          },
+          {
+            "cardName": "Seasoned Pyromancer",
+            "synergyType": "valeur",
+            "description": "Deux cartes qui remplacent ce qu'elles coûtent."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "Pas de ciblage, pas de dégâts."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "bloqueur",
+            "description": "Bloque deux fois et rend de la vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : Stomp tue l'elfe, la 4/3 suit",
+            "Tempo Dimir : leurs removals leur coûtent des points de vie"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pression modeste",
+            "Réanimation : trop petite"
+          ]
+        }
+      }
     }
   }
 }

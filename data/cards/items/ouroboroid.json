@@ -43,7 +43,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Edge of Eternities (2025) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1394, 19619 picks).",
+    "summary": "Donne à toute l'équipe autant de marqueurs qu'il a de force, chaque tour.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 2.8,
-      "developing": 2.9,
-      "parity": 2.7,
-      "behind": 2.4
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 5,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -70,10 +70,63 @@
         "repeatable-pp-counters"
       ],
       "scoreModifier": 8,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Au premier combat, un marqueur chacun ; au suivant, deux ; puis quatre. Trois tours suffisent à gagner avec deux créatures. Il faut simplement qu'il survive à son arrivée, avec trois d'endurance puis plus.",
       "tier": "A-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Lancez-le avant le combat : l'effet a lieu tout de suite. Avec des jetons ou des elfes, il gagne dès le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "nombre",
+            "description": "Des elfes qui frappent enfin."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "marqueurs",
+            "description": "Des dégâts à chaque tour."
+          },
+          {
+            "cardName": "Luminarch Aspirant",
+            "synergyType": "marqueurs",
+            "description": "Un marqueur sur lui vaut un marqueur pour tous."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "nombre",
+            "description": "Des volants qui grandissent."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Avant ou pendant le premier combat."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Lui et un ou deux autres."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "balayage",
+            "description": "Toute la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : trop vite trop gros",
+            "Gruul / Jund Lands & Dark Depths : gagne en trois tours",
+            "Mono-Green Ramp & Natural Order : le miroir revient au premier Ouroboroid"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : removals à un mana",
+            "Azorius Blink / Value : Swords et balayages"
+          ]
+        }
+      }
     }
   }
 }

@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 22.3).",
+    "summary": "Une 2/1 qui retire un marqueur -1/-1 à chaque pose : la clé de plusieurs combos.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.6,
+      "developing": 3.8,
+      "parity": 2.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,52 @@
         "hate-mm-counter"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec Devoted Druid, mana infini. Avec une créature à persistance et un moyen de sacrifier, boucle infinie. Seule, une 2/1 pour deux dans un deck blanc : le coût du rêve est faible.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez Devoted Druid en premier s'il survit, Vizier au tour où vous gagnez. Sans combo, attaquez avec elle.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.3",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Autant de mana vert que voulu."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "combo",
+            "description": "Avec un sacrifice gratuit, vie infinie."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "combo",
+            "description": "Avec Kitchen Finks, dégâts infinis."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "combo",
+            "description": "Le débouché du mana infini."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche casse la combo."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse à la première activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : plus rapide que leur géant"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : petite et fragile",
+            "Dimir / Grixis Tempo & Disruption : removals à un mana"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -104,10 +136,57 @@
         "hate-mm-counter"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Selesnya et mana infini. Vizier of Remedies · AKH 38 · EN.",
+      "analysis": "Avec Devoted Druid, mana infini. Avec une créature à persistance et un moyen de sacrifier, boucle infinie. Seule, une 2/1 pour deux dans un deck blanc : le coût du rêve est faible.",
       "tier": "C",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Posez Devoted Druid en premier s'il survit, Vizier au tour où vous gagnez. Sans combo, attaquez avec elle.",
+        "keySynergies": [
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Autant de mana vert que voulu."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "combo",
+            "description": "Avec un sacrifice gratuit, vie infinie."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "combo",
+            "description": "Avec Kitchen Finks, dégâts infinis."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "combo",
+            "description": "Le débouché du mana infini."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche casse la combo."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse à la première activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : gagne sur une fenêtre",
+            "Ramp et Natural Order : plus rapide que leur géant"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : petite et fragile",
+            "Tempo Dimir : removals à un mana"
+          ]
+        }
+      }
     }
   }
 }

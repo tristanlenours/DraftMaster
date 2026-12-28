@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 25.7).",
+    "summary": "Un 5/5 volant bien gardé, qui remplit la main à chaque coup.",
     "roles": [
       "card_advantage"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Iymrith, Desert Doom est l'un des finishers bleus les plus solides du cube pour les decks Contrôle et Midrange : un 5/5 volant pour 5 manas protégé par Parade {4} tant qu'il est dégagé, ce qui le rend quasi intouchable le tour où il arrive en jeu. Dès qu'il connecte, il recharge votre main jusqu'à 3 cartes, scellant très vite les guerres d'attrition après le tour pivot T3.5. Son talon d'Achille tactique est clair : dès qu'il s'engage pour attaquer, il perd Parade {4} et s'expose aux removals éphémères à 1-2 manas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vous pouvez souvent poser Iymrith au tour 5 en vous engageant totalement grâce à Parade {4}, qui dissuade presque tous les removals ciblés pendant le tour adverse. En revanche, au tour 6, n'attaquez jamais à l'aveugle contre un adversaire blanc ou noir avec du mana ouvert sans un contre-sort (Counterspell, Force of Will) ou Teferi, Time Raveler, car l'engagement désactive immédiatement sa Parade ! Dans les parties où vous êtes déjà devant en cartes, n'hésitez pas à le laisser dégagé comme mur 5/5 quasi invincible.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Protection de combat",
+            "description": "Empêche l'adversaire de lancer un removal en éphémère pendant la phase de combat où Iymrith est engagé et vulnérable sans sa Parade {4}."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Protection / Tempo",
+            "description": "Couvre la seule fenêtre de vulnérabilité d'Iymrith lors de son attaque tout en étant rechargé par sa pioche."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Ouverture de passage",
+            "description": "Dégage les rares bloqueurs volants capables d'intercepter Iymrith pour garantir sa connexion et la recharge de votre main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 25.7",
+            "comment": "Finisher difficile à éliminer qui domine les airs et recharge votre main de contre-sorts en fin de partie."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "B+",
             "winrateOrScore": "Score 25.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sommet de courbe redoutable dont la pioche récompense les decks qui vident vite leur main en défausse et removals."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "Punition en combat",
+            "description": "Flashe en jeu pendant l'attaque d'Iymrith (quand sa Parade {4} est désactivée) pour l'exiler proprement avec son -2."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal instantané",
+            "description": "Attend simplement qu'Iymrith s'engage pour attaquer afin de l'exiler pour un seul mana blanc sans payer la Parade."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper non-ciblé",
+            "description": "Ignore totalement Parade {4} puisqu'il ne cible pas, éliminant Iymrith même lorsqu'il reste prudemment dégagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Golgari Rock : un 5/5 volant protégé par Parade {4} domine le plateau et punit les removals rituels ou le burn.",
+            "Izzet Spells & Tempo : hors contre-sort, le rouge ne peut quasiment pas gérer une endurance de 5 protégée par Parade {4}."
+          ],
+          "unfavorable": [
+            "Azorius Control : The Wandering Emperor, Swords to Plowshares et Supreme Verdict exploitent parfaitement ses fenêtres de vulnérabilité.",
+            "Dimir Tempo : Orcish Bowmasters et Sheoldred punissent sa pioche multiple, tandis que Snuff Out ou Baleful Mastery l'attendent en phase d'attaque."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

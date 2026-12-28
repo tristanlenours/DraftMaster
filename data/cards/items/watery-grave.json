@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Watery Grave est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Bleu et noir sur un terrain à deux types ; deux points de vie pour l'avoir dégagé.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -59,10 +59,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -159,20 +159,42 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. En réanimation, chaque point de vie compte pour Reanimate et Griselbrand : payez avec mesure. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Polluted Delta",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, les deux couleurs du même terrain."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "couleurs",
+            "description": "Un tour 2 idéal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : deux points de vie de moins",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -190,20 +212,74 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Shockland Dimir (Island Swamp) fetchable par sept fetchlands du cube, pilier de la stabilité pour Dimir Tempo, Dimir Reanimator et les decks Grixis ou Sultai. Sa capacité à entrer dégagé contre 2 points de vie garantit les sorties clés autour du Tour Pivot T3.5 : Thoughtseize ou Entomb T1, Baleful Strix ou Counterspell T2. Il reste légèrement plus exigeant sur les points de vie qu'Underground Sea, un détail crucial dans les decks jouant déjà Reanimate ou Dark Confidant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Allez chercher Watery Grave en fin de tour adverse avec un fetchland pour le faire arriver engagé gratuitement dès que vous n'avez pas besoin du mana tout de suite. Dans Dimir Reanimator, calculez toujours votre total de vie avant de payer 2 points de vie : réanimer Griselbrand (8 PV) ou Archon of Cruelty (8 PV) après un fetch + shock + Thoughtseize peut vous mettre à portée directe d'un Lightning Bolt. Contre aggro, privilégiez les terrains de base si vos couleurs sont déjà assurées.",
+        "keySynergies": [
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "synergy",
+            "description": "Tutorise Watery Grave à la fin du tour adverse pour fixer bleu et noir sans payer les 2 points de vie."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "payoff",
+            "description": "Demande {U}{B} au tour 2 ; Watery Grave sécurise cette menace défensive et génératrice de valeur."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "synergy",
+            "description": "Permet de lancer la défausse noire T1 tout en préparant des sorts bleus à double coût {U}{U} au tour 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixation fiable pour courber défausse T1 puis Baleful Strix, Orcish Bowmasters ou Counterspell T2."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Indispensable pour assembler bleu et noir tôt, même s'il faut gérer soigneusement sa perte de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "counter",
+            "description": "La pression rouge rapide punit durement chaque shockland posé dégagé pour 2 points de vie."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit ce terrain non-base après que vous avez potentiellement payé 2 points de vie pour l'avoir dégagé."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "counter",
+            "description": "Peut détruire Watery Grave en tant qu'Island ou Swamp via ses déclencheurs."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Midrange lent : les 2 points de vie comptent peu face à la régularité de mana offerte.",
+            "Combo lent : permet de garder Counterspell ouvert dès le tour 2 après une défausse T1."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment / Rakdos Sacrifice : la perte de vie cumulée réduit dangereusement votre fenêtre de stabilisation."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -295,10 +371,47 @@
         "life-payment"
       ],
       "scoreModifier": 0,
-      "analysis": "Watery Grave · EXP 7 · EN.",
+      "analysis": "Presque un double terrain d'origine, avec un choix à chaque fois : deux points de vie ou un tour d'attente. En réanimation, chaque point de vie compte pour Reanimate et Griselbrand : payez avec mesure. Ses deux types le rendent trouvable et comptent pour le domaine.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Ne payez que si vous utilisez le mana ce tour. En fin de tour adverse, une fetchland l'amène engagé pour un seul point de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, les deux couleurs du même terrain."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "couleurs",
+            "description": "Un tour 2 idéal."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit, et les points de vie ne reviennent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs prêtes et peu de pression",
+            "Tempo Dimir : aucun retard quand il le faut"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : deux points de vie de moins",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Tombe aquatique",

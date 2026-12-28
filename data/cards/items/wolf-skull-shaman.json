@@ -46,7 +46,7 @@
     "titou_tribal"
   ],
   "objectiveAnalysis": {
-    "summary": "Wolf-Skull Shaman est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Loup gratuit chaque fois qu'une créature parente attend au-dessus.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.8,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -71,63 +71,72 @@
       ],
       "synergyTags": [],
       "scoreModifier": 4,
-      "analysis": "Werewolf Pack Leader est un tour 2 surdimensionné (3/3 pour {G}{G}) qui sert de pilier agressif et de moteur de pioche pour Gruul Loups & Garous. Dès le tour 3–4, attaquer avec une force totale de 6 ou plus (tactique de meute) vous fait piocher chaque tour, maintenant votre pression sans jamais vous essouffler. Sa capacité activée à {3}{G} le transforme en 5/3 piétinement en fin de partie, offrant un excellent puits à mana et une menace difficile à bloquer. Son coût {G}{G} reste exigeant dans les bases de mana trop gourmandes en couleurs.",
+      "analysis": "Wolf-Skull Shaman est une carte pont entre Golgari Elfes et Gruul Loups : cet Elfe Chamane 2/2 pour {1}{G} peut générer gratuitement un jeton Loup 2/2 à chaque entretien si la carte du dessus de votre bibliothèque partage un de ses types (Elfe ou Chamane). Dans un deck presque mono-Elfes à très haute densité tribale, il peut snowball de manière impressionnante autour du tour pivot T4. En pratique, son caractère aléatoire sans manipulation du dessus de la bibliothèque et son corps fragile de 2/2 qui ne fait rien à l'arrivée limitent fortement sa fiabilité.",
       "pedagogy": {
-        "howToPlay": "Visez une base de mana riche en sources vertes (au moins 10–11) pour le jouer régulièrement au tour 2. Dès le tour 3, cherchez à atteindre 6 de force en attaque (par exemple avec un tour 3 à 3 de force + célérité, ou un boost) pour déclencher la pioche immédiatement. Notez que sa capacité {3}{G} lui retire le type Humain jusqu'à la fin du tour, ce qui peut interagir avec certains seigneurs ou protections tribales.",
+        "howToPlay": "Ne l'incluez que si votre deck contient une masse critique d'Elfes, de Chamanes ou de Changelins (au moins 14–16 cibles) pour que sa capacité Parenté se déclenche régulièrement. Posez-le tour 2 lorsque vous êtes sur le jeu pour maximiser ses chances de survivre jusqu'à votre tour 3. Si vous avez un effet de regard ou de connaissance du dessus (comme Ranger Class niveau 3), vous saurez à l'avance si le déclencheur va toucher.",
         "keySynergies": [
           {
-            "cardName": "Reckless Stormseeker",
-            "synergyType": "combo",
-            "description": "Au tour 3, donne +1/+0 et la célérité pour attaquer immédiatement à 6+ de force et déclencher la pioche de Pack Leader."
+            "cardName": "Elvish Archdruid",
+            "synergyType": "synergy",
+            "description": "S'intègre dans le cœur tribal Elfe qui maximise la probabilité de révéler un Elfe à l'entretien."
           },
           {
             "cardName": "Tovolar, Dire Overlord",
-            "synergyType": "synergy",
-            "description": "Pack Leader étant un Loup-Garou, il déclenche la pioche de Tovolar en combat et cumule les deux moteurs de cartes."
+            "synergyType": "payoff",
+            "description": "Les jetons Loups 2/2 produits nourrissent directement les synergies Loups de Tovolar."
           },
           {
-            "cardName": "Torgal, A Fine Hound",
+            "cardName": "Masked Vandal",
             "synergyType": "synergy",
-            "description": "Pack Leader étant aussi un Humain, il arrive en jeu avec des marqueurs +1/+1 grâce à Torgal pour atteindre encore plus vite 6 de force."
+            "description": "En tant que Changelin, elle partage toujours les types Elfe et Chamane lorsqu'elle est révélée du dessus de la bibliothèque."
           }
         ],
         "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Elfes Ramp & Swarm",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Moteur de jetons 2/2 correct uniquement si votre deck atteint une très forte densité d'Elfes (15+)."
+          },
           {
             "colors": [
               "R",
               "G"
             ],
             "archetype": "Gruul Loups & Garous Midrange",
-            "grade": "A-",
+            "grade": "D+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Tour 2 d'élite qui cogne fort, pioche dès le tour 3–4 et porte le double type Humain Loup-Garou."
+            "comment": "Trop peu d'Elfes et de Chamanes dans Gruul pur ; ne se justifie que dans un hybride Elfes/Loups."
           }
         ],
         "kryptonites": [
           {
+            "cardName": "Play with Fire",
+            "synergyType": "counter",
+            "description": "Élimine facilement ses 2 d'endurance avant votre entretien, vous laissant sans aucune valeur."
+          },
+          {
             "cardName": "Lightning Bolt",
             "synergyType": "counter",
-            "description": "Ses 3 d'endurance meurent sur 1 mana rouge avant même sa première attaque."
+            "description": "Réponse immédiate à 1 mana qui empêche tout déclencheur de Parenté."
           },
           {
-            "cardName": "Go for the Throat",
+            "cardName": "The Meathook Massacre",
             "synergyType": "counter",
-            "description": "L'élimine proprement au tour 2 ou avant la déclaration des attaquants."
-          },
-          {
-            "cardName": "Narset, Parter of Veils",
-            "synergyType": "counter",
-            "description": "Empêche la tactique de meute de vous faire piocher pendant votre phase de combat."
+            "description": "Balaye à la fois Wolf-Skull Shaman et tous ses jetons Loups 2/2 pour X=2."
           }
         ],
         "matchups": {
           "favorable": [
-            "Decks agressifs (Gobelins, Humains) : une 3/3 dès le tour 2 domine totalement les créatures à 1 et 2 manas.",
-            "Midrange lent : sa pioche gratuite en attaque vous donne un avantage décisif sur la durée."
+            "Matchups lents sans anti-bêtes précoces (5-Color, Ramp) : si elle survit 2–3 tours dans un deck Elfes dense, elle envahit la table gratuitement."
           ],
           "unfavorable": [
-            "Izzet Sorciers & Rakdos Burn : les anti-bêtes à 3 dégâts le gèrent avec un gain de tempo net.",
-            "Contrôle Blanc avec bloqueurs volants ou wraths : vulnérable aux sweepers une fois la meute engagée."
+            "Rakdos Gobelins & Izzet Sorciers : trop lente et trop fragile face aux dégâts directs à 1 mana.",
+            "Decks à faible densité d'Elfes : reste une 2/2 vanille médiocre si Parenté rate trop souvent."
           ]
         }
       },

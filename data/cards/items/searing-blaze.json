@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
+    "summary": "Trois dégâts à une créature et trois à son contrôleur, si un terrain est arrivé ce tour.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4,
+      "developing": 4.2,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Searing Blaze est un monstre de tempo dans les decks rouges agressifs : avec Toucheterre actif, il inflige 3 dégâts à une créature ET 3 dégâts au joueur (ou à un planeswalker) pour seulement {R}{R} en éphémère. Dans un cube de 720 cartes, son double coût rouge exige une base de mana très orientée rouge et sa dépendance à une cible créature adverse le rend situationnel contre les decks sans créatures, mais lorsqu'il touche, il renverse la course dès le tour 2–3.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez un fetchland (Scalding Tarn, Wooded Foothills, Bloodstained Mire, Arid Mesa) non craqué pour pouvoir activer Toucheterre pendant le tour adverse et tuer une créature à 3 d'endurance en éphémère ! Attention aux règles : vous devez cibler à la fois une créature ET son contrôleur (ou un planeswalker qu'il contrôle) ; sans créature adverse en jeu, le sort est totalement injouable.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "Landfall",
+            "description": "Permet de déclencher Toucheterre en éphémère pendant le tour adverse pour infliger 3 + 3 dégâts par surprise."
+          },
+          {
+            "cardName": "Bloodstained Mire",
+            "synergyType": "Landfall",
+            "description": "Fixe le mana rouge/noir tout en activant Toucheterre à la demande lors du tour adverse."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Spells",
+            "description": "Relance Searing Blaze après avoir posé votre terrain du tour pour un énorme swing de 6 dégâts cumulés."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Énorme swing de tempo dans une version majoritairement rouge, surtout avec des fetchlands."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Nettoie un bloqueur tout en mettant la pression sur les points de vie ou un planeswalker."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "En donnant la protection contre le rouge à la créature ciblée, elle peut sauver la créature (attention : le joueur subit tout de même les dégâts car il reste une cible légale)."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Tax",
+            "description": "Fait passer le coût à {1}{R}{R}, ce qui complique le séquençage avec Toucheterre tôt dans la partie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Counter",
+            "description": "Contre Searing Blaze proprement et punit votre investissement en double mana rouge."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : détruit un mana dork ou un Rofellos tout en collant 3 dégâts directs au joueur dès le tour 2.",
+            "Boros Aggro & Equipment : crée un écart de 6 points de vie virtuels en tuant un attaquant clé tout en avançant votre horloge."
+          ],
+          "unfavorable": [
+            "Azorius Control : carte morte tant que l'adversaire ne joue pas de créature sur la table.",
+            "Sneak Attack / Show and Tell : sans créature adverse ciblable tôt dans la partie, Searing Blaze reste coincé en main."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -187,10 +242,53 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative. Searing Blaze · WWK 90 · EN.",
+      "analysis": "À votre tour, un removal et un éclair pour deux manas. Avec une fetchland, à tout moment. Sans créature en face, elle ne se lance pas.",
       "tier": "D-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez un terrain en main pour l'activer. Avec une fetchland en jeu, utilisez-la au tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "landfall",
+            "description": "Trois dégâts à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Le bloqueur disparaît et trois points avec."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Six dégâts de plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Trois points au joueur, au moins."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "protection",
+            "description": "Impossible à viser."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : deux effets pour deux manas",
+            "Humains et taxation : même chose",
+            "Ramp et Natural Order : l'elfe et trois points"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans créature à viser",
+            "Contrôle Azorius : même problème"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Brasier calcinant",

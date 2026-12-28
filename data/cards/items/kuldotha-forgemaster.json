@@ -40,7 +40,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.9).",
+    "summary": "Trois artefacts sacrifiés contre n'importe quel artefact du deck.",
     "roles": [
       "engine"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.8,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,59 @@
         "sacrifice-outlet-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au tour suivant son arrivée, Blightsteel ou Portal directement en jeu. Il peut se sacrifier lui-même. Cinq manas, un tour d'attente et trois artefacts : le deck doit être construit pour lui.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Activez en fin de tour adverse, puis attaquez au vôtre. Cherchez selon la table : Portal contre des créatures, Blightsteel sinon.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "recherche",
+            "description": "En fin de tour adverse, attaque au suivant."
+          },
+          {
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "recherche",
+            "description": "Vide la table."
+          },
+          {
+            "cardName": "Lightning Greaves",
+            "synergyType": "célérité",
+            "description": "Agit dès son arrivée, protégé."
+          },
+          {
+            "cardName": "Cryogen Relic",
+            "synergyType": "sacrifice",
+            "description": "Une carte rendue."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Activez-le en réponse s'il est prêt."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Trois manas contre cinq."
+          },
+          {
+            "cardName": "Clarion Conqueror",
+            "synergyType": "verrou",
+            "description": "Plus d'activation."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : gagne au tour suivant",
+            "Gruul / Jund Lands & Dark Depths : peu de removals",
+            "Azorius Blink / Value : s'il survit un tour"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : removals et contres",
+            "Boros / Red Aggro & Initiative : un tour de trop"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 21.8).",
+    "summary": "Un contresort réglable qui trie deux cartes.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 3,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,74 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Condescend est un contre-sort évolutif exceptionnel en Cube : il contre un sort dès le tour 2 pour {1}{U} (souvent X=1 ou X=2 autour du tour pivot T3.5) tout en offrant Regard 2 qui lisse vos prochains tours, même si l'adversaire paie la taxe ou si vous le lancez avec X=0 pour sculpter votre pioche. Dans cedric_cube, il s'intègre aussi bien dans Azorius Control que dans Tinker / Artifact Ramp (où Ancient Tomb et Grim Monolith alimentent facilement un X massif) ou Izzet Spells. Sa limite apparaît en fin de partie face aux decks Ramp qui disposent de beaucoup de mana excédentaire.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Condescend ouvert dès le tour 2 pour punir un sort clé adverse joué à sec (mana dork, planeswalker T3, moteur de combo) : même si l'adversaire choisit de payer X, il perd son tempo et vous résolvez quand même Regard 2 ! En cas de besoin urgent de trouver un terrain ou une réponse, n'hésitez pas à lancer Condescend avec X=0 sur un sort adverse (ou même le vôtre) uniquement pour le Regard 2. Avec Snapcaster Mage, souvenez-vous que vous pouvez payer X normalement via le Flashback.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Donne le Flashback à Condescend (vous pouvez payer X normalement) pour un second contre-sort accompagné de Regard 2."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Ramp",
+            "description": "Les deux manas incolores alimentent directement le X de Condescend dès le tour 2, le rendant presque impossible à payer."
+          },
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "Payoff",
+            "description": "Retire un marqueur glace en éphémère tout en protégeant la créature et en filtrant les deux cartes du dessus."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Contre-sort fluide du T2 au T6 dont le Regard 2 garantit vos terrains et vos sweepers."
+          },
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
             "winrateOrScore": "Score 21.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Profite des accélérateurs incolores (Grim Monolith, Ancient Tomb) pour contrer n'importe quel sort tout en filtrant le deck."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Incontrable",
+            "description": "Rend les créatures du type choisi incontrables, réduisant Condescend à un simple Regard 2."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lock",
+            "description": "Une fois en jeu, interdit tout simplement de lancer Condescend en éphémère."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe",
+            "description": "Ajoute {1} au coût de Condescend, réduisant de fait votre X de 1 et cassant votre fenêtre de tempo au tour 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Combo (Reanimator, Sneak Attack, Tinker) : arrête facilement les sorts clés joués en début de partie tout en cherchant vos autres réponses.",
+            "Midrange curvé (Orzhov, Golgari, Gruul) : punit les sorts joués à sec aux tours 2 à 4."
+          ],
+          "unfavorable": [
+            "Green Ramp tardif : face à Gaea's Cradle, Rofellos ou Nissa, l'adversaire a souvent trop de mana pour que X suffise.",
+            "Azorius Control / Tempo avec Cavern of Souls ou Teferi, Time Raveler."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

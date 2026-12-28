@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.8).",
+    "summary": "Une carte tout de suite, puis regard 2 pour les tours suivants.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.2,
+      "developing": 3,
+      "parity": 2.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,42 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "La pioche vient avant la sélection : elle aide le tour prochain plus que celui-ci. Elle reste un sort à un mana qui remplit le cimetière et améliore la suite. À prendre après Ponder et Preordain.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour, c'est là qu'elle est la meilleure. Quand il faut trouver une carte tout de suite, préférez les autres.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "sort léger",
+            "description": "Tri supplémentaire et rituel au cimetière."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "sort léger",
+            "description": "Un jeton pour un mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Il ne reste que le regard."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : cherche la pièce"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop lente",
+            "Roues & Punition de Pioche : Narset"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,20 +124,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cantrip bleu de référence qui lisse les sorties dès le tour 1, sécurise les land drops jusqu'au tour pivot T3–T4 et prépare les deux prochains tours grâce au Regard 2. Contrairement à Ponder ou Preordain, la pioche précède le Regard, ce qui le rend légèrement moins fort pour trouver une réponse immédiate, mais redoutable pour fixer le dessus de la bibliothèque. Il brille dans tous les decks bleus tempo, combo et contrôle cherchant de la constance sans sacrifier leur courbe.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le tôt (T1–T2) plutôt que de le garder en fin de partie, car le Regard 2 optimise vos pioches futures mais ne règle pas une urgence sur le tour même. Utilisez-le avant de poser un terrain fetch si vous cherchez une carte précise, ou après un fetch si vous voulez conserver les cartes laissées sur le dessus. En tempo, n'hésitez pas à envoyer au fond des terrains excédentaires dès que vous avez atteint 3–4 sources.",
+        "keySynergies": [
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "Moteur Tempo",
+            "description": "Le Regard 2 après la pioche place un éphémère ou rituel sur le dessus pour garantir la transformation au tour suivant."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Payoff Sorts",
+            "description": "S'enchaîne pour {U} afin de générer un jeton Élémental tout en filtrant les prochaines pioches."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Manipulation Bibliothèque",
+            "description": "Permet de laisser Terminus sur le dessus de la bibliothèque pour le piocher en Miracle dès le tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Déclenche Young Pyromancer et Thing in the Ice tout en sculptant les prochaines pioches."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Creuse efficacement vers la paire moteur + monstre dès le tour 1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate Pioche",
+            "description": "Punit immédiatement la pioche supplémentaire de votre phase principale par 1 dégât et une armée d'Orques."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate Pioche",
+            "description": "Empêche totalement la pioche si vous avez déjà pioché lors de votre étape de pioche, réduisant la carte à un simple Regard 2."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe Non-Créature",
+            "description": "Double son coût à {1}{U}, brisant son efficacité de cantrip T1–T2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle lent & Midrange : sécurise les land drops et filtre les cartes mortes dans les guerres d'attrition.",
+            "Combos (Réanimator / Sneak & Show) : aide à trouver contre-sorts ou pièces de combo avant le tour pivot T3.5."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Decks à Hate Pioche : Orcish Bowmasters et Narset transforment chaque cantrip en piège.",
+            "Boros Aggro : dépenser du mana pour filtrer sans impacter la table peut coûter trop de tempo contre une sortie rapide."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -130,10 +207,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Serum Visions · SLD 31 · EN.",
+      "analysis": "La pioche vient avant la sélection : elle aide le tour prochain plus que celui-ci. Elle reste un sort à un mana qui remplit le cimetière et améliore la suite. À prendre après Ponder et Preordain.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au premier tour, c'est là qu'elle est la meilleure. Quand il faut trouver une carte tout de suite, préférez les autres.",
+        "keySynergies": [
+          {
+            "cardName": "Dragon's Rage Channeler",
+            "synergyType": "sort léger",
+            "description": "Tri supplémentaire et rituel au cimetière."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "sort léger",
+            "description": "Un jeton pour un mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Il ne reste que le regard."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : assure les terrains",
+            "Tinker et artefacts : cherche la pièce"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lente",
+            "Roues et restriction de pioche : Narset"
+          ]
+        }
+      }
     }
   }
 }

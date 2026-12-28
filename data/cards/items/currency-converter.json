@@ -37,7 +37,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
+    "summary": "Transforme vos défausses en Rogues 2/2 ou en Trésors.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -46,10 +46,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.8,
+      "developing": 3.8,
+      "parity": 4.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -64,20 +64,54 @@
         "repeatable-artifact-tokens"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un mana pour un artefact qui trie lentement et ne perd aucune carte. Dans un deck qui défausse beaucoup, il produit un corps par tour. Isolé, il est trop lent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Une activation remet la carte au cimetière : le géant exilé peut donc encore être réanimé. Trouvable avec Urza's Saga.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D",
-            "winrateOrScore": "Score 18.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Faithless Looting",
+            "synergyType": "défausse",
+            "description": "Deux cartes à convertir."
+          },
+          {
+            "cardName": "Smuggler's Copter",
+            "synergyType": "défausse",
+            "description": "Une par attaque."
+          },
+          {
+            "cardName": "Urza's Saga",
+            "synergyType": "recherche",
+            "description": "Un moteur au troisième chapitre."
+          },
+          {
+            "cardName": "Manifold Key",
+            "synergyType": "dégagement",
+            "description": "Deux conversions par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Avec toutes les cartes dessous."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Chaque tri coûte un point."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : un corps par tour",
+            "Dimir / Grixis Tempo & Disruption : gagne l'attrition",
+            "Roues & Punition de Pioche : des mains entières à convertir"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop lent",
+            "Izzet / Grixis Storm : sans interaction"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

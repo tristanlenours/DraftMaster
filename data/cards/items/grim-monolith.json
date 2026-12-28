@@ -37,7 +37,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 40.5).",
+    "summary": "Trois manas tout de suite pour deux, puis presque plus rien.",
     "roles": [
       "mana_ramp"
     ],
@@ -45,10 +45,10 @@
     "ceilingRating": 8.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.4,
+      "developing": 4.4,
+      "parity": 2.6,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -65,20 +65,52 @@
         "untapper"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au tour 2, il paye un sort à trois manas incolores, au tour 3 un sort à six. Il ne se dégage pas tout seul : pensez-y comme à un rituel qui reste sacrifiable. Excellent dans les decks à artefacts, inutile dans les autres.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le au tour où vous utilisez le mana ou juste avant. Une fois vide, offrez-le à Tinker.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.5",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Paye une partie, puis se sacrifie."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Trois manas à chaque +1."
+          },
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "accélération",
+            "description": "Au tour 3, avec deux manas en réserve."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "accélération",
+            "description": "Au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "artefact",
+            "description": "Un tour perdu."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le sort payé est contré, le Monolithe reste engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : suit leur rythme"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : sans menace derrière, il ne fait rien",
+            "Dimir / Grixis Tempo & Disruption : contres légers"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -97,20 +129,72 @@
         "untapper"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pierre angulaire de Tinker & Artifact Ramp (Tier A), Grim Monolith offre une accélération massive de 3 manas incolores dès le tour 2 sans la perte de points de vie de Mana Vault. Il propulse vos menaces à 5-7 manas (Karn, Ugin, Wurmcoil Engine) au tour 3 — en avance sur le tour pivot T3.5 — et se sacrifie idéalement sur Tinker une fois engagé.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le tour 2 pour déployer un artefact ou planeswalker à 5-6 manas dès le tour 3. Rappelez-vous que sa capacité de dégagement à {4} s'active à vitesse d'éphémère : utilisez-la en fin de tour adverse avec votre mana inutilisé pour stocker de l'énergie et préparer un tour suivant massif, ou sacrifiez-le sur Tinker une fois vide.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Finance le coût incolore de Tinker ou sert de sacrifice idéal une fois engagé pour poser Blightsteel Colossus dès le tour 3."
+          },
+          {
+            "cardName": "Karn Liberated",
+            "synergyType": "payoff",
+            "description": "Grim Monolith tour 2 permet de déployer Karn Liberated dès le tour 3 ou 4, prenant immédiatement le contrôle de la partie."
+          },
+          {
+            "cardName": "Ral Zarek",
+            "synergyType": "engine",
+            "description": "Le +1 de Ral Zarek dégage gratuitement Grim Monolith chaque tour, vous offrant 3 manas incolores récurrents sans payer {4}."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A+",
             "winrateOrScore": "Score 40.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Accélérateur majeur permettant des tours 3 explosifs sur Tinker, Karn, Ugin ou Wurmcoil Engine."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A-",
+            "winrateOrScore": "Score 40.5",
+            "comment": "Accélère Sneak Attack ou Show and Tell avec protection tout en permettant de lancer directement les Eldrazi en fin de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "La pire menace contre Grim Monolith : Dack le vole au tour 3 et l'engage aussitôt pour prendre l'avantage en mana."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "artifact_hate",
+            "description": "Détruit le Monolithe en éphémère pour deux manas, coupant net l'accélération avant votre tour pivot."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counterspell",
+            "description": "Contrer le gros sort accéléré par Grim Monolith vous laisse sans carte et avec un monolithe engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange et Ramp sans hate artefact (Selesnya, Green Ramp, Orzhov), dépassés par des menaces à 6-7 manas deux tours trop tôt."
+          ],
+          "unfavorable": [
+            "Izzet Spells et Golgari Rock équipés de Dack Fayden, Abrade, Abrupt Decay et Assassin's Trophy."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -127,10 +211,57 @@
         "untapper"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tinker et artefacts. Grim Monolith · ULG 126 · EN.",
+      "analysis": "Au tour 2, il paye un sort à trois manas incolores, au tour 3 un sort à six. Il ne se dégage pas tout seul : pensez-y comme à un rituel qui reste sacrifiable. Excellent dans les decks à artefacts, inutile dans les autres.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Posez-le au tour où vous utilisez le mana ou juste avant. Une fois vide, offrez-le à Tinker.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Paye une partie, puis se sacrifie."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Trois manas à chaque +1."
+          },
+          {
+            "cardName": "Karn, Scion of Urza",
+            "synergyType": "accélération",
+            "description": "Au tour 3, avec deux manas en réserve."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "accélération",
+            "description": "Au tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "artefact",
+            "description": "Un tour perdu."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le sort payé est contré, le Monolithe reste engagé."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une grosse menace avant leurs contres",
+            "Ramp et Natural Order : suit leur rythme"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : sans menace derrière, il ne fait rien",
+            "Tempo Dimir : contres légers"
+          ]
+        }
+      }
     }
   }
 }

@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2011) ; score calibré sur l'Elo CubeCobra (1257, 22511 picks).",
+    "summary": "Donne le flash-back à tous les éphémères et rituels du cimetière, pour un tour.",
     "roles": [
       "synergy_payoff"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1,
+      "developing": 2.2,
+      "parity": 5,
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -67,10 +67,63 @@
         "recursion-instant"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Grixis Storm. Past in Flames · TSR 350 · EN.",
+      "analysis": "Trois rituels au cimetière et le mana double : la seconde moitié du tour de Storm. Défaussée, elle fonctionne aussi, pour un mana de plus. Rien d'autre qu'une carte de combo.",
       "tier": "D",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Au milieu du tour, quand vos rituels sont déjà utilisés. Gardez assez de mana pour relancer le premier.",
+        "keySynergies": [
+          {
+            "cardName": "Seething Song",
+            "synergyType": "rituel",
+            "description": "Cinq manas pour trois, deux fois."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "rituel",
+            "description": "Trois manas pour un, deux fois."
+          },
+          {
+            "cardName": "Tendrils of Agony",
+            "synergyType": "combo",
+            "description": "Le compteur double."
+          },
+          {
+            "cardName": "Frantic Search",
+            "synergyType": "mana",
+            "description": "Trois cartes et les terrains dégagés, deux fois."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse, tout disparaît."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien ne va au cimetière."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Au milieu du tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : aucune réponse",
+            "Temur toucheterre : sans réponse",
+            "Cinq couleurs et légendes : trop lents"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : contres et haine de cimetière",
+            "Gobelins et jetons : ils tuent au tour 4"
+          ]
+        }
+      }
     }
   }
 }

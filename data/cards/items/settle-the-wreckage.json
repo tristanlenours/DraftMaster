@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.2).",
+    "summary": "Exile tous les attaquants d'un coup, contre autant de terrains de base.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 2.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 3.6,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "hate-attacker"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un balayage à vitesse d'éphémère qui ne touche que l'adversaire, et qui règle même Emrakul ou Blightsteel. Il faut qu'il attaque : un joueur prudent garde une créature en retrait. Les terrains offerts comptent si la partie continue.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Passez avec quatre manas ouverts et l'air de rien. Contre un adversaire méfiant, montrez d'autres raisons de garder du mana.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.2",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "contrôle",
+            "description": "Dégage deux terrains et cache le piège."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "L'adversaire ignore quelle réponse vous avez."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "contrôle",
+            "description": "Quatre manas ouverts, deux menaces possibles."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Impossible pendant l'attaque adverse."
+          },
+          {
+            "cardName": "Voice of Victory",
+            "synergyType": "vitesse",
+            "description": "Aucun sort pendant leur tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Ils sacrifient en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : toute leur attaque",
+            "Sneak Attack / Show and Tell / Flash : exile Emrakul en plein combat",
+            "Mono-Green Ramp & Natural Order : l'attaque Craterhoof disparaît"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : pas d'attaque"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +133,75 @@
         "hate-attacker"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sweeper éphémère à 4 manas qui exile toutes les créatures attaquantes d'un joueur en échange de terrains de base engagés. Dans ce cube vintage non-powered, son statut d'éphémère et son effet d'exil qui cible le JOUEUR (et non les créatures) lui permettent de contourner l'indestructibilité (Kaldra Compleat, Blightsteel Colossus) et même la protection/linceul d'Emrakul, the Aeons Torn ! Sa contrepartie est réelle : elle offre du ramp gratuit à l'adversaire (attention aux decks avec peu de basiques où la punition est encore plus forte) et ne gère pas les créatures qui n'attaquent pas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Laissez toujours 4 manas ouverts pendant le tour adverse pour forcer votre adversaire à deviner entre un contre-sort, The Wandering Emperor ou Settle the Wreckage. Attendez l'étape de déclaration des bloqueurs (ou même la fin des blessures si une créature à initiative survit, avant la fin du combat) pour maximiser le nombre d'attaquants exilés. Contre les decks tricolores gourmands en bilands/fetchlands, l'inconvénient des terrains de base est souvent minime car ils en jouent très peu.",
+        "keySynergies": [
+          {
+            "cardName": "Memory Deluge",
+            "synergyType": "Synergie Draw-Go",
+            "description": "Même coût de 4 manas en éphémère : si l'adversaire joue prudemment autour de Settle en n'attaquant pas avec tout, vous piochez deux excellentes cartes à la fin de son tour."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "Bluff Éphémère",
+            "description": "Partage exactement la même posture à 4 manas ouverts, rendant la lecture de votre main infernale pour l'adversaire pendant sa phase d'attaque."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Flashback & Contrôle",
+            "description": "Permet de relancer Settle the Wreckage depuis le cimetière en fin de partie ou de simplement menacer son flashback pour paralyser les attaques adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "B",
+            "winrateOrScore": "Score 21.2",
+            "comment": "S'intègre parfaitement dans un plan draw-go en laissant 4 manas ouverts pour menacer soit un contre-sort, soit un exil total du combat."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "C+",
             "winrateOrScore": "Score 21.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonne réponse surprise contre les créatures indestructibles ou récursives (Bloodghast, Vengevine) qui reviennent après un Wrath classique."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou Éphémère",
+            "description": "Vous empêche totalement de lancer Settle the Wreckage pendant la phase d'attaque adverse, la rendant littéralement injouable !"
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse Ciblée",
+            "description": "Révèle Settle the Wreckage en main et la retire avant que vous ne puissiez tendre votre piège."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contre-sort Économique",
+            "description": "Contre votre sweeper à 4 manas pour un seul mana bleu lors d'une attaque décisive de Tempo."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell & Tinker : exile proprement Blightsteel Colossus, Emrakul, the Aeons Torn ou Kaldra Compleat malgré l'indestructibilité ou la protection.",
+            "Rakdos Sacrifice & Selesnya Tokens : exile définitivement les menaces récursives (Bloodghast, Gravecrawler) et les vagues de jetons."
+          ],
+          "unfavorable": [
+            "Azorius Control : presque une carte morte contre un adversaire qui gagne avec des planeswalkers et attaque rarement avec plus d'une créature.",
+            "Izzet & Dimir Tempo : les contre-sorts bon marché (Daze, Spell Pierce, Force of Negation) punissent facilement un rituel/éphémère à 4 manas."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -130,10 +218,58 @@
         "hate-attacker"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius. Settle the Wreckage · XLN 34 · EN.",
+      "analysis": "Un balayage à vitesse d'éphémère qui ne touche que l'adversaire, et qui règle même Emrakul ou Blightsteel. Il faut qu'il attaque : un joueur prudent garde une créature en retrait. Les terrains offerts comptent si la partie continue.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Passez avec quatre manas ouverts et l'air de rien. Contre un adversaire méfiant, montrez d'autres raisons de garder du mana.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "contrôle",
+            "description": "Dégage deux terrains et cache le piège."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contrôle",
+            "description": "L'adversaire ignore quelle réponse vous avez."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "contrôle",
+            "description": "Quatre manas ouverts, deux menaces possibles."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Impossible pendant l'attaque adverse."
+          },
+          {
+            "cardName": "Voice of Victory",
+            "synergyType": "vitesse",
+            "description": "Aucun sort pendant leur tour."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Ils sacrifient en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : toute leur attaque",
+            "Sneak and Show : exile Emrakul en plein combat",
+            "Ramp et Natural Order : l'attaque Craterhoof disparaît"
+          ],
+          "unfavorable": [
+            "Grixis Storm : pas d'attaque",
+            "Contrôle Azorius : peu d'attaquants"
+          ]
+        }
+      }
     }
   }
 }

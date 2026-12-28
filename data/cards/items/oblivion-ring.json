@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Oblivion Ring est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un exil qui répond à tout, et le modèle de ses nombreux cousins blancs.",
     "roles": [
       "synergy_enabler"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.2,
+      "developing": 4.6,
+      "parity": 4.4,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -242,20 +242,70 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Réponse blanche universelle à 3 manas qui gère aussi bien l'un des 46 planeswalkers du cube qu'un monstre réanimé, un artefact ou un enchantement clé. Sa polyvalence en fait un pilier fiable autour du Tour Pivot, même si sa vitesse de rituel et sa vulnérabilité aux anti-enchantements invitent à la prudence.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Réservez-la en priorité aux permanents que vos removals créatures ne touchent pas (planeswalkers, Survival of the Fittest, Kaldra Compleat, The One Ring). Astuce de règles : si vous renvoyez Oblivion Ring en main en réponse à son déclencheur d'arrivée (ex. avec Venser, Shaper Savant), le retour se résout avant l'exil et la cible reste exilée définitivement.",
+        "keySynergies": [
+          {
+            "cardName": "Venser, Shaper Savant",
+            "synergyType": "combo",
+            "description": "Lancé en Flash en réponse au déclencheur d'arrivée, renvoie Oblivion Ring en main pour exiler la cible de manière permanente."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "recursion",
+            "description": "Ramène Oblivion Ring du cimetière à chaque attaque pour verrouiller les menaces adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "B+",
             "winrateOrScore": "Score 25.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Catch-all précieux contre les planeswalkers et permanents difficiles à gérer en blanc/bleu."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B",
+            "winrateOrScore": "Score 25.3",
+            "comment": "Complète bien la défausse et les removals créatures en couvrant artefacts et enchantements."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "removal",
+            "description": "Détruit Oblivion Ring de façon incontrable pour 2 manas et libère immédiatement le permanent exilé."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "tempo",
+            "description": "Petty Theft renvoie Oblivion Ring en main en éphémère, libérant la menace au pire moment."
+          },
+          {
+            "cardName": "Knight of Autumn",
+            "synergyType": "removal",
+            "description": "Détruit l'enchantement pour récupérer le permanent exilé tout en laissant un corps 2/1."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell (gère proprement les monstres géants ainsi que Sneak Attack elle-même)",
+            "Azorius Control (réponse directe aux planeswalkers dominants comme Jace et Teferi)"
+          ],
+          "unfavorable": [
+            "Golgari Rock & Survival (Abrupt Decay, Assassin's Trophy et Reclamation Sage punissent les enchantements)",
+            "Dimir Tempo & Disruption (risque de se faire contrer à vitesse de rituel ou bouncer en tempo)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

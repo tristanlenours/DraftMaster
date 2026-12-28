@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Deux points de force pour un mana, et les capacités des porteurs disparus.",
     "roles": [
       "premium_removal"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.4,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,63 @@
         "gives-evasion"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Équipement agressif ultra-léger ({1} à poser, {1} à équiper) qui transforme chaque créature équipée qui meurt en un héritage permanent de mots-clés (vol, initiative, lien de vie, célérité, piétinement). Son faible score (D-) s'explique par sa dépendance à des porteurs dotés de mots-clés et sa vulnérabilité aux removals d'exil très présents dans le cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Équipez-le sur des créatures possédant des mots-clés décisifs que l'adversaire est forcé de tuer (Selfless Spirit, Questing Beast, Adanto Vanguard, Nighthawk Scavenger) pour transmettre leurs capacités à vos prochains attaquants. Piège à éviter : les créatures mortes sous Eater of Virtue sont exilées — ne l'équipez donc jamais sur vos menaces récursives (Bloodghast, Gravecrawler) que vous souhaitez ramener du cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "keywords",
+            "description": "Lorsqu'il se sacrifie pour protéger votre plateau, il s'exile sous Eater of Virtue et confère définitivement le Vol à tous vos futurs porteurs."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "keywords",
+            "description": "Si l'adversaire détruit Questing Beast équipé, l'épée hérite simultanément de la vigilance, du contact mortel et de la célérité."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "tutor",
+            "description": "Permet d'aller chercher cet équipement léger quand vous disposez déjà de créatures à mots-clés à rentabiliser."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonus de +2/+0 très économique qui rentabilise les créatures à mots-clés, mais reste en retrait face à Jitte ou Skullclamp."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile",
+            "description": "En exilant la créature équipée, il empêche qu'elle meure et prive Eater of Virtue de ses mots-clés."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "artifact_hate",
+            "description": "Détruit l'équipement et efface définitivement tous les mots-clés accumulés dans l'exil."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole l'épée déjà chargée de mots-clés pour retourner toute votre valeur accumulée contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock et Orzhov Midrange basés sur la destruction, où chaque créature tuée renforce l'attaquant suivant."
+          ],
+          "unfavorable": [
+            "Azorius Control & Blink riche en exils et renvois en main, qui empêchent l'épée de se charger."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

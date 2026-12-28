@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 12.0).",
+    "summary": "Une 4/3 célérité qui ajoute un dégât par attaquant.",
     "roles": [
       "beater"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 2.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1.4,
+      "developing": 4.8,
+      "parity": 4,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "burn-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher d'aggro « go-wide » au tour 4 qui inflige 1 dégât par attaquant dès la déclaration des attaquants, contournant ainsi les bloqueurs et mettant une pression immédiate sur les 46 planeswalkers du cube. Très explosif quand vous avez déjà 2 à 3 créatures en jeu au tour pivot, il devient en revanche médiocre sur un plateau vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Développez un maximum de corps aux tours 1 à 3 puis posez Hellrider au tour 4 pour attaquer avec tout : les déclencheurs se résolvent avant les bloqueurs, ce qui permet d'achever un adversaire ou un planeswalker même si vos créatures sont bloquées. Gardez en tête que les jetons créés déjà attaquants ne déclenchent pas Hellrider.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "tokens",
+            "description": "Crée un jeton Gobelin au début du combat (avant la déclaration des attaquants), multipliant les déclencheurs d'Hellrider dès le T4."
+          },
+          {
+            "cardName": "Spectral Procession",
+            "synergyType": "tokens",
+            "description": "Trois esprits volants au tour 3 suivis d'Hellrider au tour 4 infligent 4 dégâts directs immédiats avant même les dégâts de combat."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "tokens",
+            "description": "Fournit un flux régulier de jetons évasifs qui déclenchent Hellrider à chaque phase d'attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
             "winrateOrScore": "Score 12.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Récompense une courbe très basse et les producteurs de jetons par un burst létal T4."
+          },
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C",
+            "winrateOrScore": "Score 12.0",
+            "comment": "Peut tomber T3 sur accélérateur mais dépend d'un plateau déjà large pour briller."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Pyroclasm",
+            "synergyType": "sweeper",
+            "description": "Nettoie vos petits attaquants avant le tour 4, réduisant Hellrider à une simple 3/3 célérité."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue Hellrider en début de combat pour 1 mana avant que ses déclencheurs d'attaque ne se produisent."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile à la transition vers le combat pour annuler intégralement son burst de dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Selesnya Tokens et Azorius Blink : traverse les chump-blockers 1/1 grâce aux dégâts directs avant le blocage.",
+            "Azorius Control : la célérité et les dégâts garantis punissent un adversaire tapé pour un planeswalker."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Tempo et Rakdos Sacrifice : les removals bon marché et sweepers légers empêchent de garder un plateau large.",
+            "Dimir Reanimator : trop lent si l'adversaire pose Griselbrand ou Archon of Cruelty avant le tour 4."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -107,10 +162,58 @@
         "burn-planeswalker"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Boros agression et initiative, Gobelins et jetons. Hellrider · DKA 93 · EN.",
+      "analysis": "Avec trois Gobelins, sept dégâts ou plus au tour 4, bloqués ou non. Il finit les parties que les petites créatures ont commencées. Sans autres attaquants, il reste correct.",
       "tier": "F",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez-le pour le tour où trois attaquants suffisent à tuer. Contre un planeswalker, les dégâts le visent aussi.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un ou deux Gobelins de plus."
+          },
+          {
+            "cardName": "Legion Warboss",
+            "synergyType": "attaque",
+            "description": "Un jeton par tour qui doit attaquer."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "jetons",
+            "description": "Des volants qui déclenchent tous."
+          },
+          {
+            "cardName": "Empty the Warrens",
+            "synergyType": "jetons",
+            "description": "Six Gobelins, six dégâts garantis."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Balaye les jetons avant l'attaque."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "vie",
+            "description": "Des points de vie et un bloqueur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : dégâts même bloqué, célérité",
+            "Grixis Storm : finit au tour 4",
+            "Temur toucheterre : même chose"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : gros bloqueurs et vie",
+            "Anges et résurrection : lien de vie"
+          ]
+        }
+      }
     }
   }
 }

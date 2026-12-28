@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 17.0).",
+    "summary": "Deux cartes neuves, deux défaussées, et trois terrains dégagés : elle ne coûte rien.",
     "roles": [
       "card_advantage"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 2,
+      "developing": 3.4,
+      "parity": 3.4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,47 @@
         "ritual-untap"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec High Tide, Gaea's Cradle ou Tolarian Academy, elle rapporte du mana. En réanimation, elle met deux monstres au cimetière à vitesse d'éphémère. Dans un deck équitable, elle fait perdre une carte : laissez-la.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour adverse pour préparer une réanimation, ou au milieu d'une chaîne de sorts. Dégagez en priorité le terrain qui produit le plus.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "High Tide",
+            "synergyType": "mana",
+            "description": "Trois Îles dégagées, six manas."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière sans perdre de mana."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Gagne autant que vous avez de créatures."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte piochée, deux défaussées."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : accélère la combo"
+          ],
+          "unfavorable": [
+            "Roues & Punition de Pioche : la pioche est verrouillée",
+            "Boros / Red Aggro & Initiative : rien sur la table"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -103,20 +130,74 @@
         "ritual-untap"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Frantic Search est un moteur de sélection et de défausse gratuit en mana, pensé avant tout pour Dimir Reanimator et les decks exploitant le cimetière. Au tour pivot T3, elle filtre votre main, jette un monstre au cimetière et dégage trois terrains pour enchaîner immédiatement avec Reanimate ou Animate Dead. Hors synergies cimetière ou terrains à plusieurs manas, elle reste un désavantage en cartes (elle se dépense elle-même) qui ne justifie pas sa place dans un deck bleu classique.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-la de préférence en fin de tour adverse pour garder vos contre-sorts ouverts, ou durant votre phase principale T3 avec un terrain produisant 2+ manas (Ancient Tomb, Gaea's Cradle) pour générer un surplus de mana. N'hésitez pas à défausser des sorts à Flashback (Deep Analysis, Unburial Rites) ou des cibles de réanimation pour transformer le désavantage en cartes en véritable accélération.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "combo",
+            "description": "Frantic Search défausse votre monstre au cimetière et dégage les terrains nécessaires pour lancer Reanimate immédiatement."
+          },
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "ramp",
+            "description": "Dégager Ancient Tomb avec Frantic Search produit un gain net de mana en plus du filtrage de main."
+          },
+          {
+            "cardName": "Deep Analysis",
+            "synergyType": "enabler",
+            "description": "Défausser Deep Analysis sur Frantic Search annule la perte de cartes grâce à son Flashback à deux manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
             "winrateOrScore": "Score 17.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Défausse Griselbrand ou Archon of Cruelty en éphémère puis dégage vos terrains pour réanimer dans le même tour."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C-",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Déclenche Young Pyromancer ou alimente Dig Through Time gratuitement, mais coûte une carte nette."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit les deux pioches supplémentaires par 2 dégâts immédiats et une armée d'Orques qui menace votre plateau."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Empêche de piocher les cartes si vous avez déjà pioché dans le tour, tout en vous forçant quand même à défausser deux cartes."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Exile les cartes que vous défaussez au lieu de les mettre au cimetière, ruinant le plan Réanimator et lui offrant vos monstres."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent (Golgari Rock, Orzhov Midrange) : permet d'assembler une réanimation explosive en un seul tour avant qu'ils ne se stabilisent."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Azorius Control : les punisseurs de pioche (Narset, Bowmasters, Hullbreacher) et contre-sorts transforment Frantic Search en désastre.",
+            "Boros Aggro : perdre une carte et du temps à filtrer sans impacter le board laisse trop d'espace à la courbe agressive."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -136,10 +217,52 @@
         "ritual-untap"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Grixis Storm, Réanimation, Sneak and Show, Roues et restriction de pioche. Frantic Search · CMM 632 · EN.",
+      "analysis": "Avec High Tide, Gaea's Cradle ou Tolarian Academy, elle rapporte du mana. En réanimation, elle met deux monstres au cimetière à vitesse d'éphémère. Dans un deck équitable, elle fait perdre une carte : laissez-la.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse pour préparer une réanimation, ou au milieu d'une chaîne de sorts. Dégagez en priorité le terrain qui produit le plus.",
+        "keySynergies": [
+          {
+            "cardName": "High Tide",
+            "synergyType": "mana",
+            "description": "Trois Îles dégagées, six manas."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Au cimetière sans perdre de mana."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Gagne autant que vous avez de créatures."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte piochée, deux défaussées."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : améliore la main sans baisser la garde",
+            "Ramp et Natural Order : accélère la combo"
+          ],
+          "unfavorable": [
+            "Roues et restriction de pioche : la pioche est verrouillée",
+            "Gobelins et jetons : rien sur la table"
+          ]
+        }
+      }
     }
   }
 }

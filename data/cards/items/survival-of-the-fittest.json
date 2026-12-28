@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.0).",
+    "summary": "Chaque créature en main devient la créature voulue, pour un mana vert.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 5.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.8,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,47 @@
         "discard-outlet-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Survival est un tuteur que l'on active à volonté et un moyen de remplir le cimetière. Il demande un deck de créatures, au moins quinze, avec quelques-unes qui aiment mourir. Plus vous en avez, plus il devient absurde.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "À la fin du tour adverse, défaussez ce qui ne sert pas pour chercher ce qui manque. Commencez par une créature qui en vaut plusieurs, puis enchaînez.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Recurring Nightmare",
+            "synergyType": "réanimation",
+            "description": "Survival remplit le cimetière et fournit le sacrifice : un duo historique."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Défausse un monstre, ramenez-le pour deux manas."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Trouve les deux moitiés de la combo de mana infini."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "La moitié cimetière du moteur disparaît."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Empêche les retours en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : vous trouvez toujours la bonne réponse"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : lent à l'allumage",
+            "Boros / Red Aggro & Initiative : du mana dépensé hors de la table"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -187,10 +214,57 @@
         "discard-outlet-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order, Selesnya et mana infini. Survival of the Fittest · G09 4 · EN.",
+      "analysis": "Survival est un tuteur que l'on active à volonté et un moyen de remplir le cimetière. Il demande un deck de créatures, au moins quinze, avec quelques-unes qui aiment mourir. Plus vous en avez, plus il devient absurde.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "À la fin du tour adverse, défaussez ce qui ne sert pas pour chercher ce qui manque. Commencez par une créature qui en vaut plusieurs, puis enchaînez.",
+        "keySynergies": [
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "réanimation",
+            "description": "Survival remplit le cimetière et fournit le sacrifice : un duo historique."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Défausse un monstre, ramenez-le pour deux manas."
+          },
+          {
+            "cardName": "Vengevine",
+            "synergyType": "cimetière",
+            "description": "Se défausse et revient."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Trouve les deux moitiés de la combo de mana infini."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "La moitié cimetière du moteur disparaît."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Empêche les retours en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : chaque tour apporte la bonne menace",
+            "Blink et Kiki-Jiki : vous trouvez toujours la bonne réponse"
+          ],
+          "unfavorable": [
+            "Grixis Storm : lent à l'allumage",
+            "Gobelins et jetons : du mana dépensé hors de la table"
+          ]
+        }
+      }
     }
   }
 }

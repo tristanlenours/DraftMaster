@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.0).",
+    "summary": "Une 1/3 initiative et menace qui attaque avec un singe 2/1.",
     "roles": [
       "premium_removal"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.2,
+      "developing": 4.6,
+      "parity": 3.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -78,20 +78,75 @@
         "delayed-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Menace agressive redoutable au tour 2 qui inflige 3 dégâts répartis sur deux corps dès le tour 3, tout en étant extrêmement pénible à bloquer grâce à la combinaison Initiative + Menace et ses 3 d'endurance. Dans ce cube, son jeton Singe 2/1 gratuit à chaque attaque alimente non seulement la course aux points de vie avant le tour pivot (T3-T4), mais aussi les synergies d'équipements, de sacrifice et de réduction de coût. Sa limite est sa faible force (1) en défense et le fait que son jeton soit exilé à la fin du combat.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attaquez agressivement dès le tour 3 : grâce à Menace + Initiative, l'adversaire doit engager deux bloqueurs pour arrêter Kari Zev, laissant souvent le jeton Ragavan 2/1 passer librement sur le joueur ou un planeswalker. Exploitez le jeton avant la fin du combat : il réduit le coût d'Embercleave et peut être sacrifié à Goblin Bombardment après avoir infligé ses dégâts de combat (pendant l'étape de dégâts ou de fin de combat).",
+        "keySynergies": [
+          {
+            "cardName": "Embercleave",
+            "synergyType": "Double réduction",
+            "description": "Kari Zev génère deux attaquants à elle seule, réduisant immédiatement Embercleave de {2} pour équiper sa Menace + Initiative."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Jeton gratuit à sacrifier",
+            "description": "Après que le jeton Ragavan 2/1 a infligé ses dégâts de combat (ou s'il est bloqué), sacrifiez-le à Goblin Bombardment avant qu'il ne soit exilé !"
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Porteur cauchemardesque",
+            "description": "Équipée d'Umezawa's Jitte, une 1/3 Menace Initiative devient quasi impossible à bloquer sans perdre deux créatures et charger Jitte."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B",
+            "winrateOrScore": "Score 22.0",
+            "comment": "Excellent tour 2 agressif, très difficile à bloquer et redoutable porteur d'équipements."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B-",
             "winrateOrScore": "Score 22.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fournit un jeton gratuit à sacrifier chaque tour à Goblin Bombardment ou Falkenrath Aristocrat."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal exact",
+            "description": "Ses 3 d'endurance la protègent des pings à 1-2 dégâts, mais Lightning Bolt ou Abrade l'éliminent proprement."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil propre",
+            "description": "Gère Kari Zev pour 1 mana en éphémère avant la déclaration des attaquants pour empêcher la création du jeton."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Bloqueur économique",
+            "description": "Arrête facilement le jeton 2/1 gratuit chaque tour (ou bloque Kari Zev avec un second bloqueur) tout en ayant déjà pioché une carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (Menace et le jeton 2/1 mettent une forte pression sur les planeswalkers et résistent aux petits removals à 2 dégâts)",
+            "Green Ramp & Natural Order (difficile à bloquer avec un seul bloqueur, permettant de grignoter vite avant la stabilisation)"
+          ],
+          "unfavorable": [
+            "Selesnya Tokens & Anthems (la multiplication des jetons rend sa Menace et son jeton 2/1 beaucoup plus faciles à bloquer)",
+            "Dimir Tempo & Disruption (Baleful Strix et les removals noirs économiques stoppent son rythme sans difficulté)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -106,10 +161,58 @@
         "delayed-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Kari Zev, Skyship Raider · PLST AER-87 · EN.",
+      "analysis": "Trois dégâts par tour, difficiles à bloquer proprement, et trois d'endurance. Elle attaque et défend. L'un des meilleurs deux manas rouges pour porter un équipement.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attaquez chaque tour : Ragavan disparaît en fin de combat de toute façon. En défense, l'initiative arrête les 2/1.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Menace et initiative."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "équipement",
+            "description": "Un porteur difficile à bloquer."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Le singe avant son exil : un dégât."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "sacrifice",
+            "description": "Le singe meurt au combat ou au sacrifice : deux cartes."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Trois d'endurance."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Trois flèches, mais deux corps qui bloquent la menace."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : pression à deux manas",
+            "Gobelins et jetons : bloque bien et attaque bien",
+            "Grixis Storm : trois points par tour"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : gros bloqueurs",
+            "Anges et résurrection : volants à lien de vie"
+          ]
+        }
+      }
     }
   }
 }

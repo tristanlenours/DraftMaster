@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Stunt Double est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un clone éclair, à poser après le bon blocage ou la bonne menace.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.6,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,75 @@
         "clone"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Stunt Double est un clone à 4 manas qui échange le rabais de mana de Phyrexian Metamorph contre le Flash, ce qui le rend bien plus compatible avec la posture réactive des decks bleus de ce cube. Il permet d'embusquer un attaquant adverse, de copier un gros monstre au tour pivot T4 ou de dupliquer une créature à ETB en fin de tour, tout en ignorant la défense talismanique et la parade puisqu'il ne cible pas. Sa limite reste son coût de 4 manas strictement bleu et son inutilité totale sur une table vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez vos 4 manas ouverts pendant le tour adverse pour menacer un contre-sort ou Cryptic Command, puis flashez Stunt Double en phase d'attaque pour bloquer et tuer une créature, ou en fin de tour pour attaquer immédiatement au tour suivant. Attention au piège du removal en réponse : si vous lancez Stunt Double alors qu'il n'y a qu'une seule créature sur le champ de bataille et que l'adversaire la retire avant résolution, Stunt Double arrive comme 0/0 et meurt aussitôt. N'hésitez pas à copier vos propres créatures à fort ETB si la table adverse est faible.",
+        "keySynergies": [
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Copie d'ETB",
+            "description": "Copier un Archon en Flash offre un énorme renversement de partie immédiat grâce au déclencheur d'arrivée en jeu."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Reset de copie",
+            "description": "Permet de clignoter Stunt Double plus tard dans la partie pour qu'il devienne une copie d'une menace plus puissante fraîchement arrivée."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Tempo / ETB",
+            "description": "Permet de copier votre propre Solitude en éphémère pour exiler une seconde créature adverse tout en gagnant un bloqueur lien de vie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "C+",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Joue en éphémère comme le reste du deck et peut être clignoté ensuite pour copier une menace supérieure."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C",
+            "winrateOrScore": "Score 18.1",
+            "comment": "S'intègre au plan « mana ouvert » en fin de tour pour copier la meilleure créature du plateau."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou instantané",
+            "description": "Supprime totalement la capacité Flash de Stunt Double, le réduisant à un simple Clone à 4 manas trop lent pour ce cube."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Removal économique",
+            "description": "Peut soit exiler la créature copiée pour 1 mana, soit retirer la seule créature du plateau en réponse à Stunt Double pour le faire entrer 0/0."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Échange 2 manas contre 4 proprement si vous essayez de copier une menace décisive en fin de tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp et Sneak Attack / Reanimator : copier leurs monstres géants en éphémère (Emrakul, Ulamog, Elder Gargaroth) retourne la partie à moindre coût.",
+            "Azorius Blink : beaucoup de cibles à ETB rentables à dupliquer des deux côtés de la table."
+          ],
+          "unfavorable": [
+            "Azorius Control (sans créatures) : reste souvent bloqué en main faute de cible intéressante sur le champ de bataille.",
+            "Boros Aggro : payer 4 manas pour copier un attaquant à 1 ou 2 manas est un très mauvais taux de change."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

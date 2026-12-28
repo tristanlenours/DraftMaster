@@ -38,7 +38,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2023) ; score calibré sur l'Elo CubeCobra (1222, 858 picks).",
+    "summary": "Fouille X cartes et une de plus, garde une créature et un terrain, et les met en jeu dès sept manas.",
     "roles": [
       "card_advantage",
       "mana_ramp"
@@ -47,10 +47,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 1.2,
+      "developing": 3.6,
+      "parity": 4.8,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -66,10 +66,58 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Selesnya et mana infini. Green Sun's Twilight · ONE 169 · EN.",
+      "analysis": "À six manas, deux bonnes cartes ; à sept, elles arrivent en jeu directement. Avec un mana infini, elle fouille tout le deck. Lente avant cela.",
       "tier": "D+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attendez sept manas si la partie le permet. Avec Craterhoof dans le deck, comptez combien de cartes il faut voir.",
+        "keySynergies": [
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Avec Vizier, tout le deck est vu et le géant de votre choix arrive."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "recherche",
+            "description": "En jeu directement à sept manas."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X de sept ou huit."
+          },
+          {
+            "cardName": "Avenger of Zendikar",
+            "synergyType": "recherche",
+            "description": "Et un terrain dans le même temps."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Tout le X offert."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature mise en jeu part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux cartes choisies",
+            "Cinq couleurs et légendes : même niveau de mana",
+            "Anges et résurrection : un géant à chaque lancement"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop chère",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

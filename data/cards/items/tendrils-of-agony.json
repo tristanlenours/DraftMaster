@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 5.0).",
+    "summary": "La fin classique du deck Storm : dix sorts dans le tour et la partie est gagnée.",
     "roles": [
       "engine"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 1.2,
+      "parity": 1.8,
+      "behind": 1.2
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,43 @@
         "cast-trigger"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Tendrils ne fait rien hors de Storm et gagne à elle seule dans ce deck. Neuf sorts avant elle suffisent à partir de vingt points de vie, et les copies ignorent les contres simples. Une seule condition de victoire de ce type suffit : inutile de la prendre au premier tour de table.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prenez-la tard, après les tuteurs, les rituels et la pioche. Pendant le tour décisif, comptez à voix basse : chaque Mox, chaque cantrip vaut deux points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "F",
-            "winrateOrScore": "Score 5.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Yawgmoth's Will",
+            "synergyType": "combo",
+            "description": "Double le nombre de sorts et peut relancer Tendrils depuis le cimetière."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Paye deux des quatre manas et ajoute une copie."
+          },
+          {
+            "cardName": "Demonic Tutor",
+            "synergyType": "recherche",
+            "description": "Va la chercher quand le compte est bon."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Mieux vaut l'utiliser sur un rituel que sur les copies : attendez-vous à perdre votre mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : pas de contres, vous avez le temps",
+            "Mono-Blue / Colorless Artifacts & Tinker : course que vous pouvez gagner"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : contres et défausse",
+            "Roues & Punition de Pioche : Narset coupe la pioche"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -100,10 +123,47 @@
         "cast-trigger"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Grixis Storm. Tendrils of Agony · STA 34 · EN.",
+      "analysis": "Tendrils ne fait rien hors de Storm et gagne à elle seule dans ce deck. Neuf sorts avant elle suffisent à partir de vingt points de vie, et les copies ignorent les contres simples. Une seule condition de victoire de ce type suffit : inutile de la prendre au premier tour de table.",
       "tier": "F",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Prenez-la tard, après les tuteurs, les rituels et la pioche. Pendant le tour décisif, comptez à voix basse : chaque Mox, chaque cantrip vaut deux points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Yawgmoth's Will",
+            "synergyType": "combo",
+            "description": "Double le nombre de sorts et peut relancer Tendrils depuis le cimetière."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Paye deux des quatre manas et ajoute une copie."
+          },
+          {
+            "cardName": "Demonic Tutor",
+            "synergyType": "recherche",
+            "description": "Va la chercher quand le compte est bon."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Mieux vaut l'utiliser sur un rituel que sur les copies : attendez-vous à perdre votre mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : pas de contres, vous avez le temps",
+            "Tinker et artefacts : course que vous pouvez gagner"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : contres et défausse",
+            "Roues et restriction de pioche : Narset coupe la pioche"
+          ]
+        }
+      }
     }
   }
 }

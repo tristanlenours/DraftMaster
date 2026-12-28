@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Wooded Foothills est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Va chercher une Montagne ou une Forêt, doubles terrains et Triomes compris, pour un point de vie.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -50,10 +50,10 @@
     "ceilingRating": 8.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 4.2,
+      "developing": 3.8,
+      "parity": 3.2,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -149,20 +149,34 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Wrenn and Six la reprend tour après tour. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 45.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wrenn and Six",
+            "synergyType": "reprise",
+            "description": "Un terrain garanti par tour."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "landfall",
+            "description": "Deux manas pour un terrain."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par sacrifice."
           }
-        ]
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un point de vie, plus celui du terrain cherché"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -180,20 +194,75 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Fetchland Gruul (Mountain ou Forest) qui sert de plaque tournante à tous les decks verts, rouges ou multicolores du cube grâce à sa capacité à chercher bilands, shocklands et triomes. Il est particulièrement explosif avec Wrenn and Six (qui le récupère chaque tour), Lotus Cobra, Bloodghast et Deathrite Shaman, tout en permettant à Gruul Haste & Stompy de courber sans faute autour du Tour Pivot T3.5. Sa flexibilité en fait un choix prioritaire dès le pack 1.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez Wooded Foothills non sacrifié tant que vous n'avez pas besoin de son mana : vous pourrez chercher un triome ou un shockland engagé en fin de tour adverse, ou ramener Bloodghast en éphémère après un sweeper adverse pour attaquer aussitôt. Avec Wrenn and Six, utilisez le -1 pour rejouer le fetchland chaque tour et ne jamais rater un land drop. Restez vigilant face à {2}{B} ouvert contre un joueur noir (Opposition Agent).",
+        "keySynergies": [
+          {
+            "cardName": "Taiga",
+            "synergyType": "synergy",
+            "description": "Permet d'accéder instantanément au rouge et au vert dégagés sans perte de points de vie additionnelle."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "combo",
+            "description": "Remonte Wooded Foothills tour après tour pour assurer une fixation parfaite et des land drops infinis."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "synergy",
+            "description": "Sacrifier le fetchland au bon moment ramène Bloodghast du cimetière, même en fin de tour adverse pour esquiver un rituel."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Gruul Haste & Stompy",
             "grade": "A+",
             "winrateOrScore": "Score 45.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe parfaitement T1 mana dork vers T2-T3 menaces rouges et alimente Wrenn and Six à l'infini."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Cherche Badlands ou Blood Crypt tout en déclenchant Bloodghast en éphémère au moment idéal."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "counter",
+            "description": "Vole intégralement la recherche de terrain s'il est lancé en Flash en réponse au sacrifice."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "counter",
+            "description": "Ralentit votre sortie en faisant arriver engagé tout terrain non-base tutorisé."
+          },
+          {
+            "cardName": "Sulfuric Vortex",
+            "synergyType": "counter",
+            "description": "Punit la perte de vie des fetchlands et empêche toute stabilisation de votre total de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Decks multicolores (Jund, Temur, Naya) : fixe trois couleurs ou plus dès les premiers tours sans effort.",
+            "Matchups d'attrition avec Wrenn and Six : garantit un avantage de terrain et de mana constant."
+          ],
+          "unfavorable": [
+            "Dimir/Orzhov avec Opposition Agent : menace permanente sur un fetchland laissé en jeu.",
+            "Boros Aggro / Burn : la perte de vie cumulée (fetch + shock) raccourcit la partie contre vous."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -211,10 +280,122 @@
         "cycle-nonmana-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre, Cinq couleurs et légendes. Wooded Foothills · EXP 19 · EN.",
+      "analysis": "Elle trouve tout terrain portant l'un des deux types : jusqu'à cinq couleurs dans un bon deck. Wrenn and Six la reprend tour après tour. Elle vaut même hors de ses couleurs, pour le cimetière et le mélange.",
       "tier": "A+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Gardez-la non cassée tant que le mana n'est pas nécessaire : elle cache vos couleurs et sert au moindre Brainstorm. Contre l'aggro, comptez les points de vie.",
+        "keySynergies": [
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "reprise",
+            "description": "Un terrain garanti par tour."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "landfall",
+            "description": "Deux manas pour un terrain."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par sacrifice."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : couleurs parfaites et sélection",
+            "Temur toucheterre : landfall et reprises"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un point de vie, plus celui du terrain cherché"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "A+",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Wooded Foothills trouve une Montagne ou une Forêt et donc Stomping Ground. Gruul a le meilleur usage des fetchlands du cube : avec Tannuk, Memorial Ensign, une seule carte inflige 2 dégâts et fait piocher. Elle vaut alors bien plus qu'un terrain.",
+      "pedagogy": {
+        "howToPlay": "Avec Tannuk en jeu, posez-la et activez-la dans le même tour : la deuxième arrivée fait piocher. Sans carte à landfall, activez-la tôt pour lancer vos accélérateurs dans la bonne couleur.",
+        "keySynergies": [
+          {
+            "cardName": "Tannuk, Memorial Ensign",
+            "synergyType": "Landfall",
+            "description": "Deux terrains dans le tour : 2 dégâts et une carte."
+          },
+          {
+            "cardName": "Sazh's Chocobo",
+            "synergyType": "Landfall",
+            "description": "Posé au tour 1, il devient une 2/3 dès le tour 2 avec ce fetchland."
+          },
+          {
+            "cardName": "Tireless Provisioner",
+            "synergyType": "Landfall",
+            "description": "Deux Trésors permettent de lancer une menace dès ce tour."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Ramp, Fight & Landfall",
+            "grade": "A+",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Fixation et moteur en même temps."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Trouve Blood Crypt par son type Montagne."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Go-Wide & Anthems",
+            "grade": "B",
+            "winrateOrScore": "Score 45.0",
+            "comment": "Trouve Temple Garden par son type Forêt."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Torch the Tower",
+            "synergyType": "Removal",
+            "description": "Exile la créature à landfall avant votre tour décisif."
+          },
+          {
+            "cardName": "Shocking Sharpshooter",
+            "synergyType": "Dégâts directs",
+            "description": "Rend la vie payée plus coûteuse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Draw-Two & Control : les dégâts de Tannuk ne se contrent pas avec Counterspell."
+          ],
+          "unfavorable": [
+            "Contre Boros Go-Wide Aggro & Valiant : gardez assez de vie pour attendre vos grosses créatures."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   },
   "frenchName": "Contreforts boisés",

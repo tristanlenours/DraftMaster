@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 20.8).",
+    "summary": "Quatre cartes en deux fois, surtout si elle est défaussée d'abord.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 1.2,
+      "developing": 3.8,
+      "parity": 4.8,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,69 @@
         "pure-draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Deep Analysis est un moteur de pioche résilient conçu pour générer 4 cartes au fil de la partie grâce à son Flashback à {1}{U} et 3 points de vie. Le lancer de face pour 4 manas en rituel est un peu lent au tour pivot T3.5, mais sa vraie force réside dans la valeur gratuite qu'il offre dès qu'il est défaussé (Faithless Looting, Frantic Search, Fable of the Mirror-Breaker, Jace, Vryn's Prodigy) ou meulé (Fact or Fiction). Il brille dans les guerres d'attrition contre Midrange et Contrôle, mais coûte cher en points de vie face à aggro.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Cherchez activement à la défausser sur vos moteurs de loot (Faithless Looting, Dack Fayden, Compulsive Research, Frantic Search) plutôt que de payer 4 manas de face : piocher 2 cartes pour {1}{U} depuis le cimetière est un énorme gain de tempo. Contre les decks aggro ou burn, n'utilisez le Flashback à 3 points de vie que si vous êtes certain de trouver un sweeper ou un gain de vie pour stabiliser. Gardez aussi en tête qu'elle cible un joueur : dans des cas extrêmes de meule, elle peut achever un adversaire à bibliothèque vide.",
+        "keySynergies": [
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Défausser Deep Analysis sur Faithless Looting transforme le filtrage rouge en pur avantage en cartes."
+          },
+          {
+            "cardName": "Fable of the Mirror-Breaker",
+            "synergyType": "enabler",
+            "description": "Le chapitre 2 défausse Deep Analysis gratuitement tout en vous offrant deux cartes fraîches et un Flashback à 2 manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Offre 4 cartes sur une seule carte dans les matchs longs et reste rentable même contrée ou défaussée."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Excellente synergie avec les effets de loot rouges (Faithless Looting, Fable, Seasoned Pyromancer) pour piocher 2 cartes pour {1}{U}."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Inflige 2 dégâts supplémentaires sur la pioche (en plus des 3 points de vie du Flashback) et fait grossir l'armée d'Orques."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Exile Deep Analysis dès qu'elle quitte la main ou la pile, vous privant totalement du Flashback."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "hate",
+            "description": "Coupe les deux pioches en une seule (ou zéro pendant votre tour si vous avez déjà pioché), rendant le sort inutile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Orzhov Midrange : résiste à la défausse (Thoughtseize, Liliana of the Veil) et gagne la guerre de ressources sur la durée.",
+            "Azorius Control : un contre-sort sur le premier lancer laisse tout de même le Flashback actif au cimetière."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Rakdos Sacrifice : payer 4 manas en rituel ou 3 points de vie sur le Flashback est très dangereux face à la pression directe."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

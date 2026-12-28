@@ -44,7 +44,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Un Zombie par tour et une réanimation, sur un planeswalker à cinq manas.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,54 @@
         "removal-destroy"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle se protège, remplit le cimetière et ramène la meilleure créature dès le deuxième tour. Tuée ou non, elle laisse toujours quelque chose. Un peu lente, mais solide dans tout deck noir patient.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Un géant déjà au cimetière : -3 tout de suite. Sinon, un Zombie et deux cartes meulées.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "réanimation",
+            "description": "Revient en Zombie, avec sept cartes."
+          },
+          {
+            "cardName": "Entomb",
+            "synergyType": "cimetière",
+            "description": "La cible prête avant elle."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "réanimation",
+            "description": "Agit dès son retour."
+          },
+          {
+            "cardName": "Sanctum Lurker",
+            "synergyType": "loyauté",
+            "description": "Elle peut réanimer deux fois sans disparaître."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien à ramener."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : un Zombie par tour",
+            "Azorius Blink / Value : gagne l'attrition",
+            "Gruul / Jund Lands & Dark Depths : une menace qui grandit"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : cinq manas",
+            "Boros / Red Aggro & Initiative : un seul bloqueur"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

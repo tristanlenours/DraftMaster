@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Teferi, Time Raveler est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Renvoie un permanent, pioche une carte, et interdit de jouer pendant votre tour.",
     "roles": [
       "bomb"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 8.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.2,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -162,21 +162,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois manas pour un renvoi, une carte et un planeswalker qui éteint tous les contres. Protéger votre tour décisif vaut autant que le reste. Un pilier du blanc et bleu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Renvoyez un jeton, une réanimation ou un artefact cher. Contre le bleu, le +1 et vos sorts passent tous.",
+        "keySynergies": [
           {
-            "colors": [
-              "U",
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A+",
-            "winrateOrScore": "Score 47.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "protection",
+            "description": "Pas d'éphémère pendant la combo."
+          },
+          {
+            "cardName": "Time Warp",
+            "synergyType": "protection",
+            "description": "Impossible à contrer, et lançable au tour adverse."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "reprise",
+            "description": "Renvoyez-la pour un second exil."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "vitesse",
+            "description": "Un balayage pendant leur tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Seul, il tombe vite."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Après le renvoi, il ne lui reste qu'un point."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Avant qu'il n'agisse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : même effet",
+            "Dimir / Grixis Reanimator : renvoie le monstre"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : renvoyer un sort à un mana",
+            "Izzet / Grixis Storm : ils agissent dans leur propre tour"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -194,21 +231,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Teferi, Time Raveler est l'une des cartes les plus oppressives du cube : pour 3 manas, sa capacité statique interdit totalement à l'adversaire de jouer en éphémère, neutralisant contre-sorts, Flash, Rebond et réponses de combat. En plus de verrouiller l'interaction adverse, son -3 génère un énorme tempo en renvoyant un permanent clé tout en piochant une carte, et son +1 permet de lancer vos rituels (Supreme Verdict, Balance, Forth Eorlingas!) en éphémère.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Décidez dès son arrivée entre +1 (pour monter à 5 de loyauté contre les decks rouges ou agressifs et menacer un sweeper en éphémère) et -3 (pour renvoyer une menace coûteuse, un jeton ou un artefact et piocher, au risque de laisser Teferi à 1 de loyauté). Tant que Teferi est en jeu, vos combos et rituels majeurs (Show and Tell, Natural Order, Balance) sont totalement protégés contre les contre-sorts et les pièges en Flash comme Containment Priest.",
+        "keySynergies": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "combo",
+            "description": "Grâce au +1 de Teferi, vous pouvez lancer Supreme Verdict en éphémère pendant la phase de combat adverse pour un carnage total."
+          },
+          {
+            "cardName": "Balance",
+            "synergyType": "combo",
+            "description": "Lancer Balance en éphémère à la fin du tour adverse ou en réponse à une pioche grâce au +1 est absolument dévastateur."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "protection",
+            "description": "La capacité statique de Teferi empêche l'adversaire de contrer Show and Tell ou de lancer Containment Priest en Flash."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
+            "archetype": "Azorius Control",
             "grade": "A+",
             "winrateOrScore": "Score 47.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Verrouille les contre-sorts adverses, rachète du temps avec le -3 et rend Supreme Verdict jouable en éphémère."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "A",
+            "winrateOrScore": "Score 47.0",
+            "comment": "Protège vos menaces et vos combos de blink tout en créant un avantage de tempo immédiat dès le tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Punit la pioche du -3 et achève immédiatement Teferi tombé à 1 de loyauté grâce au dégât de l'ETB (note : à lancer avant que Teferi ne résolve, ou en rituel à son tour)."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "removal",
+            "description": "Arrive au tour suivant avec la célérité et élimine Teferi directement même s'il a utilisé son +1 pour monter à 5."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Bien que forcé à vitesse de rituel, 3 dégâts suffisent à achever Teferi dès qu'il a utilisé son -3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (éteint complètement tous les contre-sorts, cantrips en éphémère et Snapcaster Mage adverses)",
+            "Izzet Spells & Tempo (détruit leur jeu en éphémère et renvoie proprement Thing in the Ice ou un gros jeton)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (les créatures rapides à 1-2 mana et le burn mettent Teferi sous pression dès son arrivée)",
+            "Gruul Haste & Stompy (peu dépendant des éphémères et bourré de créatures à célérité qui tuent Teferi instantanément)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -223,10 +314,63 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Teferi, Time Raveler · BLC 92 · EN.",
+      "analysis": "Trois manas pour un renvoi, une carte et un planeswalker qui éteint tous les contres. Protéger votre tour décisif vaut autant que le reste. Un pilier du blanc et bleu.",
       "tier": "A+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Renvoyez un jeton, une réanimation ou un artefact cher. Contre le bleu, le +1 et vos sorts passent tous.",
+        "keySynergies": [
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "protection",
+            "description": "Pas d'éphémère pendant la combo."
+          },
+          {
+            "cardName": "Time Warp",
+            "synergyType": "protection",
+            "description": "Impossible à contrer, et lançable au tour adverse."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "reprise",
+            "description": "Renvoyez-la pour un second exil."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "vitesse",
+            "description": "Un balayage pendant leur tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Seul, il tombe vite."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Après le renvoi, il ne lui reste qu'un point."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Avant qu'il n'agisse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : leurs contres dorment",
+            "Tempo Dimir : même effet",
+            "Réanimation : renvoie le monstre"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : renvoyer un sort à un mana",
+            "Grixis Storm : ils agissent dans leur propre tour"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Téfeiri, effileur de temps",

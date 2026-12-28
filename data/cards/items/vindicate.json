@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Vindicate est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Détruit n'importe quel permanent, terrain compris, pour trois manas.",
     "roles": [
       "bomb",
       "premium_removal"
@@ -54,10 +54,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
+      "opening": 2.2,
+      "developing": 4.2,
       "parity": 3.8,
-      "behind": 3
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -154,21 +154,76 @@
         "card-names"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Vindicate est l'archétype même de la réponse universelle en Vintage Cube : pour 3 manas en rituel, elle détruit n'importe quel permanent, des 46 planeswalkers aux équipements de Stoneforge, en passant par les terrains clés comme Ancient Tomb, Gaea's Cradle ou un terrain de couleur vital. Elle n'est jamais une carte morte quel que soit le matchup et justifie à elle seule d'entrer en Orzhov ou de splasher une des deux couleurs. Sa seule limite est sa vitesse de rituel et son coût de 3 manas face aux départs très explosifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne gaspillez pas Vindicate sur une petite créature si vous disposez d'un anti-créature classique (Swords to Plowshares, Bloodchief's Thirst) : réservez sa polyvalence pour un planeswalker, un artefact moteur ou un enchantement. Contre un adversaire qui a gardé une main à 2 terrains ou qui joue un tricolore gourmand, détruire un terrain au tour 3 peut verrouiller la partie avant même le tour pivot. Gardez en tête qu'elle est rituel et ne peut donc pas interrompre un équipement en combat ni une créature à célérité avant ses dégâts.",
+        "keySynergies": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Élimine le contre-sort ou la menace la moins chère au T1, laissant Vindicate nettoyer le permanent suivant au T3."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "mana_denial",
+            "description": "Combinée à Vindicate sur les terrains adverses, elle permet un plan d'asphyxie de mana redoutable contre les decks lents."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "En Esper, permet de relancer Vindicate depuis le cimetière pour détruire un second permanent décisif en milieu de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "ORZHOV ATTRITION TOKENS",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier absolu de l'archétype : gère toutes les menaces du cube sans exception et maintient la pression dans la guerre d'usure."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Splash noir de premier choix en Esper Control pour couvrir planeswalkers, terrains-créatures et permanents problématiques."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterspell",
+            "description": "Échange 2 manas contre 3 sur un sort en rituel, faisant perdre un tour entier au joueur Orzhov."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Donne la protection contre le blanc ou le noir en réponse, faisant échouer Vindicate lorsqu'elle cible une créature."
+          },
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "protection",
+            "description": "Se sacrifie pour donner l'indestructible aux créatures, rendant Vindicate inefficace contre les menaces du plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Superfriends (répond proprement à n'importe quel planeswalker, terrain-créature ou Detention Sphere)",
+            "Tinker & Artifact Ramp (détruit au choix Ancient Tomb, un monolithe, un planeswalker incolore ou une grosse menace)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (3 manas en rituel est un échange de tempo négatif face à des menaces à 1-2 manas)",
+            "Izzet Spells & Tempo (les contre-sorts légers comme Remand ou Daze punissent lourdement un rituel à 3 manas)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -183,10 +238,53 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Vindicate · MH2 322 · EN.",
+      "analysis": "Toujours une cible, à tout moment. Contre un adversaire court en terrains, un sort de tour 3 redoutable. Le rituel est sa seule limite.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Une menace d'abord, un terrain sinon. Contre un deck à trois couleurs, visez la couleur rare.",
+        "keySynergies": [
+          {
+            "cardName": "Hymn to Tourach",
+            "synergyType": "ressources",
+            "description": "La main, puis la table."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "verrou",
+            "description": "Un planeswalker ou une menace réglée avant."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Un second à votre tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Trois manas contre un."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : détruit un planeswalker",
+            "Temur toucheterre : détruit la pièce clé",
+            "Réanimation : tue le géant"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop cher pour leurs créatures",
+            "Grixis Storm : peu de cibles"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Justification",

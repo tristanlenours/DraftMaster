@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Assassin's Trophy est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Détruit n'importe quel permanent adverse pour deux manas, contre un terrain de base.",
     "roles": [
       "synergy_enabler"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.4,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -156,21 +156,65 @@
         "cycle"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Assassin's Trophy est la réponse universelle absolue du cube : pour 2 manas en éphémère, elle détruit n'importe quel permanent adverse, y compris les terrains problématiques (Gaea's Cradle, Ancient Tomb, Maze of Ith), les planeswalkers à 4+ manas et les moteurs de combo. Le terrain de base offert à l'adversaire est un vrai coût de tempo avant le Tour Pivot T3.5, ce qui interdit de l'utiliser à la légère en tout début de partie. Plus la partie avance, plus ce désavantage s'efface et plus sa polyvalence brille.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de lancer Assassin's Trophy aux tours 2 ou 3 sauf urgence absolue (combo imminente ou menace qui vous tue sur place) : offrir un terrain dégagé au tour 2 accélère l'adversaire d'un tour entier. Privilégiez son usage à partir du tour 4-5, ou en réponse à une activation clé (comme un équipement ou un Sneak Attack). Contre les decks très gourmands en couleurs (3 à 5 couleurs avec peu de terrains de base), la destruction d'un terrain non-base peut même ne rien leur donner du tout en fin de partie.",
+        "keySynergies": [
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "combo",
+            "description": "Lancé en réponse ou déjà sur le plateau, Opposition Agent transforme le terrain de base offert en vol d'une carte du deck adverse !"
+          },
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "synergy",
+            "description": "Permet de réutiliser cette réponse universelle sur un second permanent majeur dans les matchs longs."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "synergy",
+            "description": "Combine la pression sur les terrains non-base pour épuiser rapidement les rares terrains de base d'une manabase multicolore."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "G"
             ],
-            "archetype": "ORZHOV ATTRITION TOKENS",
-            "grade": "C+",
+            "archetype": "Golgari Rock & Survival",
+            "grade": "B+",
             "winrateOrScore": "Score 22.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Filet de sécurité universel capable d'éliminer n'importe quel permanent, du planeswalker à Gaea's Cradle."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "counter",
+            "description": "Son indestructibilité le rend totalement insensible à Assassin's Trophy, même s'il peut être ciblé."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "counter",
+            "description": "Protège la créature ciblée contre le noir ou le vert en réponse, neutralisant le sort."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange proprement à 2 manas contre 2 manas pour sauver un permanent clé comme Jace ou Sneak Attack."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Green Ramp : détruit sans distinction les planeswalkers majeurs (Jace, Teferi, Ugin), Gaea's Cradle et The One Ring (si non indestructible ? Attention : détruit surtout les terrains et planeswalkers !).",
+            "Sneak Attack / Show and Tell : l'une des rares réponses instantanées capables de détruire Sneak Attack lui-même avant la phase de combat."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Gruul Haste : accélérer un deck agressif d'un terrain en début de partie pour tuer une créature à 2 manas est souvent perdant.",
+            "Tinker & Artifact Ramp : impuissant face à Blightsteel Colossus (indestructible) et peu rentable sur des artefacts bon marché."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -185,10 +229,53 @@
         "cycle"
       ],
       "scoreModifier": 0,
-      "analysis": "Assassin's Trophy · SLD 139 · EN.",
+      "analysis": "Terrains compris : Dark Depths, Cradle, un planeswalker, un géant. Le terrain offert compte peu après le tour 4, et rien si l'adversaire n'a pas de base. La réponse la plus large du noir-vert.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Évitez-la au tour 2 contre un deck à bases. Plus tard, sans hésiter.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Une seconde réponse."
+          },
+          {
+            "cardName": "Tarmogoyf",
+            "synergyType": "cimetière",
+            "description": "Un éphémère de plus."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "soutien",
+            "description": "Table vide avant elle."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "persistance",
+            "description": "Revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Temur toucheterre : détruit la pièce clé",
+            "Contrôle Azorius : détruit un planeswalker",
+            "Ramp et Natural Order : tue la bête"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : leur offre un terrain tôt",
+            "Grixis Storm : peu de cibles"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Trophée de l'assassin",

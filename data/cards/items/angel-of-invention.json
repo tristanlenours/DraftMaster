@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.1).",
+    "summary": "Trois corps ou un grand Ange, et un point de plus pour tous.",
     "roles": [
       "engine"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 4.8,
+      "parity": 5,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "lifegain"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature modale à 5 manas très complète qui offre au choix une 4/3 vol vigilance lien de vie avec effet anthem (+1/+1 aux autres créatures), ou un plateau de trois corps (2/1 vol + deux Servos 2/2 boostés par l'anthem). Dans ce cube, elle brille particulièrement dans Azorius Blink (où chaque clignotement génère deux jetons Servo supplémentaires) et dans Selesnya Tokens où son effet +1/+1 transforme immédiatement une armée de jetons en attaque létale. Son talon d'Achille est sa base 2/1 : si vous choisissez les jetons, elle meurt au moindre ping (Orcish Bowmasters) et l'adversaire peut même la tuer en réponse au déclencheur de Fabrication.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Choisissez les deux jetons Servo 1/1 (qui deviennent 2/2 tant que l'Ange vit) contre les decks chargés en removals ciblés (Swords to Plowshares, Snuff Out) ou si vous prévoyez de la clignoter : même si l'Ange meurt, vous conservez deux créatures. Choisissez les deux marqueurs +1/+1 (corps 4/3 vol vigilance lien de vie) lorsque vous devez stabiliser vos points de vie contre Aggro ou résister à Lightning Bolt. Attention : ne la posez pas imprudemment face à un Orcish Bowmasters ou un ping ouvert si vous comptiez sur les marqueurs +1/+1, car l'adversaire peut la tuer en réponse à Fabrication.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Combo Blink",
+            "description": "Clignoter Angel of Invention génère 4 à 6 jetons Servo en deux tours qui profitent tous de son bonus +1/+1."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Blink & Anthem",
+            "description": "Réinitialise Fabrication 2 pour inonder le champ de bataille de Servos tout en profitant elle-même du +1/+1 (passant 4/2 vol)."
+          },
+          {
+            "cardName": "Spectral Procession",
+            "synergyType": "Synergie Anthem",
+            "description": "Les trois esprits volants passent instantanément 2/2 vol dès l'arrivée d'Angel of Invention, créant une horloge aérienne massive."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.1",
+            "comment": "Cible de blink exceptionnelle : chaque Ephemerate ou Flickerwisp laisse deux Servos en jeu tout en gonflant votre plateau."
+          },
+          {
+            "colors": [
+              "G",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
-            "grade": "B",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
             "winrateOrScore": "Score 24.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Apporte à la fois un anthem immédiat pour vos jetons et deux corps supplémentaires si besoin."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping en Réponse",
+            "description": "Peut tuer Angel of Invention (2/1) en réponse au déclencheur de Fabrication 2 avant qu'elle ne reçoive ses marqueurs +1/+1, annulant son lien de vie et son anthem !"
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Burn en Réponse",
+            "description": "Élimine l'Ange en réponse à son déclencheur de Fabrication pour 1 mana rouge avant qu'elle ne devienne 4/3."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper",
+            "description": "Nettoie proprement l'Ange et tous les jetons Servo qu'elle a générés en un seul sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Gruul Stompy : une 4/3 vol vigilance lien de vie (si elle résout sans burn en réponse) renverse complètement la course aux points de vie.",
+            "Orzhov Midrange : en mode Fabrication 2 (trois corps), elle puni les removals 1-pour-1 et laisse de la valeur sur table."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Dimir Tempo : les pings (Orcish Bowmasters), burn (Lightning Bolt) et contre-sorts punissent durement un coût de 5 manas avec 1 d'endurance de base.",
+            "Azorius Control : un 5-drop lent vulnérable aux sweepers et aux contre-sorts."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

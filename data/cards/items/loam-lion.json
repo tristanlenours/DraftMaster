@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 15.4).",
+    "summary": "Un 2/3 à un mana, tant qu'une Forêt est là.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 2.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 4.4,
+      "developing": 4,
+      "parity": 2.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Loam Lion est un attaquant 2/3 pour {W} très exigeant sur la base de mana, puisqu'il requiert une Forêt pour ne pas rester une médiocre 1/1. Dans un environnement Vintage Non-Powered où le blanc agressif s'associe surtout au rouge, il reste cantonné à des sorties Selesnya ou Naya très agressives dotées de bilands/fetchlands, où ses 3 points d'endurance survivent à Pyroclasm et aux pings.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le mettez dans votre deck que si votre base de mana garantit une Forêt au T1 ou T2 (Savannah, Temple Garden, Triomes ou fetchlands). Privilégiez Savannah T1 pour attaquer en 2/3 dès le T2, et méfiez-vous des Wasteland ou Strip Mine adverses avant de vous engager dans un blocage serré.",
+        "keySynergies": [
+          {
+            "cardName": "Savannah",
+            "synergyType": "mana_fixing",
+            "description": "Fournit à la fois le mana blanc pour lancer Loam Lion T1 et le type Forêt pour l'activer immédiatement en 2/3."
+          },
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "mana_fixing",
+            "description": "Va chercher Savannah ou Temple Garden dès le T1 pour fiabiliser le bonus +1/+2 sans ralentir la courbe."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "pump",
+            "description": "Transforme un bloqueur 2/3 T1 en attaquant 4/3 piétinement récursif qui met une pression sérieuse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "D+",
+            "winrateOrScore": "Score 15.4",
+            "comment": "Uniquement jouable avec au moins 2-3 bilands/fetchlands donnant accès à une Forêt dès le T1-T2."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
             "grade": "F",
             "winrateOrScore": "Score 15.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Hors-sujet sans splash vert fiable (Naya) : une 1/1 pour {W} est injouable dans ce cube."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "land_destruction",
+            "description": "Détruire votre Savannah ou Temple Garden en plein combat réduit instantanément Loam Lion à une 1/1 vulnérable."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "blocker",
+            "description": "Bloque et élimine le 2/3 sans effort tout en faisant du card advantage."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Gère proprement le 2/3 pour un mana malgré son endurance augmentée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : son corps 2/3 domine les attaquants 2/1 adverses en début de partie.",
+            "Izzet Spells & Tempo : ses 3 d'endurance résistent à Pyroclasm, Forked Bolt et aux jetons 1/1."
+          ],
+          "unfavorable": [
+            "Azorius Control : une simple vanille 2/3 est trop lente si le deck n'est pas full aggro et se fait balayer au T4.",
+            "Golgari Rock & Survival : vite surclassé par les menaces midrange vertes et noires dès le tour 3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

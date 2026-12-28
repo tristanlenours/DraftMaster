@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Venser, Shaper Savant est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/2 éclair qui renvoie un sort ou un permanent, terrains compris.",
     "roles": [
       "synergy_enabler"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1.4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,48 @@
         "staple-with-set-s-mechanic"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un contre qui n'en est pas un : même un sort impossible à contrer retourne en main. Sur un permanent, il gagne un tour, ou bien plus contre un jeton ou une réanimation. Quatre manas, un corps, et de belles répétitions avec le clignotement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En fin de tour, renvoyez un terrain à un adversaire à court de mana. Avec Karakas, la boucle enferme l'adversaire.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Karakas",
+            "synergyType": "boucle",
+            "description": "Un renvoi par tour, pour quatre manas."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Deux renvois dans le même tour."
+          },
+          {
+            "cardName": "Phelia, Exuberant Shepherd",
+            "synergyType": "clignotement",
+            "description": "Un permanent en moins à chaque attaque."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Renvoyer un sort à un mana ne sert à rien."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le corps part, l'effet est acquis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : le monstre retourne en main",
+            "Sneak Attack / Show and Tell / Flash : renvoie l'enchantement"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop lent",
+            "Izzet / Grixis Storm : ils relancent sans peine"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -192,20 +220,75 @@
         "staple-with-set-s-mechanic"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Venser, Shaper Savant est une pièce d'utilité tactique redoutable dans ce cube grâce à son Flash et à sa capacité unique de renvoyer aussi bien un permanent qu'un sort sur la pile. Il contourne ainsi les clauses « ne peut pas être contrecarré » (Supreme Verdict, Carnage Tyrant, Emrakul) tout en pouvant sauver votre propre permanent ou ralentir la base de mana adverse. Pris isolément, un 2/2 pour 4 manas est modeste, mais dans Azorius Blink il devient un véritable moteur de verrouillage.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez toujours Venser en éphémère pour maximiser son effet de tempo : renvoyez un sort clé (notamment un sort incontestable comme Supreme Verdict ou un monstre à 5-6 manas) pour faire perdre tout son tour à l'adversaire, ou ciblez un terrain clé (Ancient Tomb, Gaea's Cradle) à son entretien. En Azorius Blink, gardez {W} ouvert pour Ephemerate afin de réutiliser son ETB immédiatement et à votre entretien suivant. N'oubliez pas que Venser peut se renvoyer lui-même en main pour échapper à un sweeper.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink / Verrou",
+            "description": "Transforme Venser en triple renvoi (sort, créature ou terrain) sur deux tours pour un seul mana blanc."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink instantané",
+            "description": "Flashe en jeu pour clignoter Venser en réponse à un sort adverse et le renvoyer en main par surprise."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "Blink / Valeur",
+            "description": "Permet de réactiver Venser en fin de tour pour maintenir une pression constante sur les permanents adverses."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
             "winrateOrScore": "Score 21.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Avec Ephemerate, Flickerwisp et Restoration Angel, Venser renvoie les terrains ou menaces adverses tour après tour."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Excellent en posture réactive au T4 pour casser le tempo adverse et punir les gros sorts non-contrables."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Verrou instantané",
+            "description": "Supprime le Flash de Venser et l'empêche de renvoyer des sorts sur la pile, lui retirant l'essentiel de sa valeur."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Blink",
+            "description": "Coupe net toutes les boucles de blink avec Ephemerate, Flickerwisp et Restoration Angel en exilant Venser à son retour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Removal économique",
+            "description": "Élimine facilement son corps 2/2 pour 1 mana afin de vous empêcher de le clignoter au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell et Green Ramp : renvoie les gros sorts coûteux ou un monstre triché en jeu (y compris Emrakul, via une capacité de créature) pour casser leur tempo.",
+            "Azorius Control : gère un Supreme Verdict sur la pile et menace les planeswalkers adverses en fin de tour."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : renvoyer une menace à 1-2 manas pour 4 manas laisse un déficit de tempo difficile à rattraper.",
+            "Azorius Blink / Teferi : Teferi, Time Raveler et Containment Priest neutralisent toutes ses lignes de jeu."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -222,10 +305,48 @@
         "staple-with-set-s-mechanic"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Venser, Shaper Savant · MM3 55 · EN.",
+      "analysis": "Un contre qui n'en est pas un : même un sort impossible à contrer retourne en main. Sur un permanent, il gagne un tour, ou bien plus contre un jeton ou une réanimation. Quatre manas, un corps, et de belles répétitions avec le clignotement.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "En fin de tour, renvoyez un terrain à un adversaire à court de mana. Avec Karakas, la boucle enferme l'adversaire.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Deux renvois dans le même tour."
+          },
+          {
+            "cardName": "Phelia, Exuberant Shepherd",
+            "synergyType": "clignotement",
+            "description": "Un permanent en moins à chaque attaque."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "coût",
+            "description": "Renvoyer un sort à un mana ne sert à rien."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le corps part, l'effet est acquis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : le monstre retourne en main",
+            "Sneak and Show : renvoie l'enchantement",
+            "Contrôle Azorius : leur gros sort est à refaire"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lent",
+            "Grixis Storm : ils relancent sans peine"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Venser, forgeur savant",

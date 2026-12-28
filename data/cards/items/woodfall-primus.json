@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.0).",
+    "summary": "Un 6/6 qui détruit un permanent non-créature, puis recommence quand il meurt.",
     "roles": [
       "premium_removal"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 6.5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.2,
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -80,20 +80,47 @@
         "death-trigger"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux corps, deux destructions : même un removal adverse vous donne un terrain, un Mox ou un planeswalker de plus. À huit manas, il ne se lance pas ; il se triche. Contre un deck à créatures, d'autres monstres font mieux.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Détruisez les terrains si l'adversaire en a peu, l'artefact qui compte sinon. Avec Sneak Attack, le sacrifice le fait revenir pour de bon.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Une attaque, un sacrifice, et il persiste en 5/5 définitive."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Le meilleur choix contre un verrou ou un planeswalker."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Huit points de vie, deux permanents détruits à terme."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Il ne meurt pas, donc ne persiste pas."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Exilé à l'arrivée, sans déclenchement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : détruit deux pièces"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un 6/6 seul ne stoppe pas une foule",
+            "Izzet / Grixis Storm : arrive tard"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -113,20 +140,75 @@
         "death-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cible de triche polyvalente qui combine pression (6/6 piétinement) et disruption définitive en détruisant un permanent non-créature à son arrivée. Sa persistance (Persist) en fait un cauchemar dans un environnement midrange_attrition : même géré par une destruction classique ou sacrifié, il revient 5/5 et détruit un second permanent clé (terrain, planeswalker ou artefact). À 8 manas, il est rarement lancé à la loyale avant le Tour Pivot T3.5 et brille surtout une fois triché en jeu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Visez à le tricher entre le T2 et le T4 via Natural Order, Sneak Attack ou Reanimate plutôt que de compter sur ses 8 manas. Avec Sneak Attack, attaquez pour 6 piétinement, détruisez un permanent, puis laissez-le se sacrifier à l'étape de fin : Persist le ramène définitivement en 5/5 et détruit une deuxième cible ! Contre Blanc, méfiez-vous des sorts d'exil qui court-circuitent Persist.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "tutor",
+            "description": "Tutorise et pose Woodfall Primus dès le T3 en sacrifiant un simple accélérateur vert."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Le sacrifice à l'étape de fin déclenche Persist : il reste sur le champ de bataille en 5/5 et détruit deux permanents non-créature en un seul tour."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "engine",
+            "description": "Le sacrifier pour réanimer une autre créature déclenche Persist, créant une boucle de destruction de terrains et de planeswalkers."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "G"
+              "G",
+              "U"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "A-",
             "winrateOrScore": "Score 23.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible premium de Natural Order qui punit instantanément un terrain ou un planeswalker adverse."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.0",
+            "comment": "Synergie dévastatrice avec Sneak Attack grâce à Persist qui le laisse en jeu en 5/5 après le sacrifice."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile pour 1 mana sans déclencher Persist, réduisant son impact à une seule destruction."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en Flash, elle exile Woodfall Primus sur une triche et bloque également son retour par Persist."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Remplace sa mort par un exil, empêchant Persist de se déclencher tout en offrant un Primus gratuit à l'adversaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : détruit les planeswalkers et résiste aux sweepers (Wrath of God, Supreme Verdict) grâce à Persist.",
+            "Tinker & Artifact Ramp : explose les monolithes, Ancient Tomb ou artefacts clés tout en imposant une horloge rapide."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : Swords to Plowshares, Solitude et Containment Priest neutralisent complètement Persist.",
+            "Boros Aggro & Equipment : trop lent si vous ne trouvez pas de moteur de triche avant le T3."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -143,10 +225,52 @@
         "cheat-death"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order. Woodfall Primus · SHM 135 · EN.",
+      "analysis": "Deux corps, deux destructions : même un removal adverse vous donne un terrain, un Mox ou un planeswalker de plus. À huit manas, il ne se lance pas ; il se triche. Contre un deck à créatures, d'autres monstres font mieux.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Détruisez les terrains si l'adversaire en a peu, l'artefact qui compte sinon. Avec Sneak Attack, le sacrifice le fait revenir pour de bon.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Une attaque, un sacrifice, et il persiste en 5/5 définitive."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "recherche",
+            "description": "Le meilleur choix contre un verrou ou un planeswalker."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Huit points de vie, deux permanents détruits à terme."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Il ne meurt pas, donc ne persiste pas."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Exilé à l'arrivée, sans déclenchement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : détruit deux pièces",
+            "Contrôle Azorius : planeswalkers et terrains tombent"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un 6/6 seul ne stoppe pas une foule",
+            "Grixis Storm : arrive tard"
+          ]
+        }
+      }
     }
   }
 }

@@ -55,7 +55,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.5).",
+    "summary": "Un 6/6 volant, initiative, vigilance et lien de vie, protégé du rouge et du vert.",
     "roles": [
       "beater"
     ],
@@ -63,10 +63,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 4.6,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -81,22 +81,74 @@
         "repeated-keyword"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sphinx of the Steel Wind n'est presque jamais lancée pour ses 8 manas tricolores : elle existe dans ce cube comme cible hybride de premier ordre pour Tinker, Dimir Reanimator et Show and Tell. Face aux archétypes Gruul, Boros et Green Ramp, sa combinaison vol, initiative, vigilance, lien de vie et double protection contre le rouge et le vert la rend quasiment invincible en combat et stabilise instantanément vos points de vie dès le T2-T3. Elle reste cependant vulnérable aux removals blancs et aux vols d'artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne la draftez que si vous possédez déjà un moteur de triche fiable (Tinker, Reanimate, Animate Dead, Show and Tell). Choisissez-la prioritairement sur un tuteur contre les decks rouges ou verts où sa protection rend les bloqueurs et les sorts de brûlure inutiles, mais préférez Archon of Cruelty ou Griselbrand contre les decks blancs ou bleus. Grâce à la vigilance et au lien de vie, attaquez sans hésiter tout en restant disponible pour bloquer.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "tutor",
+            "description": "Met directement la Sphinx en jeu depuis la bibliothèque dès le T2-T3 en sacrifiant un simple caillou de mana ou un jeton artefact."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "reanimation",
+            "description": "Ramène la Sphinx au tour 1 ou 2 après Entomb, le lien de vie remboursant immédiatement les 8 points de vie perdus."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "cheat",
+            "description": "Pose gratuitement la 6/6 en jeu en contournant totalement son coût tricolore de 8 manas."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U",
-              "W"
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
-            "grade": "B-",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A-",
             "winrateOrScore": "Score 22.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible défensive idéale pour Tinker contre les decks aggro et midrange rouge/vert où Blightsteel Colossus peut arriver trop tard."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.5",
+            "comment": "Cible secondaire très solide à réanimer contre Gruul ou Boros grâce au lien de vie et aux deux protections."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Parce que la Sphinx est une créature-artefact, le -2 de Dack la vole définitivement et retourne la partie sur-le-champ."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "La Sphinx n'a pas la protection contre le blanc : un seul mana suffit à l'exiler proprement."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à Tinker, Reanimate ou Show and Tell, elle exile la Sphinx avant qu'elle ne touche la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy (insensible aux bloqueurs verts, aux dégâts rouges et au burn grâce à ses deux protections et son lien de vie)",
+            "Boros Aggro & Equipment (le lien de vie et l'initiative rendent toute course aux dégâts impossible pour l'adversaire)"
+          ],
+          "unfavorable": [
+            "Azorius Control (Swords to Plowshares, Path to Exile et les contre-sorts la gèrent très efficacement)",
+            "Izzet Spells & Tempo (Dack Fayden vole l'artefact et les effets de renvoi en main comme Brazen Borrower la rendent injouable depuis la main)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -114,10 +166,58 @@
         "repeated-keyword"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation, Tinker et artefacts. Sphinx of the Steel Wind · EMA 207 · EN.",
+      "analysis": "Contre le rouge ou le vert, il gagne seul la partie. Il attaque et défend dans le même tour. Une cible de réanimation et de Tinker à prendre contre l'aggro.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le quand l'adversaire n'a ni blanc ni noir. Sinon, un géant à effet immédiat est plus sûr.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Goblin Engineer",
+            "synergyType": "cimetière",
+            "description": "Directement au cimetière."
+          },
+          {
+            "cardName": "Unmarked Grave",
+            "synergyType": "cimetière",
+            "description": "Non-légendaire : autorisé."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Blanc."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Blanc et noir, donc sans obstacle."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : aucune réponse et douze points d'écart",
+            "Ramp et Natural Order : même chose",
+            "Boros agression et initiative : même chose"
+          ],
+          "unfavorable": [
+            "Contrôle Azorius : exils et renvois",
+            "Grixis Storm : sans interaction"
+          ]
+        }
+      }
     }
   }
 }

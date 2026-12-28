@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 18.3).",
+    "summary": "Trois points de force à deux manas, et deux dégâts d'adieu.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
+      "opening": 4,
       "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "parity": 2.8,
+      "behind": 1.8
     }
   },
   "cubeAnalyses": {
@@ -161,20 +161,75 @@
         "distinct-echo-cost"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Orcish Hellraiser est un tour 2 agressif 3/2 qui se paie un Écho d'un seul mana rouge et punit sa propre mort par 2 dégâts sur un joueur ou un planeswalker. Dans un cube de 720 cartes où les créatures sont constamment tradées ou tuées, il offre un plancher correct (2 dégâts garantis si détruit ou sacrifié), même si son coût d'Écho ralentit votre courbe au tour 3 face aux meilleures menaces du format.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez au tour 3 si payer {R} pour garder une 3/2 en jeu vaut mieux que de déployer une menace à 3 manas : contre un adversaire avec un bloqueur 2/2 ou un planeswalker à 2 loyauté, ne pas payer l'Écho (ou le sacrifier en réponse) peut être la meilleure ligne. Avec Lurrus of the Dream-Den, vous pouvez le rejouer chaque tour depuis le cimetière pour infliger 2 dégâts récurrents.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Permet de le sacrifier en réponse à l'Écho (ou à un exil) pour 3 dégâts cumulés (1 du Bombardment + 2 du Hellraiser)."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Recursion",
+            "description": "Rejoue Orcish Hellraiser du cimetière chaque tour, transformant son Écho non payé en source récurrente de dégâts directs."
+          },
+          {
+            "cardName": "Brimstone Volley",
+            "synergyType": "Morbid",
+            "description": "Ne pas payer l'Écho à l'entretien active automatiquement Morbid dès le début du tour pour une Brimstone Volley à 5 dégâts."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C-",
+            "winrateOrScore": "Score 18.3",
+            "comment": "Attaquant 3/2 solide qui punit les échanges en combat et maintient la pression sur les planeswalkers."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C",
             "winrateOrScore": "Score 18.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Peut mourir volontairement à l'Écho ou être sacrifié pour déclencher ses 2 dégâts sans payer le mana supplémentaire."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exile",
+            "description": "Exile la créature sans déclencher sa capacité de mort et offre 3 points de vie à l'adversaire."
+          },
+          {
+            "cardName": "Path to Exile",
+            "synergyType": "Exile",
+            "description": "Empêche les 2 dégâts de mort en exilant la 3/2 avant qu'elle ne puisse échanger au combat."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "Exile",
+            "description": "Exile gratuitement Orcish Hellraiser en Flash, coupant net son déclencheur de mort tout en stabilisant les points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : oblige Contrôle à dépenser un removal qui déclenche 2 dégâts (hors exil) ou à encaisser 3 par tour.",
+            "Superfriends / Planeswalkers : ses 2 dégâts de mort permettent d'achever un planeswalker même à travers un bloqueur."
+          ],
+          "unfavorable": [
+            "Azorius Blink & ETB Value : Solitude, Skyclave Apparition et Swords to Plowshares l'exilent systématiquement sans déclencher sa mort.",
+            "Green Ramp & Natural Order : le coût d'Écho freine votre tour 3 et laisse Ramp se stabiliser avec des corps plus gros."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

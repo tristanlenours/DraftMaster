@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.0).",
+    "summary": "Détruit toutes les créatures pour quatre manas, sans pouvoir être contré.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 3.6,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -70,21 +70,68 @@
         "sweeper"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Supreme Verdict détruit toutes les créatures pour quatre manas et ne peut pas être contré. Contre un deck bleu à créatures, c'est le balayage le plus sûr du cube. Son coût est exigeant : il faut deux manas blancs et un bleu au tour 4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Laissez l'adversaire engager une troisième créature avant de la lancer, mais pas au point de mourir au tour suivant. Lancez-la avec un planeswalker prêt pour le tour d'après : c'est là que vous prenez vraiment l'avantage. Elle ne cible pas et touche donc aussi les créatures protégées.",
         "archetypeFit": [
           {
             "colors": [
-              "U",
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 20.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Un des piliers du plan : survivre, balayer, puis poser un planeswalker."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "D",
+            "winrateOrScore": "Score 20.0",
+            "comment": "Détruit surtout vos propres créatures."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Celestial Colonnade",
+            "synergyType": "Terrain-créature",
+            "description": "Reste un terrain pendant le balayage et attaque ensuite."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Planeswalker",
+            "description": "Arrive sur une table vide, la situation où il gagne la partie."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Peut la relancer avec six manas, mais il sera détruit avec les autres."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection",
+            "description": "Donne l'indestructibilité à toute l'armée adverse."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Récursion",
+            "description": "Les menaces qui reviennent seules ignorent le balayage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Dimir Tempo & Disruption : leurs contresorts ne servent à rien et True-Name Nemesis meurt."
+          ],
+          "unfavorable": [
+            "Contre Sneak Attack / Show and Tell : sans créature sur la table, c'est une carte morte."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -101,10 +148,53 @@
         "sweeper"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Contrôle Azorius. Supreme Verdict · SLP 26 · EN.",
+      "analysis": "Contre le bleu, le seul balayage garanti. Quatre manas, tour 4, table vide. Le pilier du contrôle blanc-bleu.",
       "tier": "D+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Attendez deux ou trois créatures en face. Posez votre planeswalker au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "planeswalker",
+            "description": "Seul en jeu au tour 5."
+          },
+          {
+            "cardName": "Shorikai, Genesis Engine",
+            "synergyType": "véhicule",
+            "description": "N'est pas touché."
+          },
+          {
+            "cardName": "Elspeth, Sun's Champion",
+            "synergyType": "planeswalker",
+            "description": "La table est à elle."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "indestructible",
+            "description": "Leur table survit."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "La célérité recommence aussitôt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : incontrable, trois créatures pour une",
+            "Ramp et Natural Order : elfes et géants ensemble",
+            "Humains et taxation : toute leur équipe"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans cible",
+            "Tinker et artefacts : leurs artefacts restent"
+          ]
+        }
+      }
     }
   }
 }

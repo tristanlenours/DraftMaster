@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Bone Shards est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Tuer n'importe quelle créature ou planeswalker pour un mana, contre une carte ou une créature.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 3.6,
       "developing": 4,
       "parity": 3.8,
-      "behind": 3
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,47 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "À un mana, aucun removal noir n'est aussi large. Le prix est une carte entière, donc un échange de deux contre un, sauf quand défausser ou sacrifier vous arrange. En réanimation, c'est un premier tour parfait.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ayez toujours une raison de payer le coût : un monstre à défausser, un jeton, une créature déjà condamnée. Sans cela, gardez-le pour une menace qui gagne seule.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 29.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Un mana tue une créature et prépare votre réanimation."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "sacrifice",
+            "description": "Une Fée paye le coût, le removal devient un pour un."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "défausse",
+            "description": "Se défausse sans rien coûter, il revient au prochain terrain."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Le coût est payé avant : deux cartes perdues."
+          },
+          {
+            "cardName": "Phantasmal Image",
+            "synergyType": "valeur",
+            "description": "Échanger deux cartes contre une copie à deux manas ruine votre main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : tue leur monstre pour un mana",
+            "Mono-Green Ramp & Natural Order : répond à tout dès le premier tour"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : mort en main"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -185,24 +212,24 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Attaquant récursif à 1 mana destiné à Rakdos Sacrifice et aux sorties noires agressives. Dans un environnement Vintage Unpowered de 720 cartes orienté midrange/attrition, un 2/1 qui ne peut pas bloquer reste limité sans moteur de sacrifice, mais il devient une ressource inépuisable dès qu'il alimente Skullclamp ou Goblin Bombardment.",
+      "analysis": "Removal inconditionnel à {B} touchant aussi bien les créatures que les 46 planeswalkers du Cube. Son coût supplémentaire (sacrifier une créature ou défausser une carte) se transforme en véritable atout stratégique dans Dimir Reanimator pour mettre un monstre au cimetière, ou dans Rakdos Sacrifice pour rentabiliser un jeton ou une menace récursive.",
       "pedagogy": {
-        "howToPlay": "Posez-le tour 1 pour mettre la pression et déclencher Raid dès le tour 2. N'oubliez pas que sa capacité Raid ne nécessite pas qu'il ait attaqué lui-même : attaquez avec n'importe quelle créature, sacrifiez-le si besoin, puis ramenez-le en seconde phase principale pour {1}{B}.",
+        "howToPlay": "Privilégiez toujours le mode qui génère de la synergie (défausser une cible de réanimation, Lingering Souls ou sacrifier un jeton) plutôt qu'un 2-pour-1 sec. Soyez très prudent face au mana bleu ouvert : le sacrifice ou la défausse est un coût supplémentaire payé dès le lancement, donc un contre-sort vous coûte deux cartes.",
         "keySynergies": [
           {
-            "cardName": "Skullclamp",
-            "synergyType": "combo",
-            "description": "Son endurance de 1 le fait mourir immédiatement à l'équipement pour piocher 2 cartes, puis Raid le ramène en jeu pour recommencer."
+            "cardName": "Griselbrand",
+            "synergyType": "enabler",
+            "description": "Défausser Griselbrand pour payer Bone Shards nettoie le plateau et prépare une réanimation dès le tour suivant."
           },
           {
-            "cardName": "Goblin Bombardment",
+            "cardName": "Bloodghast",
             "synergyType": "engine",
-            "description": "Convertit chaque récursion à {1}{B} en 1 dégât direct sur les bloqueurs, planeswalkers ou points de vie adverses."
+            "description": "Corps gratuit à sacrifier qui revient immédiatement au prochain terrain posé."
           },
           {
-            "cardName": "Falkenrath Aristocrat",
-            "synergyType": "combo",
-            "description": "Bloodsoaked Champion est un Humain : le sacrifier à l'Aristocrat place un marqueur +1/+1 permanent tout en la rendant indestructible."
+            "cardName": "Ophiomancer",
+            "synergyType": "engine",
+            "description": "Fournit un jeton Serpent 1/1 à chaque entretien pour payer le coût de sacrifice sans jamais perdre de ressource."
           }
         ],
         "archetypeFit": [
@@ -212,36 +239,46 @@
               "R"
             ],
             "archetype": "Rakdos Sacrifice & Recursive Threats",
-            "grade": "B-",
+            "grade": "A-",
             "winrateOrScore": "Score 29.0",
-            "comment": "Carburant récursif fiable qui revient sur le champ de bataille après chaque phase d'attaque."
+            "comment": "Transforme un jeton ou un Bloodghast en destruction inconditionnelle de créature ou planeswalker pour {B}."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Double emploi brillant : défausse Griselbrand ou Archon of Cruelty tout en éliminant un gêneur dès le tour 1-2."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Orcish Bowmasters",
+            "cardName": "Spell Pierce",
             "synergyType": "counter",
-            "description": "L'élimine gratuitement sur son arrivée en jeu grâce à son endurance de 1 tout en développant un bloqueur."
+            "description": "Un seul mana bleu suffit à contrer Bone Shards après que vous avez déjà payé la défausse ou le sacrifice, infligeant un 2-pour-1 brutal."
           },
           {
-            "cardName": "Scavenging Ooze",
+            "cardName": "Counterspell",
             "synergyType": "counter",
-            "description": "L'exile définitivement du cimetière avant que vous ne puissiez activer Raid."
+            "description": "Punit durement le coût supplémentaire déjà payé au lancement."
           },
           {
-            "cardName": "Dauthi Voidwalker",
+            "cardName": "Kaldra Compleat",
             "synergyType": "counter",
-            "description": "Son effet de remplacement envoie le Champion en exil au lieu du cimetière, coupant net toute récursion."
+            "description": "Le Germe équipé est indestructible et ignore totalement la destruction de Bone Shards."
           }
         ],
         "matchups": {
           "favorable": [
-            "Azorius Control : survit aux sweepers (Wrath of God, Supreme Verdict) et force l'adversaire à dépenser de l'exil.",
-            "Orzhov Midrange : résiste bien aux échanges 1-pour-1 classiques tant que le cimetière reste intact."
+            "Azorius Control / Superfriends et Golgari Rock : élimine n'importe quel planeswalker ou gros bloqueur pour {B}.",
+            "Green Ramp : punit un monstre rampé tout en gardant votre mana libre pour développer votre propre plan au tour pivot."
           ],
           "unfavorable": [
-            "Gruul Haste & Stompy et Selesnya Tokens : incapable de bloquer, il est vite surclassé par des créatures plus grosses ou plus nombreuses.",
-            "Dimir Tempo : Orcish Bowmasters et Baleful Strix punissent sévèrement un corps 2/1 sans évasion."
+            "Dimir Tempo et Azorius Control avec contres ouverts : le risque de se faire contrer après avoir payé le coût supplémentaire est majeur.",
+            "Boros Aggro : sans moteur de sacrifice, perdre deux cartes pour tuer une seule petite menace épuise vite votre main."
           ]
         }
       },
@@ -262,10 +299,47 @@
         "removal-planeswalker"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Réanimation, Sacrifice et récursion, Anges et résurrection. Bone Shards · MH2 76 · EN.",
+      "analysis": "À un mana, aucun removal noir n'est aussi large. Le prix est une carte entière, donc un échange de deux contre un, sauf quand défausser ou sacrifier vous arrange. En réanimation, c'est un premier tour parfait.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Ayez toujours une raison de payer le coût : un monstre à défausser, un jeton, une créature déjà condamnée. Sans cela, gardez-le pour une menace qui gagne seule.",
+        "keySynergies": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Un mana tue une créature et prépare votre réanimation."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "sacrifice",
+            "description": "Une Fée paye le coût, le removal devient un pour un."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "contre",
+            "description": "Le coût est payé avant : deux cartes perdues."
+          },
+          {
+            "cardName": "Phantasmal Image",
+            "synergyType": "valeur",
+            "description": "Échanger deux cartes contre une copie à deux manas ruine votre main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : tue leur monstre pour un mana",
+            "Ramp et Natural Order : répond à tout dès le premier tour"
+          ],
+          "unfavorable": [
+            "Contrôle Azorius : l'échange deux contre un vous épuise",
+            "Grixis Storm : mort en main"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Bone Shards",

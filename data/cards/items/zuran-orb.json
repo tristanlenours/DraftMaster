@@ -35,7 +35,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.4).",
+    "summary": "Sacrifie des terrains contre deux points de vie, gratuitement.",
     "roles": [
       "engine"
     ],
@@ -43,10 +43,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.6,
+      "developing": 2,
+      "parity": 3.6,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -63,20 +63,53 @@
         "free-sacrifice-outlet"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un deck à terrains, un moyen de sacrifice sans coût. Avec Fastbond et Crucible, une boucle de points de vie et de déclenchements. Ailleurs, un dernier recours.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Répondez à Armageddon ou à Wasteland en sacrifiant. Gardez-la pour le moment où les terrains rapportent.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B",
-            "winrateOrScore": "Score 31.4",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Fastbond",
+            "synergyType": "combo",
+            "description": "Rend la boucle positive en points de vie."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Une 5/3 par terrain, sans payer."
+          },
+          {
+            "cardName": "Balance",
+            "synergyType": "terrains",
+            "description": "Sacrifiez vos terrains d'abord : l'adversaire perd les siens."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "reprise",
+            "description": "Les terrains se rejouent."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Phyrexian Revoker",
+            "synergyType": "verrou",
+            "description": "Nommée, plus de sacrifice."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Les terrains retournent sous la bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : quelques points de vie quand il le faut",
+            "Mono-Green Ramp & Natural Order : les 5/3 dominent leur table"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : les points de vie ne suffisent pas",
+            "Azorius Blink / Value : sans synergie, inutile"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

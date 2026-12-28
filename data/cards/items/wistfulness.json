@@ -47,7 +47,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Lorwyn Eclipsed (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1254, 8924 picks).",
+    "summary": "Exile un artefact ou un enchantement, ou trie deux cartes, sur une 6/5.",
     "roles": [
       "situational_removal",
       "card_advantage",
@@ -57,10 +57,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 2.6,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -76,10 +76,53 @@
         "cheaper-than-mv"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Pour deux manas, une réponse permanente ou un tri qui remplit le cimetière. À cinq, tout cela et un gros corps. La plus forte des incarnations hybrides dans un cube plein d'artefacts.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Évoquez-la en vert contre un Sol Ring sans regret. Sinon, attendez les cinq manas avec les deux couleurs.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Sauve le corps 6/5 de l'évocation au tour 3."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Évoquée au tour 2, une 6/5 au tour 3."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "Le tri le met au cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les effets sont acquis."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches si vous triez."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : exile la pièce centrale pour deux manas",
+            "Sneak Attack / Show and Tell / Flash : exile l'enchantement",
+            "Dimir / Grixis Tempo & Disruption : un corps qu'ils tuent mal"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : peu d'artefacts à prendre",
+            "Izzet / Grixis Storm : un seul artefact"
+          ]
+        }
+      }
     }
   }
 }

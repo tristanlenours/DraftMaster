@@ -53,7 +53,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Suspicious Stowaway est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Humain imblocable qui trie à chaque coup, et pioche vraiment la nuit.",
     "roles": [
       "synergy_enabler"
     ],
@@ -61,10 +61,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.6,
+      "developing": 4.2,
+      "parity": 3.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -165,20 +165,47 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un dégât et une sélection chaque tour, sans moyen de l'arrêter au combat. La nuit, deux dégâts et une vraie carte. Un porteur d'équipement idéal, faible quand il faut se défendre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2, puis attaquez toujours. Passez un tour sans sort si cela vous donne la nuit.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C",
-            "winrateOrScore": "Score 23.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Deux marqueurs garantis par tour."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "défausse",
+            "description": "Met le géant au cimetière en touchant."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Le protège et devient une carte à défausser."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : sélection et pression"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : ne bloque rien",
+            "Mono-Green Ramp & Natural Order : course perdue"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -196,20 +223,78 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Suspicious Stowaway ne peut pas être bloqué et améliore votre main chaque fois qu'il touche : pioche puis défausse le jour, pioche simple la nuit. Pour deux manas, c'est une petite source d'avantage très régulière. Il devient redoutable avec un équipement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le au tour 2, puis protégez-le avec des contresorts bon marché. S'il fait jour, passer votre tour sans sort et jouer en éphémère pendant le tour adverse peut faire tomber la nuit. Dans un deck qui remplit son cimetière, la face jour est parfois la meilleure.",
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B+",
+            "winrateOrScore": "Score 23.7",
+            "comment": "La menace évasive à deux manas que ce deck recherche."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
             "grade": "B",
             "winrateOrScore": "Score 23.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Filtre la main ; le jeu en éphémère aide à rester la nuit."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
+            "winrateOrScore": "Score 23.7",
+            "comment": "Un moyen de défausser qui attaque en même temps."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "Équipement",
+            "description": "Touche à chaque attaque, donc pioche deux fois et inflige 2 dégâts."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Équipement",
+            "description": "Deux marqueurs garantis à chaque attaque."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "Réanimation",
+            "description": "La défausse de la face jour place une grosse cible au cimetière."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Dégâts",
+            "description": "Le tue à l'arrivée, et punit en plus ses pioches."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Dégâts",
+            "description": "Son -1 le détruit sans dépenser de carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Azorius Control : posé tôt, il pioche à chaque tour sous la protection de vos contresorts."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro & Equipment : il bloque mal et ses petits dégâts perdent la course."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -226,10 +311,52 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tempo Dimir. Suspicious Stowaway · MID 288 · EN.",
+      "analysis": "Un dégât et une sélection chaque tour, sans moyen de l'arrêter au combat. La nuit, deux dégâts et une vraie carte. Un porteur d'équipement idéal, faible quand il faut se défendre.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2, puis attaquez toujours. Passez un tour sans sort si cela vous donne la nuit.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Deux marqueurs garantis par tour."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "défausse",
+            "description": "Met le géant au cimetière en touchant."
+          },
+          {
+            "cardName": "Daze",
+            "synergyType": "tempo",
+            "description": "Le protège et devient une carte à défausser."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une endurance de 1."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : passe toujours",
+            "Grixis Storm : sélection et pression"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : ne bloque rien",
+            "Ramp et Natural Order : course perdue"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Clandestine suspecte // Loup-garou de mer",

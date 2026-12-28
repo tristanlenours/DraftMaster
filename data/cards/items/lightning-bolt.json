@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Sort d'interaction et de dégâts directs le plus efficient de l'histoire de Magic.",
+    "summary": "Trois dégâts pour un mana, où vous voulez. La référence de tous les removals rouges.",
     "roles": [
       "premium_removal",
       "finisher"
@@ -54,10 +54,10 @@
     "ceilingRating": 9.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 5,
-      "developing": 4.8,
-      "parity": 4,
-      "behind": 4.2
+      "opening": 4.2,
+      "developing": 4.2,
+      "parity": 3.6,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -168,20 +168,48 @@
         "cycle"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Bolt tue presque toutes les créatures à trois manas ou moins et finit les parties. Dans un cube Vintage, il manque les monstres trichés et les combos, ce qui le place un peu en dessous de sa légende. Mais aucun deck rouge ne le refuse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Tuez l'accélérateur au premier tour contre le vert, la créature qui rapporte des cartes contre les autres. Gardez-le pour le joueur seulement quand la partie finit.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 42.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Trois dégâts de plus et un corps au tour 3."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Dégage le bloqueur, puis finit le joueur."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un sort à un mana, un Élémental."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Sept d'endurance."
+          },
+          {
+            "cardName": "Barrowgoyf",
+            "synergyType": "taille",
+            "description": "Souvent au-delà de trois."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : un elfe en moins, un tour de gagné",
+            "Dimir / Grixis Tempo & Disruption : tue toutes leurs créatures"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : trop petit",
+            "Izzet / Grixis Storm : il ne reste que le visage"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -283,20 +311,75 @@
         "cycle"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "La carte rouge la plus polyvalente et la plus emblématique du cube (Tier A, score 42). Pour un seul mana en éphémère, il élimine les menaces clés avant le Tour Pivot T3.5, abat les planeswalkers (46 dans ce cube !), interrompt des synergies en réponse et achève un adversaire hors phase de combat. Il n'existe aucun deck rouge qui ne veuille jouer Lightning Bolt.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Exploitez sa vitesse d'éphémère au maximum : tuez une créature en réponse à un équipement (Umezawa's Jitte) ou un effet de blink (Ephemerate) pour créer un 2-pour-1, ou lancez-le en fin de tour adverse sur ses PV tout en ayant gardé du mana ouvert pour un contre-sort. En aggro, demandez-vous toujours si tuer un bloqueur rapporte plus de 3 dégâts de combat sur les deux tours suivants.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Transforme Lightning Bolt en 6 dégâts en éphémère ou deux anti-créatures à très faible coût."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Meilleur éphémère à 1 mana pour produire un jeton Élémental en défense ou en attaque."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "synergy",
+            "description": "Déclenche Prowess en éphémère tout en infligeant 3 dégâts supplémentaires ou en retirant un bloqueur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "A+",
+            "winrateOrScore": "Score 42.0",
+            "comment": "Incontournable : dégage un bloqueur en éphémère ou achève l'adversaire pour 1 mana."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A+",
             "winrateOrScore": "Score 42.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Interaction reine à 1 mana pour protéger votre tempo et déclencher tous vos payoffs de sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "counter",
+            "description": "Donne la protection contre le rouge en éphémère, faisant échouer Bolt sur une créature clé."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre gratuitement un Bolt lancé pendant le tour adverse pour sauver une créature ou ses derniers PV."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "counter",
+            "description": "Ses 5 points d'endurance encaissent Bolt sans broncher et son gain de vie efface son reach."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : meilleure réponse de tempo possible contre les attaquants adverses.",
+            "Green Ramp & Natural Order : élimine les mana dorks T1 et les planeswalkers entamés pour 1 mana."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : ne peut pas gérer directement un Griselbrand ou un Archon of Cruelty.",
+            "Sneak Attack / Show and Tell : impuissant face aux monstres colossaux une fois posés."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -313,10 +396,52 @@
         "cycle"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative. Lightning Bolt · JGP 1 · EN.",
+      "analysis": "Bolt tue presque toutes les créatures à trois manas ou moins et finit les parties. Dans un cube Vintage, il manque les monstres trichés et les combos, ce qui le place un peu en dessous de sa légende. Mais aucun deck rouge ne le refuse.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Tuez l'accélérateur au premier tour contre le vert, la créature qui rapporte des cartes contre les autres. Gardez-le pour le joueur seulement quand la partie finit.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Trois dégâts de plus et un corps au tour 3."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Dégage le bloqueur, puis finit le joueur."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un sort à un mana, un Élémental."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Sept d'endurance."
+          },
+          {
+            "cardName": "Barrowgoyf",
+            "synergyType": "taille",
+            "description": "Souvent au-delà de trois."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : un elfe en moins, un tour de gagné",
+            "Tempo Dimir : tue toutes leurs créatures"
+          ],
+          "unfavorable": [
+            "Réanimation : trop petit",
+            "Grixis Storm : il ne reste que le visage"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Foudre",

@@ -55,7 +55,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.4).",
+    "summary": "Un 10/10 que rien ne touche, une fois qu'il est enfin en jeu.",
     "roles": [
       "beater"
     ],
@@ -63,10 +63,10 @@
     "ceilingRating": 3.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 1,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -83,24 +83,75 @@
         "unblockable"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Progenitus est une menace 10/10 quasiment intouchable grâce à sa protection contre tout (impossible à cibler, bloquer, enchanter ou blesser), conçue exclusivement pour être trichée via Natural Order, Show and Tell ou Sneak Attack. Son coût de {W}{W}{U}{U}{B}{B}{R}{R}{G}{G} est totalement injouable à la loyale, et sa clause de remélange dans la bibliothèque interdit de la réanimer depuis le cimetière. Dans ce cube, elle constitue un finisseur de choix pour Natural Order (puisqu'elle est verte) et un tueur en deux tours imparable en combat.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne draftez Progenitus que si vous avez déjà (ou visez activement) Natural Order, Show and Tell ou Sneak Attack — sans moteur de triche, c'est une carte morte absolue. Avec Natural Order, vérifiez qu'il reste dans votre bibliothèque (utilisez Brainstorm si vous l'avez pioché) afin de sacrifier un simple mana dork vert au tour 3 et le poser directement en jeu. N'oubliez pas que sa protection contre tout ne le sauve pas des effets sans ciblage : méfiez-vous des sweepers globaux et des sacrifices forcés.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "combo",
+            "description": "Progenitus étant une créature verte, Natural Order sacrifie un simple elfe au tour 3-4 pour le poser directement depuis la bibliothèque."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "combo",
+            "description": "Pose cette 10/10 imblocable dès le tour 3 depuis la main sans se soucier de ses dix manas colorés."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Inflige 10 dégâts impossibles à bloquer pour {R}, puis Progenitus se remélange dans la bibliothèque à la fin du tour."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
               "G",
-              "R",
-              "U",
-              "W"
+              "U"
             ],
-            "archetype": "AZORIUS CONTROL BLINK",
-            "grade": "D",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B-",
             "winrateOrScore": "Score 18.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible emblématique de Natural Order : arrive dès le tour 3-4 en sacrifiant un elfe et tue en deux attaques imblocables."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.4",
+            "comment": "Très efficace sur Show and Tell et Sneak Attack (10 dégâts imblocables pour {R}), même si Emrakul reste plus décisive."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "counter",
+            "description": "Un sweeper global ne cible pas et n'inflige pas de dégâts : il détruit Progenitus malgré sa protection contre tout."
+          },
+          {
+            "cardName": "Council's Judgment",
+            "synergyType": "counter",
+            "description": "Exile Progenitus sans jamais le cibler grâce au vote, contournant parfaitement la protection contre tout."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "counter",
+            "description": "Force le contrôleur à sacrifier une créature sans cibler Progenitus, l'envoyant directement dans la bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste, Boros Aggro et Golgari Rock : ces decks dépendent du combat et des anti-créatures ciblés, totalement impuissants face à la protection contre tout.",
+            "Dimir Tempo : une fois résolu, ni les bloqueurs ni les rebonds ciblés ne peuvent l'arrêter."
+          ],
+          "unfavorable": [
+            "Azorius Control : dispose de sweepers globaux (Supreme Verdict, Wrath of God, Terminus) et de Council's Judgment qui ignorent sa protection.",
+            "Orzhov Midrange : les effets d'édit (Sheoldred's Edict, Innocent Blood, Chainer's Edict) et les sweepers le gèrent proprement."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

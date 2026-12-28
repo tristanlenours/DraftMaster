@@ -54,7 +54,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Savai Triome est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Rouge, blanc et noir sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -62,10 +62,10 @@
     "ceilingRating": 4.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Rouge, blanc et noir : les trois couleurs des removals les moins chers. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Marsh Flats, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Phlage, Titan of Fire's Fury",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le noir en plus."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs, avec le blanc des removals."
+          },
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -193,20 +220,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Triome Mardu portant les types Montagne, Plaine et Marais, avec Recyclage pour {3}. Bien que son arrivée engagée la rende peu attrayante pour les versions les plus rapides de Boros Aggro ou Rakdos Sacrifice (d'où son rang plus bas en draft), elle offre une fixation tricolore fetchable précieuse pour les decks Orzhov Midrange ou Mardu qui cherchent à réunir le meilleur removal du cube (Swords to Plowshares, Vindicate, Kolaghan's Command) et des menaces résilientes. Son Recyclage empêche de piocher un terrain inutile en fin de partie.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Allez la chercher avec un fetchland (Arid Mesa, Marsh Flats, Bloodstained Mire) à la fin du tour 1 ou 2 adverse pour ne pas perdre de mana sur son arrivée engagée. Évitez de l'inclure dans un deck aggro à 16 terrains dont la courbe s'arrête à 3 manas : son tour perdu vous coûterait trop cher. Dans un deck midrange, recyclez-la en fin de tour adverse dès que vous avez atteint 5-6 terrains.",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "Fetchland",
+            "description": "Tutorise Savai Triome en fin de tour adverse pour débloquer le rouge dans une base Orzhov sans perte de tempo."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Fixation tricolore",
+            "description": "Fixe facilement les coûts colorés exigeants d'un deck Mardu contrôle/midrange centré sur la destruction de permanents."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Fixation tricolore",
+            "description": "Stabilise le blanc et le noir pour le Flashback tout en permettant un splash rouge vers des finishers comme Forth Eorlingas!."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
+              "B",
+              "R"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.0",
+            "comment": "Permet un splash rouge fluide (Forth Eorlingas!, Kolaghan's Command, Lightning Bolt) tout en se recyclant dans les parties d'usure."
+          },
+          {
+            "colors": [
+              "B",
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "F",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
             "winrateOrScore": "Score 17.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Utile uniquement si le deck joue un splash blanc midrange (Lingering Souls, Lurrus) ; trop lente pour une version purement aggro."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit un terrain qui vous a déjà coûté un tour de tempo en entrant engagé."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Cible rentable qui prive un deck Mardu de ses trois couleurs d'un seul coup."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "Destruction de terrain",
+            "description": "Son triple type de terrain de base la condamne presque systématiquement à l'arrivée de Sundering Titan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Midrange et Contrôle : le Recyclage et la qualité des sorts Mardu compensent largement l'arrivée engagée."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Gruul Stompy : entrer engagée dans les premiers tours laisse l'adversaire prendre un avantage décisif."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -221,10 +303,52 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Savai Triome · IKO 312 · EN.",
+      "analysis": "Rouge, blanc et noir : les trois couleurs des removals les moins chers. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Marsh Flats, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Phlage, Titan of Fire's Fury",
+            "synergyType": "couleurs",
+            "description": "Ses deux couleurs et le noir en plus."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "couleurs",
+            "description": "Les deux couleurs, avec le blanc des removals."
+          },
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Triome de Savaï",

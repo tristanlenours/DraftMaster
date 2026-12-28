@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "Un Thoptère par tour, ou deux cartes entouré d'artefacts.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.2,
+      "parity": 5,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,74 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tezzeret, Artifice Master est un moteur de valeur solide pour l'archétype Tinker & Artifact Ramp, qui démarre à 5 de loyauté et se protège immédiatement en créant des jetons Mécanoptères 1/1 volants. Dès que vous contrôlez trois artefacts, son 0 qui pioche deux cartes sans perte de loyauté devient un avantage de cartes écrasant dans les parties d'attrition du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez vos cailloux de mana (Mana Vault, Grim Monolith, Mind Stone) tôt pour le poser au tour 3-4 avec trois artefacts déjà en jeu et activer son 0 immédiatement si le plateau est sûr. Sinon, utilisez d'abord le +1 : chaque Mécanoptère bloque un attaquant, compte comme artefact pour débloquer la double pioche et sert de sacrifice parfait pour Tinker.",
+        "keySynergies": [
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "moteur",
+            "description": "Les Mécanoptères de Tezzeret deviennent des sources de mana bleu avec Urza et grossissent immédiatement son jeton Construction."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "enabler",
+            "description": "Tezzeret produit gratuitement un artefact sacrifiable chaque tour pour lancer Tinker sans perdre vos vrais accélérateurs."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "moteur",
+            "description": "Équiper Skullclamp sur le Mécanoptère 1/1 généré par le +1 convertit chaque tour en deux cartes piochées supplémentaires."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Payoff idéal à 5 manas : fournit du carburant à Tinker/Urza et pioche deux cartes par tour sans effort."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Jouable même avec peu d'artefacts comme générateur de bloqueurs volants et pioche régulière, mais nettement inférieur sans la synergie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "hate",
+            "description": "Vole vos artefacts clés pour vous priver du seuil de trois artefacts tout en retournant votre propre rampe contre vous."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "hate",
+            "description": "Punit immédiatement le 0 qui pioche deux cartes en tuant les Mécanoptères et en réduisant la loyauté de Tezzeret."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "hate",
+            "description": "Inflige 4 points de vie perdus à chaque activation du 0 à deux cartes, rendant le moteur suicidaire."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control / Orzhov Midrange & Recursion : submerge l'adversaire de cartes et de jetons volants difficiles à gérer un par un.",
+            "Golgari Rock & Survival : les bloqueurs volants achètent le temps nécessaire pour enterrer le deck sous la pioche."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy : les menaces à célérité et piétinement traversent les 1/1 pour l'abattre vite.",
+            "Dimir Tempo & Disruption : Orcish Bowmasters et les contre-sorts punissent un planeswalker à 5 manas axé sur la pioche."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

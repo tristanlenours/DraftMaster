@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Phantasmal Image est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une copie de n'importe quelle créature pour deux manas, qui meurt dès qu'on la vise.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,9 +54,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
+      "opening": 2.6,
+      "developing": 3.8,
+      "parity": 4,
       "behind": 3
     }
   },
@@ -163,20 +163,53 @@
         "copy"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Copier un Titan pour deux manas, effet d'arrivée compris, justifie sa fragilité. Elle profite aussi des créatures adverses. Sans bonne cible, elle attend en main.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne portez pas d'équipement dessus : le ciblage la sacrifie. Copiez de préférence une créature dont l'arrivée suffit.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 22.3",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Grave Titan",
+            "synergyType": "copie",
+            "description": "Un corps et deux Zombies pour deux manas."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "copie",
+            "description": "Le déclenchement compte, même si elle meurt ensuite."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Endurance zéro : une cible facile à trouver."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "ciblage",
+            "description": "Votre équipement la tue ; le leur aussi."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "ciblage",
+            "description": "Viser une Image de légende la sacrifie."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "ciblage",
+            "description": "Un seul marqueur suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : copie leur monstre pour deux manas",
+            "Mono-Green Ramp & Natural Order : copie leur Titan"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : rien à copier",
+            "Dimir / Grixis Tempo & Disruption : n'importe quel ciblage la tue"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -194,20 +227,75 @@
         "copy"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Clone le plus économique du cube à {1}{U}, Phantasmal Image brille autant pour copier vos propres créatures à fort ETB que pour voler le meilleur monstre adverse (Griselbrand, Archon of Cruelty, Craterhoof Behemoth) sans avoir à le cibler. Sa fragilité absolue face au moindre ciblage impose toutefois de bien évaluer le plateau avant de la poser.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "La copie se choisit à l'arrivée en jeu SANS cibler : vous pouvez donc copier True-Name Nemesis, Thrun, the Last Troll ou Emrakul, the Aeons Torn malgré leurs protections. Attention au piège classique : ne ciblez jamais votre propre Phantasmal Image avec Ephemerate, Mother of Runes ou un équipement, car son déclencheur d'Illusion la sacrifie immédiatement.",
+        "keySynergies": [
+          {
+            "cardName": "Palinchron",
+            "synergyType": "Infinite Combo",
+            "description": "Avec 7 terrains en jeu, Phantasmal Image copie Palinchron, dégage 7 terrains et peut se renvoyer elle-même en main pour {2}{U}{U} (sans cibler), générant du mana infini !"
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "Recursion Loop",
+            "description": "Son déclencheur d'arrivée ou d'attaque ramène Phantasmal Image du cimetière gratuitement pour copier à nouveau Sun Titan ou la meilleure créature du plateau."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "ETB Value",
+            "description": "Copier Mulldrifter pour {1}{U} offre deux cartes et un corps 2/2 vol, ou une valeur immédiate même si l'Illusion meurt ensuite."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.3",
+            "comment": "Copie à 2 manas de Solitude, Palace Jailer ou Mulldrifter (attention : ne pas la cibler ensuite avec Ephemerate)."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "C+",
             "winrateOrScore": "Score 22.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse flexible à bas coût aux gros monstres adverses et excellent partenaire de récursion."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Targeted Ping",
+            "description": "Un seul dégât ciblé suffit à sacrifier Phantasmal Image, même si elle vient de copier un monstre géant."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Repeatable Ping",
+            "description": "Son -1 à 1 dégât élimine gratuitement n'importe quelle Phantasmal Image sans dépenser de carte."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Targeted Ping",
+            "description": "Cible Phantasmal Image à vitesse d'éphémère pour la sacrifier instantanément en réponse à vos attaques."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell et Green Ramp : copie pour 2 manas les plus grosses créatures du cube, y compris celles avec Défense talismanique ou Protection.",
+            "Azorius Blink & ETB Value : profite des meilleurs effets d'arrivée en jeu adverses ou alliés à prix cassé."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Recursive Threats : les pings répétés (Goblin Bombardment) la détruisent sans effort.",
+            "Dimir Tempo & Disruption : Orcish Bowmasters et les removals bon marché l'empêchent de rester en jeu."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -224,10 +312,52 @@
         "copy"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Phantasmal Image · SPG 67 · EN.",
+      "analysis": "Copier un Titan pour deux manas, effet d'arrivée compris, justifie sa fragilité. Elle profite aussi des créatures adverses. Sans bonne cible, elle attend en main.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Ne portez pas d'équipement dessus : le ciblage la sacrifie. Copiez de préférence une créature dont l'arrivée suffit.",
+        "keySynergies": [
+          {
+            "cardName": "Grave Titan",
+            "synergyType": "copie",
+            "description": "Un corps et deux Zombies pour deux manas."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "copie",
+            "description": "Le déclenchement compte, même si elle meurt ensuite."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "Endurance zéro : une cible facile à trouver."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "ciblage",
+            "description": "Votre équipement la tue ; le leur aussi."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "ciblage",
+            "description": "Un seul marqueur suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : copie leur monstre pour deux manas",
+            "Ramp et Natural Order : copie leur Titan"
+          ],
+          "unfavorable": [
+            "Grixis Storm : rien à copier",
+            "Tempo Dimir : n'importe quel ciblage la tue"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Image phantasmatique",

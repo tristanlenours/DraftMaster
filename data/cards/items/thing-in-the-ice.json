@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "Un mur 0/4 qui devient un 7/8 et vide la table.",
     "roles": [
       "beater"
     ],
@@ -55,9 +55,9 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "blue-effect"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher emblématique d'Izzet Spells & Tempo qui commence comme un mur 0/4 solide contre l'agression dès le tour 2 avant de se transformer en une 7/8 qui renvoie toutes les autres créatures (non-Horreur) en main. Dans un cube où les cantrips (Brainstorm, Ponder, Preordain, Gitaxian Probe) abondent, elle peut se retourner dès le tour 4 et conclure la partie en deux attaques.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez toujours un éphémère à 1 mana (Brainstorm, Lightning Bolt, Swords to Plowshares) lorsque Thing in the Ice n'a plus qu'un marqueur glace : vous pourrez ainsi la transformer à la fin du tour adverse (ou en bloqueur surprise) pour renvoyer tout le plateau adverse et attaquer immédiatement pour 7 à votre tour ! Méfiez-vous toutefois de ne pas investir trop de cartes dedans si l'adversaire garde un removal ouvert.",
+        "keySynergies": [
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "Free Trigger",
+            "description": "Retire un marqueur glace pour 0 mana tout en vous montrant si l'adversaire a un removal en main avant de vous engager."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Spell & Bounce Loop",
+            "description": "Accélère la transformation en rejouant un cantrip ou un burn, et revient lui-même dans votre main lors de la transformation pour être rejoué ensuite !"
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "Instant Flip",
+            "description": "Retire un marqueur glace en éphémère au moment exact où vous voulez déclencher le renvoi massif en main."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Payoff majeur de l'archétype : bloque les attaquants tôt puis rase le plateau en posant une 7/8."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bloqueur à 4 d'endurance qui devient une condition de victoire autonome grâce aux cantrips et contre-sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "Uncounterable Removal",
+            "description": "Détruit Thing in the Ice de manière incontrable avant qu'elle ne se transforme, faisant perdre tout votre tempo."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Clean Removal",
+            "description": "Exile proprement aussi bien la 0/4 que la 7/8 transformée pour un seul mana blanc."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "Tempo Reset",
+            "description": "Renvoyer Thing in the Ice en main lorsqu'il ne lui reste qu'un marqueur glace réinitialise totalement ses 4 marqueurs !"
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment et Selesnya Tokens : la 0/4 encaisse Lightning Bolt et bloque très tôt, puis la transformation détruit définitivement tous les jetons.",
+            "Gruul Haste & Stompy : renvoie les grosses menaces en main et impose une horloge 7/8 impossible à ignorer."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Recursion : regorge de removals inconditionnels (Swords to Plowshares, Vindicate, Fatal/Sheoldred's Edict) qui punissent l'investissement.",
+            "Azorius Control : les sweepers et removals blancs gèrent facilement la 7/8 avant qu'elle n'inflige ses dégâts."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"

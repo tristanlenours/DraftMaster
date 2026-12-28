@@ -50,7 +50,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.4).",
+    "summary": "Un Chevalier à un mana qui devient 3/3 initiative au tour 2, puis 4/4 double initiative.",
     "roles": [
       "engine"
     ],
@@ -58,10 +58,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.6,
+      "developing": 4.6,
+      "parity": 4.2,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -79,20 +79,47 @@
         "mana-sink"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au tour 2, deux niveaux et une 3/3 initiative : peu de créatures la bloquent. Plus tard, cinq manas en font une machine à huit dégâts. Elle demande beaucoup de blanc, donc un deck presque d'une seule couleur.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne montez pas tous les niveaux face à un removal probable. Le niveau 2 suffit pendant les premiers tours.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.4",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Garde l'investissement."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Au niveau 7, quatre marqueurs par attaque."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "départ rapide",
+            "description": "Au tour 1, un premier niveau."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Plusieurs tours de mana contre un seul."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse au second niveau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : rapide"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : trop d'exils",
+            "Dimir / Grixis Reanimator : un géant l'arrête"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -111,20 +138,75 @@
         "mana-sink"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Student of Warfare est un tour 1 évolutif qui sert à la fois de frappeur rapide (3/3 initiative dès le tour 2 en dépensant {W}{W}) et de puits à mana en fin de partie (4/4 double initiative). Son plafond en combat terrestre est excellent, mais son exigence stricte en mana blanc ({W}{W} au T2) et le risque de se faire punir par un removal en réponse à la montée de niveau (uniquement en rituel) limitent sa fiabilité dans ce cube très interactif.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "T1 Student of Warfare suivi de T2 {W}{W} pour attaquer en 3/3 initiative met une énorme pression tout en bloquant la plupart des menaces adverses. Avant de payer pour monter de niveau (vitesse rituel uniquement), évaluez le mana ouvert adverse : ne mettez pas 3 ou 4 manas dedans face à un mana ouvert pour Swords to Plowshares ou Lightning Bolt sans protection.",
+        "keySynergies": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Protège votre investissement en mana contre les removals instantanés pendant que vous montez les niveaux."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "equipment",
+            "description": "Avec l'initiative (puis la double initiative au niveau 7), l'épée déclenche un ou deux effets de dégâts et pioche dévastateurs."
+          },
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "recursion",
+            "description": "Permet de rejouer Student of Warfare depuis le cimetière en milieu de partie pour réinvestir votre mana excédentaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.4",
+            "comment": "Très bon attaquant T1-T2 dans un Boros fortement orienté blanc et équipé."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "C-",
             "winrateOrScore": "Score 20.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable si le mana blanc est abondant et soutenu par la récursion de Lurrus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Le tue pour {R} en réponse au second niveau (quand il est 1/1) ou même au niveau 2-6 puisqu'il reste à 3 d'endurance."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Efface d'un coup tout le mana investi dans les niveaux pour un seul mana blanc."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "ping",
+            "description": "Le tue instantanément en 1/1 au T1-T2 avant qu'il ne puisse atteindre le niveau 2."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy : une 3/3 initiative au T2 bloque et domine les créatures agressives terrestres.",
+            "Selesnya Tokens & Anthems : l'initiative rend les blocs multiples très coûteux pour l'adversaire."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Tempo : les burns à 1 mana et les bounces (Brazen Borrower, Vapor Snag) punissent durement les marqueurs niveau.",
+            "Azorius Control : investir beaucoup de mana dans une seule créature sans protection expose à un énorme gain de tempo adverse."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -142,10 +224,52 @@
         "leveler"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative, Humains et taxation. Student of Warfare · ROE 47 · EN.",
+      "analysis": "Au tour 2, deux niveaux et une 3/3 initiative : peu de créatures la bloquent. Plus tard, cinq manas en font une machine à huit dégâts. Elle demande beaucoup de blanc, donc un deck presque d'une seule couleur.",
       "tier": "C-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Ne montez pas tous les niveaux face à un removal probable. Le niveau 2 suffit pendant les premiers tours.",
+        "keySynergies": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "protection",
+            "description": "Garde l'investissement."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Au niveau 7, quatre marqueurs par attaque."
+          },
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "départ rapide",
+            "description": "Au tour 1, un premier niveau."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Plusieurs tours de mana contre un seul."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse au second niveau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace qui grandit sans nouveau sort",
+            "Grixis Storm : rapide"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : trop d'exils",
+            "Réanimation : un géant l'arrête"
+          ]
+        }
+      }
     }
   }
 }

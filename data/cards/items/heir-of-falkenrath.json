@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.2).",
+    "summary": "Une 2/1 qui devient une 3/2 volante en défaussant une carte.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 4.2,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -158,10 +158,58 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Heir of Falkenrath · SOI 116 · EN.",
+      "analysis": "Trois dégâts volants au tour 3 et un géant au cimetière dans la foulée. Une fois par tour, elle peut changer de face, donc encore défausser. À réserver à la réanimation ou à un deck qui aime son cimetière.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Défaussez au tour où elle arrive si le cimetière en profite. Elle n'a pas de vigilance : elle ne défend plus.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Défausse et géant au tour 3."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "La meilleure carte à perdre."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "La même suite à deux manas."
+          },
+          {
+            "cardName": "Tenacious Underdog",
+            "synergyType": "défausse",
+            "description": "Une défausse qui ne coûte rien."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une ou deux flèches."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : trois dégâts volants dès le tour 3",
+            "Temur toucheterre : rien pour la bloquer",
+            "Contrôle Azorius : prépare la réanimation"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : fragile",
+            "Tempo Dimir : removals à un mana"
+          ]
+        }
+      }
     }
   }
 }

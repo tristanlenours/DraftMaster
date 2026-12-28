@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.8).",
+    "summary": "Un Satyre célérité par tour, ou un flot de mana.",
     "roles": [
       "premium_removal"
     ],
@@ -56,9 +56,9 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 1,
+      "developing": 4.8,
+      "parity": 4.8,
       "behind": 3.4
     }
   },
@@ -76,21 +76,76 @@
         "impulse-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Xenagos, the Reveler est un planeswalker hybride à 4 manas qui sert de pont parfait entre Gruul Haste & Stompy et Green Ramp. Son 0 génère un flot continu de Satyrs 2/2 célérité qui mettent la pression sur les planeswalkers adverses et résistent aux sweepers, tandis que son +1 convertit un plateau déjà peuplé (mana dorks, jetons) en un pic de mana massif dès le tour 4 pour lancer Craterhoof Behemoth, Dragonlord Atarka ou Ugin. Sa loyauté initiale de 3 le rend toutefois vulnérable au burn s'il ne monte pas immédiatement à 4.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Sur un plateau vide ou contre un deck Contrôle, activez 0 pour poser un Satyr 2/2 célérité immédiatement et forcer des réponses, tout en gardant en tête que Xenagos reste à 3 de loyauté (à portée de Lightning Bolt). Si vous avez déjà 2 ou 3 créatures en jeu, activez +1 dès son arrivée pour jouer immédiatement une seconde menace dans le même tour et prendre un avantage décisif au tour pivot. Utilisez son +1 pour fixer votre mana rouge ou vert selon les besoins de votre main.",
+        "keySynergies": [
+          {
+            "cardName": "Llanowar Elves",
+            "synergyType": "ramp",
+            "description": "Accélère Xenagos au tour 3 tout en comptant déjà comme une créature pour le +1."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "finisher",
+            "description": "Le +1 de Xenagos génère facilement le mana nécessaire pour lancer Craterhoof au tour 4 ou 5, amplifié par les Satyrs."
+          },
+          {
+            "cardName": "Esika's Chariot",
+            "synergyType": "tokens",
+            "description": "Copie les jetons Satyr 2/2 et multiplie les créatures sur le plateau pour faire exploser le +1 de Xenagos."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 22.8",
+            "comment": "Excellent moteur de pression continue post-sweeper grâce aux Satyrs 2/2 célérité."
+          },
+          {
+            "colors": [
               "G",
+              "U",
               "R"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "B-",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
             "winrateOrScore": "Score 22.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Superbe accélérateur explosif en Temur ou Gruul Ramp quand le deck aligne beaucoup de créatures à bas coût."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue Xenagos pour un seul mana rouge dès qu'il active sa capacité 0 à 3 de loyauté."
+          },
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "haste_threat",
+            "description": "Détruit Xenagos dès le tour de son arrivée grâce à la célérité sans que les Satyrs ne puissent l'arrêter facilement."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Supprime Xenagos proprement avant qu'il ne snowball en mana ou en jetons."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (un Satyr 2/2 célérité gratuit chaque tour est un cauchemar pour les sweepers et les planeswalkers)",
+            "Orzhov Midrange & Recursion (déborde les removals 1-pour-1 grâce à la génération gratuite de menaces)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (la loyauté de 3 et les créatures agressives rendent difficile de protéger Xenagos au T4)",
+            "Izzet Spells & Tempo (Lightning Bolt et les sorts de brûlure l'éliminent facilement quand il crée un Satyr)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

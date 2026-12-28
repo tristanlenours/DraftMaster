@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.7).",
+    "summary": "Un bloqueur par tour, puis un removal contre un artefact sacrifié.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -72,21 +72,53 @@
         "copy-artifact"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le +1 fournit à la fois la défense et le sacrifice du tour suivant. Le -1 détruit créature ou artefact, sans condition. L'un des meilleurs planeswalkers à trois manas dès que vous avez quelques artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Si vous avez un artefact inutile, détruisez tout de suite. Sinon, montez, puis alternez.",
+        "keySynergies": [
           {
-            "colors": [
-              "B",
-              "R"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "sacrifice",
+            "description": "Un removal et deux jetons."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "sacrifice",
+            "description": "Un artefact vide devient un removal."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "défense",
+            "description": "Un Serpent et un Construct gardent Daretti."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "défense",
+            "description": "Des bloqueurs volants en plus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un bloqueur par tour ne suffit pas toujours."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "vol",
+            "description": "Ses Constructs ne volent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : détruit une pièce par tour",
+            "Mono-Green Ramp & Natural Order : un removal par tour"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : peu de cibles utiles",
+            "Boros / Red Aggro & Initiative : si vous êtes déjà débordé"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -102,21 +134,76 @@
         "copy-artifact"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Planeswalker à 3 manas très complet qui combine auto-protection (jetons Construct 1/1 défenseur), removal répétable sur artefacts et créatures, et ultime dévastateur. Dans ce cube riche en artefacts majeurs (Monolithes, équipements, Baleful Strix, Wurmcoil Engine), Daretti brille dès le Tour Pivot comme moteur d'attrition autonome capable de verrouiller le board.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez +1 le tour de son arrivée pour créer un bloqueur et monter à 4 de loyauté, puis exploitez son -1 en sacrifiant vos jetons Construct (ou des artefacts jetables) pour détruire les meilleures créatures ou artefacts adverses. Si vous jouez de gros artefacts comme Wurmcoil Engine ou Myr Battlesphere, protégez Daretti jusqu'au -6 pour créer trois copies et gagner sur-le-champ.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Les jetons 1/1 créés par le +1 de Daretti se transforment immédiatement en 2 cartes piochées pour 1 mana."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Convertit les jetons Construct excédentaires en dégâts directs pour nettoyer le board ou achever l'adversaire."
+          },
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "payoff",
+            "description": "Cible de rêve pour le -6 de Daretti (trois copies 6/6 lien de vie/contact mortel), ou à sacrifier au -1 pour générer ses deux jetons."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "C+",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
             "winrateOrScore": "Score 21.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Générateur de jetons répétable qui alimente le sacrifice tout en offrant un removal polyvalent."
+          },
+          {
+            "colors": [
+              "U",
+              "B",
+              "R"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "B",
+            "winrateOrScore": "Score 21.7",
+            "comment": "Excellent en Grixis artefacts où ses jetons servent de cible à Tinker et son -6 clôt la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "planeswalker_hate",
+            "description": "Passe à travers les jetons 1/1 défenseur (ne peut pas être bloquée par les créatures de force ≤ 2) et inflige des dégâts directs à Daretti."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Élimine Daretti proprement pour 3 manas avant qu'il ne puisse accumuler de la valeur."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "artifact_hate",
+            "description": "Vole vos meilleurs artefacts et menace votre propre plan artefacts tout en ignorant les jetons 1/1 défenseur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (les jetons 1/1 bloquent les attaquants et le -1 détruit les équipements comme Umezawa's Jitte ou Batterskull)",
+            "Tinker & Artifact Ramp (le -1 punit directement les accélérateurs artefacts et les menaces incolores)"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy (les menaces à célérité et piétinement comme Questing Beast ou Glorybringer tuent Daretti très vite)",
+            "Azorius Control (peut le contrer au T3 ou le gérer via planeswalkers sans craindre les jetons 1/1)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -133,10 +220,58 @@
         "copy-artifact"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sacrifice et récursion. Daretti, Ingenious Iconoclast · MED GR3 · EN.",
+      "analysis": "Le +1 fournit à la fois la défense et le sacrifice du tour suivant. Le -1 détruit créature ou artefact, sans condition. L'un des meilleurs planeswalkers à trois manas dès que vous avez quelques artefacts.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Si vous avez un artefact inutile, détruisez tout de suite. Sinon, montez, puis alternez.",
+        "keySynergies": [
+          {
+            "cardName": "Wurmcoil Engine",
+            "synergyType": "sacrifice",
+            "description": "Un removal et deux jetons."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "sacrifice",
+            "description": "Un artefact vide devient un removal."
+          },
+          {
+            "cardName": "Ophiomancer",
+            "synergyType": "défense",
+            "description": "Un Serpent et un Construct gardent Daretti."
+          },
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "défense",
+            "description": "Des bloqueurs volants en plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Un bloqueur par tour ne suffit pas toujours."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "vol",
+            "description": "Ses Constructs ne volent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : détruit une pièce par tour",
+            "Ramp et Natural Order : un removal par tour",
+            "Contrôle Azorius : un planeswalker à trois manas"
+          ],
+          "unfavorable": [
+            "Grixis Storm : peu de cibles utiles",
+            "Gobelins et jetons : si vous êtes déjà débordé"
+          ]
+        }
+      }
     }
   }
 }

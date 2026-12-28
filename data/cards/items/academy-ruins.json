@@ -38,7 +38,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 23.8).",
+    "summary": "Un terrain qui remet un artefact du cimetière au-dessus de la bibliothèque, chaque tour.",
     "roles": [
       "mana_ramp"
     ],
@@ -46,10 +46,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 2.8,
+      "parity": 4.4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,53 @@
         "cycle-land"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un terrain incolore au début, un moteur inépuisable à la fin. Avec Mindslaver, l'adversaire ne joue plus. Aucune place perdue : c'est un terrain.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Activez à la fin du tour adverse si la prochaine pioche doit être cet artefact. Attention aux mélanges ensuite.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C+",
-            "winrateOrScore": "Score 23.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mindslaver",
+            "synergyType": "boucle",
+            "description": "Treize manas par tour : la partie est finie."
+          },
+          {
+            "cardName": "Memory Jar",
+            "synergyType": "boucle",
+            "description": "Sept cartes à chaque tour."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "boucle",
+            "description": "Un removal sans fin."
+          },
+          {
+            "cardName": "Aether Spellbomb",
+            "synergyType": "boucle",
+            "description": "Un renvoi par tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Détruit pour rien."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide la réserve."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : gagne toute partie longue",
+            "Dimir / Grixis Tempo & Disruption : chaque artefact contré revient"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un terrain incolore au début",
+            "Gruul / Jund Lands & Dark Depths : Wasteland et Strip Mine"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

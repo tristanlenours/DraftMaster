@@ -39,7 +39,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Crucible of Worlds est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Rejouez vos terrains depuis le cimetière.",
     "roles": [
       "synergy_enabler"
     ],
@@ -47,10 +47,10 @@
     "ceilingRating": 1.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.2,
+      "parity": 4.2,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -140,20 +140,53 @@
         "recursion-land"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec Wasteland ou Strip Mine, l'adversaire n'a plus de terrains. Avec une fetchland, un terrain garanti chaque tour. Sans l'un des deux, trois manas pour très peu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Commencez par Wasteland si l'adversaire a peu de terrains, sinon par une fetchland. Ne la prenez qu'après deux ou trois terrains qui se sacrifient.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "F",
-            "winrateOrScore": "Score 6.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Strip Mine",
+            "synergyType": "verrou",
+            "description": "Un terrain détruit par tour."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "verrou",
+            "description": "Même chose, contre les non-base."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Un Élémental par fetchland rejouée."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "asymétrie",
+            "description": "Vous seul reconstruisez."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Aucun terrain n'y arrive."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide tout le stock."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul / Jund Lands & Dark Depths : gagne le miroir",
+            "Mono-Green Ramp & Natural Order : détruit leur mana de terrain"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop lente",
+            "Mono-Blue / Colorless Artifacts & Tinker : leur mana n'en dépend pas"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -171,10 +204,58 @@
         "recursion"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Temur toucheterre. Soutien pour Golgari Dark Depths. Crucible of Worlds · MPS 11 · EN.",
+      "analysis": "Avec Wasteland ou Strip Mine, l'adversaire n'a plus de terrains. Avec une fetchland, un terrain garanti chaque tour. Sans l'un des deux, trois manas pour très peu.",
       "tier": "F",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Commencez par Wasteland si l'adversaire a peu de terrains, sinon par une fetchland. Ne la prenez qu'après deux ou trois terrains qui se sacrifient.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "verrou",
+            "description": "Un terrain détruit par tour."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "verrou",
+            "description": "Même chose, contre les non-base."
+          },
+          {
+            "cardName": "Titania, Protector of Argoth",
+            "synergyType": "terrains",
+            "description": "Un Élémental par fetchland rejouée."
+          },
+          {
+            "cardName": "Armageddon",
+            "synergyType": "asymétrie",
+            "description": "Vous seul reconstruisez."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Aucun terrain n'y arrive."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Vide tout le stock."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : le verrou se referme",
+            "Temur toucheterre : gagne le miroir",
+            "Ramp et Natural Order : détruit leur mana de terrain"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lente",
+            "Tinker et artefacts : leur mana n'en dépend pas"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Creuset des mondes",

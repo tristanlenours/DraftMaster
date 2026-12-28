@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 49.0).",
+    "summary": "Une Nourriture, puis un Élan 3/3 par tour, ou la meilleure menace adverse réduite à l'état d'Élan.",
     "roles": [
       "bomb"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 9.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4.2,
+      "developing": 4.8,
+      "parity": 4.8,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -74,21 +74,58 @@
         "lifegain"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois manas pour une loyauté de six, un corps chaque tour et une réponse à toute créature ou artefact. Même Blightsteel devient un 3/3 ordinaire. Interdit presque partout, et l'un des meilleurs choix bicolores.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Table vide : une Nourriture, puis un Élan au tour suivant. Table occupée : transformez la menace. L'échange du -5 prend une créature sans rien perdre.",
+        "keySynergies": [
           {
-            "colors": [
-              "G",
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A+",
-            "winrateOrScore": "Score 49.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Birds of Paradise",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "artefact",
+            "description": "Un Mox inutile devient un 3/3."
+          },
+          {
+            "cardName": "Noble Hierarch",
+            "synergyType": "accélération",
+            "description": "Les deux couleurs au tour 2."
+          },
+          {
+            "cardName": "Delighted Halfling",
+            "synergyType": "protection",
+            "description": "Impossible à contrer."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Le seul moyen de le presser."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "À trouver au tour 2."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "exil",
+            "description": "Un mana ou deux pour l'effacer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : leur géant devient un Élan",
+            "Dimir / Grixis Reanimator : Griselbrand sans texte"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucune prise sur eux",
+            "Boros / Red Aggro & Initiative : s'ils ont deux tours d'avance"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -106,21 +143,76 @@
         "lifegain"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'une des cartes les plus dominantes de tout le cube : dès le tour 2 derrière un mana dork, Oko arrive avec une loyauté absurde (jusqu'à 6 dès son tour d'arrivée) et neutralise définitivement n'importe quelle créature ou artefact adverse en Élan 3/3. Il brise complètement le tour pivot T3.5 en gagnant des points de vie contre aggro, en éteignant les monstres de Reanimator/Sneak/Tinker (Blightsteel, Griselbrand, Kaldra) et en générant une pression infinie contre contrôle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Tour 2 ou 3 sur un plateau calme, utilisez +2 pour créer un jeton Nourriture et monter à 6 de loyauté (hors de portée de presque tous les sorts de dégâts directs), puis transformez cette Nourriture en Élan 3/3 au tour suivant via +1. Contre Reanimator, Tinker ou Stoneforge Mystic, gardez Oko en main ou prêt à faire +1 sur la menace adverse (Batterskull, Kaldra Compleat, Archon of Cruelty) pour lui retirer toutes ses capacités. N'oubliez pas que le -5 permet d'échanger un jeton Nourriture contre la meilleure créature adverse de force 3 ou moins.",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "accélérateur",
+            "description": "Permet de poser Oko au tour 2, prenant l'initiative avant que l'adversaire n'ait le mana pour un contre-sort ou un removal de planeswalker."
+          },
+          {
+            "cardName": "Gilded Goose",
+            "synergyType": "moteur_nourriture",
+            "description": "Joue Oko tour 2 et fournit des jetons Nourriture supplémentaires à transformer immédiatement en Élans 3/3."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "synergie_artefact",
+            "description": "Transforme chaque jeton Nourriture généré par le +2 d'Oko en source de mana bleu supplémentaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "U"
             ],
-            "archetype": "SIMIC RAMP GOODSTUFF",
+            "archetype": "Green Ramp & Natural Order",
             "grade": "A+",
             "winrateOrScore": "Score 49.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pilier absolu de l'archétype : stabilise dès T2, neutralise toute menace et gagne seul les parties d'attrition."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "G"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A+",
+            "winrateOrScore": "Score 49.0",
+            "comment": "Splash vert ultra-rentable qui apporte gestion universelle d'artefacts/créatures et gain de vie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "anti_planeswalker",
+            "description": "Arrive avec la célérité et inflige des blessures de combat à Oko dès qu'elle touche le joueur, contournant ses bloqueurs 3/3 grâce au contact mortel et à la vigilance."
+          },
+          {
+            "cardName": "Assassin's Trophy",
+            "synergyType": "removal_polyvalent",
+            "description": "Élimine Oko proprement en éphémère pour 2 manas malgré sa loyauté colossale."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "anti_planeswalker",
+            "description": "Force le sacrifice d'Oko en éphémère pour deux manas, ignorant totalement son compteur de loyauté."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (transforme Monolithes, Wurmcoil et Blightsteel Colossus en simples 3/3)",
+            "Boros Aggro & Equipment (gain de vie via Nourriture, bloqueurs 3/3 et neutralisation de Jitte/Kaldra)"
+          ],
+          "unfavorable": [
+            "Azorius Control (Counterspell, Mana Drain et Force of Will peuvent l'empêcher de toucher la table)",
+            "Gruul Haste & Stompy (les menaces à célérité comme Questing Beast et Minsc & Boo peuvent le punir s'il arrive tard)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -135,10 +227,63 @@
         "repeatable-token-generator"
       ],
       "scoreModifier": 0,
-      "analysis": "Oko, Thief of Crowns · ELD 271 · EN.",
+      "analysis": "Trois manas pour une loyauté de six, un corps chaque tour et une réponse à toute créature ou artefact. Même Blightsteel devient un 3/3 ordinaire. Interdit presque partout, et l'un des meilleurs choix bicolores.",
       "tier": "A+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Table vide : une Nourriture, puis un Élan au tour suivant. Table occupée : transformez la menace. L'échange du -5 prend une créature sans rien perdre.",
+        "keySynergies": [
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "accélération",
+            "description": "Au tour 2."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "artefact",
+            "description": "Un Mox inutile devient un 3/3."
+          },
+          {
+            "cardName": "Noble Hierarch",
+            "synergyType": "accélération",
+            "description": "Les deux couleurs au tour 2."
+          },
+          {
+            "cardName": "Delighted Halfling",
+            "synergyType": "protection",
+            "description": "Impossible à contrer."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Le seul moyen de le presser."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "À trouver au tour 2."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "exil",
+            "description": "Un mana ou deux pour l'effacer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker et artefacts : leur géant devient un Élan",
+            "Réanimation : Griselbrand sans texte",
+            "Contrôle Azorius : une menace par tour"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucune prise sur eux",
+            "Gobelins et jetons : s'ils ont deux tours d'avance"
+          ]
+        }
+      }
     }
   }
 }

@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Quatre dégâts volants pour trois manas, puis encore quatre plus tard.",
     "roles": [
       "premium_removal"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.2,
+      "developing": 4.4,
+      "parity": 4.2,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,75 @@
         "more-expensive-than-mv"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Un « sort de brûlure sur pattes » qui frappe pour 4 dégâts dans les airs dès le tour 3 puis revient une seconde fois via Unearth pour {4}{R}. Dans cedric_cube, son double coût rouge ({1}{R}{R}) et sa fragilité extrême en font une carte très étroite, réservée aux decks Mono-Rouge ou Rakdos/Boros très agressifs qui cherchent du reach contre des tables lentes ou chargées de planeswalkers. Son intérêt principal réside dans sa réutilisation depuis le cimetière, mais le rythme interactif du cube punit sévèrement un 3-drop qui se sacrifie tout seul.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le au tour 3 pour infliger 4 dégâts dans les airs ou abattre un planeswalker fraîchement posé, puis sacrifiez-le avant l'étape de fin si vous avez un outlet (Goblin Bombardment, Broadside Bombardiers, Falkenrath Aristocrat) afin de ne rien gaspiller. Vous pouvez également le défausser volontairement à Faithless Looting ou Seasoned Pyromancer pour ne payer que son coût d'Unearth en fin de partie (attention : Unearth se joue uniquement en rituel). Méfiez-vous des bloqueurs volants en Flash comme Brazen Borrower ou Vendilion Clique qui vous feraient perdre la carte pour rien.",
+        "keySynergies": [
+          {
+            "cardName": "Broadside Bombardiers",
+            "synergyType": "payoff",
+            "description": "Après son attaque aérienne, sacrifiez Hell's Thunder à la Vantardise pour 5 dégâts supplémentaires (2 + 3) avant qu'il ne disparaisse à l'étape de fin."
+          },
+          {
+            "cardName": "Faithless Looting",
+            "synergyType": "enabler",
+            "description": "Permet de le défausser tôt pour filtrer votre main tout en gardant ses 4 dégâts d'Unearth en réserve au cimetière."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "engine",
+            "description": "Transforme la créature vouée au sacrifice en 1 dégât supplémentaire après l'étape de dégâts de combat."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "D-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Reach aérien correct pour finir un contrôle ou tuer un planeswalker, mais son coût {1}{R}{R} et son sacrifice limitent son impact."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "D",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Peut être sacrifié après le combat à Goblin Bombardment ou Broadside Bombardiers, puis ramené par Unearth."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile Hell's Thunder avant les dégâts de combat, vous privant à la fois des 4 dégâts et de la capacité Unearth."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "counter",
+            "description": "Bloqueur volant avec le contact mortel qui encaisse l'attaque pour 2 manas et vous fait perdre tout votre tempo."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Exile Hell's Thunder du cimetière avant que vous puissiez activer Unearth tout en regagnant des points de vie."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control, où la célérité aérienne et l'Unearth punissent les tours passés engagés pour un planeswalker.",
+            "Green Ramp & Natural Order, souvent dépourvu de bloqueurs volants avant le tour 5."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption, rempli de bloqueurs volants (Baleful Strix, Brazen Borrower) et d'anti-bêtes instantanés.",
+            "Golgari Rock & Survival, capable d'exiler le cimetière (Scavenging Ooze, Deathrite Shaman) et de gagner la guerre d'usure."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

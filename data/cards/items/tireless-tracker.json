@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
+    "summary": "Une 3/2 qui donne un Indice à chaque terrain et grandit à mesure qu'on les ouvre.",
     "roles": [
       "card_advantage"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 2.2,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4.6,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,47 @@
         "sacrifice-matters"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Chaque terrain devient une carte différée, chaque fetchland en donne deux. Laissée en vie deux tours, la partie d'attrition est gagnée. Elle est lente face aux combos, mais aucun deck vert équitable ne la refuse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Attendez le tour 4 pour la poser avec un terrain et repartir avec un Indice garanti. Ouvrez les Indices à la fin du tour adverse.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D+",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Windswept Heath",
+            "synergyType": "landfall",
+            "description": "Deux Indices pour un seul terrain joué."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "landfall",
+            "description": "Une fetchland par tour, deux Indices par tour."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Chaque Indice produit du mana bleu."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux d'endurance avant le premier marqueur."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Chaque Indice ouvert déclenche une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : chaque échange vous favorise"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lente",
+            "Boros / Red Aggro & Initiative : pas le temps d'ouvrir les Indices"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -192,10 +219,52 @@
         "sacrifice-matters"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Temur toucheterre. Tireless Tracker · SLD 1094 · EN.",
+      "analysis": "Chaque terrain devient une carte différée, chaque fetchland en donne deux. Laissée en vie deux tours, la partie d'attrition est gagnée. Elle est lente face aux combos, mais aucun deck vert équitable ne la refuse.",
       "tier": "C-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Attendez le tour 4 pour la poser avec un terrain et repartir avec un Indice garanti. Ouvrez les Indices à la fin du tour adverse.",
+        "keySynergies": [
+          {
+            "cardName": "Windswept Heath",
+            "synergyType": "landfall",
+            "description": "Deux Indices pour un seul terrain joué."
+          },
+          {
+            "cardName": "Crucible of Worlds",
+            "synergyType": "landfall",
+            "description": "Une fetchland par tour, deux Indices par tour."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefact",
+            "description": "Chaque Indice produit du mana bleu."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Deux d'endurance avant le premier marqueur."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Chaque Indice ouvert déclenche une flèche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : ils ne suivent pas le rythme de pioche",
+            "Tempo Dimir : chaque échange vous favorise"
+          ],
+          "unfavorable": [
+            "Grixis Storm : trop lente",
+            "Gobelins et jetons : pas le temps d'ouvrir les Indices"
+          ]
+        }
+      }
     }
   }
 }

@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.0).",
+    "summary": "Un artefact en X qui grandit pour un mana et laisse une armée de Thopters.",
     "roles": [
       "engine"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3,
+      "developing": 4,
+      "parity": 4.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,52 @@
         "splits-on-death"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un corps à deux manas ou un géant en fin de partie, et chaque marqueur devient un Thopter volant à sa mort. Les removals destructeurs ne règlent donc rien. Une menace adaptée à toutes les courbes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2 en 1/1, puis un marqueur par tour avec le mana en trop. Avec un moyen de sacrifier, il se change en volants au bon moment.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Autant de dégâts et de Thopters que de marqueurs."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Mana infini, donc taille infinie."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X énorme au tour 5."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefacts",
+            "description": "Chaque Thopter donne du mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Aucun Thopter."
+          },
+          {
+            "cardName": "Unexpectedly Absent",
+            "synergyType": "exil",
+            "description": "Même résultat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : jamais mort en main"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : trop d'exils",
+            "Izzet / Grixis Storm : lent"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +132,72 @@
         "splits-on-death"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version Godzilla de Hangarback Walker, Mechagodzilla, Battle Fortress est une menace incolore ultra-modulable qui s'insère dans n'importe quel deck du cube. Il comble tous les trous de courbe (1/1 au tour 2, 2/2 au tour 4) et résiste brillamment aux sweepers et removals de destruction en explosant en une nuée de Thoptères volants.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-le souvent dès le tour 2 pour X=1 afin de le gonfler à chaque fin de tour adverse avec son activation à {1}. Contre les decks blancs riches en exil (Swords to Plowshares, Solitude, Skyclave Apparition), évitez d'y investir trop de mana sans un outlet de sacrifice permettant de le tuer en réponse pour sécuriser vos Thoptères.",
+        "keySynergies": [
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "engine",
+            "description": "Équiper les Thoptères 1/1 créés à sa mort convertit chaque marqueur accumulé en 2 cartes piochées pour {1}."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Permet de sacrifier Mechagodzilla en réponse à un exil pour garantir les Thoptères, puis de sacrifier tous les jetons en dégâts directs."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "ramp",
+            "description": "Transforme Mechagodzilla et chacun des Thoptères artefacts qu'il produit en sources de mana bleu."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "B",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Artefact flexible qui protège vos planeswalkers, alimente Urza et se sacrifie volontiers sur Tinker."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Excellente source de corps multiples pour Skullclamp et Goblin Bombardment."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exile",
+            "description": "L'exil contourne le déclencheur de mort et vous prive intégralement des jetons Thoptères pour un seul mana."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "exile",
+            "description": "Exile Mechagodzilla sans déclencher sa mort (coût de mana 0 donc toujours éligible) et ne rend même pas de jeton Illusion si l'Apparition quitte le jeu."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "theft",
+            "description": "Vole l'artefact avant qu'il ne meure, retournant tous vos marqueurs +1/+1 et les futurs Thoptères contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock et Azorius/Orzhov basés sur la destruction (Damnation, Wrath of God, Terminate), qui ne font que multiplier vos volants."
+          ],
+          "unfavorable": [
+            "Azorius Blink & Control riche en exils (Swords to Plowshares, Solitude, Skyclave Apparition) et Izzet avec Dack Fayden."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -130,10 +214,140 @@
         "splits-on-death"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Selesnya et mana infini. Mechagodzilla, Battle Fortress (Hangarback Walker) · PLG20 2 · EN.",
+      "analysis": "Un corps à deux manas ou un géant en fin de partie, et chaque marqueur devient un Thopter volant à sa mort. Les removals destructeurs ne règlent donc rien. Une menace adaptée à toutes les courbes.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2 en 1/1, puis un marqueur par tour avec le mana en trop. Avec un moyen de sacrifier, il se change en volants au bon moment.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Autant de dégâts et de Thopters que de marqueurs."
+          },
+          {
+            "cardName": "Devoted Druid",
+            "synergyType": "combo",
+            "description": "Mana infini, donc taille infinie."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Un X énorme au tour 5."
+          },
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "artefacts",
+            "description": "Chaque Thopter donne du mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Aucun Thopter."
+          },
+          {
+            "cardName": "Unexpectedly Absent",
+            "synergyType": "exil",
+            "description": "Même résultat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un balayage laisse des volants",
+            "Tempo Dimir : jamais mort en main"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : trop d'exils",
+            "Grixis Storm : lent"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "C-",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Mechagodzilla, Battle Fortress s'adapte à votre mana : une 1/1 pour deux manas, une 2/2 pour quatre, une 3/3 pour six, et elle grandit chaque tour pour un mana. Quand elle meurt, chaque marqueur devient un Thopter volant, ce qui dissuade les removals par destruction. C'est un artefact incolore : tout deck peut la jouer.",
+      "pedagogy": {
+        "howToPlay": "Posez-la tôt et faites-la grandir quand il vous reste un mana, surtout pendant le tour adverse. N'attaquez pas trop vite : sa menace est de mourir au bon moment. Avec un moyen de sacrifice, transformez-la en Thopters quand l'adversaire essaie de l'exiler.",
+        "keySynergies": [
+          {
+            "cardName": "Oni-Cult Anvil",
+            "synergyType": "Sacrifice",
+            "description": "La sacrifier en réponse à un exil donne un Thopter par marqueur, plus un Construct."
+          },
+          {
+            "cardName": "Thopter Engineer",
+            "synergyType": "Célérité",
+            "description": "Lui permet d'engager pour grandir dès son arrivée."
+          },
+          {
+            "cardName": "Improvised Club",
+            "synergyType": "Sacrifice",
+            "description": "4 dégâts à la cible de votre choix et une petite armée volante."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Artifacts & Sacrifice",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Le meilleur contexte : artefact, sacrifice et jetons."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Noncreature Spells & Artifacts",
+            "grade": "B",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Utilise le mana qui reste et protège des échanges."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "B-",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Un X plus grand grâce à l'accélération."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Exil",
+            "description": "L'exile sans laisser un seul Thopter."
+          },
+          {
+            "cardName": "Boomerang Basics",
+            "synergyType": "Rebond",
+            "description": "Tous les marqueurs disparaissent pour un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Orzhov Recursion & ETB Grind : leurs removals par destruction vous donnent des volants."
+          ],
+          "unfavorable": [
+            "Contre Azorius Fliers & Bounce Value : exil et rebond évitent sa capacité de mort."
+          ]
+        }
+      },
+      "metaBonus": 0,
+      "metaRole": "neutral"
     }
   }
 }

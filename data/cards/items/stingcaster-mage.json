@@ -45,7 +45,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Reality Fracture (2026) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1380, 4878 picks).",
+    "summary": "Une 2/1 célérité qui relance un éphémère ou un rituel du cimetière.",
     "roles": [
       "beater"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.7,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 3.2,
-      "developing": 2.9,
-      "parity": 2.6,
-      "behind": 2.3
+      "opening": 2.6,
+      "developing": 4.2,
+      "parity": 4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -72,10 +72,63 @@
         "recursion-instant"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Snapcaster Mage en rouge : pas d'éclair, mais deux dégâts tout de suite. Les sorts à un mana sont les meilleurs compagnons. En Storm, elle relance un rituel pour un mana de plus.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attendez trois manas avec un sort léger au cimetière. Attaquez si la voie est libre.",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "relance",
+            "description": "Cinq dégâts pour trois manas."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "relance",
+            "description": "Un tour et deux attaques."
+          },
+          {
+            "cardName": "Seething Song",
+            "synergyType": "relance",
+            "description": "Cinq manas pour cinq, et un sort de plus."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Un second sort relancé."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse au ciblage."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Rien à relancer."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : même rythme, avec une menace",
+            "Roues & Punition de Pioche : un sort et des dégâts",
+            "Gruul / Jund Lands & Dark Depths : pression"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une endurance de 1",
+            "Azorius Blink / Value : bons bloqueurs"
+          ]
+        }
+      }
     }
   }
 }

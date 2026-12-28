@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 16.0).",
+    "summary": "Détruit une créature pour deux manas, ou toutes pour quatre.",
     "roles": [
       "premium_removal"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 2.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 2.8,
+      "developing": 3.8,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,48 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le removal du tour 2 et la colère du tour 4 dans une seule carte. Dans un deck blanc et noir, c'est le meilleur sort de contrôle. Dans un seul des deux, la moitié du texte manque.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contre l'aggro, gardez-la pour quatre manas si la vie le permet. La surcharge ne cible pas : la défense talismanique ne protège de rien.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 16.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Bitterblossom",
+            "synergyType": "contrôle",
+            "description": "Des jetons reviennent après le balayage."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Une colère au tour adverse."
+          },
+          {
+            "cardName": "Liliana, the Last Hope",
+            "synergyType": "contrôle",
+            "description": "Finit les survivants."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "persistance",
+            "description": "Revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : elfe ou toute la table",
+            "Boros / Red Aggro & Initiative : quatre manas et c'est réglé",
+            "Dimir / Grixis Reanimator : deux manas contre un géant"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : aucune cible"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,73 +132,66 @@
         "card-names"
       ],
       "scoreModifier": 8,
-      "analysis": "Couteau suisse noir à 2 manas, Collective Brutality combine défausse ciblée (éphémère/rituel), removal à -2/-2 et drain de 2 points de vie, avec une Escalade qui transforme vos cartes mortes en tempo. C'est une carte de premier plan en Dimir Reanimator, où défausser Griselbrand ou Archon of Cruelty pour payer l'Escalade tout en retirant un contre-sort adverse est un coup de maître avant le tour pivot T3-T4. Hors synergie cimetière, elle reste un excellent outil anti-aggro et anti-contrôle très flexible.",
+      "analysis": "Damn réunit deux sorts en un : un removal sans condition pour deux manas noirs, et un balayage complet pour quatre manas dont deux blancs. Dans un deck blanc-noir, elle n'est jamais une mauvaise pioche. Dans un deck noir sans blanc, elle reste un très bon removal en rituel.",
       "pedagogy": {
-        "howToPlay": "N'escaladez pas systématiquement : défausser des cartes sans synergie cimetière vous met en retard de ressources si vous ne gagnez pas sur le tempo. Contre les decks bleus, méfiez-vous des contre-sorts car la défausse d'Escalade est payée en coût supplémentaire et sera perdue si le sort est contré. Contre Boros Aggro, choisir les modes -2/-2 et drain de 2 PV (en défaussant un terrain en trop) retourne souvent la course aux PV.",
-        "keySynergies": [
-          {
-            "cardName": "Griselbrand",
-            "synergyType": "Combo",
-            "description": "Paye l'Escalade gratuitement en se plaçant au cimetière tout en ouvrant la voie face aux contre-sorts ou hatebears."
-          },
-          {
-            "cardName": "Reanimate",
-            "synergyType": "Combo",
-            "description": "Collective Brutality retire Counterspell ou Containment Priest et remplit le cimetière pour un Reanimate sûr."
-          },
-          {
-            "cardName": "Bloodghast",
-            "synergyType": "Synergie",
-            "description": "Sert de munition gratuite pour l'Escalade avant de revenir en jeu sur votre prochain terrain."
-          }
-        ],
+        "howToPlay": "En début de partie, n'hésitez pas à l'utiliser sur la créature qui vous met en danger. Si vous avez déjà des removals en main, gardez-la pour la surcharge, qui ne cible pas et passe donc outre la défense talismanique. Développez alors des planeswalkers ou des terrains-créatures plutôt que des créatures.",
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A-",
+            "winrateOrScore": "Score 16.0",
+            "comment": "Le seul deck qui utilise pleinement les deux moitiés."
+          },
           {
             "colors": [
               "U",
               "B"
             ],
-            "archetype": "Dimir Reanimator",
-            "grade": "A-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B",
             "winrateOrScore": "Score 16.0",
-            "comment": "Défausse votre monstre au cimetière tout en retirant le contre-sort ou la Containment Priest adverse !"
+            "comment": "Un removal à deux manas, sans l'option de balayage."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Sorin, Lord of Innistrad",
+            "synergyType": "Planeswalker",
+            "description": "Survit au balayage et repeuple aussitôt votre côté de la table."
           },
           {
-            "colors": [
-              "B",
-              "R"
-            ],
-            "archetype": "Rakdos Sacrifice & Recursive Threats",
-            "grade": "B+",
-            "winrateOrScore": "Score 16.0",
-            "comment": "Convertit Bloodghast ou Gravecrawler en drain, removal et disruption dès le T2."
+            "cardName": "Shambling Vent",
+            "synergyType": "Terrain-créature",
+            "description": "N'est pas une créature quand vous balayez, et attaque ensuite sur une table vide."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Récursion",
+            "description": "Le flashback reconstruit une armée après la surcharge."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Counterspell",
-            "synergyType": "Contre",
-            "description": "Contrer une Collective Brutality escaladée provoque un 2-pour-1 ou 3-pour-1 immédiat puisque la défausse est un coût."
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Donne la protection contre le noir et fait échouer la version ciblée."
           },
           {
-            "cardName": "Force of Negation",
-            "synergyType": "Contre",
-            "description": "Punit gratuitement une Escalade ambitieuse en début de partie tout en exilant le sort."
-          },
-          {
-            "cardName": "Daze",
-            "synergyType": "Contre",
-            "description": "Bloque le sort au tour 2 si vous vous engagez totalement, vous faisant perdre à la fois le sort et les cartes défaussées."
+            "cardName": "Selfless Spirit",
+            "synergyType": "Protection",
+            "description": "Rend l'armée adverse indestructible et annule la surcharge."
           }
         ],
         "matchups": {
           "favorable": [
-            "Contre Boros Aggro et Izzet Spells où les trois modes (tuer une créature, retirer un burn/contre, gagner 2 PV) sont tous pertinents",
-            "Contre Green Ramp en tuant un mana dork T2 tout en défaussant Natural Order ou un sort de ramp"
+            "Contre Selesnya Tokens & Anthems : la surcharge efface plusieurs tours de développement."
           ],
           "unfavorable": [
-            "Contre Azorius Control si vous escaladez dans un contre-sort ouvert",
-            "Contre Gruul Haste dont les menaces à 3+ d'endurance survivent au -2/-2"
+            "Contre Azorius Control : peu de créatures à viser, et deux moitiés en rituel."
           ]
         }
       },
@@ -187,10 +208,53 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Damn · MH2 396 · EN.",
+      "analysis": "Le removal du tour 2 et la colère du tour 4 dans une seule carte. Dans un deck blanc et noir, c'est le meilleur sort de contrôle. Dans un seul des deux, la moitié du texte manque.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Contre l'aggro, gardez-la pour quatre manas si la vie le permet. La surcharge ne cible pas : la défense talismanique ne protège de rien.",
+        "keySynergies": [
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "contrôle",
+            "description": "Des jetons reviennent après le balayage."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Une colère au tour adverse."
+          },
+          {
+            "cardName": "Liliana, the Last Hope",
+            "synergyType": "contrôle",
+            "description": "Finit les survivants."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "persistance",
+            "description": "Revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : elfe ou toute la table",
+            "Gobelins et jetons : quatre manas et c'est réglé",
+            "Réanimation : deux manas contre un géant"
+          ],
+          "unfavorable": [
+            "Grixis Storm : aucune cible",
+            "Contrôle Azorius : peu de créatures"
+          ]
+        }
+      }
     }
   }
 }

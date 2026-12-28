@@ -38,7 +38,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 21.0).",
+    "summary": "Une créature du cimetière repiochée chaque tour : les longues parties sont à vous.",
     "roles": [
       "mana_ramp"
     ],
@@ -46,10 +46,10 @@
     "ceilingRating": 4.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 3.2,
+      "developing": 3,
+      "parity": 5,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -66,20 +66,75 @@
         "cycle-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terrain légendaire utilitaire capable de remettre chaque tour une créature du cimetière au-dessus de votre bibliothèque pour {1}{B}. Dans un cube orienté midrange et attrition, Volrath's Stronghold transforme n'importe quelle créature à effet d'arrivée (ETB) ou d'Évocation en moteur de card advantage inépuisable en fin de partie. Son coût d'opportunité est réel — elle ne produit que du mana incolore et remplace votre pioche naturelle — mais elle verrouille les parties longues.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez toujours Volrath's Stronghold à la fin du tour adverse ou durant votre étape d'entretien (avant votre étape de pioche) afin de ne pas révéler votre choix trop tôt ni risquer un effet de mélange involontaire. Privilégiez les créatures qui se remplacent en piochant (Baleful Strix, Mulldrifter) : elles annulent totalement le défaut de « sauter » une pioche naturelle. Attention à ne pas la compter comme une source de mana noir dans votre construction de deck.",
+        "keySynergies": [
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "synergy",
+            "description": "Remise au-dessus de la bibliothèque puis rejouée, elle vous fait piocher une nouvelle carte tout en offrant un bloqueur contact mortel infini."
+          },
+          {
+            "cardName": "Shriekmaw",
+            "synergyType": "combo",
+            "description": "Lancé pour son coût d'Évocation {1}{B}, il détruit une créature non-artefact non-noire puis est remonté chaque tour par Volrath's Stronghold."
+          },
+          {
+            "cardName": "Mulldrifter",
+            "synergyType": "synergy",
+            "description": "Son Évocation à {2}{U} se combine avec Stronghold pour piocher deux cartes tous les tours en fin de partie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Recyclage infini de créatures utilitaires ou à ETB dans les guerres d'usure contre midrange et contrôle."
+          },
+          {
+            "colors": [
+              "B",
+              "G"
+            ],
+            "archetype": "Golgari Rock & Survival",
+            "grade": "C+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Complète les moteurs de cimetière en remontant des menaces clés ou des créatures de gestion à chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Réponse propre à un terrain utilitaire qui peut gagner une partie longue à lui seul."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile vos créatures au lieu de les envoyer au cimetière, privant totalement Volrath's Stronghold de cibles."
+          },
+          {
+            "cardName": "Scavenging Ooze",
+            "synergyType": "counter",
+            "description": "Exile la créature ciblée en réponse à l'activation de Stronghold, faisant échouer la capacité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle (Azorius) et Midrange d'usure (Orzhov, Golgari) : rend vos meilleures menaces impossibles à éliminer définitivement.",
+            "Decks sans exil de cimetière : transforme chaque échange 1-pour-1 en avantage à long terme."
+          ],
+          "unfavorable": [
+            "Aggro rapide (Boros, Gruul) : ne produit que du mana incolore et son activation est trop lente avant le tour 5.",
+            "Combo rapide (Reanimator, Sneak/Show) : n'interagit pas avec un kill T2-T3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

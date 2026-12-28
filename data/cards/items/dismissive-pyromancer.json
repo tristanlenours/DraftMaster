@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.5).",
+    "summary": "Un tri de main par tour, puis quatre dégâts sur une créature.",
     "roles": [
       "card_advantage"
     ],
@@ -53,8 +53,8 @@
     "tempoImpact": "medium",
     "quadrantStrengths": {
       "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "developing": 4,
+      "parity": 4.2,
       "behind": 3.4
     }
   },
@@ -72,20 +72,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Créature utilitaire polyvalente qui lisse vos pioches en début de partie tout en servant de removal à 4 dégâts autour du tour pivot (T3-T4). Dans ce cube, sa capacité de défausse-pioche alimente directement les plans cimetière (Reanimator, récursion, Flashback), tandis que son sacrifice gère des menaces majeures à 4 d'endurance comme Questing Beast ou Hero of Bladehold. Son principal défaut est sa lenteur : elle doit survivre un tour complet sans mal d'invocation avant d'activer l'une ou l'autre de ses capacités.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Activez sa capacité de pioche-défausse à la fin du tour adverse pour filtrer vos terrains excédentaires ou envoyer une cible de réanimation au cimetière tout en gardant votre mana ouvert. Gardez toujours en tête son mode sacrifice à {2}{R} : il peut tuer une créature à 4 d'endurance en éphémère, voire servir de réponse après avoir déclaré un blocage pour rentabiliser un combat perdu d'avance.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Moteur de défausse",
+            "description": "Permet de défausser Griselbrand ou Archon of Cruelty à la fin du tour adverse pour le réanimer immédiatement à votre tour."
+          },
+          {
+            "cardName": "Bloodghast",
+            "synergyType": "Défausse gratuite",
+            "description": "Défausser Bloodghast ou Gravecrawler transforme la capacité de filtrage en véritable pioche gratuite."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Valeur depuis le cimetière",
+            "description": "Défausser un sort avec Flashback comme Lingering Souls génère un pur avantage de cartes."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
             "winrateOrScore": "Score 20.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent filtre de main qui défausse vos créatures récursives tout en gardant un removal à 4 dégâts en réserve."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "C",
+            "winrateOrScore": "Score 20.5",
+            "comment": "En splash rouge (Grixis/Rakdos), sert de moteur de défausse répétable qui gère aussi les hatebears."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Tempo instantané",
+            "description": "L'élimine avant qu'elle ne perde son mal d'invocation, ne lui laissant aucune valeur."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punit la pioche",
+            "description": "Chaque activation de sa capacité de pioche déclenche Orcish Bowmasters pour 1 dégât et un marqueur Amass."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Blocage de pioche",
+            "description": "Empêche d'utiliser sa capacité de filtrage pendant votre propre tour, réduisant drastiquement son utilité."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy (les 4 dégâts gèrent proprement Questing Beast, Bloodbraid Elf ou Glorybringer)",
+            "Orzhov Midrange & Recursion (le filtrage aide à gagner la guerre d'usure et les 4 dégâts gèrent la plupart des menaces intermédiaires)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (souffre face aux removals rapides et à Orcish Bowmasters qui punit sa pioche)",
+            "Azorius Control (trop lente et son mode 4 dégâts sur créature manque souvent de cibles pertinentes)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

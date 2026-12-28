@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 41.0).",
+    "summary": "Un mana pour prendre une carte à trois manas ou moins, sans perdre de points de vie.",
     "roles": [
       "bomb"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4,
+      "developing": 3.4,
+      "parity": 2.2,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,48 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un cube de Mox, de sorts à un mana et de pièces de combo légères, presque tout ce qui compte au début tombe sous la limite. Force of Will et les monstres y échappent : gardez cette idée en tête contre le bleu. Une très bonne carte de premier tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Premier tour, toujours. Prenez le Mox si la main est lente sans lui, la créature à deux manas sinon.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Dark Confidant",
+            "synergyType": "protection",
+            "description": "La voie est libre pour Bob au tour 2."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un mana, un Élémental, une information."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "exil",
+            "description": "La carte prise devient jouable gratuitement."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "coût",
+            "description": "Cinq manas : elle ne peut pas la prendre."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "dissimulation",
+            "description": "Cache la carte visée en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : tout leur deck tient sous trois manas",
+            "Izzet / Grixis Storm : retire le rituel ou le tuteur"
+          ],
+          "unfavorable": [
+            "Sneak Attack / Show and Tell / Flash : les monstres dépassent la limite",
+            "Boros / Red Aggro & Initiative : prend une carte mais aucun tempo"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -103,73 +131,73 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Édit à 1 mana qui contourne la défense talismanique, l'indestructible et la protection — des protections cruciales dans ce Cube face à True-Name Nemesis, Kaldra Compleat, Emrakul ou Geist of Saint Traft. Sa symétrie limite son utilisation aux decks Contrôle pauvres en créatures ou aux decks capables de sacrifier un jeton jetable.",
+      "analysis": "Défausse ciblée sans perte de vie qui touche l'immense majorité des cartes décisives avant le tour pivot T3.5 : mana rocks, cantrips, tuteurs, Reanimate, Show and Tell, Tinker, Stoneforge Mystic et tous les planeswalkers à 3 manas (Oko, Liliana, Dack Fayden, Teferi). Sa seule limite est d'ignorer les bombes à 4+ manas (Sneak Attack, Jace, Sheoldred, gros monstres).",
       "pedagogy": {
-        "howToPlay": "Jouez-le idéalement quand votre plateau est vide (avant de poser votre propre créature ou planeswalker) pour en faire un édit unilatéral à {B}. Contre Sneak Attack ou Show and Tell, il nettoie un monstre isolé au rituel, mais contre les decks à jetons, gardez-le en réserve ou nettoyez d'abord les petits corps.",
+        "howToPlay": "Lancez-la quasi systématiquement au tour 1 : c'est à ce moment qu'elle a le plus de cibles à valeur de mana 3 ou moins et qu'elle déraille la courbe adverse. Profitez de l'information sur les cartes à 4+ manas restées en main pour planifier vos contre-sorts ou vos removals des tours 3 et 4.",
         "keySynergies": [
           {
-            "cardName": "Ophiomancer",
-            "synergyType": "engine",
-            "description": "Génère un jeton Serpent 1/1 à chaque entretien, rendant le sacrifice totalement indolore de votre côté."
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "combo",
+            "description": "Exile le sort à 3 manas ou moins défaussé (Oko, Tinker, Show and Tell) pour le lancer gratuitement plus tard."
           },
           {
-            "cardName": "Liliana of the Veil",
+            "cardName": "Snapcaster Mage",
             "synergyType": "payoff",
-            "description": "S'intègre dans le même plan contrôle sans créatures qui empile les effets de sacrifice pour garder le plateau vide."
+            "description": "Recast Inquisition en milieu de partie pour retirer les dernières interactions adverses."
           },
           {
-            "cardName": "Bloodghast",
+            "cardName": "Orcish Bowmasters",
             "synergyType": "engine",
-            "description": "Se sacrifie sans regret avant de revenir gratuitement dès votre prochain terrain."
+            "description": "Duo emblématique de Dimir Tempo qui punit à la fois la main et le développement adverse dès les deux premiers tours."
           }
         ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A",
+            "winrateOrScore": "Score 41.0",
+            "comment": "Tour 1 idéal pour casser la courbe adverse et protéger vos menaces évasives sans perdre de points de vie."
+          },
           {
             "colors": [
               "W",
               "B"
             ],
             "archetype": "Orzhov Midrange & Recursion",
-            "grade": "C+",
+            "grade": "A",
             "winrateOrScore": "Score 41.0",
-            "comment": "Efficace dans les versions orientées planeswalkers et contrôle pour punir un monstre isolé dès le tour 1-2."
-          },
-          {
-            "colors": [
-              "B",
-              "U"
-            ],
-            "archetype": "Dimir Reanimator",
-            "grade": "C",
-            "winrateOrScore": "Score 41.0",
-            "comment": "Réponse économique à une créature solitaire adverse avant de poser votre propre monstre."
+            "comment": "Sécurise les premiers tours contre aggro comme contre combo tout en préservant vos points de vie."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Lingering Souls",
+            "cardName": "Sneak Attack",
             "synergyType": "counter",
-            "description": "Inonde la table de jetons Esprit 1/1 qui rendent l'édit complètement inoffensif face aux vraies menaces."
+            "description": "Valeur de mana de 4 : totalement hors de portée d'Inquisition of Kozilek."
           },
           {
-            "cardName": "Young Pyromancer",
+            "cardName": "Brainstorm",
             "synergyType": "counter",
-            "description": "Produit des jetons Élémental à la chaîne pour absorber le sacrifice."
+            "description": "Permet de cacher deux sorts clés à 3 manas ou moins sur le dessus de la bibliothèque en réponse."
           },
           {
-            "cardName": "Bitterblossom",
+            "cardName": "Sheoldred, the Apocalypse",
             "synergyType": "counter",
-            "description": "Un flux continu de jetons Peuple fée 1/1 neutralise définitivement Innocent Blood."
+            "description": "Avec son coût de 4 manas, elle échappe complètement à la défausse et punit les decks noirs/bleus."
           }
         ],
         "matchups": {
           "favorable": [
-            "Sneak Attack / Show and Tell et Dimir Reanimator : gère pour {B} un monstre solitaire même protégé ou indestructible (Emrakul, Kaldra Compleat).",
-            "Gruul Haste & Stompy : efficace contre un début de partie axé sur un seul gros attaquant (Questing Beast, Thrun)."
+            "Boros Aggro, Dimir Tempo et Izzet Spells : presque toute la main adverse coûte 3 manas ou moins, sans que vous perdiez de vie.",
+            "Tinker et Dimir Reanimator : retire les accélérateurs, tuteurs, Tinker, Entomb, Reanimate et Animate Dead."
           ],
           "unfavorable": [
-            "Selesnya Tokens, Boros Aggro et Rakdos Sacrifice : trop de petits corps ou de jetons à sacrifier à la place de la menace principale.",
-            "Izzet Spells & Tempo : Young Pyromancer rend la carte presque morte."
+            "Green Ramp et Sneak Attack : risque de manquer les grosses menaces et moteurs à 4+ manas en milieu de partie.",
+            "Azorius Control en fin de partie : mauvaise pioche tardive quand l'adversaire joue ses sweepers et planeswalkers à 4-5 manas."
           ]
         }
       },
@@ -189,10 +217,52 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Tempo Dimir, Golgari Dark Depths. Inquisition of Kozilek · 2X2 355 · EN.",
+      "analysis": "Dans un cube de Mox, de sorts à un mana et de pièces de combo légères, presque tout ce qui compte au début tombe sous la limite. Force of Will et les monstres y échappent : gardez cette idée en tête contre le bleu. Une très bonne carte de premier tour.",
       "tier": "A",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Premier tour, toujours. Prenez le Mox si la main est lente sans lui, la créature à deux manas sinon.",
+        "keySynergies": [
+          {
+            "cardName": "Dark Confidant",
+            "synergyType": "protection",
+            "description": "La voie est libre pour Bob au tour 2."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un mana, un Élémental, une information."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "exil",
+            "description": "La carte prise devient jouable gratuitement."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Will",
+            "synergyType": "coût",
+            "description": "Cinq manas : elle ne peut pas la prendre."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "dissimulation",
+            "description": "Cache la carte visée en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tempo Dimir : tout leur deck tient sous trois manas",
+            "Grixis Storm : retire le rituel ou le tuteur"
+          ],
+          "unfavorable": [
+            "Sneak and Show : les monstres dépassent la limite",
+            "Gobelins et jetons : prend une carte mais aucun tempo"
+          ]
+        }
+      }
     }
   }
 }

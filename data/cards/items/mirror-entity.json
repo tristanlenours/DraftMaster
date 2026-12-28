@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Mirror Entity est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Tout le mana du tour devient la taille de chaque créature.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.4,
+      "developing": 4.4,
+      "parity": 5,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -163,20 +163,75 @@
         "activated-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher explosif pour les stratégies go-wide (Selesnya Tokens, Boros Aggro) qui convertit une armée de jetons 1/1 ou de mana dorks en attaques létales dès le T4-T5. En dehors d'un plateau large ou d'un surplus de mana, son corps 1/1 pour 3 manas est toutefois très fragile autour du Tour Pivot (T3.5).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la idéalement quand vous disposez déjà de trois créatures prêtes à attaquer ou d'une protection, puis activez {X} après la déclaration des bloqueurs pour punir les blocs ou tuer sur le coup. Évitez d'activer {0} par erreur (toutes vos créatures meurent), sauf si vous cherchez volontairement des déclencheurs de mort.",
+        "keySynergies": [
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana-engine",
+            "description": "Génère suffisamment de mana avec vos jetons pour activer Mirror Entity à X=5 ou plus et conclure immédiatement."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "tokens",
+            "description": "Produit quatre jetons volants 1/1 que Mirror Entity transforme en menace aérienne létale."
+          },
+          {
+            "cardName": "Spectral Procession",
+            "synergyType": "tokens",
+            "description": "Trois esprits volants au T3 suivis de Mirror Entity mettent une pression aérienne difficile à bloquer."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "G",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B",
             "winrateOrScore": "Score 20.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher redoutable qui transforme mana dorks et jetons en attaque létale dès le T4-T5."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "C+",
+            "winrateOrScore": "Score 20.7",
+            "comment": "Permet de forcer les derniers dégâts avec un board large, mais son corps 1/1 reste fragile au T3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Élimine son corps 1/1 dès son entrée en jeu tout en laissant deux créatures sur le plateau."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "La tue pour un seul mana avant la phase de combat ou avant qu'elle ne puisse activer sa capacité."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "sweeper",
+            "description": "Nettoie simultanément Mirror Entity et l'armée de jetons dont elle dépend."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (menace de tuer en un seul tour dès que quelques jetons survivent)",
+            "Green Ramp & Natural Order (convertit vos mana dorks et jetons en attaques qui débordent les bloqueurs verts)"
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Recursive Threats (Goblin Bombardment et les pings rasent facilement son corps 1/1)",
+            "Dimir Tempo & Disruption (Orcish Bowmasters et les removals à 1 mana l'empêchent de rester en jeu)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

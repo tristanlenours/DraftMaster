@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Clever Impersonator est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Copie le meilleur permanent en jeu, quel que soit son type.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.8,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -160,20 +160,74 @@
         "copy"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Clever Impersonator est le clone le plus polyvalent du cube : pour 4 manas, il copie n'importe quel permanent non-terrain sur le champ de bataille — créature, planeswalker (46 dans le cube !), artefact (The One Ring, Batterskull, Blightsteel Colossus) ou enchantement (Survival of the Fittest, Sneak Attack). Comme il ne cible pas, il copie sans problème les menaces intouchables comme True-Name Nemesis ou Carnage Tyrant. Sa limite est inhérente aux clones : il dépend de la présence d'une cible de valeur sur le plateau au T4 et n'aide pas à se développer sur un board vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le précipitez pas sur une créature médiocre au T4 : attendez qu'un permanent majeur (planeswalker, gros artefact, titan, Sheoldred) arrive en jeu pour maximiser le différentiel de mana. Si vous copiez un planeswalker adverse (ex. Oko, Jace, Minsc & Boo), il arrive avec sa loyauté de départ complète et vous pouvez l'activer immédiatement ! Dans un deck blink, clignotez-le avec Ephemerate ou Flickerwisp pour le reconfigurer sur la nouvelle meilleure cible du board.",
+        "keySynergies": [
+          {
+            "cardName": "The One Ring",
+            "synergyType": "payoff",
+            "description": "Copier The One Ring vous donne un moteur de pioche monstrueux (note : la protection ne se déclenche pas car vous n'avez pas lancé The One Ring, mais la pioche reste énorme)."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Permet de clignoter Clever Impersonator pour copier un autre permanent plus menaçant ou réinitialiser la loyauté d'un planeswalker copié."
+          },
+          {
+            "cardName": "Oko, Thief of Crowns",
+            "synergyType": "payoff",
+            "description": "Copier un Oko adverse (ou un planeswalker non-légendaire/adverse) retourne immédiatement la bataille de valeur au T4."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Control",
+            "grade": "B-",
             "winrateOrScore": "Score 21.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Copie le meilleur planeswalker, The One Ring ou la plus grosse menace adverse (ou vôtre) sans cibler."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.4",
+            "comment": "Peut être clignoté plus tard pour changer de forme et copier un permanent encore plus fort au fil de la partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Un sort à 4 manas à vitesse de rituel se fait punir sévèrement par un contre-sort à 2 manas."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "counter",
+            "description": "Gère Clever Impersonator quelle que soit la nature du permanent qu'il a choisi de copier."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Empêche de le clignoter pour changer de copie en l'exilant à son retour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp, Tinker & Superfriends : regorgent de permanents coûteux (planeswalkers, titans, artefacts colossaux) à copier pour seulement 4 manas.",
+            "Sneak Attack / Show and Tell : peut copier un monstre posé par Show and Tell ou même Sneak Attack."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Rakdos Sacrifice : peu de cibles intéressantes à 4 manas et beaucoup trop lent pour stabiliser face à une courbe basse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.8).",
+    "summary": "Copie une créature chaque tour ; avec la bonne partenaire, une infinité de fois.",
     "roles": [
       "engine"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3,
+      "parity": 5,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -77,20 +77,67 @@
         "copy-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Kiki-Jiki, plus Restoration Angel ou Zealous Conscripts, et la partie est gagnée. Sans elles, copier une créature à effet d'arrivée chaque tour suffit à dominer. Le triple rouge et les cinq manas demandent un deck presque rouge.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne le posez pas dans un removal rouge évident : deux d'endurance. Avec la combo, activez à votre tour ; sans elle, copiez à la fin du tour adverse, puis encore au vôtre.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Restoration Angel",
+            "synergyType": "combo",
+            "description": "La copie fait clignoter Kiki-Jiki dégagé : infini."
+          },
+          {
+            "cardName": "Zealous Conscripts",
+            "synergyType": "combo",
+            "description": "La copie le dégage : infini, avec célérité."
+          },
+          {
+            "cardName": "Glamermite",
+            "synergyType": "combo",
+            "description": "La copie dégage Kiki-Jiki : infini, en volant."
+          },
+          {
+            "cardName": "Divining Duelist",
+            "synergyType": "combo",
+            "description": "Même boucle, et il trie quand Kiki-Jiki manque."
+          },
+          {
+            "cardName": "Imperial Recruiter",
+            "synergyType": "recherche",
+            "description": "Trouve Kiki-Jiki, puis se laisse copier."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "copies",
+            "description": "Quatre dégâts chaque tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse à l'activation, tout s'arrête."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire : renvoyé en main."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche et un Bolt, ou deux flèches."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : pas de removal à vitesse d'éphémère"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : cinq manas, deux d'endurance",
+            "Dimir / Grixis Tempo & Disruption : removals à un mana"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -108,10 +155,57 @@
         "copy-creature"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Blink et Kiki-Jiki. Soutien pour Gobelins et jetons. Kiki-Jiki, Mirror Breaker · TSR 346 · EN.",
+      "analysis": "Kiki-Jiki, plus Restoration Angel ou Zealous Conscripts, et la partie est gagnée. Sans elles, copier une créature à effet d'arrivée chaque tour suffit à dominer. Le triple rouge et les cinq manas demandent un deck presque rouge.",
       "tier": "B+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Ne le posez pas dans un removal rouge évident : deux d'endurance. Avec la combo, activez à votre tour ; sans elle, copiez à la fin du tour adverse, puis encore au vôtre.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "combo",
+            "description": "La copie fait clignoter Kiki-Jiki dégagé : infini."
+          },
+          {
+            "cardName": "Zealous Conscripts",
+            "synergyType": "combo",
+            "description": "La copie le dégage : infini, avec célérité."
+          },
+          {
+            "cardName": "Imperial Recruiter",
+            "synergyType": "recherche",
+            "description": "Trouve Kiki-Jiki, puis se laisse copier."
+          },
+          {
+            "cardName": "Fury",
+            "synergyType": "copies",
+            "description": "Quatre dégâts chaque tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse à l'activation, tout s'arrête."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche et un Bolt, ou deux flèches."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une fenêtre suffit",
+            "Ramp et Natural Order : pas de removal à vitesse d'éphémère"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : cinq manas, deux d'endurance",
+            "Tempo Dimir : removals à un mana"
+          ]
+        }
+      }
     }
   }
 }

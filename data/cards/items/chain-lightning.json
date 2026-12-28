@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 38.0).",
+    "summary": "Trois dégâts pour un mana, en rituel.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 6.9,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 4.2,
+      "developing": 4,
+      "parity": 3.2,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,53 @@
         "chain-spell"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Presque Lightning Bolt : la vitesse de rituel est le seul vrai défaut, la copie adverse à deux rouges arrive rarement. L'aggro rouge en veut autant que possible. Les decks plus lents aussi, pour survivre aux premiers tours.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contre un deck rouge avec deux manas ouverts, méfiez-vous de la copie. Sinon, jouez-la comme une Foudre pendant votre tour.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 38.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "prouesse",
+            "description": "Quatre dégâts pour un mana."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un Élémental en plus."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Le flash-back coûte un mana, mais à votre tour."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Dégage la route."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "copie",
+            "description": "Un adversaire rouge peut vous la renvoyer."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "taille",
+            "description": "Quatre d'endurance, et à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : tue l'accélérateur",
+            "Dimir / Grixis Tempo & Disruption : tue leurs petites créatures"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Reanimator : trop petite",
+            "Sneak Attack / Show and Tell / Flash : un rituel arrive trop tard"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -191,20 +224,74 @@
         "chain-spell"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "L'un des meilleurs sorts de burn du cube (Tier A), quasi équivalent à Lightning Bolt à vitesse de rituel. Infliger 3 dégâts à n'importe quelle cible pour un seul mana rouge garantit un tempo redoutable avant le Tour Pivot T3.5, que ce soit pour éliminer un bloqueur, abattre un planeswalker ou accélérer l'horloge d'un deck aggro ou tempo. Sa clause de copie contre les decks rouges reste un détail mineur si vous jouez bien autour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Contre un adversaire qui ne joue pas rouge, lancez-le librement comme un Lightning Bolt au rituel. Contre un adversaire rouge qui dispose de {R}{R} dégagé, attendez impérativement qu'il s'engage en mana avant de le lancer : sinon, il peut payer {R}{R} pour copier Chain Lightning sur votre propre créature ou votre visage !",
+        "keySynergies": [
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Un rituel à 1 mana qui génère un jeton tout en tuant une créature ou un planeswalker adverse."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "synergy",
+            "description": "Déclenche Prowess en phase principale pré-combat tout en nettoyant un bloqueur ou en ajoutant 3 dégâts directs."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Double son impact en permettant de le relancer depuis le cimetière lors de votre phase principale."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A",
             "winrateOrScore": "Score 38.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Indispensable pour maintenir une horloge T3-T4 et dégager la voie aux attaquants."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A-",
+            "winrateOrScore": "Score 38.0",
+            "comment": "Sorts ultra-rentable à 1 mana pour alimenter les payoffs de sorts et gérer le board."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "counter",
+            "description": "Protège gratuitement une créature clé contre ce rituel rouge."
+          },
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "counter",
+            "description": "Contre facilement ce rituel à 1 mana dans les premiers tours pour casser votre rythme."
+          },
+          {
+            "cardName": "Uro, Titan of Nature's Wrath",
+            "synergyType": "counter",
+            "description": "Le gain de 3 PV et le corps 6/6 absorbent et ridiculisent les sorts de burn à 3 dégâts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : élimine presque toutes les créatures T1-T3 adverses pour un seul mana.",
+            "Green Ramp & Natural Order : tue les accélérateurs et met la pression sur les planeswalkers verts."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : incapable de répondre seul aux monstres réanimés dès le T2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -221,10 +308,57 @@
         "chain-spell"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative. Chain Lightning · PD2 16 · EN.",
+      "analysis": "Presque Lightning Bolt : la vitesse de rituel est le seul vrai défaut, la copie adverse à deux rouges arrive rarement. L'aggro rouge en veut autant que possible. Les decks plus lents aussi, pour survivre aux premiers tours.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Contre un deck rouge avec deux manas ouverts, méfiez-vous de la copie. Sinon, jouez-la comme une Foudre pendant votre tour.",
+        "keySynergies": [
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "prouesse",
+            "description": "Quatre dégâts pour un mana."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un Élémental en plus."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "valeur",
+            "description": "Le flash-back coûte un mana, mais à votre tour."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "pression",
+            "description": "Dégage la route."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "copie",
+            "description": "Un adversaire rouge peut vous la renvoyer."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "taille",
+            "description": "Quatre d'endurance, et à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : tue l'accélérateur",
+            "Tempo Dimir : tue leurs petites créatures"
+          ],
+          "unfavorable": [
+            "Réanimation : trop petite",
+            "Sneak and Show : un rituel arrive trop tard"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Chaîne d'éclairs",

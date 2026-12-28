@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Aether Channeler est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/1 qui crée un Oiseau, renvoie un permanent ou pioche.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 4.4,
+      "parity": 4,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Couteau suisse ultime à 3 manas pour le bleu : Aether Channeler s'adapte à chaque situation du tour pivot en renvoyant un permanent non-terrain problématique (monstre réanimé, planeswalker, équipement), en piochant une carte ou en générant deux corps contre Aggro. Sa polyvalence en fait une cible de premier ordre pour les effets de blink et de clone.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez le rôle que vous jouez au tour 3 : contre Réanimator, Sneak Attack ou les jetons (Kaldra Compleat, Marit/Batterskull, tokens d'archétypes), utilisez le renvoi en main ; contre Contrôle, choisissez la pioche pour ne pas perdre de cartes ; contre Aggro, le jeton Oiseau 1/1 vol offre deux bloqueurs ou une menace aérienne pour porter un équipement. Gardez-le en vie pour le clignoter si vous avez Ephemerate ou Restoration Angel en main.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink Engine",
+            "description": "Transforme Aether Channeler en une machine à 3-pour-1 capable de renvoyer un bloqueur, piocher et créer un jeton en deux tours."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Flash Blink",
+            "description": "Clignote Aether Channeler en éphémère au tour 4 pour renvoyer un attaquant adverse en main ou piocher une carte surprise."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Sacrifice Value",
+            "description": "Le mode jeton 1/1 vol et le corps 2/1 lui-même offrent du carburant direct pour piocher quatre cartes avec Skullclamp."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
             "winrateOrScore": "Score 21.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de blink idéale qui alterne entre renvoi en main, pioche et création de bloqueurs volants."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.2",
+            "comment": "Sort de tempo à 3 manas qui gère un jeton, un planeswalker ou un bloqueur tout en laissant un corps 2/1."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Draw & Body Punisher",
+            "description": "Punit le mode pioche et détruit facilement aussi bien la 2/1 que son jeton Oiseau 1/1."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Blink",
+            "description": "Interdit de rentabiliser Aether Channeler via les moteurs de blink d'Azorius."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Blink Disruption",
+            "description": "Élimine le corps 2/1 en réponse à un sort de blink pour vous faire perdre votre carte de clignotement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator et Sneak Attack : renvoie instantanément le monstre triché en main pour casser leur avance au tour 3.",
+            "Selesnya Tokens & Anthems : détruit définitivement un gros jeton (ou renvoie Esika's Chariot) tout en laissant un bloqueur."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy : renvoyer une créature à célérité en main ne fait que retarder les dégâts d'un tour.",
+            "Azorius Control : un corps 2/1 à 3 manas en rituel a peu d'impact si l'adversaire n'a pas de permanent à renvoyer."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -186,10 +241,58 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Aether Channeler · DMU 42 · EN.",
+      "analysis": "Trois modes utiles à tous les moments : tempo, évasion ou carte. Rien d'écrasant, jamais de mauvais choix. Faite pour le clignotement.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Renvoyez une créature chère ou un jeton en début de partie. Sans pression, prenez l'Oiseau ou la carte.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second mode."
+          },
+          {
+            "cardName": "Riftwing Cloudskate",
+            "synergyType": "tempo",
+            "description": "Deux permanents renvoyés en deux tours."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Un mode par tour."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "L'Oiseau la porte."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana, mais le mode est acquis."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : renvoie le géant",
+            "Ramp et Natural Order : renvoie une grosse créature",
+            "Contrôle Azorius : un corps et une carte"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : renvoyer un jeton à un mana rapporte peu",
+            "Grixis Storm : sans interaction"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Canaliseur d'Éther",

@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Tricheur de mana légendaire posant directement un artefact titanesque depuis la bibliothèque au tour 2 ou 3.",
+    "summary": "Un artefact sacrifié, et le plus gros du deck arrive au tour 2 ou 3.",
     "roles": [
       "engine",
       "bomb"
@@ -50,10 +50,10 @@
     "ceilingRating": 10,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 5,
-      "developing": 5,
+      "opening": 3,
+      "developing": 4.8,
       "parity": 4.8,
-      "behind": 4.5
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,53 @@
         "tutor-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Tinker amène Blightsteel Colossus au tour 2, et l'adversaire a un seul tour pour répondre. Une carte et un Mox suffisent, ce qui en fait la combo la plus compacte du cube. Le risque est clair : contrée, elle vous coûte deux cartes.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Choisissez selon l'adversaire : Blightsteel pour tuer, Portal contre les créatures, Sphinx ou Wurmcoil contre l'agression. Ne gardez pas la cible en main : Brainstorm sait la rendre.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B-",
-            "winrateOrScore": "Score 29.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "cible",
+            "description": "Une seule attaque suffit."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "cible",
+            "description": "Résiste mieux à un removal unique."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "sacrifice",
+            "description": "Paye le sort au tour 2 et se sacrifie."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Le même tour, sans mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana contre toute la combo."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Deux cartes chacun, mais vous perdez aussi l'artefact."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : ils ne savent pas répondre à Blightsteel",
+            "Boros / Red Aggro & Initiative : Wurmcoil Engine les arrête"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : Daze, Spell Pierce et Mana Drain",
+            "Azorius Blink / Value : Swords et Solitude"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -102,20 +135,63 @@
         "tutor-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Tinker est l'un des sorts les plus puissants et explosifs de tout cedric_cube : dès le tour 2–3, sacrifier un simple accélérateur ou un jeton artefact (Mind Stone, Mana Vault, jeton Indice de Thraben Inspector) permet de mettre directement en jeu Blightsteel Colossus, Sphinx of the Steel Wind, Sundering Titan ou Wurmcoil Engine. Elle définit l'archétype Tinker & Artifact Ramp et impose un rythme bien plus rapide que le tour pivot T3.5. Sa seule vraie faiblesse est le risque de 2-pour-1 catastrophique face à un contre-sort, le sacrifice de l'artefact faisant partie du coût additionnel.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne sacrifiez pas votre artefact à l'aveugle face à un mana bleu ouvert : testez les contre-sorts avec une autre menace ou protégez Tinker avec Thoughtseize, Duress ou un contre. Choisissez votre cible selon le matchup : Blightsteel Colossus pour tuer en une attaque (attention à Swords to Plowshares/Solitude), Sphinx of the Steel Wind contre aggro/noir/rouge/vert, Sundering Titan contre les bases de mana multicolores (bilands/triomes), ou The One Ring / Wurmcoil Engine dans les guerres d'attrition. Assurez-vous d'avoir au moins 7–8 artefacts bon marché à sacrifier dans le deck.",
+        "keySynergies": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "payoff",
+            "description": "La cible la plus létale : 11/11 Piétinement Indestructible Infection qui termine la partie en une seule phase d'attaque."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "enabler",
+            "description": "Fournit à la fois le mana pour lancer Tinker au T2 et l'artefact idéal à sacrifier une fois engagé."
+          },
+          {
+            "cardName": "Sphinx of the Steel Wind",
+            "synergyType": "payoff",
+            "description": "Cible quasi imbattable contre aggro et midrange grâce au Lien de vie, à la Vigilance et à la protection contre le rouge et le vert."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A+",
             "winrateOrScore": "Score 29.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Carte pilier de l'archétype : transforme n'importe quel caillou à mana en finisseur insurmontable dès le T2–T3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre et exile Tinker gratuitement pendant que vous avez déjà sacrifié votre artefact en coût additionnel — un 2-pour-1 dévastateur."
+          },
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "counter",
+            "description": "Son -2 vole immédiatement votre Wurmcoil Engine, Batterskull ou Blightsteel Colossus fraîchement posé par Tinker."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile proprement Blightsteel Colossus ou Wurmcoil Engine pour un seul mana blanc malgré l'Indestructible ou le déclencheur de mort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Stompy & Green Ramp : très peu de réponses propres à Blightsteel Colossus ou Sphinx of the Steel Wind au T2–T3.",
+            "Boros Aggro : Sphinx of the Steel Wind ou Wurmcoil Engine ferment complètement la porte à la course aux points de vie."
+          ],
+          "unfavorable": [
+            "Azorius Control & Dimir Tempo : contre-sorts (Force of Negation, Mana Drain) + Swords to Plowshares / Solitude / Dack Fayden punissent lourdement la ligne Tinker."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -132,10 +208,58 @@
         "tutor-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Tinker et artefacts. Tinker · ULG 45 · EN.",
+      "analysis": "Tinker amène Blightsteel Colossus au tour 2, et l'adversaire a un seul tour pour répondre. Une carte et un Mox suffisent, ce qui en fait la combo la plus compacte du cube. Le risque est clair : contrée, elle vous coûte deux cartes.",
       "tier": "B+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Choisissez selon l'adversaire : Blightsteel pour tuer, Portal contre les créatures, Sphinx ou Wurmcoil contre l'agression. Ne gardez pas la cible en main : Brainstorm sait la rendre.",
+        "keySynergies": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "cible",
+            "description": "Une seule attaque suffit."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "cible",
+            "description": "Résiste mieux à un removal unique."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "sacrifice",
+            "description": "Paye le sort au tour 2 et se sacrifie."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "protection",
+            "description": "Le même tour, sans mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Un mana contre toute la combo."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Deux cartes chacun, mais vous perdez aussi l'artefact."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Ramp et Natural Order : ils ne savent pas répondre à Blightsteel",
+            "Contrôle Azorius : une seule fenêtre suffit",
+            "Gobelins et jetons : Wurmcoil Engine les arrête"
+          ],
+          "unfavorable": [
+            "Tempo Dimir : Daze, Spell Pierce et Mana Drain",
+            "Blink et Kiki-Jiki : Swords et Solitude"
+          ]
+        }
+      }
     }
   }
 }

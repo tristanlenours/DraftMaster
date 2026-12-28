@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Icefall Regent est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un Dragon qui gèle le meilleur adversaire et coûte cher à viser.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -157,20 +157,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Icefall Regent est un excellent dragon tempo/contrôle à 5 manas qui neutralise immédiatement la plus grosse créature terrestre ou aérienne adverse tout en imposant une horloge 4/3 volante difficile à gérer. Sa taxe de {2} sur les sorts adverses qui le ciblent protège efficacement le verrou qu'il pose sur le plateau après le tour pivot T3.5, forçant souvent l'adversaire à consacrer tout son tour pour s'en débarrasser. Sa limite majeure dans ce cube tient au fait que la taxe ne s'applique qu'aux *sorts* : les capacités activées ou d'ETB (Solitude, Skyclave Apparition, Ravenous Chupacabra) la contournent intégralement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez Icefall Regent pour engager et verrouiller le meilleur attaquant ou bloqueur volant adverse (y compris un monstre réanimé sans protection), puis basculez immédiatement en attaque aérienne. Profitez de la taxe de {2} pour garder un contre-sort léger (Mana Leak, Counterspell, Daze) : l'adversaire devant payer 3 à 4 manas pour son removal, il sera presque toujours vulnérable à votre contre. Rappel : si l'adversaire contrôle déjà une créature engagée, vous pouvez quand même la cibler pour qu'elle ne se dégage plus tant que vous contrôlez le Régent.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink / Protection",
+            "description": "Clignote le Régent en éphémère pour esquiver un sort de destruction surpayé et transférer le verrou sur une nouvelle menace adverse."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Tempo / Taxe",
+            "description": "La taxe de {2} force l'adversaire à engager presque tout son mana pour tuer le Régent, rendant votre contre-sort décisif."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Protection / Contrôle",
+            "description": "Le Régent neutralise le principal attaquant menaçant Jace et protège le planeswalker tout en fermant la partie dans les airs."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
             "grade": "B+",
             "winrateOrScore": "Score 25.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Stabilise contre un gros monstre adverse tout en servant de finisher résilient aux removals ciblés."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 25.7",
+            "comment": "Bénéficie du blink pour réorienter son verrou sur une nouvelle menace ou esquiver un sort taxé."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Solitude",
+            "synergyType": "Capacité (ignore la taxe)",
+            "description": "Son exil est une capacité d'arrivée en jeu et non un sort : il contourne intégralement la taxe de {2} pour 0 mana en Évocation !"
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Sweeper non-ciblé",
+            "description": "Détruit le Régent sans le cibler et sans payer la moindre taxe."
+          },
+          {
+            "cardName": "Ravenous Chupacabra",
+            "synergyType": "Capacité (ignore la taxe)",
+            "description": "Détruit le Régent via une capacité d'ETB qui ignore totalement la taxe de {2} sur les sorts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Green Ramp : verrouille un gros bloqueur ou attaquant (Questing Beast, Elder Gargaroth) et taxe lourdement les burns/removals.",
+            "Izzet Tempo : Lightning Bolt à 3 manas et Abrade à 4 manas brisent totalement le plan de tempo adverse."
+          ],
+          "unfavorable": [
+            "Azorius Blink : Solitude, Palace Jailer et Flickerwisp contournent la taxe via des capacités de créatures.",
+            "Azorius Control : les sweepers non-ciblés (Supreme Verdict, Wrath of God) et les planeswalkers ignorent sa protection."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

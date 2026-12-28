@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 28.0).",
+    "summary": "Un contre gratuit, contre une Île rendue et un mana de marge.",
     "roles": [
       "premium_removal"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 5.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 4.6,
+      "developing": 3.6,
+      "parity": 2.2,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,47 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Au tour 2 adverse, personne n'a de mana en trop : Daze contre ce qui compte et votre propre créature continue d'attaquer. Après le tour 5, il ne fait plus rien. Une carte pour les decks rapides, un poids pour les decks lents.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Utilisez-la tôt et sans regret. La seule menace qu'elle représente fait jouer l'adversaire un tour en retard.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 28.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Psychic Frog",
+            "synergyType": "défausse",
+            "description": "Tard dans la partie, Daze devient un marqueur."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "tempo",
+            "description": "Protège l'attaquant du premier tour."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "terrains",
+            "description": "Reprendre une Île redonne un terrain à poser."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "L'adversaire a toujours de quoi payer."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Il vous manque déjà un terrain."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell / Flash : leur sort clé arrive sans marge"
+          ],
+          "unfavorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : trop de mana en trop",
+            "Boros / Red Aggro & Initiative : une Île rendue coûte un tour"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -191,20 +218,75 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Contre-sort gratuit emblématique des decks tempo qui punit impitoyablement tout adversaire jouant sur sa courbe entre les tours 1 et 3. Dans un cube où le tour pivot se situe au T3–T4, pouvoir engager tout son mana pour poser une menace T2 (Orcish Bowmasters, Ragavan, Dark Confidant) tout en protégeant sa position contre un removal ou un sort de combo est un avantage tactique majeur. Il perd vite de sa valeur en fin de partie ou si vous ne possédez pas assez de terrains de type Île (bilands inclus).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Comptez vos terrains portant le sous-type Île (Îles de base + bilands comme Underground Sea, Volcanic Island, Steam Vents) : il en faut idéalement 8+ pour rendre Daze fiable. Ne vous laissez pas piéger en gardant Daze trop longtemps : utilisez-le dès qu'un sort clé adverse est lancé sans mana ouvert, car la taxe de {1} devient triviale après le tour 4. Renvoyer un biland ou une Île en main vous retarde d'un land drop, mais vous permet aussi de rejouer ce terrain le tour suivant si vous n'aviez plus de terrain en main.",
+        "keySynergies": [
+          {
+            "cardName": "Underground Sea",
+            "synergyType": "Base de Mana Île",
+            "description": "Possède le sous-type Île et peut donc être renvoyé en main pour payer le coût alternatif de Daze tout en fixant Dimir."
+          },
+          {
+            "cardName": "Volcanic Island",
+            "synergyType": "Base de Mana Île",
+            "description": "Active Daze gratuitement dans Izzet Tempo ou Sneak & Show sans compromettre la couleur rouge."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "Protection Menace T1",
+            "description": "Daze protège Ragavan au tour 1–2 contre un removal adverse alors que vous êtes entièrement engagé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Dimir Tempo & Disruption",
             "grade": "A-",
             "winrateOrScore": "Score 28.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Protège vos menaces T1–T2 tout en coupant l'élan adverse dès les premiers tours."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 28.0",
+            "comment": "Réduit à néant les removals adverses sur Young Pyromancer ou Ragavan en jouant sur la courbe."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Accélération Mana",
+            "description": "Fournit du mana excédentaire dès le tour 1, permettant à l'adversaire de payer facilement le {1} de Daze."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "Accélération Mana",
+            "description": "Les accélérateurs verts à 1 mana laissent rapidement du mana ouvert pour jouer autour de Daze."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction Terrain",
+            "description": "Détruire votre biland après que vous vous soyez volontairement retardé d'un terrain via Daze peut vous verrouiller en mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator & Sneak/Show : punit les sorties all-in T1–T3 où l'adversaire engage tout son mana pour Entomb, Reanimate ou Show and Tell.",
+            "Orzhov & Golgari Midrange : coupe les sorts sur courbe T2–T3 (Thoughtseize, Liliana, Vindicate) à zéro mana."
+          ],
+          "unfavorable": [
+            "Green Ramp : trop d'accélérateurs de mana rendent la taxe de {1} inopérante très tôt.",
+            "Azorius Control (late game) : une fois que l'adversaire a 5+ terrains, Daze devient une carte morte."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -222,10 +304,52 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Contrôle Azorius, Tempo Dimir. Daze · EMA 44 · EN.",
+      "analysis": "Au tour 2 adverse, personne n'a de mana en trop : Daze contre ce qui compte et votre propre créature continue d'attaquer. Après le tour 5, il ne fait plus rien. Une carte pour les decks rapides, un poids pour les decks lents.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Utilisez-la tôt et sans regret. La seule menace qu'elle représente fait jouer l'adversaire un tour en retard.",
+        "keySynergies": [
+          {
+            "cardName": "Psychic Frog",
+            "synergyType": "défausse",
+            "description": "Tard dans la partie, Daze devient un marqueur."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "tempo",
+            "description": "Protège l'attaquant du premier tour."
+          },
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "terrains",
+            "description": "Reprendre une Île redonne un terrain à poser."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "L'adversaire a toujours de quoi payer."
+          },
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Il vous manque déjà un terrain."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak and Show : leur sort clé arrive sans marge",
+            "Contrôle Azorius : leurs planeswalkers à quatre manas"
+          ],
+          "unfavorable": [
+            "Tinker et artefacts : trop de mana en trop",
+            "Gobelins et jetons : une Île rendue coûte un tour"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Hébétude",

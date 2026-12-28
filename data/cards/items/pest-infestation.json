@@ -39,7 +39,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 42.0).",
+    "summary": "Détruit X artefacts ou enchantements et crée deux fois X Parasites.",
     "roles": [
       "premium_removal"
     ],
@@ -47,9 +47,9 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.6,
       "behind": 4.2
     }
   },
@@ -65,20 +65,54 @@
         "lifegain"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Pour cinq manas, deux artefacts détruits et quatre jetons : le vert ne fait pas mieux contre un deck à artefacts. Sans cible, elle reste une armée. Chère au début, redoutable ensuite.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Visez les Mox aussi : X couvre le nombre de cibles, pas leur coût. Avec Cradle, les Parasites payent la suite.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "A",
-            "winrateOrScore": "Score 42.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Chaque Parasite vaut un mana."
+          },
+          {
+            "cardName": "Craterhoof Behemoth",
+            "synergyType": "jetons",
+            "description": "Une armée en une carte."
+          },
+          {
+            "cardName": "Ouroboroid",
+            "synergyType": "jetons",
+            "description": "Des marqueurs pour chaque Parasite."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "jetons",
+            "description": "Deux cartes et un point de vie chacun."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Tout le mana du X."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Tue un jeton et bloque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : leur table disparaît, la vôtre se remplit",
+            "Dimir / Grixis Tempo & Disruption : beaucoup de corps",
+            "Boros / Red Aggro & Initiative : des bloqueurs qui rendent de la vie"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lente",
+            "Dimir / Grixis Reanimator : des 1/1 face à un géant"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

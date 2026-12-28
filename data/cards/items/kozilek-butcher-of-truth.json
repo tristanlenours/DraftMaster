@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.1).",
+    "summary": "Une 12/12 qui pioche quatre cartes au lancement et détruit quatre permanents par attaque.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 1.4,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Titan Eldrazi à 10 manas, Kozilek, Boucher de la Vérité combine une pioche de 4 cartes au lancement (qui se résout même s'il est contré !) avec Annihilateur 4 sur un corps 12/12. Dans ce cube, il brille particulièrement dans Sneak Attack / Show and Tell et avec Channel (qui le lance vraiment pour piocher 4), mais son déclencheur de remélange du cimetière l'empêche d'être réanimé classiquement par Reanimate ou Animate Dead.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le draftez que si vous disposez déjà d'un moteur pour le tricher (Sneak Attack, Show and Tell, Channel) ou d'une rampe massive. Rappel de règles crucial : posé via Sneak Attack ou Show and Tell, vous ne piochez PAS 4 cartes (il n'est pas lancé), mais son Annihilateur 4 reste dévastateur ; si vous le défaussez, seul un sort de réanimation en éphémère (Shallow Grave, Necromancy, Corpse Dance) en réponse au déclencheur de remélange peut le ramener.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Pose Kozilek pour {R} avec la célérité : 12 dégâts et Annihilateur 4 dès le tour 3–4 mettent fin à la partie sur le champ."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "combo",
+            "description": "Permet de LANCER réellement Kozilek dès le tour 2–3, déclenchant la pioche de 4 cartes en plus de poser une 12/12."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "enabler",
+            "description": "Pose une 12/12 Annihilateur 4 au tour 3, forçant l'adversaire à trouver un exil immédiat avant sa première attaque."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible explosive pour Sneak Attack : une seule attaque 12/12 Annihilateur 4 ravage immédiatement le plateau adverse."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Payoff exceptionnel avec Channel ou une rampe massive qui vous permet de bénéficier du déclencheur de pioche de 4 cartes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile en éphémère avant la déclaration des attaquants, empêchant le déclencheur d'Annihilateur 4 (surtout crucial face à Sneak Attack)."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Lancée en Flash en réponse à Sneak Attack ou Show and Tell, elle exile définitivement Kozilek avant son arrivée."
+          },
+          {
+            "cardName": "Bribery",
+            "synergyType": "counter",
+            "description": "Vole directement Kozilek dans votre bibliothèque pour 5 manas et le retourne contre vous."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : le déclencheur de pioche au lancement contourne les contre-sorts, et Annihilateur 4 détruit les terrains de contrôle.",
+            "Golgari Rock & Survival : aucun bloqueur ni removal basé sur les dégâts ne peut contenir une 12/12 Annihilateur 4."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment : carte morte en main si vous n'avez pas assemblé votre moteur de triche avant le tour 4.",
+            "Dimir Tempo & Disruption : la défausse cible votre moteur (Sneak Attack/Show and Tell), laissant Kozilek coincé en main."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -100,10 +155,58 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Kozilek, Butcher of Truth · PUMA U3 · EN.",
+      "analysis": "Même contré, quatre cartes. Même trichée, douze points de force et l'annihilateur. Il ne vole pas : un bloqueur l'arrête un tour, mais la table disparaît.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Avec dix manas, lancez-le toujours. Triché, il attaque dès le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "triche",
+            "description": "Au tour 3."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "mana",
+            "description": "Dix manas au tour 6."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "mana",
+            "description": "Dix points de vie au tour 2."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Douze dégâts et quatre permanents."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Il n'est pas protégé."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Triché, il part en exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : quatre cartes malgré le contre",
+            "Temur toucheterre : quatre permanents par attaque",
+            "Ramp et Natural Order : trop gros"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop lent sans triche",
+            "Tempo Dimir : contrent la triche"
+          ]
+        }
+      }
     }
   }
 }

@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.0).",
+    "summary": "Un mana rouge, et n'importe quelle créature de la main attaque ce tour.",
     "roles": [
       "bomb"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 8.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1.2,
+      "developing": 3.8,
+      "parity": 4.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Une fois l'enchantement en jeu, chaque monstre de votre main est une attaque à un mana que l'adversaire ne peut pas contrer. Emrakul termine la partie, Griselbrand la prolonge avec sept cartes. Il demande quatre manas et une main bien composée : cinq à sept monstres dans le deck.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Gardez un mana rouge ouvert dès la pose pour attaquer immédiatement. À la fin du tour adverse, vous pouvez activer aussi : la créature reste alors jusqu'à la fin du tour en cours seulement, soit parfois votre propre fin de tour si vous activez pendant son étape de fin.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 18.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "triche",
+            "description": "Quinze dégâts volants et six permanents sacrifiés."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "triche",
+            "description": "Sept dégâts lien de vie et sept ou quatorze cartes."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "triche",
+            "description": "Deux déclenchements en un tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Aucune créature n'arrive plus."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le seul vrai moment pour vous arrêter."
+          },
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Emrakul et Griselbrand sont légendaires."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : rien ne bloque Emrakul"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : Containment Priest, Karakas, Swords to Plowshares",
+            "Boros / Red Aggro & Initiative : quatre manas, c'est tard"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -102,20 +134,76 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier fondateur de l'archétype combo Sneak Attack / Show and Tell : cet enchantement permet de tricher des titans Eldrazi, Griselbrand ou Archon of Cruelty pour un seul mana rouge dès le tour 3-4 (souvent T2-T3 avec Ancient Tomb ou un accélérateur). Sa force réside dans sa vitesse explosive et sa capacité à contourner les contre-sorts une fois résolu, mais il impose de drafter suffisamment de monstres payants.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Autant que possible, attendez d'avoir 5 manas (dont deux sources rouges) avant de poser Sneak Attack, afin de pouvoir activer un monstre en réponse à une destruction d'enchantement. Avec Griselbrand, payez 7 ou 14 points de vie avant le sacrifice de fin de tour pour piocher un autre monstre et enchaîner au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "combo",
+            "description": "Pour un seul {R}, inflige 15 dégâts vol et Annihilator 6, scellant quasi instantanément la partie."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "combo",
+            "description": "Frappe à 7 lien de vie et vous permet de piocher 7 à 14 cartes avant de mourir à l'étape de fin."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "combo",
+            "description": "Déclenche deux fois son effet dévastateur (arrivée + attaque) avant d'aller au cimetière prêt pour Réanimator."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
             "winrateOrScore": "Score 18.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur central de l'archétype : transforme {R} en attaque létale d'Emrakul ou Griselbrand."
+          },
+          {
+            "colors": [
+              "B",
+              "U",
+              "R"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "B+",
+            "winrateOrScore": "Score 18.0",
+            "comment": "En Grixis, met directement les monstres au cimetière en fin de tour pour enchaîner avec Reanimate."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à l'activation de Sneak Attack, elle exile définitivement votre monstre au lieu qu'il n'arrive en jeu."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "disruption",
+            "description": "Retire Sneak Attack ou votre unique monstre de la main avant que la combo ne puisse s'assembler."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Contre et exile l'enchantement pour 0 mana, laissant vos créatures géantes coincées en main."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order et Golgari Rock : trop lents pour répondre à un titan posé en éphémère au tour 3-4.",
+            "Selesnya Tokens & Anthems : incapable d'interagir efficacement avec l'enchantement avant de subir Annihilator ou Griselbrand."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : défausse T1 et contre-sorts cassent l'assemblage de la paire moteur + monstre.",
+            "Azorius Blink & ETB Value : Containment Priest et les removals blancs instantanés punissent l'activation."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -132,10 +220,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Sneak and Show. Sneak Attack · WOT 79 · EN.",
+      "analysis": "Une fois l'enchantement en jeu, chaque monstre de votre main est une attaque à un mana que l'adversaire ne peut pas contrer. Emrakul termine la partie, Griselbrand la prolonge avec sept cartes. Il demande quatre manas et une main bien composée : cinq à sept monstres dans le deck.",
       "tier": "D-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Gardez un mana rouge ouvert dès la pose pour attaquer immédiatement. À la fin du tour adverse, vous pouvez activer aussi : la créature reste alors jusqu'à la fin du tour en cours seulement, soit parfois votre propre fin de tour si vous activez pendant son étape de fin.",
+        "keySynergies": [
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "triche",
+            "description": "Quinze dégâts volants et six permanents sacrifiés."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "triche",
+            "description": "Sept dégâts lien de vie et sept ou quatorze cartes."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "triche",
+            "description": "Deux déclenchements en un tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "Aucune créature n'arrive plus."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "contre",
+            "description": "Le seul vrai moment pour vous arrêter."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une activation ne se contre pas",
+            "Ramp et Natural Order : rien ne bloque Emrakul"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : Containment Priest, Karakas, Swords to Plowshares",
+            "Gobelins et jetons : quatre manas, c'est tard"
+          ]
+        }
+      }
     }
   }
 }

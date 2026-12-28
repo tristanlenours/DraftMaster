@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Selfless Spirit est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/1 volante qui se sacrifie pour rendre l'équipe indestructible.",
     "roles": [
       "synergy_enabler"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
+      "opening": 4,
+      "developing": 4.4,
       "parity": 3.8,
-      "behind": 3
+      "behind": 2.2
     }
   },
   "cubeAnalyses": {
@@ -158,20 +158,75 @@
         "protects-creature"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Selfless Spirit est une pièce maîtresse des decks blancs créatures (Boros Aggro, Selesnya Tokens, Orzhov Midrange) : elle applique 2 points de pression aérienne dès le tour 2 tout en servant de bouclier visible contre les sweepers au tour pivot T4. Sa simple présence sur le plateau paralyse Wrath of God, Supreme Verdict, Damnation et Fiery Confluence, forçant l'adversaire à dépenser un removal ciblé avant de pouvoir nettoyer la table. En Orzhov ou Azorius, son statut de créature à 2 manas ouvre en plus des boucles récursives redoutables avec Lurrus ou Sun Titan.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Déployez-la tôt pour attaquer dans les airs et forcer l'adversaire à jouer autour de son sacrifice. N'hésitez pas à la sacrifier en combat pour sauver deux ou trois de vos créatures clés face à des bloqueurs avantageux, ou pour protéger votre meilleur finisseur (Adeline, Hero of Bladehold) d'un removal ciblé. Attention toutefois à ne pas vous surexposer contre les sweepers noirs ou blancs qui contournent l'indestructibilité (Toxic Deluge, Terminus, Winds of Abandon).",
+        "keySynergies": [
+          {
+            "cardName": "Lurrus of the Dream-Den",
+            "synergyType": "Boucle de récursion",
+            "description": "Permet de rejouer Selfless Spirit depuis le cimetière chaque tour, créant une protection récurrente quasi infranchissable contre les removals."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "Protection de finisseur",
+            "description": "Protège Adeline et ses jetons contre les sweepers au tour 4, garantissant l'attaque décisive au tour suivant."
+          },
+          {
+            "cardName": "Sun Titan",
+            "synergyType": "Récursion répétable",
+            "description": "Ramène Selfless Spirit directement en jeu à l'arrivée ou à l'attaque pour immuniser durablement votre plateau."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 21.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pression aérienne au tour 2 et assurance anti-sweeper gratuite qui sécurise vos sorties agressives."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.3",
+            "comment": "Protège votre armée de jetons et vos accélérateurs contre les destructions de masse au tour 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Sweeper -X/-X",
+            "description": "La réduction d'endurance (-X/-X) traverse l'indestructibilité et rase toute votre équipe malgré le sacrifice de Selfless Spirit."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Ping létal",
+            "description": "Son ping à 1 dégât menace de tuer Selfless Spirit gratuitement, vous forçant à le sacrifier dans le vide avant le vrai sweeper."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Sweeper non-destructif",
+            "description": "Renvoie toutes les créatures en dessous de la bibliothèque sans les détruire, rendant le sacrifice de Selfless Spirit inutile."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : neutralise Wrath of God, Day of Judgment et Supreme Verdict tout en mettant la pression sur les planeswalkers dans les airs.",
+            "Izzet Spells & Rakdos : protège tout votre plateau contre Fiery Confluence, Pyroclasm, Damnation et les removals ciblés."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Dimir Tempo : Toxic Deluge, Winds of Abandon et les pings à 1 dégât (Bowmasters) contournent ou forcent son sacrifice.",
+            "Dimir Reanimator : l'indestructibilité n'empêche pas Archon of Cruelty (sacrifice) ou Griselbrand de dominer la partie."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -188,10 +243,58 @@
         "protects-creature"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Stoneforge et équipements. Selfless Spirit · PRCQ 2 · EN.",
+      "analysis": "Deux dégâts volants par tour et une assurance contre les balayages et les mauvais combats. L'adversaire doit la tuer avant d'agir. Une carte à deux manas qui sert toute la partie.",
       "tier": "C",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attaquez avec elle, sacrifiez-la seulement si trois créatures ou une seule vraiment importante sont en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Armageddon",
+            "synergyType": "verrou",
+            "description": "Sans toucher aux terrains, elle garde votre avance en créatures."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Un porteur volant."
+          },
+          {
+            "cardName": "Hero of Bladehold",
+            "synergyType": "protection",
+            "description": "Survit au balayage prévu contre elle."
+          },
+          {
+            "cardName": "Damnation",
+            "synergyType": "balayage",
+            "description": "Votre propre balayage épargne votre table."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche."
+          },
+          {
+            "cardName": "Farewell",
+            "synergyType": "exil",
+            "description": "L'indestructible ne protège pas de l'exil."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : annule leur balayage",
+            "Ramp et Natural Order : passe au-dessus",
+            "Anges et résurrection : gagne les combats de groupe"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : petits dégâts",
+            "Sacrifice et récursion : même problème"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Esprit dévoué",

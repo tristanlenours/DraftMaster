@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 51.0).",
+    "summary": "Autant de Chevaliers 2/2 célérité que vous payez, et la couronne si l'un d'eux touche.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 9.1,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1.8,
+      "developing": 4.8,
+      "parity": 5,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -72,21 +72,58 @@
         "repeatable-draw"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Quatre manas, deux Chevaliers, quatre dégâts et une carte de plus par tour. À sept manas, cinq Chevaliers. Une menace adaptée à toutes les étapes, que les removals ciblés gèrent mal.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Lancez-la sur une table sans bloqueur, même pour X égal à un ou deux. Gardez ensuite de quoi défendre la couronne.",
+        "keySynergies": [
           {
-            "colors": [
-              "R",
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A+",
-            "winrateOrScore": "Score 51.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Mox Pearl",
+            "synergyType": "mana",
+            "description": "Un Chevalier de plus."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Autant de dégâts que de Chevaliers."
+          },
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux Chevaliers de plus."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "nombre",
+            "description": "Une Adeline plus grosse à chaque jeton."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "bloqueur",
+            "description": "Bloque et profite de la pioche de la couronne."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "balayage",
+            "description": "Vous gardez la couronne, pour un temps."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Tout le X offert."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : beaucoup de dégâts d'un coup",
+            "Dimir / Grixis Tempo & Disruption : un sort, plusieurs corps"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : reprennent la couronne",
+            "Mono-Green Ramp & Natural Order : des bloqueurs partout"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -104,21 +141,75 @@
         "repeatable-draw"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Forth Eorlingas! est l'une des cartes les plus explosives du cube : un finisher Boros modulable qui crée X chevaliers 2/2 célérité piétinement et vous confère la monarchie dès qu'une de vos créatures inflige des dégâts de combat ce tour-ci. Même lancée pour X=1 au tour 3 ou X=2 au tour 4 autour du tour pivot, elle renverse immédiatement la course aux points de vie tout en générant un moteur de pioche continu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à lancer Forth Eorlingas! pour X=0 au tour 2 si vous avez déjà une créature imblocable ou évasive prête à toucher l'adversaire afin de prendre la monarchie très tôt ! En milieu de partie, visez X=2 ou plus pour submerger les bloqueurs grâce au piétinement, tout en gardant si possible un bloqueur ou un removal pour conserver la couronne au tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "enabler",
+            "description": "Met une pression immédiate qui force les bloqueurs, ouvrant la voie à un Forth Eorlingas! pour X=0 ou X=1 qui vole la monarchie très tôt."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "protection",
+            "description": "Empêche l'adversaire de contrer Forth Eorlingas! et permet même avec son +1 de le lancer en éphémère à la fin du tour adverse."
+          },
+          {
+            "cardName": "Palace Jailer",
+            "synergyType": "payoff",
+            "description": "Renforce votre plan autour de la monarchie en exilant le meilleur bloqueur adverse tant que vous gardez la couronne."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Boros Aggro & Equipment",
             "grade": "A+",
             "winrateOrScore": "Score 51.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher suprême de l'archétype : achève l'adversaire par surprise ou recharge la main grâce à la monarchie."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A",
+            "winrateOrScore": "Score 51.0",
+            "comment": "En splash rouge (Jeskai Control), c'est une condition de victoire en une seule carte qui clôture la partie dès qu'on a le mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Contre un sort X massif pour seulement deux manas, neutralisant tout votre tour."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "counter",
+            "description": "Exile gratuitement ce rituel non-créature au moment où vous investissez tout votre mana."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "removal",
+            "description": "Nettoie tous les chevaliers 2/2 d'un coup pour 3 manas et 2 points de vie afin de reprendre la monarchie dans la foulée."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (la célérité punit les tours où le contrôle se dégage et la monarchie le bat sur son propre terrain en avantage de cartes)",
+            "Golgari Rock & Survival (les multiples jetons 2/2 célérité piétinement débordent les removals ciblés 1-pour-1)"
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption (les contre-sorts économiques et la défausse T1 empêchent souvent le sort de se résoudre)",
+            "Sneak Attack / Show and Tell (peut se faire prendre de vitesse si le combo pose un monstre avant le tour 4)"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -135,10 +226,63 @@
         "repeatable-draw"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Boros agression et initiative. Forth Eorlingas! · LTC 139 · EN.",
+      "analysis": "Quatre manas, deux Chevaliers, quatre dégâts et une carte de plus par tour. À sept manas, cinq Chevaliers. Une menace adaptée à toutes les étapes, que les removals ciblés gèrent mal.",
       "tier": "A+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Lancez-la sur une table sans bloqueur, même pour X égal à un ou deux. Gardez ensuite de quoi défendre la couronne.",
+        "keySynergies": [
+          {
+            "cardName": "Mox Pearl",
+            "synergyType": "mana",
+            "description": "Un Chevalier de plus."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Autant de dégâts que de Chevaliers."
+          },
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "mana",
+            "description": "Deux Chevaliers de plus."
+          },
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "nombre",
+            "description": "Une Adeline plus grosse à chaque jeton."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "bloqueur",
+            "description": "Bloque et profite de la pioche de la couronne."
+          },
+          {
+            "cardName": "Wrath of God",
+            "synergyType": "balayage",
+            "description": "Vous gardez la couronne, pour un temps."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Tout le X offert."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : célérité et couronne",
+            "Grixis Storm : beaucoup de dégâts d'un coup",
+            "Tempo Dimir : un sort, plusieurs corps"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : reprennent la couronne",
+            "Ramp et Natural Order : des bloqueurs partout"
+          ]
+        }
+      }
     }
   }
 }

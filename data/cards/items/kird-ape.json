@@ -44,7 +44,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.9).",
+    "summary": "Un 2/3 à un mana avec une Forêt, depuis les premiers Zoo.",
     "roles": [
       "beater"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4.6,
+      "developing": 4.2,
+      "parity": 2.6,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,64 @@
         "synergy-forest"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Attaquant 2/3 pour un seul mana rouge réservé aux bases de mana Gruul (ou tricolores vert-rouge) capables d'aligner une Forêt dès le tour 1. Son endurance de 3 est son véritable atout dans cedric_cube : elle lui permet de survivre aux pings à 1-2 dégâts (Wrenn and Six, Orcish Bowmasters, Burst Lightning non kické) et de dominer les 2/1 et 2/2 au combat. Sans base de mana optimisée (bilands, shocklands, triomes), c'est un simple 1/1 injouable (Tier D-).",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne le draftez que si vous êtes déjà en Gruul avec des bilands ou shocklands de type Forêt (Taiga, Stomping Ground, Ketria Triome, Jetmir's Garden) pour qu'il soit 2/3 dès le tour 1 ou 2. Attention en combat si votre unique Forêt est un terrain non-base : une Wasteland adverse peut rétrécir Kird Ape en 1/1 en plein combat !",
+        "keySynergies": [
+          {
+            "cardName": "Taiga",
+            "synergyType": "enabler",
+            "description": "Produit le mana rouge pour le lancer tout en comptant comme une Forêt afin qu'il arrive immédiatement 2/3 au T1."
+          },
+          {
+            "cardName": "Stomping Ground",
+            "synergyType": "enabler",
+            "description": "Autre terrain clé qui active la 2/3 dès le premier tour sans ralentir la courbe."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "synergy",
+            "description": "Transforme cette 2/3 à 1 mana en une menace 4/3 piétinement très difficile à bloquer dès le tour 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R"
+              "R",
+              "G"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Excellent 1-drop 2/3 dès que vous avez Taiga, Stomping Ground et des fetchlands."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "counter",
+            "description": "Détruit votre Taiga ou Stomping Ground en éphémère, faisant retomber Kird Ape en 1/1 en plein combat."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "counter",
+            "description": "Échange proprement 1 pour 1 à 1 mana contre ses 3 points d'endurance."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "counter",
+            "description": "Son contact mortel échange aisément contre la 2/3 tout en remplaçant la carte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : un corps 2/3 tour 1 bloque et surclasse les 2/1 et Goblin Guide adverses."
+          ],
+          "unfavorable": [
+            "Azorius Control : une 2/3 vanille sans célérité ni valeur ajoutée est vite dépassée après le T3.",
+            "Dimir Reanimator : incapable de contester les monstres réanimés."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

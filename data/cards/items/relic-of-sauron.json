@@ -43,7 +43,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 31.4).",
+    "summary": "Deux manas colorés par tour, ou deux cartes par tour en fin de partie.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.4,
+      "developing": 4,
+      "parity": 4,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Quatre manas dont deux reviennent aussitôt, puis un moteur de cartes. Elle ne meurt jamais inutile dans un deck à artefacts lent. Un peu chère pour les autres.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-la et lancez un sort à deux manas. En fin de partie, piochez au tour adverse.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B",
-            "winrateOrScore": "Score 31.4",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Welder",
+            "synergyType": "cimetière",
+            "description": "Le tri y met un géant."
+          },
+          {
+            "cardName": "Manifold Key",
+            "synergyType": "dégagement",
+            "description": "Deux manas de plus ou quatre cartes."
+          },
+          {
+            "cardName": "Tezzeret the Seeker",
+            "synergyType": "dégagement",
+            "description": "Quatre manas par tour."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "courbe",
+            "description": "Un contre au tour où elle arrive."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "artefact",
+            "description": "Trois manas contre quatre."
+          },
+          {
+            "cardName": "Clarion Conqueror",
+            "synergyType": "verrou",
+            "description": "Plus rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : deux cartes par tour",
+            "Dimir / Grixis Tempo & Disruption : gagne la partie longue"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : quatre manas sans défense",
+            "Izzet / Grixis Storm : lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

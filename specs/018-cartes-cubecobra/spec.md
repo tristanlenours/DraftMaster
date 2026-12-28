@@ -23,6 +23,10 @@ Les cinq cubes de l’atelier possèdent chacun une liste principale et une mayb
 4. Sur téléphone, tout s’empile en une colonne, avec le coût affiché une seule fois à gauche de son groupe. Les terrains n’ont pas de coût.
 5. Chaque ligne porte un dégradé à la couleur de la carte, dans la liste comme dans le Classement. Le nom garde un contraste d’au moins 4,5 avec ce fond.
 
+## Peasant : liste active
+
+La liste de Titou Arena Peasant Plus est son export CubeCobra, moins 32 cartes remplacées : douze terrains lents, dix ponts et dix cartes incolores. `data/cubes/titou_arena_peasant_plus/list-replacements.json` donne chaque carte remplacée et le tirage qui prend sa place. La page Cartes, l’export CSV, les proxies et le Pick du jour utilisent donc les cartes de `cube.json`. L’export d’origine et son empreinte restent inchangés, pour que les listes déjà modifiées par la guilde s’ouvrent toujours. Une fois le cube mis à jour sur CubeCobra et réimporté, supprimer ce fichier.
+
 ## Papayou Cube
 
 Application du [contrat des exemplaires #124](https://github.com/tristanlenours/DraftMaster/issues/124) au [mainboard 1itq2](https://cubecobra.com/cube/list/1itq2?view=mainboard). Les 817 lignes du CSV définissent les exemplaires. Aucun ajout depuis la maybeboard ni multiplication du champ quantity. Conserver édition, numéro, langue, finition déclarée et illustration de chaque ligne, même sous un nom alternatif. Rendre la liste accessible dans Cartes, le comparatif, les drafts et les proxies, sans modifier les snapshots existants.

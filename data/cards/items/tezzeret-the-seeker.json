@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.8).",
+    "summary": "Va chercher un artefact en jeu, puis dégage les autres.",
     "roles": [
       "engine"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.8,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,47 @@
         "tutor-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "En arrivant, il trouve un artefact à quatre manas ou moins, ou dégage deux sources de mana et se rembourse presque. Deux tours plus tard, tous vos artefacts attaquent en 5/5. Il lui faut un deck très chargé en artefacts.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Avec Grim Monolith ou Thran Dynamo, le +1 produit plus qu'il ne coûte. Le -5 sert à finir : comptez vos artefacts dégagés.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Thran Dynamo",
+            "synergyType": "dégagement",
+            "description": "Trois manas de plus par tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "dégagement",
+            "description": "Dégagé sans payer quatre."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "recherche",
+            "description": "Pour zéro loyauté, Tezzeret reste en vie avec quatre."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Aucune défense naturelle."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Cinq manas perdus, gratuitement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : une fin plus rapide que la leur"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : arrive trop tard",
+            "Dimir / Grixis Tempo & Disruption : cinq manas dans leurs contres"
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -101,10 +128,52 @@
         "tutor-artifact"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Tinker et artefacts. Tezzeret the Seeker · MED WS4 · EN.",
+      "analysis": "En arrivant, il trouve un artefact à quatre manas ou moins, ou dégage deux sources de mana et se rembourse presque. Deux tours plus tard, tous vos artefacts attaquent en 5/5. Il lui faut un deck très chargé en artefacts.",
       "tier": "C-",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Avec Grim Monolith ou Thran Dynamo, le +1 produit plus qu'il ne coûte. Le -5 sert à finir : comptez vos artefacts dégagés.",
+        "keySynergies": [
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "dégagement",
+            "description": "Trois manas de plus par tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "dégagement",
+            "description": "Dégagé sans payer quatre."
+          },
+          {
+            "cardName": "Mox Sapphire",
+            "synergyType": "recherche",
+            "description": "Pour zéro loyauté, Tezzeret reste en vie avec quatre."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Aucune défense naturelle."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Cinq manas perdus, gratuitement."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : mana et recherche chaque tour",
+            "Ramp et Natural Order : une fin plus rapide que la leur"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : arrive trop tard",
+            "Tempo Dimir : cinq manas dans leurs contres"
+          ]
+        }
+      }
     }
   }
 }

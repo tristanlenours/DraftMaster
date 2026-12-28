@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Sulfuric Vortex est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Deux dégâts à chacun à chaque entretien, et plus aucun gain de vie.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1.4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.6,
+      "behind": 1
     }
   },
   "cubeAnalyses": {
@@ -141,20 +141,47 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Vortex finit les parties qu'un deck agressif a bien commencées. L'adversaire ne peut ni se soigner ni attendre. Si vous êtes derrière, il vous tue aussi : c'est une carte de course, rien d'autre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-la quand l'adversaire a moins de points de vie que vous. L'effet frappe à l'entretien de chacun : comptez qui en subit un de plus.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D-",
-            "winrateOrScore": "Score 17.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Goblin Guide",
+            "synergyType": "course",
+            "description": "Quelques dégâts d'avance suffisent."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "course",
+            "description": "Trois points de plus pour raccourcir la fin."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "course",
+            "description": "Pression dès le premier tour."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantement",
+            "description": "La seule réponse habituelle."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "renvoi",
+            "description": "Le renvoie en main avec une carte de plus pour lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : éteint Finks et le lien de vie"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : symétrique, et ils sont devant",
+            "Izzet / Grixis Storm : gagnent avant qu'il compte"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -172,20 +199,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Finisher d'attrition rouge au tour 3 conçu pour briser définitivement les plans de stabilisation par gain de vie du cube (Uro, Batterskull, Swords to Plowshares, Sphinx's Revelation). Dans un environnement midrange où chaque point de vie compte après le tour pivot T3.5, il met une horloge inéluctable sur Contrôle et Midrange, au prix d'être risqué si vous êtes derrière à la course.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne posez Sulfuric Vortex que lorsque vous avez déjà pris l'avantage aux points de vie : vous subissez vous aussi 2 dégâts à chaque entretien. Contre les decks lents, privilégiez sa résolution tôt pour verrouiller leurs gains de vie avant qu'Uro ou Batterskull n'entrent en jeu.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "tempo",
+            "description": "Descend suffisamment vite l'adversaire dès le T1 pour que le Vortex termine la partie seul."
+          },
+          {
+            "cardName": "Fireblast",
+            "synergyType": "finisher",
+            "description": "Ajoute 4 dégâts gratuits aux 2 dégâts par tour du Vortex pour conclure avant que l'adversaire ne stabilise."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "tempo",
+            "description": "Pression explosive au tour 1 qui rend l'horloge symétrique du Vortex largement favorable."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Clôt les parties contre Contrôle et empêche Batterskull ou Uro de retourner la course."
+          },
+          {
+            "colors": [
+              "B",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Convertit la pression précoce en victoire inévitable sans dépendre du combat."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Abrupt Decay",
+            "synergyType": "removal",
+            "description": "Détruit cet enchantement à coût 3 pour deux manas sans pouvoir être contré."
+          },
+          {
+            "cardName": "Knight of Autumn",
+            "synergyType": "removal",
+            "description": "Élimine le Vortex dès son arrivée en jeu (son mode gain de vie étant bloqué tant que l'enchantement reste là)."
+          },
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "removal",
+            "description": "Détruit proprement Sulfuric Vortex en laissant un bloqueur 2/1 vigilance."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Green Ramp & Natural Order : annule le gain de vie d'Uro, Sphinx's Revelation et Swords to Plowshares tout en imposant une horloge constante.",
+            "Orzhov Midrange & Recursion : coupe les drains de Sorin et les stabilisations lentes."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et miroirs Aggro : perdre 2 points de vie à votre entretien peut vous coûter la course.",
+            "Sneak Attack / Show and Tell : trop lent pour concurrencer un titan Eldrazi posé au tour 3."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -202,10 +284,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Boros agression et initiative. Sulfuric Vortex · EMA 150 · EN.",
+      "analysis": "Vortex finit les parties qu'un deck agressif a bien commencées. L'adversaire ne peut ni se soigner ni attendre. Si vous êtes derrière, il vous tue aussi : c'est une carte de course, rien d'autre.",
       "tier": "F",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Posez-la quand l'adversaire a moins de points de vie que vous. L'effet frappe à l'entretien de chacun : comptez qui en subit un de plus.",
+        "keySynergies": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "course",
+            "description": "Quelques dégâts d'avance suffisent."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "course",
+            "description": "Trois points de plus pour raccourcir la fin."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "course",
+            "description": "Pression dès le premier tour."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Loran of the Third Path",
+            "synergyType": "enchantement",
+            "description": "La seule réponse habituelle."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "renvoi",
+            "description": "Le renvoie en main avec une carte de plus pour lui."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : ils ne savent pas l'enlever et se soignent moins",
+            "Blink et Kiki-Jiki : éteint Finks et le lien de vie"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : symétrique, et ils sont devant",
+            "Grixis Storm : gagnent avant qu'il compte"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Vortex sulfureux",

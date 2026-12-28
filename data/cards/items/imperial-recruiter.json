@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.6).",
+    "summary": "Une 1/1 qui va chercher n'importe quelle créature à deux de force ou moins.",
     "roles": [
       "engine"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.2,
+      "developing": 3.4,
+      "parity": 4,
+      "behind": 2.6
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,47 @@
         "type-errata"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un tuteur sur pattes, avec un corps à copier ou à faire clignoter. Kiki-Jiki, Snapcaster Mage ou un removal sur pattes sont tous à portée. Plus votre deck a de créatures à effet, plus il vaut cher.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez la pièce de combo si l'autre moitié est là, sinon une réponse. Trois manas sans impact immédiat : évitez-le sous pression.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 18.6",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "Deux de force : trouve la pièce maîtresse, puis se laisse copier."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "combo",
+            "description": "Clignote pour une seconde recherche, et gagne avec Kiki-Jiki."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "L'un trouve l'autre et vous remplissez votre main."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "tempo",
+            "description": "Ne gêne pas la recherche, mais punit la lenteur du tour 3."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "vitesse",
+            "description": "Tue la créature cherchée au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : se fait clignoter chez vous aussi"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : une 1/1 au tour 3",
+            "Izzet / Grixis Storm : trop lent"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -102,10 +129,52 @@
         "type-errata"
       ],
       "scoreModifier": 0,
-      "analysis": "Imperial Recruiter · MH2 314 · EN.",
+      "analysis": "Un tuteur sur pattes, avec un corps à copier ou à faire clignoter. Kiki-Jiki, Snapcaster Mage ou un removal sur pattes sont tous à portée. Plus votre deck a de créatures à effet, plus il vaut cher.",
       "tier": "D",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Cherchez la pièce de combo si l'autre moitié est là, sinon une réponse. Trois manas sans impact immédiat : évitez-le sous pression.",
+        "keySynergies": [
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "Deux de force : trouve la pièce maîtresse, puis se laisse copier."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "combo",
+            "description": "Clignote pour une seconde recherche, et gagne avec Kiki-Jiki."
+          },
+          {
+            "cardName": "Recruiter of the Guard",
+            "synergyType": "recherche",
+            "description": "L'un trouve l'autre et vous remplissez votre main."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Hullbreacher",
+            "synergyType": "tempo",
+            "description": "Ne gêne pas la recherche, mais punit la lenteur du tour 3."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "vitesse",
+            "description": "Tue la créature cherchée au tour suivant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte pour une carte et un corps",
+            "Blink et Kiki-Jiki : se fait clignoter chez vous aussi"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : une 1/1 au tour 3",
+            "Grixis Storm : trop lent"
+          ]
+        }
+      }
     }
   }
 }

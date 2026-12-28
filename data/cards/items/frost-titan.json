@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 19.2).",
+    "summary": "Un 6/6 qui endort un permanent à chaque attaque.",
     "roles": [
       "beater"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 3.8,
+      "parity": 4.8,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,75 @@
         "cycle-m11-titan"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Frost Titan est un finisher midrange/contrôle 6/6 résistant qui taxe chaque sort ou capacité ciblant son corps de {2} tout en gelant un permanent (créature, terrain ou artefact) à son arrivée puis à chaque attaque. Face à la densité de menaces plus rapides et plus explosives à 5-6 manas dans ce cube, il reste un choix de second plan solide pour verrouiller un plateau, mais un peu lourd au tour 6.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ciblez le permanent le plus gênant dès l'arrivée en jeu : un bloqueur massif, un attaquant dangereux, ou même un terrain produisant la couleur du removal adverse pour l'empêcher de payer la taxe de {2}. Ne négligez pas le fait que sa taxe s'applique aussi aux capacités activées (comme un planeswalker ou un équipement adverse) qui le ciblent.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "enabler",
+            "description": "Accélère Frost Titan dès le tour 4, moment où payer {2} supplémentaires pour le cibler est presque impossible."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "synergie",
+            "description": "Clignoter Frost Titan permet de geler un second permanent adverse et de relancer la pression défensive."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "synergie",
+            "description": "Le met en jeu pour {R} avec célérité, déclenchant deux gels (arrivée + attaque) et infligeant 6 dégâts immédiats."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Azorius Control",
+            "grade": "C+",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Finisher robuste qui immobilise un attaquant ou un terrain clé tout en résistant aux removals ciblés."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Sorti tour 4 avec de la rampe, sa taxe de {2} le rend très pénible à gérer en milieu de partie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "removal",
+            "description": "Ne cible pas Frost Titan et ne peut pas être contré, contournant complètement sa taxe de {2}."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Force le sacrifice sans cibler la créature, ignorant totalement sa capacité défensive."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "removal",
+            "description": "Nettoie la 6/6 pour trois manas sans jamais déclencher la taxe de ciblage."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy / Golgari Rock & Survival : sa 6/6 domine le combat et la taxe de {2} rend les removals ciblés très lourds.",
+            "Tinker & Artifact Ramp : gèle durablement un gros artefact attaquant ou un accélérateur comme Thran Dynamo."
+          ],
+          "unfavorable": [
+            "Azorius Control : les sweepers et contre-sorts l'éliminent sans se soucier de sa taxe de {2}.",
+            "Boros Aggro & Equipment / Selesnya Tokens & Anthems : geler un seul permanent par tour ne suffit pas face à un plateau large."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

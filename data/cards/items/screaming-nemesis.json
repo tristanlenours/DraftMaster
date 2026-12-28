@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Duskmourn: House of Horror (2024) adoptée par MTGO Vintage Cube ; score calibré sur l'Elo CubeCobra (1386, 26274 picks).",
+    "summary": "Une 3/3 célérité qui renvoie chaque dégât reçu, et éteint les gains de vie.",
     "roles": [
       "situational_removal"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 4.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 2.8,
-      "developing": 2.9,
-      "parity": 2.7,
-      "behind": 2.4
+      "opening": 3.2,
+      "developing": 4.8,
+      "parity": 4.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -72,10 +72,53 @@
         "repeatable-crime"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Bloquer, brûler ou combattre Nemesis coûte autant de dégâts ailleurs. Trois manas, trois dégâts immédiats, et une créature que le rouge ne peut presque pas tuer. Seuls l'exil et la destruction la gèrent proprement.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Attaquez sans crainte dans les gros bloqueurs : le renvoi des dégâts les tue. Visez-la avec votre propre Foudre pour finir la partie si besoin.",
+        "keySynergies": [
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Quatre dégâts sur Nemesis, quatre dégâts renvoyés."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Trois dégâts renvoyés au joueur, qui ne gagnera plus de vie."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "dégâts",
+            "description": "Chaque sacrifice peut la viser pour rediriger le point."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de dégâts, pas de renvoi."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "Le sacrifice non plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : leurs dégâts se retournent",
+            "Mono-Green Ramp & Natural Order : leurs gros bloqueurs meurent",
+            "Dimir / Grixis Reanimator : Griselbrand ne rend plus de vie"
+          ],
+          "unfavorable": [
+            "Azorius Blink / Value : Swords to Plowshares et Solitude",
+            "Izzet / Grixis Storm : un tour de trop"
+          ]
+        }
+      }
     },
     "papayou_cube": {
       "cubeKey": "papayou_cube",
@@ -87,10 +130,53 @@
         "repeatable-crime"
       ],
       "scoreModifier": 0,
-      "analysis": "Screaming Nemesis · DSK 348 · EN.",
+      "analysis": "Bloquer, brûler ou combattre Nemesis coûte autant de dégâts ailleurs. Trois manas, trois dégâts immédiats, et une créature que le rouge ne peut presque pas tuer. Seuls l'exil et la destruction la gèrent proprement.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Attaquez sans crainte dans les gros bloqueurs : le renvoi des dégâts les tue. Visez-la avec votre propre Foudre pour finir la partie si besoin.",
+        "keySynergies": [
+          {
+            "cardName": "Fury",
+            "synergyType": "dégâts",
+            "description": "Quatre dégâts sur Nemesis, quatre dégâts renvoyés."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "Trois dégâts renvoyés au joueur, qui ne gagnera plus de vie."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "dégâts",
+            "description": "Chaque sacrifice peut la viser pour rediriger le point."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de dégâts, pas de renvoi."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "Le sacrifice non plus."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : leurs dégâts se retournent",
+            "Ramp et Natural Order : leurs gros bloqueurs meurent",
+            "Réanimation : Griselbrand ne rend plus de vie"
+          ],
+          "unfavorable": [
+            "Blink et Kiki-Jiki : Swords to Plowshares et Solitude",
+            "Grixis Storm : un tour de trop"
+          ]
+        }
+      }
     }
   }
 }

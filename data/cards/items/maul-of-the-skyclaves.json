@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Maul of the Skyclaves est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une créature banale devient mortelle en un tour, dès le tour 3.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.2,
+      "developing": 5,
+      "parity": 4.8,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -154,20 +154,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Maul of the Skyclaves est un équipement explosif au tour 3 qui s'équipe gratuitement à l'arrivée en jeu, transformant immédiatement n'importe quel attaquant bon marché en une menace volante +2/+2 initiative difficile à gérer au combat. C'est une excellente cible alternative pour Stoneforge Mystic qui accélère drastiquement l'horloge des decks blancs agressifs.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Faites attention au timing contre les decks riches en removals en éphémère : si l'adversaire tue votre créature en réponse au déclencheur d'attachement à l'ETB, vous restez coincé avec un coût de rééquipement très lourd de {2}{W}{W}. Posez-le de préférence quand l'adversaire est engagé, sur une créature protégée (Mother of Runes, Mirran Crusader) ou via Stoneforge Mystic en fin de tour.",
+        "keySynergies": [
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "Tuteur",
+            "description": "Tutorise Maul of the Skyclaves au T2 puis le met en jeu en éphémère au T3 pour {1}{W}, s'attachant instantanément à un attaquant ou bloqueur surprise !"
+          },
+          {
+            "cardName": "Mirran Crusader",
+            "synergyType": "Synergie",
+            "description": "Une 4/4 vol double initiative protection contre noir et vert inflige 8 dégâts par tour et gagne tous les combats aériens."
+          },
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "Protection",
+            "description": "Empêche l'adversaire de tuer votre porteur en réponse au déclencheur d'équipement gratuit, évitant le piège du coût {2}{W}{W}."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "BOROS AGGRO EQUIPMENT",
-            "grade": "C",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "S'attache gratuitement au tour 3 pour passer par-dessus les bloqueurs au sol et dominer la course."
+          },
+          {
+            "colors": [
+              "G",
+              "W"
+            ],
+            "archetype": "Selesnya Tokens & Anthems",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "Transforme un simple mana dork ou jeton en véritable menace aérienne initiative dès le tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Anti-artefact",
+            "description": "Le -2 de Dack Fayden vole directement Maul of the Skyclaves, retirant le vol et le +2/+2 à votre créature."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Anti-créature",
+            "description": "Lancé en réponse au déclencheur d'ETB, il exile la cible et vous laisse avec un équipement très cher à rééquiper ({2}{W}{W})."
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact",
+            "description": "Détruit l'équipement en éphémère en pleine phase de combat, souvent pour provoquer un échange défavorable sur votre attaquant."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Green Ramp : le vol et l'initiative permettent de passer par-dessus les gros bloqueurs verts au sol tout en remportant la course.",
+            "Selesnya Midrange : domine les combats au sol et transforme n'importe quelle créature en menace aérienne létale."
+          ],
+          "unfavorable": [
+            "Izzet Spells & Orzhov Midrange : les removals en éphémère (Lightning Bolt, Swords to Plowshares) et anti-artefacts (Abrade, Kolaghan's Command) punissent sévèrement le coût de rééquipement.",
+            "Azorius Control : un bounce (Brazen Borrower) ou un sweeper rend le coût {2}{W}{W} très difficile à amortir."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

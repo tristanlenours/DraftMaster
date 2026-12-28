@@ -45,7 +45,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 16.0).",
+    "summary": "Endort un permanent par tour, ou inflige trois dégâts.",
     "roles": [
       "premium_removal"
     ],
@@ -53,9 +53,9 @@
     "ceilingRating": 3.1,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.6,
       "behind": 3.4
     }
   },
@@ -71,21 +71,75 @@
         "cycle-dgm-m-two-color"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ral Zarek est un planeswalker Izzet à 4 manas qui combine gestion de créatures via sa Lightning Bolt intégrée (-2) et manipulation de permanents via son +1. Dans un cube au tour pivot T3.5, son impact à 4 manas reste modeste face aux menaces explosives du format, mais son +1 devient très intéressant lorsqu'il dégage des accélérateurs artefacts surpuissants ou engage un bloqueur gênant.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez le +1 en priorité pour dégager vos gros producteurs de mana artefacts ou votre meilleur terrain tout en engageant le plus gros attaquant adverse afin de protéger Ral. Réservez le -2 pour éliminer une menace clé à 3 d'endurance ou achever un adversaire ou un planeswalker, et n'oubliez pas que le +1 exige deux permanents cibles distincts.",
+        "keySynergies": [
+          {
+            "cardName": "Grim Monolith",
+            "synergyType": "engine",
+            "description": "Le +1 de Ral dégage gratuitement le Monolithe sans payer les 4 manas, générant 3 manas incolores supplémentaires chaque tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "engine",
+            "description": "Dégage Mana Vault chaque tour avec le +1 pour éviter le dégât d'entretien et propulser vos grosses menaces ou sorts X."
+          },
+          {
+            "cardName": "Basalt Monolith",
+            "synergyType": "engine",
+            "description": "Offre une source de mana accélérée récurrente grâce au dégagement gratuit du +1 tout en engageant un permanent adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "R",
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "F",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C+",
             "winrateOrScore": "Score 16.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Son +1 dégage Grim Monolith, Basalt Monolith ou Mana Vault pour générer un excédent de mana massif."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C-",
+            "winrateOrScore": "Score 16.0",
+            "comment": "Fournit un peu de portée et de contrôle de plateau, mais reste un peu lent pour un plan purement tempo."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "removal",
+            "description": "Arrive avec la célérité au même tour pivot et inflige des dégâts directs à Ral Zarek en attaquant son contrôleur."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "removal",
+            "description": "Élimine Ral Zarek proprement pour 3 manas avant qu'il ne puisse accumuler de la valeur."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Force le sacrifice de Ral Zarek en éphémère pour seulement 2 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tinker & Artifact Ramp (le +1 engage leurs gros bloqueurs artefacts ou leurs terrains à mana multiples)",
+            "Boros Aggro & Equipment (le -2 tue une créature clé et le +1 neutralise un attaquant chaque tour)"
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy (les créatures à célérité comme Questing Beast et Glorybringer punissent immédiatement un planeswalker à 4 manas)",
+            "Azorius Control (facilement contré à 4 manas et peu menaçant seul face à des planeswalkers supérieurs)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

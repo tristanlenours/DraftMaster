@@ -52,7 +52,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Raffine's Tower est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Blanc, bleu et noir sur un seul terrain, engagé à l'arrivée, qui se recycle pour trois manas.",
     "roles": [
       "mana_fixing"
     ],
@@ -60,10 +60,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 2.8,
+      "developing": 2.8,
+      "parity": 3,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,47 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Blanc, bleu et noir : le Triome du contrôle, avec contres, removals et tuteurs. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au tour 1 avec Flooded Strand, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Ses deux moitiés et le bleu."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "couleurs",
+            "description": "Deux couleurs et le noir des tuteurs."
+          },
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un tour de retard",
+            "Gruul / Jund Lands & Dark Depths : Wasteland"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -193,20 +220,75 @@
         "draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Triome Esper portant les trois types Plaine, Île et Marais : il fixe trois des couleurs les plus interactives du cube et se recycle pour {3} en fin de partie lorsqu'un terrain supplémentaire devient inutile. Son arrivée engagée est un vrai coût dans un environnement au tour pivot T3-T4, mais sa capacité à être tutorisé par neuf fetchlands différents en fait un stabilisateur précieux pour les decks Azorius Control, Dimir ou Orzhov qui veulent splasher une troisième couleur. Il transforme un simple fetchland de fin de tour 1 en une base de mana tricolore quasi complète.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "L'utilisation optimale consiste à aller la chercher avec un fetchland à la fin du tour 1 ou 2 de l'adversaire lorsque vous n'avez pas de sort à jouer, neutralisant ainsi son arrivée engagée. Si vous l'avez en main de départ dans un match lent, posez-la au tour 1 quand vous n'avez pas de drop à 1 mana. En milieu ou fin de partie, n'hésitez pas à la recycler en éphémère à la fin du tour adverse pour creuser vers vos réponses ou vos planeswalkers.",
+        "keySynergies": [
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "Fetchland",
+            "description": "Peut tutoriser Raffine's Tower à la fin du tour adverse pour fixer instantanément les trois couleurs Esper."
+          },
+          {
+            "cardName": "Polluted Delta",
+            "synergyType": "Fetchland",
+            "description": "Offre un accès gratuit au blanc dans un shell Dimir grâce au type Plaine porté par le Triome."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Fixation tricolore",
+            "description": "Le +1 de Teferi dégage des terrains en fin de tour, facilitant le recyclage ou le maintien de contres dans un shell Esper."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Permet de splasher facilement le noir (Vindicate, Thoughtseize, Baleful Strix) via Flooded Strand sans alourdir la base de mana."
+          },
+          {
+            "colors": [
+              "W",
+              "B",
+              "U"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "B",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Ouvre un splash bleu rentable (Brainstorm, Teferi) et évite les sorties inondées de terrains grâce au Recyclage."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit un terrain qui a déjà coûté un tour de tempo en arrivant engagé, punissant lourdement les bases de mana gourmandes."
+          },
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "Destruction de terrain",
+            "description": "Coupe d'un seul coup trois sources de couleurs clés dans un deck Esper."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "Destruction de terrain",
+            "description": "Son triple type de terrain de base en fait une victime quasi certaine dès que Sundering Titan touche la table."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Contrôle et Midrange lent : le Recyclage donne de l'endurance en fin de partie et la fixation tricolore permet de jouer les meilleures réponses du cube."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro et Gruul Stompy : entrer engagé au mauvais tour fait prendre un retard de tempo souvent fatal."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -223,10 +305,52 @@
         "draw"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Cinq couleurs et légendes. Raffine's Tower · SNC 292 · EN.",
+      "analysis": "Blanc, bleu et noir : le Triome du contrôle, avec contres, removals et tuteurs. Trois couleurs et trois types : la pièce centrale des decks ambitieux. Il coûte un tour, donc il se pose au premier ou en fin de tour adverse. En trop, il se recycle.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Cherchez-le au tour 1 avec Flooded Strand, avant que le rythme ne compte. Un deck à deux couleurs peut s'en passer, sauf pour le domaine.",
+        "keySynergies": [
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Ses deux moitiés et le bleu."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "couleurs",
+            "description": "Deux couleurs et le noir des tuteurs."
+          },
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "recherche",
+            "description": "Le trouve au tour 1."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "domaine",
+            "description": "Trois manas de moins à lui seul."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Trois couleurs perdues d'un coup."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : des couleurs prêtes et du temps",
+            "Blink et Kiki-Jiki : parties assez lentes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un tour de retard",
+            "Temur toucheterre : Wasteland"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Tour de Raffine",

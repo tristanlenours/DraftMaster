@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 35.0).",
+    "summary": "Un Marais Forêt qui arrive engagé et trie la prochaine carte.",
     "roles": [
       "mana_ramp",
       "card_advantage"
@@ -55,10 +55,10 @@
     "ceilingRating": 7.8,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3.4,
+      "developing": 3.4,
+      "parity": 2.2,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,47 @@
         "cycle-dual-surveil-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux types de base, donc accessible à toutes les fetchlands noires ou vertes. Le regard au tour 1 améliore la main et peut mettre une créature au cimetière. Le meilleur premier terrain d'un deck noir-vert.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Cherchez-le au premier tour, quand vous n'avez rien à lancer. Plus tard, préférez un terrain dégagé.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 35.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Verdant Catacombs",
+            "synergyType": "recherche",
+            "description": "Trouvé au premier tour."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "cimetière",
+            "description": "Un géant mis au cimetière par le regard."
+          },
+          {
+            "cardName": "Orcish Lumberjack",
+            "synergyType": "forêt",
+            "description": "Une Forêt à sacrifier."
+          },
+          {
+            "cardName": "Snuff Out",
+            "synergyType": "marais",
+            "description": "Le type Marais suffit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Un non-base."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : choisit chaque pioche",
+            "Dimir / Grixis Tempo & Disruption : un premier tour utile"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : arrive engagé"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

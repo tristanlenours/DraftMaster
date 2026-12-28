@@ -40,7 +40,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 18.9).",
+    "summary": "Deux cartes pour deux manas, dont une à défausser si vous n'avez pas attaqué.",
     "roles": [
       "card_advantage"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 3.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 3,
+      "developing": 3.6,
+      "parity": 3.4,
+      "behind": 2.4
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,48 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un tri qui met un géant au cimetière au tour 2, ou une vraie pioche de deux cartes dans un deck agressif. Utile dans les deux cas. Une carte commune, solide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "En tempo, attaquez avant de la lancer. En réanimation, lancez-la au tour 2 sans attendre.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D",
-            "winrateOrScore": "Score 18.9",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Géant défaussé au tour 2, en jeu au tour 3."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "défausse",
+            "description": "La meilleure carte à y perdre."
+          },
+          {
+            "cardName": "Tamiyo, Inquisitive Student",
+            "synergyType": "pioche",
+            "description": "Deux des trois cartes nécessaires."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Deux flèches."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Une carte, et une défausse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : prépare le cimetière",
+            "Gruul / Jund Lands & Dark Depths : lisse la main"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : n'agit pas sur la table",
+            "Roues & Punition de Pioche : verrous de pioche"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -101,20 +129,75 @@
         "card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Piocheur bleu à deux manas à double identité : moteur de défausse ciblée dans Dimir Reanimator si vous ne combattez pas, ou véritable Divination à 2 manas dans les decks tempo/créatures après une attaque. Cette polyvalence le rend jouable autour du tour 2–3, soit pour préparer une réanimation T3, soit pour refaire le plein de gaz après avoir posé une menace rapide. Sa principale faiblesse dans ce cube est d'être un rituel qui fait piocher deux cartes, une cible de choix pour toute la haine anti-pioche.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Choisissez délibérément votre phase principale selon votre plan de jeu : en phase principale 1 (avant d'attaquer) dans Réanimator pour être forcé de défausser votre monstre au cimetière, ou en phase principale 2 (après avoir déclaré au moins un attaquant, même s'il est bloqué ou tué !) pour conserver les deux cartes. N'attaquez pas à l'aveugle avec une créature précieuse juste pour économiser une défausse si vous avez déjà un terrain en trop en main. Méfiez-vous des {1}{B} ouverts adverses avant de le lancer en rituel (Orcish Bowmasters).",
+        "keySynergies": [
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Enabler Réanimator",
+            "description": "Lancé en phase principale 1, Chart a Course vous permet de piocher deux cartes et d'envoyer Archon directement au cimetière."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "Payoff Cimetière",
+            "description": "Enchaîne parfaitement T2 Chart a Course (défausse monstre) puis T3 Reanimate avec mana de protection ouvert."
+          },
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "Enabler Raid / Tempo",
+            "description": "Attaquant évasif idéal pour activer le mode « piocher 2 sans défausser » en phase principale 2."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "B",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Dimir Reanimator",
+            "grade": "B-",
             "winrateOrScore": "Score 18.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Pioche 2 et défausse votre monstre (Griselbrand, Archon of Cruelty) pour préparer Reanimate dès le tour suivant."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.9",
+            "comment": "Devient un piocher 2 pour {1}{U} après une attaque de Baleful Strix ou Ragavan."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Hate Pioche",
+            "description": "Deux pioches en rituel déclenchent Bowmasters deux fois (3 dégâts au total avec l'ETB et une 3/3 Amassée)."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Hate Pioche",
+            "description": "Vous empêche totalement de piocher vos deux cartes si vous l'avez déjà fait à votre étape de pioche, vous laissant même défausser pour rien si vous n'avez pas attaqué."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "Hate Pioche",
+            "description": "Vous inflige 4 points de vie perdus d'un coup pour résoudre votre sort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Midrange lent (Golgari / Orzhov) : permet de reprendre l'avantage en cartes à bas coût en milieu de partie.",
+            "Matchups sans hate cimetière : en Réanimator, lisse la main tout en chargeant le cimetière."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Contrôle Bleu : Orcish Bowmasters, Narset et les contre-sorts punissent lourdement un rituel qui pioche 2.",
+            "Boros Aggro : se taper de {1}{U} en rituel tôt sans gérer le plateau ouvre une fenêtre létale."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

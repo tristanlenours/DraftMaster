@@ -40,7 +40,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.0).",
+    "summary": "X cartes au hasard pour X et un mana noir : une main entière dès que le mana déborde.",
     "roles": [
       "bomb"
     ],
@@ -48,10 +48,10 @@
     "ceilingRating": 8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.6,
+      "developing": 3.8,
+      "parity": 2.8,
+      "behind": 1.4
     }
   },
   "cubeAnalyses": {
@@ -68,20 +68,47 @@
         "hand-disruption"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec des Mox, un Sol Ring ou un Dark Ritual, Mind Twist vide une main dès le tour 2 ou 3 et la partie s'arrête. Sans accélération, il suit le rythme de l'adversaire et le rattrape rarement. Prenez-le quand votre deck produit plus de mana qu'il ne peut en dépenser.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Visez toute la main, ou presque : en laisser une au hasard suffit souvent à perdre l'avantage. Plus la partie avance, moins il vaut.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Sol Ring",
+            "synergyType": "accélération",
+            "description": "Deux manas de plus chaque tour : trois cartes dès le tour 2."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Deux cartes au hasard au premier tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Trois manas d'un coup, trois cartes en moins."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Rend à l'adversaire tout le mana investi."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Sa main est vide quand vous êtes prêt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : il ne leur reste rien à enchaîner"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : main déjà vide",
+            "Dimir / Grixis Reanimator : défausser leurs monstres les aide"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -96,10 +123,52 @@
         "hand-disruption"
       ],
       "scoreModifier": 0,
-      "analysis": "Mind Twist · 3ED 117 · EN.",
+      "analysis": "Avec des Mox, un Sol Ring ou un Dark Ritual, Mind Twist vide une main dès le tour 2 ou 3 et la partie s'arrête. Sans accélération, il suit le rythme de l'adversaire et le rattrape rarement. Prenez-le quand votre deck produit plus de mana qu'il ne peut en dépenser.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Visez toute la main, ou presque : en laisser une au hasard suffit souvent à perdre l'avantage. Plus la partie avance, moins il vaut.",
+        "keySynergies": [
+          {
+            "cardName": "Sol Ring",
+            "synergyType": "accélération",
+            "description": "Deux manas de plus chaque tour : trois cartes dès le tour 2."
+          },
+          {
+            "cardName": "Dark Ritual",
+            "synergyType": "accélération",
+            "description": "Deux cartes au hasard au premier tour."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Trois manas d'un coup, trois cartes en moins."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Rend à l'adversaire tout le mana investi."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Sa main est vide quand vous êtes prêt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : ils vivent de leur main",
+            "Grixis Storm : il ne leur reste rien à enchaîner"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : main déjà vide",
+            "Réanimation : défausser leurs monstres les aide"
+          ]
+        }
+      }
     }
   }
 }

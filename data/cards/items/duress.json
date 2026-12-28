@@ -44,7 +44,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Duress est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une carte non-créature arrachée pour un mana, avec la main adverse en prime.",
     "roles": [
       "synergy_enabler"
     ],
@@ -52,10 +52,10 @@
     "ceilingRating": 7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3.6,
+      "developing": 3,
+      "parity": 2.2,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,46 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un cube plein de Power, de combos et de contres, la restriction de Duress gêne peu. Elle protège votre tour décisif et vous montre ce qui vous attend. Contre un deck de créatures, elle tombe parfois à plat, d'où sa place derrière Thoughtseize.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour contre un inconnu, ou juste avant votre combo. Prenez ce qui vous empêche de gagner, pas forcément la carte la plus chère.",
+        "keySynergies": [
           {
-            "colors": [
-              "B"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B+",
-            "winrateOrScore": "Score 37.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Reanimate",
+            "synergyType": "protection",
+            "description": "Vérifie la voie et retire le contre avant le monstre."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "protection",
+            "description": "Enlève Swords to Plowshares avant de faire venir Marit Lage."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un mana, un Élémental et une information."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Une main de créatures ne vous donne rien à prendre."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "dissimulation",
+            "description": "Cache la bonne carte sur la bibliothèque en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Izzet / Grixis Storm : prend la pièce centrale"
+          ],
+          "unfavorable": [
+            "Mono-Green Ramp & Natural Order : même problème"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -186,62 +212,73 @@
         "card-names"
       ],
       "scoreModifier": 0,
-      "analysis": "Drop à 1 mana récursif de second rang pour Rakdos Sacrifice et les jeux noirs agressifs. Son arrivée engagée et sa récursion coûteuse ({2}{B}, uniquement au rituel avec au plus une carte en main) le placent en dessous des standards du tour pivot T3.5, mais son type Zombie en fait un partenaire utile pour activer Gravecrawler et nourrir les moteurs de sacrifice.",
+      "analysis": "Disruption de main de premier plan dans un Cube peuplé de 46 planeswalkers, de combos basés sur des sorts (Reanimate, Show and Tell, Sneak Attack, Tinker, Natural Order) et de contre-sorts bleus. Sans aucune perte de points de vie, elle sécurise vos tours pivots T2-T4 tout en vous offrant une information parfaite sur la main adverse.",
       "pedagogy": {
-        "howToPlay": "Jouez-le tour 1 pour rentabiliser son arrivée engagée et videz votre main agressivement afin d'atteindre la condition d'une carte ou moins en main. Utilisez-le en priorité comme carburant pour Skullclamp, Goblin Bombardment ou comme Zombie de soutien pour Gravecrawler plutôt que comme attaquant isolé.",
+        "howToPlay": "Ne la lancez pas automatiquement au tour 1 si vous jouez combo : attendez parfois le tour juste avant votre sort clé (Reanimate, Show and Tell, planeswalker) pour empêcher l'adversaire de piocher une nouvelle réponse. Contre les decks très riches en créatures (Boros, Gruul), n'hésitez pas à la remplacer en réserve si vous avez des removals supplémentaires.",
         "keySynergies": [
           {
-            "cardName": "Gravecrawler",
-            "synergyType": "enabler",
-            "description": "Dread Wanderer est un Zombie, ce qui débloque la capacité de relancer Gravecrawler depuis le cimetière."
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "combo",
+            "description": "Le sort non-créature défaussé (planeswalker, Tinker, Show and Tell) part en exil avec un marqueur Vide et peut être lancé gratuitement."
           },
           {
-            "cardName": "Skullclamp",
-            "synergyType": "engine",
-            "description": "Son endurance de 1 permet de piocher 2 cartes pour {1} dès son entrée en jeu."
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Double la pression sur la main adverse pour verrouiller complètement un deck Contrôle ou Combo."
           },
           {
-            "cardName": "Goblin Bombardment",
-            "synergyType": "engine",
-            "description": "Transforme chaque retour du cimetière en dégât direct et permet de le sacrifier avant un exil adverse."
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Sort à 1 mana qui crée un jeton Élémental tout en retirant le sweeper ou le removal qui menaçait votre moteur."
           }
         ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "R"
+              "U",
+              "B"
             ],
-            "archetype": "Rakdos Sacrifice & Recursive Threats",
-            "grade": "C-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
             "winrateOrScore": "Score 37.0",
-            "comment": "Chaire à sacrifice secondaire et activateur de Gravecrawler, à ne jouer que si vous avez des outlets de sacrifice."
+            "comment": "Déblaye les contre-sorts ou removals adverses au tour 1 sans affaiblir vos points de vie."
+          },
+          {
+            "colors": [
+              "B",
+              "U"
+            ],
+            "archetype": "Dimir Reanimator",
+            "grade": "A-",
+            "winrateOrScore": "Score 37.0",
+            "comment": "Retire Force of Will, Counterspell ou Swords to Plowshares juste avant de lancer votre réanimation."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Orcish Bowmasters",
+            "cardName": "Brainstorm",
             "synergyType": "counter",
-            "description": "Tue ce 2/1 gratuitement dès son arrivée tout en créant un bloqueur."
+            "description": "Lancé en réponse, Brainstorm cache les deux meilleurs sorts non-créatures sur le dessus de la bibliothèque."
           },
           {
-            "cardName": "Scavenging Ooze",
+            "cardName": "Goblin Guide",
             "synergyType": "counter",
-            "description": "Exile Dread Wanderer du cimetière avant que vous ne puissiez payer {2}{B}."
+            "description": "Symbolise les decks aggro bourrés de créatures où Duress risque de faire chou blanc."
           },
           {
-            "cardName": "Dauthi Voidwalker",
+            "cardName": "Thalia, Guardian of Thraben",
             "synergyType": "counter",
-            "description": "Empêche définitivement le passage au cimetière et annule son unique point fort."
+            "description": "Taxe Duress à {1}{B} et incarne une pression créature contre laquelle Duress n'a pas de prise directe."
           }
         ],
         "matchups": {
           "favorable": [
-            "Azorius Control : revient après les sweepers une fois votre main vidée pour maintenir une pression constante."
+            "Azorius Control, Sneak Attack / Show and Tell, Tinker et Dimir Reanimator : cible systématiquement le cœur du plan adverse.",
+            "Superfriends / Decks à Planeswalkers : retire les 46 planeswalkers du Cube pour un seul mana avant qu'ils ne touchent la table."
           ],
           "unfavorable": [
-            "Gruul Haste & Stompy et Boros Aggro : entrer engagé le rend trop lent dans les courses de dégâts et les échanges précoces.",
-            "Dimir Tempo : puni sans effort par Orcish Bowmasters et Baleful Strix."
+            "Gruul Haste & Stompy et Boros Aggro : trop de créatures dans la main adverse, avec un vrai risque de manquer sa cible.",
+            "Selesnya Tokens : peu de sorts non-créatures critiques par rapport à la densité de créatures."
           ]
         }
       },
@@ -260,10 +297,52 @@
         "card-names"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Golgari Dark Depths. Duress · STA 29 · EN.",
+      "analysis": "Dans un cube plein de Power, de combos et de contres, la restriction de Duress gêne peu. Elle protège votre tour décisif et vous montre ce qui vous attend. Contre un deck de créatures, elle tombe parfois à plat, d'où sa place derrière Thoughtseize.",
       "tier": "A-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au premier tour contre un inconnu, ou juste avant votre combo. Prenez ce qui vous empêche de gagner, pas forcément la carte la plus chère.",
+        "keySynergies": [
+          {
+            "cardName": "Reanimate",
+            "synergyType": "protection",
+            "description": "Vérifie la voie et retire le contre avant le monstre."
+          },
+          {
+            "cardName": "Dark Depths",
+            "synergyType": "protection",
+            "description": "Enlève Swords to Plowshares avant de faire venir Marit Lage."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Un mana, un Élémental et une information."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "vitesse",
+            "description": "Une main de créatures ne vous donne rien à prendre."
+          },
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "dissimulation",
+            "description": "Cache la bonne carte sur la bibliothèque en réponse."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Grixis Storm : prend la pièce centrale",
+            "Contrôle Azorius : ouvre une fenêtre pour votre menace"
+          ],
+          "unfavorable": [
+            "Humains et taxation : presque que des créatures",
+            "Ramp et Natural Order : même problème"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Duress",

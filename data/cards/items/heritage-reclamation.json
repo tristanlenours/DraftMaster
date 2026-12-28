@@ -38,7 +38,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2025) ; score calibré sur l'Elo CubeCobra (1127, 9402 picks).",
+    "summary": "Détruit un artefact ou un enchantement, ou exile une carte de cimetière et pioche.",
     "roles": [
       "premium_removal",
       "card_advantage",
@@ -48,10 +48,10 @@
     "ceilingRating": 3.2,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.9,
-      "developing": 2.4,
-      "parity": 2.3,
-      "behind": 2
+      "opening": 3.2,
+      "developing": 3.4,
+      "parity": 3.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -65,10 +65,53 @@
         "pure-draw"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Jamais morte : au pire, elle se remplace. Au mieux, elle détruit la pièce centrale d'un deck à artefacts ou coupe une réanimation. Une bonne vingt-deuxième carte verte.",
       "tier": "D-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "En réponse à un sort de réanimation, exilez la cible et piochez. Sinon, attendez l'artefact qui compte.",
+        "keySynergies": [
+          {
+            "cardName": "Eternal Witness",
+            "synergyType": "reprise",
+            "description": "Une seconde réponse."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Même idée en bleu."
+          },
+          {
+            "cardName": "Nethergoyf",
+            "synergyType": "cimetière",
+            "description": "Un éphémère de plus pour les types."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "La pioche déclenche."
+          },
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "La destruction échoue."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : deux manas pour leur meilleure pièce",
+            "Dimir / Grixis Reanimator : exile la cible et pioche",
+            "Sneak Attack / Show and Tell / Flash : détruit l'enchantement"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : se remplace, sans plus",
+            "Mono-Green Ramp & Natural Order : peu de cibles"
+          ]
+        }
+      }
     }
   }
 }

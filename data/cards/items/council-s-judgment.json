@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 24.8).",
+    "summary": "Exile un permanent sans le cibler, pour trois manas.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 4.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
+      "opening": 2.4,
+      "developing": 3.8,
       "parity": 3.8,
-      "behind": 3.5
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,49 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans une partie à deux, chaque vote compte : l'adversaire peut voter pour un autre de ses permanents, et les deux partent. Ni garde, ni protection, ni indestructible n'y changent rien. La réponse la plus sûre du blanc.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Contre une créature protégée ou défense talismanique, c'est la carte qu'il faut. Un rituel : le monstre a déjà attaqué une fois.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C+",
-            "winrateOrScore": "Score 24.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Lancée pendant le tour adverse."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Un second exil au tour 5."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "protection",
+            "description": "Protégez votre tour, exilez au suivant."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "nombre",
+            "description": "Un seul permanent à la fois."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile n'importe quel géant",
+            "Mono-Blue / Colorless Artifacts & Tinker : Blightsteel compris",
+            "Mono-Green Ramp & Natural Order : sans cibler"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas pour un",
+            "Izzet / Grixis Storm : rien à exiler"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,20 +133,65 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Council's Judgment est le meilleur removal blanc polyvalent du cube : en 1 contre 1, votre vote l'emporte systématiquement (au pire à égalité 1-1, ce qui exile quand même votre choix), et surtout le sort NE CIBLE PAS. C'est la réponse ultime aux permanents protégés par Défense talismanique, Linceul ou Protection (True-Name Nemesis, Emrakul, Thrun, Progenitus, porteurs d'Épées) ainsi qu'aux planeswalkers et artefacts indestructibles.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Vous ne choisissez la cible qu'à la résolution du sort, jamais au lancement ! L'adversaire doit donc décider de le contrer à l'aveugle, et s'il possède plusieurs menaces, il ne saura qu'après résolution laquelle disparaît. En 1v1, votez toujours pour le permanent adverse le plus dangereux : même si l'adversaire vote pour autre chose, les deux permanents à égalité sont exilés, donc il votera presque toujours comme vous.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Synergie",
+            "description": "Permet de rejouer Council's Judgment depuis le cimetière pour exiler un deuxième permanent intouchable en milieu de partie."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Synergie",
+            "description": "Le +1 de Teferi autorise à lancer Council's Judgment en éphémère, transformant cet exil universel en véritable cauchemar tactique."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 24.8",
+            "comment": "Réponse absolue à 3 manas contre True-Name Nemesis, planeswalkers et permanents intouchables."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "B+",
             "winrateOrScore": "Score 24.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Complète Vindicate avec un exil qui contourne l'indestructible et la protection."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "Contre-sort",
+            "description": "Comme c'est un rituel à {1}{W}{W}, se faire contrer Council's Judgment représente une lourde perte de tempo au tour 3."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Punition",
+            "description": "La défausse T1 retire facilement votre réponse polyvalente avant que les menaces protégées n'arrivent en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Tempo & Azorius Midrange : l'une des rares réponses propres du cube contre True-Name Nemesis, Geist of Saint Traft et les créatures équipées d'une Épée.",
+            "Tinker & Planeswalkers : exile sans laisser de trace Blightsteel Colossus, Kaldra Compleat, Emrakul ou n'importe quel planeswalker."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Selesnya Tokens : un rituel à {1}{W}{W} qui fait du 1-pour-1 est trop lent contre des decks qui déploient plusieurs menaces par tour.",
+            "Sneak Attack : sa vitesse de rituel ne permet pas de répondre à une créature mise en jeu pendant le tour adverse."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -132,10 +206,53 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Council's Judgment · 2XM 336 · EN.",
+      "analysis": "Dans une partie à deux, chaque vote compte : l'adversaire peut voter pour un autre de ses permanents, et les deux partent. Ni garde, ni protection, ni indestructible n'y changent rien. La réponse la plus sûre du blanc.",
       "tier": "B",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Contre une créature protégée ou défense talismanique, c'est la carte qu'il faut. Un rituel : le monstre a déjà attaqué une fois.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Lancée pendant le tour adverse."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Un second exil au tour 5."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "protection",
+            "description": "Protégez votre tour, exilez au suivant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "nombre",
+            "description": "Un seul permanent à la fois."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : exile n'importe quel géant",
+            "Tinker et artefacts : Blightsteel compris",
+            "Ramp et Natural Order : sans cibler"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trois manas pour un",
+            "Grixis Storm : rien à exiler"
+          ]
+        }
+      }
     }
   }
 }

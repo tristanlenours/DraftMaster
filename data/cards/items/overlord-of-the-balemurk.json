@@ -47,7 +47,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Duskmourn: House of Horror (2024) adoptée par MTGO Vintage Cube & Vintage Cube Archive ; score calibré sur l'Elo CubeCobra (1436, 28775 picks).",
+    "summary": "Un moteur de cimetière à deux manas qui devient un 5/5.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 5.7,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3,
-      "developing": 3.2,
-      "parity": 2.9,
-      "behind": 2.6
+      "opening": 3.2,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -74,10 +74,57 @@
         "recursion"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Au tour 2, quatre cartes meulées et une créature en main ; cinq tours plus tard, un 5/5 qui recommence à chaque attaque. À cinq manas, tout est immédiat. Un des meilleurs outils de réanimation, sans aucun risque.",
       "tier": "B-",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au tour 2 dès que possible. Si un géant tombe au cimetière, laissez-le là et reprenez une autre créature.",
+        "keySynergies": [
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "réanimation",
+            "description": "Meule au tour 2, réanime au tour 3."
+          },
+          {
+            "cardName": "Grist, the Hunger Tide",
+            "synergyType": "reprise",
+            "description": "Créature au cimetière : elle peut être reprise."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Revient en 5/5 et meule encore."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "cimetière",
+            "description": "Un choix énorme pour deux créatures."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "Les quatre cartes disparaissent."
+          },
+          {
+            "cardName": "Leyline Binding",
+            "synergyType": "exil",
+            "description": "Avant qu'il ne devienne une créature."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : avantage dès le tour 2",
+            "Azorius Blink / Value : gagne l'attrition"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : trop lent",
+            "Boros / Red Aggro & Initiative : un enchantement ne bloque pas"
+          ]
+        }
+      }
     }
   }
 }

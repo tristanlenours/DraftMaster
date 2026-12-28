@@ -46,7 +46,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Nouveauté Marvel Super Heroes Commander (2026) adoptée par MTGO Vintage Cube ; score calibré sur l'Elo CubeCobra (1205, 6064 picks).",
+    "summary": "Une 3/3 qui couronne et ajoute un marqueur par tour.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.4,
-      "developing": 2.5,
-      "parity": 2.3,
-      "behind": 2
+      "opening": 1.2,
+      "developing": 4.6,
+      "parity": 4.8,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -73,10 +73,63 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Une carte et un marqueur à chaque tour, dès l'arrivée. Si l'adversaire prend la couronne, votre attaquant gagne double initiative et piétinement pour la reprendre. Un quatre manas très solide en vert-blanc.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Posez-la avant le combat : le marqueur arrive aussitôt. Attaquez avec la créature renforcée si vous n'êtes plus monarque.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "double initiative",
+            "description": "Quatre marqueurs en une attaque."
+          },
+          {
+            "cardName": "Walking Ballista",
+            "synergyType": "marqueurs",
+            "description": "Un dégât par tour."
+          },
+          {
+            "cardName": "Ouroboroid",
+            "synergyType": "marqueurs",
+            "description": "Un marqueur sur lui profite à tous."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Reprend la couronne."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Karakas",
+            "synergyType": "renvoi",
+            "description": "Légendaire ; la couronne reste."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par carte."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "attaque",
+            "description": "Peut prendre la couronne tôt."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : une carte et un marqueur par tour",
+            "Azorius Blink / Value : avance régulière",
+            "Mono-Green Ramp & Natural Order : bat leurs créatures au combat"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : quatre manas",
+            "Boros / Red Aggro & Initiative : la couronne est difficile à garder"
+          ]
+        }
+      }
     }
   }
 }

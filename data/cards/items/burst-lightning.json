@@ -43,7 +43,7 @@
     "titou_arena_peasant_plus"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 24.0).",
+    "summary": "Deux dégâts pour un mana au début, quatre pour cinq à la fin.",
     "roles": [
       "premium_removal"
     ],
@@ -51,9 +51,9 @@
     "ceilingRating": 5,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.5,
-      "developing": 4.8,
-      "parity": 3.5,
+      "opening": 4.6,
+      "developing": 4,
+      "parity": 4.4,
       "behind": 4
     }
   },
@@ -157,20 +157,75 @@
         "spot-removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Burn éphémère à 1 mana d'une grande propreté qui répond aux accélérateurs et aux menaces T1-T2 du cube tout en offrant un kick à 5 manas pour infliger 4 dégâts en fin de partie. Cette flexibilité entre tempo précoce avant le Tour Pivot T3.5 et reach ou gestion d'une endurance à 4 en midgame en fait une carte de base solide dans tous les decks rouges. Il fait exactement ce que l'on demande à une interaction peu coûteuse : ne jamais être une carte morte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans les trois premiers tours, lancez-le sans le kicker pour éliminer un accélérateur (Birds of Paradise, Arbor Elf) ou une menace clé (Orcish Bowmasters, Ragavan) en éphémère. À partir du tour 5, gardez-le en fin de tour adverse pour le kicker à 4 dégâts : il abat alors un planeswalker, une créature à 4 d'endurance ou ferme la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "payoff",
+            "description": "Permet de relancer Burst Lightning depuis le cimetière en éphémère, avec la possibilité de payer le kick de {4} en fin de partie."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "payoff",
+            "description": "Déclenche facilement un jeton Élémental pour 1 mana tout en maintenant la pression."
+          },
+          {
+            "cardName": "Monastery Swiftspear",
+            "synergyType": "synergy",
+            "description": "Éphémère à 1 mana parfait pour déclencher Prowess en combat ou dégager un bloqueur."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B+",
             "winrateOrScore": "Score 24.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Éphémère à 1 mana idéal pour déclencher les moteurs de sorts et punir les ouvertures adverses."
+          },
+          {
+            "colors": [
+              "R",
+              "W"
+            ],
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
+            "winrateOrScore": "Score 24.0",
+            "comment": "Tue un bloqueur tôt ou achève l'adversaire pour 4 points de vie au tour 5."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Mother of Runes",
+            "synergyType": "counter",
+            "description": "Donne la protection contre le rouge en éphémère et annule complètement le sort."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Augmente son coût à {1}{R} (ou {5}{R} kické), cassant son avantage de tempo."
+          },
+          {
+            "cardName": "Sheoldred, the Apocalypse",
+            "synergyType": "counter",
+            "description": "Ses 5 points d'endurance survivent même à un Burst Lightning kické."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Green Ramp & Natural Order : élimine instantanément les mana dorks T1 pour ralentir leur sortie.",
+            "Boros Aggro & Equipment : gère proprement les créatures à 2 d'endurance en éphémère pour 1 mana."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : 2 ou 4 dégâts ne suffisent pas contre Griselbrand ou Archon of Cruelty.",
+            "Sneak Attack / Show and Tell : sans effet sur les monstres incolores ou géants du combo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

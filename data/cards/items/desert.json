@@ -37,7 +37,7 @@
     "hugues_pauper"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 21.0).",
+    "summary": "Un point de dégât à un attaquant par tour, depuis Arabian Nights.",
     "roles": [
       "mana_ramp"
     ],
@@ -45,10 +45,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 4,
+      "developing": 3.6,
+      "parity": 3.2,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -65,68 +65,75 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Terrain artefact indestructible Golgari, véritable pièce maîtresse de la base de mana du cube. En plus de fixer parfaitement le noir et le vert pour Golgari Recursion & Tortured Existence, son double type « Terrain artefact » et son Indestructibilité lui offrent une synergie gratuite avec Cranial Plating et une immunité totale aux anti-artefacts et destructions de terrains classiques. Son seul coût est d'arriver engagé, un détail mineur pour les decks midrange et attrition Golgari.",
+      "analysis": "Desert est un terrain incolore qui inflige un point de dégât à un attaquant à la fin du combat. Dans un cube rempli de créatures à 1 ou 2 d'endurance, cela décourage beaucoup d'attaques sans coûter de carte. Il n'aide en revanche aucune de vos couleurs.",
       "pedagogy": {
-        "howToPlay": "Posez-le au tour 1 quand vous n'avez pas d'elfe de mana ni de Tortured Existence à jouer immédiatement, afin d'avoir vos deux couleurs dégagées dès le tour 2. Si vous jouez Cranial Plating, chaque Pont indestructible ajoute +1/+0 permanent et impossible à casser avec Disenchant. Contrairement aux autres terrains, vous n'avez rien à craindre de Mold Shambler grâce à son Indestructibilité.",
-        "keySynergies": [
-          {
-            "cardName": "Cranial Plating",
-            "synergyType": "Synergie Artefacts",
-            "description": "Compte comme un artefact indestructible pour gonfler définitivement le Blindage sans risque de destruction."
-          },
-          {
-            "cardName": "Putrid Leech",
-            "synergyType": "Fixation multicolore",
-            "description": "Fixe idéalement le noir et le vert dès le tour 2 pour poser l'une des meilleures menaces Golgari."
-          },
-          {
-            "cardName": "Tortured Existence",
-            "synergyType": "Fixation multicolore",
-            "description": "Sécurise le mana noir récurrent tout en permettant de jouer vos créatures vertes de valeur."
-          }
-        ],
+        "howToPlay": "Laissez-le dégagé pendant le tour adverse : la menace suffit souvent. Un bloqueur qui inflige déjà des dégâts et Desert tuent ensemble une créature plus grosse. Son point arrive après les dégâts de combat, il n'empêche donc pas l'attaque de toucher.",
         "archetypeFit": [
           {
             "colors": [
               "B",
-              "G"
+              "R"
             ],
-            "archetype": "Golgari Recursion & Tortured Existence",
-            "grade": "A-",
+            "archetype": "Rakdos Pestilence Attrition",
+            "grade": "B",
             "winrateOrScore": "Score 21.0",
-            "comment": "Fixeur de premier plan qui sécurise Tortured Existence et les sorts verts sans craindre la destruction."
+            "comment": "Aide à survivre jusqu'au moteur, si le noir reste assez présent."
           },
           {
             "colors": [
-              "G",
+              "W",
               "U"
             ],
-            "archetype": "Green Ramp & Big Bodies",
-            "grade": "B+",
+            "archetype": "Azorius Fliers & ETB Value",
+            "grade": "B-",
             "winrateOrScore": "Score 21.0",
-            "comment": "Excellent fixeur pour un splash noir (removals ou recursion) dans un deck ramp."
+            "comment": "Garde le sol pendant que vos volants attaquent."
+          },
+          {
+            "colors": [
+              "R"
+            ],
+            "archetype": "Red Deck Wins",
+            "grade": "F",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Ne sert à rien à celui qui attaque et ne donne pas de rouge."
+          }
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Quicksand",
+            "synergyType": "Défense",
+            "description": "Deux terrains qui punissent les attaquants sans occuper de place de sort."
+          },
+          {
+            "cardName": "Wall of Roots",
+            "synergyType": "Blocage",
+            "description": "Bloque tous les tours et laisse Desert finir le travail."
+          },
+          {
+            "cardName": "Pestilence",
+            "synergyType": "Attrition",
+            "description": "Les deux ensemble rendent la vie impossible aux petites créatures."
           }
         ],
         "kryptonites": [
           {
-            "cardName": "Recoil",
-            "synergyType": "Bounce de terrain",
-            "description": "Contourne l'Indestructibilité en renvoyant le terrain en main et en vous forçant à défausser."
+            "cardName": "Blastoderm",
+            "synergyType": "Endurance",
+            "description": "Une 5/5 ignore un point de dégât, et son linceul l'empêche même d'être ciblée."
           },
           {
-            "cardName": "Capsize",
-            "synergyType": "Bounce répétable",
-            "description": "Peut verrouiller et remonter le Pont en fin de partie malgré son Indestructibilité."
+            "cardName": "Fireblast",
+            "synergyType": "Dégâts directs",
+            "description": "Les dégâts directs ne passent pas par le combat."
           }
         ],
         "matchups": {
           "favorable": [
-            "Rakdos Pestilence Attrition : les parties longues absorbent sans mal le fait d'arriver engagé.",
-            "Orzhov Extort & Drain : garantit vos deux couleurs sans jamais craindre la destruction de terrain."
+            "Contre White Weenie & Equipment : leurs créatures à 1 d'endurance n'osent plus attaquer."
           ],
           "unfavorable": [
-            "Red Deck Wins : arriver engagé tôt peut retarder un bloqueur crucial T1-T2.",
-            "Dimir Evasion & Ninjutsu Tempo : un tour ralenti expose aux sorties rapides avec Daze."
+            "Contre Green Ramp & Big Bodies : un point de dégât ne change rien face à une 6/6."
           ]
         }
       },

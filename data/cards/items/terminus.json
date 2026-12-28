@@ -41,7 +41,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 17.9).",
+    "summary": "Toutes les créatures disparaissent, pour un seul mana en miracle.",
     "roles": [
       "beater"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 3.4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 1.6,
+      "parity": 4,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,65 @@
         "removal-tuck"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Terminus est le sweeper le plus propre du cube contre les menaces récursives et indestructibles (Blightsteel Colossus, Ulamog, Bloodghast, Wurmcoil Engine) puisqu'il renvoie toutes les créatures sous la bibliothèque sans déclencher de capacités de mort. Son coût normal de 6 manas est toutefois prohibitif face au Tour Pivot T3.5 : pour briller, il exige absolument de la manipulation de dessus de bibliothèque afin d'être lancé pour son coût de Miracle {W}. Sans Brainstorm, Jace ou Sensei's Divining Top, il reste trop irrégulier face à Supreme Verdict ou Wrath of God.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne jouez Terminus que si votre deck contient plusieurs outils pour le replacer sur le dessus de votre bibliothèque (Brainstorm, Jace, the Mind Sculptor) ou pour piocher pendant le tour adverse (Sensei's Divining Top). Avec Top en jeu, activez la pioche pendant la phase d'attaque adverse pour lancer Terminus en Miracle à vitesse d'éphémère pour {W} et anéantir tout son engagement. Si vous l'avez en main de départ sans moyen de le replacer, considérez un mulligan contre les decks aggro rapides.",
+        "keySynergies": [
+          {
+            "cardName": "Brainstorm",
+            "synergyType": "combo",
+            "description": "Replace un Terminus coincé en main sur le dessus de la bibliothèque pour le piocher et le lancer en Miracle pour {W} au tour suivant."
+          },
+          {
+            "cardName": "Sensei's Divining Top",
+            "synergyType": "combo",
+            "description": "Permet de placer Terminus en haut de la bibliothèque puis de le piocher pendant le tour adverse pour un sweeper à {W} en éphémère."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "synergy",
+            "description": "Son +0 replie Terminus sur le dessus du deck à volonté pour nettoyer le plateau pour un seul mana blanc."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D-",
+            "archetype": "Azorius Control",
+            "grade": "C-",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Dévastateur si vous avez Brainstorm, Jace ou Sensei's Divining Top pour déclencher Miracle à {W}, sinon trop lent à 6 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "counter",
+            "description": "Défausse Terminus tant qu'il est bloqué en main avant que vous ne puissiez le manipuler avec Brainstorm."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "counter",
+            "description": "Contre même un Terminus lancé pour {W} en Miracle, ruinant toute la mise en place."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "counter",
+            "description": "Augmente le coût de Miracle à {1}{W} et ralentit les cantrips nécessaires pour préparer le dessus de la bibliothèque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Rakdos Sacrifice & Recursive Threats et Tinker : contourne la récursion du cimetière (Bloodghast, Gravecrawler) ainsi que l'indestructibilité de Blightsteel Colossus et les jetons de Wurmcoil Engine.",
+            "Selesnya Tokens & Anthems : un Miracle à {W} efface un plateau complet en laissant tout votre mana ouvert."
+          ],
+          "unfavorable": [
+            "Azorius Control et Dimir Tempo : carte souvent morte contre les decks légers en créatures et lourds en contre-sorts.",
+            "Boros Aggro & Equipment : si vous le piochez en main de départ sans Brainstorm, vous risquez de mourir bien avant 6 manas."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

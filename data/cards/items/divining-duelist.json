@@ -45,7 +45,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2026) ; score calibré sur l'Elo CubeCobra (1265, 951 picks).",
+    "summary": "Une 3/2 éclair qui engage, dégage ou trie : une pièce de la combo Twin.",
     "roles": [
       "card_advantage",
       "synergy_enabler"
@@ -54,10 +54,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.5,
-      "developing": 2.6,
-      "parity": 2.4,
-      "behind": 2.1
+      "opening": 2.8,
+      "developing": 4.2,
+      "parity": 3.6,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -73,10 +73,58 @@
         "card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Trois modes, dont celui qui lance la boucle avec Splinter Twin ou Kiki-Jiki. Hors combo, trois de force à vitesse d'éphémère et un tri. Elle ne vole pas, mais ne sera jamais une mauvaise carte dans un deck bleu.",
       "tier": "D",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "En fin de tour adverse. Si la combo n'est pas là, triez pour la chercher.",
+        "keySynergies": [
+          {
+            "cardName": "Splinter Twin",
+            "synergyType": "combo",
+            "description": "Une infinité de 3/2 avec célérité."
+          },
+          {
+            "cardName": "Kiki-Jiki, Mirror Breaker",
+            "synergyType": "combo",
+            "description": "Même résultat."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "clignotement",
+            "description": "Deux modes de plus."
+          },
+          {
+            "cardName": "Animate Dead",
+            "synergyType": "cimetière",
+            "description": "Le tri y met un géant à vitesse d'éphémère."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "En réponse à l'aura."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches, dont une si vous triez."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Green Ramp & Natural Order : gagne sur un tour",
+            "Gruul / Jund Lands & Dark Depths : peu de réponses",
+            "Mono-Blue / Colorless Artifacts & Tinker : les devance au tour 4"
+          ],
+          "unfavorable": [
+            "Dimir / Grixis Tempo & Disruption : removals et contres",
+            "Azorius Blink / Value : exils à un mana"
+          ]
+        }
+      }
     }
   }
 }

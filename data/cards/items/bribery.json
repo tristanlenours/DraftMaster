@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.4).",
+    "summary": "La meilleure créature du deck adverse arrive chez vous, pour cinq manas.",
     "roles": [
       "engine"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 5.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.2,
+      "parity": 4.2,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,54 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Dans un cube Vintage, l'adversaire a presque toujours un monstre : Griselbrand, Archon, Titan. Vous l'obtenez sans avoir à le jouer vous-même. Contre un deck de petites créatures, la déception est réelle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier Bribery, regardez toute la bibliothèque : vous connaissez son deck. Contre la réanimation, il arrive un tour après le leur : complétez par un contre.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B",
-            "winrateOrScore": "Score 29.4",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Seething Song",
+            "synergyType": "accélération",
+            "description": "Au tour 3 avec un rouge."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 3, le monstre arrive trop tôt pour eux."
+          },
+          {
+            "cardName": "Oath of Druids",
+            "synergyType": "soutien",
+            "description": "Un second plan sans créature à vous."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Pour garder le bénéfice d'une mort déclenchée."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature est exilée à l'arrivée."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "cible",
+            "description": "Rien d'intéressant à prendre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : prend leur géant directement au deck",
+            "Sneak Attack / Show and Tell / Flash : Emrakul change de camp",
+            "Mono-Green Ramp & Natural Order : Craterhoof ou un Titan"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : cibles trop petites",
+            "Izzet / Grixis Storm : presque aucune créature"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +134,74 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Bribery est l'une des punitions les plus spectaculaires de ce cube Vintage non-powered : pour 5 manas, elle va directement chercher le meilleur monstre de la bibliothèque adverse (Emrakul, Blightsteel Colossus, Archon of Cruelty, Ulamog, Griselbrand, Craterhoof) et le pose sur votre champ de bataille. Elle retourne totalement les matchs contre les decks Ramp, Reanimator, Tinker et Sneak/Show tout en vous renseignant sur l'intégralité de la liste adverse. Sa limite est évidente contre les decks aggro ou contrôle sans gros finishers créatures, où elle devient une carte morte.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évaluez la table et les couleurs adverses : contre Ramp, Reanimator, Tinker ou Sneak Attack, Bribery est souvent une victoire instantanée dès que vous pouvez la lancer en contournant les contres (ou en l'accélérant avec Ancient Tomb / Mana Drain). Rappel de règles important : les créatures posées par Bribery ne sont PAS lancées, donc les déclencheurs de lancement (comme le tour supplémentaire d'Emrakul ou l'exil d'Ulamog) ne se produisent pas, mais les ETB (Archon of Cruelty, Woodfall Primus) se déclenchent normalement ! Contre un deck aggro en partie 2, sidez-la systématiquement dehors.",
+        "keySynergies": [
+          {
+            "cardName": "Ancient Tomb",
+            "synergyType": "Accélération",
+            "description": "Permet de résoudre Bribery dès le tour 3 ou 4, avant que l'adversaire n'ait le temps de piocher ou tutoriser sa propre créature phare."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "Ramp / Tempo",
+            "description": "Contre une menace T2-T3 et finance Bribery dès le tour suivant avec un avantage de tempo écrasant."
+          },
+          {
+            "cardName": "Mystical Tutor",
+            "synergyType": "Tuteur",
+            "description": "Permet d'aller chercher Bribery sur demande dans les matchups où vous savez que le deck adverse cache un Blightsteel ou un Emrakul."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A-",
+            "winrateOrScore": "Score 29.4",
+            "comment": "Offre une condition de victoire à une seule carte dévastatrice contre les decks Ramp, Combo et Midrange."
+          },
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "A-",
             "winrateOrScore": "Score 29.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Les accélérateurs artefacts permettent de lancer Bribery dès le tour 3-4 avant que l'adversaire ne joue ses propres bombes."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "Anti-Triche",
+            "description": "Lancée en Flash en réponse à Bribery, elle exile définitivement la créature volée puisqu'elle n'a pas été lancée."
+          },
+          {
+            "cardName": "Opposition Agent",
+            "synergyType": "Anti-Tuteur",
+            "description": "Flashé en réponse à Bribery, l'adversaire prend le contrôle de votre recherche dans sa propre bibliothèque et s'exile/se réserve sa propre créature !"
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Contre gratuit",
+            "description": "Contre un rituel à 5 manas pour 0 mana, infligeant une perte de tempo massive au lanceur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Sneak Attack / Show and Tell, Dimir Reanimator et Tinker : vole leurs monstres gagnants (Emrakul, Blightsteel, Archon, Griselbrand) avant qu'ils ne puissent les tricher.",
+            "Green Ramp & Natural Order : récupère Craterhoof, Woodfall Primus ou Elder Gargaroth tout en retirant la menace du deck adverse."
+          ],
+          "unfavorable": [
+            "Boros Aggro et Rakdos Sacrifice : payer 5 manas en rituel pour voler une petite créature à 2-3 manas est presque toujours perdant.",
+            "Azorius Control (liste pure planeswalkers/sorts) : risque de ne trouver aucune cible rentable dans la bibliothèque adverse."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -128,10 +216,58 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Beholder's Charm Ray · SLD 1786 · EN.",
+      "analysis": "Dans un cube Vintage, l'adversaire a presque toujours un monstre : Griselbrand, Archon, Titan. Vous l'obtenez sans avoir à le jouer vous-même. Contre un deck de petites créatures, la déception est réelle.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au premier Bribery, regardez toute la bibliothèque : vous connaissez son deck. Contre la réanimation, il arrive un tour après le leur : complétez par un contre.",
+        "keySynergies": [
+          {
+            "cardName": "Seething Song",
+            "synergyType": "accélération",
+            "description": "Au tour 3 avec un rouge."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 3, le monstre arrive trop tôt pour eux."
+          },
+          {
+            "cardName": "Oath of Druids",
+            "synergyType": "soutien",
+            "description": "Un second plan sans créature à vous."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Pour garder le bénéfice d'une mort déclenchée."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "exil",
+            "description": "La créature est exilée à l'arrivée."
+          },
+          {
+            "cardName": "Goblin Guide",
+            "synergyType": "cible",
+            "description": "Rien d'intéressant à prendre."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : prend leur géant directement au deck",
+            "Sneak and Show : Emrakul change de camp",
+            "Ramp et Natural Order : Craterhoof ou un Titan"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : cibles trop petites",
+            "Grixis Storm : presque aucune créature"
+          ]
+        }
+      }
     }
   }
 }

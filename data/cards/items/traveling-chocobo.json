@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2025) ; score calibré sur l'Elo CubeCobra (1368, 3005 picks).",
+    "summary": "Joue les terrains du dessus de la bibliothèque et double les effets de landfall.",
     "roles": [
       "engine"
     ],
@@ -50,9 +50,9 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
+      "opening": 1.8,
+      "developing": 4.6,
+      "parity": 4.8,
       "behind": 2.2
     }
   },
@@ -69,10 +69,58 @@
         "precognition-engine"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Temur toucheterre. Traveling Chocobo · FIN 210 · EN.",
+      "analysis": "Chaque terrain au-dessus est une carte gratuite, chaque landfall compte deux fois. Trois manas pour un vrai moteur dans le deck Terrains. Ailleurs, une 3/2 qui trie un peu.",
       "tier": "C+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Regardez le dessus avant chaque fetchland : mélangez si la carte ne vous plaît pas.",
+        "keySynergies": [
+          {
+            "cardName": "Scute Swarm",
+            "synergyType": "landfall",
+            "description": "Deux jetons, ou deux copies, par terrain."
+          },
+          {
+            "cardName": "Omnath, Locus of Creation",
+            "synergyType": "landfall",
+            "description": "Chaque étape deux fois."
+          },
+          {
+            "cardName": "Azusa, Lost but Seeking",
+            "synergyType": "terrains",
+            "description": "Trois terrains par tour depuis le dessus."
+          },
+          {
+            "cardName": "Misty Rainforest",
+            "synergyType": "sélection",
+            "description": "Un mélange à la demande."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Deux flèches."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Un mana contre un moteur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : un avantage à chaque tour",
+            "Tempo Dimir : gagne l'attrition s'il survit",
+            "Cinq couleurs et légendes : même mana, moins de cartes dépensées"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un bloqueur moyen",
+            "Boros agression et initiative : fragile"
+          ]
+        }
+      }
     }
   }
 }

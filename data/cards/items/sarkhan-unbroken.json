@@ -51,7 +51,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Papayou_Cube (2015) ; score calibré sur l'Elo CubeCobra (1141, 3112 picks).",
+    "summary": "Une carte et un mana par tour, ou un Dragon 4/4 volant, pour cinq manas.",
     "roles": [
       "engine",
       "mana_ramp",
@@ -61,10 +61,10 @@
     "ceilingRating": 3.2,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.4,
-      "developing": 2.4,
-      "parity": 2.3,
-      "behind": 2
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 5,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -78,10 +78,58 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sarkhan Unbroken · MED WS8 · EN.",
+      "analysis": "Un Dragon dès l'arrivée, puis une carte et un mana à chaque tour. Il gagne toute partie où il survit. Trois couleurs : à prendre quand le mana suit déjà.",
       "tier": "F",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Table menaçante : un Dragon d'abord. Table calme : la carte, puis un sort avec le mana.",
+        "keySynergies": [
+          {
+            "cardName": "Lotus Cobra",
+            "synergyType": "accélération",
+            "description": "Au tour 4."
+          },
+          {
+            "cardName": "Doubling Season",
+            "synergyType": "jetons",
+            "description": "Deux Dragons, et huit loyautés."
+          },
+          {
+            "cardName": "Terror of the Peaks",
+            "synergyType": "dragon",
+            "description": "Quatre dégâts par Dragon créé."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "accélération",
+            "description": "Au tour 4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Sa carte est la seconde du tour."
+          },
+          {
+            "cardName": "Hellrider",
+            "synergyType": "attaque",
+            "description": "Un seul Dragon en défense."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte et une menace par tour",
+            "Tempo Dimir : un 4/4 volant tout de suite",
+            "Blink et Kiki-Jiki : gagne la partie longue"
+          ],
+          "unfavorable": [
+            "Grixis Storm : cinq manas",
+            "Gobelins et jetons : un seul bloqueur"
+          ]
+        }
+      }
     }
   }
 }

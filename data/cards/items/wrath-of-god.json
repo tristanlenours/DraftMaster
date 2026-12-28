@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.8).",
+    "summary": "Détruit toutes les créatures pour quatre manas.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 2.6,
+      "parity": 3,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "removal-destroy"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le balayage classique : trois ou quatre créatures adverses contre une carte. Dans un cube rapide, le tour 4 arrive parfois trop tard, d'où l'intérêt des removals légers à côté. Un deck de contrôle en veut un ou deux.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Laissez l'adversaire s'engager une créature de plus si vos points de vie le permettent. Un planeswalker au tour suivant ferme la partie.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "contrôle",
+            "description": "Au tour suivant, sur une table vide."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "contrôle",
+            "description": "Les deux obligent l'adversaire à se tromper."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 3, avant qu'il ne soit trop tard."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Toujours debout."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Tous les dégâts partent en réponse."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "persistance",
+            "description": "Revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : toute la table",
+            "Mono-Green Ramp & Natural Order : elfes et géants"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : une carte morte",
+            "Sneak Attack / Show and Tell / Flash : trop lente face à une attaque unique"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,20 +134,75 @@
         "removal-destroy"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Le sweeper de référence à 4 manas : il réinitialise complètement le champ de bataille juste après le tour pivot (T3.5) et empêche la régénération (utile contre Thrun, the Last Troll). Dans un cube rempli de stratégies créatures explosives (Boros Aggro, Selesnya Tokens, Gruul Stompy, Green Ramp), Wrath of God est la soupape de sécurité indispensable d'Azorius Control pour convertir un début de partie défensif en avantage de cartes décisif. Sa limite est qu'elle ne touche pas les planeswalkers ni les véhicules/terrains-créatures non animés, et qu'elle peut être contrée contrairement à Supreme Verdict.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'ayez pas peur d'encaisser quelques dégâts au tour 3 pour forcer l'adversaire à engager une créature supplémentaire sur la table avant de lancer Wrath of God au tour 4 : chaque créature additionnelle détruite amplifie votre avantage de cartes. Jouez autour des terrains-créatures (Raging Ravine, Mutavault) et des effets de protection (Selfless Spirit) en gardant un removal ponctuel pour le tour suivant.",
+        "keySynergies": [
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Séquençage Contrôle",
+            "description": "Nettoyer le plateau au tour 4 ouvre un boulevard parfait pour poser Teferi au tour 5 sur une table vide et verrouiller la partie."
+          },
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "Planeswalker Payoff",
+            "description": "Prend totalement le contrôle d'un champ de bataille vidé par Wrath of God sans craindre d'être attaqué."
+          },
+          {
+            "cardName": "Celestial Colonnade",
+            "synergyType": "Manland Finisher",
+            "description": "Reste un terrain durant Wrath of God puis s'anime en 4/4 vol vigilance pour clore la partie une fois le plateau nettoyé."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C+",
+            "archetype": "Azorius Control",
+            "grade": "A-",
             "winrateOrScore": "Score 21.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Colonne vertébrale de l'archétype pour nettoyer les départs rapides au tour 4 avant de verrouiller avec un planeswalker."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "B-",
+            "winrateOrScore": "Score 21.8",
+            "comment": "Solide outil de contrôle dans les versions plus lentes axées sur les planeswalkers et la récursion."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Selfless Spirit",
+            "synergyType": "Anti-Sweeper",
+            "description": "Se sacrifie en réponse pour donner l'indestructible à toute l'armée adverse, transformant votre Wrath of God en perte sèche de 4 manas."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "Contre-sort Gratuit",
+            "description": "Contre gratuitement Wrath of God (qui est un rituel non-créature) pendant votre tour, permettant aux decks Tempo de vous achever."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Défausse Ciblée",
+            "description": "Retire votre sweeper avant le tour 4 et laisse l'adversaire développer librement son plateau."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro, Gruul Stompy & Selesnya Tokens : anéantit 3 à 4 cartes adverses d'un coup, y compris les menaces à hexproof comme Carnage Tyrant ou Thrun, the Last Troll.",
+            "Green Ramp : balaie simultanément les mana dorks précoces et les premiers gros bloqueurs."
+          ],
+          "unfavorable": [
+            "Azorius Control & Planeswalkers : quasi inutile face aux decks qui gagnent par planeswalkers et sorts.",
+            "Rakdos Sacrifice : les créatures récursives (Bloodghast, Gravecrawler) et les déclencheurs de mort réduisent l'impact d'une destruction classique."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -131,10 +219,58 @@
         "removal-destroy"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Contrôle Azorius. Wrath of God · DMR 416 · EN.",
+      "analysis": "Le balayage classique : trois ou quatre créatures adverses contre une carte. Dans un cube rapide, le tour 4 arrive parfois trop tard, d'où l'intérêt des removals légers à côté. Un deck de contrôle en veut un ou deux.",
       "tier": "C",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Laissez l'adversaire s'engager une créature de plus si vos points de vie le permettent. Un planeswalker au tour suivant ferme la partie.",
+        "keySynergies": [
+          {
+            "cardName": "Jace, the Mind Sculptor",
+            "synergyType": "contrôle",
+            "description": "Au tour suivant, sur une table vide."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "contrôle",
+            "description": "Les deux obligent l'adversaire à se tromper."
+          },
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Au tour 3, avant qu'il ne soit trop tard."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Toujours debout."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Tous les dégâts partent en réponse."
+          },
+          {
+            "cardName": "Kitchen Finks",
+            "synergyType": "persistance",
+            "description": "Revient."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : toute la table",
+            "Ramp et Natural Order : elfes et géants",
+            "Humains et taxation : toute l'armée"
+          ],
+          "unfavorable": [
+            "Grixis Storm : une carte morte",
+            "Sneak and Show : trop lente face à une attaque unique"
+          ]
+        }
+      }
     }
   }
 }

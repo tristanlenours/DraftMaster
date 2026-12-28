@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.0).",
+    "summary": "Quatre dégâts, deux manas ou une carte par tour : un planeswalker rouge pour toutes les situations.",
     "roles": [
       "mana_ramp",
       "premium_removal"
@@ -55,10 +55,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.2,
+      "developing": 4,
+      "parity": 4.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -73,20 +73,52 @@
         "mana-producer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Elle se défend en tuant une créature, avance votre mana ou vous donne une carte. Aucun de ses modes n'est mauvais. Dans un cube Vintage, quatre manas doivent peser immédiatement : elle le fait mieux avec une table déjà stable.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Face à une créature, commencez par tuer, puis montez. Table vide, le +1 de cartes chaque tour. Les deux manas rouges servent à lancer une seconde menace dans la foulée.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Glorybringer",
+            "synergyType": "mana",
+            "description": "Six manas au tour 5 : un Dragon et un removal."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "mana",
+            "description": "Paye l'enchantement ou les activations."
+          },
+          {
+            "cardName": "Laelia, the Blade Reforged",
+            "synergyType": "exil",
+            "description": "Chaque carte exilée lui donne un marqueur."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Trop de petits attaquants pour une seule réponse."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "L'achève sans peine après un -3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : tue leurs créatures clés"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : tombe vite",
+            "Izzet / Grixis Storm : trop lente"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -104,20 +136,75 @@
         "mana-producer"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Couteau suisse rouge au tour pivot T4 qui cumule pioche impulsive, accélération de mana, removal à 4 dégâts et condition de victoire autonome. Dans un cube à 46 planeswalkers orienté attrition, elle excelle dès qu'elle est protégée, mais souffre de la forte densité de menaces à célérité et de removals polyvalents qui la contestent immédiatement.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Sur un plateau contesté, utilisez d'abord le -3 pour tuer une menace à 4 d'endurance ; si le champ est libre, activez le +1 d'exil avant votre phase principale pour décider si vous lancez la carte (attention : un terrain exilé ne peut pas être joué, mais inflige alors 2 dégâts). Le +1 de mana {R}{R} permet de lancer immédiatement un burn ou une protection le tour même où elle arrive.",
+        "keySynergies": [
+          {
+            "cardName": "Fury",
+            "synergyType": "protection",
+            "description": "Nettoie gratuitement les créatures adverses pour poser Chandra sur un plateau vide dès le T4."
+          },
+          {
+            "cardName": "Birds of Paradise",
+            "synergyType": "ramp",
+            "description": "Accélère Chandra au tour 3 en Gruul, avant que les decks lents ne gardent leur mana ouvert."
+          },
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "finisher",
+            "description": "Le +1 mana de Chandra aide à enchaîner Fiery Confluence pour raser la table ou achever l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
+              "G"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "B+",
+            "winrateOrScore": "Score 21.0",
+            "comment": "Posée T3 sur un accélérateur, elle domine l'attrition par son +1 et son -3."
+          },
+          {
+            "colors": [
+              "U",
               "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B",
             "winrateOrScore": "Score 21.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur de valeur et de mana idéal derrière un contre-sort ou un burn."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "threat",
+            "description": "Arrive avec la célérité et inflige des dégâts à Chandra même en attaquant le joueur."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "removal",
+            "description": "Élimine Chandra en éphémère pour 2 manas indépendamment de sa loyauté."
+          },
+          {
+            "cardName": "Minsc & Boo, Timeless Heroes",
+            "synergyType": "threat",
+            "description": "Le jeton Hamster piétinement célérité menace Chandra dès le tour où il arrive en jeu."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control et Golgari Rock & Survival : son +1 génère un avantage en cartes constant et met la pression aux points de vie.",
+            "Orzhov Midrange & Recursion : le -3 gère proprement les menaces intermédiaires et son emblème gagne la guerre d'usure."
+          ],
+          "unfavorable": [
+            "Gruul Haste & Stompy et Boros Aggro : les créatures à célérité et le burn direct l'empêchent de survivre plus d'un tour.",
+            "Dimir Reanimator : son -3 à 4 dégâts est impuissant face à Griselbrand ou Archon of Cruelty."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -132,10 +219,57 @@
         "mana-producer"
       ],
       "scoreModifier": 0,
-      "analysis": "Chandra, Torch of Defiance · PS18 110 · EN.",
+      "analysis": "Elle se défend en tuant une créature, avance votre mana ou vous donne une carte. Aucun de ses modes n'est mauvais. Dans un cube Vintage, quatre manas doivent peser immédiatement : elle le fait mieux avec une table déjà stable.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Face à une créature, commencez par tuer, puis montez. Table vide, le +1 de cartes chaque tour. Les deux manas rouges servent à lancer une seconde menace dans la foulée.",
+        "keySynergies": [
+          {
+            "cardName": "Glorybringer",
+            "synergyType": "mana",
+            "description": "Six manas au tour 5 : un Dragon et un removal."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "mana",
+            "description": "Paye l'enchantement ou les activations."
+          },
+          {
+            "cardName": "Laelia, the Blade Reforged",
+            "synergyType": "exil",
+            "description": "Chaque carte exilée lui donne un marqueur."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "attaque",
+            "description": "Trop de petits attaquants pour une seule réponse."
+          },
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit pendant votre tour."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "dégâts",
+            "description": "L'achève sans peine après un -3."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte ou deux dégâts par tour",
+            "Blink et Kiki-Jiki : tue leurs créatures clés"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : tombe vite",
+            "Grixis Storm : trop lente"
+          ]
+        }
+      }
     }
   }
 }

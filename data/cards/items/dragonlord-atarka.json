@@ -51,7 +51,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Dragonlord Atarka est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un 8/8 volant et piétinement qui répartit cinq dégâts en arrivant.",
     "roles": [
       "synergy_enabler"
     ],
@@ -59,10 +59,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.8,
+      "behind": 5
     }
   },
   "cubeAnalyses": {
@@ -162,21 +162,76 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Dragonlord Atarka est un monstre 8/8 vol piétinement qui sert de payoff polyvalent aussi bien dans Green Ramp / Natural Order que comme cible secondaire de Sneak Attack ou Show and Tell. Son arrivée en jeu inflige 5 dégâts répartis librement sur les créatures et planeswalkers adverses, ce qui en fait un véritable 2-pour-1 voire 3-pour-1 immédiat capable de nettoyer un plateau aggro ou de tuer un planeswalker clé tout en posant une horloge de deux tours. À 7 manas bicolores, elle reste néanmoins moins décisive qu'Emrakul ou Griselbrand en pure triche combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Dans un deck Ramp, privilégiez Atarka sur Natural Order lorsque l'adversaire possède un planeswalker dangereux ou plusieurs bloqueurs/menaces à nettoyer (là où Craterhoof ne suffirait pas encore à tuer). Répartissez intelligemment les 5 dégâts pour tuer un planeswalker ET un mana dork ou bloqueur en un seul déclencheur. Avec Sneak Attack, activez-la en phase principale 1 pour nettoyer les bloqueurs volants avant l'attaque à 8 piétinement.",
+        "keySynergies": [
+          {
+            "cardName": "Natural Order",
+            "synergyType": "tutor",
+            "description": "Atarka étant verte, Natural Order peut la chercher dès le tour 3 pour raser le plateau adverse et poser une 8/8 vol piétinement."
+          },
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "cheat",
+            "description": "Pour un seul mana rouge, nettoie jusqu'à 5 points d'endurance/loyauté et attaque immédiatement pour 8 vol piétinement."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "cheat",
+            "description": "Met Atarka en jeu tôt dans la partie, et son déclencheur d'arrivée peut parfois tuer directement la menace posée par l'adversaire."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "G",
               "R"
             ],
-            "archetype": "GRUUL STOMPY SNEAK",
-            "grade": "D+",
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "B+",
             "winrateOrScore": "Score 19.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Cible de choix pour Natural Order (elle est verte !) qui stabilise instantanément le plateau tout en imposant une 8/8 vol piétinement."
+          },
+          {
+            "colors": [
+              "U",
+              "R",
+              "G"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
+            "winrateOrScore": "Score 19.2",
+            "comment": "Bonne cible de secours qui nettoie le plateau et inflige 8 dégâts avec Sneak Attack, même si elle est un cran sous les titans Eldrazi."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "hate",
+            "description": "Lancée en Flash en réponse à Natural Order, Sneak Attack ou Show and Tell, elle exile Atarka avant son déclencheur d'arrivée."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Gère la 8/8 pour un mana blanc après l'ETB (même si les 5 dégâts auront déjà eu lieu)."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counterspell",
+            "description": "Annule totalement Atarka et son déclencheur d'arrivée lorsqu'elle est lancée honnêtement pour 7 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment (les 5 dégâts divisés rasent 2 à 3 créatures adverses et la 8/8 clôt la partie en deux attaques)",
+            "Selesnya Tokens & Anthems (nettoie les producteurs de jetons ou planeswalkers et passe au-dessus du plateau)"
+          ],
+          "unfavorable": [
+            "Azorius Control (difficile à résoudre honnêtement face aux contre-sorts et aux removals à 1 mana)",
+            "Dimir Reanimator (les 5 dégâts ne tuent pas Griselbrand ou Archon of Cruelty, qui arrivent plus tôt)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -193,10 +248,58 @@
         "removal"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Ramp et Natural Order. Dragonlord Atarka · DTK 216 · EN.",
+      "analysis": "Il nettoie la table et finit la partie en deux ou trois attaques. Trichable, clignotable, toujours juste. L'une des meilleures cibles de Sneak Attack contre des créatures.",
       "tier": "D",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Tuez deux ou trois petites créatures ou un planeswalker. Les cinq dégâts ne vont pas au joueur.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "triche",
+            "description": "Huit dégâts et une table vide."
+          },
+          {
+            "cardName": "Natural Order",
+            "synergyType": "triche",
+            "description": "Vert : une cible légale au tour 3 ou 4."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Sept points de vie, une table nettoyée."
+          },
+          {
+            "cardName": "Garruk Wildspeaker",
+            "synergyType": "accélération",
+            "description": "Au tour 5."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Les cinq dégâts sont acquis."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Sept manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gobelins et jetons : cinq morts possibles",
+            "Tempo Dimir : toute leur table",
+            "Selesnya et mana infini : tous les elfes"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans cible",
+            "Réanimation : Griselbrand le bloque"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Atarka, seigneur-dragon",

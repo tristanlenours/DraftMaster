@@ -49,7 +49,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 20.8).",
+    "summary": "Exile une créature plus forte qu'elle, et attaque aussitôt.",
     "roles": [
       "premium_removal"
     ],
@@ -57,10 +57,10 @@
     "ceilingRating": 3.9,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.6,
+      "parity": 4.6,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -77,21 +77,75 @@
         "protection"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Éowyn, Fearless Knight est un excellent sommet de courbe Boros à 4 manas : une 3/4 célérité qui exile à son arrivée une créature adverse de force supérieure (4 ou plus) et donne la protection contre ses couleurs à toutes vos créatures légendaires. Dans un cube peuplé de monstres réanimés, de Titans et de créatures légendaires agressives (Ragavan, Thalia, Adeline), elle crée des basculements de tempo spectaculaires au tour pivot.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Attention à la condition de ciblage : la créature adverse doit avoir une force strictement supérieure à celle d'Éowyn (donc 4+ par défaut) au moment où la capacité se déclenche ET se résout. Profitez de la protection accordée à Éowyn elle-même (qui est légendaire) et à vos autres légendaires pour passer à travers les bloqueurs de cette couleur et infliger une attaque létale le tour même.",
+        "keySynergies": [
+          {
+            "cardName": "Adeline, Resplendent Cathar",
+            "synergyType": "payoff",
+            "description": "Créature légendaire qui gagne la protection contre les couleurs de la créature exilée, devenant souvent imblocable pour achever l'adversaire."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "combo",
+            "description": "Fait clignoter Éowyn pour exiler jusqu'à deux gros monstres adverses supplémentaires tout en protégeant votre plateau."
+          },
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "payoff",
+            "description": "Légendaire à 1 mana qui profite de la protection offerte par Éowyn pour continuer à connecter et générer des Trésors."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "R",
               "W"
             ],
-            "archetype": "BOROS AGGRO EQUIPMENT",
-            "grade": "C",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B+",
             "winrateOrScore": "Score 20.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Sommet de courbe explosif qui supprime un gros bloqueur, attaque immédiatement pour 3 et rend vos légendaires imblocables."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B-",
+            "winrateOrScore": "Score 20.8",
+            "comment": "En splash rouge, son effet d'arrivée en jeu exilant un gros monstre devient redoutable avec Ephemerate ou Restoration Angel."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "Exile Éowyn pour 1 mana en réponse à son arrivée ou à son attaque si elle n'a pas gagné la protection contre le blanc."
+          },
+          {
+            "cardName": "Solitude",
+            "synergyType": "removal",
+            "description": "Peut exiler Éowyn gratuitement avant qu'elle ne frappe, tant que la créature exilée par Éowyn n'était pas blanche."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "removal",
+            "description": "Détruit Éowyn et vos autres légendaires sans cibler ni infliger de dégâts, ignorant totalement la protection."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator (exile proprement Griselbrand, Archon of Cruelty ou Grave Titan tout en attaquant immédiatement pour 3)",
+            "Gruul Haste & Stompy (punit leurs grosses menaces à 4+ de force comme Questing Beast ou Elder Gargaroth)"
+          ],
+          "unfavorable": [
+            "Azorius Control (peu de créatures adverses à 4+ de force à exiler, réduisant Éowyn à une simple 3/4 célérité)",
+            "Selesnya Tokens & Anthems (souvent aucune cible à force 4+ face à une nuée de petits jetons)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

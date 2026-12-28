@@ -41,7 +41,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 40.0).",
+    "summary": "Trois choix parmi contre, renvoi et carte, pour cinq manas.",
     "roles": [
       "premium_removal",
       "card_advantage"
@@ -50,10 +50,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.4,
+      "behind": 4.6
     }
   },
   "cubeAnalyses": {
@@ -70,20 +70,47 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois cartes en fin de tour, ou un contre et deux cartes, ou deux renvois et une carte. Aucun deck de contrôle ne peut mieux dépenser cinq manas à vitesse d'éphémère. Son coût la limite à un ou deux exemplaires de ce niveau.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Deux fois le mode de contre demande six manas à l'adversaire. Sans rien à contrer, piochez trois cartes sans attendre mieux.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A-",
-            "winrateOrScore": "Score 40.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "flash-back",
+            "description": "Trois modes gratuits et une 5/6."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Contrez au tour 3 ou 4, piochez trois au suivant."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "mana",
+            "description": "Au tour 4."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "vitesse",
+            "description": "Cinq manas arrivent après la défaite."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Réduite à votre propre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : renvoie leur monstre et pioche deux"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop tard",
+            "Izzet / Grixis Storm : gagnent avant cinq terrains"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -101,20 +128,68 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Mystic Confluence propose trois choix parmi contrer, renvoyer une créature ou piocher, avec le droit de répéter. Elle n'est donc jamais inutile : trois cartes sur une table vide, deux créatures renvoyées et une carte sous la pression. Cinq manas en éphémère, c'est le sommet de courbe idéal d'un deck bleu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Gardez les cinq manas et décidez au dernier moment. Répéter le mode de contre ajoute un paiement de trois à chaque fois : deux fois suffisent presque toujours. Si rien d'important n'arrive, piochez trois cartes à la fin du tour adverse.",
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A",
+            "archetype": "Azorius Control",
+            "grade": "A+",
             "winrateOrScore": "Score 40.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Réponse et avantage de cartes sans jamais agir à son propre tour."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "B+",
+            "winrateOrScore": "Score 40.0",
+            "comment": "Une seule copie au sommet de la courbe suffit."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "Récursion",
+            "description": "La relance gratuitement et ajoute un corps 5/6."
+          },
+          {
+            "cardName": "Baral, Chief of Compliance",
+            "synergyType": "Réduction",
+            "description": "La ramène à quatre manas et améliore la main quand vous contrez."
+          },
+          {
+            "cardName": "Teferi, Hero of Dominaria",
+            "synergyType": "Mana",
+            "description": "Dégage deux terrains et rend le tour adverse plus sûr."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Spell Pierce",
+            "synergyType": "Contresort",
+            "description": "Un mana contre cinq, si vous avez tout engagé."
+          },
+          {
+            "cardName": "Cavern of Souls",
+            "synergyType": "Incontrable",
+            "description": "Laisse au moins les modes de renvoi et de pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Green Ramp & Natural Order : contre le gros sort et pioche dans la même action."
+          ],
+          "unfavorable": [
+            "Contre Boros Aggro & Equipment : souvent trop tard si rien n'a arrêté les premiers attaquants."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -129,10 +204,52 @@
         "blue-effect"
       ],
       "scoreModifier": 0,
-      "analysis": "Mystic Confluence · LTC 193 · EN.",
+      "analysis": "Trois cartes en fin de tour, ou un contre et deux cartes, ou deux renvois et une carte. Aucun deck de contrôle ne peut mieux dépenser cinq manas à vitesse d'éphémère. Son coût la limite à un ou deux exemplaires de ce niveau.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Deux fois le mode de contre demande six manas à l'adversaire. Sans rien à contrer, piochez trois cartes sans attendre mieux.",
+        "keySynergies": [
+          {
+            "cardName": "Torrential Gearhulk",
+            "synergyType": "flash-back",
+            "description": "Trois modes gratuits et une 5/6."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "mana",
+            "description": "Contrez au tour 3 ou 4, piochez trois au suivant."
+          },
+          {
+            "cardName": "Thran Dynamo",
+            "synergyType": "mana",
+            "description": "Au tour 4."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "vitesse",
+            "description": "Cinq manas arrivent après la défaite."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "vitesse",
+            "description": "Réduite à votre propre tour."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : trois cartes en fin de tour",
+            "Réanimation : renvoie leur monstre et pioche deux"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop tard",
+            "Grixis Storm : gagnent avant cinq terrains"
+          ]
+        }
+      }
     }
   }
 }

@@ -43,7 +43,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 27.8).",
+    "summary": "Un terrain à l'arrivée, une carte à la mort, et un 2/2 entre les deux.",
     "roles": [
       "card_advantage"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 3.4,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -69,20 +69,53 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Trois cartes en une, pour quatre manas incolores. Le corps ralentit l'attaque, le terrain prépare la suite. Moins fort qu'avant dans un cube si rapide, mais toujours agréable avec du clignotement ou un sacrifice.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Bloquez sans hésiter : sa mort rapporte. Il faut quelques terrains de base dans le deck.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Une carte à la mort, un terrain au retour."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second terrain."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Pioche et va chercher un géant."
+          },
+          {
+            "cardName": "Goblin Welder",
+            "synergyType": "échange",
+            "description": "Une carte et un terrain par échange."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "La carte de sa mort déclenche une flèche."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de carte à la mort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : un bloqueur qu'ils n'aiment pas tuer",
+            "Boros / Red Aggro & Initiative : s'il arrive à temps"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : sans effet",
+            "Dimir / Grixis Reanimator : trop petit"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -100,20 +133,74 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Couteau suisse incolore de valeur pure, le Simulacre solennel combine rampe, stabilisation de mana, bloqueur jetable et pioche garantie à sa mort. Bien qu'un 2/2 pour 4 manas soit modeste face au rythme T3.5 du cube, sa flexibilité dans tous les decks midrange, contrôle ou blink en fait un pilier fiable pour lisser la courbe et encaisser l'attrition.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Utilisez son ETB pour aller chercher le terrain de base manquant à votre splash ou sécuriser votre 5e terrain, puis envoyez-le sans hésiter en blocage défavorable contre les attaquants adverses pour encaisser la pioche. Dans un deck Tinker ou Sacrifice, n'hésitez pas à le sacrifier directement pour combiner accélération de mana, pioche et payoff immédiat.",
+        "keySynergies": [
+          {
+            "cardName": "Tinker",
+            "synergyType": "combo",
+            "description": "Sacrifier le Simulacre pour Tinker vous fait piocher une carte en plus de poser Blightsteel Colossus ou The One Ring."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "enabler",
+            "description": "Faire clignoter le Simulacre enchaîne deux terrains de base gratuits tout en le sauvant d'un exil adverse."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "engine",
+            "description": "Boucle de valeur absolue : sacrifier le Simulacre fait piocher, et le ramener accélère votre mana à chaque cycle."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Cible rentable pour les effets de clignotement qui transforment chaque blink en terrain supplémentaire."
+          },
+          {
+            "colors": [
+              "U"
+            ],
+            "archetype": "Tinker & Artifact Ramp",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Rampe au tour 4 puis sert de chair à Tinker ou d'artefact sacrifiable tout en piochant une carte."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "L'exile pour un mana, supprimant totalement le déclencheur de pioche à la mort."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Son effet de remplacement exile le Simulacre au lieu de l'envoyer au cimetière, annulant la pioche quand il meurt."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Punit la pioche déclenchée à sa mort en infligeant un dégât et en faisant grossir l'armée d'Orques."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : absorbe une attaque ou un burn tout en vous rapprochant de vos sweepers à 4–5 manas et en se remplaçant.",
+            "Orzhov Midrange & Recursion : garantit un 2-pour-1 propre dans les guerres d'usure et d'échanges un-pour-un."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator : bien trop lent au tour 4 si l'adversaire a déjà posé Griselbrand ou Archon of Cruelty.",
+            "Sneak Attack / Show and Tell : un 2/2 qui rampe ne met aucune pression et n'interagit pas avec la combo."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -128,8 +215,134 @@
         "card-advantage"
       ],
       "scoreModifier": 0,
-      "analysis": "Solemn Simulacrum · MPS 25 · EN.",
+      "analysis": "Trois cartes en une, pour quatre manas incolores. Le corps ralentit l'attaque, le terrain prépare la suite. Moins fort qu'avant dans un cube si rapide, mais toujours agréable avec du clignotement ou un sacrifice.",
       "tier": "B",
+      "metaBonus": 0,
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Bloquez sans hésiter : sa mort rapporte. Il faut quelques terrains de base dans le deck.",
+        "keySynergies": [
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "sacrifice",
+            "description": "Une carte à la mort, un terrain au retour."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second terrain."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "sacrifice",
+            "description": "Pioche et va chercher un géant."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "La carte de sa mort déclenche une flèche."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Pas de carte à la mort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : avantage discret",
+            "Tempo Dimir : un bloqueur qu'ils n'aiment pas tuer",
+            "Gobelins et jetons : s'il arrive à temps"
+          ],
+          "unfavorable": [
+            "Grixis Storm : sans effet",
+            "Réanimation : trop petit"
+          ]
+        }
+      }
+    },
+    "titou_arena_peasant_plus": {
+      "cubeKey": "titou_arena_peasant_plus",
+      "fit": "support",
+      "tier": "B-",
+      "archetypes": [],
+      "synergyTags": [],
+      "scoreModifier": 0,
+      "analysis": "Solemn Simulacrum cherche un terrain, bloque et laisse une carte en mourant : trois petits gains pour quatre manas. Il n'est jamais mauvais et jamais décisif à lui seul. Il devient excellent quand vous pouvez le renvoyer en main ou le sacrifier.",
+      "pedagogy": {
+        "howToPlay": "Lancez-le au tour 4 pour préparer un gros tour suivant, puis bloquez sans crainte. Le terrain arrive engagé et doit être de base : gardez-en dans votre deck, surtout si vous jouez beaucoup de shocklands et de Landscapes.",
+        "keySynergies": [
+          {
+            "cardName": "Mirkwood Nurturer",
+            "synergyType": "Rebond",
+            "description": "Le reprend en main pour chercher un deuxième terrain."
+          },
+          {
+            "cardName": "Deadly Dispute",
+            "synergyType": "Sacrifice",
+            "description": "Trois cartes et un Trésor en comptant sa propre pioche."
+          },
+          {
+            "cardName": "Tannuk, Memorial Ensign",
+            "synergyType": "Landfall",
+            "description": "Le terrain cherché s'ajoute à celui du tour : la deuxième arrivée fait piocher."
+          }
+        ],
+        "archetypeFit": [
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Simic Eldrazi Spawn & Ramp",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Accélère, bloque et remplace sa carte."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Recursion & ETB Grind",
+            "grade": "B+",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Une cible honnête pour le sacrifice et le rebond, mais trop chère pour les petits effets de récupération."
+          },
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Draw-Two & Control",
+            "grade": "B",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Un bloqueur qui ne coûte pas de carte."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Journey to Nowhere",
+            "synergyType": "Exil",
+            "description": "Le retire sans vous laisser piocher."
+          },
+          {
+            "cardName": "Remand",
+            "synergyType": "Contresort",
+            "description": "Quatre manas perdus au tour 4, et l'adversaire pioche."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Rakdos Artifacts & Sacrifice : leurs échanges et leurs removals vous donnent une carte."
+          ],
+          "unfavorable": [
+            "Contre Izzet Noncreature Spells & Artifacts : une 2/2 au sol n'arrête pas leurs dégâts directs."
+          ]
+        }
+      },
       "metaBonus": 0,
       "metaRole": "neutral"
     }

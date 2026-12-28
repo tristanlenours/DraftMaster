@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Goblin Dark-Dwellers est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un 4/4 menaçant qui relance gratuitement un petit sort.",
     "roles": [
       "synergy_enabler"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4.6,
+      "behind": 3.6
     }
   },
   "cubeAnalyses": {
@@ -156,20 +156,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Moteur de valeur rouge à 5 manas qui combine un corps 4/4 menace et le lancement gratuit d'un éphémère ou rituel de valeur de mana 3 ou moins depuis votre cimetière. Dans un cube d'attrition, il offre un énorme 2-pour-1 (voire un 3-pour-1 avec Kolaghan's Command ou Ancestral Vision), mais son coût de 5 manas demande une base solide de petits sorts pour être pleinement rentabilisé.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Construisez un cimetière riche en sorts à valeur de mana 3 ou moins avant le tour 5 (n'oubliez pas qu'Ancestral Vision a une valeur de mana de 0 et peut donc être lancée immédiatement pour piocher 3 cartes !). Le sort relancé est exilé à sa résolution, donc choisissez bien votre timing si vous utilisez aussi Snapcaster Mage.",
+        "keySynergies": [
+          {
+            "cardName": "Ancestral Vision",
+            "synergyType": "combo",
+            "description": "Sa valeur de mana de 0 permet à Goblin Dark-Dwellers de la lancer gratuitement du cimetière pour piocher 3 cartes tout de suite."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "value",
+            "description": "Rejouer ce sort à 3 manas gratuitement génère un 3-pour-1 écrasant en Rakdos ou Grixis."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Clignote Dark-Dwellers pour rejouer un deuxième puis un troisième sort de votre cimetière."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
-            "grade": "D-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "C+",
             "winrateOrScore": "Score 17.9",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Rejoue gratuitement cantrips, burn ou Ancestral Vision tout en posant une 4/4 menace."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C+",
+            "winrateOrScore": "Score 17.9",
+            "comment": "Brille en midrange Rakdos/Grixis avec Thoughtseize, Kolaghan's Command et les removals à 2-3 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "hate",
+            "description": "Sa capacité statique vous empêche totalement de lancer le sort ciblé pendant la résolution du déclencheur d'arrivée."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "hate",
+            "description": "Exile vos sorts au lieu de les envoyer au cimetière, privant Dark-Dwellers de toute cible."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "hate",
+            "description": "Vide votre cimetière en éphémère en réponse au déclencheur d'arrivée pour annuler le sort gratuit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Orzhov Midrange & Recursion et Golgari Rock : la 4/4 menace + un removal ou une défausse gratuite gagnent la guerre d'attrition.",
+            "Boros Aggro & Equipment : stabilise le plateau en rejouant un burn ou un sweeper léger tout en laissant un bloqueur 4/4."
+          ],
+          "unfavorable": [
+            "Azorius Control : un sort à 5 manas est vulnérable aux contre-sorts et Teferi bloque son déclencheur.",
+            "Sneak Attack / Show and Tell : trop lent au tour 5 face à une combo déjà assemblée."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

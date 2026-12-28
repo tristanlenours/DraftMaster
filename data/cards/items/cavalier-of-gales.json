@@ -47,7 +47,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 23.3).",
+    "summary": "Un 5/5 volant qui choisit les trois meilleures cartes de la main.",
     "roles": [
       "card_advantage"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4.6,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 4.2,
+      "parity": 5,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -76,20 +76,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Cavalier of Gales est un finisher aérien 5/5 très complet pour les decks lourdement bleus de ce cube, combinant un corps imposant qui domine les airs avec un effet Brainstorm à l'arrivée en jeu. Dans un environnement centré sur l'attrition après le T3.5, il stabilise la table, filtre vos terrains superflus et laisse un scry 2 en se remélangeant s'il meurt. Son coût exigeant de {2}{U}{U}{U} limite toutefois sa jouabilité aux decks bicolores bien fixés ou quasi monobleus, et son ETB de pioche le rend très vulnérable aux punisseurs bleus du cube.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Soignez votre base de mana au draft (bilands, fetchlands bleus) pour pouvoir assurer {U}{U}{U} au tour 5 sans vous ralentir. Gardez idéalement un fetchland (Flooded Strand, Misty Rainforest) ou un effet de mélange pour évacuer les deux cartes faibles que vous replacez sur le dessus de votre bibliothèque lors de son ETB. Contre un adversaire noir ou bleu avec du mana ouvert, méfiez-vous d'Orcish Bowmasters ou Hullbreacher en réponse au déclencheur de pioche.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink / Sélection",
+            "description": "Protège le Cavalier d'un removal ciblé tout en déclenchant deux nouveaux Brainstorms gratuits sur deux tours."
+          },
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "Mélange / Fixation",
+            "description": "Mélange les deux cartes indésirables remises au-dessus de la bibliothèque par l'ETB du Cavalier, convertissant l'effet en vrai +1 en qualité de cartes."
+          },
+          {
+            "cardName": "Terminus",
+            "synergyType": "Setup Miracle",
+            "description": "Permet de replacer un Terminus de votre main sur le dessus de votre bibliothèque pour le piocher et le lancer pour {W} en Miracle au tour suivant."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B-",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B+",
             "winrateOrScore": "Score 23.3",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Clignoter un 5/5 volant qui fait Brainstorm à chaque entrée enterre l'adversaire sous la qualité de cartes."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "B",
+            "winrateOrScore": "Score 23.3",
+            "comment": "Excellent bloqueur/finisher de T5 qui prépare aussi Terminus en Miracle si votre base de mana supporte {U}{U}{U}."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Punisseur de pioche",
+            "description": "Déclenche 3 dégâts et une Armée 4/4 sur l'ETB du Cavalier, punissant violemment son effet Brainstorm."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-pioche",
+            "description": "Vous empêche de piocher plus d'une carte sur l'ETB mais vous oblige quand même à remettre deux cartes de votre main sur le dessus de la bibliothèque !"
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Exil économique",
+            "description": "Exile le 5/5 pour un seul mana blanc, vous privant à la fois de la menace et du déclencheur de mort."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Gruul Haste & Stompy et Selesnya Tokens : un 5/5 volant au tour 5 domine la plupart des attaquants et renverse rapidement la course.",
+            "Golgari Rock : résiste à la plupart des dégâts directs et offre une forte résilience grâce à son ETB et son déclencheur de mort."
+          ],
+          "unfavorable": [
+            "Dimir Tempo et Azorius Control : Orcish Bowmasters, Narset et Hullbreacher transforment son ETB en véritable piège.",
+            "Orzhov Midrange : dispose de nombreux exils économiques (Swords to Plowshares, Path to Exile, Solitude) qui annulent le déclencheur de mort."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

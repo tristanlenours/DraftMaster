@@ -42,7 +42,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte commune sélectionnée pour le Pauper Cube de Hugues (Score : 17.5).",
+    "summary": "Trois dégâts et deux cartes en moins, en un seul sort.",
     "roles": [
       "beater"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 3.3,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4,
-      "parity": 3.5,
-      "behind": 3.2
+      "opening": 2.6,
+      "developing": 4.6,
+      "parity": 4.2,
+      "behind": 1.6
     }
   },
   "cubeAnalyses": {
@@ -142,21 +142,76 @@
         "cycle-a25-draft-signpost"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sort d'attrition et de burn iconique à 3 manas qui combine 3 dégâts au joueur ou à un planeswalker avec une double défausse. Au Tour Pivot de ce cube (T3.5), il reste efficace pour éliminer un planeswalker T3 ou asphyxier une main contrôle, mais sa vitesse rituel et son impact nul sur le champ de bataille de créatures le rendent nettement moins fiable face aux départs agressifs ou combo.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-le idéalement au tour 3 sur le play quand l'adversaire a encore des cartes clés en main, ou pour tuer un planeswalker à 3 de loyauté tout en arrachant deux cartes. Rappelez-vous que cibler un planeswalker fait bien défausser deux cartes à son contrôleur, générant un 3-pour-1 très rentable.",
+        "keySynergies": [
+          {
+            "cardName": "Bloodbraid Elf",
+            "synergyType": "cascade",
+            "description": "En Jund aggro/midrange, cascader sur Blightning au tour 4 génère une pression brutale en dégâts et en perte de cartes."
+          },
+          {
+            "cardName": "Goblin Dark-Dwellers",
+            "synergyType": "recursion",
+            "description": "Relance Blightning gratuitement depuis le cimetière au tour 5 pour achever l'adversaire et vider définitivement sa main."
+          },
+          {
+            "cardName": "Liliana of the Veil",
+            "synergyType": "discard",
+            "description": "Enchaîne la défausse après Blightning pour verrouiller l'adversaire en mode topdeck dès le tour 4."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "R",
+              "G",
+              "B"
+            ],
+            "archetype": "Gruul Haste & Stompy",
+            "grade": "C",
+            "winrateOrScore": "Score 17.5",
+            "comment": "Splash noir correct en Jund agressif, particulièrement explosif lorsqu'il est touché par Bloodbraid Elf."
+          },
           {
             "colors": [
               "B",
               "R"
             ],
-            "archetype": "RAKDOS ARISTOCRATS",
-            "grade": "D-",
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "C-",
             "winrateOrScore": "Score 17.5",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Jouable dans les courbes agressives Rakdos pour la portée et la disruption, mais faible sur la défensive."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Obstinate Baloth",
+            "synergyType": "anti_discard",
+            "description": "Permet à l'adversaire de poser gratuitement une 4/4 et de gagner 4 PV sur la défausse, retournant complètement la partie."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Échange 2 manas contre votre tour 3 entier sans que vous n'ayez affecté le champ de bataille."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "graveyard_punish",
+            "description": "Contre Réanimator, forcer la défausse de deux cartes peut aider l'adversaire à mettre sa cible au cimetière."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control (punit les mains lentes, détruit un planeswalker et arrache deux réponses d'un coup)",
+            "Green Ramp & Natural Order (vide les payoffs coûteux avant que le mana ne soit assemblé)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (ne touche pas les créatures ; perdre son T3 sans affecter le board coûte souvent la partie)",
+            "Dimir Reanimator (donne un outil de défausse gratuit pour les monstres en main)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

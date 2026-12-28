@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 19.6).",
+    "summary": "Un volant éclair qui vole un attaquant, un bloqueur ou un terrain.",
     "roles": [
       "engine"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 2.4,
+      "developing": 4.6,
+      "parity": 4.2,
+      "behind": 3.2
     }
   },
   "cubeAnalyses": {
@@ -162,20 +162,72 @@
         "tapper"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Attention au piège de lecture du cube : ni Splinter Twin ni Kiki-Jiki ne sont présents dans ce cube ! Pestermite est donc ici une pure créature tempo/utilitaire à 3 manas (2/1 Flash Vol) dont l'ETB sert à engager un attaquant, bloquer un terrain adverse à l'entretien ou dégager vos propres permanents à haut rendement (monolithes, Gaea's Cradle, Ancient Tomb). Sans combo infini, son impact brut est modeste face au niveau Vintage du cube, mais il brille dans les synergies blink ou ramp artefact.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez Pestermite durant l'étape d'entretien adverse pour engager son terrain de couleur critique (avant sa phase principale) et perturber sa courbe, ou en début de phase de combat pour neutraliser son meilleur attaquant. Dans un deck artefact ou ramp, utilisez son ETB pour dégager un accélérateur à plusieurs manas et rentabiliser son coût dès le T3.",
+        "keySynergies": [
+          {
+            "cardName": "Grim Monolith",
+            "synergyType": "ramp",
+            "description": "Dégager Grim Monolith en arrivant en jeu génère immédiatement 3 manas incolores sans payer le coût de dégagement."
+          },
+          {
+            "cardName": "Gaea's Cradle",
+            "synergyType": "ramp",
+            "description": "Pestermite ajoute un corps supplémentaire et dégage immédiatement Gaea's Cradle pour une explosion de mana."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "blink",
+            "description": "Permet de réutiliser l'engagement d'un attaquant ou le dégagement d'un gros permanent deux tours de suite."
+          }
+        ],
         "archetypeFit": [
+          {
+            "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C-",
+            "winrateOrScore": "Score 19.6",
+            "comment": "Ralentit l'adversaire en Flash (tap d'un bloqueur ou d'un terrain à l'entretien) tout en appliquant une petite pression aérienne."
+          },
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D+",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "C",
             "winrateOrScore": "Score 19.6",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Dégage Grim Monolith, Basalt Monolith ou Thran Dynamo pour accélérer massivement votre mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "counter",
+            "description": "Tue Pestermite gratuitement dès son arrivée grâce à son endurance de 1."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "counter",
+            "description": "Neutralise facilement une 2/1 pour le prix d'un simple jeton."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "counter",
+            "description": "Un seul marqueur sur Jitte suffit à éliminer Pestermite à vitesse d'éphémère."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Ramp : engager un terrain clé à l'entretien ou un gros bloqueur pour finir un planeswalker offre de vrais gains de tempo."
+          ],
+          "unfavorable": [
+            "Rakdos Sacrifice & Boros Aggro : trop fragile (2/1 pour 3 manas) face aux essaims et aux pings bon marché."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

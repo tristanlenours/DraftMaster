@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.0).",
+    "summary": "Une 2/1 qui rend n'importe quelle carte du cimetière.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 3.8,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1.4,
+      "developing": 3.4,
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,47 @@
         "recursion-any"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Récupérer Time Walk, Natural Order ou une fetchland selon le besoin : la souplesse fait toute la force. Dans un cube aussi puissant, la meilleure carte de votre cimetière est souvent absurde. À jouer tard, sauf urgence.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Ne la posez pas au tour 3 pour reprendre un terrain si une meilleure cible arrive bientôt. Elle passe à travers Natural Order comme sacrifice une fois son travail fait.",
+        "keySynergies": [
           {
-            "colors": [
-              "G"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Time Walk",
+            "synergyType": "récursion",
+            "description": "Un second tour supplémentaire pour cinq manas."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Se sacrifie, revient, rend une carte à chaque passage."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une deuxième carte rendue à la fin du tour adverse."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Vos cartes partent en exil, il n'y a rien à reprendre."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "clignotement",
+            "description": "Coupe les retours en jeu dont elle dépend."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Blink / Value : deux decks de valeur, le vôtre rend les meilleures cartes"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trois manas pour une 2/1",
+            "Izzet / Grixis Storm : pas assez rapide"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -190,10 +217,52 @@
         "regrowth"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Golgari Dark Depths. Eternal Witness · P30A 12 · EN.",
+      "analysis": "Récupérer Time Walk, Natural Order ou une fetchland selon le besoin : la souplesse fait toute la force. Dans un cube aussi puissant, la meilleure carte de votre cimetière est souvent absurde. À jouer tard, sauf urgence.",
       "tier": "D+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Ne la posez pas au tour 3 pour reprendre un terrain si une meilleure cible arrive bientôt. Elle passe à travers Natural Order comme sacrifice une fois son travail fait.",
+        "keySynergies": [
+          {
+            "cardName": "Time Walk",
+            "synergyType": "récursion",
+            "description": "Un second tour supplémentaire pour cinq manas."
+          },
+          {
+            "cardName": "Recurring Nightmare",
+            "synergyType": "boucle",
+            "description": "Se sacrifie, revient, rend une carte à chaque passage."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Une deuxième carte rendue à la fin du tour adverse."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Vos cartes partent en exil, il n'y a rien à reprendre."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "clignotement",
+            "description": "Coupe les retours en jeu dont elle dépend."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : remplace chaque carte contrée",
+            "Blink et Kiki-Jiki : deux decks de valeur, le vôtre rend les meilleures cartes"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trois manas pour une 2/1",
+            "Grixis Storm : pas assez rapide"
+          ]
+        }
+      }
     }
   }
 }

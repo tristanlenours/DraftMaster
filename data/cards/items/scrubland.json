@@ -49,7 +49,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Scrubland est une carte de premier ordre offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Blanc et noir dans un même terrain, dégagé et sans aucun prix.",
     "roles": [
       "bomb",
       "mana_fixing"
@@ -58,10 +58,10 @@
     "ceilingRating": 8.3,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 4.4,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 3.4,
+      "behind": 3.4
     }
   },
   "cubeAnalyses": {
@@ -155,20 +155,41 @@
         "cycle-abu-dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un double terrain d'origine : deux couleurs, deux types de base, aucun défaut. Un removal blanc et une défausse noire dans les deux premiers tours. Il ne fait pas gagner une partie, il évite d'en perdre.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prenez-le avant une carte moyenne dès que vous êtes blanc et noir. Allez le chercher en premier avec vos fetchlands, sauf si Wasteland vous menace.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "A",
-            "winrateOrScore": "Score 43.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Marsh Flats",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Les deux moitiés de la carte."
+          },
+          {
+            "cardName": "Priest of Fell Rites",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, réanimation au tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base, donc détruit sans condition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : aucun tour perdu"
+          ],
+          "unfavorable": [
+            "Gruul / Jund Lands & Dark Depths : Wasteland et Strip Mine"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -186,20 +207,75 @@
         "cycle-abu-dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Bilande originale Orzhov portant les types Plaine et Marais, entrant dégagée sans perte de points de vie. Dans un cube où Orzhov Midrange & Recursion enchaîne Thoughtseize T1, Swords to Plowshares, Dark Confidant et Vindicate, Scrubland offre la stabilité de mana idéale sans aggraver la perte de vie déjà lourde des sorts noirs. Elle se tutorise par n'importe quel fetchland blanc ou noir et constitue aussi une cible de choix pour les decks Esper ou Mardu.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Posez-la au tour 1 pour lancer immédiatement Thoughtseize ou garder Swords to Plowshares ouvert sans dévoiler de faiblesse de mana. Si vous la tutorisez via un fetchland, attendez la fin du tour adverse pour garder vos options secrètes. Contre un adversaire disposant de Wasteland, n'exposez pas Scrubland au tour 1 si un Marais ou une Plaine de base permet déjà de jouer votre sort du tour.",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "Fetchland",
+            "description": "Va chercher Scrubland dégagée dès le tour 1 pour fixer immédiatement Orzhov sans coût de vie additionnel."
+          },
+          {
+            "cardName": "Thoughtseize",
+            "synergyType": "Tempo / PV",
+            "description": "Économise les 2 points de vie d'un shockland au tour 1, rendant le départ Thoughtseize beaucoup moins douloureux contre aggro."
+          },
+          {
+            "cardName": "Vindicate",
+            "synergyType": "Fixation de mana",
+            "description": "Assure sans effort le coût {1}{W}{B} dès le tour 3 pour gérer n'importe quel permanent ou terrain adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "B"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "A+",
             "winrateOrScore": "Score 43.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe Thoughtseize T1 et Swords to Plowshares sans aucune perte de vie, un luxe majeur dans un deck qui paie déjà beaucoup de PV."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "A",
+            "winrateOrScore": "Score 43.0",
+            "comment": "Cible fetchable parfaite pour un splash noir (Vindicate, Lingering Souls, Baleful Strix) sans ralentir la sortie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "Destruction de terrain",
+            "description": "Détruit Scrubland facilement, pouvant couper l'une de vos deux couleurs critiques en début de partie."
+          },
+          {
+            "cardName": "Thalia, Heretic Cathar",
+            "synergyType": "Taxe / Tempo",
+            "description": "Force Scrubland à arriver engagée, annulant l'avantage de vitesse des bilandes originales."
+          },
+          {
+            "cardName": "Sundering Titan",
+            "synergyType": "Destruction de terrain",
+            "description": "Son double type Plaine/Marais l'expose directement lors de l'arrivée en jeu de Sundering Titan."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Boros Aggro et Rakdos : préserver 2 points de vie tout en ayant accès au removal blanc T1 fait souvent la différence.",
+            "Contre Contrôle : permet d'appliquer une défausse T1 fluide puis des menaces T2 sans terrain engagé."
+          ],
+          "unfavorable": [
+            "Contre les decks Wrenn and Six + Wasteland : vulnérable à la destruction répétée de terrains non-base."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -214,10 +290,46 @@
         "cycle-abu-dual-land"
       ],
       "scoreModifier": 0,
-      "analysis": "Scrubland · OLGC 2018 · EN.",
+      "analysis": "Un double terrain d'origine : deux couleurs, deux types de base, aucun défaut. Un removal blanc et une défausse noire dans les deux premiers tours. Il ne fait pas gagner une partie, il évite d'en perdre.",
       "tier": "A",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Prenez-le avant une carte moyenne dès que vous êtes blanc et noir. Allez le chercher en premier avec vos fetchlands, sauf si Wasteland vous menace.",
+        "keySynergies": [
+          {
+            "cardName": "Marsh Flats",
+            "synergyType": "recherche",
+            "description": "La trouve dégagée au moment voulu."
+          },
+          {
+            "cardName": "Damn",
+            "synergyType": "couleurs",
+            "description": "Les deux moitiés de la carte."
+          },
+          {
+            "cardName": "Priest of Fell Rites",
+            "synergyType": "couleurs",
+            "description": "Au tour 2, réanimation au tour 3."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Non-base, donc détruit sans condition."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : toutes vos couleurs à temps",
+            "Tempo Dimir : aucun tour perdu"
+          ],
+          "unfavorable": [
+            "Temur toucheterre : Wasteland et Strip Mine"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Brousse",

@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Snapcaster Mage est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une 2/1 éclair qui relance un éphémère ou un rituel de votre cimetière.",
     "roles": [
       "beater"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 7,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 2,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4.2,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -164,20 +164,52 @@
         "invitational-card"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Sa valeur est celle de vos meilleurs sorts bon marché. Ancestral Recall, Time Walk ou Swords to Plowshares deux fois : peu de cartes bleues font mieux. Avec trop peu de sorts légers, il devient lent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au tour 2, il n'est qu'un corps : attendez de payer aussi le sort. Les sorts lancés à coût alternatif, comme Force of Will, se paient plein tarif au flash-back.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B+",
-            "winrateOrScore": "Score 36.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Ancestral Recall",
+            "synergyType": "sort léger",
+            "description": "Trois cartes de plus et un corps pour trois manas."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "sort léger",
+            "description": "Un second tour supplémentaire."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "sort léger",
+            "description": "Trois dégâts de plus à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "sort léger",
+            "description": "Le removal à un mana qu'il préfère."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le sort n'est plus au cimetière."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse au ciblage, plus rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : un corps et une réponse"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : un peu lent",
+            "Dimir / Grixis Reanimator : leur haine de cimetière vous touche aussi"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -198,20 +230,75 @@
         "invitational-card"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Pilier absolu de tous les decks bleus du cube : Snapcaster Mage est un 2-pour-1 garanti à vitesse d'éphémère qui double la portée de vos meilleurs sorts à 1–2 manas (Swords to Plowshares, Lightning Bolt, Counterspell, Thoughtseize, Reanimate). Son timing parfait au tour pivot T3–T4 en fait la carte la plus flexible du bleu entre tempo, contrôle et blink.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Préparez votre mana à l'avance en vérifiant les coûts colorés : Snapcaster donne le Flashback jusqu'à la fin du tour au coût de mana normal du sort ciblé, et vous pouvez cibler un rituel (comme Thoughtseize ou Ponder) uniquement pendant votre propre phase principale. Contre Aggro, n'hésitez pas à le lancer en bloqueur surprise au tour 2 ou à rejouer un removal au tour 3 pour tuer deux créatures.",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "Flashback Target",
+            "description": "Pour {1}{U}{R} en éphémère, élimine deux créatures adverses ou inflige 3 dégâts surprise tout en posant un corps 2/1."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "Flashback Target",
+            "description": "Double votre meilleur removal du cube pour seulement {1}{U}{W} en réponse à un monstre réanimé ou à un attaquant."
+          },
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink Engine",
+            "description": "Permet de rejouer deux autres sorts de votre cimetière (un immédiatement, un au Rebond) tout en sauvant Snapcaster d'un removal."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A+",
+            "winrateOrScore": "Score 36.0",
+            "comment": "Flashback sur Lightning Bolt, Remand ou Brainstorm tout en ajoutant une menace à 2 d'attaque."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "A",
             "winrateOrScore": "Score 36.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Clignoter Snapcaster Mage avec Ephemerate ou Restoration Angel recycle plusieurs fois vos meilleurs sorts."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "Graveyard Hate",
+            "description": "Exile tous vos éphémères et rituels au lieu de les mettre au cimetière, privant Snapcaster Mage de toute cible."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "Lockout",
+            "description": "Bloque le Flash de Snapcaster Mage et vous empêche de lancer des éphémères en réponse."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "Graveyard Hate",
+            "description": "En réponse au déclencheur d'arrivée de Snapcaster, remet votre cimetière sous votre bibliothèque pour faire échouer le Flashback."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros Aggro & Equipment : rejouer un removal à 1 mana tout en bloquant un attaquant 2/1 renverse la course.",
+            "Azorius Control : menace en fin de tour qui rejoue vos contre-sorts ou vos piocheurs à vitesse d'éphémère."
+          ],
+          "unfavorable": [
+            "Orzhov Midrange & Recursion : Dauthi Voidwalker et la défausse précoce réduisent sa valeur.",
+            "Green Ramp & Natural Order : Endurance et les menaces trop grosses pour vos removals rouges limitent son impact."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -226,10 +313,57 @@
         "invitational-card"
       ],
       "scoreModifier": 0,
-      "analysis": "Snapcaster Mage · PPRO 2016 · EN.",
+      "analysis": "Sa valeur est celle de vos meilleurs sorts bon marché. Ancestral Recall, Time Walk ou Swords to Plowshares deux fois : peu de cartes bleues font mieux. Avec trop peu de sorts légers, il devient lent.",
       "tier": "A-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Au tour 2, il n'est qu'un corps : attendez de payer aussi le sort. Les sorts lancés à coût alternatif, comme Force of Will, se paient plein tarif au flash-back.",
+        "keySynergies": [
+          {
+            "cardName": "Ancestral Recall",
+            "synergyType": "sort léger",
+            "description": "Trois cartes de plus et un corps pour trois manas."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "sort léger",
+            "description": "Un second tour supplémentaire."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "sort léger",
+            "description": "Trois dégâts de plus à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "sort léger",
+            "description": "Le removal à un mana qu'il préfère."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "cimetière",
+            "description": "Le sort n'est plus au cimetière."
+          },
+          {
+            "cardName": "Endurance",
+            "synergyType": "cimetière",
+            "description": "En réponse au ciblage, plus rien."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : deux sorts pour une carte",
+            "Tempo Dimir : un corps et une réponse"
+          ],
+          "unfavorable": [
+            "Grixis Storm : un peu lent",
+            "Réanimation : leur haine de cimetière vous touche aussi"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Mage lancevif",

@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 44.0).",
+    "summary": "Exile une créature et vous couronne : une carte de plus par tour.",
     "roles": [
       "premium_removal"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 8.2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 1,
+      "developing": 4,
+      "parity": 4.4,
+      "behind": 4.4
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,53 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Un removal, un corps et une carte par tour pour quatre manas. Le prisonnier ne revient que si l'adversaire prend la couronne, pas si le Jailer meurt. Très forte quand la table est stable, risquée quand elle ne l'est pas.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Assurez-vous de pouvoir bloquer avant de la lancer. Contre un deck sans créature, la couronne seule suffit déjà.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "A",
-            "winrateOrScore": "Score 44.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second prisonnier à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "protection",
+            "description": "Une table vide garde la couronne."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "protection",
+            "description": "Exile l'attaquant qui la voulait."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "attaque",
+            "description": "Une petite créature qui passe et tout s'inverse."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "attaque",
+            "description": "Des volants qui prennent la couronne."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "attaque",
+            "description": "Volante et surprise."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : exile leur monstre",
+            "Mono-Green Ramp & Natural Order : retire la seule menace"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : trop d'attaquants",
+            "Dimir / Grixis Tempo & Disruption : leurs volants prennent la couronne"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -107,20 +140,75 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Une des cartes les plus puissantes de tout le cube : pour 4 manas, elle exile définitivement une créature adverse (elle ne revient que si l'adversaire vole la monarchie, pas si le Geôlier meurt !) et introduit le Monarque pour piocher une carte supplémentaire à chaque étape de fin. Au tour pivot, ce 2-pour-1 immédiat suivi d'un flux de cartes gratuit retourne presque toutes les parties de midrange et de contrôle. Son seul vrai risque est de la jouer sur un plateau perdu où l'adversaire peut vous voler la couronne dès le tour suivant, ce qui libère sa créature exilée et lui offre la pioche.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Ne jouez Palace Jailer que si vous pouvez empêcher l'adversaire de vous infliger des blessures de combat au tour suivant (en exilant son unique bloqueur/attaquant ou en gardant un bloqueur/removal ouvert). N'hésitez pas à échanger la 2/2 en blocage : la mort du Geôlier ne rend PAS la créature exilée, seule la perte de la monarchie le fait.",
+        "keySynergies": [
+          {
+            "cardName": "Ephemerate",
+            "synergyType": "Blink & Value",
+            "description": "Permet d'exiler jusqu'à trois créatures adverses en deux tours et de reprendre immédiatement la monarchie à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "Blink & Protection",
+            "description": "Fait clignoter le Geôlier en éphémère pour exiler une menace fraîchement posée tout en déployant un bloqueur 3/4 vol qui protège la couronne."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "Défense du Monarque",
+            "description": "Fournit quatre bloqueurs volants bon marché qui rendent quasiment impossible à l'adversaire de vous voler la monarchie."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "A+",
             "winrateOrScore": "Score 44.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Payoff ultime du deck : chaque blink exile une nouvelle créature et récupère instantanément la monarchie si vous l'aviez perdue."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
+            "grade": "A",
+            "winrateOrScore": "Score 44.0",
+            "comment": "Excellent dans un deck plein de removals et de bloqueurs (Lingering Souls) capables de verrouiller la monarchie."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Questing Beast",
+            "synergyType": "Voleur de Monarque",
+            "description": "Arrive avec la célérité, ignore les bloqueurs de puissance ≤ 2 (dont Palace Jailer lui-même !) et vole immédiatement la monarchie pour libérer la créature exilée."
+          },
+          {
+            "cardName": "Brazen Borrower",
+            "synergyType": "Évasion Flash",
+            "description": "Arrive en Flash à la fin de votre tour pour attaquer dans les airs au tour suivant et reprendre la monarchie sans effort."
+          },
+          {
+            "cardName": "True-Name Nemesis",
+            "synergyType": "Attaquant Imblocable",
+            "description": "Imblocable, elle garantit à l'adversaire de récupérer la monarchie et sa créature exilée dès sa prochaine phase d'attaque."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control & Green Ramp : decks avec peu d'attaquants précoces ou évasifs, incapables de vous reprendre la couronne une fois installée.",
+            "Sneak Attack / Show and Tell & Reanimator : exile un monstre géant et verrouille la partie si l'adversaire n'a pas d'autre créature pour attaquer."
+          ],
+          "unfavorable": [
+            "Boros Aggro & Gruul Haste : remplis de créatures rapides et larges qui peuvent facilement faire passer 1 dégât pour voler la monarchie et libérer leur créature.",
+            "Dimir Tempo : les créatures volantes (Baleful Strix, Brazen Borrower) contestent très bien la couronne."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -138,10 +226,53 @@
         "repeatable-card-advantage"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Blink et Kiki-Jiki. Soutien pour Humains et taxation. Palace Jailer · CN2 18 · EN.",
+      "analysis": "Un removal, un corps et une carte par tour pour quatre manas. Le prisonnier ne revient que si l'adversaire prend la couronne, pas si le Jailer meurt. Très forte quand la table est stable, risquée quand elle ne l'est pas.",
       "tier": "A+",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Assurez-vous de pouvoir bloquer avant de la lancer. Contre un deck sans créature, la couronne seule suffit déjà.",
+        "keySynergies": [
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Un second prisonnier à vitesse d'éphémère."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "protection",
+            "description": "Une table vide garde la couronne."
+          },
+          {
+            "cardName": "The Wandering Emperor",
+            "synergyType": "protection",
+            "description": "Exile l'attaquant qui la voulait."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Ragavan, Nimble Pilferer",
+            "synergyType": "attaque",
+            "description": "Une petite créature qui passe et tout s'inverse."
+          },
+          {
+            "cardName": "Vendilion Clique",
+            "synergyType": "attaque",
+            "description": "Volante et surprise."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une carte par tour",
+            "Réanimation : exile leur monstre",
+            "Ramp et Natural Order : retire la seule menace"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : trop d'attaquants",
+            "Tempo Dimir : leurs volants prennent la couronne"
+          ]
+        }
+      }
     }
   }
 }

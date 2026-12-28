@@ -48,7 +48,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Far // Away est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Un renvoi et un sacrifice, l'un ou l'autre, ou les deux à cinq manas.",
     "roles": [
       "synergy_enabler"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
-      "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "opening": 3,
+      "developing": 4.2,
+      "parity": 4.6,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -156,21 +156,76 @@
         "blue-effect"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Éphémère modal flexible qui combine un bounce économique à 2 manas (Far), un édit à 3 manas (Away) et surtout un 2-pour-1 propre en fusionnant les deux moitiés pour 5 manas ({3}{U}{B}). Sa force tactique vient de la fusion : en renvoyant le petit bloqueur ou jeton en main avec Far, Away force le sacrifice de la vraie menace adverse, même si elle est indestructible ou a la défense talismanique.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "En début de partie, n'hésitez pas à lancer Far seul au tour 2 pour casser le rythme adverse, faire disparaître un jeton dangereux (Germe de Kaldra Compleat) ou sauver votre propre créature à ETB. En milieu de partie (T5+), fusionnez Far // Away en éphémère pendant l'attaque adverse : Far se résout en premier et renvoie le petit bloqueur, obligeant Away à sacrifier l'unique grosse menace restante.",
+        "keySynergies": [
+          {
+            "cardName": "Baleful Strix",
+            "synergyType": "etb_value",
+            "description": "Far peut remonter votre propre Baleful Strix en réponse à un removal pour la rejouer et piocher une carte supplémentaire, tout en forçant un sacrifice avec Away si fusionné."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "recursion",
+            "description": "Permet de relancer en Flashback la moitié la plus utile (Far pour 2 manas ou Away pour 3 manas ; la Fusion ne s'appliquant que depuis la main)."
+          },
+          {
+            "cardName": "Thing in the Ice",
+            "synergyType": "payoff",
+            "description": "Retire un marqueur glace en éphémère tout en gagnant le temps nécessaire pour retourner la menace."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "B",
-              "U"
+              "U",
+              "B"
             ],
-            "archetype": "DIMIR REANIMATOR",
-            "grade": "C-",
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "C+",
             "winrateOrScore": "Score 20.2",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Outil de tempo polyvalent qui comble les trous entre bounce précoce et 2-pour-1 de milieu de partie."
+          },
+          {
+            "colors": [
+              "W",
+              "U",
+              "B"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C",
+            "winrateOrScore": "Score 20.2",
+            "comment": "Option correcte en Esper Contrôle pour gérer True-Name Nemesis ou les menaces indestructibles en éphémère."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Un seul contre-sort à 2 manas neutralise l'intégralité d'un Far // Away fusionné à 5 manas."
+          },
+          {
+            "cardName": "Lingering Souls",
+            "synergyType": "token_generator",
+            "description": "Génère trop de corps à la fois pour que renvoyer une créature et en faire sacrifier une autre suffise à nettoyer le board."
+          },
+          {
+            "cardName": "Teferi, Time Raveler",
+            "synergyType": "flash_hate",
+            "description": "Interdit de jouer Far // Away en éphémère pendant le tour adverse, réduisant fortement sa valeur de combat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator / Sneak Attack (Far renvoie un monstre ou un bloqueur pour 2 manas, et Away gère les créatures intouchables comme True-Name Nemesis ou Emrakul)",
+            "Gruul Haste & Stompy (la fusion à 5 manas nettoie deux menaces d'un coup en phase d'attaque)"
+          ],
+          "unfavorable": [
+            "Selesnya Tokens & Anthems (les essaims de jetons rendent l'édit et le bounce peu rentables)",
+            "Azorius Control (peu de créatures à cibler, la carte reste souvent coincée en main)"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

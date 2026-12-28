@@ -41,7 +41,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 21.6).",
+    "summary": "Détruit une créature ou un planeswalker, et parfois un petit permanent en plus.",
     "roles": [
       "premium_removal"
     ],
@@ -49,10 +49,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.6,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 4,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -69,21 +69,54 @@
         "single-target-instant-sorcery"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Deux manas, sans condition de taille. Si un permanent est allé dans votre cimetière ce tour-ci, elle prend aussi un Mox. Une fetchland suffit. L'un des meilleurs removals noir-rouge.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Utilisez une fetchland avant de la lancer. C'est un rituel, donc prévoyez votre tour autour.",
+        "keySynergies": [
           {
-            "colors": [
-              "B",
-              "R"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "C-",
-            "winrateOrScore": "Score 21.6",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Bloodstained Mire",
+            "synergyType": "cimetière",
+            "description": "Active les deux modes."
+          },
+          {
+            "cardName": "Mishra's Bauble",
+            "synergyType": "cimetière",
+            "description": "Même effet, gratuitement."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "flash-back",
+            "description": "Quatre cibles en tout."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Une créature non-jeton sacrifiée suffit."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Blightsteel Colossus",
+            "synergyType": "indestructible",
+            "description": "Aucun effet."
+          },
+          {
+            "cardName": "Emrakul, the Aeons Torn",
+            "synergyType": "protection",
+            "description": "Hors d'atteinte."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : tue une créature et un Mox",
+            "Mono-Green Ramp & Natural Order : tue la bête",
+            "Azorius Blink / Value : règle un planeswalker"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : un Mox au mieux",
+            "Dimir / Grixis Reanimator : trop tard contre Griselbrand"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

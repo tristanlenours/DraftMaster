@@ -46,7 +46,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.8).",
+    "summary": "Un Élémental 1/1 à chaque éphémère ou rituel.",
     "roles": [
       "engine"
     ],
@@ -54,10 +54,10 @@
     "ceilingRating": 2,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4,
+      "opening": 3.4,
       "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "parity": 3.6,
+      "behind": 2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,52 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Avec une dizaine de sorts à un ou deux mana, Young Pyromancer construit une armée pendant que vous interagissez. Il protège aussi vos planeswalkers. Sans sorts bon marché, c'est une 2/1 : la carte demande un deck, pas l'inverse.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Posez-le au tour 3 avec un sort à un mana dans la foulée : même tué, il laisse un corps.",
+        "keySynergies": [
           {
-            "colors": [
-              "R"
-            ],
-            "archetype": "STORM COMBO",
-            "grade": "B",
-            "winrateOrScore": "Score 29.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Lightning Bolt",
+            "synergyType": "sort léger",
+            "description": "Un removal et un bloqueur pour un mana."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "sort léger",
+            "description": "Trouve le sort suivant et donne un jeton."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Chaque sort inflige un dégât."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "sort léger",
+            "description": "Un jeton et une attaque de plus."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche pour lui, l'Armée pour les jetons."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Lui et un Élémental."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : toujours des bloqueurs"
+          ],
+          "unfavorable": [
+            "Mono-Green Ramp & Natural Order : des corps bien plus gros",
+            "Boros / Red Aggro & Initiative : leurs dégâts multiples"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -103,20 +135,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 8,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Young Pyromancer est l'un des meilleurs moteurs à 2 manas du cube : chaque éphémère ou rituel lancé génère un jeton Élémental 1/1, transformant vos cantrips, contre-sorts et burns en une armée débordante dès le tour pivot T3.5. Il est la colonne vertébrale d'Izzet Spells & Tempo et un excellent pont vers Rakdos Sacrifice ou Boros, capable de prendre le contrôle d'une partie à lui seul s'il survit un tour.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Évitez de le poser à nu au tour 2 face à un adversaire qui représente un removal facile : attendez le tour 3 pour le jouer avec un sort gratuit (Gitaxian Probe, Daze, Force of Will) ou 1 mana ouvert (Brainstorm, Lightning Bolt) afin de garantir au moins un jeton même s'il meurt. Rappelez-vous que le déclencheur se fait au lancer du sort (avant même que le sort ne soit contré) et ne s'active pas sur les créatures ou planeswalkers.",
+        "keySynergies": [
+          {
+            "cardName": "Gitaxian Probe",
+            "synergyType": "Spells",
+            "description": "Déclenche Young Pyromancer gratuitement dès le tour 2 tout en piochant une carte et en révélant les removals adverses."
+          },
+          {
+            "cardName": "Skullclamp",
+            "synergyType": "Sacrifice",
+            "description": "Transforme chaque jeton Élémental 1/1 en 2 cartes piochées pour 1 mana, créant un moteur de pioche quasi infini."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "Sacrifice",
+            "description": "Convertit chaque jeton généré par vos sorts en dégâts directs sur les créatures, planeswalkers ou le joueur adverse."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "U",
               "R"
             ],
-            "archetype": "IZZET SPELLS TEMPO",
+            "archetype": "Izzet Spells & Tempo",
             "grade": "A-",
             "winrateOrScore": "Score 29.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Moteur central de l'archétype : convertit chaque cantrip et contre-sort en pression sur table."
+          },
+          {
+            "colors": [
+              "B",
+              "R"
+            ],
+            "archetype": "Rakdos Sacrifice & Recursive Threats",
+            "grade": "B+",
+            "winrateOrScore": "Score 29.8",
+            "comment": "Aligne une infinité de jetons 1/1 pour Skullclamp et Goblin Bombardment via la défausse et le burn."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Removal",
+            "description": "Tue Young Pyromancer en Flash dès son arrivée tout en punissant les cantrips bleus qui l'accompagnent habituellement."
+          },
+          {
+            "cardName": "Plague Engineer",
+            "synergyType": "Hate",
+            "description": "En nommant Élémental, détruit tous les jetons 1/1 dès qu'ils arrivent en jeu et coupe complètement le moteur."
+          },
+          {
+            "cardName": "Wrenn and Six",
+            "synergyType": "Removal",
+            "description": "Son -1 élimine immédiatement Young Pyromancer pour 0 carte et nettoie les jetons un par un."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Azorius Control : génère des menaces sur chaque contre-sort et cantrip, forçant un sweeper sur un investissement minimal.",
+            "Orzhov Midrange & Recursion : submerge les removals 1-pour-1 (Vindicate, Swords to Plowshares) grâce au flot continu de jetons."
+          ],
+          "unfavorable": [
+            "Dimir Tempo & Disruption : Orcish Bowmasters, Toxic Deluge et Snuff Out punissent durement sa 2/1.",
+            "Rakdos Sacrifice & Recursive Threats : Goblin Bombardment et The Meathook Massacre balaient facilement les 1/1."
+          ]
+        }
       },
       "metaBonus": 8,
       "metaRole": "key"
@@ -131,10 +218,57 @@
         "triggered-ability"
       ],
       "scoreModifier": 0,
-      "analysis": "Young Pyromancer · 2X2 364 · EN.",
+      "analysis": "Avec une dizaine de sorts à un ou deux mana, Young Pyromancer construit une armée pendant que vous interagissez. Il protège aussi vos planeswalkers. Sans sorts bon marché, c'est une 2/1 : la carte demande un deck, pas l'inverse.",
       "tier": "B+",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Posez-le au tour 3 avec un sort à un mana dans la foulée : même tué, il laisse un corps.",
+        "keySynergies": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "sort léger",
+            "description": "Un removal et un bloqueur pour un mana."
+          },
+          {
+            "cardName": "Ponder",
+            "synergyType": "sort léger",
+            "description": "Trouve le sort suivant et donne un jeton."
+          },
+          {
+            "cardName": "Goblin Bombardment",
+            "synergyType": "sacrifice",
+            "description": "Chaque sort inflige un dégât."
+          },
+          {
+            "cardName": "Time Walk",
+            "synergyType": "sort léger",
+            "description": "Un jeton et une attaque de plus."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "dégâts",
+            "description": "Une flèche pour lui, l'Armée pour les jetons."
+          },
+          {
+            "cardName": "Forked Bolt",
+            "synergyType": "dégâts",
+            "description": "Lui et un Élémental."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : une menace qui fait boule de neige",
+            "Tempo Dimir : toujours des bloqueurs"
+          ],
+          "unfavorable": [
+            "Ramp et Natural Order : des corps bien plus gros",
+            "Gobelins et jetons : leurs dégâts multiples"
+          ]
+        }
+      }
     }
   }
 }

@@ -43,7 +43,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 18.1).",
+    "summary": "Un permanent détruit, puis quatre de moins à chaque attaque.",
     "roles": [
       "premium_removal"
     ],
@@ -51,10 +51,10 @@
     "ceilingRating": 3.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 1,
+      "developing": 1,
+      "parity": 5,
+      "behind": 4.2
     }
   },
   "cubeAnalyses": {
@@ -72,20 +72,75 @@
         "triggered-ability"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Version historique d'Ulamog à 11 manas, Ulamog, le Gyre infini associe indestructibilité, Annihilateur 4 et destruction d'un permanent au lancement (qui se résout même en cas de contre-sort). Dans ce cube, il sert de cible secondaire redoutable pour Sneak Attack, Show and Tell et Channel, mais son coût de 11 manas et son déclencheur de remélange du cimetière le rendent légèrement moins flexible qu'Ulamog, la Faim incessante.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Associez-le impérativement à Sneak Attack, Show and Tell ou Channel — ne le jouez jamais dans un deck sans moteur de triche ou rampe extrême. Rappelez-vous que son déclencheur de remélange empêche la réanimation classique (Reanimate, Animate Dead) : seuls les réanimateurs en éphémère (Necromancy, Shallow Grave, Corpse Dance) lancés en réponse au déclencheur peuvent le ramener du cimetière.",
+        "keySynergies": [
+          {
+            "cardName": "Sneak Attack",
+            "synergyType": "combo",
+            "description": "Envoie une 10/10 indestructible Annihilateur 4 dès le tour 3–4 pour {R}, ravageant le plateau adverse en une attaque."
+          },
+          {
+            "cardName": "Show and Tell",
+            "synergyType": "enabler",
+            "description": "Pose un monstre indestructible quasi impossible à détruire dès le tour 3, menaçant Annihilateur 4 dès le tour suivant."
+          },
+          {
+            "cardName": "Channel",
+            "synergyType": "combo",
+            "description": "Permet de le lancer réellement très tôt, détruisant un permanent adverse même face à un contre-sort."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "D",
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "B-",
             "winrateOrScore": "Score 18.1",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Indestructible avec Annihilateur 4 : une seule attaque via Sneak Attack ou Show and Tell brise presque tout plateau."
+          },
+          {
+            "colors": [
+              "G",
+              "U"
+            ],
+            "archetype": "Green Ramp & Natural Order",
+            "grade": "C+",
+            "winrateOrScore": "Score 18.1",
+            "comment": "Cible de Channel ou de rampe massive qui détruit un permanent dès le lancement et ne craint pas les removals destructeurs."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Solitude",
+            "synergyType": "counter",
+            "description": "Exile Ulamog gratuitement en éphémère à travers son indestructibilité avant qu'il ne déclenche Annihilateur 4."
+          },
+          {
+            "cardName": "Containment Priest",
+            "synergyType": "counter",
+            "description": "Exile Ulamog en Flash dès qu'il tente d'arriver gratuitement via Sneak Attack ou Show and Tell."
+          },
+          {
+            "cardName": "Treachery",
+            "synergyType": "counter",
+            "description": "Prend le contrôle de votre 10/10 indestructible gratuitement en dégageant 5 terrains."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival : indestructibilité et Annihilateur 4 rendent les échanges midrange impossibles.",
+            "Gruul Haste & Stompy : une fois posé via Show and Tell ou Sneak Attack, domine totalement la table sans craindre le burn."
+          ],
+          "unfavorable": [
+            "Azorius Control : Swords to Plowshares, Solitude et Containment Priest neutralisent la combo proprement.",
+            "Dimir Tempo & Disruption : défausse et contre-sorts ciblent les moteurs de triche et laissent Ulamog coincé en main."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"

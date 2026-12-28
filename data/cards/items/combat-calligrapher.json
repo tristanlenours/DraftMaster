@@ -46,7 +46,7 @@
     "cedric_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 22.4).",
+    "summary": "Un 3/3 volant solide ; ses Encrelins ne naissent qu'à plusieurs joueurs.",
     "roles": [
       "beater"
     ],
@@ -54,9 +54,9 @@
     "ceilingRating": 4.2,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
+      "opening": 1,
+      "developing": 4.4,
+      "parity": 4.2,
       "behind": 3.4
     }
   },
@@ -72,20 +72,75 @@
         "hate-typal"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Menace aérienne blanche à 4 manas qui génère immédiatement un jeton 2/1 vol attaquant dès son tour d'arrivée si vous avez déjà une créature prête à attaquer. Très menaçante en position proactive pour fermer la partie dans les airs, elle perd toutefois beaucoup de valeur quand vous êtes sur la défensive.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Jouez-la impérativement en phase principale 1 lorsque vous avez déjà un attaquant sur le board : vous récupérez aussitôt un jeton Inkling 2/1 vol même si Calligrapher meurt au tour suivant. En 1v1, attaquer avec plusieurs créatures ne crée qu'un seul Inkling par combat, inutile donc de sacrifier inutilement un attaquant juste pour déclencher sa capacité.",
+        "keySynergies": [
+          {
+            "cardName": "Bitterblossom",
+            "synergyType": "enabler",
+            "description": "Fournit des attaquants volants dès le T2-T3 pour déclencher Combat Calligrapher dès son arrivée au T4."
+          },
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "equipment",
+            "description": "Les jetons 2/1 volants connectent facilement pour accumuler des marqueurs sur Jitte."
+          },
+          {
+            "cardName": "Gideon, Ally of Zendikar",
+            "synergyType": "anthem",
+            "description": "Son emblème transforme Calligrapher et tous ses Inklings en menaces aériennes 3/2 létales."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
+              "R",
               "W"
             ],
-            "archetype": "SELESNYA TOKENS MIDRANGE",
+            "archetype": "Boros Aggro & Equipment",
+            "grade": "B-",
+            "winrateOrScore": "Score 22.4",
+            "comment": "Bon haut de courbe agressif qui génère un Inkling dès le T4 si vous avez déjà un attaquant."
+          },
+          {
+            "colors": [
+              "W",
+              "B"
+            ],
+            "archetype": "Orzhov Midrange & Recursion",
             "grade": "C+",
             "winrateOrScore": "Score 22.4",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Bonne pression aérienne derrière Lingering Souls ou Bitterblossom, mais faible en défense."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Tue son corps 3/3 pour 1 mana avant la déclaration des attaquants, empêchant le premier Inkling."
+          },
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "removal",
+            "description": "Élimine facilement les jetons Inkling 2/1 grâce à son ping à 1 dégât."
+          },
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "removal",
+            "description": "L'exile en phase principale 1 avant le combat pour couper toute sa valeur."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival (les menaces volantes répétées contournent les bloqueurs terrestres verts/noirs)",
+            "Azorius Control (met une pression aérienne rapide sur les planeswalkers et force un sweeper)"
+          ],
+          "unfavorable": [
+            "Boros Aggro & Equipment (si vous êtes sur la défensive et ne pouvez pas attaquer, c'est une simple 3/3 vol pour 4)",
+            "Dimir Tempo & Disruption (removals à 1-2 manas et Bowmasters punissent son coût de 4 et ses jetons 2/1)"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"

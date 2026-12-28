@@ -42,7 +42,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 29.0).",
+    "summary": "Voit jusqu'à quatre cartes et garde la meilleure, pour un mana.",
     "roles": [
       "card_advantage"
     ],
@@ -50,10 +50,10 @@
     "ceilingRating": 7.6,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 4.8,
-      "developing": 4.9,
-      "parity": 3.8,
-      "behind": 4.2
+      "opening": 3.6,
+      "developing": 3.2,
+      "parity": 2.8,
+      "behind": 2.8
     }
   },
   "cubeAnalyses": {
@@ -71,20 +71,47 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le plus fiable des sorts de sélection à un mana. Dans un deck qui cherche deux cartes précises, il vaut presque un tuteur. Dans un deck équitable, un simple confort.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Au premier tour si votre main est bancale, plus tard si elle est bonne. Mélangez dès que les trois cartes déplaisent.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "B-",
-            "winrateOrScore": "Score 29.0",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Gardez une carte, mélangez les deux autres."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Trouve la seconde moitié de la combo."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "sort léger",
+            "description": "Un jeton et une meilleure pioche."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par sélection."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Pendant votre tour, la pioche de Ponder ne vient pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Mono-Blue / Colorless Artifacts & Tinker : trouve la pièce"
+          ],
+          "unfavorable": [
+            "Boros / Red Aggro & Initiative : un mana sans bloqueur",
+            "Roues & Punition de Pioche : Narset"
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -189,20 +216,75 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Ponder est l'un des meilleurs cantrips jamais imprimés : pour un seul mana bleu, il vous montre les trois prochaines cartes de votre deck, vous laisse les réorganiser ou tout mélanger pour voir une quatrième carte inconnue, puis pioche. Dans cedric_cube, il offre aux decks bleus (Izzet Spells, Sneak/Show, Azorius Control, Dimir Tempo) une régularité exceptionnelle pour stabiliser leurs terrains, trouver leur pièce de combo avant le tour pivot T3.5 et alimenter les synergies de sorts. Même sans fetchland, son option de mélange intégrée le rend souvent plus fiable que Brainstorm au tour 1.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "N'hésitez pas à lancer Ponder dès le tour 1 pour sécuriser votre deuxième terrain ou planifier vos tours 2 et 3. Si une seule des trois cartes vous intéresse et que les deux autres sont médiocres, demandez-vous si vous avez un fetchland pour les mélanger après avoir pioché la bonne ; sinon, si les trois cartes sont faibles, mélangez sans hésiter pour voir une carte fraîche ! Avec Delver of Secrets en jeu, laissez un éphémère ou un rituel en deuxième position pour garantir sa transformation à votre prochain entretien.",
+        "keySynergies": [
+          {
+            "cardName": "Delver of Secrets",
+            "synergyType": "Setup",
+            "description": "Regarde les trois cartes du dessus et laisse un éphémère ou un rituel sur le dessus pour garantir la transformation de Delver au tour suivant."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "Payoff",
+            "description": "Crée un jeton 1/1 pour {U} tout en creusant vers votre prochain sort de burn ou de contre."
+          },
+          {
+            "cardName": "Snapcaster Mage",
+            "synergyType": "Récursion",
+            "description": "Permet de relancer Ponder depuis le cimetière en milieu de partie pour creuser profondément vers une réponse ou un finisher."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "U"
+              "U",
+              "R"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "A-",
+            "archetype": "Izzet Spells & Tempo",
+            "grade": "A+",
             "winrateOrScore": "Score 29.0",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Fixe la courbe dès le T1, retourne Delver of Secrets et déclenche tous les moteurs de sorts."
+          },
+          {
+            "colors": [
+              "U",
+              "R"
+            ],
+            "archetype": "Sneak Attack / Show and Tell",
+            "grade": "A+",
+            "winrateOrScore": "Score 29.0",
+            "comment": "Creuse jusqu'à 4 cartes profond pour assembler le duo moteur + monstre dès le tour 3."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "Anti-Pioche",
+            "description": "Si vous lancez Ponder pendant votre tour après votre pioche normale, ils déclenchent un dégât et un marqueur sur l'Armée."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "Anti-Pioche",
+            "description": "Vous empêche de piocher la carte de Ponder si vous avez déjà pioché pendant votre tour (ne reste que l'arrangement/mélange !)."
+          },
+          {
+            "cardName": "Thalia, Guardian of Thraben",
+            "synergyType": "Taxe",
+            "description": "Augmente le coût de Ponder à {1}{U}, ralentissant fortement votre développement dans les premiers tours."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Tous les matchups midrange et contrôle : la sélection de cartes réduit drastiquement les risques de mana screw ou mana flood.",
+            "Matchups combo : creuser 3 à 4 cartes pour {U} accélère l'assemblage de votre combo ou la recherche d'un contre-sort."
+          ],
+          "unfavorable": [
+            "Dimir Tempo / Contrôle avec Narset, Parter of Veils, Leovold ou Orcish Bowmasters : ces cartes punissent ou bloquent la pioche supplémentaire.",
+            "Boros Aggro avec Thalia, Guardian of Thraben : la taxe casse la fluidité des cantrips T1-T2."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -220,10 +302,52 @@
         "cantrip"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Sneak and Show, Roues et restriction de pioche. Ponder · SLP 19 · EN.",
+      "analysis": "Le plus fiable des sorts de sélection à un mana. Dans un deck qui cherche deux cartes précises, il vaut presque un tuteur. Dans un deck équitable, un simple confort.",
       "tier": "B+",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Au premier tour si votre main est bancale, plus tard si elle est bonne. Mélangez dès que les trois cartes déplaisent.",
+        "keySynergies": [
+          {
+            "cardName": "Scalding Tarn",
+            "synergyType": "mélange",
+            "description": "Gardez une carte, mélangez les deux autres."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "recherche",
+            "description": "Trouve la seconde moitié de la combo."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "sort léger",
+            "description": "Un jeton et une meilleure pioche."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Orcish Bowmasters",
+            "synergyType": "pioche",
+            "description": "Une flèche par sélection."
+          },
+          {
+            "cardName": "Narset, Parter of Veils",
+            "synergyType": "pioche",
+            "description": "Pendant votre tour, la pioche de Ponder ne vient pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : meilleure main",
+            "Tinker et artefacts : trouve la pièce"
+          ],
+          "unfavorable": [
+            "Gobelins et jetons : un mana sans bloqueur",
+            "Roues et restriction de pioche : Narset"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Contemplation",

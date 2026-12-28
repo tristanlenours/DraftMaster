@@ -48,7 +48,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Phyrexian Metamorph est une carte solide offrant un bon tempo et une flexibilité appréciable.",
+    "summary": "Une copie d'artefact ou de créature pour trois manas et deux points de vie.",
     "roles": [
       "synergy_enabler"
     ],
@@ -56,10 +56,10 @@
     "ceilingRating": 4.5,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 3.5,
+      "opening": 1.6,
       "developing": 4,
-      "parity": 3.8,
-      "behind": 3
+      "parity": 4.2,
+      "behind": 3.8
     }
   },
   "cubeAnalyses": {
@@ -168,20 +168,53 @@
         "color-break"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Il vaut toujours au moins la meilleure créature ou le meilleur artefact de la table. Son arrivée déclenche l'effet de ce qu'il copie. Il n'est mauvais que sur une table vide.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Regardez aussi les artefacts : Sol Ring ou un équipement comptent. Copier un légendaire adverse ne le détruit pas, chacun garde le sien.",
+        "keySynergies": [
           {
-            "colors": [
-              "U"
-            ],
-            "archetype": "ARTIFACT RAMP",
-            "grade": "B-",
-            "winrateOrScore": "Score 27.8",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Portal to Phyrexia",
+            "synergyType": "copie",
+            "description": "Un deuxième Portal pour trois manas."
+          },
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "copie",
+            "description": "Cinq corps de plus."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Change de forme quand vous le voulez."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "artefact",
+            "description": "Copie le géant, ou se sacrifie pour l'aller chercher."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "artefact",
+            "description": "Détruit comme n'importe quel artefact."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Selon ce qu'il copie, une réponse à un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Reanimator : copie leur monstre, effet compris",
+            "Mono-Blue / Colorless Artifacts & Tinker : deux tables pour une"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : rien à copier",
+            "Boros / Red Aggro & Initiative : une petite créature pour quatre manas"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -199,20 +232,74 @@
         "color-break"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Phyrexian Metamorph est un couteau suisse d'élite qui se joue dans n'importe quelle couleur pour {3} et 2 points de vie, offrant une réponse ou un double immédiat sur les meilleures cartes du cube dès le tour 3. Sa polyvalence est unique : il copie aussi bien un monstre réanimé (Archon of Cruelty, Griselbrand) qu'un accélérateur (Mana Vault, Wurmcoil Engine) ou une créature protégée, car son effet de copie ne cible pas. Son revers est son type artefact permanent, qui l'expose aux anti-artefacts même lorsqu'il copie une créature pure.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Payez presque toujours le mana phyrexian en 2 points de vie pour accélérer votre tempo d'un tour, surtout dans un deck non-bleu. Profitez du fait que la copie ne cible pas pour dupliquer des créatures normalement intouchables comme True-Name Nemesis, Carnage Tyrant ou Iymrith, Desert Doom (sans payer la Parade). Si vous copiez un légendaire adverse (comme Sheoldred ou Urza), souvenez-vous que la règle des légendes ne s'applique que par joueur : vous gardez chacun le vôtre.",
+        "keySynergies": [
+          {
+            "cardName": "Urza, Lord High Artificer",
+            "synergyType": "Synergie artefact",
+            "description": "Metamorph peut copier le jeton Construction géant d'Urza tout en ajoutant un artefact supplémentaire pour gonfler les deux jetons et produire {U}."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "Sacrifice / Copie",
+            "description": "Sert soit de matériel artefact à sacrifier pour Tinker, soit de deuxième exemplaire à 3 manas d'un Wurmcoil Engine ou Blightsteel Colossus déjà en jeu."
+          },
+          {
+            "cardName": "Archon of Cruelty",
+            "synergyType": "Copie d'ETB",
+            "description": "Copier un Archon (le vôtre ou celui réanimé par l'adversaire) déclenche immédiatement son ETB dévastateur pour seulement 3 manas et 2 PV."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
+            "archetype": "Tinker & Artifact Ramp",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Copie vos gros accélérateurs ou finishers artefacts, compte pour Urza et peut être sacrifié à Tinker."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Blink & ETB Value",
             "grade": "B+",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Double vos meilleurs effets d'arrivée en jeu pour 3 manas et se réinitialise via Ephemerate ou Flickerwisp."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Dack Fayden",
+            "synergyType": "Vol d'artefact",
+            "description": "Parce que Metamorph reste toujours un artefact en plus de ses autres types, Dack Fayden peut le voler même s'il copie une créature non-artefact !"
+          },
+          {
+            "cardName": "Abrade",
+            "synergyType": "Anti-artefact",
+            "description": "Détruit Metamorph pour 2 manas quelle que soit son endurance, en utilisant son mode anti-artefact."
+          },
+          {
+            "cardName": "Kolaghan's Command",
+            "synergyType": "Anti-artefact / Valeur",
+            "description": "Le détruit proprement comme artefact tout en générant un 2-pour-1 immédiat."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir Reanimator et Green Ramp : copie leurs meilleures menaces pour 3 manas en volant au passage leurs déclencheurs d'arrivée en jeu.",
+            "Tinker & Artifact Ramp : duplique les meilleurs artefacts adverses (Batterskull, Wurmcoil, Monolithes) avec un avantage de tempo massif."
+          ],
+          "unfavorable": [
+            "Izzet / Gruul / Rakdos : la présence d'Abrade, Dack Fayden et Kolaghan's Command transforme son statut d'artefact en vulnérabilité majeure.",
+            "Azorius Control sans créatures : risque de rester une carte morte en main si le champ de bataille ne contient ni créature ni artefact pertinent."
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -229,10 +316,52 @@
         "color-break"
       ],
       "scoreModifier": 4,
-      "analysis": "Soutien pour Blink et Kiki-Jiki. Phyrexian Metamorph · 2XM 341 · EN.",
+      "analysis": "Il vaut toujours au moins la meilleure créature ou le meilleur artefact de la table. Son arrivée déclenche l'effet de ce qu'il copie. Il n'est mauvais que sur une table vide.",
       "tier": "B",
       "metaBonus": 4,
-      "metaRole": "support"
+      "metaRole": "support",
+      "pedagogy": {
+        "howToPlay": "Regardez aussi les artefacts : Sol Ring ou un équipement comptent. Copier un légendaire adverse ne le détruit pas, chacun garde le sien.",
+        "keySynergies": [
+          {
+            "cardName": "Myr Battlesphere",
+            "synergyType": "copie",
+            "description": "Cinq corps de plus."
+          },
+          {
+            "cardName": "Restoration Angel",
+            "synergyType": "clignotement",
+            "description": "Change de forme quand vous le voulez."
+          },
+          {
+            "cardName": "Tinker",
+            "synergyType": "artefact",
+            "description": "Copie le géant, ou se sacrifie pour l'aller chercher."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Fiery Confluence",
+            "synergyType": "artefact",
+            "description": "Détruit comme n'importe quel artefact."
+          },
+          {
+            "cardName": "Lightning Bolt",
+            "synergyType": "removal",
+            "description": "Selon ce qu'il copie, une réponse à un mana."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Réanimation : copie leur monstre, effet compris",
+            "Tinker et artefacts : deux tables pour une"
+          ],
+          "unfavorable": [
+            "Grixis Storm : rien à copier",
+            "Gobelins et jetons : une petite créature pour quatre manas"
+          ]
+        }
+      }
     }
   },
   "frenchName": "Métamorphe phyrexian",

@@ -47,7 +47,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte Vintage sélectionnée pour le Candyshop de Fedor (Score : 20.7).",
+    "summary": "Un 6/6 vigilance qui ramène un permanent à trois manas ou moins, à l'arrivée et à chaque attaque.",
     "roles": [
       "engine"
     ],
@@ -55,10 +55,10 @@
     "ceilingRating": 4,
     "tempoImpact": "medium",
     "quadrantStrengths": {
-      "opening": 4,
-      "developing": 4.2,
-      "parity": 3.8,
-      "behind": 3.5
+      "opening": 1,
+      "developing": 3.6,
+      "parity": 5,
+      "behind": 4.8
     }
   },
   "cubeAnalyses": {
@@ -75,20 +75,52 @@
         "titan-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sélectionné pour le Vintage Candyshop Cube de Fedor. Carte d'impact majeur sur le Tour Fondamental (T1-T3).",
+      "analysis": "Le premier déclenchement donne déjà une carte ; chaque attaque en donne une autre sans affaiblir la défense. Il ne gagne pas aussi vite qu'Archon ou Griselbrand, mais il se lance honnêtement à six manas. Un beau finisseur blanc.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour accélérer ou neutraliser les sorties explosives adverses.",
-        "archetypeFit": [
+        "howToPlay": "Prévoyez une cible permanente : fetchland, Jailer non, Stoneforge oui. Dans un deck à Wasteland, il enferme l'adversaire.",
+        "keySynergies": [
           {
-            "colors": [
-              "W"
-            ],
-            "archetype": "VINTAGE STAPLE",
-            "grade": "D+",
-            "winrateOrScore": "Score 20.7",
-            "comment": "Alignement Vintage compétitif."
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Un terrain adverse détruit par attaque."
+          },
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "mana",
+            "description": "Trois manas à chaque déclenchement."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "valeur",
+            "description": "Un exil de plus à chaque retour."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Un 6/6 et un permanent pour un mana."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Vous gardez le premier permanent."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Dimir / Grixis Tempo & Disruption : 6/6 vigilance, infranchissable"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : six manas",
+            "Dimir / Grixis Reanimator : leurs monstres arrivent avant"
+          ]
+        }
       },
       "metaBonus": 0,
       "metaRole": "neutral"
@@ -107,20 +139,75 @@
         "titan-trigger"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "Sun Titan est un moteur de récursion classique qui génère une valeur immédiate à son arrivée puis à chaque attaque en ramenant n'importe quel permanent de coût ≤ 3 (terrains, créatures, planeswalkers, artefacts ou enchantements). À 6 manas, il arrive bien après le Tour Pivot T3.5 et manque d'évasion, ce qui le rend plus lent que les menaces modernes du cube. Il reste néanmoins redoutable dans les decks Blink, Contrôle ou Midrange capables d'exploiter Strip Mine, des fetchlands ou des permanents utilitaires en boucle.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Construisez votre cimetière en amont avec des fetchlands (Flooded Strand), Strip Mine, Wasteland ou des permanents à 3 manas sacrifiés pour garantir une cible impactante dès que Sun Titan touche la table. Grâce à sa Vigilance, attaquez agressivement pour déclencher son effet à chaque tour tout en gardant un bloqueur 6/6. Si vous contrôlez Flickerwisp ou Ephemerate, faites clignoter Sun Titan pour doubler sa récursion dans le même tour et contourner les anti-créatures ciblés.",
+        "keySynergies": [
+          {
+            "cardName": "Strip Mine",
+            "synergyType": "combo",
+            "description": "Ramener Strip Mine à chaque arrivée et attaque de Sun Titan crée un verrou de terrains dévastateur contre les decks lents."
+          },
+          {
+            "cardName": "Flooded Strand",
+            "synergyType": "synergy",
+            "description": "Permet de ramper d'un terrain supplémentaire à chaque déclenchement tout en épurant votre bibliothèque."
+          },
+          {
+            "cardName": "Flickerwisp",
+            "synergyType": "synergy",
+            "description": "Sun Titan peut réanimer Flickerwisp depuis le cimetière, qui clignote ensuite Sun Titan pour un second permanent ramené à l'étape de fin."
+          }
+        ],
         "archetypeFit": [
           {
             "colors": [
-              "W"
+              "W",
+              "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "C-",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "C+",
             "winrateOrScore": "Score 20.7",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Ramène Flickerwisp, Skyclave Apparition ou des fetchlands à son arrivée et s'emballe avec chaque effet de blink."
+          },
+          {
+            "colors": [
+              "W",
+              "U"
+            ],
+            "archetype": "Azorius Control",
+            "grade": "C",
+            "winrateOrScore": "Score 20.7",
+            "comment": "Finisseur robuste avec Vigilance qui reconstruit votre plateau et récupère des terrains ou des planeswalkers à 3 manas."
           }
-        ]
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "counter",
+            "description": "Exile Sun Titan pour 1 mana avant qu'il ne puisse attaquer, limitant son impact à son seul déclencheur d'arrivée."
+          },
+          {
+            "cardName": "Dauthi Voidwalker",
+            "synergyType": "counter",
+            "description": "Exile vos permanents détruits ou sacrifiés avant qu'ils n'atteignent le cimetière, privant Sun Titan de cibles."
+          },
+          {
+            "cardName": "Counterspell",
+            "synergyType": "counter",
+            "description": "Empêche même le déclencheur d'arrivée de se produire tout en créant un énorme différentiel de tempo contre un sort à 6 manas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Golgari Rock & Survival et Orzhov Midrange : sa 6/6 Vigilance domine le combat au sol et son flux de récursion écrase les guerres d'attrition.",
+            "Azorius Control : force une réponse immédiate tout en laissant déjà un permanent gratuit sur le plateau."
+          ],
+          "unfavorable": [
+            "Dimir Reanimator et Sneak Attack / Show and Tell : 6 manas est bien trop lent face aux menaces colossales posées aux tours 2-3.",
+            "Boros Aggro & Equipment : risque de rester bloqué en main si la partie se décide avant le tour 6."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -135,10 +222,57 @@
         "titan-trigger"
       ],
       "scoreModifier": 0,
-      "analysis": "Sun Titan · SLC 2010 · EN.",
+      "analysis": "Le premier déclenchement donne déjà une carte ; chaque attaque en donne une autre sans affaiblir la défense. Il ne gagne pas aussi vite qu'Archon ou Griselbrand, mais il se lance honnêtement à six manas. Un beau finisseur blanc.",
       "tier": "C-",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Prévoyez une cible permanente : fetchland, Jailer non, Stoneforge oui. Dans un deck à Wasteland, il enferme l'adversaire.",
+        "keySynergies": [
+          {
+            "cardName": "Wasteland",
+            "synergyType": "terrain",
+            "description": "Un terrain adverse détruit par attaque."
+          },
+          {
+            "cardName": "Black Lotus",
+            "synergyType": "mana",
+            "description": "Trois manas à chaque déclenchement."
+          },
+          {
+            "cardName": "Skyclave Apparition",
+            "synergyType": "valeur",
+            "description": "Un exil de plus à chaque retour."
+          },
+          {
+            "cardName": "Reanimate",
+            "synergyType": "réanimation",
+            "description": "Un 6/6 et un permanent pour un mana."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Swords to Plowshares",
+            "synergyType": "exil",
+            "description": "Vous gardez le premier permanent."
+          },
+          {
+            "cardName": "Mana Drain",
+            "synergyType": "contre",
+            "description": "Six manas offerts."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contrôle Azorius : chaque attaque ramène une carte",
+            "Tempo Dimir : 6/6 vigilance, infranchissable"
+          ],
+          "unfavorable": [
+            "Grixis Storm : six manas",
+            "Réanimation : leurs monstres arrivent avant"
+          ]
+        }
+      }
     }
   }
 }

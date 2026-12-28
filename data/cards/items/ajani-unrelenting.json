@@ -41,7 +41,7 @@
     "nico_candyshop"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte de Fedor's candyshop IRL (2026) ; score calibré sur l'Elo CubeCobra (1354, 1098 picks).",
+    "summary": "Six manas : un jeton 2/2 à chaque activation, un balayage à sens unique ou des cartes.",
     "roles": [
       "situational_removal",
       "engine",
@@ -52,10 +52,10 @@
     "ceilingRating": 4.4,
     "tempoImpact": "low",
     "quadrantStrengths": {
-      "opening": 2.6,
-      "developing": 2.8,
-      "parity": 2.5,
-      "behind": 2.2
+      "opening": 1,
+      "developing": 3.4,
+      "parity": 4.4,
+      "behind": 4
     }
   },
   "cubeAnalyses": {
@@ -69,10 +69,53 @@
         "removal"
       ],
       "scoreModifier": 0,
-      "analysis": "Entrée dans le cube lors de la mise à jour CubeCobra du 2026-11-18.",
+      "analysis": "Le -3 inflige quatre dégâts à tout sauf à vos jetons, et laisse un Cadet. Le +1 crée un attaquant célérité par tour. Cher pour du rouge, mais il redresse une table presque à lui seul.",
       "tier": "C",
       "metaBonus": 0,
-      "metaRole": "neutral"
+      "metaRole": "neutral",
+      "pedagogy": {
+        "howToPlay": "Table adverse remplie : -3. Table vide : +1, le Cadet attaque tout de suite. Le -2 vaut surtout la main vide.",
+        "keySynergies": [
+          {
+            "cardName": "Mana Vault",
+            "synergyType": "accélération",
+            "description": "Six manas au tour 4."
+          },
+          {
+            "cardName": "Goblin Rabblemaster",
+            "synergyType": "jetons",
+            "description": "Les Gobelins survivent au balayage."
+          },
+          {
+            "cardName": "Young Pyromancer",
+            "synergyType": "jetons",
+            "description": "Les Élémentaux aussi, et ils piochent."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Force of Negation",
+            "synergyType": "contre",
+            "description": "Gratuit."
+          },
+          {
+            "cardName": "Griselbrand",
+            "synergyType": "taille",
+            "description": "Quatre dégâts ne suffisent pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros / Red Aggro & Initiative : vide leur table, pas vos jetons",
+            "Dimir / Grixis Tempo & Disruption : un corps par tour",
+            "Selesnya / White +1/+1 Counters : avant qu'ils ne grossissent trop"
+          ],
+          "unfavorable": [
+            "Izzet / Grixis Storm : six manas",
+            "Dimir / Grixis Reanimator : géants trop gros"
+          ]
+        }
+      }
     }
   }
 }

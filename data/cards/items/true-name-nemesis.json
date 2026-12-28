@@ -45,7 +45,7 @@
     "papayou_cube"
   ],
   "objectiveAnalysis": {
-    "summary": "Carte High-Power sélectionnée pour le Cube de Cédric (Score : 27.8).",
+    "summary": "Une 3/1 que votre adversaire ne peut ni bloquer, ni viser, ni blesser.",
     "roles": [
       "bomb"
     ],
@@ -53,10 +53,10 @@
     "ceilingRating": 5.4,
     "tempoImpact": "high",
     "quadrantStrengths": {
-      "opening": 3.8,
-      "developing": 4.1,
-      "parity": 3.9,
-      "behind": 3.4
+      "opening": 2.8,
+      "developing": 4.8,
+      "parity": 4.6,
+      "behind": 3
     }
   },
   "cubeAnalyses": {
@@ -74,20 +74,73 @@
         "unique-evasion"
       ],
       "scoreModifier": 4,
-      "analysis": "Sélectionné pour le High-Power Cube de Cédric (Strobinellus). Carte d'impact majeur sur le Tour Pivot (T3.5 - T4).",
+      "analysis": "True-Name Nemesis est une 3/1 pour trois manas protégée contre votre adversaire : dans un duel, il ne peut ni la cibler, ni la bloquer, ni la blesser. Il lui reste les balayages, les sacrifices forcés et la vitesse. Avec un équipement, peu de decks s'en sortent.",
       "pedagogy": {
-        "howToPlay": "Prioriser sur courbe pour développer des menaces résilientes ou interagir efficacement sur le tour 3-4.",
+        "howToPlay": "Lancez-la quand vous pouvez garder un contresort pour un balayage, ou au tour 3 si vous êtes en avance. En défense, elle bloque chaque tour la meilleure créature au sol sans jamais mourir. Évitez de la laisser seule face à un deck à sacrifices forcés : gardez une petite créature à côté.",
         "archetypeFit": [
           {
             "colors": [
+              "U",
+              "B"
+            ],
+            "archetype": "Dimir Tempo & Disruption",
+            "grade": "A-",
+            "winrateOrScore": "Score 27.8",
+            "comment": "Une horloge que les removals ciblés ne peuvent pas arrêter."
+          },
+          {
+            "colors": [
+              "W",
               "U"
             ],
-            "archetype": "HIGH POWER STAPLE",
-            "grade": "B+",
+            "archetype": "Azorius Blink & ETB Value",
+            "grade": "B",
             "winrateOrScore": "Score 27.8",
-            "comment": "Pilier compétitif du cube de Cédric."
+            "comment": "Le meilleur porteur pour l'équipement de Stoneforge Mystic."
           }
-        ]
+        ],
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "Équipement",
+            "description": "Touche à chaque attaque et contrôle toute la table."
+          },
+          {
+            "cardName": "Sword of Feast and Famine",
+            "synergyType": "Équipement",
+            "description": "Dégage vos terrains à chaque tour et vide la main adverse."
+          },
+          {
+            "cardName": "Force of Will",
+            "synergyType": "Protection",
+            "description": "Arrête le balayage qui serait sa seule réponse."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "Sacrifice",
+            "description": "Ne cible pas la créature : la protection ne fait rien."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "Balayage",
+            "description": "Un malus de -1/-1 suffit."
+          },
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "Balayage",
+            "description": "Ne peut pas être contré et ne cible pas."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Contre Gruul Haste & Stompy : elle bloque leur meilleure créature à chaque tour."
+          ],
+          "unfavorable": [
+            "Contre Sneak Attack / Show and Tell : 3 dégâts par tour ne suffisent pas à gagner à temps."
+          ]
+        }
       },
       "metaBonus": 4,
       "metaRole": "support"
@@ -105,10 +158,63 @@
         "unique-evasion"
       ],
       "scoreModifier": 8,
-      "analysis": "Carte clé pour Tempo Dimir. Soutien pour Stoneforge et équipements. True-Name Nemesis · TSR 321 · EN.",
+      "analysis": "En duel, elle est protégée de tout ce que l'autre possède. Trois dégâts par tour, un bloqueur invincible, et le meilleur porteur d'équipement du cube. Seuls un balayage ou un sacrifice l'atteignent.",
       "tier": "B",
       "metaBonus": 8,
-      "metaRole": "key"
+      "metaRole": "key",
+      "pedagogy": {
+        "howToPlay": "Nommez l'adversaire. Gardez une autre créature en jeu contre les effets de sacrifice.",
+        "keySynergies": [
+          {
+            "cardName": "Umezawa's Jitte",
+            "synergyType": "équipement",
+            "description": "Deux marqueurs garantis par tour."
+          },
+          {
+            "cardName": "Sword of Fire and Ice",
+            "synergyType": "équipement",
+            "description": "Cinq dégâts et une carte, sans opposition."
+          },
+          {
+            "cardName": "Rancor",
+            "synergyType": "équipement",
+            "description": "Cinq dégâts imblocables."
+          },
+          {
+            "cardName": "Stoneforge Mystic",
+            "synergyType": "recherche",
+            "description": "L'équipement qui gagne avec elle."
+          }
+        ],
+        "kryptonites": [
+          {
+            "cardName": "Supreme Verdict",
+            "synergyType": "balayage",
+            "description": "Ne vise pas et ne blesse pas."
+          },
+          {
+            "cardName": "Sheoldred's Edict",
+            "synergyType": "sacrifice",
+            "description": "Si elle est seule."
+          },
+          {
+            "cardName": "Toxic Deluge",
+            "synergyType": "balayage",
+            "description": "Un seul point suffit."
+          }
+        ],
+        "matchups": {
+          "favorable": [
+            "Boros agression et initiative : bloque sans jamais mourir",
+            "Ramp et Natural Order : passe et bloque leurs géants sans piétinement",
+            "Tempo Dimir : leurs removals ne la visent pas"
+          ],
+          "unfavorable": [
+            "Grixis Storm : une horloge de sept tours sans équipement",
+            "Réanimation : un volant gagne la course"
+          ]
+        }
+      }
     }
   }
 }
