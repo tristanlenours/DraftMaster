@@ -329,7 +329,7 @@ body {
   color: var(--accent-ink);
 }
 
-@media (max-width: 1320px) and (min-width: 769px) {
+@media (max-width: 1460px) and (min-width: 769px) {
   .header-inner {
     gap: 14px;
   }
@@ -340,7 +340,7 @@ body {
   }
 }
 
-@media (max-width: 1080px) and (min-width: 769px) {
+@media (max-width: 1200px) and (min-width: 769px) {
   .site-header {
     padding-inline: 12px;
   }
@@ -352,22 +352,6 @@ body {
 
   .nav-tab-btn::after {
     inset-inline: 7px;
-  }
-}
-
-/* A signed-in member has one more entry, "Quitter" */
-@media (max-width: 900px) and (min-width: 769px) {
-  .site-nav {
-    gap: 0;
-  }
-
-  .nav-tab-btn {
-    padding: 0 5px;
-    font-size: 0.8rem;
-  }
-
-  .nav-tab-btn::after {
-    inset-inline: 5px;
   }
 }
 
@@ -553,6 +537,21 @@ body {
 
   .global-language-label {
     display: none;
+  }
+
+  .mobile-nav-drawer:not([hidden]) {
+    display: block;
+  }
+}
+
+/* Small tablets: the tabs no longer fit, above all for members who also have "Quitter" */
+@media (max-width: 1000px) and (min-width: 769px) {
+  .site-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
   }
 
   .mobile-nav-drawer:not([hidden]) {

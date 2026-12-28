@@ -66,6 +66,7 @@ describe("Web Navigation & Mobile Target QA", () => {
       const views = [
         "pick",
         "quiz",
+        "matches",
         "cubes",
         "cards",
         "bots",

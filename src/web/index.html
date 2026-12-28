@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./pick-view.css" />
     <link rel="stylesheet" href="./pro-voices.css" />
     <link rel="stylesheet" href="./quiz-view.css" />
+    <link rel="stylesheet" href="./matches-view.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -73,6 +74,9 @@
             title="Mur des Records"
           >
             <span class="tab-label">Records</span>
+          </button>
+          <button class="nav-tab-btn" data-view="matches" id="nav-btn-matches" title="Mes matchs">
+            <span class="tab-label">Matchs</span>
           </button>
           <button class="nav-tab-btn" data-view="multi" id="nav-btn-multi" title="Draft Multi">
             <span class="tab-label">Multi</span>
@@ -169,6 +173,9 @@
           </button>
           <button class="mobile-nav-item" data-view="records" id="mobile-nav-records">
             <span class="mobile-nav-label">Mur des Records</span>
+          </button>
+          <button class="mobile-nav-item" data-view="matches" id="mobile-nav-matches">
+            <span class="mobile-nav-label">Mes matchs</span>
           </button>
           <button class="mobile-nav-item" data-view="multi" id="mobile-nav-multi">
             <span class="mobile-nav-label">Draft Multi</span>
@@ -517,6 +524,19 @@
           <ul class="pack-cards" id="pack-cards" aria-label="Les 15 cartes du booster"></ul>
           <aside class="pack-panel" id="pack-panel" aria-live="polite"></aside>
         </div>
+      </div>
+    </section>
+
+    <!-- Mes matchs (matches-view.js) -->
+    <section class="app-view view-matches" id="view-matches" hidden style="display: none">
+      <div class="matches-page">
+        <header class="pick-page-head page-head">
+          <div>
+            <h1>Mes matchs</h1>
+            <p>Vos parties et vos drafts Magic Arena, envoyés par Lumen.</p>
+          </div>
+        </header>
+        <div id="matches-board"></div>
       </div>
     </section>
 

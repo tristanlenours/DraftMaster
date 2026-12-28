@@ -48,6 +48,10 @@ import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts"
 import { readTranslationProviders } from "../src/proxy-scans/translate.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
 import { LlmRouter } from "../src/companion/llm-router.ts";
+import { createAccounts } from "../src/lumen/accounts.ts";
+import { createLumenCoach } from "../src/lumen/coach.ts";
+import { createLumenHttpHandlers } from "../src/lumen/http-handler.ts";
+import { createSupabaseIdentity, createSupabaseLumenStore } from "../src/lumen/supabase-store.ts";
 import { createDraftSalons } from "../src/multiplayer-draft/index.ts";
 import {
   createLocalFileMultiplayerDraftStore,
@@ -601,6 +605,42 @@ export function createRequestHandler(options = {}) {
     }),
     canRecord: authRequired,
   });
+  // Lumen, the Arena companion: private accounts and matches, only ever in Supabase.
+  const lumenClient = isTestEnv ? null : getSupabaseServiceRoleClient();
+  const lumenStore =
+    options.lumenStore ?? (lumenClient ? createSupabaseLumenStore(lumenClient) : undefined);
+  const lumenIdentity =
+    options.lumenIdentity ?? (lumenClient ? createSupabaseIdentity(lumenClient) : undefined);
+  const lumenAttempts = createLoginLimiter();
+  const lumenHandlers = createLumenHttpHandlers({
+    store: lumenStore,
+    accounts:
+      lumenStore && lumenIdentity
+        ? createAccounts({ store: lumenStore, identity: lumenIdentity })
+        : undefined,
+    coach: createLumenCoach({
+      ask:
+        options.lumenAsk ??
+        (!isTestEnv && multiplayerLlm.hasConfiguredKeys()
+          ? (systemPrompt, userPrompt, limits) =>
+              multiplayerLlm.generateText(systemPrompt, userPrompt, limits)
+          : undefined),
+    }),
+    siteUrl: (
+      options.siteUrl ??
+      process.env.SITE_URL ??
+      (process.env.RAILWAY_PUBLIC_DOMAIN
+        ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
+        : `http://localhost:${process.env.PORT || "3000"}`)
+    ).replace(/\/+$/, ""),
+    allowAttempt: (req) => {
+      const client =
+        (trustProxyHeaders && req.headers["x-real-ip"]) || req.socket.remoteAddress || "unknown";
+      if (lumenAttempts.retryAfterSeconds(client) > 0) return false;
+      lumenAttempts.recordFailure(client);
+      return true;
+    },
+  });
   const playableCubes = createPlayableCubes({
     workshop,
     loadContext: loadMultiplayerCoachContext,
@@ -980,6 +1020,11 @@ export function createRequestHandler(options = {}) {
       return;
     }
 
+    // Lumen runs on a player's PC, without the guild cookie: its own token is the key.
+    if (await lumenHandlers.device(req, res)) {
+      return;
+    }
+
     // ==========================================
     // GATEKEEPER PASSCODE ENFORCEMENT
     // ==========================================
@@ -1037,6 +1082,9 @@ export function createRequestHandler(options = {}) {
       return;
     }
     if (await dailyPickHandler(req, res)) {
+      return;
+    }
+    if (await lumenHandlers.site(req, res)) {
       return;
     }
     if (await proxyScansHandler(req, res)) {
