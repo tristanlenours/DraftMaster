@@ -5,10 +5,10 @@ from exercices import Exercise
 from ladder import identify, observe, UNKNOWN
 
 ANSWERS = {
-    92089: ('W','Sauvetage donne la défense talismanique à la créature enchantée pour ce tour.'),
-    79505: ('U','Percesort demande un sort non-créature. Vérifie si deux manas restent payables en face.'),
-    77487: ('W','Dîme de mana laisse à l’adversaire la possibilité de payer un mana.'),
-    70512: ('*','Sacrifier l’Alséide peut sauver un autre porteur. La protection peut aussi détacher des auras.'),
+    92089: ('W','Shardmage’s Rescue donne la défense talismanique à la créature enchantée pour ce tour.'),
+    79505: ('U','Spell Pierce demande un sort non-créature. Vérifie si deux manas restent payables en face.'),
+    77487: ('W','Mana Tithe laisse à l’adversaire la possibilité de payer un mana.'),
+    70512: ('*','Sacrifier Alseid of Life’s Bounty peut sauver un autre porteur. La protection peut aussi détacher des auras.'),
 }
 
 def sources(frame, color):

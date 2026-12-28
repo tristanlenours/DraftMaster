@@ -84,7 +84,7 @@ def trim(ids,event):
     if len(s.pair)<2:return None
     ranked=appraise([lookup(n) for n in ids],s.cards,lands.load(lands.event_key(event)),archetypes.compass(event,s.cards))[0]
     keep,rows=[],[]
-    def row(c,kind='',tag='',why=''):rows.append(dict(id=c.id,name=c.name,en=c.en,land=c.land,kind=kind,tag=tag,why=why))
+    def row(c,kind='',tag='',why=''):rows.append(dict(id=c.id,name=c.name,en=c.en,fr=c.fr,land=c.land,kind=kind,tag=tag,why=why))
     playable=sum(not a.card.land and bool(a.card.en) and not missing(a.card,s.pair) for a in ranked)
     for a in ranked:
         c=a.card

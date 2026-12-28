@@ -37,11 +37,11 @@ class Exercise:
         if self.kind=='aura':
             for k in (self.original,alt):
                 c=lookup(next(p['card'] for p in board if str(p['id'])==k))
-                tip={72178:'Elle gagne +2/+2 par aura sur elle. Sa pioche au lancement ne dépend pas du porteur.',79445:'Une aura cherchée par sa capacité devra aussi aller sur Svelte-patte. Concentrer les bonus accélère la course et augmente le risque face à un retrait.',75964:'Augmenter sa force rend plus coûteux le paiement pour éviter ta pioche.',70512:'Le lien de vie aide à gagner la course. La sacrifier pour protéger une autre menace te coûte aussi ses auras.',70165:'Vol et lien de vie permettent de passer au-dessus des bloqueurs au sol et de regagner des points de vie.'}.get(c.id,'Ce porteur peut répartir tes dégâts. Vérifie s’il pourra attaquer et si tu peux le protéger.')
+                tip={72178:'Elle gagne +2/+2 par aura sur elle. Sa pioche au lancement ne dépend pas du porteur.',79445:'Une aura cherchée par sa capacité devra aussi aller sur Light-Paws. Concentrer les bonus accélère la course et augmente le risque face à un retrait.',75964:'Augmenter sa force rend plus coûteux le paiement pour éviter ta pioche.',70512:'Le lien de vie aide à gagner la course. La sacrifier pour protéger une autre menace te coûte aussi ses auras.',70165:'Vol et lien de vie permettent de passer au-dessus des bloqueurs au sol et de regagner des points de vie.'}.get(c.id,'Ce porteur peut répartir tes dégâts. Vérifie s’il pourra attaquer et si tu peux le protéger.')
                 lines.append(c.name+' · '+tip)
             if self.actor['card']==70547 and self.frame['life'].get('me',20)<=5:
                 lines.append('À cinq points de vie ou moins, la vigilance des Yeux permet de garder un bloqueur après une attaque. Le lien de vie peut aussi renverser la course. Vérifie qui peut attaquer ce tour-ci.')
-            if self.actor['card']==92090:lines.append('Si Protégé par les fantômes quitte le terrain, la carte exilée peut revenir. Choisis un porteur qui a de bonnes chances de survivre.')
+            if self.actor['card']==92090:lines.append('Si Sheltered by Ghosts quitte le terrain, la carte exilée peut revenir. Choisis un porteur qui a de bonnes chances de survivre.')
         if self.kind=='land':
             chosen,other=lookup(int(self.original)),lookup(int(alt))
             colors=dict(W='blanc',U='bleu',B='noir',R='rouge',G='vert')

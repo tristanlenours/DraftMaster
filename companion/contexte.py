@@ -5,7 +5,7 @@ from collections import Counter
 from math import comb
 import re
 from coach import lookup,NAMES
-from extract import ability,counter
+from extract import ability,counter,rename
 
 ROOM=15000
 PHASES=dict(Beginning='début de tour',Main1='première phase principale',Combat='combat',Main2='seconde phase principale',Ending='fin de tour')
@@ -13,7 +13,7 @@ KINDS=dict(Cast='lancer',Play='poser',Activate='activer',Activate_Mana='mana',Sp
 RESULTS=dict(V='victoire',D='défaite',N='nulle')
 
 def both(c):
-    """Nom français, suivi du nom anglais que les modèles connaissent mieux."""
+    """Nom affiché, suivi du nom anglais s’il est différent."""
     return c.name if not c.en or c.en==c.name else f'{c.name} ({c.en})'
 def label(n):return lookup(n).name if n else 'carte non identifiée'
 def listed(ids,say=label):
@@ -136,7 +136,7 @@ def pile(a):
         card=a.replay.card(n)
         power=o.get('type')=='GameObjectType_Ability'
         if power:card=o.get('objectSourceGrpId') or 0
-        effect=clip(ability(o.get('grpId',0)).replace('\n',' / '),300) if power else ''
+        effect=clip(rename(ability(o.get('grpId',0)),[(lookup(card).fr,lookup(card).name)] if card else []).replace('\n',' / '),300) if power else ''
         who='toi' if o.get('controllerSeatId')==a.seat else 'adversaire' if o.get('controllerSeatId') else 'joueur inconnu'
         targets=[('toi' if x==a.seat else 'l’adversaire') if x in (1,2) else label(a.replay.card(x)) for x in a.watch.targets.get(n,())]
         rows.append((card,('capacité de ' if power else '')+label(card)+(f' « {effect} »' if effect else '')+f' ({who})'+(' → '+', '.join(targets) if targets else '')))

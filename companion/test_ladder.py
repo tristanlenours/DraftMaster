@@ -36,7 +36,7 @@ class LadderTest(unittest.TestCase):
         self.assertEqual(identify(['Psychic Frog','Baleful Strix','Llanowar Elves','Gruul Spellbreaker'])[0],UNKNOWN)
         self.assertIn('Dimir',identify(['Psychic Frog','Baleful Strix'])[0])
     def test_threshold(self):
-        g=dict(deck=DECK,version=1,label='Dimir · Grenouille',result='D',spells=['Triomphe amer']*2)
+        g=dict(deck=DECK,version=1,label='Dimir · Grenouille',result='D',spells=['Bitter Triumph']*2)
         self.assertIn('conserve',adjustment([g]))
         self.assertIn('Essai possible',adjustment([g]*3))
         self.assertEqual(status([g]*2),'Découverte')

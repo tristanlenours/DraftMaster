@@ -30,7 +30,9 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 | commentaire.py | Commentaire calculé du draft, réactions, bilans et dossier de faits remis à l’IA. Ne regarde que les boosters et choix déjà passés |
 | lecture.py | Lecture d’ensemble du draft pour le bandeau. Une remarque au plus par choix, jamais répétée, fondée sur le passé seulement |
 | construction.py | Listes possibles et tri du pool : cartes à retirer avec leur raison |
+| extract.py | Base de cartes d’Arena en lecture seule. Noms en anglais partout, comme le client du joueur, règles en français. Card.fr garde le nom français pour le site et la lecture d’écran |
 | guide.py | Brief du deck validé dans Arena (tracking.Tail.course) : calcul local, demande à Claude en deux temps, contrôle point par point, rappels en partie |
+| revue.py | Bilan d’une partie finie : relevé tour par tour, faits calculés, demande à Claude en deux temps, contrôle point par point. Aucune erreur à revoir est une réponse normale. Les conseils du coach viennent d’echanges.during ; ne jamais reprocher au joueur d’avoir suivi l’un d’eux |
 | coupes.py | Repères sur la liste du deck dans Arena. Copie de la zone par PrintWindow, lecture par l’OCR de Windows dans un processus PowerShell, sans envoi |
 | narration.py | Récit du draft terminé, écrit par Claude CLI ou par Ollama, contrôle des textes, ouverture et fermeture du modèle. Dossier et contrôle sur le thread propriétaire, appels au modèle sur un thread à part |
 | incrustation.py, medaillon.py, ruban.py | Notes posées sur les cartes du draft et bandeau. Dessin GDI+ sans dépendance. Fenêtre transparente aux clics, ordre du booster d’après la base de cartes, calage en deux clics. Aucune lecture de la mémoire d’Arena |
@@ -48,7 +50,7 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 ## Règles de travail
 
 - Lire les journaux détaillés Player.log et Player-prev.log sous `%USERPROFILE%\AppData\LocalLow\Wizards Of The Coast\MTGA`. Ne pas jouer de carte ni modifier les fichiers du jeu. Pendant un test réel, éviter toute prise de focus ou relance en cours de partie.
-- Préserver `%LOCALAPPDATA%\Lumen-MTGA\parcours.sqlite3` et les notes existantes. Tester les écritures sur une copie en mémoire. narration.py envoie le dossier du draft terminé à Claude quand ce moteur est choisi, et le deck validé après un clic sur « Analyser le deck ». Sinon, seul nuage.py envoie des données, et seulement après connexion du joueur à DraftMaster : parties et drafts terminés, replays, bilans, questions au coach DeepSeek avec la situation et, en partie ou en draft, une capture de la fenêtre Arena. Éviter les journaux bruts, identifiants et captures personnelles dans les tests. Garder le serveur sur la boucle locale et les contrôles d’origine.
+- Préserver `%LOCALAPPDATA%\Lumen-MTGA\parcours.sqlite3` et les notes existantes. Tester les écritures sur une copie en mémoire. narration.py envoie le dossier du draft terminé à Claude quand ce moteur est choisi, et le deck validé après un clic sur « Analyser le deck », et le relevé d’une partie finie après un clic sur « Bilan de la partie ». Sinon, seul nuage.py envoie des données, et seulement après connexion du joueur à DraftMaster : parties et drafts terminés, replays, bilans, questions au coach DeepSeek avec la situation et, en partie ou en draft, une capture de la fenêtre Arena. Éviter les journaux bruts, identifiants et captures personnelles dans les tests. Garder le serveur sur la boucle locale et les contrôles d’origine.
 - En direct, utiliser uniquement les informations connues à cet instant. Ne jamais exploiter la main cachée adverse, les tours futurs, le résultat final ou une correction de matchup faite après la partie. Deux cartes distinctes dont une signature sont nécessaires à une hypothèse. Si les preuves manquent ou sont à égalité, indiquer l’incertitude.
 - Distinguer une carte déjà vue d’un permanent présent et d’un sort encore sur la pile. Les terrains dégagés ne donnent pas le mana exact. Les journaux peuvent sauter une fenêtre de réponse. Le replay reconstitue les observations disponibles et ne simule pas toutes les règles.
 - Pour les questions tactiques fréquentes, préférer une réponse déterministe fondée sur le texte local des cartes. Les réponses libres peuvent contenir des erreurs. Le conseil de base doit rester disponible sans Ollama ni données 17Lands. Afficher la source et la taille de l’échantillon quand elles existent. Un taux de victoire observé ne prouve pas un effet causal.
@@ -58,7 +60,7 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 Depuis ce dossier avec Python 3.11, l’installation locale de MTGA et sa base Raw_CardDatabase disponible, exécuter les contrôles concernés.
 
 ~~~powershell
-python -m unittest test_moteur test_reactivite test_contexte test_assistants test_capture test_flux test_incrustation test_commentaire test_lecture test_guide test_cube test_live test_stats test_parcours test_replay test_exercices test_ladder test_vigilance test_azorius test_sessions test_nuage
+python -m unittest test_moteur test_reactivite test_contexte test_assistants test_capture test_flux test_incrustation test_commentaire test_lecture test_guide test_revue test_noms test_cube test_live test_stats test_parcours test_replay test_exercices test_ladder test_vigilance test_azorius test_sessions test_nuage
 python verifier_studio.py
 ~~~
 
@@ -68,5 +70,5 @@ Pour un test en jeu, comparer la main de départ, le tour, le plateau visible et
 
 ## Cas de régression Azorius
 
-- « Je garde ou pas ? » doit reprendre le conseil de mulligan local. Avec un unique porteur, signaler son exposition au retrait. La Danseuse d’esprit kor gagne +2/+2 par aura attachée et peut faire piocher au lancement d’une aura. Ce bonus ne donne pas de PV.
-- Étendue de l’utopie seule suggère une accélération possible. Avec Pionnier des Réprouvés, le profil Vert · accélération devient plausible. Puits portable ne doit être conseillé contre cette aura que si elle est encore en jeu.
+- « Je garde ou pas ? » doit reprendre le conseil de mulligan local. Avec un unique porteur, signaler son exposition au retrait. Kor Spiritdancer gagne +2/+2 par aura attachée et peut faire piocher au lancement d’une aura. Ce bonus ne donne pas de PV.
+- Utopia Sprawl seule suggère une accélération possible. Avec Outcaster Trailblazer, le profil Vert · accélération devient plausible. Portable Hole ne doit être conseillé contre cette aura que si elle est encore en jeu.

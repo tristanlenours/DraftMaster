@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime
 from coach import lookup,profile
+from extract import event
 from discussion import Chat,Context
 from replay import Replay,settle
 from ladder import RankReader
@@ -186,12 +187,21 @@ class Archive:
             settle(turns)
             count=sum(len(t['frames']) for t in turns)
             self.db.execute('insert into replays values(?,?,?) on conflict(id) do update set frames=excluded.frames,body=excluded.body where excluded.frames>replays.frames or (excluded.frames=replays.frames and excluded.body!=replays.body)',(uid,count,dump(turns)))
+        # Abandon déclaré par Arena : le perdant a quitté la partie avant la fin.
+        end=dict(end='abandon' if r.get('reason')=='ResultReason_Concede' else 'jouée') if r.get('reason') else {}
         old=self.db.execute('select body from records where id=?',(uid,)).fetchone()
-        if old and len(json.loads(old[0])['actions'])>=len(self.actions):return
-        self.save(uid,'game',ts,event,dict(result=outcome,turn=self.turn,first=self.first,hand=self.opening,actions=list(self.actions.values()),deck=self.deck,side=self.side))
+        if old:
+            past=json.loads(old[0])
+            if len(past['actions'])>=len(self.actions):
+                if end and 'end' not in past:self.save(uid,'game',ts,event,dict(past,**end))
+                return
+        self.save(uid,'game',ts,event,dict(result=outcome,turn=self.turn,first=self.first,hand=self.opening,actions=list(self.actions.values()),deck=self.deck,side=self.side,**end))
     def replay_for(self,uid):
         row=self.db.execute('select body from replays where id=?',(uid,)).fetchone()
-        return json.loads(row[0]) if row else []
+        turns=json.loads(row[0]) if row else []
+        for t in turns:
+            for f in t['frames']:f['events']=[event(e) for e in f['events']]
+        return turns
     def rows(self):
         data=[]
         for uid,kind,ts,event,body,topic,note in self.db.execute('select r.*,v.topic,v.note from records r left join review v on r.id=v.id order by ts'):

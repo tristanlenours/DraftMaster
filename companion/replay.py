@@ -274,12 +274,12 @@ def alternatives(turn):
             c=next((lookup(n) for n in before['hand'] if name(n)==spell),None)
             if not c:continue
             reason={
-                'Lightning Bolt':'Foudre peut aussi finir la partie. Si la menace pouvait attendre, compare les dégâts évités à la possibilité de garder trois points pour le joueur adverse.',
+                'Lightning Bolt':'Lightning Bolt peut aussi finir la partie. Si la menace pouvait attendre, compare les dégâts évités à la possibilité de garder trois points pour le joueur adverse.',
                 'Lightning Helix':'Garder Hélice pour le combat peut changer une course grâce aux trois points de vie. Attendre expose aussi à une protection. Vérifie si une menace imposait une réponse immédiate.',
-                'Reprieve':'Éclaircie te fait gagner du temps et remplace la carte. Si l’adversaire pouvait relancer son sort immédiatement, quelle autre cible aurait mieux rentabilisé ces deux manas ?',
+                'Reprieve':'Reprieve te fait gagner du temps et remplace la carte. Si l’adversaire pouvait relancer son sort immédiatement, quelle autre cible aurait mieux rentabilisé ces deux manas ?',
                 'Solitude':'Si tu envisages l’évocation, compare le coût de la carte blanche exilée à celui de laisser la menace en jeu. Avec cinq manas, tu conserves aussi une créature avec le lien de vie.',
                 "Umezawa's Jitte":'Équiper coûte encore deux manas. Sans porteur disponible, compare cette ligne à développer une créature avant de poser le Jitte.',
-                'Oust':'Évincement donne trois points de vie à l’adversaire si la créature lui appartient. Est-ce que le passage libéré vaut ce prix dès ce combat ?',
+                'Oust':'Oust donne trois points de vie à l’adversaire si la créature lui appartient. Est-ce que le passage libéré vaut ce prix dès ce combat ?',
             }.get(c.en)
             if not reason and c.creature and f['phase']=='Main1' and any(x['power'] is not None and not x['tapped'] and x['side']=='me' for x in before['board']):
                 reason='Si cette créature ne modifie pas le combat et peut attendre, la poser après les attaques laisse planer le doute sur ton mana disponible. Vérifie la célérité et les effets d’arrivée.'

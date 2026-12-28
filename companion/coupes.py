@@ -55,7 +55,7 @@ def match(text,cards):
     """Carte du pool dont le nom, anglais ou français, ressemble au texte lu. Arena coupe les noms longs."""
     said=letters(text)
     if len(said)<3:return None
-    best=max(((difflib.SequenceMatcher(None,said,n if len(n)<=len(said)+2 else n[:len(said)+1]).ratio(),i) for i,card in enumerate(cards) for n in (letters(card['en']),letters(card['name'])) if n),default=(0,0))
+    best=max(((difflib.SequenceMatcher(None,said,n if len(n)<=len(said)+2 else n[:len(said)+1]).ratio(),i) for i,card in enumerate(cards) for n in (letters(card['en']),letters(card['name']),letters(card.get('fr',''))) if n),default=(0,0))
     return cards[best[1]] if best[0]>=SURE else None
 
 def total(rows):

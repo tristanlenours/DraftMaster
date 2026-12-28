@@ -18,12 +18,12 @@ class AzoriusSession(unittest.TestCase):
     def test_acceleration(self):
         w=Watch()
         r,f=scene()
-        w.seen['Utopia Sprawl']='Étendue de l’utopie'
+        w.seen['Utopia Sprawl']='Utopia Sprawl'
         f['board']=[perm(1,87101,'opp'),perm(2,75556)]
         f['hand']=[77138,72178,70547]
         self.assertEqual(identify(w.seen)[0],UNKNOWN)
-        self.assertIn('Puits portable',w.analyze(r,1).tip)
+        self.assertIn('Portable Hole',w.analyze(r,1).tip)
         f['board'].pop(0)
-        self.assertIn('Danseuse',w.analyze(r,1).tip)
+        self.assertIn('Kor Spiritdancer',w.analyze(r,1).tip)
         w.seen['Outcaster Trailblazer']='Pionnier des Réprouvés'
         self.assertIn('Vert · accélération',w.analyze(r,1).label)

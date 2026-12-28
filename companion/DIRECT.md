@@ -97,6 +97,10 @@ Le draft terminé, le panneau affiche le bilan jusqu’à ta première partie : 
 - **Contrôle** · un récit qui cite une carte absente du dossier, un coût ou un chiffre faux est refusé. L’IA a droit à un second essai, puis le bilan calculé reste seul. Ce contrôle ne repère pas toutes les erreurs.
 - **Carte graphique** · l’IA locale recommandée est gemma4-26b-16GB-VRAM, avec 22 couches sur 30 sur la carte graphique pour laisser environ 4 Go à Arena. Lumen libère cette mémoire dès que le récit est écrit ou qu’une partie commence. Il ne ferme Ollama en quittant que s’il l’a lancé lui-même.
 
+### Noms des cartes
+
+Lumen nomme les cartes en anglais, comme ton client Arena. Leur texte et les conseils restent en français. Les parties et les bilans déjà enregistrés sont affichés avec les noms anglais.
+
 ### Analyser le deck
 
 Une fois ta liste prête, clique sur **Done** dans Arena puis sur **Analyser le deck** dans le panneau. Si tu cliques avant Done, l’analyse attend. Le brief porte sur la liste que tu as validée : pièges, synergies, forces, faiblesses, conseils de jeu et sources de mana. Si tu changes la liste, le bouton revient.
@@ -106,7 +110,21 @@ Une fois ta liste prête, clique sur **Done** dans Arena puis sur **Analyser le 
 - **Ce qui part** · le deck et le texte de ses cartes, envoyés à Anthropic avec ton compte, seulement après ton clic. Avec l’IA locale ou sans IA, seul le brief calculé s’affiche.
 - **En partie** · le panneau rappelle un piège ou une synergie dès que les cartes citées sont dans ta main ou sur ton champ. Le brief entier reste dépliable et accompagne tes questions au coach.
 
-Les briefs sont gardés dans `%LOCALAPPDATA%\Lumen-MTGA\guides.json`, les vingt derniers textes seulement. Tests avec `python -m unittest test_guide`.
+Les briefs sont gardés avec les bilans de partie dans `%LOCALAPPDATA%\Lumen-MTGA\guides.json`, les soixante derniers textes seulement. Tests avec `python -m unittest test_guide`.
+
+### Bilan de la partie
+
+Une fois la partie finie, clique sur **Bilan de la partie** en haut du panneau. Le bouton existe aussi sur la page d’analyse de chaque partie. Rien ne part sans ton clic.
+
+- **Tout de suite** · les faits calculés sur ce PC : résultat, abandon, dégâts, sorts adverses vus, terrains ou couleur manquants.
+- **Environ une minute après** · le bilan de Claude : ce qui explique le résultat, un à trois bons choix, zéro à deux choix à revoir, la part de l’adversaire et de la pioche, une idée à retenir. S’il n’y a rien à revoir, il le dit.
+- **À revoir** · seulement une action possible à ce moment-là et qui aurait vraiment compté. « Visible seulement après coup » signale un choix raisonnable que seule la suite a rendu mauvais.
+- **Tes défausses et les conseils reçus** · le bilan compare ce que tu as joué au texte entier des cartes et aux conseils du coach pendant cette partie. Un bonus manqué ou un bon conseil non suivi est signalé s’il a coûté cher. Si le conseil était mauvais, Lumen le prend pour lui.
+- **Refaire le bilan** · remplace le texte de Claude par une nouvelle lecture.
+- **Abandon** · Arena signale qui a quitté la partie. Le bilan dit si la position était encore jouable.
+- **Ce qui part** · le relevé des tours, le texte des cartes, tes questions au coach avec ses réponses et ta note sur la partie, sans pseudo ni capture, envoyés à Anthropic avec ton compte. Avec l’IA locale ou sans IA, seuls les faits calculés s’affichent.
+
+Le relevé d’Arena peut manquer une étape et ne montre jamais la main adverse. Un bilan demandé continue si tu relances une partie. Tests avec `python -m unittest test_revue`.
 
 ### Repères pour construire le deck
 

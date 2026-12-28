@@ -1,5 +1,5 @@
 """Journal local des échanges avec les assistants : ce qui est parti, ce qui est revenu. Rien n’est envoyé d’ici."""
-import os,time
+import os,re,time
 from assistants import Quick
 from pathlib import Path
 
@@ -45,3 +45,22 @@ def record(provider,question,history,context,image,answer,seconds,failed=False,f
             old.unlink()
         return path
     except OSError:return None
+
+def during(start,end,folder=None):
+    """Conseils donnés pendant une partie, entre deux instants : tour, question et réponse."""
+    folder=folder or FOLDER
+    rows=[]
+    if not folder or not folder.is_dir():return rows
+    for path in sorted(folder.glob('*.md')):
+        try:
+            at=time.mktime(time.strptime(path.name[:17],'%Y-%m-%d_%H%M%S'))
+            if not start<at<=end:continue
+            text=path.read_text(encoding='utf8')
+            head,_,context=text.partition('```text\n')
+            m=re.search(r'^## Question\n\n(.*?)\n\n## Réponse\n\n(.*?)\n\n## Échanges précédents',head,re.S|re.M)
+        except (OSError,ValueError):continue
+        turn=re.search(r'^Tour (\d+) de la partie',context,re.M)
+        opening='MAIN DE DÉPART' in context
+        if not m or '- État : échec' in head or context.startswith('Analyse rétrospective') or not (turn or opening):continue
+        rows.append(dict(turn=int(turn[1]) if turn else 0,question=m[1].strip(),answer=m[2].strip()))
+    return rows

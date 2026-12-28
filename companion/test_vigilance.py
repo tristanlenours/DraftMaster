@@ -27,9 +27,9 @@ class Vigilance(unittest.TestCase):
         self.assertEqual(w.analyze(r,1).label,'Archétype incertain')
         w.seen['Baleful Strix']='Sinistre strix'
         self.assertIn('Dimir',w.analyze(r,1).label)
-        self.assertIn('Sauvetage',w.analyze(r,1).tip)
+        self.assertIn('Shardmage’s Rescue',w.analyze(r,1).tip)
         f['board'][1]['tapped']=True
-        self.assertNotIn('Sauvetage',w.analyze(r,1).tip)
+        self.assertNotIn('Shardmage’s Rescue',w.analyze(r,1).tip)
     def test_stack_and_resolution(self):
         r,f=scene()
         w=Watch()
@@ -38,8 +38,8 @@ class Vigilance(unittest.TestCase):
         self.assertNotIn('Cible',w.analyze(r,1).focus)
         w.feed(dict(gameStateMessage=dict(gameStateId=2,persistentAnnotations=[dict(type=['AnnotationType_TargetSpec'],affectorId=44,affectedIds=[11])])),1,r)
         h=w.analyze(r,1)
-        self.assertIn('Danseuse',h.focus)
-        self.assertIn('Sauvetage',h.tip)
+        self.assertIn('Kor Spiritdancer',h.focus)
+        self.assertIn('Shardmage’s Rescue',h.tip)
         w.feed(dict(gameStateMessage=dict(gameStateId=3,zones=[dict(type='ZoneType_Stack')])),1,r)
         h=w.analyze(r,1)
         self.assertNotIn('sur la pile',h.tip)
@@ -72,9 +72,9 @@ class Vigilance(unittest.TestCase):
                 h=s[4]
                 entry=labels.setdefault(s[0],{})
                 entry.setdefault(h.label,s[1])
-                if 'a ciblé Danseuse' in h.watch:
+                if 'a ciblé Kor Spiritdancer' in h.watch:
                     past=True
-                    self.assertIn('Tirer sur le shérif',chat_context(s).body)
+                    self.assertIn('Shoot the Sheriff',chat_context(s).body)
         if not any('Hypothèse · Dimir · Grenouille' in x for x in labels.values()):self.skipTest('Journal remplacé')
         first=next(x for x in labels.values() if 'Hypothèse · Dimir · Grenouille' in x)
         self.assertLess(first['Archétype incertain'],first['Hypothèse · Dimir · Grenouille'])

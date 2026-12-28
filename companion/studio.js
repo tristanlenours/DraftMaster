@@ -19,7 +19,7 @@ async function info(id){return cache[id]??=await api('card',{id})}
 const card=(id,t='')=>`<button data-a="card" data-v="${id}" data-card="${id}" class="card">${esc(cache[id]?.name||'…')}${t?`<small>${esc(t)}</small>`:''}</button>`
 const cards=ids=>`<div class="deck">${ids.map(id=>card(id)).join('')||'<small>Aucune carte observée</small>'}</div>`
 async function names(){let nodes=[...document.querySelectorAll('[data-card]')];let ids=[...new Set(nodes.map(n=>n.dataset.card))].filter(id=>!cache[id]);if(ids.length)Object.assign(cache,await api('cards',{ids}));for(let n of nodes)n.firstChild.textContent=cache[n.dataset.card]?.name||'Inconnue'}
-async function showCard(id){let c=await info(id);$('#modal').innerHTML=line(cap('Carte · face principale'),btn('Fermer ×','close'))+'<h2>'+esc(c.name)+'</h2><small>'+esc(c.en)+'</small><hr>'+pre(c.text);$('#modal').showModal()}
+async function showCard(id){let c=await info(id);$('#modal').innerHTML=line(cap('Carte · face principale'),btn('Fermer ×','close'))+'<h2>'+esc(c.name)+'</h2>'+(c.en&&c.en!==c.name?'<small>'+esc(c.en)+'</small>':'')+'<hr>'+pre(c.text);$('#modal').showModal()}
 function tile(r){
  let k=r.result||'✧',l=db.ladder.find(g=>g.id===r.id)
  return `<button class="tile" data-a="go" data-v="${r.kind}/${r.id}"><span class="badge ${r.result||''}">${k}</span><span><b>${esc(event(r))}</b><small>${esc(l?.label||day(r))}</small></span><small>${r.kind==='draft'?r.picks.length+' choix':r.turn+' tours'} · ${l?day(r):outcome(k)}</small><b class="mint">›</b></button>`
@@ -108,8 +108,8 @@ function replay(r,d,no,index){
  const at=frames.findIndex(t=>t.no===Number(no))
  if(at>=0&&frames[at].frames[index]){turn=at;frame=Number(index)}
  page(line('<h1>'+esc(event(r))+' · '+outcome(r.result)+'</h1>',btn('Exercices de la partie','train',r.id))+
- `<div class="grid"><div class="stack">${pane('<div id="moment">Aucun détail de tour disponible.</div>')}${pane('<details><summary>Deck joué · '+r.deck.length+' cartes</summary>'+cards(r.deck)+'</details>')}</div><div class="stack">${pane(cap('Débrief de Lumen')+pre(d.debrief))}${chat(['Quel autre plan ?','Que protéger ?'])}${review(r)}</div></div>`)
- replayFrame()
+ `<div class="grid"><div class="stack">${pane('<div id="moment">Aucun détail de tour disponible.</div>')}${pane('<details><summary>Deck joué · '+r.deck.length+' cartes</summary>'+cards(r.deck)+'</details>')}</div><div class="stack"><section class="panel brief" id="gameReview"></section>${pane(cap('Débrief de Lumen')+pre(d.debrief))}${chat(['Quel autre plan ?','Que protéger ?'])}${review(r)}</div></div>`)
+ replayFrame();followReview(r.id).catch(()=>{})
 }
 const mark=v=>v==null?'—':v.toFixed(1).replace('.',','),signed=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1).replace('.',',')
 function rowsHtml(d){return d.items.map((c,i)=>`<button class="tile" data-a="card" data-v="${c.id}"><b class="badge">${i+1}</b><span>${esc(c.name)}${c.power!=null?`<small class="scores"><b class="mint">${mark(c.fit)}</b> pour ton deck · brut ${c.guess?'≈':''}${mark(c.power)}</small>`:''}${c.parts?.length?`<small>${c.parts.slice(0,3).map(([t,v])=>`<span class="${v<0?'rose':'mint'}">${esc(t)} ${signed(v)}</span>`).join(' · ')}</small>`:`<small>${esc(c.why)}</small>`}${c.role?'<small class="gold">'+esc(c.role)+'</small>':''}${c.metric?'<small class="mint">'+esc(c.metric)+(c.back!=null?' · revient '+Math.round(c.back*100)+' %':'')+'</small>':''}</span></button>`).join('')}
@@ -177,6 +177,33 @@ function briefHtml(d){
  const note=b.wait?'<p class="focus">Claude relit tes cartes, compte environ une minute. Voici déjà l’analyse calculée.</p>':b.problem?'<p class="focus">'+esc(b.problem)+' L’analyse ci-dessous est calculée par Lumen.</p>'+btn('Réessayer','analyse','','ghost'):''
  return pane(cap('Brief du deck '+b.colors)+note+guideHtml(b.guide)+'<small>'+(b.deep?'Écrit par Claude d’après le texte de tes cartes, puis contrôlé par Lumen. Une erreur reste possible.':'Calculé par Lumen.')+'</small>','brief')
 }
+function reviewHtml(g){
+ const r=g.review,point=(x,k)=>`<div class="react ${k}">${x.when?'<b>'+esc(x.when)+'</b>'+(x.visible===false?' <small>visible seulement après coup</small>':''):''}${pre(x.text)}</div>`
+ return (r.cause?`<h2>${esc(r.cause)}</h2>`:'')+pre(r.summary)+(r.good.length?'<h3 class="mint">Bien joué</h3>'+r.good.map(x=>point(x,'haut')).join(''):'')+
+ (r.review.length?'<h3 class="rose">À revoir</h3>'+r.review.map(x=>point(x,'pari')).join(''):r.clear?'<h3 class="mint">À revoir</h3>'+pre('Rien de net. Tes choix se tenaient avec ce que tu savais.'):'')+
+ (r.opponent?'<h3>En face</h3>'+pre(r.opponent):'')+(r.luck?'<h3>Pioche et mana</h3>'+pre(r.luck):'')+(r.keep?'<h3 class="gold">À retenir</h3>'+pre(r.keep):'')
+}
+function gameHtml(g){
+ if(!g)return ''
+ const head=line(cap('Dernière partie · '+outcome(g.result)),btn('Revoir ↗','analysis','game/'+g.id,'ghost'))
+ if(!g.asked)return pane(head+btn('Bilan de la partie','gameReview',g.id,'primary full')+'<small>Ce que tu as bien fait, ce qui est à revoir s’il y en a, et la part de l’adversaire ou de la pioche.</small>')
+ return pane(head+sheetHtml(g),'brief')
+}
+function sheetHtml(g){
+ const note=g.wait?'<p class="focus">Claude relit la partie, compte environ une minute. Voici déjà les faits.</p>':g.problem?'<p class="focus">'+esc(g.problem)+' Voici les faits relevés par Lumen.</p>'+(g.retry?btn('Réessayer','gameReview',g.id,'ghost'):''):''
+ return note+reviewHtml(g)+'<small>'+(g.deep?'Écrit par Claude d’après le relevé de la partie, puis contrôlé par Lumen. Une erreur reste possible.':'Calculé par Lumen.')+'</small>'+(g.deep?'<div>'+btn('Refaire le bilan','gameReview',g.id,'ghost')+'</div>':'')
+}
+function reviewBox(g){return cap('Bilan de la partie')+(g.asked?sheetHtml(g):btn('Bilan de la partie','gameReview',g.id,'primary full'))}
+async function followReview(id){
+ // Page d’analyse : on attend le texte de Claude tant que cette partie est affichée.
+ while(view==='game'&&selected?.id===id&&$('#gameReview')){
+  const g=await api('revue',{id})
+  if(!$('#gameReview')||selected?.id!==id)return
+  $('#gameReview').innerHTML=reviewBox(g)
+  if(!g.wait)return
+  await new Promise(r=>setTimeout(r,2500))
+ }
+}
 function trimHtml(v){
  if(!v.cards)return ''
  const groups=KINDS.map(([k,t])=>[t,v.cards.filter(c=>c.kind===k),k]).filter(([,a])=>a.length),out=v.cards.filter(c=>['couleur','faible'].includes(c.kind)).length
@@ -192,7 +219,7 @@ function bilanHtml(d){
 }
 function sidebar(d){
  if(d.bilan)return '<div class="stack">'+briefHtml(d)+bilanHtml(d)+'</div>'
- if(d.mode==='idle')return `<div class="stack">${briefHtml(d)}<div class="hero">${cap('En direct')}<h1>${esc(d.title)}</h1><p>Je suis là pour ton draft, tes parties de cube et ton Azorius Auras.</p></div>
+ if(d.mode==='idle')return `<div class="stack">${gameHtml(d.game)}${briefHtml(d)}<div class="hero">${cap('En direct')}<h1>${esc(d.title)}</h1><p>Je suis là pour ton draft, tes parties de cube et ton Azorius Auras.</p></div>
  ${pane(line('<b>Azorius Auras</b>',btn('Ladder ↗','analysis','ladder','ghost'))+line('<span class="gold">'+esc(d.rank)+'</span>','<small>'+esc(d.record)+'</small>')+'<hr>'+cap('À travailler')+pre(d.tip))}
  ${d.recent?.length?pane(line(cap('Reprendre l’analyse'),btn('Sessions ↗','analysis','sessions','ghost'))+d.recent.map(r=>line('<span>'+esc(event(r))+'<small>'+day(r)+'</small></span>',btn(outcome(r.result)+' ↗','analysis',r.kind+'/'+r.id,r.result==='V'?'ghost V':r.result==='D'?'ghost D':'ghost'))).join(''),'recent'):''}</div>`
  if(d.mode==='match'){
@@ -330,6 +357,7 @@ document.addEventListener('click',async e=>{
  if(a==='copy'){const box=$('#list'+v);box.select();await navigator.clipboard.writeText(box.value);b.textContent='Liste copiée'}
  if(a==='card')showCard(v)
  if(a==='analyse')await api('analyse')
+ if(a==='gameReview'){await api('bilan',{id:v});if(!direct)await followReview(v)}
  if(a==='overlay')await api('overlay',v==='ask'?{ask:true}:v==='on'||v==='off'?{on:v==='on'}:{view:v})
  if(a==='expandChat'){
   const big=root.classList.toggle('largeChat')

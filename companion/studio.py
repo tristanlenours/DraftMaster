@@ -8,13 +8,14 @@ from tracking import LOG,Tail
 from parcours import Archive,key as identity,linked,signals,report,EXERCISES,debrief
 from exercices import Practice,TOPICS
 from coach import lookup
+from extract import rename
 from replay import alternatives
 import construit,cube,discussion,ladder,lands
 import sessions
 import jumeau
 import habitudes
 import assistants,construction,echanges
-import commentaire,flux,guide,incrustation,lecture,narration
+import commentaire,flux,guide,incrustation,lecture,narration,revue
 import archetypes,contexte,nuage
 import os
 
@@ -63,6 +64,10 @@ class Studio:
         self.shelf=guide.Shelf(SETTINGS.with_name('guides.json') if archive is None else None)
         self.order=None
         self.early=False
+        # Parties dont le bilan est demandé, dans l’ordre des clics.
+        self.reviews=[]
+        self.sheets={}
+        self.renamed=set()
         # Une archive de test ne parle à aucun serveur.
         self.cloud=nuage.Cloud() if archive is None else nuage.Cloud(None)
         if self.settings and self.settings.exists():
@@ -134,7 +139,7 @@ class Studio:
         v=self.final[1]
         told=[dict(at=f'Booster {m["pick"][0]}, choix {m["pick"][1]}',title=m['title'],text=m['text'],kind=m['kind']) for m in sorted((m for m in v['moments'] if m['kind'] in ('haut','pari')),key=lambda m:-m['gap'] if m['kind']=='pari' else -commentaire.note(s.event,lookup(m['card']))/10)[:4]]
         out=dict(key=repr(key),title=v['recap']['title'],text=v['recap']['text'],moments=told,story='',wait=False,status=n.status if n and self.overlay['ai'] else 'coupée',engine=self.overlay['engine'],problem=n.reason if n and self.overlay['ai'] else '')
-        if said:=self.shelf.get(key):return dict(out,story=said)
+        if said:=self.saved(key,lambda:[n for pack in s.packs.values() for n in pack]+s.pool):return dict(out,story=said)
         if not n or not self.overlay['ai']:return out
         # L’analyse demandée passe avant le récit.
         if self.pending:return dict(out,wait=True)
@@ -157,9 +162,74 @@ class Studio:
     def guide_key(self,ids):return ('analyse','guide',ids)
     @property
     def pending(self):
-        """Une analyse demandée à Claude n’est pas encore arrivée."""
+        """Première demande faite à Claude et pas encore arrivée : le deck d’abord, puis les parties."""
         n=self.narrator
-        return bool(self.order and n and self.overlay['ai'] and self.overlay['engine']=='claude' and n.status!='indisponible' and not self.shelf.get(self.guide_key(self.order)) and self.guide_key(self.order) not in n.written)
+        if not n or not self.overlay['ai'] or self.overlay['engine']!='claude' or n.status=='indisponible':return None
+        keys=([self.guide_key(self.order)] if self.order else [])+[self.review_key(uid) for uid in self.reviews]
+        return next((k for k in keys if not self.shelf.get(k) and k not in n.written),None)
+    def saved(self,key,ids):
+        """Texte gardé de Claude. Ceux écrits avant le passage aux noms anglais sont corrigés une fois."""
+        value=self.shelf.get(key)
+        if not value or key in self.renamed:return value
+        pairs=[(c.fr,c.name) for c in map(lookup,dict.fromkeys(ids())) if c.en]
+        def fix(x):
+            if isinstance(x,str):return rename(x,pairs)
+            if isinstance(x,list):return [fix(v) for v in x]
+            return {k:fix(v) for k,v in x.items()} if isinstance(x,dict) else x
+        self.shelf.put(key,fix(value))
+        self.renamed.add(key)
+        return self.shelf.get(key)
+    def review_key(self,uid):return ('partie','guide',uid)
+    def reviewed(self,uid):
+        """Clic sur « Bilan de la partie », ou « Refaire le bilan »."""
+        self.shelf.drop(self.review_key(uid))
+        if uid not in self.reviews:self.reviews.append(uid)
+        if self.narrator:
+            self.narrator.written.pop(self.review_key(uid),None)
+            self.narrator.retry=0
+        self.show()
+        return True
+    def advice(self,row):
+        """Conseils du coach pendant cette partie, depuis la fin de la précédente. Une archive de test n’en lit aucun."""
+        if not self.settings:return []
+        before=max((r['ts'] for r in self.rows if r['kind']=='game' and r['ts']<row['ts']),default=0)
+        return echanges.during(before,row['ts']+5)
+    def follow(self):
+        """Fait avancer les bilans demandés, même si une autre partie a commencé."""
+        n=self.narrator
+        if not n:return
+        for uid in self.reviews:
+            key=self.review_key(uid)
+            if n.written.get(key):self.shelf.put(key,n.written[key])
+        key=self.pending
+        if not key or key[0]!='partie':return
+        row=next((r for r in self.rows if r['id']==key[2]),None)
+        turns=self.a.replay_for(key[2]) if row else []
+        if not any(t['frames'] for t in turns):
+            n.written[key]=None
+            return
+        n.wake()
+        if n.status!='indisponible':n.want(key,lambda lines:revue.request(row,turns,self.advice(row)))
+    def sheet(self,row):
+        """Bilan d’une partie. Sans clic, seulement de quoi afficher le bouton."""
+        uid=row['id']
+        key=self.review_key(uid)
+        out=dict({k:row.get(k) for k in ('id','event','ts','result')},asked=False)
+        deep=self.saved(key,lambda:revue.involved(row,self.a.replay_for(uid))+row['deck'])
+        if uid not in self.reviews and not deep:return out
+        first,full=self.sheets.get((uid,self.rev)) or (None,False)
+        if not first:
+            turns=self.a.replay_for(uid)
+            first,full=revue.base(row,turns),any(t['frames'] for t in turns)
+            self.sheets={(uid,self.rev):(first,full)}
+        n=self.narrator
+        problem=''
+        if not deep:
+            if not full:problem='Lumen n’a pas gardé le détail de cette partie.'
+            elif n and key in n.written:problem=n.reason or 'Claude n’a pas donné de bilan assez fiable.'
+            elif n and n.status=='indisponible' and self.overlay['ai'] and self.overlay['engine']=='claude':problem=n.reason or 'Claude est indisponible.'
+        wait=bool(not deep and not problem and self.pending)
+        return dict(out,asked=True,deep=bool(deep),wait=wait,problem=problem,retry=bool(problem and full),review=revue.show(first,deep))
     def analyse(self):
         """Clic sur « Analyser le deck ». Avant « Done », la demande est gardée."""
         found=self.deck()
@@ -183,10 +253,10 @@ class Studio:
         if self.early:self.order,self.early=ids,False
         key=self.guide_key(ids)
         first=guide.base(event,ids,pair)
-        deep=self.shelf.get(key)
+        deep=self.saved(key,lambda:ids)
         n=self.narrator
         problem=''
-        if not deep and self.pending and self.order==ids:
+        if not deep and self.pending==key:
             n.wake()
             if n.status!='indisponible':n.want(key,lambda lines:guide.request(event,ids,pair))
         if n and not deep and key in n.written:
@@ -194,7 +264,7 @@ class Studio:
             if deep:self.shelf.put(key,deep)
             else:problem=n.reason or 'Claude n’a pas donné d’analyse assez fiable.'
         elif n and not deep and self.order==ids and n.status=='indisponible':problem=n.reason or 'Claude est indisponible.'
-        return dict(ready=True,asked=bool(deep) or self.order==ids,deep=bool(deep),wait=self.pending and self.order==ids,problem=problem,colors=commentaire.painted(pair),guide=guide.merge(first,deep))
+        return dict(ready=True,asked=bool(deep) or self.order==ids,deep=bool(deep),wait=self.pending==key,problem=problem,colors=commentaire.painted(pair),guide=guide.merge(first,deep))
     def bilan(self):
         """Bilan et tri du pool, jusqu’à la première partie jouée avec ce deck."""
         s=self.tail.session
@@ -204,6 +274,7 @@ class Studio:
         return dict(self.voice() or {},id=row['id'] if row else '',**(construction.trim(tuple(s.pool),s.event) or {}))
     def live(self):
         s=self.tail.session
+        self.follow()
         if self.narrator and (self.a.playing or not s.current) and not self.pending:self.narrator.rest()
         active=construit.live(self.a)
         brief=self.brief() if self.a.playing or s.done or not s.current else None
@@ -231,7 +302,9 @@ class Studio:
             pool=', '.join(lookup(n).en for n in self.tail.session.pool)
             self.ctx=discussion.Context('construction','Construction','Draft terminé. Propose 40 cartes avec terrains de base. Pool complet : '+pool,pool,pool,{},self.report)
             self.ctx.body+=self.guide(self.tail.session.event,self.tail.session.pool)
-        return dict(mode='idle',brief=brief,bilan=self.bilan(),building=self.tail.scene=='DeckBuilder',recent=recent,title='Partie en cours' if self.a.playing else 'Prête à jouer',warning=status,
+        # Le bouton suit la partie qui vient de finir, jusqu’au prochain draft.
+        game=self.sheet(self.rows[-1]) if self.rows and self.rows[-1]['kind']=='game' and not self.a.playing else None
+        return dict(mode='idle',game=game,brief=brief,bilan=self.bilan(),building=self.tail.scene=='DeckBuilder',recent=recent,title='Partie en cours' if self.a.playing else 'Prête à jouer',warning=status,
                     tip=latest['goal'] if latest else self.report.splitlines()[-1].removeprefix('Exercice · '),
                     record=ladder.result(self.ladder) if last else '',rank=ladder.rank_label(last['rank']) if last else '')
     def situation(self):
@@ -368,6 +441,8 @@ class Studio:
             self.a.mark(row['id'],d['topic'],str(d['note'])[:5000])
             self.update()
             return True
+        if op=='bilan' and row['kind']=='game':return self.reviewed(row['id'])
+        if op=='revue' and row['kind']=='game':return self.sheet(row)
         if op=='game':
             turns=self.a.replay_for(row['id'])
             for t in turns:t['choices']=alternatives(t)

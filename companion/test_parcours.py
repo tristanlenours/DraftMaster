@@ -75,15 +75,17 @@ class MemoryTests(unittest.TestCase):
         j.close()
         r.destroy()
     def test_real_logs(self):
-        a=Archive(':memory:')
+        # Le contenu change à chaque session : on vérifie des règles, pas les chiffres d’un draft donné.
+        a=Archive(':memory:');counts=[]
         for _ in range(2):
             for f in [LOG.with_name('Player-prev.log'),LOG]:Tail(f,a).poll()
+            counts.append(len(a.rows()))
+        self.assertEqual(*counts)
         rows=linked(a.rows())
-        if not any(r['event']=='CubeDraft_Powered_20261215' and r['kind']=='draft' for r in rows):self.skipTest('Archive remplacée')
         games=[g for g in rows if g.get('draft')]
-        # Les journaux tournent : sans les parties de ce draft, il n’y a plus rien à comparer.
-        if not games:self.skipTest('Parties absentes des journaux actuels')
-        self.assertEqual(len(games),5)
-        self.assertEqual(balance(games),'2 V · 3 D')
-        self.assertTrue(all(len(g['hand'])==7 for g in games))
-        self.assertEqual(sum('Départ' in signals(g) for g in games),2)
+        if not games:self.skipTest('Aucune partie de draft dans les journaux actuels')
+        drafts={r['id']:r for r in rows if r['kind']=='draft'}
+        for g in games:
+            self.assertEqual(g['event'],drafts[g['draft']]['event'])
+            self.assertFalse(Counter(picks(drafts[g['draft']]))-Counter(g['deck']+g['side']))
+            self.assertIn(g['result'],'VDN');self.assertIn(g.get('end'),('abandon','jouée'));self.assertLessEqual(len(g['hand']),7)

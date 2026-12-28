@@ -41,7 +41,7 @@ class Integration(unittest.TestCase):
             self.assertIn('60,9%',chat.history[-1][1])
             o.simulate(1)
             self.assertIn('Trop proche',instant(chat.ctx,'Compare les deux premiers choix.'))
-            self.assertIn('Confrontation des skalds',chat.ctx.body)
+            self.assertIn('Showdown of the Skalds',chat.ctx.body)
             self.assertEqual(len(chat.history),1)
             o.simulate(None)
             self.assertEqual(chat.history,[])

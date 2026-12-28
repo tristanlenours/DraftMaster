@@ -8,7 +8,7 @@ from collections import Counter
 
 def fixture():
     f=dict(phase='Main1',known=True,handKnown=True,life={'me':14,'opp':20},board=[],hand=[75556,75554],events=[],options=[['land',75556,75554]])
-    return dict(no=3,me=True,frames=[f,dict(f,events=['Toi · terrain · plaine','Secret futur'],options=[])])
+    return dict(no=3,me=True,frames=[f,dict(f,events=['Toi · terrain · Plains','Secret futur'],options=[])])
 class Training(unittest.TestCase):
     def test_blind(self):
         t=fixture()
@@ -17,7 +17,7 @@ class Training(unittest.TestCase):
         self.assertNotIn('options',x.frame)
         self.assertEqual(x.original,'75556')
         with self.assertRaises(ValueError):x.feedback('')
-        self.assertIn('île',x.feedback('75554'))
+        self.assertIn('Island',x.feedback('75554'))
         t['frames'][1]['events']=[]
         self.assertFalse(list(generate('g',t)))
     def test_review(self):
@@ -31,7 +31,7 @@ class Training(unittest.TestCase):
     def test_opening(self):
         self.assertIn('garder',opening([75556,75554,72178,51307,71818,79505,70547]))
         self.assertIn('mulligan',opening([75554]*7))
-        self.assertIn('Percesort',coach([79505],[]))
+        self.assertIn('Spell Pierce',coach([79505],[]))
     def test_saved_games(self):
         a=Archive(':memory:')
         snapshots=[]

@@ -26,21 +26,21 @@ def opening(hand):
         if PROTECT.intersection(hand):note+='Prévois le mana nécessaire pour défendre ton porteur avant de charger tes auras.'
         elif len(creatures)==1:
             note+='C’est ton seul porteur rapide. Un retrait en réponse à ta première aura peut te coûter deux cartes.'
-            if engine.id==72178:note+=' La Danseuse peut te faire piocher dès le lancement de l’aura, même si celle-ci échoue ensuite.'
-            if 92090 in hand:note+=' La parade de Protégé par les fantômes arrive seulement une fois l’aura attachée.'
+            if engine.id==72178:note+=' Kor Spiritdancer peut te faire piocher dès le lancement de l’aura, même si celle-ci échoue ensuite.'
+            if 92090 in hand:note+=' La parade de Sheltered by Ghosts arrive seulement une fois l’aura attachée.'
         else:note+='Sans protection repérée, envisage de répartir les menaces.'
         if any('U' in c.colors for c in cards if not c.land) and 'U' not in colors:note+=' Tes sorts bleus attendront une autre source.'
         return note
-    return 'Tu as un porteur et du mana. Sans Danseuse ni Svelte-patte, compare une sortie rapide au risque de manquer de cartes.'
+    return 'Tu as un porteur et du mana. Sans Kor Spiritdancer ni Light-Paws, compare une sortie rapide au risque de manquer de cartes.'
 def coach(hand,board):
     own={p['card'] for p in board if p['side']=='me'}
     if 70512 in own and (any(is_aura(n) for n in hand) or any(is_aura(n) for n in own)):
-        return 'Attention à l’Alséide : la protection contre le blanc peut aussi faire tomber tes propres auras blanches. Vérifie leur couleur avant de la sacrifier.'
-    if 92089 in hand:return 'Sauvetage du fragmage en main. Si possible, garde un blanc pour répondre au sort qui cible ton porteur.'
-    if 79505 in hand:return 'Percesort protège contre un sort non-créature si l’adversaire ne paie pas deux. Avant de tout engager, vérifie son mana et le tien.'
-    if 71818 in own:return 'Le Sauveur protège une autre créature de la destruction, pas de l’exil. Faut-il vraiment tout placer sur le même porteur ?'
-    if 79445 in own:return 'Avec Svelte-patte, vérifie les noms des auras déjà sur ton terrain et la valeur de mana de celle que tu lances.'
-    if 72178 in own:return 'Une aura lancée avec la Danseuse en jeu peut te faire piocher, même si tu l’attaches ailleurs.'
+        return 'Attention à Alseid of Life’s Bounty : la protection contre le blanc peut aussi faire tomber tes propres auras blanches. Vérifie leur couleur avant de la sacrifier.'
+    if 92089 in hand:return 'Shardmage’s Rescue en main. Si possible, garde un blanc pour répondre au sort qui cible ton porteur.'
+    if 79505 in hand:return 'Spell Pierce protège contre un sort non-créature si l’adversaire ne paie pas deux. Avant de tout engager, vérifie son mana et le tien.'
+    if 71818 in own:return 'Selfless Savior protège une autre créature de la destruction, pas de l’exil. Faut-il vraiment tout placer sur le même porteur ?'
+    if 79445 in own:return 'Avec Light-Paws, vérifie les noms des auras déjà sur ton terrain et la valeur de mana de celle que tu lances.'
+    if 72178 in own:return 'Une aura lancée avec Kor Spiritdancer en jeu peut te faire piocher, même si tu l’attaches ailleurs.'
     return 'Avant le combat, compare tes dégâts avec ceux du retour. Garde une deuxième menace si tu crains un retrait.'
 def profile(rows):
     games=[r for r in rows if r['kind']=='game' and r['event'].startswith('Historic') and azorius(r['deck'])]

@@ -1,6 +1,7 @@
 """Extraction locale en lecture seule. Seules les cartes sont exportées."""
 from pathlib import Path
 import json,re,sqlite3
+from functools import lru_cache
 root=Path(__file__).parent
 db=sqlite3.connect(max(Path(r'C:\Program Files\Wizards of the Coast\MTGA\MTGA_Data\Downloads\Raw').glob('Raw_CardDatabase*'),key=lambda p:p.stat().st_mtime).as_uri()+'?mode=ro',uri=True)
 def loc(i,lang='frFR'):
@@ -20,9 +21,33 @@ def ability(n):
 def counter(kind):
     row=db.execute("select LocId from Enums where Type='CounterType' and Value=?",(kind,)).fetchone()
     return loc(row[0]) if row else ''
+def rename(text,pairs):
+    """Remplace des noms français de cartes par leur nom anglais. pairs : (français, anglais)."""
+    straight=lambda s:s.replace('’',"'")
+    for fr,en in sorted(dict.fromkeys(pairs),key=lambda x:-len(x[0])):
+        # « Gingembre » suffit souvent pour « Gingembre, reine des sucreries ».
+        for a,b in [(fr,en)]+([(fr.split(',')[0],en.split(',')[0])] if ',' in fr else []):
+            if not a or a==b or straight(a) not in straight(text):continue
+            text=re.sub(r'(?<!\w)'+re.escape(straight(a)).replace("'","['’]")+r'(?!\w)',lambda m:b,text)
+    return text
+@lru_cache(maxsize=1)
+def titles():
+    """Nom anglais de chaque nom français."""
+    # Arena entoure les traits d’union de balises, absentes des noms affichés.
+    bare=lambda s:re.sub('<[^>]+>','',s)
+    return {bare(fr).replace('’',"'"):bare(en) for fr,en in db.execute('select f.Loc,e.Loc from Cards c join Localizations_frFR f on f.LocId=c.TitleId and f.Formatted=1 join Localizations_enUS e on e.LocId=c.TitleId and e.Formatted=1 order by c.IsPrimaryCard') if fr and en}
+EVENT=re.compile(r"^(Tu pioches · |(?:Toi|Adversaire) · (?:terrain|sort) · )(.+)$")
+def event(text):
+    """Une ligne de relevé, avec les noms anglais. Les parties enregistrées avant gardent des noms français."""
+    to=lambda s:titles().get(s.replace('’',"'"),s)
+    if m:=EVENT.match(text):return m[1]+to(m[2])
+    if m:=re.match(r'^(.+) → (.+) · (\d+ blessures?)$',text):return f"{to(m[1])} → {m[2] if m[2] in ('toi','adversaire') else to(m[2])} · {m[3]}"
+    return text
 def card(n):
+    """Règles en français, noms en anglais : c’est la langue du client Arena du joueur."""
     a,b,c,m,p,t,ids=db.execute('select TitleId,TypeTextId,SubtypeTextId,OldSchoolManaText,Power,Toughness,AbilityIds from Cards where GrpId=?',(n,)).fetchone()
-    return dict(name=loc(a) or loc(a,'enUS'),en=loc(a,'enUS'),kind=loc(b)+' '+loc(c),mana=m.replace('o',' ' ).strip(),pt=f'{p}/{t}' if p else '',rules=[rule(x) for x in ids.split(',') if x])
+    fr,en=loc(a),loc(a,'enUS')
+    return dict(name=en or fr,en=en,fr=fr or en,kind=loc(b)+' '+loc(c),mana=m.replace('o',' ' ).strip(),pt=f'{p}/{t}' if p else '',rules=[rename(rule(x),[(fr,en)]) if en else rule(x) for x in ids.split(',') if x])
 def extract(path):
     drafts={}
     for line in path.open(encoding='utf8',errors='replace'):

@@ -85,7 +85,7 @@ def export(r,turns=(),label=''):
         pair=profile([lookup(n) for n in picks(r)])[0]
         colors,opposing=''.join(k for k in PALETTE if k in pair),''
     ids={n for n in ids if isinstance(n,int) and n>0}
-    body.update(topic=r['topic'],note=r['note'],cards={str(n):[c.en,c.name,int(c.land)] for n in sorted(ids) for c in [lookup(n)]})
+    body.update(topic=r['topic'],note=r['note'],cards={str(n):[c.en,c.fr or c.name,int(c.land)] for n in sorted(ids) for c in [lookup(n)]})
     packed=base64.b64encode(gzip.compress(json.dumps(turns,separators=(',',':'),ensure_ascii=False).encode(),mtime=0)).decode() if turns else None
     return dict(id=r['id'],kind=r['kind'],event=r['event'],playedAt=datetime.fromtimestamp(r['ts'],timezone.utc).isoformat(),
         result=r['result'] if game else None,onPlay={1:True,2:False}.get(r['first']) if game else None,turns=r['turn'] if game else None,
@@ -131,6 +131,9 @@ class Cloud:
             self.save()
     def ask(self,context,question,history,image=None):
         if not self.linked:return Failure('Connecte d’abord Lumen à DraftMaster, dans Mon compte.')
+        # Le début du contexte guide le serveur : la consigne se place juste après.
+        head,cut,rest=context.partition('\n')
+        context=head+'\nNomme toujours les cartes en anglais, comme dans Arena.'+cut+rest
         data=dict(context=context,question=question,history=history)
         if image:data['image']='data:image/png;base64,'+base64.b64encode(image).decode()
         try:reply=post(self.state['url'],'/coach',data,self.state['token'],timeout=60)

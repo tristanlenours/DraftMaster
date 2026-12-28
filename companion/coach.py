@@ -33,6 +33,7 @@ class Card:
     power:float
     tags:frozenset
     text:str
+    fr:str=''
 
 @lru_cache(maxsize=6000)
 def lookup(n):
@@ -70,7 +71,7 @@ def lookup(n):
     if land:base=5.1 if len(colors)>1 else 2.3
     if rarity==1 and land:base=.1
     text=' · '.join(filter(None,[c['kind'],c['mana'],c['pt']]))+'\n'+'\n'.join(c['rules'])
-    return Card(n,c['name'],en,colors,mv,creature,land,removal,REFERENCE.get(en,base),tags,text)
+    return Card(n,c['name'],en,colors,mv,creature,land,removal,REFERENCE.get(en,base),tags,text,c['fr'])
 
 # Part de valeur perdue hors couleurs, au début puis quand le deck est formé. Relevé sur 1 076 choix de Powered Cube :
 # un tiers dès les premiers choix, la moitié ensuite.

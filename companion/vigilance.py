@@ -4,7 +4,7 @@ from coach import lookup
 from ladder import identify,UNKNOWN
 
 PLANS={
- 'Vert · accélération':'Compte le mana supplémentaire des terrains enchantés. Le Pionnier des Réprouvés peut faire piocher à l’arrivée d’une autre créature de force 4 ou plus.',
+ 'Vert · accélération':'Compte le mana supplémentaire des terrains enchantés. Outcaster Trailblazer peut faire piocher à l’arrivée d’une autre créature de force 4 ou plus.',
  'Dimir · Grenouille':'Retrait ou contre possible. Évite de concentrer tes auras sur une cible sans protection.',
  'Gruul · aggro':'Créature avec célérité possible. Compte les dégâts du retour avant de tout engager.',
  'Aggro · boosts rouges':'Un boost ou le piétinement peut changer un blocage. Garde une marge de vie.',
@@ -124,7 +124,7 @@ class Watch:
         threats=[v for k,v in self.seen.items() if k in REMOVAL|COUNTER|BOOST|WIPE]
         plan=PLANS.get(label,'Un terrain dégagé ne prouve pas qu’une réponse est en main.')
         if label==UNKNOWN and 'Utopia Sprawl' in self.seen:
-            plan='Étendue de l’utopie vue. Si elle enchante encore une forêt, celle-ci peut produire un mana supplémentaire. Vérifie le terrain avant de compter le mana adverse.'
+            plan='Utopia Sprawl vue. Si elle enchante encore une forêt, celle-ci peut produire un mana supplémentaire. Vérifie le terrain avant de compter le mana adverse.'
         watch=('Déjà vu · '+', '.join(threats[-2:])+'\n' if threats else '')+plan
         if label=='Dimir · Grenouille' and any(c.en=='Psychic Frog' for c in [lookup(p['card']) for p in opp]):
             watch+=' La Grenouille peut grossir par défausse.'
@@ -135,15 +135,15 @@ class Watch:
             return Advice('Hypothèse · '+label if label!=UNKNOWN else 'Archétype incertain',evidence,focus,tip,watch,visible)
         def protect(spell='',victim=None):
             if "Shardmage's Rescue" in hand and 'W' in sources:
-                return 'Garde un blanc pour Sauvetage du fragmage. En réponse au ciblage, la défense talismanique peut le faire échouer.'
+                return 'Garde un blanc pour Shardmage’s Rescue. En réponse au ciblage, la défense talismanique peut le faire échouer.'
             if 'Spell Pierce' in hand and 'U' in sources and len(them)<2 and spell not in ('Solitude','Otawara, Soaring City'):
-                return 'Garde un bleu pour Percesort contre un sort non-créature. Vérifie si deux manas restent payables autrement.'
+                return 'Garde un bleu pour Spell Pierce contre un sort non-créature. Vérifie si deux manas restent payables autrement.'
             if 'Mana Tithe' in hand and 'W' in sources and not them:
-                return 'Dîme de mana peut contrer un sort si l’adversaire ne peut pas payer un de plus.'
+                return 'Mana Tithe peut contrer un sort si l’adversaire ne peut pas payer un de plus.'
             if 'Selfless Savior' in field and spell not in EXILE|BOUNCE and any(lookup(p['card']).en=='Selfless Savior' and p['id']!=victim for p in own):
-                return 'Le Sauveur peut rendre une autre créature indestructible. Il ne couvre ni exil ni renvoi en main.'
+                return 'Selfless Savior peut rendre une autre créature indestructible. Il ne couvre ni exil ni renvoi en main.'
             if "Alseid of Life's Bounty" in field and us and any(lookup(p['card']).en=="Alseid of Life's Bounty" and p['id']!=victim for p in own):
-                return 'L’Alséide peut donner la protection contre une couleur pour un mana et son sacrifice. Le blanc peut détacher tes auras blanches.'
+                return 'Alseid of Life’s Bounty peut donner la protection contre une couleur pour un mana et son sacrifice. Le blanc peut détacher tes auras blanches.'
             if spell in EXILE|BOUNCE:return 'L’indestructible ne suffit pas. Vérifie une protection contre le ciblage ou un contre.'
             if spell:return 'Aucune protection évidente repérée. Vérifie les capacités utilisables et évite de dépenser une aura sans effet protecteur.'
             return 'Pas de protection évidente repérée. Évite une aura supplémentaire si tu risques de perdre deux cartes.'
@@ -155,11 +155,11 @@ class Watch:
                 c=lookup(replay.card(n))
                 target=next((p for p in own if p['id'] in self.targets.get(n,()) and p['power'] is not None),None)
                 if c.en in WIPE:
-                    return advice('Sort de masse · '+c.name,'La défense talismanique ne protège pas contre un effet sans cible. Vérifie si le sort détruit ou exile avant de sacrifier le Sauveur.')
+                    return advice('Sort de masse · '+c.name,'La défense talismanique ne protège pas contre un effet sans cible. Vérifie si le sort détruit ou exile avant de sacrifier Selfless Savior.')
                 if c.en in COUNTER:
                     return advice('Contre · '+c.name,'Vérifie le coût supplémentaire sur la pile. Protéger une créature sur le terrain ne protège pas le sort en cours.')
                 if c.en in BOOST:
-                    return advice('Boost · '+c.name,'Recalcule les blessures et le piétinement. Percesort peut répondre si tu as du bleu et que l’autre joueur ne paie pas deux.' if 'Spell Pierce' in hand and 'U' in sources else 'Recalcule les blessures et vérifie le piétinement avant la résolution.')
+                    return advice('Boost · '+c.name,'Recalcule les blessures et le piétinement. Spell Pierce peut répondre si tu as du bleu et que l’autre joueur ne paie pas deux.' if 'Spell Pierce' in hand and 'U' in sources else 'Recalcule les blessures et vérifie le piétinement avant la résolution.')
                 if target:
                     reason=protect(c.en,target['id']) if c.en in REMOVAL else 'Un sort cible ta créature. Lis son effet avant de dépenser une protection.'
                     return advice('Cible · '+lookup(target['card']).name,c.name+' sur la pile. '+reason)
@@ -190,9 +190,9 @@ class Watch:
             return advice('Choisis tes attaques',f"{power} de force proposée face à {len(blockers)} créature(s) dégagée(s). Compare les échanges, le vol et le lien de vie avant d’envoyer ton porteur.")
         if turn['me'] and replay.phase=='Main1' and not any(p['power'] is not None for p in own):
             if 'Portable Hole' in hand and any(lookup(p['card']).en=='Utopia Sprawl' for p in opp):
-                return advice('Freiner son mana','Puits portable peut exiler Étendue de l’utopie. Tu ralentis sa sortie, mais tu renonces à garder le Puits pour un bloqueur à bas coût.')
+                return advice('Freiner son mana','Portable Hole peut exiler Utopia Sprawl. Tu ralentis sa sortie, mais tu renonces à garder Portable Hole pour un bloqueur à bas coût.')
             if 'Kor Spiritdancer' in hand and hand.intersection({"Sentinel's Eyes",'Staggering Insight','Sheltered by Ghosts','Ethereal Armor'}):
-                return advice('Prépare ta pioche','La Danseuse peut te faire piocher dès que tu lances une aura. Si tu la joues sans mana pour enchaîner, elle reste exposée avant ta première pioche.')
+                return advice('Prépare ta pioche','Kor Spiritdancer peut te faire piocher dès que tu lances une aura. Si tu la joues sans mana pour enchaîner, elle reste exposée avant ta première pioche.')
         if turn['me'] and replay.phase=='Main1' and any(p['power'] is not None for p in own):
             if hp is not None and hp<=pressure and enemies:
                 return advice('Prévois le retour',f'En face, {pressure} de force visible pour tes {hp} PV. Vérifie le lien de vie et garde un bloqueur avant de chercher les derniers dégâts.')

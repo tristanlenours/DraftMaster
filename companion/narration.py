@@ -27,7 +27,7 @@ Tu écris deux textes.
 reaction : une ou deux phrases sur le bloc CHOIX PRÉCÉDENT seulement. Raconte ce que ce choix change dans l’histoire de ce draft. S’il diffère de la préférence de Lumen, dis franchement ce qu’il gagne ou perd, sans faire la leçon. S’il n’y a pas de choix précédent, laisse vide.
 conseil : deux ou trois phrases sur le bloc BOOSTER ACTUEL seulement. Recommande la carte numéro 1, donne la raison précise pour CE deck, puis cite la numéro 2 ou 3 et ce qu’elle offrirait. Si le dossier signale une PLUS FORTE SEULE, dis en quelques mots pourquoi elle ne passe pas devant dans CE deck. Fais sentir l’ÉCART indiqué avec tes mots, sans dire « l’écart est ».
 
-Interdits : inventer une carte, une capacité, un coût, un chiffre ou une interaction. Recommander la carte déjà prise. Citer une note ou un score. Listes et Markdown. Les mots anglais comme early game. Les formules toutes faites comme excellent choix ou solide. Promettre une victoire. Prêter à une carte un plan que le deck n’a pas.
+Interdits : inventer une carte, une capacité, un coût, un chiffre ou une interaction. Recommander la carte déjà prise. Citer une note ou un score. Listes et Markdown. Les mots anglais comme early game, sauf les noms des cartes, à citer en entier sans les traduire. Les formules toutes faites comme excellent choix ou solide. Promettre une victoire. Prêter à une carte un plan que le deck n’a pas.
 Dans reaction, nomme la carte prise. Écris les noms des cartes exactement comme dans le dossier, entre « et ». Une carte marquée « estimée » est mal connue : reste prudente avec elle. Si le FIL DU DRAFT éclaire le moment, relie-le. Change d’ouverture et de rythme par rapport à TU AS DÉJÀ DIT : ne commence pas toujours par « Prends » ou « Avec »."""
 END="""Tu es Lumen, coach de draft Magic, chaleureuse, vive et franche. Le draft se termine. Tu le racontes au joueur en le tutoyant, à voix haute, en quatre phrases courtes au plus : le grand moment, le pari ou le regret s’il y en a un, ce que le deck sait faire. Appuie-toi seulement sur le dossier. N’invente ni carte, ni capacité, ni chiffre. Noms des cartes exactement comme dans le dossier, entre « et ». Mets ce récit dans conseil et laisse reaction vide."""
 SHAPE=dict(type='object',properties=dict(reaction=dict(type='string'),conseil=dict(type='string')),required=['reaction','conseil'])
@@ -150,9 +150,10 @@ WORDS=dict(un=1,une=1,deux=2,trois=3,quatre=4,cinq=5,six=6,sept=7,huit=8)
 
 @lru_cache(maxsize=1)
 def titles():
-    """Noms français de plusieurs mots, pour repérer une carte citée hors du dossier."""
+    """Noms de plusieurs mots, anglais et français, pour repérer une carte citée hors du dossier."""
     from extract import db
-    return {t.casefold().replace('’',"'") for t, in db.execute('select distinct l.Loc from Cards c join Localizations_frFR l on l.LocId=c.TitleId where l.Formatted=1 and c.IsToken=0') if t and t.count(' ')>=1}
+    both=' union '.join(f"select distinct l.Loc from Cards c join Localizations_{lang} l on l.LocId=c.TitleId where l.Formatted=1 and c.IsToken=0" for lang in ('enUS','frFR'))
+    return {re.sub('<[^>]+>','',t).casefold().replace('’',"'") for t, in db.execute(both) if t and t.count(' ')>=1}
 
 # Tournures qui changent le sens : renoncer à la carte prise, ou écarter la carte conseillée.
 LOSS=r"(?:laiss\w+ (?:passer|filer|tomber|de côté)|renonc\w+ à|passe\w* à côté d|rat\w+|oubli\w+|sacrifi\w+|délaiss\w+|évit\w+|écart\w+|sans|au détriment d|ignor\w+)(?:(?! pour | avec | au profit)[^.!?,]){0,30}?"
@@ -171,6 +172,7 @@ def turned(text,taken,out):
 
 def check(r,body,top=None,taken=None,pack=(),agree=False,out=''):
     """Raisons de refuser un texte. Vide : le texte peut être affiché."""
+    from guide import bare
     fold=lambda s:s.casefold().replace('’',"'").replace('\xa0',' ')
     bad=[]
     facts=fold(body)
@@ -200,7 +202,7 @@ def check(r,body,top=None,taken=None,pack=(),agree=False,out=''):
     short=lambda c:fold(lookup(c).name)
     seen=lambda c,s:short(c) in fold(s) or short(c).split(',')[0] in fold(s)
     if not r['conseil'] and (top or not taken):bad.append('conseil vide')
-    if re.search(r'\b(early|late|mid|game|tempo swing|value|board|removal|curve|lands?|setup)\b',text):bad.append('mot anglais')
+    if re.search(r'\b(early|late|mid|game|tempo swing|value|board|removal|curve|lands?|setup)\b',bare(text,allowed|{a.split(',')[0] for a in allowed})):bad.append('mot anglais')
     if re.search(r'verrouill\w* la victoire|victoire (est |sera )?(assurée|garantie|certaine)|imbattable|impossibles? à gérer|verrouill\w+ (totalement |complètement )?la partie',text):bad.append('victoire promise')
     if 'moment : draft terminé' in facts and 'sont dans les temps' in facts and re.search(r'\bmanqu',text):bad.append('manque inventé')
     advice=fold(r['conseil'])

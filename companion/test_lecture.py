@@ -24,8 +24,8 @@ class Ribbon(unittest.TestCase):
             self.assertEqual(said(k),said(k,{q:v for q,v in s.packs.items() if q<=k},{q:v for q,v in s.picks.items() if q<k}))
     def test_rare_cards_are_noticed(self):
         # Marche temporelle encore là au choix 3, puis Déférence revenue au choix 11.
-        r=said((1,3));self.assertEqual(r['topic'],'tardive');self.assertIn('Marche temporelle',r['text'])
-        r=said((2,11));self.assertEqual(r['topic'],'tour');self.assertIn('Déférence',r['text'])
+        r=said((1,3));self.assertEqual(r['topic'],'tardive');self.assertIn('Time Walk',r['text'])
+        r=said((2,11));self.assertEqual(r['topic'],'tour');self.assertIn('Remand',r['text'])
     def test_level_matches_real_boosters(self):
         # Sur les boosters du relevé, le rang moyen est de moitié par construction.
         key=flux.event(s.event)

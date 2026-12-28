@@ -171,7 +171,7 @@ def footing(split,ideal,sources,built):
     better=len(ideal)==2 and sum(ideal.values())==sum(split.values()) and any(abs(ideal[k]-split[k])>1 for k in ideal)
     return have[:1].upper()+have[1:]+'.'+(f' {count(ideal).capitalize()} rendraient tes sorts plus réguliers.' if better else '')
 
-SYSTEM="""Tu es Lumen, coach de Magic experte. Le draft est fini. Tu expliques au joueur, en le tutoyant, comment gagner avec CE deck. Français simple, phrases courtes, aucun mot anglais, aucun Markdown.
+SYSTEM="""Tu es Lumen, coach de Magic experte. Le draft est fini. Tu expliques au joueur, en le tutoyant, comment gagner avec CE deck. Français simple, phrases courtes, aucun mot anglais sauf les noms des cartes, à citer sans les traduire, aucun Markdown.
 
 Tu disposes du texte exact de chaque carte. C’est ta seule source : n’ajoute aucune capacité de mémoire, aucune carte absente, aucun chiffre absent du dossier.
 Avant d’écrire une interaction, vérifie les deux textes mot à mot : qui est visé, à quel moment, « jusqu’à » ou « chaque », jeton ou carte, lancée ou mise en jeu.
@@ -201,10 +201,14 @@ def dossier(event,ids,pair,first):
     return '\n'.join(rows)
 
 fold=lambda s:s.casefold().replace('’',"'").replace('\xa0',' ')
-def faults(text,facts,deck,titles):
+def bare(text,names):
+    """Texte sans les noms de cartes, qui sont en anglais."""
+    for n in sorted(names,key=len,reverse=True):text=text.replace(n,' ')
+    return text
+def faults(text,facts,deck,titles,width=WIDTH):
     """Raisons de retirer un point du guide."""
     bad=[]
-    if not text or len(text)>WIDTH:bad.append('longueur')
+    if not text or len(text)>width:bad.append('longueur')
     said=fold(text)
     for n in re.findall(r'«\s*(.*?)\s*»',said):
         if n not in deck:bad.append('carte inconnue : '+n)
@@ -215,7 +219,7 @@ def faults(text,facts,deck,titles):
             if n in titles and n not in facts:bad.append('carte hors deck : '+n)
     for n in re.findall(r'\d+',said):
         if not re.search(rf'(?<![\d,]){n}(?!,?\d)',facts):bad.append('chiffre absent : '+n)
-    if re.search(r'\b(early|late|midgame|game|board|removal|curve|lands?|setup|value|sweepers?|wipes?)\b',said):bad.append('mot anglais')
+    if re.search(r'\b(early|late|midgame|game|board|removal|curve|lands?|setup|value|sweepers?|wipes?)\b',bare(said,deck)):bad.append('mot anglais')
     if re.search(r'victoire (est |sera )?(assurée|garantie|certaine)|imbattable',said):bad.append('victoire promise')
     return bad
 
@@ -249,25 +253,29 @@ def merge(first,deep):
     """Le calcul garde le mana et comble ce que Claude n’a pas fourni."""
     return dict(first,**{k:v for k,v in (deep or {}).items() if v})
 
+def job(system,shape,again,body,check,reason):
+    """Demande à Claude en deux temps : écrire, puis se relire. Rien n’est montré sans la relecture ni le contrôle."""
+    from narration import expert,parse
+    def ask(model,job):
+        try:
+            expert.ask(system,body+job['hint'],150,shape)
+            return parse(expert.ask(system,again,150,shape))
+        finally:expert.close()
+    def review(r,job):
+        out=check(r)
+        if out:return out
+        job['tries']+=1
+        job['bad']=[reason]
+        return None
+    return dict(body=body,tries=0,hint='',bad=[],ask=ask,review=review)
+
 def request(event,ids,pair):
     """Travail remis au narrateur. À appeler sur le thread propriétaire de la base Arena."""
-    from narration import expert,parse,titles
+    from narration import titles
     first=base(event,ids,pair)
     body=dossier(event,ids,pair,first)
     known=titles()
-    def ask(model,job):
-        try:
-            expert.ask(SYSTEM,body+job['hint'],150,SHAPE)
-            # Rien n’est montré sans cette relecture.
-            return parse(expert.ask(SYSTEM,AGAIN,150,SHAPE))
-        finally:expert.close()
-    def review(r,job):
-        out=clean(r,body,ids,known)
-        if out:return out
-        job['tries']+=1
-        job['bad']=['guide incomplet']
-        return None
-    return dict(body=body,tries=0,hint='',bad=[],ask=ask,review=review)
+    return job(SYSTEM,SHAPE,AGAIN,body,lambda r:clean(r,body,ids,known),'guide incomplet')
 
 @lru_cache(maxsize=16)
 def colours(event,ids):return commentaire.State(event,ids).pair
@@ -293,13 +301,14 @@ def reminders(g,hand,board,limit=2):
 
 class Shelf:
     """Textes déjà écrits, pour ne pas redemander un guide à chaque ouverture de Lumen."""
-    def __init__(self,path=None,limit=20):
+    def __init__(self,path=None,limit=60):
         self.path,self.limit=path,limit
         self.rows={}
         try:self.rows=json.loads(path.read_text(encoding='utf8')) if path else {}
         except (OSError,ValueError):pass
         if not isinstance(self.rows,dict):self.rows={}
     def get(self,key):return self.rows.get(repr(key))
+    def drop(self,key):self.rows.pop(repr(key),None)
     def put(self,key,value):
         if self.rows.get(repr(key))==value:return
         self.rows.pop(repr(key),None)

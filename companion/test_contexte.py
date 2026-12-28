@@ -17,7 +17,7 @@ class Table(unittest.TestCase):
     def test_everything_needed_is_there(self):
         text=contexte.table([turn()],[BOLT,BOLT,P])
         for part in ('Tour 5','le tien','première phase principale','toi 12, adversaire 7','TA MAIN : '+lookup(BOLT).name,'dégagés (1) : '+lookup(P).name,'engagés (1) : '+lookup(M).name,
-                     'Cimetière, le tien : '+lookup(HELIX).name,'2× '+lookup(BOLT).name+' (Lightning Bolt)','Counterspell'):
+                     'Cimetière, le tien : '+lookup(HELIX).name,'2× Lightning Bolt','Counterspell'):
             with self.subTest(part):self.assertIn(part,text)
     def test_review_stops_at_the_shown_step(self):
         later=turn(6,False,[frame(hand=[HELIX],events=['Adversaire · sort · plus tard'])])

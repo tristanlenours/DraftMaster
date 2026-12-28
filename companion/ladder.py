@@ -86,7 +86,8 @@ def signatures_fr():
     mapping={}
     for title,en in db.execute("select distinct titleid,loc from cards join localizations_enUS on locid=titleid where formatted in (0,1)"):
         if en.replace('’',"'") in names:
-            mapping[loc(title)]=en.replace('’',"'")
+            # Les parties déjà enregistrées portent parfois le nom français.
+            for shown in (loc(title),en):mapping[shown]=en.replace('’',"'")
     return mapping
 
 def observe(turns):
@@ -148,20 +149,20 @@ def adjustment(rows):
     losses=[g for g in rows if g['result']=='D']
     if len(losses)>=3 and len(losses)<=sum(g['result']=='V' for g in rows) and not any(status(v) in ('À surveiller','À travailler') for _,v in groups(rows)):
         return 'Ta liste ne présente pas de matchup déficitaire récurrent dans cette sélection. Garde cette version et continue à suivre tes défaites.'
-    removal=['Tirer sur le shérif','Triomphe amer','Poussée fatale','Chaleur impie','Retour au pays','Foudre','Chemin vers l’exil']
+    removal=['Shoot the Sheriff','Bitter Triumph','Fatal Push','Unholy Heat','Swords to Plowshares','Lightning Bolt','Path to Exile']
     heavy=[g for g in losses if sum(s in removal for s in g['spells'])>=2]
     bad=[(k,v) for k,v in groups(rows) if status(v) in ('À surveiller','À travailler')]
     fast=[g for g in losses if g['label'] in ('Aggro · boosts rouges','Gruul · aggro','Gobelins','Elfes','Sorciers')]
     hints=[]
     if heavy:
         hints.append((len(heavy),'retraits répétés dans '+str(len(heavy))+' défaite(s)',92089,[82096,69803,77487],
-          'Sauvetage donne la défense talismanique au tour où il arrive. Garde un blanc dégagé. Tu perds une option proactive et restes vulnérable aux destructions de masse.'))
+          'Shardmage’s Rescue donne la défense talismanique au tour où il arrive. Garde un blanc dégagé. Tu perds une option proactive et restes vulnérable aux destructions de masse.'))
     if fast:
         hints.append((len(fast),'départs agressifs dans '+str(len(fast))+' défaite(s)',77138,[77487,82096,70739],
-          'Puits portable peut retirer une menace de valeur de mana 2 ou moins pour un blanc. Il réduit la place pour les auras ou la protection et ne répond pas aux grosses créatures.'))
+          'Portable Hole peut retirer une menace de valeur de mana 2 ou moins pour un blanc. Il réduit la place pour les auras ou la protection et ne répond pas aux grosses créatures.'))
     if bad and bad[0][0]=='Azorius · contrôle':
         hints.append((len(bad[0][1]),'contrôle en tête des difficultés',79505,[77138,69803],
-          'Percesort protège contre certains sorts non-créature. Il exige du bleu disponible et perd en efficacité quand l’adversaire peut payer deux.'))
+          'Spell Pierce protège contre certains sorts non-créature. Il exige du bleu disponible et perd en efficacité quand l’adversaire peut payer deux.'))
     for n,signal,add,options,why in sorted(hints,reverse=True):
         if not 0<counts[lookup(add).en]<4:continue
         cut=next((x for x in options if counts[lookup(x).en]),None)
