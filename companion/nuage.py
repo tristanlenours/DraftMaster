@@ -7,9 +7,9 @@ import urllib.error,urllib.parse,urllib.request
 from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
-import ladder,serveur
+import ladder,moteur,serveur
 from assistants import Failure,Quick
-from coach import PALETTE,lookup,profile
+from coach import PALETTE,lookup
 from parcours import picks
 
 SETTINGS=Path(os.environ['LOCALAPPDATA'])/'Lumen-MTGA'/'draftmaster.json'
@@ -83,7 +83,7 @@ def export(r,turns=(),label=''):
     else:
         body=dict(picks=r['picks'])
         ids={n for _,_,pack,chosen in r['picks'] for n in (*pack,*chosen)}
-        pair=profile([lookup(n) for n in picks(r)])[0]
+        pair=moteur.colours([lookup(n) for n in picks(r)])[0]
         colors,opposing=''.join(k for k in PALETTE if k in pair),''
     ids={n for n in ids if isinstance(n,int) and n>0}
     body.update(topic=r['topic'],note=r['note'],cards={str(n):[c.en,c.fr or c.name,int(c.land)] for n in sorted(ids) for c in [lookup(n)]})
@@ -166,9 +166,15 @@ class Cloud:
         frames=dict(studio.a.db.execute('select id,frames from replays'))
         waiting=pending(studio.rows,tags,frames,self.state['sent'])[-BATCH:]
         if not waiting:return
-        matches=[export(r,studio.a.replay_for(r['id']) if r['kind']=='game' else (),tags.get(r['id'],'')) for r,_ in waiting]
+        matches,marks=[],{}
+        for r,mark in waiting:
+            try:matches.append(export(r,studio.a.replay_for(r['id']) if r['kind']=='game' else (),tags.get(r['id'],'')))
+            # Sans le moteur, un draft partirait sans ses couleurs : il attend, les parties non.
+            except moteur.Down:continue
+            marks[r['id']]=mark
+        if not matches:return
         self.busy=True
-        threading.Thread(target=self.send,args=(self.state['url'],self.state['token'],matches,{r['id']:mark for r,mark in waiting}),daemon=True).start()
+        threading.Thread(target=self.send,args=(self.state['url'],self.state['token'],matches,marks),daemon=True).start()
     def send(self,url,token,matches,marks):
         error=''
         try:post(url,'/matches',dict(matches=matches),token)

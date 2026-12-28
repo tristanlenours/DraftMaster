@@ -22,10 +22,11 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 | studio.py, studio.html, studio.js, studio.css | Serveur HTTP local, API, panneau en direct, site et navigation. Conserver les accès SQLite sur le thread propriétaire et les appels au modèle hors de la boucle de suivi |
 | tracking.py, parcours.py | Lecture incrémentale, rotation des journaux, reconstruction des sessions, déduplication, archivage, notes et bilans |
 | capture.py | Archive brute compressée par match, sans pseudo, réponses du joueur et relecture après évolution du moteur |
-| extract.py, coach.py | Lecture seule de la base de cartes Arena, noms français et anglais, évaluation des picks et du pool. `appraise` rend la note brute, la note pour le deck et les raisons chiffrées de l’écart |
+| extract.py, coach.py | Lecture seule de la base de cartes Arena, noms français et anglais, coût, familles et note de base estimée. Aucun calcul de note pour le deck |
+| moteur.py | Note pour le deck, raisons chiffrées, couleurs et cartes jouables, demandées au moteur commun du site (`../src/cli/draft-engine.ts`) dans un processus Node sans fenêtre. S’il manque, note brute seulement, annoncée. Ne jamais écrire de calcul de secours ici : les réglages sont dans `../src/domain/coaching/pack-calibration.ts` |
 | import17.py, lands.py, stats/ | Agrégats 17Lands par extension et format, provenance et pondération. Import manuel avec par exemple `python import17.py FRA.PremierDraft` |
 | notes.py, stats/notes/ | Note brute du Powered Cube, réunie hors ligne à partir des relevés de `../data/power-rankings` et du catalogue |
-| banc.py | Banc d’essai du conseil sur les drafts notés par Draftsmith dans `../data/untapped_history`. À lancer avant et après tout changement de coach.py |
+| banc.py | Banc d’essai du conseil sur les drafts notés par Draftsmith dans `../data/untapped_history`. À lancer avant et après tout changement de note brute ou de calibration, puis `--export` pour la donnée de test du site |
 | flux.py, stats/flux/ | Lecture de table en cube : retours, cartes tardives, couleur qui passe. Indices affichés sans effet sur le classement |
 | commentaire.py | Commentaire calculé du draft, réactions, bilans et dossier de faits remis à l’IA. Ne regarde que les boosters et choix déjà passés |
 | lecture.py | Lecture d’ensemble du draft pour le bandeau. Une remarque au plus par choix, jamais répétée, fondée sur le passé seulement |

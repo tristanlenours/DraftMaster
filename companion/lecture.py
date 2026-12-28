@@ -3,7 +3,7 @@
 Les étiquettes disent déjà quoi prendre et pourquoi en trois mots. Ici, on dit ce qu’elles ne montrent pas : niveau du booster,
 cartes qui font le tour, couleurs qui partent, synergie à expliquer, état du deck. Tout est calculé, sans IA, sur les boosters déjà vus."""
 from functools import lru_cache
-import archetypes,flux
+import archetypes,flux,moteur
 from coach import NAMES,lookup
 from commentaire import ANSWERS,EARLY,HINTS,SPELLS,State,also,answer,measured,note,painted,percent,plural,ranking,richness,strongest
 from lands import normalized
@@ -195,6 +195,10 @@ def remarks(event,k,pack,pool,first,mine,looks):
 def read(event,packs,picks,at):
     """La remarque à afficher, ou None s’il n’y a rien d’utile à dire. Rejoue le draft pour ne pas répéter un sujet récent ni une phrase déjà lue."""
     if at not in packs:return None
+    try:return pick(event,packs,picks,at)
+    except moteur.Down:return dict(topic='moteur',title=moteur.OFF,text=moteur.SILENT)
+
+def pick(event,packs,picks,at):
     last,told={},set()
     pool=[]
     said=None

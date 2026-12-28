@@ -1,8 +1,6 @@
-"""Conseils locaux explicables. Chaque écart entre la note brute et la note pour le deck est nommé et chiffré.
+"""Cartes d’Arena telles que Lumen les connaît : couleurs, coût, familles et note de base estimée d’après le texte.
 
-Les couleurs portent presque tout l’effet mesurable du contexte : une carte hors couleurs perd une part de sa valeur.
-Les autres repères (rôle, plan, courbe) départagent des cartes proches et ne renversent pas un écart net."""
-from collections import Counter
+La note pour le deck vient du moteur commun, dans moteur.py."""
 from functools import lru_cache
 from dataclasses import dataclass
 import re
@@ -34,6 +32,8 @@ class Card:
     tags:frozenset
     text:str
     fr:str=''
+    # Coût au format du moteur commun : {1}{U}{U/P}.
+    cost:str=''
 
 @lru_cache(maxsize=6000)
 def lookup(n):
@@ -71,131 +71,4 @@ def lookup(n):
     if land:base=5.1 if len(colors)>1 else 2.3
     if rarity==1 and land:base=.1
     text=' · '.join(filter(None,[c['kind'],c['mana'],c['pt']]))+'\n'+'\n'.join(c['rules'])
-    return Card(n,c['name'],en,colors,mv,creature,land,removal,REFERENCE.get(en,base),tags,text,c['fr'])
-
-# Part de valeur perdue hors couleurs, au début puis quand le deck est formé. Relevé sur 1 076 choix de Powered Cube :
-# un tiers dès les premiers choix, la moitié ensuite.
-OPEN,SETTLED=.33,.5
-# Perte ajoutée pour un terrain qui ne produit aucune couleur du deck.
-STRAY=.35
-# En dessous, une carte n’a plus de valeur à perdre.
-FLOOR=1.8
-# Les repères de coaching ne s’ajoutent pas au-delà.
-CAP=.5
-PAIRS=[('blink','arrivée'),('flashback','sort'),('prouesse','sort'),('équipement','jetons'),('sacrifice','jetons'),('attaque','jetons')]
-
-@lru_cache(maxsize=6000)
-def needs(c):
-    """Couleurs exigées, une entrée par symbole distinct. Un symbole hybride se paie avec l’une ou l’autre ; le mana phyrexian, avec des points de vie."""
-    if c.land:return ()
-    head=c.text.split('\n')[0]
-    groups=re.findall(r'\(([^)]*)\)',head)
-    if not groups:return tuple(c.colors)
-    solid=''.join(k for k in PALETTE if re.search(rf'(?:^|[ \d]){k}+(?:$|[ (\d])',re.sub(r'\([^)]*\)',' ',head.split(' · ')[1] if ' · ' in head else '')))
-    hybrid={''.join(k for k in PALETTE if k in g) for g in groups if 'P' not in g and '2' not in g}
-    return tuple(solid)+tuple(sorted(g for g in hybrid if g and not set(g)&set(solid)))
-
-def missing(c,pair):
-    """Couleurs demandées que le duo ne fournit pas."""
-    return ''.join(dict.fromkeys(k for g in needs(c) if not set(g)&set(pair) for k in g[:1]))
-
-def votes(pool,rate):
-    count=Counter()
-    for c in pool:
-        if c.land:
-            # Un biland penche un peu vers ses couleurs, sans engager le deck.
-            if 1<len(c.colors)<4:
-                for k in c.colors:count[k]+=.1
-            continue
-        for k in c.colors:count[k]+=max(.2,min(2,rate(c)/5))/len(c.colors)
-    return count
-
-def profile(pool,rate=lambda c:c.power):
-    count=votes(pool,rate)
-    pair=''.join(k for k,v in count.most_common(2) if v>=.6)
-    playable=[c for c in pool if not c.land and c.en and not missing(c,pair)]
-    return pair,playable
-
-@dataclass(frozen=True)
-class Advice:
-    """Une carte du booster : note brute, note pour ce deck et raisons chiffrées de l’écart."""
-    card:Card
-    raw:float
-    score:float
-    parts:tuple
-    why:str
-
-def appraise(pack,pool,dataset=None,plan=None):
-    """Classement du booster. plan donne le rôle d’une carte dans le plan le plus proche du pool : 3 pour une carte clé, 1 pour un soutien."""
-    rated=bool(dataset and dataset.rated)
-    rate=dataset.rating if rated else lambda c:c.power
-    pair,playable=profile(pool,rate)
-    count=votes(pool,rate)
-    order=[v for _,v in count.most_common(2)]+[0,0]
-    # Une couleur compte pleinement si elle pèse autant que la deuxième du deck.
-    bar=max(order[1],.35*order[0],.5)
-    fit=lambda group:max(min(1,count[k]/bar) for k in group)
-    early=sum(c.creature and c.cmc<=2 for c in playable)
-    answers=sum(c.removal or 'contre' in c.tags for c in playable)
-    creatures=sum(c.creature for c in playable)
-    top=sum(c.cmc>=5 for c in playable)
-    tags=Counter(tag for c in playable for tag in c.tags)
-    spells=sum(not c.land for c in pool)
-    depth=min(1,spells/12)
-    loss=0 if not spells else OPEN+(SETTLED-OPEN)*depth
-    def evaluate(c):
-        raw=rate(c)
-        if not c.en:return Advice(c,raw,raw,(),'Carte absente de la base Arena.')
-        parts=[]
-        facts=[]
-        value=max(0,raw-FLOOR)
-        if dataset and not rated and (metric:=dataset.measure(c)) and abs(metric[2])>=.05:parts.append(('Résultats 17Lands',metric[2]))
-        if c.land:
-            held=sorted((min(1,count[k]/bar) for k in c.colors),reverse=True)
-            both=len(set(c.colors)&set(pair))>=2
-            if not c.colors:facts.append('Terrain utilitaire')
-            if spells and c.colors and not both:
-                # Un biland étranger au deck ne fait pas changer de couleurs : il perd plus qu’un sort.
-                second=held[1] if len(held)>1 else 0
-                share=min(.8,loss*(1-second)*depth**.5+STRAY*(1-held[0]))
-                if share*value>=.05:
-                    match=[k for k in pair if k in c.colors]
-                    parts.append(('Une seule de tes couleurs' if match else 'Hors de tes couleurs',-share*value))
-            if both:parts.append(('Donne accès à tes deux couleurs',.5*depth))
-        else:
-            gaps=sorted((1-fit(g) for g in needs(c)),reverse=True) if spells else []
-            share=min(.8,loss*gaps[0]+.15*sum(gaps[1:])) if gaps else 0
-            out=missing(c,pair) if pair else ''
-            if share*value>=.05:
-                label='Demande du '+' et du '.join(NAMES[k] for k in out) if out else 'Couleur encore secondaire'
-                parts.append((label,-share*value))
-            elif needs(c) and pair:facts.append('Dans tes couleurs')
-            elif not needs(c):facts.append('Jouable partout')
-            if spells and not out:
-                bonus=[]
-                role=plan(c) if plan else 0
-                if role:bonus.append(('Clé de ton plan' if role>1 else 'Sert ton plan',.3 if role>1 else .15))
-                if c.creature and c.cmc<=2 and early<6*depth:bonus.append((f'Début de partie, {early} sur 6',.2))
-                if (c.removal or 'contre' in c.tags) and answers<4*depth:bonus.append((f'Réponse, {answers} sur 4',.2))
-                if c.creature and len(playable)>7 and creatures<len(playable)*.45:bonus.append(('Il te manque des créatures',.15))
-                for a,b in PAIRS:
-                    if a in c.tags and tags[b] or b in c.tags and tags[a]:
-                        want=b if a in c.tags and tags[b] else a
-                        ally=next((x for x in playable if want in x.tags and x.en!=c.en),None)
-                        if ally:bonus.append(('Synergie avec '+ally.name,.1))
-                        break
-                scale=min(1,CAP/sum(v for _,v in bonus)) if bonus else 1
-                # Un besoin compte peu tant que le deck n’existe pas.
-                parts+=[(t,v*scale*max(.35,depth)) for t,v in bonus]
-                if c.cmc>=5 and top>=4:parts.append((f'Déjà {top} cartes à cinq manas ou plus',-.6))
-        score=raw+sum(v for _,v in parts)
-        ordered=sorted(parts,key=lambda x:-abs(x[1]))
-        if raw>=7.5:facts.insert(0,'Très bons résultats en cube' if rated and dataset.known(c) else 'Priorité élevée en cube')
-        words=[t for t,_ in ordered]+facts
-        return Advice(c,raw,score,tuple((t,round(v,2)) for t,v in ordered),' · '.join(words[:2]) or 'Compare le coût et l’impact immédiat')
-    ranked=sorted(map(evaluate,pack),key=lambda a:-a.score)
-    return ranked,(pair,early,creatures,answers)
-
-def recommend(pack,pool,dataset=None,plan=None):
-    ranked,stats=appraise(pack,pool,dataset,plan)
-    return [(a.card,a.score,a.why) for a in ranked],stats
+    return Card(n,c['name'],en,colors,mv,creature,land,removal,REFERENCE.get(en,base),tags,text,c['fr'],''.join('{'+x.strip('()')+'}' for x in c['mana'].split()))

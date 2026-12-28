@@ -16,7 +16,7 @@ import jumeau
 import habitudes
 import assistants,construction,echanges
 import commentaire,flux,guide,incrustation,lecture,narration,revue
-import archetypes,contexte,nuage,serveur
+import archetypes,contexte,moteur,nuage,serveur
 import os
 
 ROOT=Path(__file__).parent
@@ -32,7 +32,7 @@ def draft(pack,pool,event,packs=None,current=None):
     data=lands.load(lands.event_key(event))
     advice,stats=commentaire.advice(event,tuple(pack),tuple(pool))
     choices=[(a.card,a.score,a.why) for a in advice]
-    tip=commentaire.before(event,current,pack,pool,packs)['text'] if choices else 'En attente du prochain booster.'
+    tip=commentaire.tip(event,current,pack,pool,packs) if choices else 'En attente du prochain booster.'
     back,table=flux.advise(event,packs or {},current,choices)
     items=[dict(id=c.id,name=c.name,power=round(max(0,min(10,data.rating(c) if data else c.power)),1) if c.en else None,why=why,metric=data.describe(c) if data else '',back=back.get(c.id),role=archetypes.roles(c) if archetypes.covers(event) else '',guess=bool(data and data.rated and not data.known(c)),fit=round(max(0,min(10,a.score)),1) if c.en else None,parts=a.parts) for a in advice for c,why in [(a.card,a.why)]]
     return dict(items=items,stats=stats,tip=tip,table=table,plan=archetypes.plan(event,[lookup(n) for n in pool]),source=data.title if data else '',pool=pool),choices,data
@@ -77,6 +77,8 @@ class Studio:
                 if 'engine' not in saved:saved.pop('ai',None)
                 self.adjust(saved,save=False)
             except (ValueError,TypeError,AttributeError,OSError):pass
+        # Node démarre pendant la lecture des journaux.
+        moteur.engine.warm()
         self.a=archive or Archive()
         self.coach_game=None
         self.coach_messages=[]
@@ -135,7 +137,9 @@ class Studio:
         s,n=self.tail.session,self.narrator
         if not s.done or not s.picks:return None
         key=(s.uid,'fin',tuple(s.picks[max(s.picks)]))
-        if self.final[0]!=key:self.final=(key,commentaire.speak(s.event,s.packs,s.picks,s.current,True))
+        if self.final[0]!=key:
+            try:self.final=(key,commentaire.speak(s.event,s.packs,s.picks,s.current,True))
+            except moteur.Down:return None
         v=self.final[1]
         told=[dict(at=f'Booster {m["pick"][0]}, choix {m["pick"][1]}',title=m['title'],text=m['text'],kind=m['kind']) for m in sorted((m for m in v['moments'] if m['kind'] in ('haut','pari')),key=lambda m:-m['gap'] if m['kind']=='pari' else -commentaire.note(s.event,lookup(m['card']))/10)[:4]]
         out=dict(key=repr(key),title=v['recap']['title'],text=v['recap']['text'],moments=told,story='',wait=False,status=n.status if n and self.overlay['ai'] else 'coupée',engine=self.overlay['engine'],problem=n.reason if n and self.overlay['ai'] else '')
@@ -152,7 +156,8 @@ class Studio:
         if self.a.playing:return out
         n.wake()
         if n.status=='indisponible':return dict(out,status=n.status,problem=n.reason)
-        n.want(key,lambda lines:narration.prepare(s.event,s.packs,s.picks,s.current,True,lines))
+        try:n.want(key,lambda lines:narration.prepare(s.event,s.packs,s.picks,s.current,True,lines))
+        except moteur.Down:return out
         return dict(out,status=n.status,wait=key not in n.texts)
     def deck(self):
         """Deck réellement joué : celui de la partie, sinon la liste validée dans Arena."""
@@ -248,7 +253,8 @@ class Studio:
             s=self.tail.session
             return dict(ready=False,early=self.early) if s.done and s.pool and not self.a.playing else None
         event,ids=found
-        pair=guide.colours(event,ids)
+        try:pair=guide.colours(event,ids)
+        except moteur.Down:return None
         if not pair:return None
         if self.early:self.order,self.early=ids,False
         key=self.guide_key(ids)
@@ -271,7 +277,9 @@ class Studio:
         row=next((r for r in reversed(self.rows) if r['kind']=='draft' and r['id']==identity(s.uid)),None)
         played=row and any(r.get('draft')==row['id'] for r in self.rows)
         if not s.done or not s.pool or self.a.playing or played and self.tail.scene!='DeckBuilder':return None
-        return dict(self.voice() or {},id=row['id'] if row else '',**(construction.trim(tuple(s.pool),s.event) or {}))
+        try:cards=construction.trim(tuple(s.pool),s.event)
+        except moteur.Down:cards=None
+        return dict(self.voice() or {},id=row['id'] if row else '',**(cards or {}))
     def live(self):
         s=self.tail.session
         self.follow()
@@ -290,7 +298,7 @@ class Studio:
             self.ctx=discussion.context(s,r,list(map(lookup,s.pool)),ds,d['tip'])
             self.ctx.body+=self.guide(s.event,s.pool,s.pack)
             if d['table']:self.ctx.body+='\nTable : '+' '.join(d['table'])
-            return dict(mode='draft',reading=lecture.read(s.event,s.packs,s.picks,s.current),title=f'Booster {s.current[0]} · Choix {s.current[1]}',warning=s.warning,visible=self.tail.scene in ('','Draft'),order=incrustation.arrange(s.pack),**d)
+            return dict(mode='draft',reading=lecture.read(s.event,s.packs,s.picks,s.current),title=f'Booster {s.current[0]} · Choix {s.current[1]}',warning=s.warning or (moteur.SILENT if d['items'] and d['items'][0]['why']==moteur.OFF else ''),visible=self.tail.scene in ('','Draft'),order=incrustation.arrange(s.pack),**d)
         status=self.tail.error or ('Active les journaux détaillés dans Arena.' if s.disabled else '')
         batches=self.summary()['sessions'] if not self.a.playing else []
         latest=batches[0] if batches else None
@@ -428,7 +436,8 @@ class Studio:
             return True
         row=next(g for g in self.rows if g['id']==d['id'])
         if op=='build' and row['kind']=='draft':
-            return construction.build([n for r in row['picks'] for n in r[3]],row['event'])
+            try:return construction.build([n for r in row['picks'] for n in r[3]],row['event'])
+            except moteur.Down:return None
         if op=='tag':
             with self.a.db:
                 label=d['label'].strip()[:48]
@@ -453,7 +462,8 @@ class Studio:
             b,p,pack,chosen=row['picks'][i]
             pool=[n for r in row['picks'][:i] for n in r[3]]
             packs={(r[0],r[1]):r[2] for r in row['picks'][:i+1]}
-            said=commentaire.after(row['event'],(b,p),pack,tuple(pool),chosen[0],packs,i) if len(chosen)==1 else None
+            try:said=commentaire.after(row['event'],(b,p),pack,tuple(pool),chosen[0],packs,i) if len(chosen)==1 else None
+            except moteur.Down:said=None
             return dict(draft(pack,pool,row['event'],packs,(b,p))[0],chosen=chosen,reaction=said)
         raise ValueError(op)
 
@@ -554,4 +564,5 @@ def run(desktop=None):
     srv.shutdown()
     srv.server_close()
     serveur.stop()
+    moteur.engine.stop()
 if __name__=='__main__':run()

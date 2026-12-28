@@ -5,8 +5,8 @@ from bisect import bisect_left,bisect_right
 from functools import lru_cache
 from pathlib import Path
 import json
-import archetypes,flux,lands
-from coach import NAMES,appraise,lookup,missing,profile
+import archetypes,flux,lands,moteur
+from coach import NAMES,lookup
 from cube import fast
 
 # Repères de construction pour 40 cartes, les mêmes que ceux du classement.
@@ -30,11 +30,9 @@ def rank(n):return 'première' if n==1 else f'{n}e'
 def painted(colors):return '-'.join(NAMES[k] for k in 'WUBRG' if k in colors)
 def also(parts):return ' et '.join([', '.join(parts[:-1]),parts[-1]]) if len(parts)>1 else ''.join(parts)
 
-@lru_cache(maxsize=400)
 def advice(event,pack,pool):
     """Classement détaillé, partagé par le panneau, les incrustations et le commentaire."""
-    cards=[lookup(n) for n in pool]
-    return appraise([lookup(n) for n in pack],cards,lands.load(lands.event_key(event)),archetypes.compass(event,cards))
+    return moteur.rank([lookup(n) for n in pack],[lookup(n) for n in pool],lands.load(lands.event_key(event)),archetypes.guide(event))
 def ranking(event,pack,pool):
     ranked,stats=advice(event,pack,pool)
     return [(a.card,a.score,a.why) for a in ranked],stats
@@ -84,12 +82,11 @@ def kind(c):
 def answer(c):return c.removal or 'contre' in c.tags
 
 class State:
-    """Le deck au moment du choix."""
+    """Le deck au moment du choix. Lève moteur.Down quand le moteur ne répond pas."""
     def __init__(self,event,pool):
         self.cards=[lookup(n) for n in pool]
-        rate=lambda c:note(event,c)
-        data=lands.load(lands.event_key(event))
-        self.pair,self.playable=profile(self.cards,rate if data and data.rated else lambda c:c.power)
+        self.data=lands.load(lands.event_key(event))
+        self.pair,self.playable=moteur.colours(self.cards,self.data)
         self.early=sum(c.creature and c.cmc<=2 for c in self.playable)
         self.answers=sum(answer(c) for c in self.playable)
         self.creatures=sum(c.creature for c in self.playable)
@@ -97,7 +94,7 @@ class State:
         self.duals=sum(c.land and len(set(c.colors)&set(self.pair))>=2 for c in self.cards)
     def outside(self,c):
         """Couleurs demandées que le deck n’a pas encore."""
-        return missing(c,self.pair) if self.pair else ''
+        return moteur.outside(c,self.cards,self.data) if self.pair else ''
     def role(self,c):
         """Ce que la carte apporte à ce deck, ou rien si l’apport n’est pas net."""
         if c.land:
@@ -146,8 +143,9 @@ def before(event,k,pack,pool,packs=None,rows=None,turn=0):
     """Le conseil avant le choix. turn varie les tournures sans changer le fond."""
     ranked=rows or ranking(event,tuple(pack),tuple(pool))[0]
     if not ranked:return dict(kind='calme',title='En attente',text='En attente du prochain booster.')
+    a,x,why=ranked[0]
+    if why==moteur.OFF:return dict(kind='calme',title=moteur.OFF,text=moteur.SILENT)
     s=State(event,pool)
-    a,x,_=ranked[0]
     if not a.en:return dict(kind='calme',title='Carte inconnue',text='Pas assez de données pour trancher.')
     if len(ranked)==1:
         return dict(kind='calme',title='Dernière carte',text=f'{a.name}, sans choix à faire.'+(' Elle peut quand même entrer dans ton deck.' if not s.outside(a) and not a.land and note(event,a)>=5 else ''))
@@ -198,6 +196,11 @@ def before(event,k,pack,pool,packs=None,rows=None,turn=0):
     if a.en in HINTS:text+=' '+HINTS[a.en]
     if not measured(event,a) and lands.load(lands.event_key(event)):text+=' Note estimée, sans statistiques.'
     return dict(kind=mood,title=title,text=text)
+
+def tip(event,k,pack,pool,packs=None):
+    """Le commentaire du choix, même si le moteur s’arrête pendant qu’on l’écrit."""
+    try:return before(event,k,pack,pool,packs)['text']
+    except moteur.Down:return moteur.SILENT
 
 def after(event,k,pack,pool,chosen,packs=None,turn=0):
     """La réaction au choix. Le conseil de Lumen n’est pas la vérité : un écart faible reste un bon choix."""

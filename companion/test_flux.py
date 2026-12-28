@@ -1,8 +1,8 @@
 """Note de cube et lecture de table. Drafts simulés, sans réseau."""
 import csv,gzip,tempfile,unittest
 from pathlib import Path
-import flux,lands
-from coach import lookup,recommend
+import flux,lands,moteur
+from coach import lookup
 from flux import Table,aggregate
 from studio import draft
 from overlay import demo_session
@@ -88,6 +88,9 @@ class Rating(unittest.TestCase):
         # Régression : certaines synergies réciproques arrêtaient le conseil en plein draft.
         s=demo_session(44)
         cards=list({n:lookup(n) for p in s.packs.values() for n in p}.values())
-        for i in range(0,len(cards)-15,9):self.assertEqual(len(recommend(cards[i:i+15],cards,self.cube)[0]),15)
+        for i in range(0,len(cards)-15,9):
+            ranked=moteur.rank(cards[i:i+15],cards,self.cube)[0]
+            self.assertEqual(len(ranked),15)
+            self.assertNotEqual(ranked[0].why,moteur.OFF)
 
 if __name__=='__main__':unittest.main()

@@ -3,14 +3,15 @@
 Pour chaque choix : Lumen place-t-il en tête la carte la mieux notée pour ce deck, et combien de points perd-il sinon ?
 Draftsmith est un repère indépendant, pas la vérité. Ses notes statiques entrent dans la note brute de Lumen :
 seule la ligne « résultats seuls » mesure sans ce lien."""
-import json
+import json,sys
 from pathlib import Path
 from statistics import mean
-import archetypes,coach,lands
+import archetypes,lands,moteur
 from coach import lookup
 
 HISTORY=Path(__file__).resolve().parent.parent/'data/untapped_history/drafts_backup.json'
 EVENT='CubeDraft_Powered'
+FIXTURE=HISTORY.parents[2]/'tests/fixtures/coaching/arena-powered-choices.json'
 
 def choices():
     """(booster, choix), notes pour le deck et pool, quand tout le booster est noté."""
@@ -32,7 +33,7 @@ def measure(rows,rank):
 def main():
     data=lands.load(lands.event_key(EVENT))
     rows=list(choices())
-    fitted=lambda pack,pool:coach.appraise(pack,pool,data,archetypes.compass(EVENT,pool))[0][0].card.id
+    fitted=lambda pack,pool:moteur.rank(pack,pool,data,archetypes.guide(EVENT))[0][0].card.id
     raw=lambda pack,pool:max(pack,key=data.rating).id
     print(len(rows),'choix')
     print('note pour le deck ·',measure(rows,fitted))
@@ -42,4 +43,16 @@ def main():
     print('résultats seuls, pour le deck ·',measure(rows,fitted))
     print('résultats seuls, brute        ·',measure(rows,raw))
 
-if __name__=='__main__':main()
+def export():
+    """Le même banc pour les tests du site, qui n’ont pas la base Arena. Ni date, ni identifiant de draft."""
+    data=lands.load(lands.event_key(EVENT))
+    cards,picks={},[]
+    for _,scores,pool,pack in choices():
+        for c in (*pool,*pack):cards.setdefault(c.id,json.loads(moteur.fact(c,data)))
+        picks.append([[c.id for c in pool],[[c.id,scores[c.id]] for c in pack]])
+    lines=',\n'.join('    '+json.dumps(c,ensure_ascii=False) for _,c in sorted(cards.items()))
+    rows=',\n'.join('    '+json.dumps(p,separators=(',',':')) for p in picks)
+    FIXTURE.write_text('{\n  "source": "companion/banc.py --export",\n  "cards": [\n'+lines+'\n  ],\n  "picks": [\n'+rows+'\n  ]\n}\n',encoding='utf8',newline='\n')
+    print(len(picks),'choix,',len(cards),'cartes ·',FIXTURE.name)
+
+if __name__=='__main__':export() if '--export' in sys.argv else main()

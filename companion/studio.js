@@ -345,7 +345,7 @@ document.addEventListener('click',async e=>{
  if(a==='build'){
   const lists=await api('build',{id:v})
   $('#modal').innerHTML=line(cap('Propositions · 40 cartes'),btn('Fermer','close'))+pre('Estimation par courbe et couleurs. Vérifie les synergies, les terrains engagés et les sources conditionnelles.')+
-   (lists.map((l,i)=>'<hr><h2>'+esc(l.style+' · '+l.colors)+'</h2>'+pre(l.spells+' sorts · '+(40-l.spells)+' terrains · '+l.early+' créatures à 0–2\nSources estimées · '+Object.entries(l.sources).map(([k,v])=>k+' '+v).join(' · ')+'\nCourbe de 0 à 6+ · '+l.curve.join(' / '))+'<textarea id="list'+i+'" readonly rows="9">'+esc(l.text)+'</textarea>'+btn('Copier la liste','copy',i)+pre('Coupes dans les couleurs · '+l.cuts.join(', '))).join('')||pre('Pool insuffisant pour proposer une liste cohérente.'))
+   (lists?lists.map((l,i)=>'<hr><h2>'+esc(l.style+' · '+l.colors)+'</h2>'+pre(l.spells+' sorts · '+(40-l.spells)+' terrains · '+l.early+' créatures à 0–2\nSources estimées · '+Object.entries(l.sources).map(([k,v])=>k+' '+v).join(' · ')+'\nCourbe de 0 à 6+ · '+l.curve.join(' / '))+'<textarea id="list'+i+'" readonly rows="9">'+esc(l.text)+'</textarea>'+btn('Copier la liste','copy',i)+pre('Coupes dans les couleurs · '+l.cuts.join(', '))).join('')||pre('Pool insuffisant pour proposer une liste cohérente.'):pre('Le moteur de draft ne répond pas. Réessaie dans un instant.'))
   $('#modal').showModal()
  }
  if(a==='link'){

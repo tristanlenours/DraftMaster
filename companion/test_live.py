@@ -2,7 +2,8 @@ import json,tempfile,unittest
 from pathlib import Path
 from overlay import demo_session,Overlay,tk
 from tracking import Tail,Session,LOG
-from coach import recommend,lookup
+from coach import lookup
+from moteur import rank
 
 def notify(uid='a',i=1):
     return 'Draft.Notify '+json.dumps(dict(draftId=uid,SelfPack=1,SelfPick=i,PackCards='21603,75276'))
@@ -51,7 +52,7 @@ class LiveTests(unittest.TestCase):
 
     def test_colors(self):
         pack=list(map(lookup,[77521,59675]))
-        def top(pool):return recommend(pack,list(map(lookup,pool)))[0][0][0].id
+        def top(pool):return rank(pack,list(map(lookup,pool)))[0][0].card.id
         self.assertEqual(top([77541]*12),77521)
         self.assertEqual(top([77679,71509]*6),59675)
 

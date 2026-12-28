@@ -5,7 +5,7 @@ import commentaire,discussion,lands,webbrowser,construit
 from atelier import Atelier
 from tracking import Session,Tail,LOG
 from parcours import Archive,Journal
-from coach import lookup,recommend,NAMES
+from coach import lookup,NAMES
 
 HERE=Path(__file__).parent
 BG='#131e2c'
@@ -121,8 +121,8 @@ class Overlay:
         s=self.tail.session if self.demo is None else demo_session(self.demo)
         pool=list(map(lookup,s.pool))
         dataset=lands.load(lands.event_key(s.event))
-        ranked,stats=recommend(list(map(lookup,s.pack)),pool,dataset)
-        tip=commentaire.before(s.event,s.current,s.pack,s.pool,s.packs)['text'] if ranked else 'Aucun booster ouvert. Ne propose aucune carte absente du pool.'
+        ranked,stats=commentaire.ranking(s.event,s.pack,s.pool)
+        tip=commentaire.tip(s.event,s.current,s.pack,s.pool,s.packs) if ranked else 'Aucun booster ouvert. Ne propose aucune carte absente du pool.'
         self.journal.update()
         ctx=discussion.context(s,ranked,pool,dataset,tip)
         if self.demo is None:

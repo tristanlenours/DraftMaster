@@ -38,13 +38,9 @@ def roles(card,limit=2):
     found=sorted(((a['roles'][n],a['name']) for a in guide['archetypes'] if n in a['roles']),key=lambda r:-r[0])
     return ' · '.join(('Carte clé' if w==KEY else 'Soutien')+' '+name for w,name in found[:limit])
 
-def compass(event,pool):
-    """Rôle d’une carte dans le plan le plus proche du pool, pour départager deux cartes voisines. Rien tant qu’aucun plan ne se dégage."""
-    best=leading(pool,1) if covers(event) else []
-    # Une carte isolée ne fait pas un plan.
-    if not best or len(best[0][2])+len(best[0][3])<2:return None
-    roles=best[0][1]['roles']
-    return lambda card:roles.get(normalized(card.en),0)
+def guide(event):
+    """Nom de la fiche que le moteur de draft doit suivre pour départager deux cartes voisines."""
+    return GUIDE.parent.name if covers(event) else None
 
 def plural(n,word):return f"{n} {word}{'s' if n>1 else ''}"
 
