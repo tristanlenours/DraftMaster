@@ -9,6 +9,7 @@ export default tseslint.config(
       ".scratch/**",
       "agent/**",
       "build/**",
+      "companion/**",
       "coverage/**",
       "data/**/*.json",
       "dist/**",
