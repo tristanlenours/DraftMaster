@@ -2,7 +2,7 @@
 
 ## Bureau de jeu recommandé
 
-Double-clique sur **Lumen.lnk**. Le lanceur retrouve Arena ou le démarre en mode fenêtré. Il réserve la droite de l’écran principal au compagnon et ouvre le site en arrière-plan dans deux fenêtres Edge avec un profil dédié. Relance le raccourci pour rétablir la disposition.
+Double-clique sur **Lumen.lnk**. Si Lumen est bloqué ou vient de changer, double-clique sur **Relancer Lumen.bat** : il ferme Lumen puis le rouvre, et demande confirmation si une partie est en cours. Le lanceur retrouve Arena ou le démarre en mode fenêtré. Il réserve la droite de l’écran principal au compagnon et ouvre le site en arrière-plan dans deux fenêtres Edge avec un profil dédié. Relance le raccourci pour rétablir la disposition.
 
 - Les journaux détaillés d’Arena alimentent le panneau. Le conseil de draft, les conseils en partie de Powered Cube et le coaching Azorius Auras en Historique apparaissent automatiquement quand la session est reconnue. Les statistiques 17Lands dépendent des fichiers déjà importés. Les questions libres passent par l’assistant sélectionné. Ollama reste désactivé par défaut.
 - **Analyse** ouvre le site. Les raccourcis des parties récentes ouvrent leur replay. Enregistre ton bilan dans la fiche de la partie ou du draft. Tu le retrouveras dans **Carnet**. **Retour à Arena** réaffiche le jeu et le panneau.
