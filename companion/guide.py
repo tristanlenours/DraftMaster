@@ -9,7 +9,7 @@ from math import comb
 import commentaire
 from coach import NAMES,lookup
 from commentaire import HINTS,also,answer,note,painted,percent,plural,fast
-from construction import BASICS,mana
+from construction import BASICS,mana,mox
 from lecture import LINKS
 
 DECK=40
@@ -35,7 +35,7 @@ def chance(sources,wanted,seen):
 def basics(spells,lands,pair):
     """Partage des terrains de base qui rend les sorts lançables le plus souvent, avec les sources obtenues."""
     room=max(0,DECK-len(spells)-len(lands))
-    fixed={k:sum(k in mana(c) for c in lands) for k in pair}
+    fixed={k:sum(k in mana(c) for c in lands)+sum(mox(c)==k for c in spells) for k in pair}
     def value(n):
         have={pair[0]:fixed[pair[0]]+n,pair[1]:fixed[pair[1]]+room-n}
         total=0
@@ -121,7 +121,7 @@ def base(event,ids,pair):
     ideal=dict(split)
     if plain:
         split={k:sum(c.en==BASICS[k] for c in plain) for k in pair}
-        sources={k:sum(k in mana(c) for c in lands+plain) for k in pair}
+        sources={k:sum(k in mana(c) for c in lands+plain)+sum(mox(c)==k for c in spells) for k in pair}
     kind=style(spells)
     good,bad=pairs(spells)
     fly=sorted(filter(evasive,bodies),key=rate)
@@ -175,6 +175,7 @@ SYSTEM="""Tu es Lumen, coach de Magic experte. Le draft est fini. Tu expliques a
 
 Tu disposes du texte exact de chaque carte. C’est ta seule source : n’ajoute aucune capacité de mémoire, aucune carte absente, aucun chiffre absent du dossier.
 Avant d’écrire une interaction, vérifie les deux textes mot à mot : qui est visé, à quel moment, « jusqu’à » ou « chaque », jeton ou carte, lancée ou mise en jeu.
+Un Mox de ses couleurs compte comme un terrain : ne reproche pas au joueur d’avoir un terrain de moins pour chaque Mox.
 Règles utiles : mettre une carte en main n’est pas piocher. Une capacité de mana d’artefact est une capacité activée. Une carte qui revient de l’exil n’a pas été lancée. Un jeton exilé disparaît. Les blessures de combat arrivent après le début du combat. Une restriction qui ne dit pas « adversaire » te touche aussi. Un contresort ne fait rien contre un permanent déjà en jeu.
 
 Champs :

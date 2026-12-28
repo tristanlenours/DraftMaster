@@ -14,6 +14,11 @@ def mana(c):
         if explicit:return explicit
     return set(c.colors)
 
+def mox(c):
+    """Couleur d’un Mox sans condition, sinon ''. Dans ta couleur, il tient la place d’un terrain."""
+    found=c.cmc==0 and not c.land and re.search(r'^\{T\} ?: Ajoutez \{([WUBRG])\}\.$',c.text,re.M)
+    return found[1] if found else ''
+
 def build(ids,event):
     cards=list(map(lookup,ids))
     data=lands.load(lands.event_key(event))
@@ -31,7 +36,9 @@ def build(ids,event):
                     return v+(1.35 if c.creature and c.cmc<=2 else -.65*max(0,c.cmc-3)) if style=='Pression' else v
                 order=sorted(ranked,key=weight,reverse=True)
                 fast=style=='Pression' and sum(c.creature and c.cmc<=2 for c,_,_ in order[:24])>=7 and len(order)>=24
-                size=min(24 if fast else 23,len(order))
+                # Un Mox de ces couleurs passe devant : il remplace un terrain, pas un sort.
+                order.sort(key=lambda r:mox(r[0]) not in pair)
+                size=min((24 if fast else 23)+sum(mox(c) in pair for c,_,_ in order),len(order))
                 main=[c for c,_,_ in order[:size]]
                 demand=Counter()
                 for c in main:
@@ -43,6 +50,7 @@ def build(ids,event):
                 dual=dual[:7]
                 basics=Counter()
                 sources=Counter(k for c in dual for k in mana(c)&colors)
+                sources.update(k for c in main if (k:=mox(c)) in colors)
                 utility=[c for c in cards if c.en in ('Strip Mine','Wasteland')][:1] if count<=2 and len(dual)>=2 else []
                 for _ in range(40-size-len(dual)-len(utility)):
                     k=max(pair,key=lambda k:demand[k]**.5/(sources[k]+1))
@@ -84,7 +92,13 @@ def trim(ids,event):
     if len(s.pair)<2:return None
     ranked=appraise([lookup(n) for n in ids],s.cards,lands.load(lands.event_key(event)),archetypes.compass(event,s.cards))[0]
     keep,rows=[],[]
-    def row(c,kind='',tag='',why=''):rows.append(dict(id=c.id,name=c.name,en=c.en,fr=c.fr,land=c.land,kind=kind,tag=tag,why=why))
+    data=lands.load(lands.event_key(event))
+    raw={a.card.id:('≈' if data and data.rated and not data.known(a.card) else '')+commentaire.number(max(0,min(10,a.raw))) for a in ranked if a.card.en and a.card.en not in BASICS.values()}
+    def row(c,kind='',tag='',why=''):rows.append(dict(id=c.id,name=c.name,en=c.en,fr=c.fr,land=c.land,kind=kind,tag=tag,why=why,raw=raw.get(c.id,'')))
+    # Un Mox de tes couleurs remplace un terrain : un sort de plus, un terrain de moins.
+    own=set(s.pair)
+    ranked=sorted(ranked,key=lambda a:mox(a.card) not in own)
+    room=SPELLS+sum(mox(a.card) in own for a in ranked)
     playable=sum(not a.card.land and bool(a.card.en) and not missing(a.card,s.pair) for a in ranked)
     for a in ranked:
         c=a.card
@@ -99,12 +113,12 @@ def trim(ids,event):
         elif out:=missing(c,s.pair):
             asked=' et du '.join(NAMES[k] for k in out)
             row(c,'couleur','Demande du '+asked,'Demande du '+asked)
-        elif len(keep)<SPELLS:
+        elif len(keep)<room:
             keep.append(c)
             # Les deux dernières places se discutent, s’il existe de quoi les remplacer.
-            if len(keep)>SPELLS-2 and playable>SPELLS:row(c,'limite','À discuter · '+note,'Dernière place, '+note+' sur 10 pour ce deck')
+            if len(keep)>room-2 and playable>room and not mox(c):row(c,'limite','À discuter · '+note,'Dernière place, '+note+' sur 10 pour ce deck')
             else:row(c)
         else:row(c,'faible','En trop · '+note,note+' sur 10 pour ce deck')
     return dict(colors=commentaire.painted(s.pair),cards=rows,missing=max(0,commentaire.SPELLS-len(keep)),spells=len(keep),
         creatures=sum(c.creature for c in keep),early=sum(c.creature and c.cmc<=2 for c in keep),answers=sum(commentaire.answer(c) for c in keep),
-        curve=[sum(min(c.cmc,6)==n for c in keep) for n in range(7)],lands=40-len(keep))
+        curve=[sum(min(c.cmc,6)==n for c in keep) for n in range(7)],lands=40-len(keep),mox=sum(mox(c) in own for c in keep))

@@ -130,17 +130,18 @@ Le relevé d’Arena peut manquer une étape et ne montre jamais la main adverse
 
 ### Repères pour construire le deck
 
-Sur l’écran de construction d’Arena, Lumen signale les cartes à retirer directement dans la liste. Les cartes à garder n’ont aucun repère.
+Sur l’écran de construction d’Arena, Lumen affiche la note brute de chaque carte et signale celles à retirer.
 
+- **Note brute** · la valeur de la carte seule, comme pendant le draft. Dans la liste, elle prend la place du « 1x ». Dans le pool, à gauche, elle est posée au-dessus du titre. **≈** signale une estimation, sans résultat de parties.
 - **Rouge ✕** · hors de tes deux couleurs.
 - **Orange ✕** · jouable mais en trop, avec sa note pour ton deck.
 - **Bleu ⇄** · un terrain de base fait mieux que ce terrain.
 - **Jaune ?** · les deux dernières places, à discuter.
 - **En bas** · le nombre de cartes encore à retirer pour arriver à 40.
 
-Le journal d’Arena n’indique pas où en est la liste. Lumen copie donc la zone de la liste et la lit avec la reconnaissance de texte de Windows, sur ce PC, environ trois fois par seconde. L’image va dans `%LOCALAPPDATA%\Lumen-MTGA\liste.bmp`, effacée à la sortie de l’écran, et n’est jamais envoyée. Un nom mal lu laisse la carte sans repère. Le bouton des notes de draft coupe aussi ces repères.
+Le journal d’Arena n’indique pas où en est la liste. Lumen copie donc la liste et le pool et les lit avec la reconnaissance de texte de Windows, sur ce PC, environ deux fois par seconde. L’image va dans `%LOCALAPPDATA%\Lumen-MTGA\liste.bmp`, effacée à la sortie de l’écran, et n’est jamais envoyée. Un nom mal lu ou caché laisse la carte sans repère. Les terrains de base n’ont pas de note. Le bouton des notes de draft coupe aussi ces repères.
 
-Le tri garde les 23 sorts les mieux notés dans tes deux couleurs. Il ne compte pas l’équilibre de la courbe et ne propose pas de troisième couleur.
+Le tri garde les 23 sorts les mieux notés dans tes deux couleurs, pour 17 terrains. Un Mox Pearl, Sapphire, Jet, Ruby ou Emerald de tes couleurs compte comme un terrain : 24 sorts avec lui, et 16 terrains. Il ne compte pas l’équilibre de la courbe et ne propose pas de troisième couleur.
 
 Tests avec `python -m unittest test_commentaire test_lecture`, sans Claude ni Ollama.
 

@@ -53,6 +53,27 @@ class Trim(unittest.TestCase):
             self.assertEqual(c['kind']=='couleur',bool(missing(card,pair)),c['en'])
             self.assertEqual(bool(c['tag']),bool(c['kind']))
         self.assertLessEqual(sum(c['kind']=='limite' for c in t['cards']),2)
+    def test_raw_scores(self):
+        from extract import db
+        island=db.execute("select c.GrpId from Cards c join Localizations_enUS l on l.LocId=c.TitleId where l.Formatted=1 and c.IsPrimaryCard=1 and l.Loc='Island'").fetchone()[0]
+        t=construction.trim(POOL+(island,),s.event)
+        for c in t['cards']:
+            if c['en']=='Island':self.assertEqual(c['raw'],'')
+            else:self.assertEqual(c['raw'].lstrip('≈'),commentaire.number(max(0,min(10,commentaire.note(s.event,lookup(c['id']))))),c['en'])
+    def test_a_mox_of_your_colours_is_a_land(self):
+        from extract import db
+        find=lambda name:lookup(db.execute('select c.GrpId from Cards c join Localizations_enUS l on l.LocId=c.TitleId where l.Formatted=1 and c.IsPrimaryCard=1 and l.Loc=?',(name,)).fetchone()[0])
+        moxen=dict(W='Mox Pearl',U='Mox Sapphire',B='Mox Jet',R='Mox Ruby',G='Mox Emerald')
+        for k,name in moxen.items():self.assertEqual(construction.mox(find(name)),k)
+        # Ceux qui demandent une condition ne remplacent pas un terrain, ni les autres accélérations.
+        for name in ('Chrome Mox','Mox Diamond','Mox Opal','Sol Ring','Mana Crypt','Island'):self.assertEqual(construction.mox(find(name)),'',name)
+        pool=tuple(n for n in POOL if not construction.mox(lookup(n)));pair=commentaire.State(s.event,pool).pair
+        fill=next(c['id'] for c in construction.trim(pool,s.event)['cards'] if not c['land'] and not c['kind'])
+        pool+=(fill,)*25
+        plain=construction.trim(pool,s.event);self.assertEqual((plain['spells'],plain['lands'],plain['mox']),(23,17,0))
+        for k,name in moxen.items():
+            t=construction.trim(pool+(find(name).id,),s.event)
+            self.assertEqual((t['spells'],t['lands'],t['mox']),(24,16,1) if k in pair else (23,17,0),name)
     def test_no_colours_no_advice(self):
         self.assertIsNone(construction.trim((),s.event))
     def test_lands(self):
@@ -77,6 +98,30 @@ class Marks(unittest.TestCase):
     def test_only_marked_rows(self):
         rows=[dict(text=c['en'],y=100+50*i) for i,c in enumerate(CARDS)]
         self.assertEqual([(y,c['id']) for y,c in coupes.marks(rows,CARDS)],[(200,2),(250,3),(300,4)])
+    def test_pool_titles(self):
+        H=1153;line=lambda text,x,y,h=13:dict(text=text,x=x,y=y,h=h)
+        cards=[c|dict(raw='5,0') for c in CARDS]
+        rows=[line('Mana Crypt',72,100),line('Artifact',72,300),line('Salt Vampire',380,100),line('Creature - Vampire',384,298),
+            # Nom cité dans un texte de règles, titre de la carte agrandie, lecture trop courte, puis carte absente du pool.
+            line('Expedition Map',690,330,11),line('and draw a card.',691,345,11),line('Dauthi Voidwalker',1163,120,25),line('Mal',990,100),line('Island',1302,100)]
+        self.assertEqual([(x,y,k['id']) for x,y,k in coupes.titles(rows,cards,H)],[(72,100,0),(380,100,4)])
+        self.assertEqual(coupes.titles(rows,CARDS,H),())
+    def test_drawing_scores(self):
+        W,H=2050,1153;y=coupes.zone(W,H)[1]
+        kept,cut,twice=CARDS[0]|dict(raw='≈8,8'),CARDS[2]|dict(raw='5,1'),CARDS[1]|dict(raw='6,0',copies=2)
+        with medaillon.Sheet(W,H) as sheet:
+            coupes.paint(sheet,((100,kept),(200,cut),(300,twice)),None,False,((400,500,kept),));raw=sheet.pixels()
+        alpha=lambda x,y:raw[(int(y)*W+int(x))*4+3];left=W-coupes.ROW[0]*H
+        for row in (100,200):self.assertTrue(alpha(left+30,y+row))
+        # Deux exemplaires : le nombre écrit par Arena reste visible, la note passe à gauche.
+        self.assertEqual(alpha(left+24,y+300),0);self.assertTrue(alpha(left-20,y+300))
+        for row in (100,200,300):
+            for x in (.30,.2,.1,.03):self.assertEqual(alpha(W-x*H,y+row),0)
+        self.assertTrue(alpha(430,500-.0265*H))
+        for x in (400,430,470):self.assertEqual(alpha(x,500),0)
+    def test_pool_stays_clear_of_the_list(self):
+        for W,H in ((2050,1153),(1454,1153),(2560,1440)):
+            x,_,w,_=coupes.shelf(W,H);self.assertLess(x+w,W-coupes.ROW[0]*H)
     def test_drawing(self):
         W,H=2050,1153
         with medaillon.Sheet(W,H) as sheet:

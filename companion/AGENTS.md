@@ -29,11 +29,11 @@ Le [site local](http://127.0.0.1:17436/) et le [panneau](http://127.0.0.1:17436/
 | flux.py, stats/flux/ | Lecture de table en cube : retours, cartes tardives, couleur qui passe. Indices affichés sans effet sur le classement |
 | commentaire.py | Commentaire calculé du draft, réactions, bilans et dossier de faits remis à l’IA. Ne regarde que les boosters et choix déjà passés |
 | lecture.py | Lecture d’ensemble du draft pour le bandeau. Une remarque au plus par choix, jamais répétée, fondée sur le passé seulement |
-| construction.py | Listes possibles et tri du pool : cartes à retirer avec leur raison |
+| construction.py | Listes possibles et tri du pool : cartes à retirer avec leur raison, note brute. Un Mox des couleurs du deck compte comme un terrain |
 | extract.py | Base de cartes d’Arena en lecture seule. Noms en anglais partout, comme le client du joueur, règles en français. Card.fr garde le nom français pour le site et la lecture d’écran |
 | guide.py | Brief du deck validé dans Arena (tracking.Tail.course) : calcul local, demande à Claude en deux temps, contrôle point par point, rappels en partie |
 | revue.py | Bilan d’une partie finie : relevé tour par tour, faits calculés, demande à Claude en deux temps, contrôle point par point. Aucune erreur à revoir est une réponse normale. Les conseils du coach viennent d’echanges.during ; ne jamais reprocher au joueur d’avoir suivi l’un d’eux |
-| coupes.py | Repères sur la liste du deck dans Arena. Copie de la zone par PrintWindow, lecture par l’OCR de Windows dans un processus PowerShell, sans envoi |
+| coupes.py | Notes brutes et repères sur la liste du deck et le pool dans Arena. Copie des deux zones par PrintWindow, lecture par l’OCR de Windows dans un processus PowerShell, sans envoi |
 | narration.py | Récit du draft terminé, écrit par Claude CLI ou par Ollama, contrôle des textes, ouverture et fermeture du modèle. Dossier et contrôle sur le thread propriétaire, appels au modèle sur un thread à part |
 | incrustation.py, medaillon.py, ruban.py | Notes posées sur les cartes du draft et bandeau. Dessin GDI+ sans dépendance. Fenêtre transparente aux clics, ordre du booster d’après la base de cartes, calage en deux clics. Aucune lecture de la mémoire d’Arena |
 | cube.py, resume_cube.py, stats/cube/ | Main de départ et risques par famille en partie de Powered Cube. resume_cube.py refait le résumé et demande numpy |

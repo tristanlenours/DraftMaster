@@ -208,7 +208,7 @@ async function followReview(id){
 function trimHtml(v){
  if(!v.cards)return ''
  const groups=KINDS.map(([k,t])=>[t,v.cards.filter(c=>c.kind===k),k]).filter(([,a])=>a.length),out=v.cards.filter(c=>['couleur','faible'].includes(c.kind)).length
- return pane(cap('Ton deck en '+v.colors)+`<h2>${v.spells} sorts, ${v.lands} terrains</h2>`+`<small>${v.creatures} créatures · ${v.early} à deux manas ou moins · ${v.answers} réponses</small>`+curveHtml(v.curve)+(v.missing?`<div class="focus">Il te manque ${v.missing} sort${v.missing>1?'s':''} dans ces couleurs. Garde les meilleures cartes d’une troisième couleur.</div>`:''))+
+ return pane(cap('Ton deck en '+v.colors)+`<h2>${v.spells} sorts, ${v.lands} terrains</h2>`+(v.mox?`<small>${v.mox>1?v.mox+' Mox de tes couleurs comptent chacun':'Un Mox de tes couleurs compte'} comme un terrain</small>`:'')+`<small>${v.creatures} créatures · ${v.early} à deux manas ou moins · ${v.answers} réponses</small>`+curveHtml(v.curve)+(v.missing?`<div class="focus">Il te manque ${v.missing} sort${v.missing>1?'s':''} dans ces couleurs. Garde les meilleures cartes d’une troisième couleur.</div>`:''))+
  pane(cap('À retirer · '+out)+groups.map(([t,a,k])=>`<details class="cut ${k}" ${k==='faible'||k==='limite'?'open':''}><summary>${esc(t)} · ${a.length}</summary><div class="deck">${a.map(c=>`<button class="card" data-a="card" data-v="${c.id}">${esc(c.en)}<small>${esc(c.why)}</small></button>`).join('')}</div></details>`).join('')+'<small>Les mêmes repères s’affichent sur la liste d’Arena pendant la construction.</small>')
 }
 function bilanHtml(d){

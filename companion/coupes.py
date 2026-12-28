@@ -5,6 +5,7 @@ sur ce PC. Seule la zone de la liste est copiée, dans un fichier temporaire eff
 import ctypes as c
 from ctypes import wintypes as w
 import difflib,json,re,struct,subprocess,threading,unicodedata
+from collections import Counter
 from functools import lru_cache
 from incrustation import Layer,U,client,cursor
 
@@ -14,6 +15,10 @@ ROW=(.379,.015)
 TOP,BOTTOM=.095,.895
 HEIGHT=.040
 PAUSE=.25
+# Cartes du pool, à gauche de la liste. Un titre plus grand est celui de la carte agrandie sous la souris.
+POOL=(.17,.95)
+TITLE=(.007,.0165)
+CLEAR=.09
 SURE=.75
 STYLE=dict(couleur=('#ff7a6b','#3a1512','#ffd9d3','✕'),faible=('#ffb45e','#33210c','#ffe6c4','✕'),terrain=('#8fb7d6','#12263a','#dcecfa','⇄'),limite=('#ffe08a','#2f2608','#fff3cc','?'))
 
@@ -36,9 +41,9 @@ while($path=[Console]::In.ReadLine()){
    $bitmap=Wait-Op ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
    $read=Wait-Op ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
    foreach($line in $read.Lines){
-    $top=1e9;$low=0
-    foreach($word in $line.Words){$b=$word.BoundingRect;$top=[Math]::Min($top,$b.Y);$low=[Math]::Max($low,$b.Y+$b.Height)}
-    $null=$rows.Add(@{text=$line.Text;y=($top+$low)/2})
+    $top=1e9;$low=0;$left=1e9
+    foreach($word in $line.Words){$b=$word.BoundingRect;$top=[Math]::Min($top,$b.Y);$low=[Math]::Max($low,$b.Y+$b.Height);$left=[Math]::Min($left,$b.X)}
+    $null=$rows.Add(@{text=$line.Text;x=$left;y=($top+$low)/2;h=$low-$top})
    }
   }finally{$file.Dispose()}
  }catch{}
@@ -64,8 +69,18 @@ def total(rows):
         if m:=re.search(r'(\d{1,3})\s*/\s*40\b',r['text']):return int(m[1])
 
 def marks(rows,cards):
-    """Lignes à signaler : (hauteur en part de la zone lue, carte). Les cartes à garder restent sans repère."""
-    return tuple((r['y'],card) for r in rows if (card:=match(r['text'],cards)) and card['kind'])
+    """Lignes à annoter : (hauteur dans la zone lue, carte). Une carte sans note ni conseil reste sans repère."""
+    return tuple((r['y'],card) for r in rows if (card:=match(r['text'],cards)) and (card['kind'] or card.get('raw')))
+
+def titles(rows,cards,height):
+    """Titres des cartes du pool : (gauche, hauteur, carte). Un titre a l’illustration sous lui, jamais une autre ligne de texte."""
+    out=[]
+    for r in rows:
+        if not TITLE[0]*height<=r['h']<=TITLE[1]*height or len(letters(r['text']))<4:continue
+        if any(0<o['y']-r['y']<CLEAR*height and abs(o['x']-r['x'])<.05*height for o in rows if o is not r):continue
+        card=match(r['text'],cards)
+        if card and card.get('raw'):out.append((r['x'],r['y'],card))
+    return tuple(out)
 
 def verdict(n):
     if n is None:return ''
@@ -73,6 +88,9 @@ def verdict(n):
 
 def zone(width,height):
     return round(width-NAMES[0]*height),round(TOP*height),round((NAMES[0]-NAMES[1])*height),round((BOTTOM-TOP)*height)
+def shelf(width,height):
+    """Zone des cartes du pool."""
+    return 0,round(POOL[0]*height),max(1,round(width-(ROW[0]+.01)*height)),round((POOL[1]-POOL[0])*height)
 
 G=c.WinDLL('gdi32')
 P=c.c_void_p
@@ -114,13 +132,14 @@ class Reader:
         self.path=path
         self.goal=None
         self.rows=None
+        self.pool=()
         self.proc=None
         self.wake=threading.Event()
         threading.Thread(target=self.work,daemon=True).start()
     def aim(self,goal):
         """goal : (fenêtre, largeur, hauteur), ou None pour s’arrêter."""
         if goal==self.goal:return
-        self.goal,self.rows=goal,None
+        self.goal,self.rows,self.pool=goal,None,()
         self.wake.set()
     def work(self):
         while True:
@@ -130,16 +149,19 @@ class Reader:
                 self.wake.wait()
                 self.wake.clear()
                 continue
-            try:rows=self.read(goal)
+            try:
+                rows=self.read(goal)
+                # Le pool n’est lu que sur l’écran d’un deck de 40.
+                pool=self.read(goal,shelf) or () if rows and total(rows) is not None else ()
             except (OSError,ValueError):
                 self.close()
-                rows=None
-            if goal==self.goal:self.rows=rows
+                rows,pool=None,()
+            if goal==self.goal:self.rows,self.pool=rows,pool
             self.wake.wait(PAUSE if rows is not None else 2)
             self.wake.clear()
-    def read(self,goal):
+    def read(self,goal,where=zone):
         hwnd,*size=goal
-        image=snapshot(hwnd,size,zone(*size))
+        image=snapshot(hwnd,size,where(*size))
         if not image:return None
         self.path.write_bytes(image)
         return self.ask()
@@ -163,19 +185,33 @@ class Reader:
                 except OSError:pass
         self.path.unlink(missing_ok=True)
 
-def paint(sheet,found,count,reasons=True):
-    """Contour et signe sur la ligne, raison à gauche de la liste."""
+PLAIN=('#4a6478','#0d1824','#eaf4fb')
+def paint(sheet,found,count,reasons=True,pool=()):
+    """Dans la liste : note brute à la place du « 1x », contour, signe et raison des cartes à retirer. Dans le pool : note brute sur le bord haut."""
     width,height=sheet.width,sheet.height
     _,top,_,_=zone(width,height)
     left,right=width-ROW[0]*height,width-ROW[1]*height
     tall,size=HEIGHT*height,max(10,.0145*height)
     for y,card in found:
-        edge,fill,ink,sign=STYLE[card['kind']]
-        middle=top+y
-        sheet.box(left,middle-tall/2,right-left,tall,tall*.4,edge=edge,thick=max(2,.0026*height))
-        sheet.box(left,middle-tall/2,tall*1.05,tall,tall*.4,fill=fill,edge=edge,thick=max(1,.0015*height),alpha=240)
-        sheet.text(left+tall*.52,middle,sign,size*1.25,edge)
-        if reasons:sheet.pill(left-size*.6-(sheet.breadth(card['tag'],size)+size*.7)/2,middle,card['tag'],size,ink,fill,edge)
+        raw,marked=card.get('raw'),card['kind']
+        edge,fill,ink,sign=STYLE[marked] if marked else (*PLAIN,'')
+        middle,lead=top+y,left
+        if marked:sheet.box(left,middle-tall/2,right-left,tall,tall*.4,edge=edge,thick=max(2,.0026*height))
+        # Le nombre d’exemplaires reste lisible quand le pool en contient plusieurs : la note passe à gauche.
+        if raw and card.get('copies',1)>1:lead-=size*.4+sheet.pill(left-size*.4-(sheet.breadth(raw,size)+size*.7)/2,middle,raw,size,ink,fill,edge)
+        elif raw or marked:sheet.box(left,middle-tall/2,tall*1.05,tall,tall*.4,fill=fill,edge=edge,thick=max(1,.0015*height),alpha=240)
+        if raw and card.get('copies',1)==1:
+            sheet.text(left+tall*(.6 if marked else .52),middle,raw,size*1.05,ink)
+            if marked:
+                r=tall*.27
+                sheet.box(left-r*1.5,middle-r,2*r,2*r,r,fill=fill,edge=edge,thick=max(1,.0015*height),alpha=255)
+                sheet.text(left-r*.5,middle,sign,size*.9,edge)
+                lead-=r*1.5
+        elif marked and not raw:sheet.text(left+tall*.52,middle,sign,size*1.25,edge)
+        if marked and reasons:sheet.pill(lead-size*.6-(sheet.breadth(card['tag'],size)+size*.7)/2,middle,card['tag'],size,ink,fill,edge)
+    for x,y,card in pool:
+        text='brut '+card['raw']
+        sheet.pill(x+(sheet.breadth(text,size)+size*.7)/2,y-.0265*height,text,size,PLAIN[2],PLAIN[1],PLAIN[0],245)
     if text:=verdict(count):
         good=count==40
         big=size*1.15
@@ -200,8 +236,12 @@ class Marks:
         # Sans le compteur sur 40, ce n’est pas la liste du draft.
         if count is None:return self.layer.hide()
         # Arrondi : un pixel d’écart entre deux lectures ne redessine rien.
+        held=Counter(k['id'] for k in cards)
+        cards=[k|dict(copies=held[k['id']]) for k in cards]
         found=tuple((round(y/3)*3,card) for y,card in marks(rows,cards))
+        down=shelf(*area[2:])[1]
+        pool=tuple((round(x/3)*3,down+round(y/3)*3,card) for x,y,card in titles(self.reader.pool,cards,area[3]))
         x,_=cursor()
         # Sur la liste, Arena agrandit la carte survolée à gauche : la raison lui laisse la place.
         over=x-area[0]>area[2]-ROW[0]*area[3]
-        self.layer.put(area,(count,over,tuple((y,k['id']) for y,k in found)),lambda sheet:paint(sheet,found,count,not over))
+        self.layer.put(area,(count,over,tuple((y,k['id']) for y,k in found),tuple((x,y,k['id']) for x,y,k in pool)),lambda sheet:paint(sheet,found,count,not over,pool))
