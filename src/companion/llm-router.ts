@@ -21,6 +21,18 @@ export interface LlmResponse<T> {
   model?: string;
   rawText?: string;
   error?: string;
+  /** The answer came without thinking, because thinking took too long. */
+  hurried?: boolean;
+}
+
+export interface LlmTextOptions {
+  readonly maxTokens?: number;
+  /** Lets the model think before answering: slower, better on multi-step questions. */
+  readonly reasoning?: "low" | "medium" | "high";
+  /** With `reasoning`: past this wait, a direct answer is asked too and the first one wins. */
+  readonly hurryAfterMs?: number;
+  /** Only the primary model sees it; the backup answers from the text alone. */
+  readonly image?: { readonly url: string; readonly caption: string };
 }
 
 export type LlmJsonProfile = "default" | "final-deck-coach@2" | "draft-pick@1";
@@ -287,14 +299,57 @@ export class LlmRouter {
   public async generateText(
     systemPrompt: string,
     userPrompt: string,
-    options?: { maxTokens?: number },
+    options?: LlmTextOptions,
   ): Promise<LlmResponse<string>> {
-    return this.firstAnswer(
+    const pace = { hurried: false };
+    const answer = await this.firstAnswer(
       this.attempts(
-        () => this.callOpenRouterText(systemPrompt, userPrompt, options?.maxTokens),
+        async () => {
+          if (!options?.reasoning || options.hurryAfterMs === undefined)
+            return this.callOpenRouterText(systemPrompt, userPrompt, options);
+          const reply = await this.thinkOrHurry(systemPrompt, userPrompt, options);
+          pace.hurried = reply.hurried;
+          return reply.text;
+        },
         () => this.callGeminiText(systemPrompt, userPrompt),
       ),
     );
+    return pace.hurried ? { ...answer, hurried: true } : answer;
+  }
+
+  /** Thinking time varies tenfold between hosts: past the wait, a direct answer races it. */
+  private async thinkOrHurry(
+    systemPrompt: string,
+    userPrompt: string,
+    options: LlmTextOptions,
+  ): Promise<{ readonly text: string | null; readonly hurried: boolean }> {
+    const loser = new AbortController();
+    const ask = (request: LlmTextOptions, hurried: boolean) =>
+      this.callOpenRouterText(systemPrompt, userPrompt, request, loser.signal).then((text) => ({
+        text,
+        hurried,
+      }));
+    const thinking = ask(options, false);
+    let timer: NodeJS.Timeout | undefined;
+    const early = await Promise.race([
+      thinking,
+      new Promise<null>((resolve) => {
+        timer = setTimeout(() => {
+          resolve(null);
+        }, options.hurryAfterMs);
+      }),
+    ]);
+    clearTimeout(timer);
+    if (early?.text) return early;
+    const quick = ask({ maxTokens: 2000, ...(options.image ? { image: options.image } : {}) }, true);
+    const filled = async (reply: typeof thinking) => {
+      const answer = await reply;
+      if (!answer.text) throw new Error("empty answer");
+      return answer;
+    };
+    const winner = await Promise.any([filled(thinking), filled(quick)]).catch(() => null);
+    loser.abort();
+    return winner ?? { text: null, hurried: false };
   }
 
   public async streamChat(
@@ -744,15 +799,25 @@ export class LlmRouter {
   private callOpenRouterText(
     systemPrompt: string,
     userPrompt: string,
-    maxTokens = 6000,
+    { maxTokens = 6000, reasoning, image }: LlmTextOptions = {},
+    signal?: AbortSignal,
   ): Promise<string | null> {
     return new Promise((resolve) => {
       const payload = JSON.stringify({
         model: this.openrouterModel,
         ...fastAnswerOptions(this.openrouterModel),
+        ...(reasoning ? { reasoning: { effort: reasoning } } : {}),
         messages: [
           { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
+          {
+            role: "user",
+            content: image
+              ? [
+                  { type: "text", text: `${userPrompt}\n\n${image.caption}` },
+                  { type: "image_url", image_url: { url: image.url } },
+                ]
+              : userPrompt,
+          },
         ],
         temperature: 0.3,
         max_tokens: maxTokens,
@@ -765,6 +830,7 @@ export class LlmRouter {
           path: "/api/v1/chat/completions",
           method: "POST",
           agent: httpsKeepAliveAgent,
+          ...(signal ? { signal } : {}),
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${this.openrouterKey}`,
@@ -794,7 +860,7 @@ export class LlmRouter {
       req.on("error", () => {
         resolve(null);
       });
-      req.setTimeout(25000, () => {
+      req.setTimeout(reasoning ? 45_000 : 25_000, () => {
         req.destroy();
         resolve(null);
       });
