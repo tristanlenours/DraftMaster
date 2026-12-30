@@ -45,6 +45,16 @@ serveur, avec la clé `service_role`, y accède. Supprimer un joueur supprime to
    lui, seuls les membres du projet Supabase reçoivent un lien de connexion ; les autres joueurs se
    connectent avec leur mot de passe.
 
+### Retours de Veillée
+
+La migration `202612300001_veillee_reports.sql` crée `veillee_reports` et `veillee_images`, avec les
+mêmes comptes et la même règle que Lumen. Le jeu y dépose les parties, les drafts, les notes et les
+pannes de chaque joueur connecté. Pour les relever dans un dossier de ce PC :
+
+```bash
+node --no-warnings --experimental-strip-types scripts/export-veillee.mjs <dossier>
+```
+
 ### Donner accès à un joueur
 
 Le site ne crée aucun compte. Un compte par personne : un compte partagé donnerait à chacun le droit

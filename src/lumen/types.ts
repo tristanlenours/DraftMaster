@@ -1,3 +1,5 @@
+import type { VeilleeReport } from "../veillee/reports.ts";
+
 /** A card as Lumen names it: English name, French name, and whether it is a land. */
 export type LumenCard = readonly [en: string, fr: string, land: 0 | 1];
 
@@ -96,6 +98,8 @@ export interface LumenStore {
   listMatches(playerId: string): Promise<readonly MatchSummary[]>;
   findMatch(playerId: string, id: string): Promise<MatchRecord | null>;
   findReplay(playerId: string, id: string): Promise<string | null>;
+  /** What the Veillée game sent. The same report sent again replaces the earlier one. */
+  saveReport(playerId: string, report: VeilleeReport): Promise<void>;
 }
 
 export interface VerifiedUser {

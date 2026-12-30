@@ -183,6 +183,19 @@ function signInPanel(message) {
 function lumenPanel() {
   const place = status();
   const { devices } = account;
+  const connectGame = button("Connecter Veillée", "btn-quiet", () => {
+    void attempt(place, async () => {
+      const { code } = await api("/pairing", {});
+      place.append(
+        node("p", "matches-code", code),
+        node(
+          "p",
+          "",
+          "Tapez ce code dans Veillée. Il sert une seule fois et expire dans dix minutes. Le jeu vous demandera ensuite ce que vous acceptez d’envoyer ici pour l’améliorer : tout, sans les images, ou rien.",
+        ),
+      );
+    });
+  });
   const connect = button("Connecter Lumen", "btn-quiet", () => {
     void attempt(place, async () => {
       const { code } = await api("/pairing", {});
@@ -212,7 +225,7 @@ function lumenPanel() {
   return node(
     "div",
     "matches-block",
-    node("h3", "", "Lumen, le compagnon Arena"),
+    node("h3", "", "Veillée et Lumen sur vos PC"),
     devices.length > 0
       ? node(
           "ul",
@@ -225,10 +238,15 @@ function lumenPanel() {
             ),
           ),
         )
-      : node("p", "", "Aucun PC connecté. Lumen envoie vos parties une fois terminées."),
+      : node(
+          "p",
+          "",
+          "Aucun PC connecté. Veillée, le jeu, et Lumen, le compagnon Arena, demandent ce compte.",
+        ),
     node(
       "div",
       "matches-row",
+      connectGame,
       connect,
       devices.length > 0
         ? button("Déconnecter mes PC", "btn-quiet", () => {
