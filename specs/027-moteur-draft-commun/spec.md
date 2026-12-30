@@ -3,7 +3,7 @@
 Un seul moteur classe les cartes d’un booster, pour le site et pour Lumen.
 
 **Branche** : `feat/shared-draft-engine`, à créer depuis `main` | **Rédigée le** : 28 décembre 2026 | **Statut** : à valider
-**Issue** : à créer sur GitHub avant tout code (constitution, principe I)
+**Issue** : [tristanlenours/DraftMaster#141](https://github.com/tristanlenours/DraftMaster/issues/141)
 **Demande** : « J’aimerais que le moteur de coaching de draft soit commun. Toujours essayer d’aller vers de la modularité sans réinventer la roue. »
 
 ## Constat

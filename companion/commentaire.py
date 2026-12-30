@@ -5,8 +5,8 @@ from bisect import bisect_left,bisect_right
 from functools import lru_cache
 from pathlib import Path
 import json
-import archetypes,flux,lands
-from coach import NAMES,appraise,lookup,missing,profile
+import archetypes,flux,lands,moteur
+from coach import NAMES,lookup
 from cube import fast
 
 # Repères de construction pour 40 cartes, les mêmes que ceux du classement.
@@ -30,11 +30,9 @@ def rank(n):return 'première' if n==1 else f'{n}e'
 def painted(colors):return '-'.join(NAMES[k] for k in 'WUBRG' if k in colors)
 def also(parts):return ' et '.join([', '.join(parts[:-1]),parts[-1]]) if len(parts)>1 else ''.join(parts)
 
-@lru_cache(maxsize=400)
 def advice(event,pack,pool):
     """Classement détaillé, partagé par le panneau, les incrustations et le commentaire."""
-    cards=[lookup(n) for n in pool]
-    return appraise([lookup(n) for n in pack],cards,lands.load(lands.event_key(event)),archetypes.compass(event,cards))
+    return moteur.rank([lookup(n) for n in pack],[lookup(n) for n in pool],lands.load(lands.event_key(event)),archetypes.guide(event))
 def ranking(event,pack,pool):
     ranked,stats=advice(event,pack,pool)
     return [(a.card,a.score,a.why) for a in ranked],stats
@@ -84,12 +82,11 @@ def kind(c):
 def answer(c):return c.removal or 'contre' in c.tags
 
 class State:
-    """Le deck au moment du choix."""
+    """Le deck au moment du choix. Lève moteur.Down quand le moteur ne répond pas."""
     def __init__(self,event,pool):
         self.cards=[lookup(n) for n in pool]
-        rate=lambda c:note(event,c)
-        data=lands.load(lands.event_key(event))
-        self.pair,self.playable=profile(self.cards,rate if data and data.rated else lambda c:c.power)
+        self.data=lands.load(lands.event_key(event))
+        self.pair,self.playable=moteur.colours(self.cards,self.data)
         self.early=sum(c.creature and c.cmc<=2 for c in self.playable)
         self.answers=sum(answer(c) for c in self.playable)
         self.creatures=sum(c.creature for c in self.playable)
@@ -97,20 +94,7 @@ class State:
         self.duals=sum(c.land and len(set(c.colors)&set(self.pair))>=2 for c in self.cards)
     def outside(self,c):
         """Couleurs demandées que le deck n’a pas encore."""
-        return missing(c,self.pair) if self.pair else ''
-    def role(self,c):
-        """Ce que la carte apporte à ce deck, ou rien si l’apport n’est pas net."""
-        if c.land:
-            n=len(set(c.colors)&set(self.pair))
-            return 'elle relie tes deux couleurs' if n>=2 else ''
-        if self.outside(c):return ''
-        if answer(c) and self.answers<ANSWERS:return f'ta {rank(self.answers+1)} réponse'
-        if c.creature and c.cmc<=2 and self.early<EARLY:return f'ta {rank(self.early+1)} créature à deux manas ou moins'
-        for a,b,text in [('blink','arrivée','elle rejoue des effets d’arrivée comme'),('arrivée','blink','son arrivée se rejoue avec'),('équipement','jetons','elle trouve des porteurs avec'),
-                         ('jetons','équipement','ses jetons portent'),('jetons','sacrifice','ses jetons nourrissent'),('sacrifice','jetons','elle se nourrit des jetons de'),('attaque','jetons','elle renforce les jetons de'),('flashback','sort','elle rejoue un sort comme')]:
-            if a in c.tags and (ally:=next((x for x in self.playable if b in x.tags and x.en!=c.en),None)):return f'{text} {ally.name}'
-        if c.creature and len(self.playable)>7 and self.creatures<len(self.playable)*.5:return 'une menace de plus, et tu en manques'
-        return ''
+        return moteur.outside(c,self.cards,self.data) if self.pair else ''
 
 def odds(event,packs,k,c):
     """Chance habituelle de voir cette carte à ce choix, si elle est rare et bonne. None sinon."""
@@ -127,57 +111,33 @@ def strongest(event,ranked):
     best=max((c for c,_,_ in ranked if c.en),key=lambda c:note(event,c),default=None)
     return best if best and best.id!=ranked[0][0].id and note(event,best)>=note(event,ranked[0][0])+.3 else None
 
-def versus(event,s,a,b):
-    """Ce que b apporte et que a n’a pas, puis l’inverse."""
-    def traits(c):
-        out=[]
-        if answer(c):out.append('une réponse')
-        if c.creature and c.cmc<=2:out.append('un départ rapide')
-        if 'pioche' in c.tags:out.append('de la pioche')
-        if 'jetons' in c.tags:out.append('plusieurs corps')
-        if c.creature and c.cmc>=4:out.append('une menace de milieu de partie')
-        if c.land and len(set(c.colors)&set(s.pair))>=2:out.append('un mana plus fiable')
-        if not c.colors and not c.land:out.append('une carte jouable partout')
-        return out
-    x,y=traits(a),traits(b)
-    return [t for t in y if t not in x],[t for t in x if t not in y]
-
 def before(event,k,pack,pool,packs=None,rows=None,turn=0):
     """Le conseil avant le choix. turn varie les tournures sans changer le fond."""
     ranked=rows or ranking(event,tuple(pack),tuple(pool))[0]
     if not ranked:return dict(kind='calme',title='En attente',text='En attente du prochain booster.')
+    a,x,why=ranked[0]
+    if why==moteur.OFF:return dict(kind='calme',title=moteur.OFF,text=moteur.SILENT)
     s=State(event,pool)
-    a,x,_=ranked[0]
     if not a.en:return dict(kind='calme',title='Carte inconnue',text='Pas assez de données pour trancher.')
     if len(ranked)==1:
         return dict(kind='calme',title='Dernière carte',text=f'{a.name}, sans choix à faire.'+(' Elle peut quand même entrer dans ton deck.' if not s.outside(a) and not a.land and note(event,a)>=5 else ''))
     b,y,_=ranked[1]
     gap=x-y
     out=s.outside(a)
-    role=s.role(a)
     what=kind(a)
     best=max(note(event,c) for c,_,_ in ranked)
     p=k[1] if k else 0
     rich=richness(event,p,round(best,2)) if k and 1<=p<=9 else None
     gift=odds(event,packs or {},k,a) if k else None
-    first=f'{a.name} : {what}'+(f', {role}' if role and role not in what else '')+'.'
-    gains,losses=versus(event,s,a,b)
-    # L’alternative : ce qu’elle apporte, ce qu’on laisse, ou la couleur qu’elle impose.
-    outb=s.outside(b)
-    if outb and not out:second=f'{b.name} demande du {also([NAMES[c] for c in outb])}, hors de ton deck actuel.'
-    elif gains and losses:second=f'{b.name} donnerait {also(gains[:2])}, mais tu laisserais {also(losses[:2])}.'
-    elif gains:second=f'{b.name} ajouterait {also(gains[:2])}.'
-    elif losses:second=f'Avec {b.name}, tu laisserais {also(losses[:2])}.'
-    elif a.cmc!=b.cmc and not a.land and not b.land:second=f'{b.name} remplit un rôle proche, à {plural(b.cmc,"mana")}.'
-    else:second=f'{b.name} remplit un rôle proche.'
+    first=f'{a.name} · {what}. {why}.'
+    second=f'{b.name} · {ranked[1][2]}.'
     if gift is not None:
         title,mood='Un cadeau','haut'
         lead=[f'Elle n’est encore là que {percent(gift)} du temps à ce stade.',f'À ce choix, on ne la voit que {percent(gift)} du temps.',f'Surprise : {percent(gift)} de chances de la croiser ici.'][turn%3]
         text=f'{first} {lead}'+(f' {second}' if gap<1 else '')
     elif out and len(s.playable)>=5:
         title,mood='Tentation hors couleurs','pari'
-        kept=next((c for c,_,_ in ranked[1:] if not s.outside(c) and not c.land),None)
-        text=f'{a.name} : {what}, mais il faut du {also([NAMES[c] for c in out])}. Tu as déjà {plural(len(s.playable),"carte")} en {painted(s.pair)}.'+(f' Pour rester dans ton deck : {kept.name}.' if kept else ' Rien d’utile pour ton deck ici, donc aucun regret.')
+        text=f'{first} Tu as déjà {plural(len(s.playable),"carte")} en {painted(s.pair)}. {second}'
     elif rich is not None and rich<=.12:
         title,mood='Booster maigre','bas'
         text=[f'Peu de choses ici.',f'Rien d’excitant cette fois.','Un creux, ça arrive.'][turn%3]+f' {first} {second}'
@@ -191,13 +151,16 @@ def before(event,k,pack,pool,packs=None,rows=None,turn=0):
         title,mood='Soigne ton mana','calme'
         text=f'{first} {second}'
     else:
-        title,mood=('Garde tes options' if len(pool)<4 else 'Pour ton deck' if role else 'La plus solide'),'calme'
+        title,mood=('Garde tes options' if len(pool)<4 else 'Pour ton deck'),'calme'
         text=f'{first} {second}'
-    top=strongest(event,ranked)
-    if top and top.name not in text and s.outside(top):text+=f' {top.name} est plus forte seule, mais il faut du {also([NAMES[c] for c in s.outside(top)])}.'
     if a.en in HINTS:text+=' '+HINTS[a.en]
     if not measured(event,a) and lands.load(lands.event_key(event)):text+=' Note estimée, sans statistiques.'
     return dict(kind=mood,title=title,text=text)
+
+def tip(event,k,pack,pool,packs=None):
+    """Le commentaire du choix, même si le moteur s’arrête pendant qu’on l’écrit."""
+    try:return before(event,k,pack,pool,packs)['text']
+    except moteur.Down:return moteur.SILENT
 
 def after(event,k,pack,pool,chosen,packs=None,turn=0):
     """La réaction au choix. Le conseil de Lumen n’est pas la vérité : un écart faible reste un bon choix."""
@@ -210,7 +173,7 @@ def after(event,k,pack,pool,chosen,packs=None,turn=0):
     gap=top-ranked[place][1]
     gift=odds(event,packs or {},k,c)
     out=s.outside(c)
-    gains,losses=versus(event,s,a,c)
+    comparison=f'{c.name} · {ranked[place][2]}. {a.name} · {ranked[0][2]}.'
     data=dict(agree=place==0,alone=len(pack)==1,out=out,card=c.id,best=a.id,gap=round(gap,2),place=place+1,pick=k)
     def done(mood,title,text):
         step=progress(s,t)
@@ -226,14 +189,9 @@ def after(event,k,pack,pool,chosen,packs=None,turn=0):
         table=flux.load(flux.event(event))
         u,v=(table.wheel(a.en,k[1]),table.wheel(c.en,k[1])) if table else (None,None)
         if u is not None and v is not None and u>=.4 and u-v>=.2:return done('haut','Bien joué',f'{c.name} d’abord, et {a.name} revient {percent(u)} du temps.')
-        return done('calme','Ça se défend',f'{c.name} vaut {a.name} à peu de chose près.'+(f' Tu gagnes {also(gains[:2])}.' if gains else ''))
-    raw=note(event,c)-note(event,a)
-    if out and s.pair:
-        if raw>.3:return done('pari','Pari sur la puissance',f'{c.name} est plus forte que {a.name}, mais demande du {also([NAMES[x] for x in out])}. À confirmer vite.')
-        if len(s.playable)>=5:return done('pari','Porte ouverte',f'{c.name} t’emmène vers le {also([NAMES[x] for x in out])}. Je restais en {painted(s.pair)} avec {a.name}.')
-    if c.land:return done('calme','Priorité au mana',f'{c.name} avant {a.name}. Un mana stable se paie, ici en puissance.')
-    if gap<1.5:return done('calme','Autre route',f'{c.name} plutôt que {a.name}.'+(f' Tu gagnes {also(gains[:2])}'+(f' et tu laisses {also(losses[:2])}.' if losses else '.') if gains else f' Tu laisses {also(losses[:2])}.' if losses else ' L’écart reste modéré.'))
-    return done('pari','Je n’aurais pas osé',f'{a.name} me semblait nettement devant {c.name}'+(f', surtout pour {also(losses[:2])}' if losses else '')+'. Si tu as un plan, tiens-le.')
+        return done('calme','Ça se défend',comparison)
+    if out and s.pair:return done('pari','Porte ouverte',comparison)
+    return done('calme' if gap<1.5 else 'pari','Autre route',comparison)
 
 def progress(s,t):
     """Le cap du deck, dit seulement quand il change."""
@@ -364,5 +322,8 @@ def facts(event,packs,picks,current,done=False,said=()):
         if len(ranked)>4:lines.append('AUTRES CARTES : '+', '.join(f'«{c.name}»' for c,_,_ in ranked[4:]))
         _,notes=flux.advise(event,{k:x for k,x in packs.items() if k<=current},current,ranked)
         if notes:lines.append('LECTURE DE TABLE : '+' '.join(notes))
+        ms=moteur.mindset([lookup(n) for n in packs[current]],[lookup(n) for n in pool],lands.load(lands.event_key(event)),archetypes.guide(event))
+        cues=ms.get('signals',[])[:2] if isinstance(ms,dict) else []
+        if cues:lines.append('RÉFLEXES CUBE : '+' ; '.join(f"{c['title']} — {c['message']}" for c in cues))
     if said:lines.append('\nTU AS DÉJÀ DIT (ne pas répéter ces tournures) : '+' / '.join(said[-3:]))
     return '\n'.join(lines),v

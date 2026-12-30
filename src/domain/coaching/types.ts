@@ -1,3 +1,5 @@
+import type { PackCalibration } from "./pack-calibration.ts";
+
 export type MtGColor = "W" | "U" | "B" | "R" | "G";
 
 export interface CardEvaluationInput {
@@ -67,6 +69,8 @@ export interface PackEvaluationContext {
   readonly catalog?: unknown;
   readonly cubeMeta?: unknown;
   readonly synergyProfile?: DeckSynergyProfile | undefined;
+  /** Settings of the evaluation; those of the community cubes when omitted. */
+  readonly calibration?: PackCalibration | undefined;
 }
 
 export type ArchetypeCategory = "aggro" | "midrange" | "control" | "ramp" | "combo";

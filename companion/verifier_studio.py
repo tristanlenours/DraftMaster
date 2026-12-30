@@ -16,6 +16,7 @@ def serve_copy():
     # Ni les réglages de connexion ni le réseau.
     cloud=studio.nuage.Cloud(None)
     cloud.tick=lambda app:None
+    cloud.update_engine=lambda:None
     studio.nuage.Cloud=lambda *args:cloud
     studio.nuage.post=lambda *args,**kw:dict(token='essai',player='Essai')
     studio.assistants.answer=lambda key,*args:'Simulation '+key
@@ -83,11 +84,14 @@ if __name__=='__main__':
             nav('sessions')
             p.wait_for_selector('#sessionPicker')
         if p.locator('#sessionPicker option').count()>1:
+            old=p.query_selector('#sessionPicker')
             p.select_option('#sessionPicker',index=1)
+            p.wait_for_function("old=>!old.isConnected",arg=old)
             p.wait_for_function("location.hash.endsWith(document.querySelector('#sessionPicker').value) && document.querySelector('#sessionPicker').selectedIndex===1")
         target=p.locator('.moment-link').first.get_attribute('data-v').split('/')
         p.locator('.moment-link').first.click()
         p.wait_for_selector('#frame')
+        p.wait_for_function("n=>document.querySelector('#frame')?.value===n",arg=target[-1])
         assert p.input_value('#frame')==target[-1]
         assert 'Tour '+target[-2]+' ·' in p.inner_text('#moment')
         nav('sessions')
@@ -113,6 +117,12 @@ if __name__=='__main__':
         p.select_option('#pick','8')
         p.wait_for_timeout(400)
         assert p.input_value('#pick')=='8'
+        assert p.input_value('#provider')=='deepseek'
+        for key in ('agy','claude','codex'):
+            p.select_option('#provider',key)
+            p.fill('form input','Test draft')
+            p.locator('form button').click()
+            p.get_by_text('Simulation '+key,exact=False).wait_for()
         if p.locator('[data-a=build]').count():
             click('build')
             p.wait_for_selector('#modal[open]')
@@ -138,6 +148,17 @@ if __name__=='__main__':
         p.goto(URL+'/direct')
         p.wait_for_selector('#status')
         p.screenshot(path='panneau.png')
+        chooser=p.get_by_role('combobox',name='Assistant IA')
+        for width in (360,457):
+            p.set_viewport_size(dict(width=width,height=1000))
+            chooser.focus()
+            chooser.press('Home')
+            assert chooser.input_value()=='codex'
+            chooser.press('ArrowDown')
+            assert chooser.input_value()=='agy'
+            assert p.evaluate("document.activeElement.id==='provider' && document.documentElement.scrollWidth<=innerWidth")
+            chooser.press('Tab')
+            assert p.evaluate("document.activeElement.id!=='provider'")
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for key in ('agy','claude','codex'):
             p.select_option('#provider',key)

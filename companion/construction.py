@@ -3,8 +3,8 @@ from itertools import combinations
 from collections import Counter
 import re
 from functools import lru_cache
-from coach import NAMES, appraise, lookup, missing, PALETTE, recommend
-import archetypes, commentaire, lands
+from coach import NAMES, lookup, PALETTE
+import archetypes, commentaire, lands, moteur
 
 BASICS=dict(zip(PALETTE,['Plains','Island','Swamp','Mountain','Forest']))
 
@@ -30,7 +30,8 @@ def build(ids,event):
                 colors=set(pair)
                 spells=[c for c in cards if not c.land and c.en and set(c.colors)<=colors]
                 if len(spells)<22:continue
-                ranked,stats=recommend(spells,spells,data)
+                ranked=[(a.card,a.score,a.why) for a in moteur.rank(spells,spells,data)[0]]
+                if ranked[0][2]==moteur.OFF:raise moteur.Down()
                 def weight(row):
                     c,v,_=row
                     return v+(1.35 if c.creature and c.cmc<=2 else -.65*max(0,c.cmc-3)) if style=='Pression' else v
@@ -90,7 +91,8 @@ def trim(ids,event):
     Rien n’est proposé tant que le deck n’a pas deux couleurs."""
     s=commentaire.State(event,ids)
     if len(s.pair)<2:return None
-    ranked=appraise([lookup(n) for n in ids],s.cards,lands.load(lands.event_key(event)),archetypes.compass(event,s.cards))[0]
+    ranked=commentaire.advice(event,ids,ids)[0]
+    if ranked[0].why==moteur.OFF:raise moteur.Down()
     keep,rows=[],[]
     data=lands.load(lands.event_key(event))
     raw={a.card.id:('≈' if data and data.rated and not data.known(a.card) else '')+commentaire.number(max(0,min(10,a.raw))) for a in ranked if a.card.en and a.card.en not in BASICS.values()}
@@ -99,7 +101,7 @@ def trim(ids,event):
     own=set(s.pair)
     ranked=sorted(ranked,key=lambda a:mox(a.card) not in own)
     room=SPELLS+sum(mox(a.card) in own for a in ranked)
-    playable=sum(not a.card.land and bool(a.card.en) and not missing(a.card,s.pair) for a in ranked)
+    playable=sum(not a.card.land and bool(a.card.en) and not a.out for a in ranked)
     for a in ranked:
         c=a.card
         if not c.en:continue
@@ -110,7 +112,7 @@ def trim(ids,event):
             # Un terrain engagé qui ne donne qu’une couleur fait moins bien qu’un terrain de base.
             elif len(made&set(s.pair))==1 and slow(c):row(c,'terrain','Terrain de base plutôt','Arrive engagé pour une seule de tes couleurs')
             else:row(c)
-        elif out:=missing(c,s.pair):
+        elif out:=a.out:
             asked=' et du '.join(NAMES[k] for k in out)
             row(c,'couleur','Demande du '+asked,'Demande du '+asked)
         elif len(keep)<room:

@@ -43,6 +43,10 @@ _Avoid_: Friend-Bot, qui occupe un siege libre des le depart
 Pick-time assistance for players who know Magic and drafting but need guidance about unfamiliar cards, relative power, and the cube metagame. A session that uses Coaching is ineligible for the Wall of Records and trophies.
 _Avoid_: Draft Helper, hints
 
+**Calibration**:
+Les reglages nommes et versionnes du calcul de la note pour le deck, par exemple `community-cubes@1` pour le site et `arena-powered@1` pour Lumen. Le calcul lui-meme est commun.
+_Avoid_: moteur, algorithme
+
 **Draft accompagné**:
 A Solo Draft Coach session with Coaching enabled. Its result remains in personal history with an assisted marker but cannot unlock trophies or enter the Wall of Records.
 _Avoid_: Training draft, beginner draft, Assisted Draft

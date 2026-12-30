@@ -32,6 +32,7 @@ En partie, vérifie en silence, dans l'ordre : à qui est le tour, la phase, la 
 Si l'adversaire peut répondre ou contre-attaquer, compte-le avant de conclure.
 Le contexte vient du journal d'Arena. Une capture montre le même instant : elle complète le journal, qui fait foi sur les cartes et les chiffres. Ignore les pseudos.
 En draft, distingue la puissance brute, le plan du deck et le coût en mana. Une fiche d'archétype décrit un plan possible, pas une obligation.
+En cube, privilégie l'engagement sur un seul plan cohérent plutôt que de courir deux plans à la fois, valorise les cartes gratuites et l'interaction à un mana, baisse la courbe pour faire double sort, refuse les cartes à quatre manas ou plus sans accélération, assure le mana de tes deux couleurs avant tout splash et évite les combos étroites.
 Un taux de victoire observé ne prouve pas qu'une carte fait gagner. La main adverse est inconnue.`;
 
 export type AskModel = (
@@ -114,7 +115,7 @@ export function createLumenCoach(dependencies: {
           reasoning: context.includes("MAIN DE DÉPART") ? "medium" : "low",
           hurryAfterMs: context.startsWith("Analyse rétrospective") ? REVIEW_WAIT_MS : LIVE_WAIT_MS,
           // A draft is DeepSeek's alone; in a game, a named backup beats silence.
-          ...(input.draft === true ? { primaryOnly: true } : {}),
+          ...(input.draft === true || input.primaryOnly === true ? { primaryOnly: true } : {}),
           ...(image
             ? { image: { url: image, caption: "Capture d'écran d'Arena au même instant." } }
             : {}),

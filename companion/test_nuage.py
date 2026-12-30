@@ -79,6 +79,22 @@ class Sync(unittest.TestCase):
     def test_nothing_leaves_during_a_game(self):
         self.link()
         self.assertFalse(self.run_once(studio([game()],playing=True)).called)
+    def test_draft_waits_for_its_colours(self):
+        self.link()
+        with mock.patch.object(nuage.moteur,'colours',side_effect=nuage.moteur.Down):
+            post=self.run_once(studio([game(),draft()]),return_value=dict(ok=True))
+            self.assertEqual([m['kind'] for m in post.call_args[0][2]['matches']],['game'])
+        post=self.run_once(studio([game(),draft()]),return_value=dict(ok=True))
+        self.assertEqual([m['kind'] for m in post.call_args[0][2]['matches']],['draft'])
+    def test_full_batch_of_pending_drafts_does_not_block_a_game(self):
+        self.link()
+        s=studio([game('f'*32)]+[draft('%032x'%n) for n in range(10)])
+        with mock.patch.object(nuage.moteur,'colours',side_effect=nuage.moteur.Down):
+            post=self.run_once(s,return_value=dict(ok=True))
+            self.assertEqual([m['kind'] for m in post.call_args.args[2]['matches']],['game'])
+            self.assertFalse(self.run_once(s).called)
+        post=self.run_once(s,return_value=dict(ok=True))
+        self.assertEqual([m['kind'] for m in post.call_args.args[2]['matches']],['draft']*10)
     def test_sent_and_remembered(self):
         self.link()
         post=self.run_once(studio([game(),draft()]),return_value=dict(saved=2))
@@ -112,10 +128,20 @@ class Sync(unittest.TestCase):
         self.assertEqual(post.call_args.args[1:4],('/write',dict(kind='deck',facts='faits',hint='indice'),'t'))
         for status,said in ((404,'mis à jour'),(429,'Limite'),(401,'Reconnecte')):
             with mock.patch.object(nuage,'post',side_effect=nuage.Refused('Limite',status)),self.assertRaisesRegex(nuage.Refused,said):self.cloud.write('deck','faits')
-    def test_draft_question_is_for_deepseek_only(self):
+    def test_engine_check_needs_a_link_and_never_uses_an_account_token(self):
+        with mock.patch.object(nuage.threading,'Thread') as thread:
+            self.cloud.update_engine()
+            thread.assert_not_called()
+            self.link()
+            self.cloud.update_engine()
+            with mock.patch.object(nuage.serveur,'node',return_value='node'),mock.patch.object(nuage.subprocess,'run') as command:
+                thread.call_args.kwargs['target']()
+                self.assertEqual(command.call_args.args[0],['node',str(nuage.serveur.ROOT/'mtgcoachdraft/update.mjs')])
+    def test_cloud_question_requests_only_deepseek(self):
         self.link()
         with mock.patch.object(nuage,'post',return_value=dict(answer='Prends-la.',provider='DeepSeek')) as post:
             self.cloud.ask('','?',[],draft=True);self.cloud.ask('','?',[])
+        self.assertTrue(all(c.args[2]['primaryOnly'] for c in post.call_args_list))
         self.assertEqual([c.args[2].get('draft') for c in post.call_args_list],[True,None])
     def test_account_closed_from_the_site(self):
         self.link()

@@ -9,9 +9,14 @@ Cube singleton de 540 cartes avec le Power Nine. Les départs à deux ou trois m
 ## Principes
 
 - Le mana rapide et incolore (Black Lotus, Mox, Sol Ring, Mana Crypt) va dans tous les decks et se prend avant presque tout le reste.
+- S'engager vite dans un plan cohérent paie plus que de rester ouvert trop longtemps : courir deux plans à la fois dilue le deck et laisse à l'adversaire le temps de revenir.
+- Les cartes gratuites ou sans coût d'opportunité (artefacts à 0 mana, sorts alternatifs gratuits, terrains utilitaires) fluidifient le deck, nourrissent les synergies et facilitent le double sort.
+- L'interaction à un mana surclasse souvent un tour trois ou quatre ordinaire : commencer à jouer seulement au tour trois coûte cher en cube.
+- Respecte la courbe pour faire double sort : n'empile pas les cartes à quatre manas ou plus sans accélération, et ne paie pas cher des tours trois facilement remplaçables.
 - Un plan agressif vise quatre à six menaces à un mana et 16 terrains. Un plan lent a besoin de réponses à un ou deux manas pour survivre.
-- Une combo demande trois fonctions : les pièces, un moyen de les trouver et un plan de secours. Une pièce isolée ne vaut rien.
-- Les fetchlands et les bilands se prennent tôt dans le deuxième booster dès que deux couleurs sont établies.
+- Assure les fetchlands et les bilands non engagés de tes deux couleurs principales avant tout splash.
+- Une combo demande trois fonctions : les pièces, un moyen de les trouver et un plan de secours. Évite les combos étroites et les cartes faibles qui ne servent qu'une seule autre carte.
+- En début de booster, sécurise ce que toute la table convoite (mana rapide, fetchlands, cartes gratuites, interactions à un mana) et laisse tourner les cartes lourdes ou de niche.
 - Les cartes ajoutées en décembre 2026 n'ont pas de statistiques : leur valeur est un jugement, pas une mesure.
 
 ## Archétypes

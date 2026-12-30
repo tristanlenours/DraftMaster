@@ -2,7 +2,7 @@
 import tempfile,unittest
 from pathlib import Path
 import commentaire,construction,coupes,flux,lecture,medaillon,studio
-from coach import lookup,missing
+from coach import lookup
 from overlay import demo_session
 from parcours import Archive
 from tracking import Session
@@ -44,13 +44,13 @@ class Ribbon(unittest.TestCase):
 class Trim(unittest.TestCase):
     def test_forty_cards_two_colours(self):
         t=construction.trim(POOL,s.event)
-        pair=commentaire.State(s.event,POOL).pair
+        state=commentaire.State(s.event,POOL)
         self.assertEqual(sorted(c['id'] for c in t['cards']),sorted(POOL))
         self.assertEqual(t['spells']+t['lands'],40);self.assertEqual(sum(t['curve']),t['spells'])
         for c in t['cards']:
             card=lookup(c['id'])
             if card.land:continue
-            self.assertEqual(c['kind']=='couleur',bool(missing(card,pair)),c['en'])
+            self.assertEqual(c['kind']=='couleur',bool(state.outside(card)),c['en'])
             self.assertEqual(bool(c['tag']),bool(c['kind']))
         self.assertLessEqual(sum(c['kind']=='limite' for c in t['cards']),2)
     def test_raw_scores(self):

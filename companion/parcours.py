@@ -3,7 +3,8 @@ import sqlite3,json,re,hashlib,time
 from pathlib import Path
 from collections import Counter
 from datetime import datetime
-from coach import lookup,profile
+from coach import lookup
+import moteur
 from extract import event
 from discussion import Chat,Context
 from replay import Replay,settle
@@ -227,7 +228,8 @@ def signals(r):
     if r['kind']=='draft':
         if not r['done']:return {}
         pool=list(map(lookup,picks(r)))
-        pair,spells=profile(pool)
+        try:pair,spells=moteur.colours(pool)
+        except moteur.Down:return {}
         early=sum(c.creature and c.cmc<=2 for c in spells)
         if len(spells)>=20 and early<5:return {'Courbe':f'{early} créatures à 0–2 dans les couleurs dominantes du pool. Un plan contrôle peut le justifier.'}
         return {}
@@ -305,8 +307,10 @@ def debrief(r):
     observations=signals(r)
     if r['kind']=='draft':
         pool=list(map(lookup,picks(r)))
-        pair,spells=profile(pool)
-        facts=f"{len(pool)} cartes choisies. Dans tes couleurs dominantes, je compte {sum(c.creature for c in spells)} créatures et {sum(c.removal for c in spells)} réponses possibles, avant les coupes."
+        facts=f'{len(pool)} cartes choisies.'
+        try:pair,spells=moteur.colours(pool)
+        except moteur.Down:pass
+        else:facts+=f' Dans tes couleurs dominantes, je compte {sum(c.creature for c in spells)} créatures et {sum(c.removal for c in spells)} réponses possibles, avant les coupes.'
     else:
         hand=list(map(lookup,r['hand']))
         lands=[c for c in hand if c.land]

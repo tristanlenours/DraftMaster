@@ -2,14 +2,15 @@
 
 Rien ne part tant que Lumen n’est pas connecté. Les données viennent du thread propriétaire des bases,
 le réseau reste sur un thread à part et n’attend jamais la boucle de suivi."""
+import subprocess
 import base64,gzip,hashlib,json,os,queue,re,socket,threading,time
 import urllib.error,urllib.parse,urllib.request
 from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
-import ladder,serveur
+import ladder,moteur,serveur
 from assistants import Failure,Quick
-from coach import PALETTE,lookup,profile
+from coach import PALETTE,lookup
 from parcours import picks
 
 SETTINGS=Path(os.environ['LOCALAPPDATA'])/'Lumen-MTGA'/'draftmaster.json'
@@ -84,7 +85,7 @@ def export(r,turns=(),label=''):
     else:
         body=dict(picks=r['picks'])
         ids={n for _,_,pack,chosen in r['picks'] for n in (*pack,*chosen)}
-        pair=profile([lookup(n) for n in picks(r)])[0]
+        pair=moteur.colours([lookup(n) for n in picks(r)])[0]
         colors,opposing=''.join(k for k in PALETTE if k in pair),''
     ids={n for n in ids if isinstance(n,int) and n>0}
     body.update(topic=r['topic'],note=r['note'],cards={str(n):[c.en,c.fr or c.name,int(c.land)] for n in sorted(ids) for c in [lookup(n)]})
@@ -147,7 +148,7 @@ class Cloud:
         # Le début du contexte guide le serveur : la consigne se place juste après.
         head,cut,rest=context.partition('\n')
         context=head+'\nNomme toujours les cartes en anglais, comme dans Arena.'+cut+rest
-        data=dict(context=context,question=question,history=history)
+        data=dict(context=context,question=question,history=history,primaryOnly=True)
         # Pendant un draft, seul DeepSeek répond : aucun modèle de secours.
         if draft:data['draft']=True
         if image:data['image']='data:image/png;base64,'+base64.b64encode(image).decode()
@@ -157,6 +158,19 @@ class Cloud:
         # Le site peut passer par son modèle de secours : on nomme celui qui a répondu.
         text=reply['answer'] if 'DeepSeek' in reply['provider'] else f"[{reply['provider']}] {reply['answer']}"
         return Quick(text) if reply.get('hurried') else text
+    def update_engine(self):
+        """GET public sans jeton. Le processus de notation en cours conserve sa version."""
+        if not self.linked:return
+        def fetch():
+            try:moteur.engine.pin()
+            except moteur.Down:return
+            node=serveur.node()
+            if not node:return
+            try:
+                subprocess.run([node,str(serveur.ROOT/'mtgcoachdraft/update.mjs')],stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW,timeout=12)
+            except (OSError,subprocess.TimeoutExpired):pass
+        threading.Thread(target=fetch,daemon=True).start()
     def warm(self):
         """DeepSeek choisi dans la liste : le site de ce PC démarre sans attendre la question."""
         if self.linked:threading.Thread(target=serveur.ensure,args=(self.state['url'],),daemon=True).start()
@@ -184,11 +198,23 @@ class Cloud:
         self.after=time.monotonic()+5
         tags={g['id']:g['label'] for g in studio.ladder}
         frames=dict(studio.a.db.execute('select id,frames from replays'))
-        waiting=pending(studio.rows,tags,frames,self.state['sent'])[-BATCH:]
+        waiting=pending(studio.rows,tags,frames,self.state['sent'])
         if not waiting:return
-        matches=[export(r,studio.a.replay_for(r['id']) if r['kind']=='game' else (),tags.get(r['id'],'')) for r,_ in waiting]
+        matches,marks=[],{}
+        blocked=False
+        for r,mark in reversed(waiting):
+            if blocked and r['kind']=='draft':continue
+            try:matches.append(export(r,studio.a.replay_for(r['id']) if r['kind']=='game' else (),tags.get(r['id'],'')))
+            # Sans le moteur, un draft partirait sans ses couleurs : il attend, les parties non.
+            except moteur.Down:
+                blocked=True
+                continue
+            marks[r['id']]=mark
+            if len(matches)==BATCH:break
+        matches.reverse()
+        if not matches:return
         self.busy=True
-        threading.Thread(target=self.send,args=(self.state['url'],self.state['token'],matches,{r['id']:mark for r,mark in waiting}),daemon=True).start()
+        threading.Thread(target=self.send,args=(self.state['url'],self.state['token'],matches,marks),daemon=True).start()
     def send(self,url,token,matches,marks):
         error=''
         try:post(url,'/matches',dict(matches=matches),token)

@@ -4,7 +4,8 @@ from pathlib import Path
 from overlay import demo_session,Overlay
 from tracking import Tail,LOG
 from lands import event_key,load
-from coach import lookup,recommend
+from coach import lookup
+from moteur import rank
 from import17 import aggregate
 from discussion import instant
 class Integration(unittest.TestCase):
@@ -24,8 +25,8 @@ class Integration(unittest.TestCase):
         s=demo_session(26)
         ds=load(event_key(s.event))
         pack,pool=[list(map(lookup,seq)) for seq in (s.pack,s.pool)]
-        self.assertEqual(recommend(pack,pool)[0][0][0].en,'Chrome Mox')
-        self.assertEqual(recommend(pack,pool,ds)[0][0][0].en,'Thraben Inspector')
+        self.assertEqual(rank(pack,pool)[0][0].card.en,'Chrome Mox')
+        self.assertEqual(rank(pack,pool,ds)[0][0].card.en,'Thraben Inspector')
         self.assertIsNone(ds.measure(lookup(-1)))
         self.assertEqual(ds.measure(lookup(21603))[1],6315)
     def test_chat(self):

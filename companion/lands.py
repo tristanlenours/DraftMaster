@@ -48,7 +48,11 @@ class Dataset:
         return bool(self.measure(c) or note and 'catalog' not in note)
     def rating(self,c):
         """Note brute sur 10, sans tenir compte du deck. Sans relevé, l’estimation par le texte reste proche de la moyenne."""
-        if not self.rated or not c.en:return c.power
+        if not c.en:return c.power
+        if not self.rated:
+            metric=self.measure(c)
+            delta=metric[2] if metric and abs(metric[2])>=.05 else 0
+            return max(0,min(10,c.power+delta))
         if note:=self.note(c):return max(0,min(10,5+WIDTH*note['z']))
         prior=self.mean if c.land else MEAN+SLOPE*(c.power-CENTER)
         w,n=self.cards.get(normalized(c.en),(0,0))

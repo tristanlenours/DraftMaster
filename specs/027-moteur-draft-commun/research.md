@@ -55,3 +55,14 @@ Le moteur seul démarre en 100 ms environ et évalue un booster en moins de 0,2 
 - La note brute de Lumen contient des notes statiques d’Untapped, l’éditeur de Draftsmith. Une partie de l’accord est mécanique.
 - Seul le Powered Cube est mesuré. Les extensions classiques (FRA, TRK) n’ont pas de repère équivalent.
 - Ne plus régler les coefficients sur ce jeu : il sert désormais de garde contre les régressions.
+
+## Après l’implémentation
+
+Première version : 57,5 % · 3,48, mais 133 conseils changeaient. Certains venaient d’une règle oubliée : l’ancien Lumen coupait davantage un terrain hors couleurs, et le nouveau remontait donc des terrains inutiles. La règle a été reprise telle quelle, avec ses coefficients d’origine (0,35 et 0,5).
+
+| Note de départ | Note brute seule | Moteur commun     | Ancien Lumen  |
+| -------------- | ---------------- | ----------------- | ------------- |
+| Lumen          | 45,1 % · 5,56    | **57,8 % · 3,36** | 57,2 % · 3,50 |
+| 17Lands seul   | 30,6 % · 9,20    | 35,4 % · 8,29     | 34,8 % · 8,52 |
+
+Il reste 47 conseils différents sur 1 076 ([liste](conseils-modifies.md)).
