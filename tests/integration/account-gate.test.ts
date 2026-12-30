@@ -7,12 +7,14 @@ import { createRequestHandler } from "../../scripts/serve-web.mjs";
 import type { LumenStore } from "../../src/lumen/types.ts";
 import type { SoloDraftStore } from "../../src/solo-draft/solo-draft-store.ts";
 import { createInMemorySoloDraftStore } from "../../src/solo-draft/solo-draft-store.ts";
-import { createFakeIdentity, createMemoryLumenStore } from "../helpers/lumen.ts";
+import { createFakeIdentity, createMemoryLumenStore, FIRST_PASSWORD } from "../helpers/lumen.ts";
 
 let server: Server | undefined;
 let base = "";
 let store: LumenStore;
 let soloStore: SoloDraftStore;
+/** Accounts whose access to DraftMaster was withdrawn. */
+let refused: Set<string>;
 
 interface Answer {
   readonly ok: boolean;
@@ -41,7 +43,7 @@ async function listen(options: Parameters<typeof createRequestHandler>[0] = {}) 
       sitePassword: "guilde",
       authEnabled: true,
       lumenStore: store,
-      lumenIdentity: createFakeIdentity(),
+      lumenIdentity: createFakeIdentity([], refused),
       soloDraftStore: soloStore,
       soloLanguageModel: null,
       ...options,
@@ -89,6 +91,7 @@ function openBrowser() {
 
 beforeEach(async () => {
   store = createMemoryLumenStore();
+  refused = new Set();
   soloStore = createInMemorySoloDraftStore();
   await listen();
 });
@@ -109,7 +112,7 @@ describe("Account required on the whole site", () => {
     );
 
     await visitor.call("/api/auth/login", { password: "guilde" });
-    expect(await visitor.page("/")).toContain("Recevoir mon lien");
+    expect(await visitor.page("/")).toContain("Se connecter");
     expect((await visitor.call("/api/leaderboard")).body.error).toContain("compte");
     expect((await visitor.call("/api/lumen/site/email", { email: "a@example.test" })).status).toBe(
       200,
@@ -135,6 +138,45 @@ describe("Account required on the whole site", () => {
     await alice.join("user-a", "Alice");
     alice.cookies.delete("dm_auth");
     expect((await alice.call("/api/leaderboard")).status).toBe(200);
+  });
+
+  it("signs in with an address and a password", async () => {
+    const alice = openBrowser();
+    const credentials = { email: " User-A@example.test ", password: FIRST_PASSWORD };
+    // The account does not replace the guild's password on a new device.
+    expect((await alice.call("/api/lumen/site/session", credentials)).status).toBe(401);
+    await alice.call("/api/auth/login", { password: "guilde" });
+    const wrong = await alice.call("/api/lumen/site/session", { ...credentials, password: "faux" });
+    expect(wrong.status).toBe(401);
+    expect(wrong.body.error).toBe("E-mail ou mot de passe incorrect.");
+    expect((await alice.call("/api/lumen/site/session", credentials)).status).toBe(200);
+    expect(await alice.page("/")).toContain("Votre nom de joueur");
+  });
+
+  it("refuses an account that was not given DraftMaster", async () => {
+    refused.add("user-a");
+    const alice = openBrowser();
+    await alice.call("/api/auth/login", { password: "guilde" });
+    for (const proof of [
+      { email: "user-a@example.test", password: FIRST_PASSWORD },
+      { accessToken: "user-a" },
+    ]) {
+      const { status, body } = await alice.call("/api/lumen/site/session", proof);
+      expect(status).toBe(403);
+      expect(body.error).toContain("pas accès");
+    }
+    expect(alice.cookies.has("dm_player")).toBe(false);
+    expect(await store.findPlayer("user-a")).toBeNull();
+  });
+
+  it("closes to somebody whose access is withdrawn, without waiting for the session to end", async () => {
+    const alice = openBrowser();
+    await alice.join("user-a", "Alice");
+    refused.add("user-a");
+    // A new server: the one-minute memory of open sessions is empty.
+    await listen();
+    expect((await alice.call("/api/leaderboard")).status).toBe(401);
+    expect((await alice.call("/api/lumen/site/pairing", {})).status).toBe(401);
   });
 
   it("closes the site again when leaving, and refuses the old session", async () => {

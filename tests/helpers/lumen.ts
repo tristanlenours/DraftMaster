@@ -15,6 +15,8 @@ function without<K extends keyof UploadedMatch>(match: UploadedMatch, keys: read
   return copy as Omit<UploadedMatch, K>;
 }
 
+export const FIRST_PASSWORD = "premier-secret";
+
 /** In-memory stand-in for Supabase, with the same scoping rules. */
 export function createMemoryLumenStore(): LumenStore {
   const players = new Map<string, Player>();
@@ -59,6 +61,12 @@ export function createMemoryLumenStore(): LumenStore {
     },
     deleteSession(tokenHash) {
       sessions.delete(tokenHash);
+      return done();
+    },
+    deleteOtherWebSessions(playerId, keptTokenHash) {
+      for (const [key, session] of sessions)
+        if (session.playerId === playerId && session.kind === "web" && key !== keptTokenHash)
+          sessions.delete(key);
       return done();
     },
     listDevices: (playerId, now) =>
@@ -108,8 +116,17 @@ export function createMemoryLumenStore(): LumenStore {
   };
 }
 
-/** The "access token" of a link is the user id: enough to test what happens around it. */
-export function createFakeIdentity(sent: { email: string; returnUrl: string }[] = []) {
+/**
+ * The "access token" of a link is the user id, and "user-a" signs in as user-a@example.test: enough
+ * to test what happens around it. `refused` holds the accounts without access to DraftMaster.
+ */
+export function createFakeIdentity(
+  sent: { email: string; returnUrl: string }[] = [],
+  refused = new Set<string>(),
+) {
+  const passwords = new Map<string, string>();
+  const hasPassword = (id: string, password: string) =>
+    id.startsWith("user-") && password === (passwords.get(id) ?? FIRST_PASSWORD);
   const identity: EmailIdentity = {
     sendLink(email, returnUrl) {
       sent.push({ email, returnUrl });
@@ -118,9 +135,19 @@ export function createFakeIdentity(sent: { email: string; returnUrl: string }[] 
     verify: (accessToken) =>
       Promise.resolve(
         accessToken.startsWith("user-")
-          ? { id: accessToken, email: `${accessToken}@example.test` }
+          ? { id: accessToken, allowed: !refused.has(accessToken) }
           : null,
       ),
+    checkPassword(email, password) {
+      const id = email.replace("@example.test", "");
+      return Promise.resolve(hasPassword(id, password) ? { id, allowed: !refused.has(id) } : null);
+    },
+    isAllowed: (id) => Promise.resolve(!refused.has(id)),
+    changePassword(id, current, next) {
+      if (!hasPassword(id, current)) return Promise.resolve(false);
+      passwords.set(id, next);
+      return Promise.resolve(true);
+    },
   };
   return identity;
 }

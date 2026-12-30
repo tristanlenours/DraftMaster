@@ -114,32 +114,55 @@ const dayLabel = (day) =>
 
 // --- Sign-in
 
+function field(id, type, text, autocomplete) {
+  const input = node("input", "");
+  Object.assign(input, { id, type, required: true, autocomplete });
+  const label = node("label", "", text);
+  label.htmlFor = id;
+  return { input, label };
+}
+
 function signInPanel(message) {
   const place = status();
   if (message) place.append(node("p", "matches-error", message));
-  const email = node("input", "");
-  email.type = "email";
-  email.required = true;
-  email.autocomplete = "email";
-  email.id = "matches-email";
-  const label = node("label", "", "Votre adresse e-mail");
-  label.htmlFor = email.id;
-  const send = node("button", "btn-primary-action", "Recevoir mon lien");
-  const form = node("form", "matches-form", label, email, send, place);
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    send.disabled = true;
-    void attempt(place, async () => {
-      await api("/email", { email: email.value });
+  const email = field("matches-email", "email", "Adresse e-mail", "username");
+  const password = field("matches-password", "password", "Mot de passe", "current-password");
+  const send = node("button", "btn-primary-action", "Se connecter");
+  const link = button("Recevoir un lien par e-mail", "btn-quiet", () => {
+    if (!email.input.reportValidity()) return;
+    void run(async () => {
+      await api("/email", { email: email.input.value });
       place.append(
         node(
           "p",
           "",
-          `Lien envoyé à ${email.value}. Ouvrez-le sur cet appareil pour vous connecter.`,
+          "Si ce compte existe, un lien vient de partir. Rien reçu ? Demandez un nouveau mot de passe à l’hôte.",
         ),
       );
-    }).finally(() => {
-      send.disabled = false;
+    });
+  });
+  const run = (action) => {
+    send.disabled = link.disabled = true;
+    return attempt(place, action).finally(() => {
+      send.disabled = link.disabled = false;
+    });
+  };
+  const form = node(
+    "form",
+    "matches-form",
+    email.label,
+    email.input,
+    password.label,
+    password.input,
+    send,
+    link,
+    place,
+  );
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    void run(async () => {
+      await api("/session", { email: email.input.value, password: password.input.value });
+      await showMatches();
     });
   });
   return node(
@@ -149,7 +172,7 @@ function signInPanel(message) {
     node(
       "p",
       "",
-      "Un lien par e-mail suffit, sans mot de passe. Vos parties restent privées tant que vous n’activez pas le partage.",
+      "Pas encore de compte ? Demandez-le à l’hôte. Vos parties restent privées tant que vous n’activez pas le partage.",
     ),
     form,
   );
@@ -264,6 +287,43 @@ function profilePanel() {
   return node("div", "matches-block", node("h3", "", "Mon profil"), form);
 }
 
+function passwordPanel() {
+  const place = status();
+  const current = field(
+    "matches-password-current",
+    "password",
+    "Mot de passe actuel",
+    "current-password",
+  );
+  const next = field("matches-password-next", "password", "Nouveau mot de passe", "new-password");
+  next.input.minLength = 8;
+  const form = node(
+    "form",
+    "matches-form",
+    current.label,
+    current.input,
+    next.label,
+    next.input,
+    node("button", "btn-quiet", "Changer mon mot de passe"),
+    place,
+  );
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    void attempt(place, async () => {
+      await api("/password", { current: current.input.value, next: next.input.value });
+      form.reset();
+      place.append(node("p", "", "Mot de passe changé. Vos autres navigateurs sont déconnectés."));
+    });
+  });
+  return node(
+    "div",
+    "matches-block",
+    node("h3", "", "Mon mot de passe"),
+    node("p", "", "Il change aussi sur les autres sites où vous utilisez ce compte."),
+    form,
+  );
+}
+
 function leavePanel() {
   const place = status();
   const leave = async (path) => {
@@ -307,7 +367,14 @@ function accountPanel(open) {
     "details",
     "matches-panel matches-account",
     node("summary", "", `Mon compte : ${account.player.displayName}`),
-    node("div", "matches-account-body", lumenPanel(), profilePanel(), leavePanel()),
+    node(
+      "div",
+      "matches-account-body",
+      lumenPanel(),
+      profilePanel(),
+      passwordPanel(),
+      leavePanel(),
+    ),
   );
   panel.open = open;
   return panel;

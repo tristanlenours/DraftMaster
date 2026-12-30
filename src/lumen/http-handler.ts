@@ -159,7 +159,9 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     }
     if (route === "POST /session") {
       limitAttempts(request);
-      const { token, player } = await accounts.signIn(input.accessToken);
+      const { token, player } = await (input.accessToken === undefined
+        ? accounts.signInWithPassword(input.email, input.password)
+        : accounts.signIn(input.accessToken));
       setCookie(request, response, token);
       return { player };
     }
@@ -178,6 +180,12 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
       const updated = await accounts.updateProfile(player, input);
       forgetSessions();
       return { player: updated };
+    }
+    if (route === "POST /password") {
+      limitAttempts(request);
+      await accounts.changePassword(player, token, input.current, input.next);
+      forgetSessions();
+      return {};
     }
     if (route === "POST /pairing") return { code: await accounts.createPairingCode(player) };
     if (route === "POST /disconnect-devices") {

@@ -48,12 +48,20 @@ Relevé du 30 décembre 2026.
 - Essai réel de DeepSeek par le site, depuis Lumen : récit de draft en 4 s, brief de deck en 45 s, question de draft.
 - Essai réel de JEV : un draft complet, 294 choix de bots sur 294, 13 s au total. Note brute moyenne des cartes prises : 23,8, contre 23,3 pour les bots locaux avec la même graine. Un seul draft : ce n’est pas une preuve de niveau.
 
+### Mot de passe et accès par compte
+
+- Après l’ajout : Vitest 1 429 réussis, 3 ignorés ; Playwright 94 réussis, 2 ignorés ; ESLint, `tsc` et `format:check` sans erreur.
+- Parcours dans un navigateur, à 390 px, avec des comptes simulés : mauvais mot de passe, compte sans accès, lien, connexion, nom, changement de mot de passe.
+- Projet Supabase réel, en lecture : un compte sans le droit `draftmaster` est refusé, une adresse inventée aussi.
+- Les requêtes SQL qui donnent et retirent l’accès, essayées sur des valeurs fictives : les autres sites du compte sont gardés.
+
 ## Non vérifié
 
-- L’envoi d’e-mail réel et la création d’un compte sur le projet Supabase.
+- Une connexion par mot de passe réussie et un changement de mot de passe sur le projet Supabase réel.
+- L’envoi d’e-mail réel.
 - Le bilan de partie par DeepSeek avec un vrai modèle, et Lumen pendant un vrai draft Arena.
 
 ## Revue humaine
 
-- [ ] Serveur SMTP réglé, lien reçu par une personne extérieure au projet Supabase
+- [ ] Accès `draftmaster` donné au propriétaire puis aux joueurs, connexion réussie avec un mot de passe
 - [ ] Écart des bots avec la règle de déterminisme accepté dans la constitution

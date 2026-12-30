@@ -23,6 +23,7 @@ import {
   getCleanUrl,
   getCleanKey,
   getSupabaseServiceRoleClient,
+  openSupabaseServiceRoleClient,
 } from "../src/storage/supabase-client.ts";
 import { getAdminDrafts, getAdminDraftById } from "../src/solo-draft/admin-drafts.ts";
 import { loadActiveCubeSnapshot } from "../src/cubes/load-active-snapshot.ts";
@@ -420,10 +421,11 @@ export function createRequestHandler(options = {}) {
   const lumenStore =
     options.lumenStore ?? (lumenClient ? createSupabaseLumenStore(lumenClient) : undefined);
   const lumenIdentity =
-    options.lumenIdentity ?? (lumenClient ? createSupabaseIdentity(lumenClient) : undefined);
+    options.lumenIdentity ??
+    (lumenClient ? createSupabaseIdentity(lumenClient, openSupabaseServiceRoleClient) : undefined);
   const lumenAttempts = createLoginLimiter();
   // Everyone signs in with their own account. ACCOUNT_REQUIRED=0 goes back to the password alone,
-  // for as long as sign-in e-mails cannot reach every player.
+  // for as long as the players do not all have an account.
   const accountRequired =
     authRequired &&
     Boolean(lumenStore && lumenIdentity) &&

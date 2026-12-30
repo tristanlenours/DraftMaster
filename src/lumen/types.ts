@@ -82,6 +82,7 @@ export interface LumenStore {
   }): Promise<void>;
   findSessionPlayer(tokenHash: string, kind: SessionKind, now: Date): Promise<Player | null>;
   deleteSession(tokenHash: string): Promise<void>;
+  deleteOtherWebSessions(playerId: string, keptTokenHash: string): Promise<void>;
   listDevices(playerId: string, now: Date): Promise<readonly Device[]>;
   deleteDevices(playerId: string): Promise<void>;
   /** Replaces any earlier code of the same player. */
@@ -95,9 +96,22 @@ export interface LumenStore {
   findReplay(playerId: string, id: string): Promise<string | null>;
 }
 
-/** Proves who owns an e-mail address. */
+export interface VerifiedUser {
+  readonly id: string;
+  /** Accounts are shared with other sites: this one must have been given DraftMaster. */
+  readonly allowed: boolean;
+}
+
+/** Proves who owns an account. Accounts are created by the owner of the site, never here. */
 export interface EmailIdentity {
+  /** Says nothing about addresses that have no account. */
   sendLink(email: string, returnUrl: string): Promise<void>;
   /** The verified user of a sign-in link, or null. */
-  verify(accessToken: string): Promise<{ readonly id: string; readonly email: string } | null>;
+  verify(accessToken: string): Promise<VerifiedUser | null>;
+  /** Null when the address or the password is wrong. */
+  checkPassword(email: string, password: string): Promise<VerifiedUser | null>;
+  /** Asked again on every visit: withdrawing an access closes the sessions already open. */
+  isAllowed(userId: string): Promise<boolean>;
+  /** False, and nothing changed, when the current password is wrong. */
+  changePassword(userId: string, current: string, next: string): Promise<boolean>;
 }

@@ -93,6 +93,16 @@ export function getSupabaseClient(): SupabaseClient | null {
   }
 }
 
+/** A client of its own, for work that changes the rights of the client doing it. */
+export function openSupabaseServiceRoleClient(): SupabaseClient {
+  const url = getCleanUrl();
+  const key = getCleanServiceRoleKey();
+  if (!url || !key) throw new Error("Supabase service_role is not configured.");
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  }) as SupabaseClient;
+}
+
 export function getSupabaseServiceRoleClient(): SupabaseClient | null {
   if (cachedServiceRoleClient) return cachedServiceRoleClient;
 
@@ -107,12 +117,7 @@ export function getSupabaseServiceRoleClient(): SupabaseClient | null {
   }
 
   try {
-    cachedServiceRoleClient = createClient(url, key, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    });
+    cachedServiceRoleClient = openSupabaseServiceRoleClient();
     if (!hasLoggedServiceRoleStatus) {
       console.log(`⚡ [Tournament storage] Connecté à Supabase PostgreSQL (${url}).`);
       hasLoggedServiceRoleStatus = true;

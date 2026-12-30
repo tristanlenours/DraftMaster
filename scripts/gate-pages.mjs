@@ -124,6 +124,15 @@ const STYLE = `    :root {
       font-size: 0.75rem;
       color: #52627a;
     }
+    .link-button {
+      background: none;
+      border: 0;
+      color: inherit;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
     .sent-box {
       display: none;
       background: rgba(212, 175, 55, 0.12);
@@ -203,7 +212,7 @@ ${STYLE}  </style>
 }
 
 /**
- * Second lock: the player's own account. `step` is "email" until they prove an address, then
+ * Second lock: the player's own account. `step` is "email" until they sign in, then
  * "name" until they choose the name shown at the tables.
  */
 export function getAccountHtml(step) {
@@ -223,7 +232,7 @@ ${STYLE}  </style>
     <p class="tagline">${
       naming
         ? "Il s’affiche aux tables de draft, dans les tournois et dans le palmarès."
-        : "Il sert à drafter à plusieurs, à garder vos résultats et à connecter Lumen. Un lien par e-mail suffit, sans mot de passe."
+        : "Il sert à drafter à plusieurs, à garder vos résultats et à connecter Lumen. Pas encore de compte ? Demandez-le à l’hôte."
     }</p>
     <form id="account-form">
       ${
@@ -232,8 +241,11 @@ ${STYLE}  </style>
       <input type="text" id="account-field" required maxlength="40" autofocus autocomplete="nickname" />
       <button type="submit">Entrer</button>`
           : `<label for="account-field">Adresse e-mail</label>
-      <input type="email" id="account-field" required autofocus autocomplete="email" />
-      <button type="submit">Recevoir mon lien</button>`
+      <input type="email" id="account-field" required autofocus autocomplete="username" />
+      <label for="account-password">Mot de passe</label>
+      <input type="password" id="account-password" required autocomplete="current-password" />
+      <button type="submit">Se connecter</button>
+      <button type="button" class="link-button" id="account-link">Recevoir un lien par e-mail</button>`
       }
       <p class="error-box" id="account-error" role="alert"></p>
       <p class="sent-box" id="account-sent" role="status"></p>
@@ -243,7 +255,9 @@ ${STYLE}  </style>
     const naming = ${String(naming)};
     const form = document.getElementById("account-form");
     const field = document.getElementById("account-field");
-    const button = form.querySelector("button");
+    const password = document.getElementById("account-password");
+    const buttons = form.querySelectorAll("button");
+    const enable = (enabled) => { for (const button of buttons) button.disabled = !enabled; };
     const errorBox = document.getElementById("account-error");
     const sentBox = document.getElementById("account-sent");
     const say = (box, text) => { box.textContent = text; box.style.display = text ? "block" : "none"; };
@@ -264,7 +278,7 @@ ${STYLE}  </style>
         throw new Error(answer?.error ?? "Service indisponible. Réessayez dans un instant.");
     }
     async function attempt(action) {
-      button.disabled = true;
+      enable(false);
       say(errorBox, "");
       say(sentBox, "");
       try {
@@ -272,7 +286,7 @@ ${STYLE}  </style>
       } catch (error) {
         say(errorBox, error.message);
       }
-      button.disabled = false;
+      enable(true);
     }
 
     form.addEventListener("submit", (event) => {
@@ -283,8 +297,15 @@ ${STYLE}  </style>
           location.reload();
           return;
         }
+        await send("/session", { email: field.value, password: password.value });
+        location.reload();
+      });
+    });
+    document.getElementById("account-link")?.addEventListener("click", () => {
+      if (!field.reportValidity()) return;
+      void attempt(async () => {
         await send("/email", { email: field.value });
-        say(sentBox, "Lien envoyé à " + field.value + ". Ouvrez-le sur cet appareil.");
+        say(sentBox, "Si ce compte existe, un lien vient de partir. Rien reçu ? Demandez un nouveau mot de passe à l’hôte.");
       });
     });
 
