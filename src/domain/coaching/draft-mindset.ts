@@ -139,7 +139,8 @@ export function isFreeCard(card: Readonly<CardEvaluationInput>): boolean {
   if ((card.cmc ?? 99) === 0) return true;
   if (isZeroOrPhyrexianOnlyCost(card.manaCost)) return true;
   const text = card.oracleText ?? "";
-  return /without paying its mana cost|rather than pay this spell's mana cost|pay 4 life rather than pay/iu.test(
+  // Cascade pays for a different card. Only an alternative cost for this spell counts.
+  return /rather than pay this spell['’]s mana cost|cast (?:this spell|this card) without paying its mana cost/iu.test(
     text,
   );
 }
@@ -186,6 +187,24 @@ function fitsColors(card: Readonly<CardEvaluationInput>, dominant: readonly MtGC
   }
   if (card.colors.length === 0) return true;
   return card.colors.every((color) => dominant.includes(color));
+}
+
+export function readCubeCurve(
+  priorPool: readonly CardEvaluationInput[],
+  colors?: readonly MtGColor[],
+) {
+  const dominant = colors ?? buildColorProfile(priorPool).dominant;
+  const spells = priorPool.filter((card) => !card.isLand && fitsColors(card, dominant));
+  const rampCount = spells.filter(isEarlyRamp).length;
+  const heavy = spells.filter((card) => (card.cmc ?? 0) >= 4).length;
+  const threes = spells.filter((card) => card.cmc === 3).length;
+  const heavyWarning =
+    heavy >= 4 && rampCount < 2
+      ? String(heavy) +
+        " sorts à 4 manas ou plus " +
+        (rampCount === 0 ? "sans accélération" : "avec un seul accélérateur précoce")
+      : undefined;
+  return { spells, heavyWarning, threes, saturatedThree: threes >= 5 };
 }
 
 function matchesTwoDominantColors(
@@ -263,15 +282,11 @@ export function analyzeDraftMindset(input: DraftMindsetInput): DraftMindsetAnaly
 
   const profile = buildColorProfile(priorPool);
   const dominant = input.deckColors ?? profile.dominant;
-  const spellsInPool = priorPool.filter((card) => !card.isLand);
-  const onColorSpells =
-    dominant.length > 0 ? spellsInPool.filter((card) => fitsColors(card, dominant)) : spellsInPool;
-
-  const rampCount = onColorSpells.filter(isEarlyRamp).length;
+  const curve = readCubeCurve(priorPool, dominant);
+  const onColorSpells = curve.spells;
   const oneDropCount = onColorSpells.filter((card) => (card.cmc ?? 99) <= 1).length;
   const twoDropCount = onColorSpells.filter((card) => card.cmc === 2).length;
-  const threeDropCount = onColorSpells.filter((card) => card.cmc === 3).length;
-  const fourPlusCount = onColorSpells.filter((card) => (card.cmc ?? 0) >= 4).length;
+  const threeDropCount = curve.threes;
   const dualsForDominant = priorPool.filter((card) =>
     matchesTwoDominantColors(card, dominant),
   ).length;
@@ -300,17 +315,17 @@ export function analyzeDraftMindset(input: DraftMindsetInput): DraftMindsetAnaly
 
   // 2. Heavy top-end without ramp
   const topIsHeavy = !top.card.isLand && (top.card.cmc ?? 0) >= 4;
-  if (fourPlusCount >= 4 && rampCount < 2 && (topIsHeavy || packNumber >= 2)) {
+  if (curve.heavyWarning && (topIsHeavy || packNumber >= 2)) {
     const cheaperAlt = closeToTop.find(
       ({ card }) => !card.isLand && (card.cmc ?? 99) <= 2 && fitsColors(card, dominant),
     );
     signals.push({
       id: "heavy-without-ramp",
       priority: topIsHeavy ? 88 : 74,
-      title: "Haut de courbe sans accélération",
+      title: "Haut de courbe chargé",
       message: cheaperAlt
-        ? `Tu as déjà ${String(fourPlusCount)} sorts à 4 manas ou plus sans accélération. Privilégie ${cheaperAlt.card.name} pour pouvoir faire double sort.`
-        : `Tu as déjà ${String(fourPlusCount)} sorts à 4 manas ou plus sans accélération : en cube, ajoute du rythme ou de l’interaction à 1-2 manas avant d’alourdir encore la courbe.`,
+        ? `Tu as déjà ${curve.heavyWarning}. ${cheaperAlt.card.name} te permet de lancer deux sorts par tour.`
+        : `Tu as déjà ${curve.heavyWarning}. Cherche des réponses à 1 ou 2 manas.`,
       cardIds: cheaperAlt ? [cheaperAlt.card.id] : [top.card.id],
     });
   }
@@ -367,7 +382,7 @@ export function analyzeDraftMindset(input: DraftMindsetInput): DraftMindsetAnaly
   }
 
   // 5. Curve slot saturation (2-drops or replaceable 3-drops) -> lower curve to multi-spell
-  const saturatedThree = threeDropCount >= 5 && !top.card.isLand && top.card.cmc === 3;
+  const saturatedThree = curve.saturatedThree && !top.card.isLand && top.card.cmc === 3;
   const saturatedTwo = twoDropCount >= 6 && !top.card.isLand && top.card.cmc === 2;
   if (saturatedThree || saturatedTwo) {
     const slot = saturatedThree ? 3 : 2;

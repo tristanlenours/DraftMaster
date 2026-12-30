@@ -50,6 +50,13 @@ describe("Cube Draft Mindset (portable domain module)", () => {
   });
 
   it("classifies free cards, early ramp, cheap interaction, and fixing lands", () => {
+    expect(
+      isFreeCard(
+        spell("cascade", "Bloodbraid Elf", ["R", "G"], 4, 36, {
+          oracleText: "Cascade (You may cast that card without paying its mana cost.)",
+        }),
+      ),
+    ).toBe(false);
     expect(isFreeCard(spell("b1", "Mishra's Bauble", [], 0, 38))).toBe(true);
     expect(isFreeCard(spell("b2", "Gitaxian Probe", ["U"], 1, 36, { manaCost: "{U/P}" }))).toBe(
       true,
@@ -141,6 +148,17 @@ describe("Cube Draft Mindset (portable domain module)", () => {
     });
     expect(withoutRamp.signals.some((s) => s.id === "heavy-without-ramp")).toBe(true);
     expect(withoutRamp.primaryCue?.message).toContain("Cut Down");
+    const oneRamp = analyzeDraftMindset({
+      priorPool: [
+        ...heavyPool,
+        spell("ring", "Sol Ring", [], 1, 50, { oracleText: "{T}: Add {C}{C}." }),
+      ],
+      offeredCards: [topHeavy, cheapAlt],
+      packNumber: 2,
+      pickNumber: 3,
+    });
+    expect(oneRamp.primaryCue?.message).toContain("un seul accélérateur");
+    expect(oneRamp.primaryCue?.title).not.toContain("sans accélération");
 
     const rampPool = [
       ...heavyPool,
@@ -295,6 +313,8 @@ describe("MTGCoachDraft & DraftMaster mindset wiring", () => {
     expect(scores[0]?.rank).toBe(1);
 
     const mindset = tableMindset(cube)([], [0, 1]);
+    expect(scores[0]?.cue).toBe(mindset.primaryCue?.title);
+    expect(scores[1]?.cue).toBeUndefined();
     expect(mindset.primaryCue?.id).toBe("free-cards");
     expect(mindset.primaryCue?.cardIds).toEqual(["0"]);
   });

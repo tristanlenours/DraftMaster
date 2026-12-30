@@ -1,4 +1,7 @@
 # Plan
+
+Pour [#145](https://github.com/tristanlenours/DraftMaster/issues/145), réunir les deux branches dans le moteur portable. Partager le diagnostic de courbe entre le bilan de booster et les signaux. Garder les signaux Arena facultatifs, alignés sur le classement et les couleurs retenues. Sur la table Veillée, joindre le titre au premier rang avec un champ facultatif. Vérifier la lisibilité à 360 et 1280 px dans le navigateur, puis à 1600 × 900 dans Veillée. Rejouer le banc et signer le paquet une fois le code stabilisé.
+
 Conserver evaluatePack et les deux calibrations de 027. Extraire le classement déterministe de draft-coach-service. Livrer la même source TypeScript à Node sur le site et sous forme de module autonome signé Ed25519 aux deux applications Windows. Contrôler sa reproductibilité en CI. Garder les caches hors dépôt. Déclencher le téléchargement anonyme indépendamment du calcul. Réutiliser les assistants de Lumen et le compte appareil de Veillée. Aucune clé fournisseur dans le client.
 
 ## Critères vérifiables

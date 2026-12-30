@@ -261,6 +261,57 @@ test("Card Explorer filters upgrade proposals and displays meta added value anal
   );
 });
 
+for (const width of [360, 1280]) {
+  test(`Solo Draft shows the Cube cue at ${String(width)} px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await emulateCleanDeploymentImages(page);
+    await page.goto("/draft");
+    const opening = page.waitForResponse(
+      (r) => r.url().endsWith("/api/draft/start") && r.request().method() === "POST",
+    );
+    await page.locator("#start-solo-draft-btn").click();
+    const { session } = (await (await opening).json()) as {
+      session: { currentBooster: { instanceId: string; name: string }[] };
+    };
+    const first = session.currentBooster[0];
+    if (!first) throw Error("No card in opening pack");
+    const message =
+      "Tu as déjà quatre sorts à 4 manas ou plus avec un seul accélérateur précoce. Cherche des réponses à 1 ou 2 manas.";
+    await page.route("**/api/draft/advice", (route) =>
+      route.fulfill({
+        json: {
+          ok: true,
+          advice: {
+            topPickId: first.instanceId,
+            topPickName: first.name,
+            reason: "Une réponse dans tes couleurs.",
+            provider: "engine",
+            alternatives: [],
+            mindset: { primaryCue: { title: "Haut de courbe chargé", message } },
+          },
+        },
+      }),
+    );
+    const button = page.locator("#draft-coach-advice-btn");
+    await button.focus();
+    await button.press("Enter");
+    const cue = page.locator(".coach-mindset-cue");
+    await expect(cue).toBeVisible();
+    await expect(cue).toContainText(message);
+    await cue.scrollIntoViewIfNeeded();
+    await expect(cue).toBeInViewport();
+    expect(
+      await cue.evaluate(
+        (el) =>
+          el.scrollWidth <= el.clientWidth &&
+          el.getBoundingClientRect().right <= innerWidth + 1 &&
+          el.getBoundingClientRect().left >= -1,
+      ),
+    ).toBe(true);
+    await testInfo.attach("Cube cue", { body: await page.screenshot(), contentType: "image/png" });
+  });
+}
+
 test("Solo Draft Coach starts, displays 15 cards, and accepts the first pick", async ({ page }) => {
   await emulateCleanDeploymentImages(page);
   await page.goto("/draft");

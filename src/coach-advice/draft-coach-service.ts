@@ -10,7 +10,7 @@ import { rankDraft, alternatives as selectAlternatives } from "../mtgcoachdraft/
 import { getEffectiveProducingColors } from "../domain/coaching/dynamic-score.ts";
 import {
   analyzeDraftMindset,
-  isEarlyRamp,
+  readCubeCurve,
   type DraftMindsetAnalysis,
 } from "../domain/coaching/draft-mindset.ts";
 import { detectArchetype } from "../domain/coaching/deck-archetypes.ts";
@@ -210,15 +210,15 @@ export function buildMidDraftReview(
   }
 
   // 2. Curve Diagnosis & Priority
-  const rampCount = spells.filter(isEarlyRamp).length;
+  const curve = readCubeCurve(priorPool);
   const minEarlyDropsTarget = packNumber === 2 ? 4 : 7;
-  if (fourPlusDrops >= 4 && rampCount < 2) {
-    curveAnalysis = `⚠️ Haut de courbe chargé (${String(fourPlusDrops)} sorts à 4+ manas sans accélération). En cube, baisse la courbe vers des sorts à 1-2 manas pour pouvoir faire double sort.`;
+  if (curve.heavyWarning) {
+    curveAnalysis = `⚠️ Haut de courbe chargé. Tu as ${curve.heavyWarning}. Cherche des sorts à 1 ou 2 manas pour pouvoir lancer deux sorts par tour.`;
     priorities.push(
-      "Arrêter d'empiler les cartes à 4+ manas sans accélération : privilégier les sorts à 1-2 manas, l'interaction rapide et les cartes gratuites.",
+      "Privilégie les réponses peu coûteuses et les cartes gratuites avant d’ajouter des sorts à 4 manas ou plus.",
     );
-  } else if (threeDrops >= 5) {
-    curveAnalysis = `⚠️ Créneau à 3 manas saturé (${String(threeDrops)} tours 3). Les tours 3 se remplacent facilement en cube : cherche plus bas sur la courbe pour faire double sort.`;
+  } else if (curve.saturatedThree) {
+    curveAnalysis = `⚠️ Tu as déjà ${String(curve.threes)} sorts à 3 manas dans tes couleurs. Cherche des sorts moins chers pour pouvoir en lancer deux par tour.`;
     priorities.push(
       "Éviter d'ajouter des tours 3 ordinaires : viser des 1-2 drops, des cartes gratuites ou des fixeurs non engagés.",
     );

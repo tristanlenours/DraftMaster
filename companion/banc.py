@@ -33,7 +33,10 @@ def measure(rows,rank):
 def main():
     data=lands.load(lands.event_key(EVENT))
     rows=list(choices())
-    fitted=lambda pack,pool:moteur.rank(pack,pool,data,archetypes.guide(EVENT))[0][0].card.id
+    def fitted(pack,pool):
+        first=moteur.rank(pack,pool,data,archetypes.guide(EVENT))[0][0]
+        if not first.trace:raise RuntimeError('Banc interrompu : conseil du moteur indisponible.')
+        return first.card.id
     raw=lambda pack,pool:max(pack,key=data.rating).id
     print(len(rows),'choix')
     times=[]

@@ -92,9 +92,10 @@ function buildContext(cube: Cube) {
 export function table(cube: Cube) {
   const { at, evaluate } = buildContext(cube);
   return (prior: number[], pack: number[]) => {
-    const { evaluated, blocked, rankedForAdvice } = evaluate(prior, pack);
+    const { input, evaluated, blocked, rankedForAdvice } = evaluate(prior, pack);
     const top = rankedForAdvice[0];
     if (!top) return [];
+    const cue = analyzeDraftMindset({ ...input, evaluated: rankedForAdvice }).primaryCue?.title;
     const order = [top, ...alternatives(rankedForAdvice, top.id, top.name)];
     return pack.map((card) => {
       const ev = evaluated.find((e) => e.id === String(card));
@@ -105,6 +106,7 @@ export function table(cube: Cube) {
       );
       return {
         card,
+        ...(cue && ev === top ? { cue } : {}),
         engine: PACK_EVALUATION_VERSION,
         calibration: COMMUNITY_CUBES_CALIBRATION.id,
         why: compact(
