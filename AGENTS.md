@@ -4,6 +4,12 @@
 
 DraftMaster is restarting from a greenfield baseline. Product vocabulary lives in `CONTEXT.md`; binding quality and delivery rules live in `.specify/memory/constitution.md`. Keep feature artifacts under `specs/<feature>/` and durable research or decisions under `docs/`. The Magic Arena companion (Lumen, Python 3.11, Windows) lives in `companion/` with its own `AGENTS.md`; its accounts, uploads and coach API live in `src/lumen/`. Site and Lumen share one draft engine, `evaluatePack`: Lumen runs it through `src/cli/draft-engine.ts` with its own calibration (`src/domain/coaching/pack-calibration.ts`, ADR 0001). Veillée also runs this code. See ADR 0002 and `src/mtgcoachdraft/`. After scoring changes run `npm run coach:sign` on the release workstation and commit the signed artifact. CI checks it against the sources. Never add a second scoring formula in a client. Arena cubes are documented in `data/arena-cubes/` and `docs/cubes/` for the coach only: never list or serve them on the site, which presents community cubes. The preserved Titou snapshot is in `data/cubes/titou_tribal/`; its explicit bootstrap importer is `scripts/import-historical-titou-snapshot.mjs`. Future TypeScript source and tests must follow the structure approved by the active feature plan, normally `src/` and `tests/`.
 
+## Card Reference: Facts, Lists and Images
+
+DraftMaster is the single card reference for every sibling project: card facts, cube lists, descriptions, scores and **images**. Veillée (`MTGClient`) only copies from here. Fix a missing or wrong card, description or image here, never in the consumer.
+
+Images live in `data/cards/images/`, which git ignores: this repository is public and the artwork is not ours to redistribute. Each machine therefore fills its own folder with `npm run cards:download-images`. Tracked card items must not assume that a local image exists.
+
 ## Build, Test, and Development Commands
 
 The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
@@ -19,6 +25,7 @@ The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
 - `npm run test:e2e` — end-to-end CLI execution, pure stdout JSON, structured stderr, and offline exit codes (0, 2, 3, 4, 5).
 - `npm run test:performance` — isolated SC-006 performance benchmark running 3 warmups + 5 fresh sessions under 2 000 ms.
 - `npm run cards:build` — rebuild the unversioned `data/cards/master-cards.json` from `data/cards/items/` (source of truth); runs on install, build and start.
+- `npm run cards:download-images` — complete `data/cards/images/` (network, Scryfall) for every catalog card, every `data/arena-cubes/` list and the basic lands; `-- --check` counts what is missing, offline. Run it after adding cards.
 - `npm run cards:knowledge` — coverage of the knowledge base (card studies, maybeboard verdicts, Voix, analyses naming departed cards); `-- --next <cube>` lists the cards to study, `-- --apply <notes.txt>` validates and writes them. Format and upkeep: `docs/cubes/base-de-connaissance.md`.
 - `npm run cube:validate -- --file <path>` — validate cube snapshot schema (Draft 2020-12) and canonical RFC 8785 SHA-256 integrity.
 - `npm --silent run simulate -- --seed 42` — run the headless draft simulator CLI.

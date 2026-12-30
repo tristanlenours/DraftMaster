@@ -22,7 +22,7 @@ data/
 │   │   ├── mother-of-runes.json
 │   │   ├── lightning-bolt.json
 │   │   └── ... (560+ fichiers)
-│   ├── images/                       # Cache local des illustrations (optionnel)
+│   ├── images/                       # Images des cartes, hors git : npm run cards:download-images
 │   └── master-cards.json             # 📦 BUNDLE COMPILÉ (généré automatiquement via data:sync)
 ├── power-rankings/
 │   ├── untapped-reference-v1.json     # Ancres vérifiées du classement 1–55
