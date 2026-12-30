@@ -68,6 +68,32 @@ class Ranking(unittest.TestCase):
         for a in commentaire.advice(EVENT,tuple(c.id for c in cards('Loch Mare','Quantum Riddler','Skullclamp')),ids)[0]:
             self.assertLessEqual(sum(v for _,v in a.parts if v>0),CAP+.02)
 
+    def test_first_pick_in_an_expansion_includes_static_results_even_offline(self):
+        c=find('Mindseeker Oculus')
+        data=lands.Dataset(dict(key='FRA.PickTwoDraft',end='2026-12',cards={c.en:[700,1000],'Other':[400,1000]}))
+        a=moteur.rank([c],[],data)[0][0]
+        self.assertGreater(a.raw,c.power)
+        self.assertEqual((a.score,a.parts),(a.raw,()))
+        with mock.patch.object(moteur,'judge',side_effect=moteur.Down):
+            self.assertEqual(moteur.rank([c],[],data)[0][0].raw,a.raw)
+    def test_one_plan_and_trace(self):
+        pool=cards('Ajani, Nacatl Pariah','Okoye, Mighty and Adored','Brightglass Gearhulk','Jacked Rabbit')
+        self.assertFalse(archetypes.plan(EVENT,pool[:1]))
+        self.assertIn('Blanc-vert marqueurs',archetypes.plan(EVENT,pool)[0])
+        a=moteur.rank(cards('Ouroboroid'),pool,self.cube,archetypes.guide(EVENT))[0][0]
+        self.assertIn('Blanc-vert marqueurs',a.why)
+        self.assertEqual(a.trace['calibration'],moteur.CALIBRATION)
+        self.assertTrue(a.trace['engine'] and a.trace['revision'] and len(a.trace['data'])==64)
+    def test_signed_session_survives_a_restart(self):
+        engine=moteur.Engine()
+        self.addCleanup(engine.stop)
+        item=dict(pack=None,pick=None,pool=[],offered=[])
+        first=engine.ask(item)
+        engine.stop()
+        engine.after=0
+        with mock.patch.object(moteur.subprocess,'run',side_effect=AssertionError('nouvelle sélection')):
+            again=engine.ask(item)
+        self.assertEqual(first['trace'],again['trace'])
     def test_unknown_card_comes_last(self):
         ranked=moteur.rank([lookup(-1),*cards('Oust')],BLUE_GREEN,self.cube)[0]
         self.assertEqual([a.card.id for a in ranked],[find('Oust').id,-1])
@@ -75,16 +101,18 @@ class Ranking(unittest.TestCase):
 
 ECHO='''import {createInterface} from "node:readline";
 for await (const line of createInterface({input:process.stdin})) {
+  if(line==="test")continue;
   const {id}=JSON.parse(line);
   %s
 }'''
-REPLY='console.log(JSON.stringify({v:1,id:%s,items:[{deck:{colors:["U"],playable:[]},ranked:[]}]}));'
+REPLY='console.log(JSON.stringify({v:1,id:%s,revision:1,calibration:"arena-powered@1",engine:"test",data:"a".repeat(64),items:[{deck:{colors:["U"],playable:[]},ranked:[]}]}));'
 class Process(unittest.TestCase):
     """Avec un faux moteur : ses pannes ne doivent jamais arrêter ni bloquer Lumen."""
     def setUp(self):
         folder=tempfile.TemporaryDirectory();self.addCleanup(folder.cleanup)
         self.script=Path(folder.name)/'moteur.ts'
         self.engine=moteur.Engine()
+        self.engine.packet,self.engine.revision="test",1
         for name,value in (('SCRIPT',self.script),('REST',0)):
             p=mock.patch.object(moteur,name,value);p.start();self.addCleanup(p.stop)
         # Le processus se ferme avant le dossier : Windows garde sinon le fichier ouvert.
@@ -117,6 +145,26 @@ class Process(unittest.TestCase):
         start=time.monotonic()
         with self.assertRaises(moteur.Down):self.engine.ask({})
         self.assertLess(time.monotonic()-start,moteur.WAIT+.3)
+    def test_mismatched_revision_is_rejected(self):
+        self.write(REPLY.replace("revision:1","revision:2")%'id')
+        with self.assertRaises(moteur.Down):self.engine.ask({})
+        self.assertIsNone(self.engine.process)
+    def test_invalid_success_restarts(self):
+        self.write('console.log(JSON.stringify({v:1,id,items:[]}))')
+        with self.assertRaises(moteur.Down):self.engine.ask({})
+        self.write(REPLY%'id')
+        self.assertTrue(self.engine.ask({}))
+    def test_full_pipe_is_also_timed(self):
+        import threading
+        self.script.write_text(REPLY%'"1"'+'setInterval(()=>{},1000);',encoding='utf8')
+        self.engine.ask({})
+        guard=threading.Timer(1.7,self.engine.process.kill)
+        guard.start()
+        start=time.monotonic()
+        try:
+            with self.assertRaises(moteur.Down):self.engine.ask({'large':'x'*150000})
+            self.assertLess(time.monotonic()-start,moteur.WAIT+.3)
+        finally:guard.cancel()
     def test_crash_and_missing_node(self):
         self.write('process.exit(1)')
         with self.assertRaises(moteur.Down):self.engine.ask({})

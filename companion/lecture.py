@@ -3,10 +3,9 @@
 Les étiquettes disent déjà quoi prendre et pourquoi en trois mots. Ici, on dit ce qu’elles ne montrent pas : niveau du booster,
 cartes qui font le tour, couleurs qui partent, synergie à expliquer, état du deck. Tout est calculé, sans IA, sur les boosters déjà vus."""
 from functools import lru_cache
-import archetypes,flux,moteur
+import flux,moteur
 from coach import NAMES,lookup
-from commentaire import ANSWERS,EARLY,HINTS,SPELLS,State,also,answer,measured,note,painted,percent,plural,ranking,richness,strongest
-from lands import normalized
+from commentaire import ANSWERS,EARLY,advice,SPELLS,State,also,answer,measured,note,painted,percent,plural,ranking,richness,strongest
 
 # Au-delà, le texte ne tient plus sur les deux lignes du bandeau.
 LIMIT=250
@@ -19,14 +18,8 @@ REST=dict(équilibre=12,complet=5)
 SEATS=8
 PLAYERS={1:'Un joueur',2:'Deux joueurs',3:'Trois joueurs',4:'Quatre joueurs',5:'Cinq joueurs',6:'Six joueurs',7:'Sept joueurs'}
 BOOSTERS={n:'d’un booster' if n==1 else f'de {n} boosters' for n in range(1,10)}
-LINKS={('blink','arrivée'):'{a} peut faire revenir {b} en jeu : son effet d’arrivée se déclenche une fois de plus.',
- ('équipement','jetons'):'Les jetons de {b} servent de porteurs à {a} : perdre une créature ne te laisse pas sans cible.',
- ('sacrifice','jetons'):'{b} fournit des jetons à sacrifier pour {a}, sans te coûter une vraie carte.',
- ('attaque','jetons'):'{a} renforce toute l’équipe : chaque jeton de {b} compte alors comme une vraie menace.'}
-
 def of(colors):return also(['du '+NAMES[k] for k in 'WUBRG' if k in colors])
 def count(n,word):return plural(n,word) if n else 'Aucune '+word
-def low(text):return text[:1].lower()+text[1:]
 
 def table_talk(event,k,pack,first,mine,s):
     """Choix 9 à 12 : le premier booster est revenu. Ce qui reste et ce qui est parti."""
@@ -96,27 +89,10 @@ def plan_ahead(event,k,ranked,s):
         w,c=max(back,key=lambda r:r[0])
         yield 54,'retour','Regarde plus loin',f'{plural(len(mine)+1,"carte")} de ce booster peuvent entrer dans ton deck. {c.name} revient {percent(w)} du temps : laisse-la passer et guette-la au choix {p+SEATS}.'
 
-def synergy(event,ranked,s):
-    """La raison longue derrière une des trois premières cartes : son rôle dans le plan, ou avec une carte déjà prise."""
-    plans=archetypes.leading(s.cards,2) if archetypes.covers(event) else []
-    for i,(c,_,_) in enumerate(ranked[:3]):
-        if not c.en or c.land or s.pair and s.outside(c):continue
-        for _,a,keys,others in plans:
-            allies=sorted((x for x in keys+others if x.en!=c.en),key=lambda x:x.land)
-            why=a['reasons'].get(normalized(c.en))
-            # Un plan dont les couleurs ne sont pas celles du deck n’éclaire pas ce choix.
-            if not why or len(allies)<2 or not set(a['colors'])<=set(s.pair):continue
-            named=[x for x in allies if x.en in why]
-            for x in named:why=why.replace(x.en,x.name)
-            yield (78 if named else 66)-i,'synergie/'+c.en,a['name'],f'{c.name} : {low(why)} Elle rejoint {also([x.name for x in (named or allies)[:2]])} dans ce plan. {a["pitfall"]}'
-            break
-        for (x,y),text in LINKS.items():
-            for mine,want in ((x,y),(y,x)):
-                ally=next((o for o in s.playable if want in o.tags and o.en!=c.en),None) if mine in c.tags else None
-                if ally:
-                    a,o=(c,ally) if mine==x else (ally,c)
-                    yield 58-i,'synergie/'+a.en,'Deux cartes qui se parlent',text.format(a=a.name,b=o.name)
-        if c.en in HINTS:yield 57-i,'synergie/'+c.en,'Bon à savoir',f'{c.name} : {low(HINTS[c.en])}'
+def synergy(event,pack,pool):
+    """Le bandeau reprend l’explication longue du moteur pour l’une des trois premières cartes."""
+    for i,a in enumerate(advice(event,pack,pool)[0][:3]):
+        if a.detail:yield 66-i,'synergie/'+a.card.en,a.card.name,a.detail
 
 def detour(event,ranked,s):
     """La carte la plus forte est ailleurs : ce que coûterait vraiment le changement de couleur."""
@@ -189,7 +165,7 @@ def remarks(event,k,pack,pool,first,mine,looks):
     ranked=ranking(event,pack,pool)[0]
     s=State(event,pool)
     if len(pack)==1:return ((99,'fin','Fin de booster',f'Dernière carte. Ton deck compte {plural(len(s.playable),"carte")} jouables'+(f' en {painted(s.pair)}.' if s.pair else '.')),)
-    found=[*table_talk(event,k,pack,first,mine,s),*late(event,k,pack,s),*level(event,k,ranked,s),*plan_ahead(event,k,ranked,s),*synergy(event,ranked,s),*detour(event,ranked,s),*current(event,k,looks,s),*course(event,k,s,ranked),*ordinary(event,k,ranked,s)]
+    found=[*table_talk(event,k,pack,first,mine,s),*late(event,k,pack,s),*level(event,k,ranked,s),*plan_ahead(event,k,ranked,s),*synergy(event,pack,pool),*detour(event,ranked,s),*current(event,k,looks,s),*course(event,k,s,ranked),*ordinary(event,k,ranked,s)]
     return tuple(sorted((r for r in found if len(r[3])<=LIMIT),key=lambda r:-r[0]))
 
 def read(event,packs,picks,at):

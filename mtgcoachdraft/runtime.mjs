@@ -1,4 +1,4 @@
-import { verify, createPublicKey, randomUUID } from "node:crypto";
+import { createHash, verify, createPublicKey, randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { readFileSync, statSync, mkdirSync, renameSync, writeFileSync, rmSync } from "node:fs";
@@ -43,16 +43,34 @@ export function openPacket(text) {
     scoringProfile: {},
     synergyProfile: { archetypes: [] },
   })([], [0]);
+  const arena = api.answerDraftRequest(
+    {
+      v: 1,
+      id: "test",
+      calibration: "arena-powered@1",
+      items: [
+        {
+          pack: 1,
+          pick: 1,
+          pool: [],
+          offered: [{ ...card, id: 1, note: 5, land: false, cmc: 1, manaCost: "", produces: [] }],
+        },
+      ],
+    },
+    () => undefined,
+  );
   if (
     probe[0]?.score !== 21 ||
     probe[0]?.rank !== 1 ||
-    api.answerDraftRequest(
-      { v: 1, id: "test", calibration: "arena-powered@1", items: [] },
-      () => undefined,
-    ).id !== "test"
+    !probe[0].engine ||
+    !probe[0].why ||
+    !probe[0].calibration ||
+    arena.id !== "test" ||
+    !arena.engine ||
+    !arena.items[0]?.ranked[0]?.why
   )
     throw Error("Incompatible engine");
-  return { revision, api, code };
+  return { revision, api, code, packet: JSON.stringify({ payload, signature }) };
 }
 
 export function select(cache = home) {
@@ -102,4 +120,15 @@ export async function update(cache = home, download = fetch, site = endpoint) {
 function statExistsAndStale(file) {
   const stat = statSync(file, { throwIfNoEntry: false });
   return stat && Date.now() - stat.mtimeMs > 60000;
+}
+export function fingerprint(value) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+// The parent keeps the signed envelope in RAM. A restart must never select a newer cache entry.
+export async function session(lines) {
+  if (process.argv[2] !== "--pinned") return select();
+  const first = await lines.next();
+  if (first.done) throw Error("Missing session packet");
+  return openPacket(first.value);
 }

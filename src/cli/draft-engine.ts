@@ -3,9 +3,11 @@
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
-import type { CubeGuide } from "../lumen/draft-engine.ts";
-import { select } from "../../mtgcoachdraft/runtime.mjs";
-const { answerDraftRequest, DraftEngineError } = select().api;
+import type { CubeGuide } from "../mtgcoachdraft/arena.ts";
+import { session, fingerprint } from "../../mtgcoachdraft/runtime.mjs";
+const lines = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
+const { api, revision } = await session(lines);
+const { answerDraftRequest, DraftEngineError } = api;
 
 const GUIDES: Readonly<Record<string, URL>> = {
   arena_powered: new URL("../../data/arena-cubes/arena_powered/guide.json", import.meta.url),
@@ -27,7 +29,9 @@ function answer(line: string): object {
   try {
     const request = JSON.parse(line) as unknown;
     id = (request as { readonly id?: unknown } | null)?.id;
-    return answerDraftRequest(request, findGuide);
+    const result = answerDraftRequest(request, findGuide);
+    const { items, guide } = request as { items: unknown; guide?: string };
+    return { ...result, revision, data: fingerprint([items, guide ? findGuide(guide) : null]) };
   } catch (error) {
     const known = error instanceof DraftEngineError || error instanceof SyntaxError;
     if (!known) console.error(error);
@@ -42,5 +46,5 @@ function answer(line: string): object {
   }
 }
 
-for await (const line of createInterface({ input: process.stdin }))
+for await (const line of lines)
   if (line.trim() !== "") process.stdout.write(`${JSON.stringify(answer(line))}\n`);

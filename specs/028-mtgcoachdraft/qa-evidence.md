@@ -7,3 +7,12 @@
 
 ## Limites de validation
 Aucun appel facturé à une IA, aucune partie Arena réelle, aucune lecture de données de jeu par le service de mise à jour. La vérification humaine de 027 et les approbations projet restent nécessaires avant publication. Le nouveau chargeur doit être installé une première fois sur chaque client.
+
+## Corrections de la revue du 30 décembre 2026
+
+- Avant correction, cinq échecs reproduits dans Lumen. Écriture bloquée 1,70 s, réponse vide non gérée, partie bloquée derrière dix drafts, plan Boros dès une carte clé, note brute hors cube sans le relevé statique. Le test de relance du paquet échouait aussi.
+- Avec le paquet signé de 29 311 octets, révision `1798642748560`, une session redémarrée avec l’enveloppe initiale garde sa révision. Une session neuve utilise la mise à jour. La signature est contrôlée dans chaque processus, le chargeur refuse une version incompatible. Lumen refuse une révision inattendue et une réponse incomplète. Les clients conservent moteur, révision, calibration et empreinte des données.
+- Lumen sous Windows, 257 tests, 250 réussites et 7 ignorés. Sur le banc v2, 1 076 choix, 57,8 % d’accord et 3,36 points perdus sur 55. Temps p95 à chaud de 26,51 ms. Voir [sources et conditions](../../tests/fixtures/coaching/arena-powered-choices.md). Le panneau et la justification d’Ouroboroid indiquent Blanc-vert marqueurs.
+- Edge sur copie en mémoire, assistant nommé et utilisable avec Début, flèche bas puis Tab, sans défilement horizontal à 360 et 457 px. Sélection sur ordinateur et envoi simulé aux trois CLI. Le test attend désormais le remplacement du sélecteur de session avant de suivre un lien de replay.
+- Veillée à 1600 × 900, p99 des images de draft de 5,97 ms et du coach de 12,65 ms lors de la visite locale. Après séparation des effets de rayons et des panneaux, les cartes et leurs explications sont lisibles sur fond sombre. Sur les 4 320 cartes, vérification des scores et des rangs contre le site sans IA, puis du motif compact contre l’adaptateur TypeScript. Aucun compte distant requis.
+- T017, le draft réel, la checklist et l’approbation humaine restent ouverts.

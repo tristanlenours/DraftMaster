@@ -1,3 +1,4 @@
+import links from "./links.json" with { type: "json" };
 import { MAX_POWER_SCORE, MIN_POWER_SCORE } from "../cards/power-harmonizer.ts";
 import { evaluatePack } from "../domain/coaching/dynamic-score.ts";
 import { missingColors, readPoolColors } from "../domain/coaching/graded-colors.ts";
@@ -49,6 +50,7 @@ export interface DraftReason {
   /** `other` holds what the calibration or the end of the scale adds or removes. */
   readonly code: "color" | "fixing" | "curve" | "plan" | "other";
   readonly value: number;
+  readonly label: string;
   readonly role?: "key" | "support";
 }
 
@@ -57,10 +59,18 @@ export interface RankedCard {
   readonly raw: number;
   readonly score: number;
   readonly missing: readonly MtGColor[];
+  readonly why: string;
+  readonly detail?: string;
   readonly reasons: readonly DraftReason[];
 }
 
 export interface DraftSituation {
+  readonly plan?: {
+    readonly id: string;
+    readonly name: string;
+    readonly keys: readonly number[];
+    readonly support: readonly number[];
+  };
   readonly deck: { readonly colors: readonly MtGColor[]; readonly playable: readonly number[] };
   readonly ranked: readonly RankedCard[];
 }
@@ -125,7 +135,11 @@ function round(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
 
-function readCard(value: unknown): CardEvaluationInput {
+type ArenaCard = CardEvaluationInput & {
+  readonly display: string;
+  readonly tags: readonly string[];
+};
+function readCard(value: unknown): ArenaCard {
   const card = readFields(value, "carte");
   if (typeof card.name !== "string" || card.name === "") refuse("carte sans nom");
   if (typeof card.manaCost !== "string") refuse("coût de mana absent");
@@ -133,6 +147,10 @@ function readCard(value: unknown): CardEvaluationInput {
   return {
     id: String(readNumber(card.id, "identifiant de carte", 1, Number.MAX_SAFE_INTEGER)),
     name: card.name,
+    display: typeof card.display === "string" ? card.display : card.name,
+    tags: readList(card.tags ?? [], "tags", 100).filter(
+      (tag): tag is string => typeof tag === "string",
+    ),
     // Lumen only knows names: they stand for the identity the archetype profile matches on.
     oracleId: cardKey(card.name),
     staticScore: toScore(readNumber(card.note, "note", 0, MAX_NOTE)),
@@ -169,19 +187,56 @@ function toArchetypes(guide: CubeGuide): readonly DeckSynergyArchetypeProfile[] 
 function findPlan(
   archetypes: readonly DeckSynergyArchetypeProfile[],
   pool: readonly CardEvaluationInput[],
-): DeckSynergyArchetypeProfile | undefined {
-  let best: { readonly plan: DeckSynergyArchetypeProfile; readonly points: number } | undefined;
+) {
+  let best:
+    | {
+        readonly profile: DeckSynergyArchetypeProfile;
+        readonly points: number;
+        readonly view: NonNullable<DraftSituation["plan"]>;
+      }
+    | undefined;
   for (const plan of archetypes) {
     const strengths = new Map(plan.affinities?.map((card) => [card.oracleId, card.strength]));
-    const owned = pool.flatMap((card) => strengths.get(card.oracleId ?? "") ?? []);
-    const points = owned.reduce((sum, strength) => sum + (strength === "key" ? 3 : 1), 0);
-    if (owned.length >= PLAN_CARDS && points >= PLAN_POINTS && points > (best?.points ?? 0))
-      best = { plan, points };
+    const ids = (role: string) =>
+      pool.filter((c) => strengths.get(c.oracleId ?? "") === role).map((c) => Number(c.id));
+    const keys = ids("key"),
+      support = ids("support");
+    const points = 3 * keys.length + support.length;
+    if (
+      keys.length + support.length >= PLAN_CARDS &&
+      points >= PLAN_POINTS &&
+      points > (best?.points ?? 0)
+    )
+      best = { profile: plan, points, view: { id: plan.id, name: plan.name, keys, support } };
   }
-  return best?.plan;
+  return best;
 }
 
-function explain({ breakdown, staticScore }: CardEvaluation): readonly DraftReason[] {
+const colorNames = { W: "blanc", U: "bleu", B: "noir", R: "rouge", G: "vert" };
+function explain(
+  { breakdown, staticScore }: CardEvaluation,
+  card: CardEvaluationInput,
+  pair: readonly MtGColor[],
+  planName?: string,
+) {
+  const missing = pair.length ? missingColors(card, pair) : [];
+  const overlap = card.colors.filter((c) => pair.includes(c)).length;
+  const match = breakdown.archetypeMatches?.[0];
+  const labels = {
+    color: card.isLand
+      ? overlap
+        ? "Une seule de tes couleurs"
+        : "Hors de tes couleurs"
+      : missing.length
+        ? "Demande du " + missing.map((c) => colorNames[c]).join(" et du ")
+        : "Couleur encore secondaire",
+    fixing: overlap > 1 ? "Donne accès à tes deux couleurs" : "Aide ton mana",
+    curve:
+      "Comble ta courbe à " + String(card.cmc ?? 0) + " mana" + ((card.cmc ?? 0) > 1 ? "s" : ""),
+    plan:
+      (match?.strength === "key" ? "Carte clé du plan " : "Soutien du plan ") + (planName ?? ""),
+    other: "Limite de la note",
+  };
   const color = -breakdown.colorPenalty;
   const plan = breakdown.archetypeSynergyBonus ?? 0;
   const named = color + breakdown.manaFixingBonus + breakdown.curveBonus + plan;
@@ -195,20 +250,50 @@ function explain({ breakdown, staticScore }: CardEvaluation): readonly DraftReas
     // The breakdown is rounded to a tenth: a smaller gap is not a reason.
     ["other", Math.abs(other) > 0.1 ? other : 0],
   ];
-  return reasons
+  const parts: DraftReason[] = reasons
     .filter(([, points]) => points !== 0)
     .map(([code, points]) => ({
       code,
+      label: labels[code],
       value: round(points / POINTS_PER_NOTE),
       ...(code === "plan" && strength ? { role: strength } : {}),
     }))
     .sort((left, right) => Math.abs(right.value) - Math.abs(left.value));
+  const facts = parts.filter((p) => Math.abs(p.value) >= 0.05).map((p) => p.label);
+  if (toNote(staticScore) >= 7.5) facts.push("Puissance brute élevée");
+  if (!card.colors.length) facts.push(card.isLand ? "Terrain utilitaire" : "Jouable partout");
+  else if (!card.isLand && pair.length && !missing.length && !color)
+    facts.push("Dans tes couleurs");
+  return {
+    missing,
+    reasons: parts,
+    why: facts.slice(0, 2).join(" · ") || "Compare le coût et l’impact immédiat",
+  };
+}
+
+function detail(
+  card: ArenaCard,
+  playable: readonly ArenaCard[],
+  guide?: CubeGuide["archetypes"][number],
+) {
+  const key = guide && Object.keys(guide.key).find((name) => cardKey(name) === card.oracleId);
+  if (guide && key) return guide.name + " · " + String(guide.key[key]);
+  for (const { x, y, text } of links) {
+    for (const ally of playable) {
+      if (ally.oracleId === card.oracleId) continue;
+      const [a, b] = card.tags.includes(x) ? [card, ally] : [ally, card];
+      if (a.tags.includes(x) && b.tags.includes(y))
+        return text.replace("{a}", a.display).replace("{b}", b.display);
+    }
+  }
+  return "";
 }
 
 function assess(
   value: unknown,
   calibration: PackCalibration,
   archetypes: readonly DeckSynergyArchetypeProfile[],
+  guide?: CubeGuide,
 ): DraftSituation {
   const item = readFields(value, "situation");
   const offered = readList(item.offered, "booster", MAX_CARDS).map(readCard);
@@ -218,6 +303,8 @@ function assess(
   const pick = isDraft ? readNumber(item.pick, "numéro de choix", 1, 30) : 15;
   const deck = readPoolColors(pool);
   const plan = findPlan(archetypes, pool);
+  const selected = guide?.archetypes.find((a) => a.id === plan?.view.id);
+  const playable = pool.filter((c) => deck.playable.includes(c));
   const evaluated = evaluatePack({
     // Without a pool there is no deck to judge a card against, whatever the pick.
     packNumber: pool.length === 0 ? 1 : pack,
@@ -226,7 +313,7 @@ function assess(
     offeredCards: offered.map((card, index) => ({ ...card, id: String(index) })),
     priorPool: pool,
     calibration,
-    synergyProfile: plan ? { archetypes: [plan] } : undefined,
+    synergyProfile: plan ? { archetypes: [plan.profile] } : undefined,
   });
   const ranked = evaluated
     .map((evaluation) => ({ evaluation, position: Number(evaluation.id) }))
@@ -239,15 +326,18 @@ function assess(
     .flatMap(({ evaluation, position }) => {
       const card = offered[position];
       if (!card) return [];
+      const reason = explain(evaluation, card, deck.colors, plan?.view.name);
+      const extra = reason.missing.length ? "" : detail(card, playable, selected);
       return {
+        ...(extra ? { detail: extra } : {}),
         id: Number(card.id),
         raw: round(toNote(evaluation.staticScore)),
         score: round(toNote(evaluation.breakdown.rawDynamicScore)),
-        missing: deck.colors.length === 0 ? [] : missingColors(card, deck.colors),
-        reasons: explain(evaluation),
+        ...reason,
       };
     });
   return {
+    ...(plan ? { plan: plan.view } : {}),
     deck: { colors: deck.colors, playable: deck.playable.map(({ id }) => Number(id)) },
     ranked,
   };
@@ -266,8 +356,9 @@ export function answerDraftRequest(
     typeof request.calibration === "string" ? findPackCalibration(request.calibration) : undefined;
   if (!calibration) throw new DraftEngineError("UNKNOWN_CALIBRATION", "calibration inconnue");
   let archetypes: readonly DeckSynergyArchetypeProfile[] = [];
+  let guide: CubeGuide | undefined;
   if (request.guide !== undefined) {
-    const guide = typeof request.guide === "string" ? findGuide(request.guide) : undefined;
+    guide = typeof request.guide === "string" ? findGuide(request.guide) : undefined;
     if (!guide) throw new DraftEngineError("UNKNOWN_GUIDE", "fiche de cube inconnue");
     archetypes = toArchetypes(guide);
   }
@@ -277,7 +368,7 @@ export function answerDraftRequest(
     engine: PACK_EVALUATION_VERSION,
     calibration: calibration.id,
     items: readList(request.items, "situations", MAX_ITEMS).map((item) =>
-      assess(item, calibration, archetypes),
+      assess(item, calibration, archetypes, guide),
     ),
   };
 }

@@ -12,7 +12,7 @@ Arena → companion/ (journaux, cartes, notes brutes, écran)
            ▼
         src/cli/draft-engine.ts        lit et écrit les lignes
            ▼
-        src/lumen/draft-engine.ts      convertit échelle, cartes, fiche et raisons
+        src/mtgcoachdraft/arena.ts      convertit échelle, cartes, fiche et raisons
            ▼
         src/domain/coaching            evaluatePack + calibration   ◄── site, bots, solo, multijoueur
 ```
@@ -25,7 +25,7 @@ Arena → companion/ (journaux, cartes, notes brutes, écran)
 | `src/domain/coaching/dynamic-score.ts`                                                            | Lit la calibration au lieu de constantes. Ajoute l’affinité de couleurs graduée |
 | `src/domain/coaching/graded-colors.ts` (nouveau)                                                  | Couleurs graduées, terrains, couleurs manquantes et cartes jouables             |
 | `src/domain/coaching/types.ts`                                                                    | `PackEvaluationContext.calibration`, facultatif                                 |
-| `src/lumen/draft-engine.ts` (nouveau)                                                             | Adaptateur pur : demande vers réponse, sans entrée ni sortie                    |
+| `src/mtgcoachdraft/arena.ts` (nouveau)                                                             | Adaptateur pur : demande vers réponse, sans entrée ni sortie                    |
 | `src/cli/draft-engine.ts` (nouveau)                                                               | Boucle de lecture, chargement de la fiche                                       |
 | `companion/moteur.py` (nouveau)                                                                   | Lance le moteur, envoie, attend, relance, passe en note brute                   |
 | `companion/serveur.py`                                                                            | `node()` réutilisé tel quel                                                     |
@@ -37,8 +37,8 @@ Arena → companion/ (journaux, cartes, notes brutes, écran)
 
 - **Calibration, pas second algorithme.** Elle contient l’engagement, le mode de couleurs, le plancher de valeur, les décotes, le poids de la courbe et le plafond du plan. Le chemin de calcul reste unique.
 - **Processus gardé ouvert** pendant que Lumen tourne, lancé en avance hors de la boucle de suivi. Aucun paquet ajouté : Node exécute déjà le TypeScript du dépôt.
-- **Attente maximale de 500 ms.** Au-delà, note brute pour ce choix, puis relance au suivant. Une réponse dont l’`id` ne correspond plus est jetée.
-- **Extensions classiques.** Lumen ajoute l’effet 17Lands à la note brute avant l’envoi et l’affiche comme raison distincte. Leur calibration est `arena-powered@1`, la plus proche du comportement actuel, sans preuve de qualité mesurée.
+- **Attente maximale de 500 ms à chaud, écriture comprise.** Au-delà, note brute pour ce choix, puis relance au suivant. Une réponse dont l’`id` ne correspond plus est jetée.
+- **Extensions classiques.** Lumen ajoute l’effet 17Lands à la note brute avant l’envoi et affiche cette même puissance non contextualisée même en panne. Leur calibration est `arena-powered@1`, la plus proche du comportement actuel, sans preuve de qualité mesurée.
 - **Envoi des drafts au site.** Si le moteur manque, les drafts attendent au lieu de partir sans leurs couleurs. Les parties partent quand même.
 - **Banc d’essai dans la CI.** Un script exporte une fois les 1 076 choix depuis la base Arena vers une donnée de test, sans date ni identifiant de draft.
 

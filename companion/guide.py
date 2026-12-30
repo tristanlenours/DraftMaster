@@ -10,7 +10,9 @@ import commentaire
 from coach import NAMES,lookup
 from commentaire import HINTS,also,answer,note,painted,percent,plural,fast
 from construction import BASICS,mana,mox
-from lecture import LINKS
+from pathlib import Path
+LINKS={(row['x'],row['y']):row['text'] for row in json.loads(
+    (Path(__file__).resolve().parents[1]/'src/mtgcoachdraft/links.json').read_text(encoding='utf8'))}
 
 DECK=40
 WIDTH=280

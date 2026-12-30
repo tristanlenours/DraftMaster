@@ -6,3 +6,7 @@ Le joueur de Lumen ou de Veillée peut demander en draft et en partie un second 
 
 ## Clarifications
 Le paquet porte uniquement le code et les calibrations. Les données des cubes et les choix ne circulent pas lors de la mise à jour. La vérification se fait au lancement, l'activation au lancement suivant. La publication suit la revue du projet.
+
+## Précision demandée après la revue 142
+
+MTGCoachDraft détermine aussi le plan de draft et rédige les explications des scores, y compris les motifs courts de Veillée. Le plan du panneau et celui transmis au second avis viennent du même calcul. Les statistiques 17Lands propres au format font partie de la puissance brute affichée dès le premier choix et en mode dégradé. Les profils et les poids existants sont conservés. Les observations sur la circulation des cartes et la construction du deck après le draft gardent leur périmètre de 027.

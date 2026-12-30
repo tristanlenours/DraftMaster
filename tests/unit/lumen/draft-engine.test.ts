@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
@@ -6,7 +7,7 @@ import {
   answerDraftRequest,
   DraftEngineError,
   type CubeGuide,
-} from "../../../src/lumen/draft-engine.ts";
+} from "../../../src/mtgcoachdraft/arena.ts";
 
 interface LumenCard {
   readonly id: number;
@@ -100,7 +101,9 @@ describe("Lumen draft engine", () => {
   });
 
   it("lets the plan settle close calls only", () => {
-    const { ranked } = rank([card(8, 6), card(9, 6)], POOL, { guide: "test" });
+    const { ranked, plan: chosen } = rank([card(8, 6), card(9, 6)], POOL, { guide: "test" });
+    expect(chosen).toEqual({ id: "blue", name: "Bleu", keys: [1], support: [2] });
+    expect(ranked[0]?.why).toContain("Bleu");
     expect(ranked[0]?.id).toBe(9);
     const plan = ranked[0]?.reasons.find(({ code }) => code === "plan");
     expect(plan?.role).toBe("key");
@@ -108,6 +111,7 @@ describe("Lumen draft engine", () => {
     expect(plan?.value).toBeLessThanOrEqual(0.3);
     // One card of an archetype is not a plan.
     const alone = rank([card(9, 6)], [card(1, 6), card(3, 6)], { guide: "test" });
+    expect(alone.plan).toBeUndefined();
     expect(alone.ranked[0]?.reasons.some(({ code }) => code === "plan")).toBe(false);
   });
 
@@ -151,8 +155,12 @@ describe("Lumen draft engine", () => {
 
 interface Bench {
   readonly cards: readonly LumenCard[];
-  /** For each pick: owned ids, then offered ids with Draftsmith's deck score out of 55. */
-  readonly picks: readonly (readonly [readonly number[], readonly (readonly [number, number])[]])[];
+  readonly order: readonly (readonly number[])[];
+  readonly sha256: Readonly<Record<string, string>>;
+}
+interface HistoricalPick {
+  readonly PickedCards: readonly string[] | null;
+  readonly PackScores: Readonly<Record<string, { readonly dynamicScore: number | null }>>;
 }
 
 describe("Powered Cube bench", () => {
@@ -165,7 +173,34 @@ describe("Powered Cube bench", () => {
     const see = (id: number) => cards.get(id);
     let agreed = 0;
     let lost = 0;
-    for (const [pool, offered] of bench.picks) {
+    for (const [path, digest] of Object.entries(bench.sha256)) {
+      const text = readFileSync(new URL("../../../" + path, import.meta.url), "utf8").replaceAll(
+        "\r\n",
+        "\n",
+      );
+      expect(createHash("sha256").update(text).digest("hex"), path).toBe(digest);
+    }
+    const history = read("../../../data/untapped_history/drafts_backup.json") as Record<
+      string,
+      { picks: HistoricalPick[] }
+    >;
+    const picks = Object.values(history)
+      .flatMap((d) => d.picks)
+      .filter((p) => {
+        const scores = Object.values(p.PackScores);
+        return (
+          p.PickedCards &&
+          scores.length >= 4 &&
+          scores.every((row) => typeof row.dynamicScore === "number")
+        );
+      });
+    expect(picks).toHaveLength(1076);
+    for (const [index, offered] of bench.order.entries()) {
+      const pick = picks[index];
+      if (!pick?.PickedCards) throw Error("Missing historical pick");
+      const pool = pick.PickedCards.map(Number);
+      const scores = pick.PackScores;
+      expect(offered).toHaveLength(Object.keys(scores).length);
       const [item] = answerDraftRequest(
         request([], [], {
           guide: "arena",
@@ -173,20 +208,20 @@ describe("Powered Cube bench", () => {
             {
               pack: null,
               pick: null,
-              offered: offered.map(([id]) => see(id)),
+              offered: offered.map(see),
               pool: pool.map(see),
             },
           ],
         }),
         () => guide,
       ).items;
-      const best = Math.max(...offered.map(([, score]) => score));
-      const taken = offered.find(([id]) => id === item?.ranked[0]?.id)?.[1] ?? 0;
+      const best = Math.max(...offered.map((id) => Number(scores[id]?.dynamicScore)));
+      const taken = Number(scores[item?.ranked[0]?.id ?? 0]?.dynamicScore);
       if (taken === best) agreed += 1;
       lost += best - taken;
     }
-    expect(bench.picks).toHaveLength(1076);
-    expect(agreed / bench.picks.length).toBeGreaterThanOrEqual(0.57);
-    expect(lost / bench.picks.length).toBeLessThanOrEqual(3.5);
+    expect(bench.order).toHaveLength(1076);
+    expect(agreed / bench.order.length).toBeGreaterThanOrEqual(0.57);
+    expect(lost / bench.order.length).toBeLessThanOrEqual(3.5);
   });
 });

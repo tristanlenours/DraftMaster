@@ -86,6 +86,15 @@ class Sync(unittest.TestCase):
             self.assertEqual([m['kind'] for m in post.call_args[0][2]['matches']],['game'])
         post=self.run_once(studio([game(),draft()]),return_value=dict(ok=True))
         self.assertEqual([m['kind'] for m in post.call_args[0][2]['matches']],['draft'])
+    def test_full_batch_of_pending_drafts_does_not_block_a_game(self):
+        self.link()
+        s=studio([game('f'*32)]+[draft('%032x'%n) for n in range(10)])
+        with mock.patch.object(nuage.moteur,'colours',side_effect=nuage.moteur.Down):
+            post=self.run_once(s,return_value=dict(ok=True))
+            self.assertEqual([m['kind'] for m in post.call_args.args[2]['matches']],['game'])
+            self.assertFalse(self.run_once(s).called)
+        post=self.run_once(s,return_value=dict(ok=True))
+        self.assertEqual([m['kind'] for m in post.call_args.args[2]['matches']],['draft']*10)
     def test_sent_and_remembered(self):
         self.link()
         post=self.run_once(studio([game(),draft()]),return_value=dict(saved=2))

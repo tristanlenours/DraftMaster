@@ -17,7 +17,7 @@ Une étape à la fois. Chaque test échoue d’abord pour la bonne raison.
 
 ## 3. Liaison (P1, P2)
 
-- [x] T008 Adaptateur `src/lumen/draft-engine.ts` : contrat, échelle, somme des raisons, état du pool. (FR-004, FR-005, FR-006)
+- [x] T008 Adaptateur `src/mtgcoachdraft/arena.ts` : contrat, échelle, somme des raisons, état du pool. (FR-004, FR-005, FR-006)
 - [x] T009 `src/cli/draft-engine.ts` : lignes invalides, version inconnue, arrêt propre, aucune écriture ni réseau. (FR-008)
 - [x] T010 `companion/moteur.py` : lancement, délai, relance, réponse tardive, Node absent. (FR-009, SC-004)
 

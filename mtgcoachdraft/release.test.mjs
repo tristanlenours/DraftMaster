@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
@@ -38,9 +39,32 @@ test("a signed update activates at restart only and cannot be downgraded", async
   };
   writeFileSync(join(dir, "v1.json"), packet(1));
   const client = await import(pathToFileURL(loader));
-  const cache = join(dir, "cache");
+  const cache = join(dir, "MTGCoachDraft");
+  const host = join(dir, "veillee.mjs");
+  writeFileSync(host, readFileSync(new URL("./veillee.mjs", import.meta.url)));
   const active = client.select(cache);
+  const cube = {
+    cubeKey: "test",
+    cards: [{ id: "0", name: "test", oracleId: "x", colors: [], staticScore: 21 }],
+    scoringProfile: {},
+    synergyProfile: { archetypes: [] },
+  };
+  const run = (pin) => {
+    const child = spawnSync(process.execPath, [host, ...(pin ? ["--pinned"] : [])], {
+      env: { ...process.env, LOCALAPPDATA: dir },
+      input: (pin ? pin + "\n" : "") + JSON.stringify({ cube, prior: [], pack: [0] }) + "\n",
+      encoding: "utf8",
+    });
+    assert.equal(child.status, 0, child.stderr);
+    const [row] = JSON.parse(child.stdout);
+    assert.equal(row.calibration, "community-cubes@1");
+    assert.ok(row.why && row.engine && row.data.length === 64);
+    return row.revision;
+  };
+  assert.equal(run(active.packet), 1);
   assert.equal(await client.update(cache, async () => new Response(packet(2))), true);
+  assert.equal(run(active.packet), 1);
+  assert.equal(run(), 2);
   assert.equal(active.revision, 1);
   assert.equal(client.select(cache).revision, 2);
   assert.equal(await client.update(cache, async () => new Response(packet(1))), false);

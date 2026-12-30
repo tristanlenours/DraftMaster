@@ -34,8 +34,8 @@ def draft(pack,pool,event,packs=None,current=None):
     choices=[(a.card,a.score,a.why) for a in advice]
     tip=commentaire.tip(event,current,pack,pool,packs) if choices else 'En attente du prochain booster.'
     back,table=flux.advise(event,packs or {},current,choices)
-    items=[dict(id=c.id,name=c.name,power=round(max(0,min(10,data.rating(c) if data else c.power)),1) if c.en else None,why=why,metric=data.describe(c) if data else '',back=back.get(c.id),role=archetypes.roles(c) if archetypes.covers(event) else '',guess=bool(data and data.rated and not data.known(c)),fit=round(max(0,min(10,a.score)),1) if c.en else None,parts=a.parts) for a in advice for c,why in [(a.card,a.why)]]
-    return dict(items=items,stats=stats,tip=tip,table=table,plan=archetypes.plan(event,[lookup(n) for n in pool]),source=data.title if data else '',pool=pool),choices,data
+    items=[dict(id=c.id,name=c.name,power=round(a.raw,1) if c.en else None,why=why,metric=data.describe(c) if data else '',back=back.get(c.id),role=archetypes.roles(c) if archetypes.covers(event) else '',guess=bool(data and data.rated and not data.known(c)),fit=round(max(0,min(10,a.score)),1) if c.en else None,parts=a.parts,trace=a.trace) for a in advice for c,why in [(a.card,a.why)]]
+    return dict(items=items,stats=stats,tip=tip,table=table,plan=archetypes.plan(event,[lookup(n) for n in pool],advice),source=data.title if data else '',pool=pool),choices,data
 
 class Pulse:
     """Réveille les panneaux dès que l’affichage change, sans qu’ils aient à redemander sans cesse."""

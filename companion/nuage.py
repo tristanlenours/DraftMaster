@@ -162,6 +162,8 @@ class Cloud:
         """GET public sans jeton. Le processus de notation en cours conserve sa version."""
         if not self.linked:return
         def fetch():
+            try:moteur.engine.pin()
+            except moteur.Down:return
             node=serveur.node()
             if not node:return
             try:
@@ -196,14 +198,20 @@ class Cloud:
         self.after=time.monotonic()+5
         tags={g['id']:g['label'] for g in studio.ladder}
         frames=dict(studio.a.db.execute('select id,frames from replays'))
-        waiting=pending(studio.rows,tags,frames,self.state['sent'])[-BATCH:]
+        waiting=pending(studio.rows,tags,frames,self.state['sent'])
         if not waiting:return
         matches,marks=[],{}
-        for r,mark in waiting:
+        blocked=False
+        for r,mark in reversed(waiting):
+            if blocked and r['kind']=='draft':continue
             try:matches.append(export(r,studio.a.replay_for(r['id']) if r['kind']=='game' else (),tags.get(r['id'],'')))
             # Sans le moteur, un draft partirait sans ses couleurs : il attend, les parties non.
-            except moteur.Down:continue
+            except moteur.Down:
+                blocked=True
+                continue
             marks[r['id']]=mark
+            if len(matches)==BATCH:break
+        matches.reverse()
         if not matches:return
         self.busy=True
         threading.Thread(target=self.send,args=(self.state['url'],self.state['token'],matches,marks),daemon=True).start()

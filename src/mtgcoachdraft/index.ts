@@ -1,13 +1,58 @@
 /** Portable code only. No account, I/O, network, private cube data or language model. */
-export { answerDraftRequest, DraftEngineError } from "../lumen/draft-engine.ts";
+export { answerDraftRequest, DraftEngineError } from "./arena.ts";
 import { rankDraft, alternatives } from "./ranking.ts";
-import type { CardEvaluationInput, DeckSynergyProfile } from "../domain/coaching/types.ts";
+import {
+  PACK_EVALUATION_VERSION,
+  COMMUNITY_CUBES_CALIBRATION,
+} from "../domain/coaching/pack-calibration.ts";
+import type {
+  CardEvaluation,
+  CardEvaluationInput,
+  DeckSynergyProfile,
+} from "../domain/coaching/types.ts";
 
 interface Cube {
   readonly cubeKey: string;
   readonly scoringProfile: unknown;
   readonly cards: readonly (CardEvaluationInput & { readonly analysis?: unknown })[];
   readonly synergyProfile: DeckSynergyProfile;
+}
+
+/** Short form for a narrow panel. Only use contributions from the shared evaluation. */
+function compact(
+  ev: CardEvaluation,
+  card: CardEvaluationInput,
+  blocked: boolean,
+  single: boolean,
+  bestRaw: boolean,
+) {
+  if (single) return "Dernière carte du paquet";
+  if (blocked) return "Hors des tribus de votre deck";
+  const b = ev.breakdown;
+  const cost = (card.cmc ?? 0) >= 5 ? "5+" : String(card.cmc ?? 0);
+  const factors: readonly [string, number][] = [
+    ["Couleurs", -b.colorPenalty],
+    ["Mana", b.manaFixingBonus],
+    ["Courbe à " + cost, b.curveBonus],
+    ["Synergies", b.synergyBonus ?? 0],
+    ["Cube", b.cubeScoreModifier ?? 0],
+    ["Tribu", (b.tribalBonus ?? 0) - (b.tribalPenalty ?? 0)],
+    [b.archetypeMatches?.[0]?.archetypeName.slice(0, 22) ?? "Plan", b.archetypeSynergyBonus ?? 0],
+  ];
+  const parts = factors
+    .filter(([, v]) => Math.abs(v) >= 0.05)
+    .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+    .map(
+      ([name, value]) =>
+        name + (value < 0 ? " −" : " +") + Math.abs(value).toFixed(1).replace(".", ","),
+    );
+  const both = parts.slice(0, 2).join(" · ");
+  if (both) return both.length <= 37 ? both : parts[0];
+  return bestRaw
+    ? "Meilleure puissance brute"
+    : card.colors.length
+      ? "Puissance brute"
+      : "Aucune couleur exigée";
 }
 
 /** Assemble a local catalog once per table. Card names are replaced by stable oracle ids. */
@@ -49,6 +94,16 @@ export function table(cube: Cube) {
       );
       return {
         card,
+        engine: PACK_EVALUATION_VERSION,
+        calibration: COMMUNITY_CUBES_CALIBRATION.id,
+        why: compact(
+          ev,
+          at(card),
+          blocked.has(ev.id) && !order.includes(ev),
+          pack.length === 1,
+          evaluated.every((other) => other.staticScore <= ev.staticScore),
+        ),
+        explanation: ev.explanation,
         raw: ev.staticScore,
         score: ev.dynamicScore,
         rank: order.indexOf(ev) + 1 || null,

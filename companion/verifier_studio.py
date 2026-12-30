@@ -84,11 +84,14 @@ if __name__=='__main__':
             nav('sessions')
             p.wait_for_selector('#sessionPicker')
         if p.locator('#sessionPicker option').count()>1:
+            old=p.query_selector('#sessionPicker')
             p.select_option('#sessionPicker',index=1)
+            p.wait_for_function("old=>!old.isConnected",arg=old)
             p.wait_for_function("location.hash.endsWith(document.querySelector('#sessionPicker').value) && document.querySelector('#sessionPicker').selectedIndex===1")
         target=p.locator('.moment-link').first.get_attribute('data-v').split('/')
         p.locator('.moment-link').first.click()
         p.wait_for_selector('#frame')
+        p.wait_for_function("n=>document.querySelector('#frame')?.value===n",arg=target[-1])
         assert p.input_value('#frame')==target[-1]
         assert 'Tour '+target[-2]+' ·' in p.inner_text('#moment')
         nav('sessions')
@@ -145,6 +148,17 @@ if __name__=='__main__':
         p.goto(URL+'/direct')
         p.wait_for_selector('#status')
         p.screenshot(path='panneau.png')
+        chooser=p.get_by_role('combobox',name='Assistant IA')
+        for width in (360,457):
+            p.set_viewport_size(dict(width=width,height=1000))
+            chooser.focus()
+            chooser.press('Home')
+            assert chooser.input_value()=='codex'
+            chooser.press('ArrowDown')
+            assert chooser.input_value()=='agy'
+            assert p.evaluate("document.activeElement.id==='provider' && document.documentElement.scrollWidth<=innerWidth")
+            chooser.press('Tab')
+            assert p.evaluate("document.activeElement.id!=='provider'")
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for key in ('agy','claude','codex'):
             p.select_option('#provider',key)
