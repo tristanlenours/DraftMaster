@@ -322,5 +322,8 @@ def facts(event,packs,picks,current,done=False,said=()):
         if len(ranked)>4:lines.append('AUTRES CARTES : '+', '.join(f'«{c.name}»' for c,_,_ in ranked[4:]))
         _,notes=flux.advise(event,{k:x for k,x in packs.items() if k<=current},current,ranked)
         if notes:lines.append('LECTURE DE TABLE : '+' '.join(notes))
+        ms=moteur.mindset([lookup(n) for n in packs[current]],[lookup(n) for n in pool],lands.load(lands.event_key(event)),archetypes.guide(event))
+        cues=ms.get('signals',[])[:2] if isinstance(ms,dict) else []
+        if cues:lines.append('RÉFLEXES CUBE : '+' ; '.join(f"{c['title']} — {c['message']}" for c in cues))
     if said:lines.append('\nTU AS DÉJÀ DIT (ne pas répéter ces tournures) : '+' / '.join(said[-3:]))
     return '\n'.join(lines),v

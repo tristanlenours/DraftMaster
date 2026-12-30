@@ -34,6 +34,7 @@ class Card:
     fr:str=''
     # Coût au format du moteur commun : {1}{U}{U/P}.
     cost:str=''
+    rules_en:str=''
 
 @lru_cache(maxsize=6000)
 def lookup(n):
@@ -71,4 +72,4 @@ def lookup(n):
     if land:base=5.1 if len(colors)>1 else 2.3
     if rarity==1 and land:base=.1
     text=' · '.join(filter(None,[c['kind'],c['mana'],c['pt']]))+'\n'+'\n'.join(c['rules'])
-    return Card(n,c['name'],en,colors,mv,creature,land,removal,REFERENCE.get(en,base),tags,text,c['fr'],''.join('{'+x.strip('()')+'}' for x in c['mana'].split()))
+    return Card(n,c['name'],en,colors,mv,creature,land,removal,REFERENCE.get(en,base),tags,text,c['fr'],''.join('{'+x.strip('()')+'}' for x in c['mana'].split()),rules)

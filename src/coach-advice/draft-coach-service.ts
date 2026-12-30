@@ -8,6 +8,11 @@ import type {
 } from "../domain/coaching/types.ts";
 import { rankDraft, alternatives as selectAlternatives } from "../mtgcoachdraft/ranking.ts";
 import { getEffectiveProducingColors } from "../domain/coaching/dynamic-score.ts";
+import {
+  analyzeDraftMindset,
+  isEarlyRamp,
+  type DraftMindsetAnalysis,
+} from "../domain/coaching/draft-mindset.ts";
 import { detectArchetype } from "../domain/coaching/deck-archetypes.ts";
 import type { CoachLanguageModel } from "./coach-language-model.ts";
 import { buildDraftAdvicePrompt } from "./draft-advice-prompt.ts";
@@ -36,6 +41,7 @@ export interface DraftCoachAdvice {
   readonly provider: string;
   readonly packReview?: MidDraftReview | undefined;
   readonly wheelSignals?: WheelSignalAnalysis | undefined;
+  readonly mindset?: DraftMindsetAnalysis | undefined;
 }
 
 export interface DraftCoachOptions {
@@ -204,8 +210,19 @@ export function buildMidDraftReview(
   }
 
   // 2. Curve Diagnosis & Priority
+  const rampCount = spells.filter(isEarlyRamp).length;
   const minEarlyDropsTarget = packNumber === 2 ? 4 : 7;
-  if (earlyDrops < minEarlyDropsTarget) {
+  if (fourPlusDrops >= 4 && rampCount < 2) {
+    curveAnalysis = `⚠️ Haut de courbe chargé (${String(fourPlusDrops)} sorts à 4+ manas sans accélération). En cube, baisse la courbe vers des sorts à 1-2 manas pour pouvoir faire double sort.`;
+    priorities.push(
+      "Arrêter d'empiler les cartes à 4+ manas sans accélération : privilégier les sorts à 1-2 manas, l'interaction rapide et les cartes gratuites.",
+    );
+  } else if (threeDrops >= 5) {
+    curveAnalysis = `⚠️ Créneau à 3 manas saturé (${String(threeDrops)} tours 3). Les tours 3 se remplacent facilement en cube : cherche plus bas sur la courbe pour faire double sort.`;
+    priorities.push(
+      "Éviter d'ajouter des tours 3 ordinaires : viser des 1-2 drops, des cartes gratuites ou des fixeurs non engagés.",
+    );
+  } else if (earlyDrops < minEarlyDropsTarget) {
     curveAnalysis = `⚠️ Courbe trop lourde (${String(earlyDrops)} drop${earlyDrops > 1 ? "s" : ""} 1-2). Tu risques de te faire déborder sans départs rapides ! Il faut impérativement faire baisser la courbe.`;
     priorities.push(
       "Privilégier les drops 1 et 2 pour faire baisser la courbe et garantir des sorties proactives.",
@@ -239,7 +256,7 @@ export function buildMidDraftReview(
   );
 
   const signalTip =
-    "🔄 Lecture du draft : À partir du deuxième passage des cartes (picks 9+ / roue), observe bien ce qui revient. Les cartes fortes qui tournent signalent les couleurs et archétypes laissés ouverts par tes voisins !";
+    "🔄 Plan & roue : engage-toi sur un plan cohérent au lieu de courir deux plans à la fois. Prends tôt ce que toute la table veut (mana rapide, fetchs, cartes gratuites, interactions à 1 mana) et observe le deuxième passage des cartes (picks 9+ / roue) pour lire les couleurs ouvertes.";
 
   return {
     packNumber,
@@ -318,6 +335,13 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
   const cubeMetaRegistry = evaluationContext?.cubeMeta as
     { readonly meta: Readonly<CubeMetaDefinition> } | undefined;
   const { tribalContext, evaluated, compatibleEvaluated, rankedForAdvice } = rankDraft(evalContext);
+  const mindset = analyzeDraftMindset({
+    priorPool: priorInputs,
+    offeredCards: offeredInputs,
+    evaluated: rankedForAdvice,
+    packNumber,
+    pickNumber,
+  });
   const llmEligibleIds = new Set(rankedForAdvice.slice(0, 3).map((card) => card.id));
 
   const topEvaluated = compatibleEvaluated[0] ?? evaluated[0];
@@ -366,6 +390,7 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
     provider: "engine",
     packReview: deterministicReview,
     wheelSignals: options.wheelSignals,
+    mindset,
   };
 
   if (offeredInputs.length === 1 && offeredInputs[0]) {
@@ -424,6 +449,7 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
         interactions,
         remainingCards: packCards.length,
         wheelSignals: options.wheelSignals,
+        mindset,
       },
     );
 
@@ -540,6 +566,7 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
           provider: res.provider,
           packReview: finalReview,
           wheelSignals: options.wheelSignals,
+          mindset,
         };
       }
     }
@@ -554,7 +581,7 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
       tribalContext,
     );
     if (jevAdvice) {
-      return jevAdvice;
+      return { ...jevAdvice, mindset };
     }
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
@@ -569,7 +596,7 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
       tribalContext,
     );
     if (jevAdvice) {
-      return jevAdvice;
+      return { ...jevAdvice, mindset };
     }
   }
 

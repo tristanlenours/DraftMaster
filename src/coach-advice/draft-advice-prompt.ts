@@ -7,6 +7,10 @@ import {
 } from "../domain/coaching/tribal-compatibility.ts";
 import type { CardEvaluation, MidDraftReview } from "../domain/coaching/types.ts";
 import type { CubeMetaDefinition } from "../cubes/cube-meta-types.ts";
+import {
+  formatMindsetPromptBlock,
+  type DraftMindsetAnalysis,
+} from "../domain/coaching/draft-mindset.ts";
 import type { WheelSignalAnalysis } from "../domain/coaching/wheel-signals.ts";
 
 export interface DraftAdvicePromptOptions {
@@ -21,6 +25,7 @@ export interface DraftAdvicePromptOptions {
   readonly packReview?: MidDraftReview | undefined;
   readonly candidateEvidence?: readonly Readonly<CardEvaluation>[] | undefined;
   readonly wheelSignals?: WheelSignalAnalysis | undefined;
+  readonly mindset?: DraftMindsetAnalysis | undefined;
 }
 
 export function buildDraftAdvicePrompt(
@@ -82,6 +87,7 @@ ${options?.interactions ? "- INTERACTIONS VALIDÉES : seuls les candidats listé
   * Si aucune carte restante du booster n'entre dans les couleurs du joueur (ex: que des cartes Vertes pour un deck Boros), qualifie explicitement le choix d'ANTIDRAFT ou de HATEPICK !
   * Recommande la meilleure carte / bombe brute en expliquant qu'on la prend uniquement pour priver les adversaires d'une arme dangereuse (ex: "Choix d'antidraft : Tu ne joueras pas cette carte en Boros, mais Titania est une menace dévastatrice pour les joueurs Verts/Terrains à la table. On la coupe pour ne pas avoir à l'affronter en match !").
 - Respecte la courbe et le plan de jeu : si le joueur a des 1-drops agressifs et du burn, privilégie le tempo et les bêtes rapides.
+- ${formatMindsetPromptBlock()}
 - Sois percutant, direct et tactique (1-2 phrases par carte).${
     isMidDraftStart
       ? `\n- BILAN STRATÉGIQUE DU DÉBUT DE TOUR (Pack ${String(pack)} Pick 1) :
@@ -246,7 +252,14 @@ Sorts par couleur (pas des sources de mana) : W:${String(colorCounts.W)}, U:${St
 Terrains disponibles par couleur (accès potentiel avant le pick, bases à ajouter pour les fetchs, hors mana à usage restreint) : W:${String(counts.W)}, U:${String(counts.U)}, B:${String(counts.B)}, R:${String(counts.R)}, G:${String(counts.G)}
 Ces chiffres ne garantissent pas un lancement à temps. Ne les additionne pas. Vérifie les conditions et le moment exact de chaque capacité avant de citer une synergie. Une créature exilée ne meurt pas. Un jeton et sa source sont deux objets distincts.
 Courbe actuelle : ${String(oneDrops)} drops 1, ${String(twoDrops)} drops 2, ${String(threeDrops)} drops 3, ${String(fourPlusDrops)} CMC 4+
-${poolEnablers.length > 0 ? `Cartes clés / accélérations dans le deck : ${poolEnablers.join(", ")}\n` : ""}${lands.length > 0 ? `Terrains/Fixeurs en pool : ${lands.join(", ")}\n` : ""}${wheelAlert}${midDraftReviewSection}${
+${poolEnablers.length > 0 ? `Cartes clés / accélérations dans le deck : ${poolEnablers.join(", ")}\n` : ""}${lands.length > 0 ? `Terrains/Fixeurs en pool : ${lands.join(", ")}\n` : ""}${
+    options?.mindset && options.mindset.signals.length > 0
+      ? `\nRÉFLEXES CUBE DÉTECTÉS SUR CE BOOSTER :\n${options.mindset.signals
+          .slice(0, 2)
+          .map((signal) => `- ${signal.title} : ${signal.message}`)
+          .join("\n")}\n`
+      : ""
+  }${wheelAlert}${midDraftReviewSection}${
     tribalCtx.isTribalCube && tribalCtx.isTribalEngaged ? `\n${tribalCtx.promptGuideline}\n` : ""
   }
 ${options?.remainingCards && options.remainingCards > packCards.length ? `Booster réel de ${String(options.remainingCards)} cartes avant filtrage. Seules les options compatibles sont affichées. Le choix reste libre.` : ""}

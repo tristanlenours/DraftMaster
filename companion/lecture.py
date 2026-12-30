@@ -3,7 +3,7 @@
 Les étiquettes disent déjà quoi prendre et pourquoi en trois mots. Ici, on dit ce qu’elles ne montrent pas : niveau du booster,
 cartes qui font le tour, couleurs qui partent, synergie à expliquer, état du deck. Tout est calculé, sans IA, sur les boosters déjà vus."""
 from functools import lru_cache
-import flux,moteur
+import archetypes,flux,lands,moteur
 from coach import NAMES,lookup
 from commentaire import ANSWERS,EARLY,advice,SPELLS,State,also,answer,measured,note,painted,percent,plural,ranking,richness,strongest
 
@@ -147,6 +147,13 @@ def course(event,k,s,ranked):
         if s.early>=EARLY*part*.7 and s.answers>=ANSWERS*part*.7:
             yield 44,'équilibre','Dans les temps',f'{plural(s.early,"créature")} à deux manas ou moins, {plural(s.answers,"réponse")}, {plural(size,"carte")} jouables : le deck avance bien. Tu peux viser la puissance plutôt que combler un trou.'
 
+def mindset(event,pack,pool):
+    """Réflexe de draft cube calculé par le moteur partagé MTGCoachDraft."""
+    found=moteur.mindset([lookup(n) for n in pack],[lookup(n) for n in pool],lands.load(lands.event_key(event)),archetypes.guide(event))
+    cue=found.get('primaryCue') if isinstance(found,dict) else None
+    if not cue:return
+    yield cue['priority'],'mindset/'+cue['id'],cue['title'],cue['message']
+
 def ordinary(event,k,ranked,s):
     """Rien de marquant : situer le booster et dire combien de cartes servent. Sans repère, mieux vaut se taire."""
     own=sum(not c.land and not s.outside(c) for c,_,_ in ranked) if s.pair else 0
@@ -165,7 +172,7 @@ def remarks(event,k,pack,pool,first,mine,looks):
     ranked=ranking(event,pack,pool)[0]
     s=State(event,pool)
     if len(pack)==1:return ((99,'fin','Fin de booster',f'Dernière carte. Ton deck compte {plural(len(s.playable),"carte")} jouables'+(f' en {painted(s.pair)}.' if s.pair else '.')),)
-    found=[*table_talk(event,k,pack,first,mine,s),*late(event,k,pack,s),*level(event,k,ranked,s),*plan_ahead(event,k,ranked,s),*synergy(event,pack,pool),*detour(event,ranked,s),*current(event,k,looks,s),*course(event,k,s,ranked),*ordinary(event,k,ranked,s)]
+    found=[*table_talk(event,k,pack,first,mine,s),*late(event,k,pack,s),*level(event,k,ranked,s),*plan_ahead(event,k,ranked,s),*synergy(event,pack,pool),*mindset(event,pack,pool),*detour(event,ranked,s),*current(event,k,looks,s),*course(event,k,s,ranked),*ordinary(event,k,ranked,s)]
     return tuple(sorted((r for r in found if len(r[3])<=LIMIT),key=lambda r:-r[0]))
 
 def read(event,packs,picks,at):

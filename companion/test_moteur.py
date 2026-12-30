@@ -121,6 +121,11 @@ class Ranking(unittest.TestCase):
         with mock.patch.object(moteur.subprocess,'run',side_effect=AssertionError('nouvelle sélection')):
             again=engine.ask(item)
         self.assertEqual(first['trace'],again['trace'])
+    def test_cube_signal_keeps_the_signed_plan_and_stays_out_of_expansions(self):
+        pack=cards('Black Lotus','Oust')
+        ms=moteur.mindset(pack,[],self.cube,archetypes.guide(EVENT))
+        self.assertEqual(ms['primaryCue']['cardIds'],[str(pack[0].id)])
+        self.assertIsNone(moteur.mindset(pack,[],None,None))
     def test_unknown_card_comes_last(self):
         ranked=moteur.rank([lookup(-1),*cards('Oust')],BLUE_GREEN,self.cube)[0]
         self.assertEqual([a.card.id for a in ranked],[find('Oust').id,-1])

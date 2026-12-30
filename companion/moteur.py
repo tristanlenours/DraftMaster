@@ -44,6 +44,11 @@ def checked(reply,item,revision):
     if 'plan' in result:
         p=result['plan']
         require(string(p['id']) and string(p['name']) and owned(p['keys']) and owned(p['support']))
+    if 'mindset' in result:
+        signals=result['mindset']['signals']
+        require(isinstance(signals,list) and result['mindset']['primaryCue']==next(iter(signals),None))
+        for cue in signals:
+            require(number(cue['priority']) and all(string(cue[key]) for key in ('id','title','message')))
     require(isinstance(rows,list) and sorted(r['id'] for r in rows)==sorted(c['id'] for c in item.get('offered',[])))
     for r in rows:
         require(type(r['id']) is int and number(r['raw']) and number(r['score']) and colors(r['missing']) and string(r['why']))
@@ -142,7 +147,7 @@ class Engine:
             self.launch()
             self.count+=1
             uid=str(self.count)
-            request=dict(v=1,id=uid,calibration=CALIBRATION,items=[item])
+            request=dict(v=1,id=uid,calibration=CALIBRATION,items=[item],mindset=bool(guide and item.get('offered')))
             if guide:request['guide']=guide
             end=time.monotonic()+WAIT if self.ready else max(self.born+START,time.monotonic()+WAIT)
             try:
@@ -177,15 +182,19 @@ def assess(revision,offered,pool,guide):
 
 def static(c,dataset):return round(max(0,min(10,dataset.rating(c) if dataset else c.power)),4)
 def raw(c,dataset):return math.floor(static(c,dataset)*1000+.5)/1000
-def fact(c,dataset,context=False):
+def fact(c,dataset,context=False,cube=False):
+    extra=dict(tags=sorted(c.tags),display=c.name) if context else {}
+    if cube:extra.update(creature=c.creature,removal=c.removal,rules=c.rules_en)
     return json.dumps(dict(id=c.id,name=c.en,note=static(c,dataset),cmc=c.cmc,manaCost=c.cost,
-        colors=list(c.colors),land=c.land,produces=list(c.colors) if c.land else [],**(dict(tags=sorted(c.tags),display=c.name) if context else {})),ensure_ascii=False)
+        colors=list(c.colors),land=c.land,produces=list(c.colors) if c.land else [],**extra),ensure_ascii=False)
 def judge(offered,pool,dataset,guide=None):
     # Une carte absente de la base Arena n’a ni couleur ni coût : elle ne dit rien au moteur.
     if engine.background and not engine.ready:
         engine.warm()
         raise Down()
-    return assess(engine.pin(),tuple(fact(c,dataset,True) for c in offered if c.en),tuple(fact(c,dataset,True) for c in pool if c.en),guide)
+    cube=bool(guide and offered)
+    def facts(cards):return tuple(fact(c,dataset,True,cube) for c in cards if c.en)
+    return assess(engine.pin(),facts(offered),facts(pool),guide)
 
 def colours(pool,dataset=None):
     """Couleurs du deck, la principale d’abord, et cartes jouables."""
@@ -227,3 +236,12 @@ def rank(pack,pool,dataset=None,guide=None):
     cards={c.id:c for c in known}
     ranked=[explain(cards[row['id']],row,found) for row in found['ranked']]
     return ranked+strangers,(pair,sum(c.creature and c.cmc<=2 for c in playable),sum(c.creature for c in playable),sum(c.removal or 'contre' in c.tags for c in playable))
+
+def mindset(pack,pool,dataset=None,guide=None):
+    """Signaux tactiques renvoyés par le moteur partagé MTGCoachDraft, si la révision signée les expose."""
+    if not guide:return None
+    known=[c for c in pack if c.en]
+    if not known:return None
+    try:found=judge(known,pool,dataset,guide)
+    except Down:return None
+    return found.get('mindset')

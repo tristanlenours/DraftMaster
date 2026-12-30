@@ -934,6 +934,14 @@ export class SoloDraftController {
       `;
     }
 
+    const mindsetCue = advice.mindset?.primaryCue;
+    const mindsetHtml = mindsetCue
+      ? `<div class="coach-mindset-cue" style="margin-top: 0.65rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.28); font-size: 0.85rem; line-height: 1.4;">
+           <strong style="color: #fbbf24;">Réflexe Cube · ${escapeHtml(mindsetCue.title)} :</strong>
+           <span>${escapeHtml(mindsetCue.message)}</span>
+         </div>`
+      : "";
+
     this.dom.coachAdviceContent.innerHTML = `
       ${packReviewHtml}
       <div class="coach-advice-top-pick">
@@ -942,6 +950,7 @@ export class SoloDraftController {
           <span style="font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 9999px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #93c5fd; font-weight: 700;">${escapeHtml(advice.provider === "engine" ? "Moteur Déterministe" : advice.provider || "Coach IA")}</span>
         </div>
         <div class="coach-top-pick-reason">${escapeHtml(advice.reason)}</div>
+        ${mindsetHtml}
       </div>
       ${
         safeAlternatives.length > 0

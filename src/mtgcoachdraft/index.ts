@@ -1,5 +1,11 @@
 /** Portable code only. No account, I/O, network, private cube data or language model. */
 export { answerDraftRequest, DraftEngineError } from "./arena.ts";
+export {
+  CUBE_DRAFT_PRINCIPLES,
+  analyzeDraftMindset,
+  formatMindsetPromptBlock,
+} from "../domain/coaching/draft-mindset.ts";
+import { analyzeDraftMindset } from "../domain/coaching/draft-mindset.ts";
 import { rankDraft, alternatives } from "./ranking.ts";
 import {
   PACK_EVALUATION_VERSION,
@@ -55,8 +61,7 @@ function compact(
       : "Aucune couleur exigée";
 }
 
-/** Assemble a local catalog once per table. Card names are replaced by stable oracle ids. */
-export function table(cube: Cube) {
+function buildContext(cube: Cube) {
   const { cubeKey, cards, synergyProfile } = cube;
   const rows = new Map(
     cards.map((c) => [c.oracleId, { powerScore: {}, cubeAnalyses: { [cubeKey]: c.analysis } }]),
@@ -71,17 +76,23 @@ export function table(cube: Cube) {
     if (card?.id !== String(index)) throw new Error("Unknown card");
     return card;
   }
-  return (prior: number[], pack: number[]) => {
-    const { evaluated, blocked, rankedForAdvice } = rankDraft({
-      catalog,
-      cubeMeta,
-      cubeKey,
-      synergyProfile,
+  function evaluate(prior: number[], pack: number[]) {
+    const input = {
       priorPool: prior.map(at),
       offeredCards: pack.map(at),
       packNumber: 1 + Math.floor(prior.length / 15),
       pickNumber: 1 + (prior.length % 15),
-    });
+    };
+    return { input, ...rankDraft({ catalog, cubeMeta, cubeKey, synergyProfile, ...input }) };
+  }
+  return { at, evaluate };
+}
+
+/** Assemble a local catalog once per table. Card names are replaced by stable oracle ids. */
+export function table(cube: Cube) {
+  const { at, evaluate } = buildContext(cube);
+  return (prior: number[], pack: number[]) => {
+    const { evaluated, blocked, rankedForAdvice } = evaluate(prior, pack);
     const top = rankedForAdvice[0];
     if (!top) return [];
     const order = [top, ...alternatives(rankedForAdvice, top.id, top.name)];
@@ -89,7 +100,7 @@ export function table(cube: Cube) {
       const ev = evaluated.find((e) => e.id === String(card));
       if (!ev) throw new Error("Missing evaluation");
       const b = ev.breakdown;
-      const plan = synergyProfile.archetypes.findIndex(
+      const plan = cube.synergyProfile.archetypes.findIndex(
         (a) => a.id === b.archetypeMatches?.[0]?.archetypeId,
       );
       return {
@@ -116,5 +127,14 @@ export function table(cube: Cube) {
         plan: plan < 0 ? null : [plan, b.archetypeSynergyBonus],
       };
     });
+  };
+}
+
+/** Tactical Cube mindset signals for the same local table contract used by Veillée / MTGClient. */
+export function tableMindset(cube: Cube) {
+  const { evaluate } = buildContext(cube);
+  return (prior: number[], pack: number[]) => {
+    const { input, rankedForAdvice } = evaluate(prior, pack);
+    return analyzeDraftMindset({ ...input, evaluated: rankedForAdvice });
   };
 }

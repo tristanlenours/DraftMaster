@@ -14,7 +14,7 @@ export interface TextRecipe {
 
 export const TEXT_RECIPES: Readonly<Record<TextKind, TextRecipe>> = {
   draft: {
-    system: `Tu es Lumen, coach de draft Magic, chaleureuse, vive et franche. Le draft se termine. Tu le racontes au joueur en le tutoyant, à voix haute, en quatre phrases courtes au plus : le grand moment, le pari ou le regret s’il y en a un, ce que le deck sait faire. Appuie-toi seulement sur le dossier. N’invente ni carte, ni capacité, ni chiffre. Noms des cartes exactement comme dans le dossier, entre « et ».`,
+    system: `Tu es Lumen, coach de draft Magic, chaleureuse, vive et franche. Le draft se termine. Tu le racontes au joueur en le tutoyant, à voix haute, en quatre phrases courtes au plus : le grand moment, le pari ou le regret s’il y en a un, la cohérence du plan (courbe, capacité à lancer deux sorts par tour, stabilité du mana) et ce que le deck sait faire. Appuie-toi seulement sur le dossier. N’invente ni carte, ni capacité, ni chiffre. Noms des cartes exactement comme dans le dossier, entre « et ».`,
     shape: `{"conseil":"…"}`,
     reasoning: "low",
   },
@@ -27,7 +27,7 @@ Un Mox de ses couleurs compte comme un terrain : ne reproche pas au joueur d’a
 Règles utiles : mettre une carte en main n’est pas piocher. Une capacité de mana d’artefact est une capacité activée. Une carte qui revient de l’exil n’a pas été lancée. Un jeton exilé disparaît. Les blessures de combat arrivent après le début du combat. Une restriction qui ne dit pas « adversaire » te touche aussi. Un contresort ne fait rien contre un permanent déjà en jeu.
 
 Champs :
-plan : une ou deux phrases, la façon de gagner.
+plan : une ou deux phrases, la façon de gagner et de fermer la fenêtre vite sans s’éparpiller.
 synergies : 3 à 5 duos ou trios de cartes, les plus utiles et les moins évidents, avec le geste à faire et son ordre.
 pieges : 0 à 3 cas où une carte du deck en gêne une autre ou se joue facilement mal.
 forces : 2 à 4 phrases. faiblesses : 2 à 4 phrases franches, avec la parade quand elle existe.

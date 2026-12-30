@@ -1,5 +1,9 @@
 import links from "./links.json" with { type: "json" };
 import { MAX_POWER_SCORE, MIN_POWER_SCORE } from "../cards/power-harmonizer.ts";
+import {
+  analyzeDraftMindset,
+  type DraftMindsetAnalysis,
+} from "../domain/coaching/draft-mindset.ts";
 import { evaluatePack } from "../domain/coaching/dynamic-score.ts";
 import { missingColors, readPoolColors } from "../domain/coaching/graded-colors.ts";
 import {
@@ -73,6 +77,7 @@ export interface DraftSituation {
   };
   readonly deck: { readonly colors: readonly MtGColor[]; readonly playable: readonly number[] };
   readonly ranked: readonly RankedCard[];
+  readonly mindset?: DraftMindsetAnalysis | undefined;
 }
 
 export interface DraftEngineResponse {
@@ -138,7 +143,12 @@ function round(value: number): number {
 type ArenaCard = CardEvaluationInput & {
   readonly display: string;
   readonly tags: readonly string[];
+  readonly tactics: Pick<CardEvaluationInput, "roles" | "types" | "oracleText">;
 };
+/** Keep optional tactical facts separate from the existing numeric calibration. */
+function tacticalCard(card: ArenaCard): CardEvaluationInput {
+  return { ...card, ...card.tactics };
+}
 function readCard(value: unknown): ArenaCard {
   const card = readFields(value, "carte");
   if (typeof card.name !== "string" || card.name === "") refuse("carte sans nom");
@@ -147,6 +157,11 @@ function readCard(value: unknown): ArenaCard {
   return {
     id: String(readNumber(card.id, "identifiant de carte", 1, Number.MAX_SAFE_INTEGER)),
     name: card.name,
+    tactics: {
+      roles: card.removal === true ? ["removal"] : [],
+      types: typeof card.creature === "boolean" ? [card.creature ? "Creature" : "Noncreature"] : [],
+      oracleText: typeof card.rules === "string" ? card.rules : "",
+    },
     display: typeof card.display === "string" ? card.display : card.name,
     tags: readList(card.tags ?? [], "tags", 100).filter(
       (tag): tag is string => typeof tag === "string",
@@ -293,7 +308,8 @@ function assess(
   value: unknown,
   calibration: PackCalibration,
   archetypes: readonly DeckSynergyArchetypeProfile[],
-  guide?: CubeGuide,
+  guide: CubeGuide | undefined,
+  includeMindset: boolean,
 ): DraftSituation {
   const item = readFields(value, "situation");
   const offered = readList(item.offered, "booster", MAX_CARDS).map(readCard);
@@ -305,42 +321,60 @@ function assess(
   const plan = findPlan(archetypes, pool);
   const selected = guide?.archetypes.find((a) => a.id === plan?.view.id);
   const playable = pool.filter((c) => deck.playable.includes(c));
+  const indexedOffered = offered.map((card, index) => ({ ...card, id: String(index) }));
   const evaluated = evaluatePack({
     // Without a pool there is no deck to judge a card against, whatever the pick.
     packNumber: pool.length === 0 ? 1 : pack,
     pickNumber: pool.length === 0 ? 1 : pick,
     // Two copies share an Arena id: their position tells them apart.
-    offeredCards: offered.map((card, index) => ({ ...card, id: String(index) })),
+    offeredCards: indexedOffered,
     priorPool: pool,
     calibration,
     synergyProfile: plan ? { archetypes: [plan.profile] } : undefined,
   });
-  const ranked = evaluated
+  const ordered = evaluated
     .map((evaluation) => ({ evaluation, position: Number(evaluation.id) }))
     .sort(
       (left, right) =>
         right.evaluation.breakdown.rawDynamicScore - left.evaluation.breakdown.rawDynamicScore ||
         right.evaluation.staticScore - left.evaluation.staticScore ||
         left.position - right.position,
-    )
-    .flatMap(({ evaluation, position }) => {
-      const card = offered[position];
-      if (!card) return [];
-      const reason = explain(evaluation, card, deck.colors, plan?.view.name);
-      const extra = reason.missing.length ? "" : detail(card, playable, selected);
-      return {
-        ...(extra ? { detail: extra } : {}),
-        id: Number(card.id),
-        raw: round(toNote(evaluation.staticScore)),
-        score: round(toNote(evaluation.breakdown.rawDynamicScore)),
-        ...reason,
-      };
-    });
-  return {
+    );
+  const ranked = ordered.flatMap(({ evaluation, position }) => {
+    const card = offered[position];
+    if (!card) return [];
+    const reason = explain(evaluation, card, deck.colors, plan?.view.name);
+    const extra = reason.missing.length ? "" : detail(card, playable, selected);
+    return {
+      ...(extra ? { detail: extra } : {}),
+      id: Number(card.id),
+      raw: round(toNote(evaluation.staticScore)),
+      score: round(toNote(evaluation.breakdown.rawDynamicScore)),
+      ...reason,
+    };
+  });
+  const situation: DraftSituation = {
     ...(plan ? { plan: plan.view } : {}),
     deck: { colors: deck.colors, playable: deck.playable.map(({ id }) => Number(id)) },
     ranked,
   };
+  if (!includeMindset) return situation;
+  const rawMindset = analyzeDraftMindset({
+    deckColors: deck.colors,
+    priorPool: pool.map(tacticalCard),
+    offeredCards: indexedOffered.map(tacticalCard),
+    evaluated: ordered.map(({ evaluation }) => evaluation),
+    packNumber: isDraft ? pack : 1 + Math.floor(pool.length / 15),
+    pickNumber: isDraft ? pick : 1 + (pool.length % 15),
+  });
+  const remapIds = (ids?: readonly string[]) =>
+    ids?.map((index) => offered[Number(index)]?.id ?? index);
+  const mapSignal = (signal: NonNullable<DraftMindsetAnalysis["primaryCue"]>) => ({
+    ...signal,
+    ...(signal.cardIds ? { cardIds: remapIds(signal.cardIds) } : {}),
+  });
+  const signals = rawMindset.signals.map(mapSignal);
+  return { ...situation, mindset: { primaryCue: signals[0] ?? null, signals } };
 }
 
 /** Ranks boosters for Lumen with the site's engine. Pure: guides are handed in, already read. */
@@ -362,13 +396,14 @@ export function answerDraftRequest(
     if (!guide) throw new DraftEngineError("UNKNOWN_GUIDE", "fiche de cube inconnue");
     archetypes = toArchetypes(guide);
   }
+  const includeMindset = request.mindset === true;
   return {
     v: CONTRACT_VERSION,
     id: request.id,
     engine: PACK_EVALUATION_VERSION,
     calibration: calibration.id,
     items: readList(request.items, "situations", MAX_ITEMS).map((item) =>
-      assess(item, calibration, archetypes, guide),
+      assess(item, calibration, archetypes, guide, includeMindset),
     ),
   };
 }

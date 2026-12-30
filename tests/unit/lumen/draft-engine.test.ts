@@ -100,6 +100,17 @@ describe("Lumen draft engine", () => {
     expect(ranked.find(({ id }) => id === 10)?.missing).toEqual(["R"]);
   });
 
+  it("keeps the chosen plan, card identities and explanations when Cube signals are requested", () => {
+    const pack = [card(8, 6), card(9, 6, "U", { cmc: 0, manaCost: "{0}" })];
+    const legacy = rank(pack, POOL, { guide: "test" });
+    const { mindset, ...advice } = rank(pack, POOL, { guide: "test", mindset: true });
+    expect(advice).toEqual(legacy);
+    expect(advice.plan?.id).toBe("blue");
+    expect(advice.ranked[0]?.why).toContain("Bleu");
+    expect(advice.ranked[0]?.detail).toContain("pivot");
+    expect(mindset?.primaryCue?.cardIds).toEqual(["9"]);
+  });
+
   it("lets the plan settle close calls only", () => {
     const { ranked, plan: chosen } = rank([card(8, 6), card(9, 6)], POOL, { guide: "test" });
     expect(chosen).toEqual({ id: "blue", name: "Bleu", keys: [1], support: [2] });
