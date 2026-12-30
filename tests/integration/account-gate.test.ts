@@ -82,7 +82,6 @@ function openBrowser() {
       return { status: response.status, body: (await response.json()) as Answer };
     },
     async join(user: string, name?: string) {
-      await send("/api/auth/login", { password: "guilde" });
       await send("/api/lumen/site/session", { accessToken: user });
       if (name) await send("/api/lumen/site/profile", { displayName: name });
     },
@@ -100,19 +99,10 @@ afterEach(async () => {
 });
 
 describe("Account required on the whole site", () => {
-  it("asks for the password, then the account, then a name, and only then opens", async () => {
+  it("asks for the account, then a name, and only then opens", async () => {
     const visitor = openBrowser();
-    expect(await visitor.page("/")).toContain("Mot de passe de guilde");
-    // Without the password nobody opens an account, nor spends the site's AI.
-    expect((await visitor.call("/api/lumen/site/session", { accessToken: "user-a" })).status).toBe(
-      401,
-    );
-    expect((await visitor.call("/api/lumen/site/email", { email: "a@example.test" })).status).toBe(
-      401,
-    );
-
-    await visitor.call("/api/auth/login", { password: "guilde" });
     expect(await visitor.page("/")).toContain("Se connecter");
+    expect(await visitor.page("/")).not.toContain("Mot de passe de guilde");
     expect((await visitor.call("/api/leaderboard")).body.error).toContain("compte");
     expect((await visitor.call("/api/lumen/site/email", { email: "a@example.test" })).status).toBe(
       200,
@@ -133,19 +123,16 @@ describe("Account required on the whole site", () => {
     });
   });
 
-  it("does not ask the password again to somebody who has an account", async () => {
-    const alice = openBrowser();
-    await alice.join("user-a", "Alice");
-    alice.cookies.delete("dm_auth");
-    expect((await alice.call("/api/leaderboard")).status).toBe(200);
+  it("does not open with the guild's password any more", async () => {
+    const visitor = openBrowser();
+    await visitor.call("/api/auth/login", { password: "guilde" });
+    expect((await visitor.call("/api/leaderboard")).status).toBe(401);
+    expect(await visitor.page("/")).toContain("Se connecter");
   });
 
   it("signs in with an address and a password", async () => {
     const alice = openBrowser();
     const credentials = { email: " User-A@example.test ", password: FIRST_PASSWORD };
-    // The account does not replace the guild's password on a new device.
-    expect((await alice.call("/api/lumen/site/session", credentials)).status).toBe(401);
-    await alice.call("/api/auth/login", { password: "guilde" });
     const wrong = await alice.call("/api/lumen/site/session", { ...credentials, password: "faux" });
     expect(wrong.status).toBe(401);
     expect(wrong.body.error).toBe("E-mail ou mot de passe incorrect.");
@@ -156,7 +143,6 @@ describe("Account required on the whole site", () => {
   it("refuses an account that was not given DraftMaster", async () => {
     refused.add("user-a");
     const alice = openBrowser();
-    await alice.call("/api/auth/login", { password: "guilde" });
     for (const proof of [
       { email: "user-a@example.test", password: FIRST_PASSWORD },
       { accessToken: "user-a" },
@@ -185,7 +171,7 @@ describe("Account required on the whole site", () => {
     const old = new Map(alice.cookies);
     await alice.call("/api/auth/logout", {});
     expect(alice.cookies.size).toBe(0);
-    expect(await alice.page("/")).toContain("Mot de passe de guilde");
+    expect(await alice.page("/")).toContain("Se connecter");
     alice.cookies.set("dm_player", old.get("dm_player") ?? "");
     expect((await alice.call("/api/leaderboard")).status).toBe(401);
   });
@@ -230,7 +216,6 @@ describe("Account required on the whole site", () => {
     store = createMemoryLumenStore(visits);
     await listen();
     const visitor = openBrowser();
-    await visitor.call("/api/auth/login", { password: "guilde" });
     await visitor.page("/");
     expect(visits).toHaveLength(0);
     await visitor.join("user-a", "Alice");

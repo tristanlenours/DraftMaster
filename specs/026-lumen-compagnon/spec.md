@@ -3,7 +3,7 @@
 Coacher les parties Magic Arena d’un joueur et lui rendre son historique, avec Lumen sur son PC et DraftMaster comme serveur.
 
 1. Lumen vit dans `companion/`. Il lit les journaux d’Arena, conseille en direct et garde sa base locale. Sans compte DraftMaster, il continue d’enregistrer les parties mais ne montre que la connexion.
-2. Un compte est obligatoire pour le site comme pour Lumen. Le propriétaire du site le crée et lui donne accès à DraftMaster ; le site n’en crée aucun. Le joueur se connecte avec son adresse et son mot de passe, ou par un lien reçu par e-mail, puis choisit un nom unique. Le mot de passe de guilde est demandé avant, sur chaque nouvel appareil : il protège la clé d’IA du site.
+2. Un compte est obligatoire pour le site comme pour Lumen. Le propriétaire du site le crée et lui donne accès à DraftMaster ; le site n’en crée aucun. Le joueur se connecte avec son adresse et son mot de passe, ou par un lien reçu par e-mail, puis choisit un nom unique. Le compte remplace le mot de passe de guilde, qui n’est plus demandé.
 3. Lumen se connecte avec un lien à coller, affiché dans « Mes matchs ». Le code sert une seule fois et expire après dix minutes.
 4. Une fois connecté, Lumen envoie les parties et drafts terminés, avec leur replay et le bilan du joueur, puis les renvoie s’ils changent. Rien ne part pendant une partie, et un échec est retenté.
 5. Le pseudo adverse, les identifiants Arena et les archives brutes ne quittent jamais le PC.

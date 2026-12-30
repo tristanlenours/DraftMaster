@@ -80,7 +80,7 @@ Si la table `site_visits (user_id, site, day, last_at)` existe, le serveur y gar
 jour de chaque compte. Rien d'autre n'est noté. Sans cette table, il le signale une fois dans son
 journal et le site fonctionne normalement.
 
-Dès que ces tables sont accessibles et que `SITE_PASSWORD` est défini, tout le site demande un compte.
+Dès que ces tables sont accessibles et que `SITE_PASSWORD` est défini, tout le site demande un compte, à la place du mot de passe de guilde.
 Donner d'abord l'accès à son propre compte, puis à ceux des joueurs. En attendant, définir
 `ACCOUNT_REQUIRED=0` laisse entrer avec le seul mot de passe de guilde.
 

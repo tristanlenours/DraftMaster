@@ -65,3 +65,10 @@ Relevé du 30 décembre 2026.
 
 - [ ] Accès `draftmaster` donné au propriétaire puis aux joueurs, connexion réussie avec un mot de passe
 - [ ] Écart des bots avec la règle de déterminisme accepté dans la constitution
+
+### Compte seul et dernière visite
+
+- Le mot de passe de guilde n’est plus demandé quand les comptes sont actifs, et n’ouvre plus le site. `ACCOUNT_REQUIRED=0` le rétablit.
+- Vitest : 1 431 réussis, 3 ignorés. Playwright : 94 réussis, 2 ignorés ; un parcours des proxys a dépassé son délai sous charge, puis réussi seul, deux fois sur deux.
+- Parcours dans un navigateur, à 390 px, avec des comptes simulés : connexion directe, refus, nom, entrée, changement de mot de passe.
+- Supabase réel : table `site_visits` créée, écriture essayée puis annulée, lecture et écriture publiques refusées.

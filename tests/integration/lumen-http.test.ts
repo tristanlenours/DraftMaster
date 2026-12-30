@@ -269,7 +269,7 @@ describe("Lumen texts", () => {
   });
 });
 
-describe("Lumen behind the guild password", () => {
+describe("Lumen behind the account", () => {
   it("lets devices in with their own token and keeps the site part locked", async () => {
     await new Promise((done) => server?.close(done));
     await listen({
@@ -279,7 +279,7 @@ describe("Lumen behind the guild password", () => {
       lumenIdentity: createFakeIdentity(),
     });
     expect((await call("/device/pair", { code: "AAAA-AAAA" })).body.error).toContain("Code");
-    expect((await call("/site/me")).body.error).toContain("mot de passe");
+    expect((await call("/site/me")).body.error).toContain("compte");
   });
 
   it("says so when nothing durable is configured", async () => {

@@ -424,7 +424,7 @@ export function createRequestHandler(options = {}) {
     options.lumenIdentity ??
     (lumenClient ? createSupabaseIdentity(lumenClient, openSupabaseServiceRoleClient) : undefined);
   const lumenAttempts = createLoginLimiter();
-  // Everyone signs in with their own account. ACCOUNT_REQUIRED=0 goes back to the password alone,
+  // Everyone signs in with their own account. ACCOUNT_REQUIRED=0 goes back to the guild's password,
   // for as long as the players do not all have an account.
   const accountRequired =
     authRequired &&
@@ -721,11 +721,12 @@ export function createRequestHandler(options = {}) {
         return LOCKS.down;
       }
     }
-    // An account is only ever opened behind the password: it does not have to be typed again.
     if (player) return hasName(player) || NAME_ROUTES.has(pathname) ? null : LOCKS.name;
-    if (!verifyAuthToken(parseCookies(req.headers.cookie).dm_auth, sitePassword))
-      return LOCKS.password;
-    return !accountRequired || SIGN_IN_ROUTES.has(pathname) ? null : LOCKS.email;
+    // The account replaces the guild's password: one lock, never two.
+    if (accountRequired) return SIGN_IN_ROUTES.has(pathname) ? null : LOCKS.email;
+    return verifyAuthToken(parseCookies(req.headers.cookie).dm_auth, sitePassword)
+      ? null
+      : LOCKS.password;
   }
 
   function refuse(req, res, pathname, lock) {

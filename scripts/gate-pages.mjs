@@ -143,7 +143,7 @@ const STYLE = `    :root {
     }
 `;
 
-/** First lock: the password shared by the guild. */
+/** The password shared by the guild, only while accounts are not required. */
 export function getGatekeeperHtml() {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -212,7 +212,7 @@ ${STYLE}  </style>
 }
 
 /**
- * Second lock: the player's own account. `step` is "email" until they sign in, then
+ * The player's own account. `step` is "email" until they sign in, then
  * "name" until they choose the name shown at the tables.
  */
 export function getAccountHtml(step) {
@@ -228,7 +228,9 @@ ${STYLE}  </style>
 </head>
 <body>
   <main class="gate-card">
-    <h1>${naming ? "Votre nom de joueur" : "Votre compte"}</h1>
+    <div class="gate-icon" aria-hidden="true">⚔️</div>
+    <div><span class="magic-badge">✨ Cube des 8 Magiciens</span></div>
+    <h1>${naming ? "Votre nom de joueur" : "Connexion"}</h1>
     <p class="tagline">${
       naming
         ? "Il s’affiche aux tables de draft, dans les tournois et dans le palmarès."
