@@ -114,32 +114,55 @@ const dayLabel = (day) =>
 
 // --- Sign-in
 
+function field(id, type, text, autocomplete) {
+  const input = node("input", "");
+  Object.assign(input, { id, type, required: true, autocomplete });
+  const label = node("label", "", text);
+  label.htmlFor = id;
+  return { input, label };
+}
+
 function signInPanel(message) {
   const place = status();
   if (message) place.append(node("p", "matches-error", message));
-  const email = node("input", "");
-  email.type = "email";
-  email.required = true;
-  email.autocomplete = "email";
-  email.id = "matches-email";
-  const label = node("label", "", "Votre adresse e-mail");
-  label.htmlFor = email.id;
-  const send = node("button", "btn-primary-action", "Recevoir mon lien");
-  const form = node("form", "matches-form", label, email, send, place);
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    send.disabled = true;
-    void attempt(place, async () => {
-      await api("/email", { email: email.value });
+  const email = field("matches-email", "email", "Adresse e-mail", "username");
+  const password = field("matches-password", "password", "Mot de passe", "current-password");
+  const send = node("button", "btn-primary-action", "Se connecter");
+  const link = button("Recevoir un lien par e-mail", "btn-quiet", () => {
+    if (!email.input.reportValidity()) return;
+    void run(async () => {
+      await api("/email", { email: email.input.value });
       place.append(
         node(
           "p",
           "",
-          `Lien envoyé à ${email.value}. Ouvrez-le sur cet appareil pour vous connecter.`,
+          "Si ce compte existe, un lien vient de partir. Rien reçu ? Demandez un nouveau mot de passe à l’hôte.",
         ),
       );
-    }).finally(() => {
-      send.disabled = false;
+    });
+  });
+  const run = (action) => {
+    send.disabled = link.disabled = true;
+    return attempt(place, action).finally(() => {
+      send.disabled = link.disabled = false;
+    });
+  };
+  const form = node(
+    "form",
+    "matches-form",
+    email.label,
+    email.input,
+    password.label,
+    password.input,
+    send,
+    link,
+    place,
+  );
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    void run(async () => {
+      await api("/session", { email: email.input.value, password: password.input.value });
+      await showMatches();
     });
   });
   return node(
@@ -149,7 +172,7 @@ function signInPanel(message) {
     node(
       "p",
       "",
-      "Un lien par e-mail suffit, sans mot de passe. Vos parties restent privées tant que vous n’activez pas le partage.",
+      "Pas encore de compte ? Demandez-le à l’hôte. Vos parties restent privées tant que vous n’activez pas le partage.",
     ),
     form,
   );
@@ -264,13 +287,49 @@ function profilePanel() {
   return node("div", "matches-block", node("h3", "", "Mon profil"), form);
 }
 
+function passwordPanel() {
+  const place = status();
+  const current = field(
+    "matches-password-current",
+    "password",
+    "Mot de passe actuel",
+    "current-password",
+  );
+  const next = field("matches-password-next", "password", "Nouveau mot de passe", "new-password");
+  next.input.minLength = 8;
+  const form = node(
+    "form",
+    "matches-form",
+    current.label,
+    current.input,
+    next.label,
+    next.input,
+    node("button", "btn-quiet", "Changer mon mot de passe"),
+    place,
+  );
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    void attempt(place, async () => {
+      await api("/password", { current: current.input.value, next: next.input.value });
+      form.reset();
+      place.append(node("p", "", "Mot de passe changé. Vos autres navigateurs sont déconnectés."));
+    });
+  });
+  return node(
+    "div",
+    "matches-block",
+    node("h3", "", "Mon mot de passe"),
+    node("p", "", "Il change aussi sur les autres sites où vous utilisez ce compte."),
+    form,
+  );
+}
+
 function leavePanel() {
   const place = status();
   const leave = async (path) => {
     await api(path, {});
-    account = null;
-    filters = { period: "", event: "", player: "" };
-    await showMatches();
+    // The site itself may now be closed to this browser: the server decides what comes next.
+    location.assign("/matchs");
   };
   return node(
     "div",
@@ -308,7 +367,14 @@ function accountPanel(open) {
     "details",
     "matches-panel matches-account",
     node("summary", "", `Mon compte : ${account.player.displayName}`),
-    node("div", "matches-account-body", lumenPanel(), profilePanel(), leavePanel()),
+    node(
+      "div",
+      "matches-account-body",
+      lumenPanel(),
+      profilePanel(),
+      passwordPanel(),
+      leavePanel(),
+    ),
   );
   panel.open = open;
   return panel;
@@ -433,6 +499,40 @@ function breakdown(title, lines, nameOf) {
   return panel;
 }
 
+/** Results of this account in the tournaments played on the site. */
+function tournamentPanel(tournaments) {
+  return node(
+    "section",
+    "matches-panel",
+    node("h2", "", "Mes tournois"),
+    node(
+      "ul",
+      "matches-lines",
+      ...tournaments.map((line) =>
+        node(
+          "li",
+          "",
+          node("span", "matches-line-name", line.name),
+          node("strong", "", tallyLabel(line)),
+          node(
+            "small",
+            "",
+            [
+              dateOf(line.startedAt, { day: "numeric", month: "long", year: "numeric" }),
+              line.deck,
+              line.rank === null
+                ? "en cours"
+                : `${line.rank}ᵉ sur ${line.players}`.replace(/^1ᵉ/u, "1er"),
+            ]
+              .filter(Boolean)
+              .join(", "),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 const opponentName = (key) =>
   key === "" ? "Inconnu" : /^[WUBRG]+$/u.test(key) ? colourSymbols(key) : key;
 
@@ -512,7 +612,11 @@ async function showOverview() {
   detail = null;
   try {
     const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
-    const { events, matches, stats } = await api(`/matches?${query}`);
+    const [{ events, matches, stats }, { tournaments = [] }] = await Promise.all([
+      api(`/matches?${query}`),
+      // The guild's tournaments are kept elsewhere: without them, the games still show.
+      filters.player ? { tournaments: [] } : api("/tournaments").catch(() => ({})),
+    ]);
     if (mine !== visit) return;
     const isNew = events.length === 0 && filters.player === "";
     const hasGames = matches.some(({ kind }) => kind === "game");
@@ -544,6 +648,7 @@ async function showOverview() {
               ? matchList(matches)
               : node("p", "matches-empty", "Aucune partie sur cette sélection."),
           ]),
+      tournaments.length > 0 ? tournamentPanel(tournaments) : "",
       accountPanel(isNew),
     );
   } catch (error) {

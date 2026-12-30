@@ -5,6 +5,8 @@ import {
   type MultiplayerDraftCoordinator,
   type PlayerDraftView,
 } from "../../../src/multiplayer-draft/index.ts";
+import type { CoachLanguageModel } from "../../../src/coach-advice/coach-language-model.ts";
+import { createFakeJev } from "../../helpers/jev.ts";
 import {
   buildMultiplayerSnapshot,
   createMemoryMultiplayerDraftStore,
@@ -14,11 +16,16 @@ import {
 
 const GRACE_MS = 3_000;
 
-async function startTable(names: readonly string[], pickSeconds?: number) {
+async function startTable(
+  names: readonly string[],
+  pickSeconds?: number,
+  botModel?: CoachLanguageModel,
+) {
   const clock = createTestClock();
   const store = createMemoryMultiplayerDraftStore();
   const dependencies = {
     store,
+    botModel,
     now: clock.now,
     createId: createSequenceFactory("participant"),
     createResumeToken: (requestId: string) => `resume-${requestId}`,
@@ -126,6 +133,25 @@ describe("Chrono d'un draft multijoueur", () => {
       type: "DraftRoundCommitted",
       automaticPicks: [bob.participantId],
     });
+  });
+
+  it("fait choisir JEV pour les bots et pour le retardataire, jamais pour un joueur present", async () => {
+    const jev = createFakeJev((names) => names[0]);
+    const { clock, coordinator, alice, bob, store } = await startTable(
+      ["Alice", "Bob"],
+      60,
+      jev.model,
+    );
+    const chosen = await pickFirst(coordinator, alice.resumeToken);
+    expect(jev.states).toHaveLength(0);
+    clock.advanceBy(60_000 + GRACE_MS);
+    const after = await view(coordinator, bob.resumeToken);
+    expect(after.pickNumber).toBe(2);
+    expect(jev.states).toHaveLength(7);
+    const alicePool = (await view(coordinator, alice.resumeToken)).pool;
+    expect(alicePool.map(({ instanceId }) => instanceId)).toEqual([chosen]);
+    const round = (await store.load())?.events.at(-1);
+    expect(round?.type === "DraftRoundCommitted" && round.jevSeats).toHaveLength(7);
   });
 
   it("ne regle qu'un Tour quand toute la table revient apres une longue pause", async () => {

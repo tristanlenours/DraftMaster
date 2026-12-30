@@ -51,12 +51,17 @@ function field(f){
  return line(cap(i?'Ton champ de bataille':'Adversaire'),`<b class="${i?'mint':'rose'}">${f.life[k]??'—'} PV</b>`)+`<div class="deck">${a.map(p=>card(p.card,[p.power!=null?p.power+'/'+(p.tough??'?'):'',p.tapped?'Engagé':'',p.attack?'Attaque':'',p.block?.length?'Bloque':'',p.damage?p.damage+' bless.':''].filter(Boolean).join(' · '))).join('')||'<small>Aucun permanent visible</small>'}</div><hr>`}).join('')+cap('Ta main')+cards(f.hand),'board')
 }
 const providers={codex:'Codex CLI',agy:'Antigravity · Gemini Neon High',claude:'Claude',deepseek:'DeepSeek V4.1'}
-let provider=localStorage.getItem('lumen-provider')||'codex',installed={}
+// Sans choix du joueur, DeepSeek : le seul qui ne demande aucune IA sur ce PC.
+let provider=localStorage.getItem('lumen-provider')||'deepseek',installed={}
+// Un draft passe toujours par DeepSeek.
+const drafting=()=>direct?session==='draft':view==='draft',assistant=()=>drafting()?'deepseek':provider
 function showProvider(){
  const box=$('#provider')
  if(!box)return
- box.value=provider
- $('#providerInfo').textContent=provider==='deepseek'?(installed.deepseek?'Envoi manuel · avec une capture d’Arena en partie et en draft':'À connecter dans Analyse → Mon compte'):!installed[provider]?'Connexion à vérifier':provider==='claude'?'Connexion CLI requise si nécessaire · claude auth login':'Envoi manuel · utilise ton quota'
+ const used=assistant()
+ for(const o of box.options)o.disabled=o.hidden=drafting()&&o.value!=='deepseek'
+ box.value=used
+ $('#providerInfo').textContent=used==='deepseek'?(installed.deepseek?'Envoi manuel · avec une capture d’Arena en partie et en draft':'À connecter dans Analyse → Mon compte'):!installed[used]?'Connexion à vérifier':used==='claude'?'Connexion CLI requise si nécessaire · claude auth login':'Envoi manuel · utilise ton quota'
  $('form button').textContent='Envoyer'
 }
 api('mode').then(data=>{installed=data;showProvider()}).catch(()=>{})
@@ -71,7 +76,7 @@ document.addEventListener('change',e=>{
 function chat(prompts){
  queueMicrotask(showProvider)
  return pane(`<div class="between"><b>Discuter avec Lumen</b>${direct?'<button data-a="expandChat" aria-expanded="false">Agrandir ↗</button>':'<small>IA en ligne</small>'}</div>
- <select id="provider" aria-label="Assistant IA">${opts(Object.entries(providers),provider)}</select>
+ <select id="provider" aria-label="Assistant IA">${opts(Object.entries(providers),assistant())}</select>
  <small id="providerInfo"></small><div class="messages" role="log" aria-label="Conversation avec Lumen"></div>
  <small>Raccourcis · sans quota IA</small><div class="chips">${prompts.map(q=>btn(q,'ask',q)).join('')}</div>
  ${direct?btn('Analyser la situation','analyzeSituation','','full primary'):''}
@@ -82,7 +87,7 @@ let historyChat=[],pending=false
 function resetChat(){epoch++;historyChat=[];pending=false}
 async function ask(q,remote=false,label=q,capture=false){
  let el=$('.messages');if(!el||pending||!q.trim())return
- let token=epoch,used=remote?provider:''
+ let token=epoch,used=remote?assistant():''
  const add=(t,c='')=>{let b=document.createElement('div');b.className='bubble '+c;b.textContent=t;el.append(b);el.scrollTop=el.scrollHeight;return b}
  const controls=[...el.closest('.talk').querySelectorAll('button[type="submit"],form button,#provider,[data-a="analyzeSituation"]')]
  pending=true
@@ -175,8 +180,8 @@ function briefHtml(d){
  if(!b)return ''
  if(!b.ready)return pane(cap('Ton deck')+(b.early?'<p>C’est noté. Clique sur <b>Done</b> dans Arena : l’analyse partira aussitôt.</p>':btn('Analyser le deck','analyse','','primary full')+'<small>L’analyse part de la liste validée avec Done dans Arena. Si tu cliques avant, elle attendra.</small>'))
  if(!b.asked)return pane(cap('Ton deck '+b.colors)+btn('Analyser le deck','analyse','','primary full')+'<small>Synergies, pièges, forces, faiblesses et plan de jeu, d’après la liste que tu as validée.</small>')
- const note=b.wait?'<p class="focus">Claude relit tes cartes, compte environ une minute. Voici déjà l’analyse calculée.</p>':b.problem?'<p class="focus">'+esc(b.problem)+' L’analyse ci-dessous est calculée par Lumen.</p>'+btn('Réessayer','analyse','','ghost'):''
- return pane(cap('Brief du deck '+b.colors)+note+guideHtml(b.guide)+'<small>'+(b.deep?'Écrit par Claude d’après le texte de tes cartes, puis contrôlé par Lumen. Une erreur reste possible.':'Calculé par Lumen.')+'</small>','brief')
+ const note=b.wait?'<p class="focus">DeepSeek relit tes cartes, compte environ une minute. Voici déjà l’analyse calculée.</p>':b.problem?'<p class="focus">'+esc(b.problem)+' L’analyse ci-dessous est calculée par Lumen.</p>'+btn('Réessayer','analyse','','ghost'):''
+ return pane(cap('Brief du deck '+b.colors)+note+guideHtml(b.guide)+'<small>'+(b.deep?'Écrit par DeepSeek d’après le texte de tes cartes, puis contrôlé par Lumen. Une erreur reste possible.':'Calculé par Lumen.')+'</small>','brief')
 }
 function reviewHtml(g){
  const r=g.review,point=(x,k)=>`<div class="react ${k}">${x.when?'<b>'+esc(x.when)+'</b>'+(x.visible===false?' <small>visible seulement après coup</small>':''):''}${pre(x.text)}</div>`
@@ -191,12 +196,12 @@ function gameHtml(g){
  return pane(head+sheetHtml(g),'brief')
 }
 function sheetHtml(g){
- const note=g.wait?'<p class="focus">Claude relit la partie, compte environ une minute. Voici déjà les faits.</p>':g.problem?'<p class="focus">'+esc(g.problem)+' Voici les faits relevés par Lumen.</p>'+(g.retry?btn('Réessayer','gameReview',g.id,'ghost'):''):''
- return note+reviewHtml(g)+'<small>'+(g.deep?'Écrit par Claude d’après le relevé de la partie, puis contrôlé par Lumen. Une erreur reste possible.':'Calculé par Lumen.')+'</small>'+(g.deep?'<div>'+btn('Refaire le bilan','gameReview',g.id,'ghost')+'</div>':'')
+ const note=g.wait?'<p class="focus">DeepSeek relit la partie, compte environ une minute. Voici déjà les faits.</p>':g.problem?'<p class="focus">'+esc(g.problem)+' Voici les faits relevés par Lumen.</p>'+(g.retry?btn('Réessayer','gameReview',g.id,'ghost'):''):''
+ return note+reviewHtml(g)+'<small>'+(g.deep?'Écrit par DeepSeek d’après le relevé de la partie, puis contrôlé par Lumen. Une erreur reste possible.':'Calculé par Lumen.')+'</small>'+(g.deep?'<div>'+btn('Refaire le bilan','gameReview',g.id,'ghost')+'</div>':'')
 }
 function reviewBox(g){return cap('Bilan de la partie')+(g.asked?sheetHtml(g):btn('Bilan de la partie','gameReview',g.id,'primary full'))}
 async function followReview(id){
- // Page d’analyse : on attend le texte de Claude tant que cette partie est affichée.
+ // Page d’analyse : on attend le texte de DeepSeek tant que cette partie est affichée.
  while(view==='game'&&selected?.id===id&&$('#gameReview')){
   const g=await api('revue',{id})
   if(!$('#gameReview')||selected?.id!==id)return
@@ -212,10 +217,10 @@ function trimHtml(v){
  pane(cap('À retirer · '+out)+groups.map(([t,a,k])=>`<details class="cut ${k}" ${k==='faible'||k==='limite'?'open':''}><summary>${esc(t)} · ${a.length}</summary><div class="deck">${a.map(c=>`<button class="card" data-a="card" data-v="${c.id}">${esc(c.en)}<small>${esc(c.why)}</small></button>`).join('')}</div></details>`).join('')+'<small>Les mêmes repères s’affichent sur la liste d’Arena pendant la construction.</small>')
 }
 function bilanHtml(d){
- const v=d.bilan,who=v.engine==='claude'?'Claude':'l’IA locale',engine=d.overlay?.ai?v.engine:'non'
- const from=v.wait?who+' prépare le récit de ton draft…':v.story?'Récit écrit par '+who+' · le reste est calculé par Lumen':v.status==='indisponible'?v.problem||who+' indisponible':''
+ const v=d.bilan,ai=d.overlay?.ai
+ const from=v.wait?'DeepSeek prépare le récit de ton draft…':v.story?'Récit écrit par DeepSeek · le reste est calculé par Lumen':v.status==='indisponible'?v.problem||'DeepSeek est indisponible':''
  return pane(line(cap('Bilan du draft'),v.id?btn('Revoir les choix ↗','analysis','draft/'+v.id,'ghost'):'')+(v.story?'<div class="react bilan">'+pre(v.story)+'</div>':'')+pre(v.text||'')+(from?'<small>'+esc(from)+'</small>':'')+
- `<details class="voice"><summary>Réglages du récit</summary><div class="chips">${[['claude','Claude'],['ollama','IA locale'],['non','Sans IA']].map(([k,t])=>btn(t,'writer',k,k===engine?'active':'')).join('')}</div><small>${engine==='claude'?'À la fin du draft, Claude reçoit tes cartes, tes choix et les notes. Il utilise le quota de ton compte.':engine==='ollama'?'Rien ne quitte ce PC. Le modèle occupe la carte graphique.':'Bilan calculé par Lumen, sans IA.'}</small></details>`)+(d.building||!d.brief?.ready?trimHtml(v):'')+
+ `<details class="voice"><summary>Réglages du récit</summary><div class="chips">${[['oui','DeepSeek'],['non','Sans IA']].map(([k,t])=>btn(t,'writer',k,(k==='oui')===!!ai?'active':'')).join('')}</div><small>${ai?'À la fin du draft, DeepSeek reçoit tes cartes, tes choix et les notes, par DraftMaster. Rien à installer.':'Bilan calculé par Lumen, sans IA.'}</small></details>`)+(d.building||!d.brief?.ready?trimHtml(v):'')+
  (v.moments?.length?pane(cap('Moments à revoir')+v.moments.map(m=>`<div class="react ${m.kind}"><b>${esc(m.title)}</b> <small>${esc(m.at)}</small>${pre(m.text)}</div>`).join('')):'')
 }
 function sidebar(d){
@@ -277,13 +282,18 @@ async function refreshLive(){
   lastCoach=0
   root.classList.remove('largeChat')
   session=d.mode;resetChat()
+  if(d.mode==='locked')root.innerHTML=lockedHtml(d.message)
+  else{
   root.innerHTML=line(brand,btn('Analyse ↗','window','analysis','primary'))+'<div id="live"></div>'+chat(d.cube?['Je garde ou pas ?','Quelles réponses anticiper ?']:d.mode==='match'?['Protection ?','Quelles réponses anticiper ?']:d.mode==='draft'?['Pourquoi ce premier choix ?','Compare les deux premiers choix.','GIH ?']:['Mon style','Ma progression','Mes erreurs'])+line('<small id="status"></small>',btn('Quitter','window','exit','ghost'))
   if(d.mode==='idle')$('.messages').innerHTML='<div class="bubble">On se fixe un objectif pour cette session ? Choisis un raccourci ou lance une partie. Je suivrai tes cartes ici.</div>'
+  }
  }
+ if(d.mode!=='locked'){
  $('#status').textContent=d.warning||'●  Journal Arena détecté'
  const sig=JSON.stringify(d)
  if(liveState!==sig&&!pressed){liveState=sig;lastData=d;paint()}
  coachFeed(d)
+ }else lastData=d
  }catch{pause=350;beat=null;if($('#status'))$('#status').textContent='Connexion interrompue';else root.textContent='Connexion à Lumen…'}
  setTimeout(refreshLive,pause)
 }
@@ -309,17 +319,23 @@ function sessionsPage(id){
  (moments?pane('<h2>Moments à revoir</h2><div class="stack">'+moments+'</div>'):'')+'</div>'+
  pane('<h2>Les parties</h2>'+matches.slice().reverse().map(tile).join('')+'<hr><small>Nouvelle session après une heure entre deux fins de partie, un changement de file ou un passage vers ou depuis Azorius Auras. Les données manquantes sont exclues des ratios.</small>')+'</div>')
 }
+const connectHtml=()=>pre('1. Sur le site DraftMaster, connecte-toi avec ton e-mail, puis ouvre Mes matchs.\n2. Dans Mon compte, clique sur Connecter Lumen et copie le lien affiché.\n3. Colle-le ici. Il est valable dix minutes.')+
+ '<div class="stack"><input id="cloudLink" aria-label="Lien de connexion" placeholder="https://…#ABCD-EFGH" autocomplete="off">'+btn('Connecter','link','','primary')+'<div id="cloudError" class="rose" role="alert"></div></div>'
+// Sans compte, Lumen ne montre que ceci, dans ses deux fenêtres.
+function lockedHtml(message){
+ return `<div class="${direct?'stack':'page'}">${line(brand,btn('Quitter','window','exit','ghost'))}<h1>Connecte ton compte</h1>${message?'<div class="focus">'+esc(message)+'</div>':''}${pane(connectHtml())}<small>Tes parties déjà enregistrées restent sur ce PC.</small></div>`
+}
 async function account(){
  const s=await api('cloud')
- page('<h1>Mon compte DraftMaster</h1><div class="grid">'+pane(s.linked?
+ page('<h1>Mon compte DraftMaster</h1><div class="grid">'+pane(
   '<h2>Connecté · '+esc(s.player)+'</h2>'+pre(s.sent+' parties et drafts envoyés.'+(s.busy?' Envoi en cours…':''))+(s.message?'<div class="focus">'+esc(s.message)+'</div>':'')+
-  '<div class="row wrap"><a class="mint" target="_blank" rel="noopener" href="'+esc(s.url)+'/matchs">Voir mes matchs ↗</a>'+btn('Déconnecter ce PC','unlink')+'</div>':
-  '<h2>Connecter Lumen</h2>'+pre('1. Sur DraftMaster, ouvre Mes matchs et connecte-toi avec ton e-mail.\n2. Clique sur Connecter Lumen et copie le lien affiché.\n3. Colle-le ici. Il est valable dix minutes.')+
-  '<div class="stack"><input id="cloudLink" aria-label="Lien de connexion" placeholder="https://…#ABCD-EFGH" autocomplete="off">'+btn('Connecter','link','','primary')+'<div id="cloudError" class="rose" role="alert"></div></div>')+
- pane(cap('Ce qui est envoyé')+pre('Une fois connecté, Lumen envoie tes parties terminées, tes drafts, tes replays et tes bilans sur ton compte. Toi seul les vois, sauf si tu actives le partage sur le site.\n\nLe pseudo adverse, tes identifiants Arena et les archives brutes ne sont pas dans ces envois.\n\nQuand tu cliques sur Envoyer, le coach DeepSeek V4.1 reçoit ta question et la situation connue. En partie et en draft, il reçoit aussi une capture de la fenêtre Arena, où les pseudos sont visibles. DraftMaster ne la conserve pas. Chaque échange est noté sur ce PC, dans Lumen-MTGA\\echanges.'))+'</div>')
+  '<div class="row wrap"><a class="mint" target="_blank" rel="noopener" href="'+esc(s.url)+'/matchs">Voir mes matchs ↗</a>'+btn('Déconnecter ce PC','unlink')+'</div>')+
+ pane(cap('Ce qui est envoyé')+pre('Une fois connecté, Lumen envoie tes parties terminées, tes drafts, tes replays et tes bilans sur ton compte. Toi seul les vois, sauf si tu actives le partage sur le site.\n\nLe pseudo adverse, tes identifiants Arena et les archives brutes ne sont pas dans ces envois.\n\nÀ la fin d’un draft, DeepSeek reçoit le dossier du draft pour en écrire le récit. « Analyser le deck » lui envoie ta liste, « Bilan de la partie » le relevé des tours.\n\nQuand tu cliques sur Envoyer, il reçoit ta question et la situation connue. En partie et en draft, il reçoit aussi une capture de la fenêtre Arena, où les pseudos sont visibles. DraftMaster ne la conserve pas. Chaque échange est noté sur ce PC, dans Lumen-MTGA\\echanges.'))+'</div>')
 }
 document.addEventListener('change',e=>{if(e.target.id==='sessionPicker')location.hash='sessions/'+e.target.value})
 async function route(){
+ const link=await api('cloud')
+ if(link.locked){view='locked';root.innerHTML=lockedHtml(link.message);return}
  let [v,id,no,index]=(location.hash.slice(1)||'home').split('/')
  view=v;resetChat();window.scrollTo(0,0);await load();selected=db.rows.find(r=>r.id===id)
  if(view==='game'&&selected)replay(selected,await api('game',{id}),no,index)
@@ -352,9 +368,9 @@ document.addEventListener('click',async e=>{
   b.disabled=true
   const s=await api('link',{link:$('#cloudLink').value}).finally(()=>{b.disabled=false})
   if(s.error)$('#cloudError').textContent=s.error
-  else{installed.deepseek=true;toast('Lumen est connecté');await account()}
+  else{installed.deepseek=true;toast('Lumen est connecté');if(!direct)await route()}
  }
- if(a==='unlink'){await api('unlink');installed.deepseek=false;await account()}
+ if(a==='unlink'){await api('unlink');installed.deepseek=false;await route()}
  if(a==='copy'){const box=$('#list'+v);box.select();await navigator.clipboard.writeText(box.value);b.textContent='Liste copiée'}
  if(a==='card')showCard(v)
  if(a==='analyse')await api('analyse')
@@ -368,11 +384,11 @@ document.addEventListener('click',async e=>{
  }
  if(a==='ask')ask(v)
  if(a==='analyzeSituation'){
-  const capture=provider==='codex'&&lastData?.arenaCapture===true
+  const capture=assistant()==='codex'&&lastData?.arenaCapture===true
   ask('Que dois-je faire maintenant ? Va droit au but.',true,capture?'Analyse la situation · capture Arena':'Analyse la situation',capture)
  }
  if(a==='pick')pick(+v)
- if(a==='writer')await api('overlay',v==='non'?{ai:false}:{ai:true,engine:v})
+ if(a==='writer')await api('overlay',{ai:v==='oui'})
  if(a==='turn'){turn=+v;frame=0;replayFrame()}
  if(a==='step'){frame+=+v;if(frame<0){if(turn>0){turn--;frame=frames[turn].frames.length-1}else frame=0}if(frame>=frames[turn].frames.length){if(turn+1<frames.length){turn++;frame=0}else frame--}replayFrame()}
  if(a==='jump'){let all=frames.flatMap((t,i)=>t.choices.map(([j])=>[i,j]));if(!all.length)return toast('Aucune décision documentée.');[turn,frame]=all.find(([i,j])=>i>turn||i===turn&&j>frame)||all[0];replayFrame()}
@@ -393,7 +409,8 @@ else{
  channel.onmessage=e=>{location.hash=e.data}
  window.onhashchange=route
  route()
- setInterval(async()=>{if(['home','games','drafts','ladder'].includes(view)&&db&&document.visibilityState==='visible'&&!$('#modal').open&&!$('#choices')&&db.version!==await api('version'))route()},4000)
+ setInterval(async()=>{if(view==='locked'){if(!(await api('cloud')).locked)route()}
+ else if(['home','games','drafts','ladder'].includes(view)&&db&&document.visibilityState==='visible'&&!$('#modal').open&&!$('#choices')&&db.version!==await api('version'))route()},4000)
 }
 
 //direct:{"at": 1798308069778, "text": "Tu as encore une ligne maintenant : engage Birds of Paradise pour produire 1 mana, puis \u00e9quipe Skullclamp SUR Birds. Il meurt et tu pioches deux cartes. Garde Nuisance pour piloter le Copter au prochain tour."}

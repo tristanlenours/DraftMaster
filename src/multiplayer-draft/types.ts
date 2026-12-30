@@ -1,3 +1,4 @@
+import type { JevDecisionModel } from "../coach-advice/coach-language-model.ts";
 import type { CardInstance, CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import type { CoachContext } from "../cubes/coach-context.ts";
 import type { DraftEvent } from "../draft/index.ts";
@@ -159,6 +160,8 @@ export interface MultiplayerDraftRoundCommittedEvent extends MultiplayerEventBas
   readonly draftRevision: number;
   /** Players whose card was picked for them this round. */
   readonly automaticPicks?: readonly string[];
+  /** Seats whose card was chosen by JEV; the other bots followed their own policy. */
+  readonly jevSeats?: readonly MultiplayerSeatId[];
 }
 
 export interface SeatHandedToBotEvent extends MultiplayerEventBase {
@@ -287,6 +290,8 @@ export interface MultiplayerDraftStore {
 }
 
 export interface MultiplayerDraftCoordinatorDependencies {
+  /** Chooses for the bots; absent means their deterministic policies only. */
+  readonly botModel?: JevDecisionModel | undefined;
   readonly store: MultiplayerDraftStore;
   /** Defaults to the shared Salon. */
   readonly salonId?: string;

@@ -70,7 +70,8 @@ class Question(unittest.TestCase):
         s.__dict__.update(kw)
         return s.call('chat',d)
     def test_draft_review_gets_the_shown_pick(self):
-        ctx,image=self.ask(dict(game='b'*32,pick=0,provider='deepseek'))
+        ctx,image,drafting=self.ask(dict(game='b'*32,pick=0,provider='deepseek'))
+        self.assertTrue(drafting)
         self.assertIn('CHOIX AFFICHÉ',ctx.body)
         self.assertIn('Carte prise : '+lookup(BOLT).name,ctx.body)
         self.assertIsNone(image)

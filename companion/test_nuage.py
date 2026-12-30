@@ -87,8 +87,8 @@ class Sync(unittest.TestCase):
         self.assertFalse(self.run_once(studio([game(),draft()])).called)
     def test_failure_is_shown_and_retried(self):
         self.link()
-        self.run_once(studio([game()]),side_effect=nuage.Refused('non',401))
-        self.assertIn('Reconnecte',self.cloud.status()['message'])
+        self.run_once(studio([game()]),side_effect=nuage.Refused('Service indisponible.',500))
+        self.assertIn('indisponible',self.cloud.status()['message'])
         self.assertTrue(self.run_once(studio([game()]),return_value=dict(saved=1)).called)
     def test_reply_of_a_previous_account_is_ignored(self):
         self.link()
@@ -105,6 +105,43 @@ class Sync(unittest.TestCase):
         with mock.patch.object(nuage,'post',side_effect=nuage.Refused('non',502)):self.assertIsInstance(self.cloud.ask('','?',[]),Failure)
         with mock.patch.object(nuage,'post',return_value=dict(answer='Garde.',provider='DeepSeek',hurried=True)):self.assertIsInstance(self.cloud.ask('','?',[]),nuage.Quick)
         with mock.patch.object(nuage,'post',return_value=dict(answer='Garde.',provider='DeepSeek')):self.assertNotIsInstance(self.cloud.ask('','?',[]),Failure)
+    def test_texts_go_through_the_site(self):
+        with self.assertRaisesRegex(nuage.Refused,'Connecte'):self.cloud.write('draft','dossier')
+        self.link()
+        with mock.patch.object(nuage,'post',return_value=dict(text='{}',provider='DeepSeek')) as post:self.assertEqual(self.cloud.write('deck','faits','indice'),'{}')
+        self.assertEqual(post.call_args.args[1:4],('/write',dict(kind='deck',facts='faits',hint='indice'),'t'))
+        for status,said in ((404,'mis à jour'),(429,'Limite'),(401,'Reconnecte')):
+            with mock.patch.object(nuage,'post',side_effect=nuage.Refused('Limite',status)),self.assertRaisesRegex(nuage.Refused,said):self.cloud.write('deck','faits')
+    def test_draft_question_is_for_deepseek_only(self):
+        self.link()
+        with mock.patch.object(nuage,'post',return_value=dict(answer='Prends-la.',provider='DeepSeek')) as post:
+            self.cloud.ask('','?',[],draft=True);self.cloud.ask('','?',[])
+        self.assertEqual([c.args[2].get('draft') for c in post.call_args_list],[True,None])
+    def test_account_closed_from_the_site(self):
+        self.link()
+        with mock.patch.object(nuage,'post',side_effect=nuage.Refused('Inconnu',401)):
+            self.cloud.explain(nuage.Refused('Inconnu',401),'ancien')
+            self.assertTrue(self.cloud.linked)
+            self.cloud.ask('','?',[])
+        self.assertFalse(self.cloud.linked)
+        self.assertFalse(nuage.Cloud(self.cloud.path).linked)
+        self.link()
+        self.assertTrue(self.cloud.linked)
+    def test_nothing_without_an_account(self):
+        from parcours import Archive
+        from studio import Studio
+        a=Archive(':memory:');self.addCleanup(a.db.close)
+        app=Studio(a);app.tail.error='';app.update()
+        self.assertNotEqual(app.call('live',{})['mode'],'locked')
+        app.members_only=True
+        for op in ('live','summary','chat','cards','analyse','mode'):self.assertEqual(app.call(op,dict(ids=[1]))['mode'],'locked')
+        app.desktop=mock.Mock(game=0)
+        app.call('window',dict(action='exit'));app.call('window',dict(action='legacy'))
+        app.desktop.request.assert_called_once_with('exit')
+        self.assertTrue(app.call('cloud',{})['locked'])
+        app.cloud=self.cloud;self.link()
+        self.assertFalse(app.call('cloud',{})['locked'])
+        self.assertNotEqual(app.call('live',{})['mode'],'locked')
     def test_unlink(self):
         self.link()
         self.cloud.unlink()

@@ -50,17 +50,17 @@ class Pulse:
         with self.moved:self.moved.wait_for(lambda:self.beat!=seen,timeout=HOLD)
 
 class Studio:
+    # Lumen demande un compte DraftMaster. Une archive de test s’en passe.
+    members_only=False
     def __init__(self,archive=None,desktop=None):
         self.desktop=desktop
         self.pulse=Pulse()
         self.current=None
         # Une archive de test ne lit ni n’écrit les réglages personnels.
         self.settings=SETTINGS if archive is None else None
-        self.overlay=dict(on=False,view='liste',grids={},ai=True,engine='claude')
-        # Pas d’IA pour une archive de test.
-        self.narrator=narration.Narrator(self.overlay['engine']) if archive is None else None
+        self.overlay=dict(on=False,view='liste',grids={},ai=True)
         self.final=(None,None)
-        # Textes de Claude déjà écrits, deck dont l’analyse est demandée, et demande faite avant « Done ».
+        # Textes de DeepSeek déjà écrits, deck dont l’analyse est demandée, et demande faite avant « Done ».
         self.shelf=guide.Shelf(SETTINGS.with_name('guides.json') if archive is None else None)
         self.order=None
         self.early=False
@@ -70,11 +70,11 @@ class Studio:
         self.renamed=set()
         # Une archive de test ne parle à aucun serveur.
         self.cloud=nuage.Cloud() if archive is None else nuage.Cloud(None)
+        self.members_only=archive is None
+        self.narrator=narration.Narrator(self.cloud) if archive is None else None
         if self.settings and self.settings.exists():
             try:
                 saved=json.loads(self.settings.read_text(encoding='utf8'))
-                # Réglage d’avant Claude : « ai » ne parlait que de l’IA locale.
-                if 'engine' not in saved:saved.pop('ai',None)
                 self.adjust(saved,save=False)
             except (ValueError,TypeError,AttributeError,OSError):pass
         self.a=archive or Archive()
@@ -94,9 +94,6 @@ class Studio:
         o=dict(self.overlay,grids=dict(self.overlay['grids']))
         if 'on' in d:o['on']=bool(d['on'])
         if 'ai' in d:o['ai']=bool(d['ai'])
-        if d.get('engine') in narration.ENGINES:
-            o['engine']=d['engine']
-            if self.narrator:self.narrator.switch(d['engine'])
         if d.get('view') in incrustation.VIEWS:o['view']=d['view']
         grids=dict(d.get('grids') or {})
         if d.get('key'):grids[d['key']]=d['grid']
@@ -138,14 +135,12 @@ class Studio:
         if self.final[0]!=key:self.final=(key,commentaire.speak(s.event,s.packs,s.picks,s.current,True))
         v=self.final[1]
         told=[dict(at=f'Booster {m["pick"][0]}, choix {m["pick"][1]}',title=m['title'],text=m['text'],kind=m['kind']) for m in sorted((m for m in v['moments'] if m['kind'] in ('haut','pari')),key=lambda m:-m['gap'] if m['kind']=='pari' else -commentaire.note(s.event,lookup(m['card']))/10)[:4]]
-        out=dict(key=repr(key),title=v['recap']['title'],text=v['recap']['text'],moments=told,story='',wait=False,status=n.status if n and self.overlay['ai'] else 'coupée',engine=self.overlay['engine'],problem=n.reason if n and self.overlay['ai'] else '')
+        out=dict(key=repr(key),title=v['recap']['title'],text=v['recap']['text'],moments=told,story='',wait=False,status=n.status if n and self.overlay['ai'] else 'coupée',problem=n.reason if n and self.overlay['ai'] else '')
         if said:=self.saved(key,lambda:[n for pack in s.packs.values() for n in pack]+s.pool):return dict(out,story=said)
         if not n or not self.overlay['ai']:return out
         # L’analyse demandée passe avant le récit.
         if self.pending:return dict(out,wait=True)
         if key in n.texts:
-            # Le récit est écrit : l’IA n’a plus rien à faire avant le prochain draft.
-            n.rest()
             said=(n.texts[key] or {}).get('conseil','')
             if said:self.shelf.put(key,said)
             return dict(out,story=said)
@@ -162,13 +157,13 @@ class Studio:
     def guide_key(self,ids):return ('analyse','guide',ids)
     @property
     def pending(self):
-        """Première demande faite à Claude et pas encore arrivée : le deck d’abord, puis les parties."""
+        """Première demande faite à DeepSeek et pas encore arrivée : le deck d’abord, puis les parties."""
         n=self.narrator
-        if not n or not self.overlay['ai'] or self.overlay['engine']!='claude' or n.status=='indisponible':return None
+        if not n or not self.overlay['ai'] or n.status=='indisponible':return None
         keys=([self.guide_key(self.order)] if self.order else [])+[self.review_key(uid) for uid in self.reviews]
         return next((k for k in keys if not self.shelf.get(k) and k not in n.written),None)
     def saved(self,key,ids):
-        """Texte gardé de Claude. Ceux écrits avant le passage aux noms anglais sont corrigés une fois."""
+        """Texte gardé de DeepSeek. Ceux écrits avant le passage aux noms anglais sont corrigés une fois."""
         value=self.shelf.get(key)
         if not value or key in self.renamed:return value
         pairs=[(c.fr,c.name) for c in map(lookup,dict.fromkeys(ids())) if c.en]
@@ -226,8 +221,8 @@ class Studio:
         problem=''
         if not deep:
             if not full:problem='Lumen n’a pas gardé le détail de cette partie.'
-            elif n and key in n.written:problem=n.reason or 'Claude n’a pas donné de bilan assez fiable.'
-            elif n and n.status=='indisponible' and self.overlay['ai'] and self.overlay['engine']=='claude':problem=n.reason or 'Claude est indisponible.'
+            elif n and key in n.written:problem=n.reason or 'DeepSeek n’a pas donné de bilan assez fiable.'
+            elif n and n.status=='indisponible' and self.overlay['ai']:problem=n.reason or 'DeepSeek est indisponible.'
         wait=bool(not deep and not problem and self.pending)
         return dict(out,asked=True,deep=bool(deep),wait=wait,problem=problem,retry=bool(problem and full),review=revue.show(first,deep))
     def analyse(self):
@@ -242,7 +237,7 @@ class Studio:
         self.show()
         return True
     def brief(self):
-        """Analyse du deck construit. Le guide calculé est immédiat, celui de Claude le complète."""
+        """Analyse du deck construit. Le guide calculé est immédiat, celui de DeepSeek le complète."""
         found=self.deck()
         if not found:
             s=self.tail.session
@@ -262,8 +257,8 @@ class Studio:
         if n and not deep and key in n.written:
             deep=n.written[key]
             if deep:self.shelf.put(key,deep)
-            else:problem=n.reason or 'Claude n’a pas donné d’analyse assez fiable.'
-        elif n and not deep and self.order==ids and n.status=='indisponible':problem=n.reason or 'Claude est indisponible.'
+            else:problem=n.reason or 'DeepSeek n’a pas donné d’analyse assez fiable.'
+        elif n and not deep and self.order==ids and n.status=='indisponible':problem=n.reason or 'DeepSeek est indisponible.'
         return dict(ready=True,asked=bool(deep) or self.order==ids,deep=bool(deep),wait=self.pending==key,problem=problem,colors=commentaire.painted(pair),guide=guide.merge(first,deep))
     def bilan(self):
         """Bilan et tri du pool, jusqu’à la première partie jouée avec ce deck."""
@@ -275,7 +270,6 @@ class Studio:
     def live(self):
         s=self.tail.session
         self.follow()
-        if self.narrator and (self.a.playing or not s.current) and not self.pending:self.narrator.rest()
         active=construit.live(self.a)
         brief=self.brief() if self.a.playing or s.done or not s.current else None
         if active and not self.tail.error:
@@ -356,13 +350,19 @@ class Studio:
             groups=[dict(label=k,balance=ladder.result(v),status=ladder.status(v)) for k,v in ladder.groups(self.ladder)],
             suggestion=ladder.adjustment(self.ladder),version=self.version)
         return self.cache
+    @property
+    def locked(self):return self.members_only and not self.cloud.linked
     def call(self,op,d):
+        if op=='cloud':return dict(self.cloud.status(),locked=self.locked)
+        if self.locked and not (op=='window' and d.get('action')!='legacy'):
+            # Sans compte, rien n’est montré. Le suivi continue : les parties jouées restent sur ce PC.
+            return dict(mode='locked',beat=self.pulse.beat,gameKey=None,coachNotes=[],message=self.cloud.message)
         if op=='mode':return {k:bool(assistants.binary(k)) for k in assistants.NAMES}|{assistants.CLOUD:self.cloud.linked}
-        if op=='cloud':return self.cloud.status()
         if op=='warm':return self.cloud.warm()
         if op=='unlink':
             self.cloud.unlink()
-            return self.cloud.status()
+            self.pulse.stir()
+            return dict(self.cloud.status(),locked=self.locked)
         if op in ('live','coach_note'):
             game=f'{self.a.mid}/{self.a.number}' if self.current['mode']=='match' and self.a.playing else None
             if self.coach_game!=game:
@@ -392,9 +392,11 @@ class Studio:
             return dict(name=c.name,en=c.en,text=c.text)
         if op=='chat':
             ctx=None if d.get('game') else self.situation()
+            drafting=not d.get('game') and self.current['mode']=='draft'
             if d.get('game'):
                 row=next(g for g in self.rows if g['id']==d['game'])
                 review=debrief(row)
+                drafting=row['kind']=='draft'
                 if row['kind']=='game':
                     turns=self.a.replay_for(row['id'])
                     step=(d.get('turn',0),d.get('frame',0)) if turns else (None,None)
@@ -405,7 +407,7 @@ class Studio:
             wanted=not d.get('game') and (d.get('provider')=='codex' and d.get('capture') or d.get('provider')==assistants.CLOUD and (self.a.playing or self.current['mode']=='draft'))
             try:image=self.desktop.capture_arena() if wanted and self.desktop else None
             except (ImportError,OSError):image=None
-            return ctx,image
+            return ctx,image,drafting
         if op=='window':
             if self.desktop:self.desktop.request(d['action'])
             return True
@@ -493,6 +495,7 @@ class Handler(BaseHTTPRequestHandler):
                 # Appel réseau : il reste sur ce thread, hors de la boucle de suivi.
                 try:self.server.cloud.link(str(d.get('link',''))[:300])
                 except nuage.Refused as err:return self.send(dict(error=str(err)))
+                self.server.pulse.stir()
                 return self.send(self.server.cloud.status())
             # L’attente reste sur ce thread : la boucle de suivi n’est jamais bloquée.
             if op=='live' and isinstance(d.get('seen'),int):self.server.pulse.wait(d['seen'])
@@ -501,18 +504,20 @@ class Handler(BaseHTTPRequestHandler):
             ok,result=dest.get(timeout=15)
             if not ok:return self.send({},code=400)
             if op=='chat':
+                if isinstance(result,dict):return self.send(dict(error=nuage.ACCOUNT))
                 q=d['q'][:600]
                 provider=d.get('provider','')
                 history=d.get('history',[])[-2:]
-                ctx,image=result
+                ctx,image,drafting=result
                 if provider:
                     if provider not in assistants.PROVIDERS:return self.send({},code=400)
+                    if drafting and provider!=assistants.CLOUD:return self.send(dict(error='Pour un draft, seul DeepSeek répond.'))
                     if d.get('capture') and provider=='codex' and not d.get('game') and not image:
                         return self.send(dict(error='Capture Arena indisponible. Garde la fenêtre Arena ouverte et réessaie.'))
                     ctx=replace(ctx,body=ctx.body[:nuage.CONTEXT if provider==assistants.CLOUD else assistants.CONTEXT])
                     shown=dict(image=image) if image else {}
                     start=time.monotonic()
-                    try:result=self.server.cloud.ask(ctx.body,q,history,**shown) if provider==assistants.CLOUD else assistants.answer(provider,ctx,q,history,**shown)
+                    try:result=self.server.cloud.ask(ctx.body,q,history,draft=drafting,**shown) if provider==assistants.CLOUD else assistants.answer(provider,ctx,q,history,**shown)
                     except Exception:result=assistants.Failure('Assistant inaccessible. Vérifie son installation et sa connexion. Aucun autre assistant sollicité.')
                     failed=isinstance(result,assistants.Failure)
                     echanges.record(provider,q,history,ctx.body,image,result,time.monotonic()-start,failed)
@@ -550,7 +555,6 @@ def run(desktop=None):
         except Exception:
             traceback.print_exc()
             out.put((False,None))
-    if app.narrator:app.narrator.close()
     srv.shutdown()
     srv.server_close()
     serveur.stop()

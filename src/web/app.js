@@ -173,6 +173,18 @@ async function initAuthControls() {
         if (btnLogout) btnLogout.style.display = "inline-flex";
         if (btnLogoutMobile) btnLogoutMobile.style.display = "flex";
       }
+      // The server puts the account's name at every table: show it, without letting it be typed.
+      if (data.playerName) {
+        for (const id of ["draft-player-name", "multi-player-name", "multi-salon-name"]) {
+          const field = document.getElementById(id);
+          if (!field) continue;
+          field.value = data.playerName;
+          field.readOnly = true;
+          field.title = "Nom de votre compte, à changer dans Mes matchs.";
+        }
+        const seat = document.getElementById("preview-human-name");
+        if (seat) seat.textContent = data.playerName;
+      }
     }
   } catch {
     // Mode hors-ligne ou test

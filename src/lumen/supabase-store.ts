@@ -1,14 +1,19 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 
-import type {
-  Device,
-  EmailIdentity,
-  LumenStore,
-  MatchRecord,
-  MatchSummary,
-  Player,
+import { dayOf } from "./stats.ts";
+import {
+  LumenError,
+  type Device,
+  type EmailIdentity,
+  type LumenStore,
+  type MatchRecord,
+  type MatchSummary,
+  type Player,
+  type VerifiedUser,
 } from "./types.ts";
 
+/** Name of this site on each account (`app_metadata.sites_prives`) and in the log of visits. */
+const SITE = "draftmaster";
 /** PostgREST never returns more rows than this in one answer. */
 const PAGE = 1000;
 const SUMMARY =
@@ -75,6 +80,11 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
       const [row] = await rows<PlayerRow>(players().select().eq("id", id));
       return row ? toPlayer(row) : null;
     },
+    async findPlayerByName(displayName) {
+      const pattern = displayName.replace(/[\\%_]/gu, "\\$&");
+      const [row] = await rows<PlayerRow>(players().select().ilike("display_name", pattern));
+      return row ? toPlayer(row) : null;
+    },
     async savePlayer({ id, displayName, shareStats }) {
       await rows(
         players().upsert({ id, display_name: displayName, share_stats: shareStats }).select("id"),
@@ -82,6 +92,13 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
     },
     async deletePlayer(id) {
       await rows(players().delete().eq("id", id).select("id"));
+    },
+    async noteVisit(playerId, at) {
+      const last_at = at.toISOString();
+      const visit = { user_id: playerId, site: SITE, day: dayOf(last_at), last_at };
+      await rows(
+        client.from("site_visits").upsert(visit, { onConflict: "user_id,site,day" }).select("day"),
+      );
     },
     async listSharingPlayers() {
       const found = await rows<PlayerRow>(
@@ -114,6 +131,16 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
     },
     async deleteSession(tokenHash) {
       await rows(sessions().delete().eq("token_hash", tokenHash).select("kind"));
+    },
+    async deleteOtherWebSessions(playerId, keptTokenHash) {
+      await rows(
+        sessions()
+          .delete()
+          .eq("player_id", playerId)
+          .eq("kind", "web")
+          .neq("token_hash", keptTokenHash)
+          .select("kind"),
+      );
     },
     async listDevices(playerId, now) {
       const found = await rows<{ label: string; created_at: string }>(
@@ -212,21 +239,70 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
   };
 }
 
-/** E-mail links from Supabase Auth. Its own session is dropped: the site keeps its cookie. */
-export function createSupabaseIdentity(client: SupabaseClient): EmailIdentity {
+/** Answers to a link request that would tell a stranger which addresses have an account. */
+const SILENT_LINK_ERRORS: readonly unknown[] = ["otp_disabled", "email_address_not_authorized"];
+
+function toVerifiedUser({ id, app_metadata, banned_until }: User): VerifiedUser {
+  const sites: unknown = app_metadata.sites_prives;
+  const banned = banned_until !== undefined && Date.parse(banned_until) > Date.now();
+  return { id, allowed: !banned && Array.isArray(sites) && sites.includes(SITE) };
+}
+
+const failure = (error: { readonly message: string }) =>
+  new Error(`Supabase Auth: ${error.message}`);
+
+/**
+ * Accounts of Supabase Auth. Its own sessions are dropped: the site keeps its cookie.
+ * `openClient` gives a new client, because signing a player in changes the rights of the client
+ * that does it, and `client` is shared by the whole server.
+ */
+export function createSupabaseIdentity(
+  client: SupabaseClient,
+  openClient: () => SupabaseClient,
+): EmailIdentity {
+  async function findUser(id: string): Promise<User | null> {
+    const { data, error } = await client.auth.admin.getUserById(id);
+    if (error?.code === "user_not_found") return null;
+    if (error) throw failure(error);
+    return data.user;
+  }
+
+  async function checkPassword(email: string, password: string): Promise<VerifiedUser | null> {
+    const visitor = openClient();
+    const { data, error } = await visitor.auth.signInWithPassword({ email, password });
+    if (error?.code === "invalid_credentials") return null;
+    if (error) throw failure(error);
+    await visitor.auth.signOut({ scope: "local" });
+    return toVerifiedUser(data.user);
+  }
+
   return {
     async sendLink(email, returnUrl) {
       const { error } = await client.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: returnUrl, shouldCreateUser: true },
+        options: { emailRedirectTo: returnUrl, shouldCreateUser: false },
       });
-      if (error) throw new Error(`Supabase Auth: ${error.message}`);
+      if (error && !SILENT_LINK_ERRORS.includes(error.code)) throw failure(error);
     },
     async verify(accessToken) {
       const { data, error } = await client.auth.getUser(accessToken);
       if (error || !data.user.email) return null;
       await client.auth.admin.signOut(accessToken, "local");
-      return { id: data.user.id, email: data.user.email };
+      return toVerifiedUser(data.user);
+    },
+    checkPassword,
+    async isAllowed(userId) {
+      const user = await findUser(userId);
+      return user !== null && toVerifiedUser(user).allowed;
+    },
+    async changePassword(userId, current, next) {
+      const email = (await findUser(userId))?.email;
+      if (!email || !(await checkPassword(email, current))) return false;
+      const { error } = await client.auth.admin.updateUserById(userId, { password: next });
+      if (error?.code === "weak_password")
+        throw new LumenError("Ce mot de passe est trop facile à deviner. Choisissez-en un autre.");
+      if (error) throw failure(error);
+      return true;
     },
   };
 }

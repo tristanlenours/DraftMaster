@@ -546,6 +546,30 @@ describe("Thinking against the clock", () => {
 });
 
 describe("Draft Helium backoff", () => {
+  it("never asks the backup when the caller wants the primary model only", async () => {
+    const r = new LlmRouter();
+    r.clearKeysForTesting();
+    const internals = r as unknown as {
+      geminiKeys: string[];
+      openrouterKey: string;
+      openrouterCooldownUntil: number;
+      callOpenRouterText: () => Promise<string | null>;
+      callGeminiText: () => Promise<string | null>;
+    };
+    internals.geminiKeys = ["backup"];
+    const primary = vi.fn(() => Promise.resolve<string | null>(null));
+    const backup = vi.fn(() => Promise.resolve("secours"));
+    internals.callOpenRouterText = primary;
+    internals.callGeminiText = backup;
+    expect((await r.generateText("s", "u", { primaryOnly: true })).success).toBe(false);
+    internals.openrouterKey = "primary";
+    internals.openrouterCooldownUntil = Date.now() + 60_000;
+    expect((await r.generateText("s", "u", { primaryOnly: true })).success).toBe(false);
+    expect(primary).toHaveBeenCalledTimes(1);
+    expect(backup).not.toHaveBeenCalled();
+    expect((await r.generateText("s", "u")).content).toBe("secours");
+  });
+
   it("probes after transient outages, backs off on repeats and preserves quota cooldowns", async () => {
     vi.useFakeTimers();
     try {

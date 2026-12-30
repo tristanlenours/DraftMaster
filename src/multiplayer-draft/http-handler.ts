@@ -7,6 +7,8 @@ export interface MultiplayerDraftHttpHandlerDependencies {
   readonly coordinator: DraftSalons;
   /** Which list of the cube the next draft will play. */
   readonly describeCubeList?: (cubeKey: string) => Promise<PlayableList>;
+  /** Name of the signed-in account; it replaces whatever name the browser sends. */
+  readonly accountName?: (request: IncomingMessage) => Promise<string | undefined>;
 }
 
 export type MultiplayerDraftHttpHandler = (
@@ -104,6 +106,12 @@ function isBasicLandCounts(value: unknown): value is {
 export function createMultiplayerDraftHttpHandler(
   dependencies: Readonly<MultiplayerDraftHttpHandlerDependencies>,
 ): MultiplayerDraftHttpHandler {
+  async function readNamedBody(request: IncomingMessage): Promise<unknown> {
+    const body = await readJsonBody(request);
+    const playerName = await dependencies.accountName?.(request);
+    return isRecord(body) && playerName !== undefined ? { ...body, playerName } : body;
+  }
+
   return async (request, response) => {
     const url = new URL(request.url ?? "/", "http://localhost");
     if (!url.pathname.startsWith("/api/multiplayer/")) {
@@ -125,7 +133,7 @@ export function createMultiplayerDraftHttpHandler(
         return true;
       }
       try {
-        const body = await readJsonBody(request);
+        const body = await readNamedBody(request);
         if (
           !isRecord(body) ||
           typeof body.playerName !== "string" ||
@@ -210,7 +218,7 @@ export function createMultiplayerDraftHttpHandler(
         return true;
       }
       try {
-        const body = await readJsonBody(request);
+        const body = await readNamedBody(request);
         if (
           !isRecord(body) ||
           typeof body.playerName !== "string" ||

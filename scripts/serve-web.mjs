@@ -23,6 +23,7 @@ import {
   getCleanUrl,
   getCleanKey,
   getSupabaseServiceRoleClient,
+  openSupabaseServiceRoleClient,
 } from "../src/storage/supabase-client.ts";
 import { getAdminDrafts, getAdminDraftById } from "../src/solo-draft/admin-drafts.ts";
 import { loadActiveCubeSnapshot } from "../src/cubes/load-active-snapshot.ts";
@@ -48,9 +49,10 @@ import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts"
 import { readTranslationProviders } from "../src/proxy-scans/translate.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
 import { LlmRouter } from "../src/companion/llm-router.ts";
-import { createAccounts } from "../src/lumen/accounts.ts";
+import { createAccounts, hasName } from "../src/lumen/accounts.ts";
 import { createLumenCoach } from "../src/lumen/coach.ts";
 import { createLumenHttpHandlers } from "../src/lumen/http-handler.ts";
+import { createTournamentResults } from "../src/lumen/tournament-results.ts";
 import { createSupabaseIdentity, createSupabaseLumenStore } from "../src/lumen/supabase-store.ts";
 import { createDraftSalons } from "../src/multiplayer-draft/index.ts";
 import {
@@ -59,6 +61,7 @@ import {
 } from "../src/multiplayer-draft/adapters.ts";
 import { createFinalDeckCoach } from "../src/coach-advice/final-deck-coach.ts";
 import { draftStoragePaths } from "../src/storage/draft-storage.ts";
+import { getAccountHtml, getGatekeeperHtml } from "./gate-pages.mjs";
 import { createTournamentCoordinator } from "../src/tournaments/index.ts";
 import {
   createJsonLineTournamentObservability,
@@ -202,198 +205,6 @@ function parseCookies(header) {
     }
   }
   return cookies;
-}
-
-function getGatekeeperHtml() {
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>DraftMaster — Accès Réservé</title>
-  <style>
-    :root {
-      --bg-primary: #0a0d14;
-      --bg-card: #131926;
-      --border-color: #242f45;
-      --accent-gold: #d4af37;
-      --accent-glow: rgba(212, 175, 55, 0.2);
-      --text-main: #f0f4f8;
-      --text-muted: #8c9cb0;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(circle at 50% 25%, #162035 0%, var(--bg-primary) 80%);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .gate-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      max-width: 420px;
-      width: 100%;
-      padding: 2.5rem 2rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px var(--accent-glow);
-      text-align: center;
-    }
-    .gate-icon {
-      font-size: 3rem;
-      margin-bottom: 0.75rem;
-      display: inline-block;
-      filter: drop-shadow(0 0 10px var(--accent-gold));
-    }
-    .magic-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--accent-gold);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
-    .tagline {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.75rem;
-      line-height: 1.45;
-    }
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      text-align: left;
-    }
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    input[type="password"] {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      background: #090c12;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input[type="password"]:focus {
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-    }
-    button[type="submit"] {
-      background: linear-gradient(135deg, #d4af37, #b88e14);
-      color: #0b0e14;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: none;
-      border-radius: 10px;
-      padding: 0.85rem;
-      cursor: pointer;
-      transition: transform 0.1s, filter 0.2s;
-      margin-top: 0.25rem;
-    }
-    button[type="submit"]:hover {
-      filter: brightness(1.1);
-    }
-    button[type="submit"]:active {
-      transform: scale(0.98);
-    }
-    .error-box {
-      display: none;
-      color: var(--danger);
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      text-align: center;
-    }
-    .footer-note {
-      margin-top: 1.75rem;
-      font-size: 0.75rem;
-      color: #52627a;
-    }
-  </style>
-</head>
-<body>
-  <div class="gate-card">
-    <div class="gate-icon">⚔️</div>
-    <div><span class="magic-badge">✨ Cube des 8 Magiciens</span></div>
-    <h1>Accès Réservé</h1>
-    <p class="tagline">Ce cube et ses drafts sont réservés aux membres de la guilde. Veuillez saisir votre clé d'accès.</p>
-
-    <form id="gate-form" method="POST" action="/api/auth/login">
-      <label for="password">Mot de passe de guilde</label>
-      <input type="password" id="password" name="password" required autofocus placeholder="••••••••••••" autocomplete="current-password" />
-      <button type="submit" id="btn-unlock">Déverrouiller le Cube 🔓</button>
-      <div class="error-box" id="error-msg"></div>
-    </form>
-
-    <p class="footer-note">DraftMaster &bull; Privé & Sécurisé</p>
-  </div>
-
-  <script>
-    const form = document.getElementById("gate-form");
-    const pwdInput = document.getElementById("password");
-    const errorMsg = document.getElementById("error-msg");
-    const btn = document.getElementById("btn-unlock");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errorMsg.style.display = "none";
-      btn.disabled = true;
-      btn.textContent = "Vérification...";
-
-      try {
-        const res = await fetch("/api/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password: pwdInput.value })
-        });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          window.location.reload();
-        } else {
-          errorMsg.textContent = data.error || "Mot de passe de guilde incorrect.";
-          errorMsg.style.display = "block";
-          btn.disabled = false;
-          btn.textContent = "Déverrouiller le Cube 🔓";
-          pwdInput.select();
-        }
-      } catch (err) {
-        errorMsg.textContent = "Erreur de communication avec le serveur.";
-        errorMsg.style.display = "block";
-        btn.disabled = false;
-        btn.textContent = "Déverrouiller le Cube 🔓";
-      }
-    });
-  </script>
-</body>
-</html>`;
 }
 
 const MAX_LOGIN_BODY_BYTES = 16 * 1024;
@@ -571,7 +382,7 @@ export function createRequestHandler(options = {}) {
       generateJson: (systemPrompt, userPrompt, profile) =>
         multiplayerLlm.generateJson(systemPrompt, userPrompt, profile),
     });
-  // Solo advice provider is chosen here, at the composition root. Tests get the
+  // Solo advice and bots: the provider is chosen here, at the composition root. Tests get the
   // deterministic engine unless they inject one explicitly.
   const soloLanguageModel =
     options.soloLanguageModel !== undefined
@@ -610,8 +421,18 @@ export function createRequestHandler(options = {}) {
   const lumenStore =
     options.lumenStore ?? (lumenClient ? createSupabaseLumenStore(lumenClient) : undefined);
   const lumenIdentity =
-    options.lumenIdentity ?? (lumenClient ? createSupabaseIdentity(lumenClient) : undefined);
+    options.lumenIdentity ??
+    (lumenClient ? createSupabaseIdentity(lumenClient, openSupabaseServiceRoleClient) : undefined);
   const lumenAttempts = createLoginLimiter();
+  // Everyone signs in with their own account. ACCOUNT_REQUIRED=0 goes back to the guild's password,
+  // for as long as the players do not all have an account.
+  const accountRequired =
+    authRequired &&
+    Boolean(lumenStore && lumenIdentity) &&
+    (options.accountRequired ?? process.env.ACCOUNT_REQUIRED !== "0");
+  const accountName = accountRequired
+    ? async (request) => (await lumenHandlers.currentPlayer(request))?.displayName
+    : undefined;
   const lumenHandlers = createLumenHttpHandlers({
     store: lumenStore,
     accounts:
@@ -626,6 +447,7 @@ export function createRequestHandler(options = {}) {
               multiplayerLlm.generateText(systemPrompt, userPrompt, limits)
           : undefined),
     }),
+    tournamentResults: (name) => tournamentResults(name),
     siteUrl: (
       options.siteUrl ??
       process.env.SITE_URL ??
@@ -649,12 +471,11 @@ export function createRequestHandler(options = {}) {
     workshop,
     store:
       options.soloDraftStore ??
-      createFileSoloDraftStore(
-        options.soloSessionsDirectory ?? draftStorage.soloSessionsDirectory,
-      ),
+      createFileSoloDraftStore(options.soloSessionsDirectory ?? draftStorage.soloSessionsDirectory),
     finalDeckCoach,
     languageModel: soloLanguageModel,
     loadContext: loadCubeContext,
+    accountName,
     reportsDirectory: handlerReportsDir,
     reportsUrlPrefix: "/reports",
     adminDraftsPath,
@@ -686,6 +507,8 @@ export function createRequestHandler(options = {}) {
       createResumeToken: (requestId) =>
         createHmac("sha256", multiplayerResumeSecret).update(requestId).digest("base64url"),
       finalDeckCoach,
+      // Same choice as in solo: without a key, bots keep their own policies.
+      botModel: soloLanguageModel,
       loadCoachContext: (cubeKey, played) => playableCubes.contextFor(cubeKey, played),
       loadCardPool: async (_cubeKey, cards) => {
         const catalog = await loadMultiplayerCatalog();
@@ -728,6 +551,7 @@ export function createRequestHandler(options = {}) {
   const multiplayerHandler = createMultiplayerDraftHttpHandler({
     coordinator: multiplayerCoordinator,
     describeCubeList: async (cubeKey) => (await playableCubes.resolve(cubeKey)).list,
+    accountName,
   });
   const tournamentCoordinator =
     options.tournamentCoordinator ??
@@ -748,6 +572,7 @@ export function createRequestHandler(options = {}) {
       createId: randomUUID,
       createSeed: () => randomBytes(4).readInt32BE(0),
     });
+  const tournamentResults = createTournamentResults(tournamentCoordinator);
   const tournamentHandler = createTournamentHttpHandler({
     coordinator: tournamentCoordinator,
     observability:
@@ -863,6 +688,72 @@ export function createRequestHandler(options = {}) {
     },
   });
 
+  const LOCKS = {
+    password: {
+      status: 401,
+      error: "Accès refusé : mot de passe de guilde requis.",
+      page: getGatekeeperHtml,
+    },
+    email: {
+      status: 401,
+      error: "Accès refusé : connectez-vous à votre compte.",
+      page: () => getAccountHtml("email"),
+    },
+    name: {
+      status: 401,
+      error: "Choisissez d'abord votre nom de joueur.",
+      page: () => getAccountHtml("name"),
+    },
+    down: { status: 503, error: "Les comptes sont indisponibles. Réessayez dans un instant." },
+  };
+  // What each account page needs to do its work.
+  const SIGN_IN_ROUTES = new Set(["/api/lumen/site/email", "/api/lumen/site/session"]);
+  const NAME_ROUTES = new Set(["/api/lumen/site/profile", "/api/lumen/site/sign-out"]);
+
+  /** What still separates this visitor from the site, or null. */
+  async function findLock(req, pathname) {
+    let player = null;
+    if (accountRequired) {
+      try {
+        player = await lumenHandlers.currentPlayer(req);
+      } catch (error) {
+        console.error(`[Lumen] ${error instanceof Error ? error.message : String(error)}`);
+        return LOCKS.down;
+      }
+    }
+    if (player) return hasName(player) || NAME_ROUTES.has(pathname) ? null : LOCKS.name;
+    // The account replaces the guild's password: one lock, never two.
+    if (accountRequired) return SIGN_IN_ROUTES.has(pathname) ? null : LOCKS.email;
+    return verifyAuthToken(parseCookies(req.headers.cookie).dm_auth, sitePassword)
+      ? null
+      : LOCKS.password;
+  }
+
+  function refuse(req, res, pathname, lock) {
+    if (pathname.startsWith("/api/")) {
+      sendJson(res, lock.status, { ok: false, error: lock.error });
+      return;
+    }
+    // Navigation web HTML
+    const ext = extname(pathname).toLowerCase();
+    const isPageRequest = !ext || ext === ".html" || req.headers.accept?.includes("text/html");
+    if (req.method === "GET" && isPageRequest && lock.page) {
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+      });
+      res.end(lock.page());
+      return;
+    }
+    // Fichiers statiques et autres requêtes non autorisées
+    res.writeHead(lock.status, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end(
+      lock.status === 401
+        ? "401 Unauthorized - Accès réservé aux membres de la guilde"
+        : `${lock.status} - ${lock.error}`,
+    );
+  }
+
   return async (req, res) => {
     let url;
     let pathname;
@@ -933,11 +824,18 @@ export function createRequestHandler(options = {}) {
     // Auth status
     if (pathname === "/api/auth/status" && req.method === "GET") {
       const cookies = parseCookies(req.headers.cookie);
-      const isAuthed = !authRequired || verifyAuthToken(cookies.dm_auth, sitePassword);
+      const player = accountRequired
+        ? await lumenHandlers.currentPlayer(req).catch(() => null)
+        : null;
+      const isAuthed = accountRequired
+        ? Boolean(player && hasName(player))
+        : !authRequired || verifyAuthToken(cookies.dm_auth, sitePassword);
       sendJson(res, 200, {
         ok: true,
         protectionEnabled: authRequired,
         authenticated: isAuthed,
+        accountRequired,
+        playerName: isAuthed && player ? player.displayName : null,
       });
       return;
     }
@@ -1003,19 +901,18 @@ export function createRequestHandler(options = {}) {
 
     // Auth logout
     if (pathname === "/api/auth/logout" && (req.method === "POST" || req.method === "GET")) {
-      const clearCookie = authCookie(req, "", 0);
-      if (req.method === "GET") {
-        res.writeHead(302, {
-          Location: "/",
-          "Set-Cookie": clearCookie,
+      res.appendHeader("Set-Cookie", authCookie(req, "", 0));
+      // The cookie goes in any case; an unreachable storage only keeps an unusable session.
+      if (accountRequired)
+        await lumenHandlers.signOut(req, res).catch((error) => {
+          console.error(`[Lumen] ${error instanceof Error ? error.message : String(error)}`);
         });
+      if (req.method === "GET") {
+        res.writeHead(302, { Location: "/" });
         res.end();
         return;
       }
-      res.writeHead(200, {
-        "Content-Type": "application/json; charset=utf-8",
-        "Set-Cookie": clearCookie,
-      });
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
       res.end(JSON.stringify({ ok: true, message: "Déconnexion effectuée." }));
       return;
     }
@@ -1029,37 +926,9 @@ export function createRequestHandler(options = {}) {
     // GATEKEEPER PASSCODE ENFORCEMENT
     // ==========================================
     if (authRequired) {
-      const cookies = parseCookies(req.headers.cookie);
-      const isAuthed = verifyAuthToken(cookies.dm_auth, sitePassword);
-      if (!isAuthed) {
-        if (pathname.startsWith("/api/")) {
-          sendJson(res, 401, {
-            ok: false,
-            error: "Accès refusé : mot de passe de guilde requis.",
-          });
-          return;
-        }
-
-        // Navigation web HTML
-        if (req.method === "GET") {
-          const ext = extname(pathname).toLowerCase();
-          const isPageRequest =
-            !ext ||
-            ext === ".html" ||
-            pathname === "/" ||
-            pathname === "/index.html" ||
-            req.headers.accept?.includes("text/html");
-
-          if (isPageRequest) {
-            res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-            res.end(getGatekeeperHtml());
-            return;
-          }
-        }
-
-        // Fichiers statiques et autres requêtes non autorisées
-        res.writeHead(401, { "Content-Type": "text/plain; charset=utf-8" });
-        res.end("401 Unauthorized - Accès réservé aux membres de la guilde");
+      const lock = await findLock(req, pathname);
+      if (lock) {
+        refuse(req, res, pathname, lock);
         return;
       }
     }
