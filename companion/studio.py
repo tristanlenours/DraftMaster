@@ -78,7 +78,7 @@ class Studio:
                 self.adjust(saved,save=False)
             except (ValueError,TypeError,AttributeError,OSError):pass
         # Node démarre pendant la lecture des journaux.
-        moteur.engine.warm()
+        if archive is None:moteur.engine.warm()
         self.a=archive or Archive()
         self.coach_game=None
         self.coach_messages=[]
@@ -129,6 +129,9 @@ class Studio:
     def tick(self):
         """Suit l’IA sans attendre une nouvelle ligne du journal."""
         if self.narrator and self.narrator.poll():self.show()
+        if self.current and self.current.get('mode')=='draft' and self.current.get('items') and self.current['items'][0]['why']==moteur.OFF:
+            if moteur.engine.ready:self.show()
+            else:moteur.engine.warm()
     def voice(self):
         """Bilan du draft terminé. Pendant les choix, Lumen se tait : aucun texte et rien d’envoyé à l’IA."""
         s,n=self.tail.session,self.narrator

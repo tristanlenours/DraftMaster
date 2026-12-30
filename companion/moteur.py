@@ -55,6 +55,8 @@ def checked(reply,item,revision):
 class Engine:
     def __init__(self):
         self.guard=threading.RLock()
+        self.background=False
+        self.starting=threading.Event()
         self.packet=None
         self.revision=None
         self.process=None
@@ -114,12 +116,17 @@ class Engine:
         except (OSError,ValueError):pass
         finally:lines.put('')
     def warm(self):
+        """Le panneau reste disponible pendant la sélection et la première requête."""
+        self.background=True
+        if self.ready or self.starting.is_set() or time.monotonic()<self.after:return
+        self.starting.set()
         def start():
-            with self.guard:
-                try:self.launch()
-                except Down:pass
+            try:self.ask(dict(pack=None,pick=None,offered=[],pool=[]))
+            except Down:self.after=time.monotonic()+REST
+            finally:self.starting.clear()
         threading.Thread(target=start,daemon=True).start()
     def halt(self):
+        self.ready=False
         process,self.process=self.process,None
         if not process:return
         self.outbox.put(None)
@@ -175,6 +182,9 @@ def fact(c,dataset,context=False):
         colors=list(c.colors),land=c.land,produces=list(c.colors) if c.land else [],**(dict(tags=sorted(c.tags),display=c.name) if context else {})),ensure_ascii=False)
 def judge(offered,pool,dataset,guide=None):
     # Une carte absente de la base Arena n’a ni couleur ni coût : elle ne dit rien au moteur.
+    if engine.background and not engine.ready:
+        engine.warm()
+        raise Down()
     return assess(engine.pin(),tuple(fact(c,dataset,True) for c in offered if c.en),tuple(fact(c,dataset,True) for c in pool if c.en),guide)
 
 def colours(pool,dataset=None):

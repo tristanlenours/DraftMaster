@@ -36,11 +36,11 @@ Arena → companion/ (journaux, cartes, notes brutes, écran)
 ## Choix techniques
 
 - **Calibration, pas second algorithme.** Elle contient l’engagement, le mode de couleurs, le plancher de valeur, les décotes, le poids de la courbe et le plafond du plan. Le chemin de calcul reste unique.
-- **Processus gardé ouvert** pendant que Lumen tourne, lancé en avance hors de la boucle de suivi. Aucun paquet ajouté : Node exécute déjà le TypeScript du dépôt.
+- **Processus gardé ouvert** pendant que Lumen tourne, lancé en avance hors de la boucle de suivi. Si un draft est déjà ouvert, afficher la note brute immédiatement et rafraîchir le même booster après la première réponse. Aucun paquet ajouté : Node exécute déjà le TypeScript du dépôt.
 - **Attente maximale de 500 ms à chaud, écriture comprise.** Au-delà, note brute pour ce choix, puis relance au suivant. Une réponse dont l’`id` ne correspond plus est jetée.
 - **Extensions classiques.** Lumen ajoute l’effet 17Lands à la note brute avant l’envoi et affiche cette même puissance non contextualisée même en panne. Leur calibration est `arena-powered@1`, la plus proche du comportement actuel, sans preuve de qualité mesurée.
 - **Envoi des drafts au site.** Si le moteur manque, les drafts attendent au lieu de partir sans leurs couleurs. Les parties partent quand même.
-- **Banc d’essai dans la CI.** Un script exporte une fois les 1 076 choix depuis la base Arena vers une donnée de test, sans date ni identifiant de draft.
+- **Banc d’essai dans la CI.** La fixture v2 conserve les cartes et l’ordre des 1 076 boosters. La CI lit les pools et les notes contextuelles dans le relevé existant, sans les réexporter.
 
 ## Contrôle de la constitution
 

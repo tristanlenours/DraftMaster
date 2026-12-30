@@ -84,6 +84,33 @@ class Ranking(unittest.TestCase):
         self.assertIn('Blanc-vert marqueurs',a.why)
         self.assertEqual(a.trace['calibration'],moteur.CALIBRATION)
         self.assertTrue(a.trace['engine'] and a.trace['revision'] and len(a.trace['data'])==64)
+    def test_cold_start_displays_raw_then_refreshes_without_a_new_pick(self):
+        import threading
+        app=studio.Studio(Archive(':memory:'))
+        app.tail.session,app.tail.error=demo_session(2),''
+        engine=moteur.Engine()
+        started,release=threading.Event(),threading.Event()
+        pin=engine.pin
+        def delayed():
+            if not started.is_set():
+                started.set()
+                release.wait(1)
+            return pin()
+        moteur.assess.cache_clear()
+        self.addCleanup(engine.stop)
+        self.addCleanup(release.set)
+        with mock.patch.object(moteur,'engine',engine),mock.patch.object(engine,'pin',delayed):
+            engine.warm()
+            self.assertTrue(started.wait(1))
+            start=time.monotonic()
+            app.show()
+            self.assertLess(time.monotonic()-start,.4)
+            self.assertEqual(app.current['items'][0]['why'],moteur.OFF)
+            release.set()
+            until=time.monotonic()+4
+            while not engine.ready and time.monotonic()<until:time.sleep(.01)
+            app.tick()
+            self.assertTrue(app.current['items'][0]['trace'])
     def test_signed_session_survives_a_restart(self):
         engine=moteur.Engine()
         self.addCleanup(engine.stop)
