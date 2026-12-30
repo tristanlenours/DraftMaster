@@ -3,7 +3,9 @@
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
-import { answerDraftRequest, DraftEngineError, type CubeGuide } from "../lumen/draft-engine.ts";
+import type { CubeGuide } from "../lumen/draft-engine.ts";
+import { select } from "../../mtgcoachdraft/runtime.mjs";
+const { answerDraftRequest, DraftEngineError } = select().api;
 
 const GUIDES: Readonly<Record<string, URL>> = {
   arena_powered: new URL("../../data/arena-cubes/arena_powered/guide.json", import.meta.url),

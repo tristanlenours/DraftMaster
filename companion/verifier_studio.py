@@ -16,6 +16,7 @@ def serve_copy():
     # Ni les réglages de connexion ni le réseau.
     cloud=studio.nuage.Cloud(None)
     cloud.tick=lambda app:None
+    cloud.update_engine=lambda:None
     studio.nuage.Cloud=lambda *args:cloud
     studio.nuage.post=lambda *args,**kw:dict(token='essai',player='Essai')
     studio.assistants.answer=lambda key,*args:'Simulation '+key
@@ -113,6 +114,12 @@ if __name__=='__main__':
         p.select_option('#pick','8')
         p.wait_for_timeout(400)
         assert p.input_value('#pick')=='8'
+        assert p.input_value('#provider')=='deepseek'
+        for key in ('agy','claude','codex'):
+            p.select_option('#provider',key)
+            p.fill('form input','Test draft')
+            p.locator('form button').click()
+            p.get_by_text('Simulation '+key,exact=False).wait_for()
         if p.locator('[data-a=build]').count():
             click('build')
             p.wait_for_selector('#modal[open]')

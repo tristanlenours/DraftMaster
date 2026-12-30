@@ -114,7 +114,7 @@ export function createLumenCoach(dependencies: {
           reasoning: context.includes("MAIN DE DÉPART") ? "medium" : "low",
           hurryAfterMs: context.startsWith("Analyse rétrospective") ? REVIEW_WAIT_MS : LIVE_WAIT_MS,
           // A draft is DeepSeek's alone; in a game, a named backup beats silence.
-          ...(input.draft === true ? { primaryOnly: true } : {}),
+          ...(input.draft === true || input.primaryOnly === true ? { primaryOnly: true } : {}),
           ...(image
             ? { image: { url: image, caption: "Capture d'écran d'Arena au même instant." } }
             : {}),

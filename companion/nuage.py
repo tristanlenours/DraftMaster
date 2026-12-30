@@ -2,6 +2,7 @@
 
 Rien ne part tant que Lumen n’est pas connecté. Les données viennent du thread propriétaire des bases,
 le réseau reste sur un thread à part et n’attend jamais la boucle de suivi."""
+import subprocess
 import base64,gzip,hashlib,json,os,queue,re,socket,threading,time
 import urllib.error,urllib.parse,urllib.request
 from collections import Counter
@@ -147,7 +148,7 @@ class Cloud:
         # Le début du contexte guide le serveur : la consigne se place juste après.
         head,cut,rest=context.partition('\n')
         context=head+'\nNomme toujours les cartes en anglais, comme dans Arena.'+cut+rest
-        data=dict(context=context,question=question,history=history)
+        data=dict(context=context,question=question,history=history,primaryOnly=True)
         # Pendant un draft, seul DeepSeek répond : aucun modèle de secours.
         if draft:data['draft']=True
         if image:data['image']='data:image/png;base64,'+base64.b64encode(image).decode()
@@ -157,6 +158,17 @@ class Cloud:
         # Le site peut passer par son modèle de secours : on nomme celui qui a répondu.
         text=reply['answer'] if 'DeepSeek' in reply['provider'] else f"[{reply['provider']}] {reply['answer']}"
         return Quick(text) if reply.get('hurried') else text
+    def update_engine(self):
+        """GET public sans jeton. Le processus de notation en cours conserve sa version."""
+        if not self.linked:return
+        def fetch():
+            node=serveur.node()
+            if not node:return
+            try:
+                subprocess.run([node,str(serveur.ROOT/'mtgcoachdraft/update.mjs')],stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW,timeout=12)
+            except (OSError,subprocess.TimeoutExpired):pass
+        threading.Thread(target=fetch,daemon=True).start()
     def warm(self):
         """DeepSeek choisi dans la liste : le site de ce PC démarre sans attendre la question."""
         if self.linked:threading.Thread(target=serveur.ensure,args=(self.state['url'],),daemon=True).start()

@@ -6,7 +6,8 @@ import type {
   MtGColor,
   PackEvaluationContext,
 } from "../domain/coaching/types.ts";
-import { evaluatePack, getEffectiveProducingColors } from "../domain/coaching/dynamic-score.ts";
+import { rankDraft, alternatives as selectAlternatives } from "../mtgcoachdraft/ranking.ts";
+import { getEffectiveProducingColors } from "../domain/coaching/dynamic-score.ts";
 import { detectArchetype } from "../domain/coaching/deck-archetypes.ts";
 import type { CoachLanguageModel } from "./coach-language-model.ts";
 import { buildDraftAdvicePrompt } from "./draft-advice-prompt.ts";
@@ -316,22 +317,7 @@ async function selectDraftAdvice(options: DraftCoachOptions): Promise<DraftCoach
   const cubeKey = evaluationContext?.cubeKey;
   const cubeMetaRegistry = evaluationContext?.cubeMeta as
     { readonly meta: Readonly<CubeMetaDefinition> } | undefined;
-  const tribalContext = detectDraftedTribalContext(
-    priorInputs,
-    cubeKey,
-    evaluationContext?.cubeMeta,
-  );
-
-  const evaluated = evaluatePack(evalContext);
-
-  // Filter evaluated cards on tribal cubes to avoid recommending incompatible tribal cards
-  const compatibleEvaluated = tribalContext.isTribalEngaged
-    ? evaluated.filter((ev) => {
-        const orig = packCards.find((c) => ("grpId" in c ? String(c.grpId) : c.id) === ev.id);
-        return !orig || !isCardTriballyIncompatible(orig, tribalContext);
-      })
-    : evaluated;
-  const rankedForAdvice = compatibleEvaluated.length > 0 ? compatibleEvaluated : evaluated;
+  const { tribalContext, evaluated, compatibleEvaluated, rankedForAdvice } = rankDraft(evalContext);
   const llmEligibleIds = new Set(rankedForAdvice.slice(0, 3).map((card) => card.id));
 
   const topEvaluated = compatibleEvaluated[0] ?? evaluated[0];
@@ -731,28 +717,18 @@ function getDeterministicAlternatives(
   excludeId: string,
   excludeName: string,
 ): DraftCoachAlternative[] {
-  const normExcludeName = excludeName.trim().toLowerCase();
-  return evaluatedCards
-    .filter((alt) => {
-      const original = packCards.find((c) => ("grpId" in c ? String(c.grpId) : c.id) === alt.id);
-      const id = original ? ("grpId" in original ? String(original.grpId) : original.id) : alt.id;
-      if (id === excludeId) return false;
-      if (alt.name.trim().toLowerCase() === normExcludeName) return false;
-      return true;
-    })
-    .slice(0, 2)
-    .map((alt) => {
-      const original = packCards.find((c) => ("grpId" in c ? String(c.grpId) : c.id) === alt.id);
-      const id = original ? ("grpId" in original ? String(original.grpId) : original.id) : alt.id;
-      return {
-        id,
-        name: alt.name,
-        reason:
-          alt.explanation.length > 0
-            ? alt.explanation
-            : `Score dynamique : ${String(alt.dynamicScore)}`,
-      };
-    });
+  return selectAlternatives(evaluatedCards, excludeId, excludeName).map((alt) => {
+    const original = packCards.find((c) => ("grpId" in c ? String(c.grpId) : c.id) === alt.id);
+    const id = original ? ("grpId" in original ? String(original.grpId) : original.id) : alt.id;
+    return {
+      id,
+      name: alt.name,
+      reason:
+        alt.explanation.length > 0
+          ? alt.explanation
+          : `Score dynamique : ${String(alt.dynamicScore)}`,
+    };
+  });
 }
 
 function findBestCardMatch(

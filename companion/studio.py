@@ -505,6 +505,7 @@ class Handler(BaseHTTPRequestHandler):
                 # Appel réseau : il reste sur ce thread, hors de la boucle de suivi.
                 try:self.server.cloud.link(str(d.get('link',''))[:300])
                 except nuage.Refused as err:return self.send(dict(error=str(err)))
+                self.server.cloud.update_engine()
                 self.server.pulse.stir()
                 return self.send(self.server.cloud.status())
             # L’attente reste sur ce thread : la boucle de suivi n’est jamais bloquée.
@@ -521,7 +522,6 @@ class Handler(BaseHTTPRequestHandler):
                 ctx,image,drafting=result
                 if provider:
                     if provider not in assistants.PROVIDERS:return self.send({},code=400)
-                    if drafting and provider!=assistants.CLOUD:return self.send(dict(error='Pour un draft, seul DeepSeek répond.'))
                     if d.get('capture') and provider=='codex' and not d.get('game') and not image:
                         return self.send(dict(error='Capture Arena indisponible. Garde la fenêtre Arena ouverte et réessaie.'))
                     ctx=replace(ctx,body=ctx.body[:nuage.CONTEXT if provider==assistants.CLOUD else assistants.CONTEXT])
@@ -541,6 +541,7 @@ def run(desktop=None):
     srv=ThreadingHTTPServer(('127.0.0.1',PORT),Handler)
     srv.jobs=queue.Queue()
     app=Studio(desktop=desktop)
+    app.cloud.update_engine()
     srv.cloud=app.cloud
     srv.pulse=app.pulse
     threading.Thread(target=srv.serve_forever,daemon=True).start()

@@ -1,0 +1,2 @@
+# Plan
+Conserver evaluatePack et les deux calibrations de 027. Extraire le classement déterministe de draft-coach-service. Livrer la même source TypeScript à Node sur le site et sous forme de module autonome signé Ed25519 aux deux applications Windows. Contrôler sa reproductibilité en CI. Garder les caches hors dépôt. Déclencher le téléchargement anonyme indépendamment du calcul. Réutiliser les assistants de Lumen et le compte appareil de Veillée. Aucune clé fournisseur dans le client.

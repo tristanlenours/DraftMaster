@@ -39,6 +39,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Verify signed MTGCoachDraft release
+        run: npm run coach:verify
+
       - name: Check formatting
         run: npm run format:check
 

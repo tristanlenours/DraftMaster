@@ -42,7 +42,7 @@ class Engine:
         self.after=time.monotonic()+REST
         if not exe or not SCRIPT.is_file():raise Down()
         try:
-            self.process=subprocess.Popen([exe,'--no-warnings','--experimental-strip-types',str(SCRIPT)],cwd=serveur.ROOT,stdin=subprocess.PIPE,
+            self.process=subprocess.Popen([exe,'--no-warnings','--experimental-strip-types','--permission','--allow-fs-read=*',str(SCRIPT)],cwd=serveur.ROOT,stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,encoding='utf8',creationflags=subprocess.CREATE_NO_WINDOW)
         except OSError:raise Down() from None
         self.lines=queue.Queue()

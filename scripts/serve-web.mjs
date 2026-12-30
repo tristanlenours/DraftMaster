@@ -786,6 +786,21 @@ export function createRequestHandler(options = {}) {
     // EXEMPT PUBLIC ENDPOINTS (Health & Auth)
     // ==========================================
 
+    if (pathname === "/api/mtgcoachdraft/v1" && req.method === "GET") {
+      try {
+        const packet = await readFile(new URL("../mtgcoachdraft/v1.json", import.meta.url));
+        res.writeHead(200, {
+          "Content-Type": "application/json",
+          "Cache-Control": "public, max-age=300",
+          "Content-Length": packet.length,
+        });
+        res.end(packet);
+      } catch {
+        sendJson(res, 503, { error: "MTGCoachDraft indisponible" });
+      }
+      return;
+    }
+
     // Healthchecks pour Railway et monitoring d'uptime
     if ((pathname === "/health" || pathname === "/health/live") && req.method === "GET") {
       sendJson(res, 200, {

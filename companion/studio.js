@@ -53,13 +53,11 @@ function field(f){
 const providers={codex:'Codex CLI',agy:'Antigravity · Gemini Neon High',claude:'Claude',deepseek:'DeepSeek V4.1'}
 // Sans choix du joueur, DeepSeek : le seul qui ne demande aucune IA sur ce PC.
 let provider=localStorage.getItem('lumen-provider')||'deepseek',installed={}
-// Un draft passe toujours par DeepSeek.
-const drafting=()=>direct?session==='draft':view==='draft',assistant=()=>drafting()?'deepseek':provider
+const assistant=()=>Object.hasOwn(providers,provider)?provider:'deepseek'
 function showProvider(){
  const box=$('#provider')
  if(!box)return
  const used=assistant()
- for(const o of box.options)o.disabled=o.hidden=drafting()&&o.value!=='deepseek'
  box.value=used
  $('#providerInfo').textContent=used==='deepseek'?(installed.deepseek?'Envoi manuel · avec une capture d’Arena en partie et en draft':'À connecter dans Analyse → Mon compte'):!installed[used]?'Connexion à vérifier':used==='claude'?'Connexion CLI requise si nécessaire · claude auth login':'Envoi manuel · utilise ton quota'
  $('form button').textContent='Envoyer'
@@ -330,7 +328,7 @@ async function account(){
  page('<h1>Mon compte DraftMaster</h1><div class="grid">'+pane(
   '<h2>Connecté · '+esc(s.player)+'</h2>'+pre(s.sent+' parties et drafts envoyés.'+(s.busy?' Envoi en cours…':''))+(s.message?'<div class="focus">'+esc(s.message)+'</div>':'')+
   '<div class="row wrap"><a class="mint" target="_blank" rel="noopener" href="'+esc(s.url)+'/matchs">Voir mes matchs ↗</a>'+btn('Déconnecter ce PC','unlink')+'</div>')+
- pane(cap('Ce qui est envoyé')+pre('Une fois connecté, Lumen envoie tes parties terminées, tes drafts, tes replays et tes bilans sur ton compte. Toi seul les vois, sauf si tu actives le partage sur le site.\n\nLe pseudo adverse, tes identifiants Arena et les archives brutes ne sont pas dans ces envois.\n\nÀ la fin d’un draft, DeepSeek reçoit le dossier du draft pour en écrire le récit. « Analyser le deck » lui envoie ta liste, « Bilan de la partie » le relevé des tours.\n\nQuand tu cliques sur Envoyer, il reçoit ta question et la situation connue. En partie et en draft, il reçoit aussi une capture de la fenêtre Arena, où les pseudos sont visibles. DraftMaster ne la conserve pas. Chaque échange est noté sur ce PC, dans Lumen-MTGA\\echanges.'))+'</div>')
+ pane(cap('Ce qui est envoyé')+pre('Une fois connecté, Lumen envoie tes parties terminées, tes drafts, tes replays et tes bilans sur ton compte. Toi seul les vois, sauf si tu actives le partage sur le site.\n\nLe pseudo adverse, tes identifiants Arena et les archives brutes ne sont pas dans ces envois.\n\nÀ la fin d’un draft, DeepSeek reçoit le dossier du draft pour en écrire le récit. « Analyser le deck » lui envoie ta liste, « Bilan de la partie » le relevé des tours.\n\nQuand tu cliques sur Envoyer, ta question et la situation connue vont au fournisseur choisi. DeepSeek reçoit une capture de la fenêtre Arena en partie et en draft. Codex peut en recevoir une sur demande. Les pseudos y sont visibles. Claude et Antigravity reçoivent uniquement le texte. Les CLI utilisent ton compte et ton quota. DraftMaster ne la conserve pas. Chaque échange est noté sur ce PC, dans Lumen-MTGA\\echanges.'))+'</div>')
 }
 document.addEventListener('change',e=>{if(e.target.id==='sessionPicker')location.hash='sessions/'+e.target.value})
 async function route(){

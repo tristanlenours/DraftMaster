@@ -1,0 +1,2 @@
+# Analyse
+Les mesures de 027 couvrent Arena. Le contrôle de Veillée compare les classements à ceux du service du site, avec les doublons du cube. La CI doit refuser un paquet désynchronisé ou altéré. Une panne du processus ne doit jamais bloquer la progression. La clé privée reste extérieure au dépôt. Le changement de fournisseur en draft remplace la restriction DeepSeek de 026 à la demande du propriétaire.
