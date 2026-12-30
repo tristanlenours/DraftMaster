@@ -21,6 +21,7 @@ Coacher les parties Magic Arena d’un joueur et lui rendre son historique, avec
 17. Drafts en solo et à plusieurs portent le nom du compte, quel que soit le nom envoyé par le navigateur.
 18. « Mes matchs » montre les tournois de la guilde joués sous le nom du compte : deck, victoires, défaites, rang.
 19. Retirer l’accès d’un compte ferme le site et Lumen en une minute au plus, même si une session est ouverte. Ses parties sont gardées.
+20. Le propriétaire voit le jour et l’heure de la dernière visite de chaque compte, rien de plus. Un journal indisponible ne ferme jamais le site.
 
 ## Écart assumé
 

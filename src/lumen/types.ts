@@ -73,6 +73,8 @@ export interface LumenStore {
   /** Removes the player with every session, match and replay. */
   deletePlayer(id: string): Promise<void>;
   listSharingPlayers(): Promise<readonly Player[]>;
+  /** Keeps the last visit of the day, for the owner of the site. */
+  noteVisit(playerId: string, at: Date): Promise<void>;
   createSession(session: {
     readonly tokenHash: string;
     readonly playerId: string;

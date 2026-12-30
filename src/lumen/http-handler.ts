@@ -92,6 +92,15 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     sessions.clear();
   };
 
+  let visitsFail = false;
+  /** In the background: a log that does not answer never closes the site, and is reported once. */
+  function noteVisit(player: Player): void {
+    dependencies.store?.noteVisit(player.id, now()).catch((error: unknown) => {
+      if (!visitsFail) log(`[Visites] ${error instanceof Error ? error.message : String(error)}`);
+      visitsFail = true;
+    });
+  }
+
   /** Who is browsing the site, or null. Rejects when the storage does not answer. */
   function currentPlayer(request: IncomingMessage): Promise<Player | null> {
     const token = readCookie(request);
@@ -105,7 +114,8 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     // Only a real player is remembered, never a failure or a refusal.
     player.then(
       (found) => {
-        if (!found) sessions.delete(token);
+        if (found) noteVisit(found);
+        else sessions.delete(token);
       },
       () => {
         sessions.delete(token);

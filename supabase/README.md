@@ -74,6 +74,12 @@ d'en changer le mot de passe.
 
    Le site et Lumen se ferment en une minute au plus.
 
+### Journal des visites
+
+Si la table `site_visits (user_id, site, day, last_at)` existe, le serveur y garde la dernière visite du
+jour de chaque compte. Rien d'autre n'est noté. Sans cette table, il le signale une fois dans son
+journal et le site fonctionne normalement.
+
 Dès que ces tables sont accessibles et que `SITE_PASSWORD` est défini, tout le site demande un compte.
 Donner d'abord l'accès à son propre compte, puis à ceux des joueurs. En attendant, définir
 `ACCOUNT_REQUIRED=0` laisse entrer avec le seul mot de passe de guilde.

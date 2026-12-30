@@ -1,5 +1,6 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
+import { dayOf } from "./stats.ts";
 import {
   LumenError,
   type Device,
@@ -11,6 +12,8 @@ import {
   type VerifiedUser,
 } from "./types.ts";
 
+/** Name of this site on each account (`app_metadata.sites_prives`) and in the log of visits. */
+const SITE = "draftmaster";
 /** PostgREST never returns more rows than this in one answer. */
 const PAGE = 1000;
 const SUMMARY =
@@ -89,6 +92,13 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
     },
     async deletePlayer(id) {
       await rows(players().delete().eq("id", id).select("id"));
+    },
+    async noteVisit(playerId, at) {
+      const last_at = at.toISOString();
+      const visit = { user_id: playerId, site: SITE, day: dayOf(last_at), last_at };
+      await rows(
+        client.from("site_visits").upsert(visit, { onConflict: "user_id,site,day" }).select("day"),
+      );
     },
     async listSharingPlayers() {
       const found = await rows<PlayerRow>(
@@ -229,15 +239,13 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
   };
 }
 
-/** Name of this site in the list kept on each account (`app_metadata.sites_prives`). */
-const SITE_RIGHT = "draftmaster";
 /** Answers to a link request that would tell a stranger which addresses have an account. */
 const SILENT_LINK_ERRORS: readonly unknown[] = ["otp_disabled", "email_address_not_authorized"];
 
 function toVerifiedUser({ id, app_metadata, banned_until }: User): VerifiedUser {
   const sites: unknown = app_metadata.sites_prives;
   const banned = banned_until !== undefined && Date.parse(banned_until) > Date.now();
-  return { id, allowed: !banned && Array.isArray(sites) && sites.includes(SITE_RIGHT) };
+  return { id, allowed: !banned && Array.isArray(sites) && sites.includes(SITE) };
 }
 
 const failure = (error: { readonly message: string }) =>

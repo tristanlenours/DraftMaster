@@ -225,6 +225,29 @@ describe("Account required on the whole site", () => {
     expect(await alice.page("/")).toContain("indisponibles");
   });
 
+  it("notes who came, once for all the files of a page", async () => {
+    const visits: { id: string; at: Date }[] = [];
+    store = createMemoryLumenStore(visits);
+    await listen();
+    const visitor = openBrowser();
+    await visitor.call("/api/auth/login", { password: "guilde" });
+    await visitor.page("/");
+    expect(visits).toHaveLength(0);
+    await visitor.join("user-a", "Alice");
+    visits.length = 0;
+    await visitor.page("/");
+    await visitor.call("/api/leaderboard");
+    expect(visits.map(({ id }) => id)).toEqual(["user-a"]);
+  });
+
+  it("opens even when visits cannot be noted", async () => {
+    store = { ...store, noteVisit: () => Promise.reject(new Error("table absente")) };
+    await listen();
+    const alice = openBrowser();
+    await alice.join("user-a", "Alice");
+    expect((await alice.call("/api/leaderboard")).status).toBe(200);
+  });
+
   it("can fall back to the password alone", async () => {
     await listen({ accountRequired: false });
     const visitor = openBrowser();

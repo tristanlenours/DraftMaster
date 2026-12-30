@@ -18,7 +18,7 @@ function without<K extends keyof UploadedMatch>(match: UploadedMatch, keys: read
 export const FIRST_PASSWORD = "premier-secret";
 
 /** In-memory stand-in for Supabase, with the same scoping rules. */
-export function createMemoryLumenStore(): LumenStore {
+export function createMemoryLumenStore(visits: { id: string; at: Date }[] = []): LumenStore {
   const players = new Map<string, Player>();
   const sessions = new Map<
     string,
@@ -45,6 +45,10 @@ export function createMemoryLumenStore(): LumenStore {
       players.delete(id);
       matches.delete(id);
       for (const [key, session] of sessions) if (session.playerId === id) sessions.delete(key);
+      return done();
+    },
+    noteVisit(id, at) {
+      visits.push({ id, at });
       return done();
     },
     listSharingPlayers: () =>
