@@ -1,8 +1,16 @@
 # Preuves
 
-Relevé du 26 décembre 2026, sous Windows.
+Relevé du 26 décembre 2026, sous Windows, complété le 28 décembre.
 
-## Vérifié
+## Contrôle du 28 décembre
+
+- Branche du site, dans un dossier neuf, sous Node 26.13.1 : 1 393 tests Vitest réussis, 3 ignorés. Deux tests qui lisent toutes les fiches de cartes ont dépassé leur délai au premier passage sur un disque froid, puis réussi.
+- Playwright : 91 parcours réussis, 3 ignorés.
+- Format, ESLint, types, faits des cartes, synergies, données du coach et rapports : aucune erreur.
+- Projet Supabase réel : un Lumen connecté a envoyé 32 parties et drafts sans erreur.
+- Lumen a servi pendant de vraies parties depuis `companion/`, avec des réponses de DeepSeek par le site local.
+
+## Vérifié le 26 décembre
 
 - Suite Vitest : 1 355 tests réussis, 4 échecs. L’un vient de Node 22 sur ce poste (le dépôt demande Node 26). Les trois autres passent relancés seuls, après `npm run cards:build`.
 - Playwright : 92 tests réussis, dont 7 pour « Mes matchs » (1 280 et 360 px, clavier, lien expiré, menu à toutes les largeurs).
@@ -17,8 +25,9 @@ Relevé du 26 décembre 2026, sous Windows.
 
 ## Non vérifié
 
-- L’envoi d’e-mail et les écritures de l’adaptateur Supabase n’ont pas tourné sur le projet réel.
-- Lumen n’a pas été essayé pendant une vraie partie depuis `companion/`.
+- La réception de l’e-mail de connexion par une personne extérieure au projet Supabase.
+- Le site déployé : les essais réels passent par le site local.
+- L’effacement d’un compte sur le projet réel.
 
 ## Revue humaine
 

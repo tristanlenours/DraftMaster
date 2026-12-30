@@ -70,7 +70,7 @@ async function serve(page: Page, player: object | null) {
 
 const overflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-const player = { id: "p", displayName: "Tristan", shareStats: false };
+const player = { id: "p", displayName: "Alix", shareStats: false };
 
 test("a visitor asks for a sign-in link", async ({ page }) => {
   const calls = await serve(page, null);
@@ -130,7 +130,7 @@ for (const width of [1280, 360]) {
 test("the account gives a link to paste in Lumen", async ({ page }) => {
   await serve(page, player);
   await page.goto("/matchs");
-  await page.getByText("Mon compte : Tristan").click();
+  await page.getByText("Mon compte : Alix").click();
   await page.getByRole("button", { name: "Connecter Lumen" }).click();
   await expect(page.getByLabel("Lien à coller dans Lumen")).toHaveValue(/#ABCD-EFGH$/u);
   await page.getByRole("button", { name: "Supprimer mes données" }).click();
@@ -140,7 +140,7 @@ test("the account gives a link to paste in Lumen", async ({ page }) => {
 test("the menu stays reachable at every width, even with one more entry", async ({ page }) => {
   await serve(page, null);
   await page.goto("/matchs");
-  for (const width of [360, 769, 960, 961, 1200, 1201, 1460, 1461]) {
+  for (const width of [360, 769, 1000, 1001, 1200, 1201, 1460, 1461]) {
     await page.setViewportSize({ width, height: 700 });
     // A member of the guild also has "Quitter".
     const room = await page.evaluate(() => {
@@ -151,7 +151,7 @@ test("the menu stays reachable at every width, even with one more entry", async 
     });
     expect(room, `${String(width)} px`).toBeGreaterThanOrEqual(0);
     expect(await overflow(page), `${String(width)} px`).toBeLessThanOrEqual(0);
-    if (width <= 960) {
+    if (width <= 1000) {
       await page.locator("#mobile-menu-btn").click();
       await page.locator("#mobile-nav-matches").click();
       await expect(page.locator("#mobile-nav-drawer")).toBeHidden();

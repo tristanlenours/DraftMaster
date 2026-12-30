@@ -29,6 +29,7 @@ La constitution demande des bots déterministes. JEV ne l’est pas : le propri�
 
 - L’e-mail intégré de Supabase n’écrit qu’aux membres du projet. Inviter des amis demande un serveur SMTP.
 - L’adresse de retour des liens vient de `SITE_URL`.
+- « Supprimer mes données » efface le profil, les parties et les replays. L’adresse e-mail reste dans Supabase Auth, partagé avec d’autres sites : elle s’y retire à la main.
 - Le deck adverse est déduit des cartes vues. Il peut rester inconnu.
 - Les tournois sont reliés au compte par le nom. Changer de nom détache les tournois déjà joués.
 - `ACCOUNT_REQUIRED=0` revient au seul mot de passe de guilde, tant que les e-mails n’arrivent pas à tous les joueurs.
