@@ -7,6 +7,7 @@ import { computeStats, dayOf } from "./stats.ts";
 import type { TournamentLine } from "./tournament-results.ts";
 import { LumenError, type LumenStore, type MatchSummary, type Player } from "./types.ts";
 import { readReplay, readUpload } from "./upload.ts";
+import { readReport } from "../veillee/reports.ts";
 
 const SITE = "/api/lumen/site";
 const DEVICE = "/api/lumen/device";
@@ -17,6 +18,8 @@ const MAX_CACHED_SESSIONS = 5_000;
 const MAX_SMALL_BODY = 64 * 1024;
 const MAX_FACTS_BODY = 256 * 1024;
 const MAX_UPLOAD_BODY = 6 * 1024 * 1024;
+/** One game of Veillée with the pictures of the moments its player pointed out. */
+const MAX_REPORT_BODY = 11 * 1024 * 1024;
 /** A question and its screenshot: a full 1600 px capture stays under this even uncompressed. */
 const MAX_QUESTION_BODY = 8 * 1024 * 1024;
 const PERIODS: Readonly<Record<string, number>> = { "7": 7, "30": 30, "90": 90 };
@@ -253,12 +256,17 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
       limitAttempts(request);
       const input = await readInput(request, MAX_SMALL_BODY);
       const { token, player } = await accounts.pairDevice(input.code, input.label);
-      return { token, player: player.displayName };
+      return { token, player: player.displayName, id: player.id };
     }
     // Checked before the body is read: strangers cannot make the server buffer uploads.
     const player = await accounts.findPlayer(readBearer(request), "device");
-    if (!player) throw new LumenError("Lumen n'est plus connecté à DraftMaster.", 401);
-    if (path === "/me") return { player: player.displayName };
+    if (!player) throw new LumenError("Cet appareil n'est plus connecté à DraftMaster.", 401);
+    if (path === "/me") return { player: player.displayName, id: player.id };
+    if (path === "/veillee") {
+      const report = readReport(await readInput(request, MAX_REPORT_BODY));
+      await store.saveReport(player.id, report);
+      return { saved: report.id };
+    }
     if (path === "/matches") {
       const uploaded = readUpload((await readInput(request, MAX_UPLOAD_BODY)).matches);
       await store.saveMatches(player.id, uploaded);

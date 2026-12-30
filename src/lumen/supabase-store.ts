@@ -236,6 +236,37 @@ export function createSupabaseLumenStore(client: SupabaseClient): LumenStore {
       );
       return row?.body ?? null;
     },
+    async saveReport(playerId, { id, kind, build, playedAt, summary, body, images }) {
+      await rows(
+        client
+          .from("veillee_reports")
+          .upsert({
+            player_id: playerId,
+            id,
+            kind,
+            build,
+            played_at: playedAt,
+            summary,
+            body,
+            updated_at: new Date().toISOString(),
+          })
+          .select("id"),
+      );
+      if (images.length === 0) return;
+      await rows(
+        client
+          .from("veillee_images")
+          .upsert(
+            images.map((image) => ({
+              player_id: playerId,
+              report_id: id,
+              rank: image.rank,
+              body: image.body,
+            })),
+          )
+          .select("rank"),
+      );
+    },
   };
 }
 

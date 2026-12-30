@@ -1,5 +1,6 @@
 import { gzipSync } from "node:zlib";
 
+import type { VeilleeReport } from "../../src/veillee/reports.ts";
 import type {
   Device,
   EmailIdentity,
@@ -18,7 +19,10 @@ function without<K extends keyof UploadedMatch>(match: UploadedMatch, keys: read
 export const FIRST_PASSWORD = "premier-secret";
 
 /** In-memory stand-in for Supabase, with the same scoping rules. */
-export function createMemoryLumenStore(visits: { id: string; at: Date }[] = []): LumenStore {
+export function createMemoryLumenStore(
+  visits: { id: string; at: Date }[] = [],
+  reports = new Map<string, VeilleeReport>(),
+): LumenStore {
   const players = new Map<string, Player>();
   const sessions = new Map<
     string,
@@ -117,6 +121,10 @@ export function createMemoryLumenStore(visits: { id: string; at: Date }[] = []):
       return Promise.resolve(match ? without(match, ["replay"]) : null);
     },
     findReplay: (playerId, id) => Promise.resolve(owned(playerId).get(id)?.replay ?? null),
+    saveReport(playerId, report) {
+      reports.set(`${playerId}/${report.id}`, report);
+      return done();
+    },
   };
 }
 
