@@ -2,6 +2,7 @@ import { initAdminView } from "./admin.js";
 import { initHomeView, refreshOpeningPick } from "./home-view.js";
 import { refreshDailyPick, showDailyPick } from "./pick-view.js";
 import { stopVoices } from "./pro-voices-view.js";
+import { refreshMatches, showMatches } from "./matches-view.js";
 import { refreshQuiz, showQuiz } from "./quiz-view.js";
 import { elements, hydrateCardFromFrenchCache, state, withPublishedPrint } from "./app-state.js";
 import { hideCardPopover, renderMatrix, stepCard } from "./card-explorer.js";
@@ -120,6 +121,7 @@ function setGlobalCardLanguage(language) {
   refreshOpeningPick();
   refreshDailyPick();
   refreshQuiz();
+  refreshMatches();
   soloDraftCtrl?.setCardLanguage(state.cardLanguage);
   if (state.selectedDeckReview && elements.deckReviewBackdrop?.classList.contains("is-open")) {
     openDeckReviewModal(state.selectedDeckReview);
@@ -170,6 +172,18 @@ async function initAuthControls() {
       if (data.protectionEnabled && data.authenticated) {
         if (btnLogout) btnLogout.style.display = "inline-flex";
         if (btnLogoutMobile) btnLogoutMobile.style.display = "flex";
+      }
+      // The server puts the account's name at every table: show it, without letting it be typed.
+      if (data.playerName) {
+        for (const id of ["draft-player-name", "multi-player-name", "multi-salon-name"]) {
+          const field = document.getElementById(id);
+          if (!field) continue;
+          field.value = data.playerName;
+          field.readOnly = true;
+          field.title = "Nom de votre compte, à changer dans Mes matchs.";
+        }
+        const seat = document.getElementById("preview-human-name");
+        if (seat) seat.textContent = data.playerName;
       }
     }
   } catch {
@@ -231,6 +245,7 @@ export function navigateTo(viewName, cubeKey = null) {
   elements.navBtnRecords?.classList.toggle("active", viewName === "records");
   elements.navBtnPick?.classList.toggle("active", viewName === "pick");
   elements.navBtnQuiz?.classList.toggle("active", viewName === "quiz");
+  elements.navBtnMatches?.classList.toggle("active", viewName === "matches");
   elements.navBtnMulti?.classList.toggle("active", viewName === "multi");
   elements.navBtnTournaments?.classList.toggle("active", viewName === "tournaments");
   elements.navBtnDeckLab?.classList.toggle("active", viewName === "deck-lab");
@@ -244,6 +259,7 @@ export function navigateTo(viewName, cubeKey = null) {
   elements.mobileNavRecords?.classList.toggle("active", viewName === "records");
   elements.mobileNavPick?.classList.toggle("active", viewName === "pick");
   elements.mobileNavQuiz?.classList.toggle("active", viewName === "quiz");
+  elements.mobileNavMatches?.classList.toggle("active", viewName === "matches");
   elements.mobileNavMulti?.classList.toggle("active", viewName === "multi");
   elements.mobileNavTournaments?.classList.toggle("active", viewName === "tournaments");
   elements.mobileNavDeckLab?.classList.toggle("active", viewName === "deck-lab");
@@ -286,6 +302,10 @@ export function navigateTo(viewName, cubeKey = null) {
     elements.viewQuiz.hidden = viewName !== "quiz";
     elements.viewQuiz.style.display = viewName === "quiz" ? "block" : "none";
   }
+  if (elements.viewMatches) {
+    elements.viewMatches.hidden = viewName !== "matches";
+    elements.viewMatches.style.display = viewName === "matches" ? "block" : "none";
+  }
   if (elements.viewMulti) {
     elements.viewMulti.hidden = viewName !== "multi";
     elements.viewMulti.style.display = viewName === "multi" ? "block" : "none";
@@ -313,6 +333,7 @@ export function navigateTo(viewName, cubeKey = null) {
   else if (viewName === "admin") targetPath = "/admin";
   else if (viewName === "pick") targetPath = "/pick";
   else if (viewName === "quiz") targetPath = "/quiz";
+  else if (viewName === "matches") targetPath = "/matchs";
   else if (viewName === "multi") targetPath = "/multi";
   else if (viewName === "tournaments") targetPath = "/tournaments";
   else if (viewName === "deck-lab") targetPath = "/deck-lab";
@@ -337,6 +358,8 @@ export function navigateTo(viewName, cubeKey = null) {
     void showDailyPick();
   } else if (viewName === "quiz") {
     showQuiz();
+  } else if (viewName === "matches") {
+    void showMatches();
   } else if (viewName === "multi") {
     initMultiplayerDraftView();
   } else if (viewName === "tournaments") {
@@ -446,6 +469,8 @@ function initRouter() {
     initialView = "pick";
   } else if (path === "/quiz" || hash === "#quiz") {
     initialView = "quiz";
+  } else if (path === "/matchs") {
+    initialView = "matches";
   } else if (path === "/multi" || hash === "#multi") {
     initialView = "multi";
   } else if (path === "/tournaments" || hash === "#tournaments") {
@@ -468,12 +493,20 @@ function initRouter() {
     else if (p === "/admin") navigateTo("admin");
     else if (p === "/pick") navigateTo("pick");
     else if (p === "/quiz") navigateTo("quiz");
+    else if (p === "/matchs") navigateTo("matches");
     else if (p === "/multi") navigateTo("multi");
     else if (p === "/tournaments") navigateTo("tournaments");
     else if (p === "/deck-lab") navigateTo("deck-lab");
     else if (p === "/proxies") navigateTo("proxies");
     else navigateTo("home");
   });
+}
+
+/** The menu leads to the list, even from an open game. */
+function openMyMatches() {
+  if (window.location.pathname === "/matchs" && window.location.search)
+    window.history.pushState(null, "", "/matchs");
+  navigateTo("matches");
 }
 
 // Mobile Navigation Drawer Helpers
@@ -510,6 +543,7 @@ function setupEventListeners() {
   elements.navBtnRecords?.addEventListener("click", () => navigateTo("records"));
   elements.navBtnPick?.addEventListener("click", () => navigateTo("pick"));
   elements.navBtnQuiz?.addEventListener("click", () => navigateTo("quiz"));
+  elements.navBtnMatches?.addEventListener("click", openMyMatches);
   elements.navBtnMulti?.addEventListener("click", () => navigateTo("multi"));
   elements.navBtnTournaments?.addEventListener("click", () => navigateTo("tournaments"));
   elements.navBtnDeckLab?.addEventListener("click", () => navigateTo("deck-lab"));
@@ -540,6 +574,10 @@ function setupEventListeners() {
   });
   elements.mobileNavPick?.addEventListener("click", () => {
     navigateTo("pick");
+    closeMobileNav();
+  });
+  elements.mobileNavMatches?.addEventListener("click", () => {
+    openMyMatches();
     closeMobileNav();
   });
   elements.mobileNavQuiz?.addEventListener("click", () => {

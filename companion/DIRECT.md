@@ -2,7 +2,7 @@
 
 ## Bureau de jeu recommandé
 
-Double-clique sur **Lumen.lnk**. Le lanceur retrouve Arena ou le démarre en mode fenêtré. Il réserve la droite de l’écran principal au compagnon et ouvre le site en arrière-plan dans deux fenêtres Edge avec un profil dédié. Relance le raccourci pour rétablir la disposition.
+Double-clique sur **Lumen.lnk**. Si Lumen est bloqué ou vient de changer, double-clique sur **Relancer Lumen.bat** : il ferme Lumen puis le rouvre, et demande confirmation si une partie est en cours. Le lanceur retrouve Arena ou le démarre en mode fenêtré. Il réserve la droite de l’écran principal au compagnon et ouvre le site en arrière-plan dans deux fenêtres Edge avec un profil dédié. Relance le raccourci pour rétablir la disposition.
 
 - Les journaux détaillés d’Arena alimentent le panneau. Le conseil de draft, les conseils en partie de Powered Cube et le coaching Azorius Auras en Historique apparaissent automatiquement quand la session est reconnue. Les statistiques 17Lands dépendent des fichiers déjà importés. Les questions libres passent par l’assistant sélectionné. Ollama reste désactivé par défaut.
 - **Analyse** ouvre le site. Les raccourcis des parties récentes ouvrent leur replay. Enregistre ton bilan dans la fiche de la partie ou du draft. Tu le retrouveras dans **Carnet**. **Retour à Arena** réaffiche le jeu et le panneau.
@@ -33,11 +33,11 @@ La référence « toujours attaquer » est évaluée sur les mêmes décisions. 
 
 ## Choisir une IA en ligne
 
-Dans le panneau, choisis Codex, Claude ou Antigravity (Gemini Neon High). La liste conserve le dernier choix dans le profil Edge. **Envoyer** partage avec ce service la question, le contexte de jeu affiché (dont la main ou le pool) et jusqu’à deux échanges récents. Les réponses s’affichent sous le libellé de la situation de départ. Elles peuvent arriver après le pick. Aucun envoi automatique ni changement automatique de fournisseur. Les raccourcis utilisent les calculs sur le PC, sans quota externe. Ne partage pas de données sensibles dans les questions.
+DeepSeek, fourni par DraftMaster, est choisi au départ et ne demande rien sur ton PC. Pendant et après un draft, lui seul répond. En partie, tu peux aussi choisir Codex, Claude ou Antigravity (Gemini Neon High). La liste conserve le dernier choix dans le profil Edge. **Envoyer** partage avec ce service la question, le contexte de jeu affiché (dont la main ou le pool) et jusqu’à deux échanges récents. Les réponses s’affichent sous le libellé de la situation de départ. Elles peuvent arriver après le pick. Aucun envoi automatique ni changement automatique de fournisseur. Les raccourcis utilisent les calculs sur le PC, sans quota externe. Ne partage pas de données sensibles dans les questions.
 
 Codex utilise le programme livré avec l’application Codex, sans installation à part. DeepSeek passe par le site DraftMaster. Si Lumen est relié à http://localhost:3000, il lance ce site lui-même, sans fenêtre, quand tu choisis DeepSeek ou lui poses une question, puis l’arrête à sa fermeture. Un site que tu as lancé toi-même est utilisé tel quel et reste ouvert.
 
-Les commandes de connexion sont codex login, claude auth login et agy login dans un nouveau terminal. Les comptes des applications et des CLI peuvent être distincts. Pour les quotas Antigravity, utilise agy usage. Le chat du lanceur normal ne sollicite pas Ollama, réservé au commentaire du draft. Le paramètre --ollama est réservé à un lancement exceptionnel de l’ancien chat.
+Les commandes de connexion sont codex login, claude auth login et agy login dans un nouveau terminal. Les comptes des applications et des CLI peuvent être distincts. Pour les quotas Antigravity, utilise agy usage. Le chat du lanceur normal ne sollicite pas Ollama. Le paramètre --ollama est réservé à un lancement exceptionnel de l’ancien chat.
 
 ## Pendant et après le draft
 
@@ -91,13 +91,12 @@ Ces repères supposent huit joueurs et un choix à la fois. La liste de décembr
 
 Pendant les choix, Lumen se tait. Les repères sont sur les cartes, la lecture d’ensemble dans le bandeau, et le panneau garde le plan et le pool. Il n’y a plus de lecture à voix haute.
 
-Le draft terminé, le panneau affiche le bilan jusqu’à ta première partie : le deck en deux couleurs avec sa courbe, les cartes à retirer et leur raison, et jusqu’à quatre moments à revoir. **Revoir les choix** ouvre le draft complet. Lumen calcule tout cela sur le PC. Claude ajoute un court récit, par son CLI, à partir d’un dossier calculé par Lumen. Il ne modifie ni les notes, ni le classement, ni les coupes.
+Le draft terminé, le panneau affiche le bilan jusqu’à ta première partie : le deck en deux couleurs avec sa courbe, les cartes à retirer et leur raison, et jusqu’à quatre moments à revoir. **Revoir les choix** ouvre le draft complet. Lumen calcule tout cela sur le PC. DeepSeek ajoute un court récit, par DraftMaster, à partir d’un dossier calculé par Lumen. Il ne modifie ni les notes, ni le classement, ni les coupes.
 
-- **Connexion** · une seule fois, lance `claude auth login` dans un terminal. Sans connexion, le panneau l’indique et garde le bilan calculé.
-- **Ce qui part** · rien pendant les choix. À la fin, le dossier du draft (cartes, choix, notes) est envoyé à Anthropic avec ton compte et décompté de ton quota. Aucun pseudo, aucune capture, aucun outil.
-- **Autres choix** · dans **Réglages du récit** : Claude, IA locale (Ollama, rien ne quitte le PC) ou Sans IA.
+- **Connexion** · rien d’autre que ton compte DraftMaster. Si le site ne répond pas, le panneau l’indique et garde le bilan calculé.
+- **Ce qui part** · rien pendant les choix. À la fin, le dossier du draft (cartes, choix, notes) va à DraftMaster, qui le transmet à DeepSeek avec sa propre clé. Aucun pseudo, aucune capture.
+- **Autre choix** · dans **Réglages du récit** : Sans IA.
 - **Contrôle** · un récit qui cite une carte absente du dossier, un coût ou un chiffre faux est refusé. L’IA a droit à un second essai, puis le bilan calculé reste seul. Ce contrôle ne repère pas toutes les erreurs.
-- **Carte graphique** · l’IA locale recommandée est gemma4-26b-16GB-VRAM, avec 22 couches sur 30 sur la carte graphique pour laisser environ 4 Go à Arena. Lumen libère cette mémoire dès que le récit est écrit ou qu’une partie commence. Il ne ferme Ollama en quittant que s’il l’a lancé lui-même.
 
 ### Noms des cartes
 
@@ -108,8 +107,8 @@ Lumen nomme les cartes en anglais, comme ton client Arena. Leur texte et les con
 Une fois ta liste prête, clique sur **Done** dans Arena puis sur **Analyser le deck** dans le panneau. Si tu cliques avant Done, l’analyse attend. Le brief porte sur la liste que tu as validée : pièges, synergies, forces, faiblesses, conseils de jeu et sources de mana. Si tu changes la liste, le bouton revient.
 
 - **Tout de suite** · un premier brief calculé sur ce PC.
-- **Environ une minute après** · le brief de Claude, écrit à partir du texte exact des cartes, relu une seconde fois, puis contrôlé par Lumen. Un point qui cite une carte absente ou un chiffre inconnu est retiré. Une erreur d’interprétation reste possible.
-- **Ce qui part** · le deck et le texte de ses cartes, envoyés à Anthropic avec ton compte, seulement après ton clic. Avec l’IA locale ou sans IA, seul le brief calculé s’affiche.
+- **Environ une minute après** · le brief de DeepSeek, écrit à partir du texte exact des cartes, relu une seconde fois, puis contrôlé par Lumen. Un point qui cite une carte absente ou un chiffre inconnu est retiré. Une erreur d’interprétation reste possible.
+- **Ce qui part** · le deck et le texte de ses cartes, par DraftMaster, seulement après ton clic. Sans IA, seul le brief calculé s’affiche.
 - **En partie** · le panneau rappelle un piège ou une synergie dès que les cartes citées sont dans ta main ou sur ton champ. Le brief entier reste dépliable et accompagne tes questions au coach.
 
 Les briefs sont gardés avec les bilans de partie dans `%LOCALAPPDATA%\Lumen-MTGA\guides.json`, les soixante derniers textes seulement. Tests avec `python -m unittest test_guide`.
@@ -119,12 +118,12 @@ Les briefs sont gardés avec les bilans de partie dans `%LOCALAPPDATA%\Lumen-MTG
 Une fois la partie finie, clique sur **Bilan de la partie** en haut du panneau. Le bouton existe aussi sur la page d’analyse de chaque partie. Rien ne part sans ton clic.
 
 - **Tout de suite** · les faits calculés sur ce PC : résultat, abandon, dégâts, sorts adverses vus, terrains ou couleur manquants.
-- **Environ une minute après** · le bilan de Claude : ce qui explique le résultat, un à trois bons choix, zéro à deux choix à revoir, la part de l’adversaire et de la pioche, une idée à retenir. S’il n’y a rien à revoir, il le dit.
+- **Environ une minute après** · le bilan de DeepSeek : ce qui explique le résultat, un à trois bons choix, zéro à deux choix à revoir, la part de l’adversaire et de la pioche, une idée à retenir. S’il n’y a rien à revoir, il le dit.
 - **À revoir** · seulement une action possible à ce moment-là et qui aurait vraiment compté. « Visible seulement après coup » signale un choix raisonnable que seule la suite a rendu mauvais.
 - **Tes défausses et les conseils reçus** · le bilan compare ce que tu as joué au texte entier des cartes et aux conseils du coach pendant cette partie. Un bonus manqué ou un bon conseil non suivi est signalé s’il a coûté cher. Si le conseil était mauvais, Lumen le prend pour lui.
-- **Refaire le bilan** · remplace le texte de Claude par une nouvelle lecture.
+- **Refaire le bilan** · remplace le texte de DeepSeek par une nouvelle lecture.
 - **Abandon** · Arena signale qui a quitté la partie. Le bilan dit si la position était encore jouable.
-- **Ce qui part** · le relevé des tours, le texte des cartes, tes questions au coach avec ses réponses et ta note sur la partie, sans pseudo ni capture, envoyés à Anthropic avec ton compte. Avec l’IA locale ou sans IA, seuls les faits calculés s’affichent.
+- **Ce qui part** · le relevé des tours, le texte des cartes, tes questions au coach avec ses réponses et ta note sur la partie, sans pseudo ni capture, par DraftMaster. Sans IA, seuls les faits calculés s’affichent.
 
 Le relevé d’Arena peut manquer une étape et ne montre jamais la main adverse. Un bilan demandé continue si tu relances une partie. Tests avec `python -m unittest test_revue`.
 
@@ -143,7 +142,7 @@ Le journal d’Arena n’indique pas où en est la liste. Lumen copie donc la li
 
 Le tri garde les 23 sorts les mieux notés dans tes deux couleurs, pour 17 terrains. Un Mox Pearl, Sapphire, Jet, Ruby ou Emerald de tes couleurs compte comme un terrain : 24 sorts avec lui, et 16 terrains. Il ne compte pas l’équilibre de la courbe et ne propose pas de troisième couleur.
 
-Tests avec `python -m unittest test_commentaire test_lecture`, sans Claude ni Ollama.
+Tests avec `python -m unittest test_commentaire test_lecture`, sans réseau.
 
 ### Notes sur les cartes du draft
 
@@ -246,12 +245,14 @@ Tests avec `python -m unittest test_live test_stats test_parcours test_replay te
 
 ## Compte DraftMaster et coach DeepSeek V4.1
 
-1. Sur DraftMaster, ouvre **Mes matchs** et connecte-toi avec ton e-mail.
-2. Clique sur **Connecter Lumen** et copie le lien.
-3. Dans Lumen, ouvre **Analyse → Mon compte** et colle-le. Le code expire après dix minutes.
+Lumen demande un compte DraftMaster : sans lui, ses fenêtres n’affichent que la connexion. Les parties jouées entre-temps restent enregistrées sur ton PC.
 
-Tes parties et drafts terminés partent ensuite tout seuls, avec leur replay et tes bilans. Rien ne part pendant une partie. **DeepSeek V4.1** devient disponible dans la liste des assistants. À chaque question, il reçoit ce que Lumen lit dans le journal d’Arena : points de vie, phase, pile, mana, plateau, marqueurs, cimetières, actions proposées, deck et texte des cartes. En partie et en draft, il reçoit aussi une capture de la fenêtre Arena, où les pseudos sont visibles. DraftMaster la transmet au modèle sans la conserver.
+1. Sur DraftMaster, connecte-toi avec ton e-mail, puis ouvre **Mes matchs**.
+2. Clique sur **Connecter Lumen** et copie le lien.
+3. Colle-le dans Lumen. Le code expire après dix minutes.
+
+Tes parties et drafts terminés partent ensuite tout seuls, avec leur replay et tes bilans. Rien ne part pendant une partie. À chaque question, **DeepSeek V4.1** reçoit ce que Lumen lit dans le journal d’Arena : points de vie, phase, pile, mana, plateau, marqueurs, cimetières, actions proposées, deck et texte des cartes. En partie et en draft, il reçoit aussi une capture de la fenêtre Arena, où les pseudos sont visibles. DraftMaster la transmet au modèle sans la conserver.
 
 En partie, il va droit au but : l’action, puis la raison, en une quarantaine de mots. Pour la main de départ, il dit d’abord « Garde » ou « Mulligan », puis le plan des tours 1 et 2. Demande « explique » pour le détail. S’il réfléchit plus de 12 secondes, une réponse rapide, moins fiable, prend le relais ; le journal des échanges le signale.
 
-Chaque échange est noté dans `%LOCALAPPDATA%\Lumen-MTGA\echanges`, un fichier par question avec le contexte exact, la capture et la réponse. Si un conseil est mauvais, regarde d’abord si l’information était dans le contexte : si elle manque, c’est Lumen qu’il faut corriger, sinon c’est le modèle qui a mal raisonné. **Déconnecter ce PC** arrête les envois et ne supprime rien.
+Chaque échange est noté dans `%LOCALAPPDATA%\Lumen-MTGA\echanges`, un fichier par question avec le contexte exact, la capture et la réponse. Si un conseil est mauvais, regarde d’abord si l’information était dans le contexte : si elle manque, c’est Lumen qu’il faut corriger, sinon c’est le modèle qui a mal raisonné. **Déconnecter ce PC** ferme Lumen jusqu’à la prochaine connexion et ne supprime rien. Supprimer ton compte ou déconnecter tes PC depuis le site a le même effet au premier échange.

@@ -29,6 +29,27 @@ RLS est activé et que seuls les appels serveur peuvent lire les tables ou exéc
 local `tests/integration/tournament-management-postgres.test.ts` vérifie le contrat de migration et
 l'adapter, mais ne remplace pas une exécution de la migration dans un projet Supabase de recette.
 
+## Comptes et parties de Lumen
+
+La migration `202612270001_lumen_companion.sql` crée les tables `lumen_players`, `lumen_sessions`,
+`lumen_pairings`, `lumen_matches` et `lumen_replays`. RLS est activé sans aucune règle : seul le
+serveur, avec la clé `service_role`, y accède. Supprimer un joueur supprime tout ce qui lui est lié.
+
+À régler une fois :
+
+1. Dans **Authentication → URL Configuration**, ajouter `https://<adresse-du-site>/matchs` aux
+   adresses de redirection.
+2. Dans **Authentication → Emails → SMTP Settings**, déclarer un serveur d'envoi. Sans lui, Supabase
+   n'écrit qu'aux membres du projet.
+3. Sur l'hébergeur, définir `SITE_URL=https://<adresse-du-site>`. À défaut, le serveur utilise
+   `RAILWAY_PUBLIC_DOMAIN`.
+
+Dès que ces tables sont accessibles et que `SITE_PASSWORD` est défini, tout le site demande un compte.
+Tant que le serveur d'envoi n'est pas réglé, les joueurs hors du projet Supabase ne reçoivent pas leur
+lien : définir `ACCOUNT_REQUIRED=0` pour leur laisser l'accès par mot de passe.
+
+## Mur des Records
+
 Pour activer le cloud PostgreSQL et les notifications temps réel (Realtime) du Mur des Records, suivez ces 3 étapes simples :
 
 ---

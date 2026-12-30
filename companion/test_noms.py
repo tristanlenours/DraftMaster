@@ -41,7 +41,6 @@ class Names(unittest.TestCase):
         self.assertEqual(nuage.export(dict(row(),topic='',note=''))['body']['cards'][str(ID['Flickerwisp'])][:2],['Flickerwisp','Voloscille'])
     def test_every_assistant_is_told(self):
         self.assertIn('cartes en anglais',assistants.prompt(studio.discussion.Context('x','x','Corps','','',{}),'Que jouer ?',[]))
-        for text in (guide.SYSTEM,N.SYSTEM,studio.revue.SYSTEM):self.assertIn('sauf les noms des cartes',text)
 
 class Checks(unittest.TestCase):
     def test_a_name_is_not_an_english_word(self):

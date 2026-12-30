@@ -5,7 +5,7 @@ import { EventEmitter } from "node:events";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
-import { LlmRouter } from "../../../src/companion/llm-router.ts";
+import { LlmRouter, type LlmTextOptions } from "../../../src/companion/llm-router.ts";
 import { loadLocalEnvFiles } from "../../../src/config/env-files.ts";
 
 describe("Companion - LlmRouter Key Pool & Rotation", () => {
@@ -225,6 +225,29 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
       { hostname: "generativelanguage.googleapis.com", apiKey: "premium-key-1" },
       { hostname: "generativelanguage.googleapis.com", apiKey: "free-key-2" },
     ]);
+  });
+
+  it("thinks and shows a screenshot when asked, and backs up with the text alone", async () => {
+    process.env.GEMINI_API_KEY = "gemini";
+    process.env.OPENROUTER_API_KEY = "plain";
+    const image = { url: "data:image/png;base64,AAAA", caption: "Capture" };
+    const calls = mockProviders(() => 500);
+    await new LlmRouter().generateText("sys", "usr", { reasoning: "low", image });
+    expect(calls[0]?.body).toMatchObject({
+      reasoning: { effort: "low" },
+      messages: [
+        { role: "system", content: "sys" },
+        {
+          role: "user",
+          content: [
+            { type: "text", text: "usr\n\nCapture" },
+            { type: "image_url", image_url: { url: image.url } },
+          ],
+        },
+      ],
+    });
+    expect(calls[1]?.host).toBe(google);
+    expect(JSON.stringify(calls[1]?.body)).not.toContain("AAAA");
   });
 
   /** Answers both providers; `openrouterStatus` simulates an OpenRouter failure. */
@@ -482,7 +505,71 @@ describe("Companion - LlmRouter Key Pool & Rotation", () => {
   });
 });
 
+describe("Thinking against the clock", () => {
+  type Ask = (s: string, u: string, o: LlmTextOptions, signal: AbortSignal) => Promise<string | null>;
+  function setUp(ask: Ask) {
+    const router = new LlmRouter();
+    router.clearKeysForTesting();
+    const internals = router as unknown as { openrouterKey: string; callOpenRouterText: Ask };
+    internals.openrouterKey = "key";
+    internals.callOpenRouterText = ask;
+    return router;
+  }
+  const options = { reasoning: "low", hurryAfterMs: 20 } as const;
+
+  it("keeps the considered answer when it comes in time", async () => {
+    const ask = vi.fn<Ask>(() => Promise.resolve("réfléchi"));
+    const answer = await setUp(ask).generateText("s", "u", options);
+    expect(answer.content).toBe("réfléchi");
+    expect(answer.hurried).toBeUndefined();
+    expect(ask).toHaveBeenCalledTimes(1);
+  });
+
+  it("falls back to a direct answer and drops the late one", async () => {
+    let late: AbortSignal | undefined;
+    const router = setUp((_s, _u, o, signal) => {
+      if (!o.reasoning) return Promise.resolve("rapide");
+      late = signal;
+      return new Promise(() => undefined);
+    });
+    const answer = await router.generateText("s", "u", options);
+    expect(answer).toMatchObject({ success: true, content: "rapide", hurried: true });
+    expect(late?.aborted).toBe(true);
+  });
+
+  it("asks directly when thinking came back empty, and fails when both do", async () => {
+    const saved = setUp((_s, _u, o) => Promise.resolve(o.reasoning ? null : "rapide"));
+    expect(await saved.generateText("s", "u", options)).toMatchObject({ content: "rapide" });
+    const lost = setUp(() => Promise.resolve(null));
+    expect((await lost.generateText("s", "u", options)).success).toBe(false);
+  });
+});
+
 describe("Draft Helium backoff", () => {
+  it("never asks the backup when the caller wants the primary model only", async () => {
+    const r = new LlmRouter();
+    r.clearKeysForTesting();
+    const internals = r as unknown as {
+      geminiKeys: string[];
+      openrouterKey: string;
+      openrouterCooldownUntil: number;
+      callOpenRouterText: () => Promise<string | null>;
+      callGeminiText: () => Promise<string | null>;
+    };
+    internals.geminiKeys = ["backup"];
+    const primary = vi.fn(() => Promise.resolve<string | null>(null));
+    const backup = vi.fn(() => Promise.resolve("secours"));
+    internals.callOpenRouterText = primary;
+    internals.callGeminiText = backup;
+    expect((await r.generateText("s", "u", { primaryOnly: true })).success).toBe(false);
+    internals.openrouterKey = "primary";
+    internals.openrouterCooldownUntil = Date.now() + 60_000;
+    expect((await r.generateText("s", "u", { primaryOnly: true })).success).toBe(false);
+    expect(primary).toHaveBeenCalledTimes(1);
+    expect(backup).not.toHaveBeenCalled();
+    expect((await r.generateText("s", "u")).content).toBe("secours");
+  });
+
   it("probes after transient outages, backs off on repeats and preserves quota cooldowns", async () => {
     vi.useFakeTimers();
     try {

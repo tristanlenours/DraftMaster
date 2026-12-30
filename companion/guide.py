@@ -1,6 +1,6 @@
 """Guide de jeu du deck conseillé après le draft : synergies, pièges, forces, faiblesses et plan de partie.
 
-Lumen calcule un premier guide sur le PC. Claude peut l’approfondir à partir du texte exact des cartes : chaque point est relu,
+Lumen calcule un premier guide sur le PC. DeepSeek peut l’approfondir à partir du texte exact des cartes : chaque point est relu,
 puis contrôlé ici, et un point douteux est retiré sans perdre les autres."""
 import json,re
 from collections import Counter
@@ -171,25 +171,8 @@ def footing(split,ideal,sources,built):
     better=len(ideal)==2 and sum(ideal.values())==sum(split.values()) and any(abs(ideal[k]-split[k])>1 for k in ideal)
     return have[:1].upper()+have[1:]+'.'+(f' {count(ideal).capitalize()} rendraient tes sorts plus réguliers.' if better else '')
 
-SYSTEM="""Tu es Lumen, coach de Magic experte. Le draft est fini. Tu expliques au joueur, en le tutoyant, comment gagner avec CE deck. Français simple, phrases courtes, aucun mot anglais sauf les noms des cartes, à citer sans les traduire, aucun Markdown.
-
-Tu disposes du texte exact de chaque carte. C’est ta seule source : n’ajoute aucune capacité de mémoire, aucune carte absente, aucun chiffre absent du dossier.
-Avant d’écrire une interaction, vérifie les deux textes mot à mot : qui est visé, à quel moment, « jusqu’à » ou « chaque », jeton ou carte, lancée ou mise en jeu.
-Un Mox de ses couleurs compte comme un terrain : ne reproche pas au joueur d’avoir un terrain de moins pour chaque Mox.
-Règles utiles : mettre une carte en main n’est pas piocher. Une capacité de mana d’artefact est une capacité activée. Une carte qui revient de l’exil n’a pas été lancée. Un jeton exilé disparaît. Les blessures de combat arrivent après le début du combat. Une restriction qui ne dit pas « adversaire » te touche aussi. Un contresort ne fait rien contre un permanent déjà en jeu.
-
-Champs :
-plan : une ou deux phrases, la façon de gagner.
-synergies : 3 à 5 duos ou trios de cartes, les plus utiles et les moins évidents, avec le geste à faire et son ordre.
-pieges : 0 à 3 cas où une carte du deck en gêne une autre ou se joue facilement mal.
-forces : 2 à 4 phrases. faiblesses : 2 à 4 phrases franches, avec la parade quand elle existe.
-jouer : 5 à 6 conseils concrets, un par moment : main de départ, premiers tours, tour adverse, contre un deck rapide, contre un deck contrôle, contre un deck combo ou fin de partie. Cite les cartes.
-Chaque texte fait au plus 230 caractères. Écris les noms des cartes exactement comme dans le dossier, entre « et ». Ne promets pas de victoire."""
-SHAPE='{"plan":"…","synergies":[{"cartes":["nom","nom"],"texte":"…"}],"pieges":[{"cartes":["nom"],"texte":"…"}],"forces":["…"],"faiblesses":["…"],"jouer":[{"moment":"…","texte":"…"}]}'
-AGAIN='Relis maintenant ton guide en arbitre sévère. Pour chaque phrase, retrouve dans le dossier les mots exacts qui la prouvent. Corrige ou supprime tout point faux, douteux ou banal. Renvoie le guide complet corrigé, dans le même format JSON, sans commentaire.'
-
 def dossier(event,ids,pair,first):
-    """Faits remis à Claude : le deck conseillé, le texte des cartes et ce que Lumen a déjà calculé."""
+    """Faits remis à DeepSeek : le deck conseillé, le texte des cartes et ce que Lumen a déjà calculé."""
     count=Counter(ids)
     cards=[lookup(n) for n in count]
     rows=[f'DECK : 40 cartes, {painted(pair)}, Magic Arena, cube en draft, parties en une manche.',first['mana'],
@@ -225,7 +208,7 @@ def faults(text,facts,deck,titles,width=WIDTH):
     return bad
 
 def clean(r,facts,ids,titles):
-    """Points de Claude qui passent le contrôle, ou None s’il n’en reste pas assez pour un guide."""
+    """Points de DeepSeek qui passent le contrôle, ou None s’il n’en reste pas assez pour un guide."""
     deck={}
     for n in ids:
         name=fold(lookup(n).name)
@@ -251,24 +234,18 @@ def clean(r,facts,ids,titles):
     return out if len(out['synergies'])>=2 and len(play)>=3 and out['weaknesses'] else None
 
 def merge(first,deep):
-    """Le calcul garde le mana et comble ce que Claude n’a pas fourni."""
+    """Le calcul garde le mana et comble ce que DeepSeek n’a pas fourni."""
     return dict(first,**{k:v for k,v in (deep or {}).items() if v})
 
-def job(system,shape,again,body,check,reason):
-    """Demande à Claude en deux temps : écrire, puis se relire. Rien n’est montré sans la relecture ni le contrôle."""
-    from narration import expert,parse
-    def ask(model,job):
-        try:
-            expert.ask(system,body+job['hint'],150,shape)
-            return parse(expert.ask(system,again,150,shape))
-        finally:expert.close()
+def job(kind,body,check,reason):
+    """Demande à DeepSeek, qui se relit avant de répondre. Rien n’est montré sans le contrôle."""
     def review(r,job):
         out=check(r)
         if out:return out
         job['tries']+=1
         job['bad']=[reason]
         return None
-    return dict(body=body,tries=0,hint='',bad=[],ask=ask,review=review)
+    return dict(kind=kind,body=body,tries=0,hint='',bad=[],review=review)
 
 def request(event,ids,pair):
     """Travail remis au narrateur. À appeler sur le thread propriétaire de la base Arena."""
@@ -276,7 +253,7 @@ def request(event,ids,pair):
     first=base(event,ids,pair)
     body=dossier(event,ids,pair,first)
     known=titles()
-    return job(SYSTEM,SHAPE,AGAIN,body,lambda r:clean(r,body,ids,known),'guide incomplet')
+    return job('deck',body,lambda r:clean(r,body,ids,known),'guide incomplet')
 
 @lru_cache(maxsize=16)
 def colours(event,ids):return commentaire.State(event,ids).pair

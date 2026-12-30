@@ -119,7 +119,7 @@ class Settings(unittest.TestCase):
                 self.assertFalse(s.settings.exists())
                 s.call('overlay',dict(ask=False,key='liste 16:9',grid=GRID,on=True))
                 saved=json.loads(s.settings.read_text(encoding='utf8'))
-                self.assertEqual(saved,dict(on=True,view='liste',grids={'liste 16:9':GRID},ai=True,engine='claude'))
+                self.assertEqual(saved,dict(on=True,view='liste',grids={'liste 16:9':GRID},ai=True))
                 for bad in [dict(key='liste 16:9',grid=[1,2]),dict(key='x 16:9',grid=GRID),dict(key='liste 16:9',grid=[.1,.1,.1,'x'])]:
                     with self.assertRaises(ValueError):s.call('overlay',bad)
                 s.call('overlay',dict(view='inconnue'))

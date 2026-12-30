@@ -1,8 +1,9 @@
-"""Brief du deck : calcul, contrôle des textes de Claude, deck validé dans Arena, bouton et rappels en partie."""
+"""Brief du deck : calcul, contrôle des textes de DeepSeek, deck validé dans Arena, bouton et rappels en partie."""
 import json,tempfile,time,unittest
 from pathlib import Path
 from unittest import mock
 import guide,narration as N,studio
+from test_commentaire import Site
 from coach import lookup
 from extract import db
 from overlay import demo_session
@@ -71,14 +72,11 @@ class Validated(unittest.TestCase):
     def test_constructed_is_ignored(self):self.assertIsNone(self.tail(self.course(deck=DECK+DECK[:20])).built())
 
 class Button(unittest.TestCase):
-    def app(self,ask):
+    def app(self,write):
         a=Archive(':memory:');self.addCleanup(a.db.close)
-        for x in (mock.patch.object(N,'load'),mock.patch.object(N,'unload'),mock.patch.object(N.Claude,'ask',ask),mock.patch.object(N,'attempt',self.attempt),mock.patch.object(N.Narrator,'start',lambda n:setattr(n,'model','claude'))):x.start();self.addCleanup(x.stop)
-        app=studio.Studio(a);app.tail.error='';app.narrator=N.Narrator('claude');app.tail.session=Session()
+        app=studio.Studio(a);app.tail.error='';app.narrator=N.Narrator(Site(write));app.tail.session=Session()
         self.asked=[]
         return app
-    @staticmethod
-    def attempt(model,job):return job['ask'](model,job) if 'ask' in job else dict(reaction='',conseil='Un beau draft.')
     def wait(self,app,until):
         end=time.time()+5
         while time.time()<end:
@@ -87,9 +85,10 @@ class Button(unittest.TestCase):
             time.sleep(.01)
         self.fail(b)
     def reply(self,text):
-        def ask(claude,system,body,*rest):
-            self.asked.append(body);return text
-        return ask
+        def write(kind,facts,hint=''):
+            if kind=='draft':return json.dumps(dict(conseil='Un beau draft.'))
+            self.asked.append((kind,facts));return text
+        return write
     def test_nothing_without_a_click(self):
         app=self.app(self.reply(json.dumps(answer())));app.tail.decks={EVENT:DECK}
         for _ in range(15):app.tick();b=app.live()['brief'];time.sleep(.005)
@@ -98,13 +97,13 @@ class Button(unittest.TestCase):
         app=self.app(self.reply(json.dumps(answer())));app.tail.decks={EVENT:DECK}
         app.call('analyse',{})
         b=app.live()['brief']
-        # Le guide calculé est là tout de suite, celui de Claude le remplace après sa relecture.
+        # Le guide calculé est là tout de suite, celui de DeepSeek le remplace.
         self.assertTrue(b['asked'] and b['wait'] and b['guide']['synergies'])
         b=self.wait(app,lambda b:b['deep'])
-        self.assertEqual((len(self.asked),self.asked[1],b['wait']),(2,guide.AGAIN,False))
+        self.assertEqual([k for k,_ in self.asked],['deck']);self.assertFalse(b['wait'])
         self.assertEqual(b['guide']['mana'],BASE['mana'])
         for _ in range(10):app.tick();app.live()
-        self.assertEqual(len(self.asked),2)
+        self.assertEqual(len(self.asked),1)
     def test_click_before_done(self):
         app=self.app(self.reply(json.dumps(answer())));app.tail.session=finished();app.tail.session.event=EVENT;app.tail.scene='DeckBuilder'
         self.assertFalse(app.live()['brief']['ready'])
@@ -118,7 +117,7 @@ class Button(unittest.TestCase):
     def test_refusal_keeps_the_computed_guide(self):
         app=self.app(self.reply('{}'));app.tail.decks={EVENT:DECK};app.call('analyse',{})
         b=self.wait(app,lambda b:b['problem'])
-        self.assertFalse(b['wait'] or b['deep']);self.assertEqual(b['guide'],BASE);self.assertEqual(len(self.asked),4)
+        self.assertFalse(b['wait'] or b['deep']);self.assertEqual(b['guide'],BASE);self.assertEqual(len(self.asked),2)
     def test_without_ai(self):
         app=self.app(self.reply('{}'));app.tail.decks={EVENT:DECK};app.overlay['ai']=False;app.call('analyse',{})
         b=app.live()['brief'];self.assertTrue(b['asked']);self.assertFalse(b['wait'] or b['problem']);self.assertEqual(self.asked,[])

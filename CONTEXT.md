@@ -7,6 +7,18 @@ Canonical vocabulary for DraftMaster and the LMCDEU (_Les Magiciens : Cube Digit
 **LMCDEU**:
 _Les Magiciens : Cube Digital Extended Universe_. The official universe umbrella encompassing the community cubes (Titou Tribal, Nico's Candyshop, Hugues Pauper), the friend bots table, and the interactive Limited Grades matrix.
 
+**Lumen**:
+Le compagnon de bureau Magic Arena d'un joueur, dans `companion/`. Il observe ses parties, le conseille en direct et peut les envoyer a DraftMaster.
+_Avoid_: MTGCompagnon, bot, tracker
+
+**Mes matchs**:
+L'espace du site ou un joueur retrouve les parties et drafts Arena envoyes par Lumen, avec ses statistiques. Prive par defaut.
+_Avoid_: Mur des Records, qui classe les drafts joues sur le site
+
+**Cube d'Arena**:
+Un cube publie par Wizards sur Magic Arena, documente pour le coach de Lumen et jamais presente sur le site.
+_Avoid_: Arena Peasant Plus, qui est un cube de la communaute
+
 **Solo Draft Coach**:
 The first product milestone: one player completes a 45-pick cube draft against bots, understands recommendations, builds a deck, and records scores and trophies.
 _Avoid_: Solo Challenge, solo mode, draft mode
@@ -110,7 +122,7 @@ Un participant present dans un Salon de draft qui a confirme vouloir commencer a
 _Avoid_: Joueur demarre, joueur valide
 
 **Acces de reprise**:
-Le secret personnel remis a un participant humain pour retrouver son siege et son etat prive sans compte DraftMaster apres une deconnexion ou sur un autre appareil.
+Le secret personnel remis a un participant humain pour retrouver son siege et son etat prive, sans repasser par son compte DraftMaster, apres une deconnexion ou sur un autre appareil.
 _Avoid_: Pseudo de connexion, compte joueur, mot de passe du salon
 
 **Tour de draft**:

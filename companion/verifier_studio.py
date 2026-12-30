@@ -15,7 +15,9 @@ def serve_copy():
     studio.Archive=lambda:a
     # Ni les réglages de connexion ni le réseau.
     cloud=studio.nuage.Cloud(None)
+    cloud.tick=lambda app:None
     studio.nuage.Cloud=lambda *args:cloud
+    studio.nuage.post=lambda *args,**kw:dict(token='essai',player='Essai')
     studio.assistants.answer=lambda key,*args:'Simulation '+key
     studio.echanges.FOLDER=None
     # Un draft terminé dans le journal demanderait sinon un récit à l’IA.
@@ -37,7 +39,18 @@ if __name__=='__main__':
                 urllib.request.urlopen(URL,timeout=1).close()
                 break
             except OSError:time.sleep(.1)
-        p.goto(URL)
+        # Sans compte : rien d’autre que la connexion, dans les deux fenêtres.
+        d=browser.new_page(viewport=dict(width=420,height=900))
+        d.on('pageerror',lambda e:errors.append(str(e)))
+        for page,where in ((d,'/direct'),(p,'/')):
+            page.goto(URL+where)
+            page.wait_for_selector('#cloudLink')
+            assert not page.locator('nav,.talk,#live').count()
+            page.screenshot(path='connexion'+('-direct' if where!='/' else '')+'.png')
+        p.fill('#cloudLink','https://exemple.test#ABCD-EFGH')
+        p.locator('[data-a=link]').click()
+        d.wait_for_selector('#live')
+        d.close()
         def click(action):
             p.locator('[data-a='+action+']').first.click()
         def nav(where):

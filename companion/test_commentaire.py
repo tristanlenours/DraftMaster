@@ -1,7 +1,6 @@
 """Commentaire du draft : texte calculé, contrôle de l’IA et passage de l’un à l’autre. L’IA est simulée."""
-import os,sys,tempfile,time,unittest
-from unittest import mock
-import commentaire as C,narration as N,studio
+import json,time,unittest
+import commentaire as C,narration as N,nuage,studio
 from coach import lookup
 from overlay import demo_session
 from parcours import Archive
@@ -11,6 +10,12 @@ def talk(k,**more):return C.speak(s.event,s.packs,s.picks,k,**more)
 def finished():
     t=demo_session(44);t.picks[t.current]=(t.packs[t.current][0],);t.done=True
     return t
+class Site:
+    """DraftMaster simulé : aucun réseau."""
+    def __init__(self,write,down=''):self.answer,self.down=write,down
+    def check(self):
+        if self.down:raise nuage.Refused(self.down)
+    def write(self,kind,facts,hint=''):return self.answer(kind,facts,hint)
 def job(k):return N.prepare(s.event,s.packs,s.picks,k)
 
 class Computed(unittest.TestCase):
@@ -72,15 +77,13 @@ class Guard(unittest.TestCase):
 
 class Panel(unittest.TestCase):
     """Le serveur complet, avec une IA simulée. Elle n’intervient qu’à la fin du draft."""
-    def studio(self,answer):
+    def studio(self,answer,down=''):
         self.calls=[]
-        def attempt(model,j):
-            self.calls.append(j)
-            return answer(model,j)
+        def write(*args):
+            self.calls.append(args)
+            return answer(*args)
         a=Archive(':memory:');self.addCleanup(a.db.close)
-        p=[mock.patch.object(N,'attempt',attempt),mock.patch.object(N,'load'),mock.patch.object(N,'unload'),mock.patch.object(N.Narrator,'start',lambda n:setattr(n,'model','simulé'))]
-        for x in p:x.start();self.addCleanup(x.stop)
-        app=studio.Studio(a);app.tail.error='';app.narrator=N.Narrator();app.tail.session=finished()
+        app=studio.Studio(a);app.tail.error='';app.narrator=N.Narrator(Site(write,down));app.tail.session=finished()
         return app
     def wait(self,app,until):
         end=time.time()+5
@@ -90,81 +93,43 @@ class Panel(unittest.TestCase):
             time.sleep(.01)
         self.fail(v)
     def test_silent_during_the_draft(self):
-        app=self.studio(lambda model,j:self.fail())
+        app=self.studio(lambda *_:self.fail())
         app.tail.session=demo_session(3)
         for _ in range(20):app.tick();app.live();time.sleep(.005)
         self.assertEqual((app.narrator.status,self.calls),('repos',[]))
     def test_ai_tells_the_draft(self):
-        app=self.studio(lambda model,j:dict(reaction='',conseil='Quel draft, et quel cap.'))
+        app=self.studio(lambda *_:'Voici : '+json.dumps(dict(conseil='Quel draft, et quel cap.')))
         first=app.live()['bilan']
         # Le bilan calculé est là tout de suite, le récit s’y ajoute.
         self.assertTrue(first['wait'] and first['text'] and not first['story'])
         v=self.wait(app,lambda v:v['story'])
         self.assertEqual((v['story'],v['text']),('Quel draft, et quel cap.',first['text']))
         for _ in range(5):app.tick();app.live()
-        self.assertEqual((len(self.calls),app.narrator.status),(1,'repos'))
+        self.assertEqual([(kind,hint) for kind,_,hint in self.calls],[('draft','')])
+        self.assertNotIn('reaction',self.calls[0][1])
     def test_invention_is_refused(self):
-        app=self.studio(lambda model,j:dict(reaction='',conseil='« Lotus noir » !'))
+        app=self.studio(lambda *_:json.dumps(dict(conseil='« Lotus noir » !')))
         v=self.wait(app,lambda v:not v['wait'])
         self.assertEqual(v['story'],'');self.assertTrue(v['text'])
-    def test_failure_and_switch(self):
-        def down(model,j):raise OSError()
+        # Le second essai dit ce qui n’allait pas, puis Lumen garde son propre bilan.
+        self.assertEqual(len(self.calls),2);self.assertIn('lotus noir',self.calls[1][2])
+    def test_failure_then_off(self):
+        def down(*_):raise OSError()
         app=self.studio(down)
         v=self.wait(app,lambda v:not v['wait'])
         self.assertTrue(v['text']);self.assertEqual(v['story'],'')
         app.call('overlay',dict(ai=False))
         self.assertEqual(app.live()['bilan']['status'],'coupée')
+    def test_reason_reaches_the_panel(self):
+        app=self.studio(lambda *_:self.fail(),nuage.ACCOUNT)
+        v=self.wait(app,lambda v:v['status']=='indisponible')
+        self.assertEqual((v['problem'],v['story'],v['wait']),(nuage.ACCOUNT,'',False));self.assertTrue(v['text'])
+        # Dès que Lumen est relié, le récit arrive.
+        app.narrator.cloud.down='';app.narrator.retry=0
+        app.narrator.cloud.answer=lambda *_:json.dumps(dict(conseil='Quel draft.'))
+        self.assertEqual(self.wait(app,lambda v:v['story'])['story'],'Quel draft.')
     def test_no_model_in_tests(self):
         a=Archive(':memory:');self.addCleanup(a.db.close)
         self.assertIsNone(studio.Studio(a).narrator)
-
-FAKE="""import json,os,sys
-n=0
-for line in sys.stdin:
-    n+=1
-    q=json.loads(line)['message']['content']
-    print(json.dumps(dict(type='system')),flush=True)
-    if q=='muet':continue
-    bad=q=='dehors'
-    print(json.dumps(dict(type='result',is_error=bad,result='Not logged in · Please run /login' if bad else 'Voici : '+json.dumps(dict(reaction=str(n),conseil=str(os.getpid()))))),flush=True)
-"""
-class Cli(unittest.TestCase):
-    """Dialogue avec Claude CLI, joué par un petit programme local. Aucun appel réel."""
-    def setUp(self):
-        d=tempfile.TemporaryDirectory();self.addCleanup(d.cleanup)
-        path=os.path.join(d.name,'faux.py')
-        with open(path,'w',encoding='utf8') as f:f.write(FAKE)
-        start=N.subprocess.Popen
-        self.seen=[]
-        def popen(args,**more):
-            self.seen.append((args,more))
-            return start([sys.executable,path],**dict(more,env=dict(more['env'],PYTHONIOENCODING='utf-8',PYTHONUTF8='1')))
-        for p in (mock.patch.object(N.subprocess,'Popen',popen),mock.patch.object(N.assistants,'binary',lambda k:'claude.exe')):p.start();self.addCleanup(p.stop)
-        self.c=N.Claude();self.addCleanup(self.c.close)
-    def test_one_process_for_the_booster(self):
-        a,b=(N.parse(self.c.ask('règles',q)) for q in ('un','deux'))
-        self.assertEqual((a['reaction'],b['reaction']),('1','2'));self.assertEqual(a['conseil'],b['conseil'])
-        args,more=self.seen[0]
-        self.assertEqual(args[args.index('--tools')+1],'');self.assertIn('--no-session-persistence',args)
-        self.assertFalse([k for k in more['env'] if k.startswith('CLAUDECODE') or k.startswith('CLAUDE_CODE')])
-        self.c.count=N.LENGTH
-        self.assertEqual(N.parse(self.c.ask('règles','trois'))['reaction'],'1')
-        self.assertEqual(len(self.seen),2)
-    def test_signed_out_and_silent(self):
-        with self.assertRaisesRegex(N.Down,'claude auth login'):self.c.ask('règles','dehors')
-        with self.assertRaisesRegex(N.Down,'à temps'):self.c.ask('règles','muet',.4)
-        self.assertEqual(N.parse(self.c.ask('règles','retour'))['reaction'],'1')
-    def test_reason_reaches_the_panel(self):
-        a=Archive(':memory:');self.addCleanup(a.db.close)
-        app=studio.Studio(a);app.tail.error='';app.tail.session=finished()
-        with mock.patch.object(N.Claude,'check',side_effect=N.Down(N.CONNECT)):
-            app.narrator=N.Narrator('claude')
-            end=time.time()+5
-            while time.time()<end and app.live()['bilan']['status']!='indisponible':app.tick();time.sleep(.01)
-        v=app.live()['bilan']
-        self.assertEqual((v['engine'],v['problem'],v['story'],v['wait']),('claude',N.CONNECT,'',False))
-        self.assertTrue(v['text'])
-        app.narrator.switch('ollama')
-        self.assertEqual((app.narrator.status,app.narrator.reason),('repos',''))
 
 if __name__=='__main__':unittest.main()

@@ -5,6 +5,8 @@ import type { TournamentCoordinator, TournamentObservability } from "../src/tour
 import type { CoachLanguageModel } from "../src/coach-advice/coach-language-model.ts";
 import type { AskAi } from "../src/cube-creation/concept.ts";
 import type { TranslationProviders } from "../src/proxy-scans/translate.ts";
+import type { AskModel } from "../src/lumen/coach.ts";
+import type { EmailIdentity, LumenStore } from "../src/lumen/types.ts";
 import type { SoloDraftStore } from "../src/solo-draft/solo-draft-store.ts";
 
 export interface CreateRequestHandlerOptions {
@@ -35,6 +37,14 @@ export interface CreateRequestHandlerOptions {
   readonly workshopDirectory?: string;
   /** AI that designs guild cubes; tests get none unless they inject one. */
   readonly cubeCreationAi?: AskAi;
+  /** Lumen accounts and matches (default to Supabase; tests get none unless injected). */
+  readonly lumenStore?: LumenStore;
+  readonly lumenIdentity?: EmailIdentity;
+  /** Everyone needs an account (defaults to true once accounts are stored, unless ACCOUNT_REQUIRED=0). */
+  readonly accountRequired?: boolean;
+  readonly lumenAsk?: AskModel;
+  /** Public address used in sign-in e-mails (defaults to SITE_URL). */
+  readonly siteUrl?: string;
   readonly proxyTranslation?: TranslationProviders;
   readonly proxyScansCatalogPath?: string;
   readonly proxyScansImageCacheDir?: string;
