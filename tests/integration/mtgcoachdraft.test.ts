@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { it, expect } from "vitest";
+import { openPacket } from "../../mtgcoachdraft/packet.mjs";
 import { createRequestHandler } from "../../scripts/serve-web.mjs";
 
 it("publishes only the signed MTGCoachDraft packet without a device token", async () => {
@@ -17,4 +18,12 @@ it("publishes only the signed MTGCoachDraft packet without a device token", asyn
   } finally {
     server.close();
   }
+});
+
+it("refuses a packet that Veillée did not sign", () => {
+  const packet = readFileSync("mtgcoachdraft/v1.json", "utf8");
+  expect(openPacket(packet).revision).toBeGreaterThan(0);
+  expect(() => openPacket(packet.replace("MTGCoachDraft", "MTGCoachOther"))).toThrow(
+    "Bad signature",
+  );
 });

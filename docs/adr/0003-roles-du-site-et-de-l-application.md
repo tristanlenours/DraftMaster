@@ -29,7 +29,7 @@ Le site ne note plus un deck ni un paquet. Il fournit des faits et des notes de 
 ## Conséquences
 
 - **Plus de draft en ligne entre amis** tant que Veillée ne le propose pas. Choix assumé.
-- **Le paquet signé se construit dans Veillée** et se dépose dans `mtgcoachdraft/v1.json`. La CI du site vérifie la signature et le contrat, plus l’égalité avec des sources qu’elle n’a plus.
+- **Le paquet signé se construit dans Veillée** et se dépose dans `mtgcoachdraft/v1.json`. La CI du site vérifie la signature et le contrat. L’égalité avec les sources se vérifie dans Veillée, où elles sont.
 - **Les adresses déjà utilisées par les applications installées ne changent pas** : `/api/lumen/*`, `/api/mtgcoachdraft/v1`, envois de Veillée.
 - **Aucune donnée n’est supprimée** en base. Les tables des tournois restent, sans écran.
 - Les anciennes pages (`/draft`, `/multi`, `/tournaments`, `/deck-lab`) mènent à l’accueil, qui présente Veillée.

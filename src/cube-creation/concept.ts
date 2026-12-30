@@ -1,5 +1,5 @@
 import type { MetaPacing } from "../cubes/cube-meta-types.ts";
-import type { MtGColor } from "../domain/coaching/types.ts";
+import type { MtGColor } from "../cards/types.ts";
 import { shortlist } from "./assemble.ts";
 import { COLORS } from "./library.ts";
 import { isTheme, themeFit, themeLabel, THEMES } from "./themes.ts";

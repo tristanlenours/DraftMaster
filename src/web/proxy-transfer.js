@@ -9,7 +9,7 @@ export function takePrintCard() {
   pendingCard = null;
   return card;
 }
-export function printList(text, cube) {
+function printList(text, cube) {
   parseMtgaDeckText(text);
   pending = text;
   window.dispatchEvent(new CustomEvent("draftmaster-print", { detail: cube }));

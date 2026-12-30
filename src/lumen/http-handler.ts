@@ -4,7 +4,6 @@ import { readJsonBody, sendJson } from "../proxy-scans/http-common.ts";
 import { WEB_SESSION_MS, type Accounts } from "./accounts.ts";
 import type { LumenCoach } from "./coach.ts";
 import { computeStats, dayOf } from "./stats.ts";
-import type { TournamentLine } from "./tournament-results.ts";
 import { LumenError, type LumenStore, type MatchSummary, type Player } from "./types.ts";
 import { readReplay, readUpload } from "./upload.ts";
 import { readReport } from "../veillee/reports.ts";
@@ -33,8 +32,6 @@ export interface LumenHttpDependencies {
   readonly coach: LumenCoach;
   /** Public address of the site, the only place an e-mail link may lead to. */
   readonly siteUrl: string;
-  /** The account's lines in the guild's tournaments. */
-  readonly tournamentResults?: (playerName: string) => Promise<readonly TournamentLine[]>;
   /** False when too many attempts came from this client. */
   readonly allowAttempt: (request: IncomingMessage) => boolean;
   readonly log?: (message: string) => void;
@@ -158,8 +155,16 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     path: string,
     query: URLSearchParams,
   ): Promise<object> {
-    const { accounts, store } = storage();
     const isRead = request.method === "GET";
+    if (
+      isRead &&
+      path !== "/me" &&
+      path !== "/players" &&
+      path !== "/matches" &&
+      !path.startsWith("/matches/")
+    )
+      throw new LumenError("Adresse inconnue.", 404);
+    const { accounts, store } = storage();
     if (!isRead && request.headers["sec-fetch-site"] === "cross-site")
       throw new LumenError("Demande refusée.", 403);
     const input = isRead ? {} : await readInput(request, MAX_SMALL_BODY);
@@ -217,9 +222,6 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
           .filter(({ id }) => id !== player.id)
           .map(({ id, displayName }) => ({ id, displayName })),
       };
-
-    if (route === "GET /tournaments")
-      return { tournaments: (await dependencies.tournamentResults?.(player.displayName)) ?? [] };
 
     const [, section, id, part] = path.split("/");
     if (isRead && section === "matches") {

@@ -56,7 +56,7 @@ describe("Malformed requests before authentication", () => {
   });
 
   it("does not depend on the Host header to route a request", async () => {
-    for (const path of ["/health", "/api/multiplayer/lobby", "/api/tournaments"]) {
+    for (const path of ["/health", "/api/leaderboard", "/api/reports"]) {
       expect(await sendRaw(port, [`GET ${path} HTTP/1.1`, "Host: a b"])).toMatch(
         path === "/health" ? /^HTTP\/1\.1 200/u : /^HTTP\/1\.1 401/u,
       );

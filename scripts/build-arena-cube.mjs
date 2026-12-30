@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 const directory = resolve(root, "data/arena-cubes/arena_powered");
-const statsFile = "companion/stats/Cube_-_Powered.PremierDraft.json";
+const statsFile = "data/arena-cubes/arena_powered/17lands-premier.json";
 const read = (path) => readFileSync(path, "utf8");
 const list = JSON.parse(read(resolve(directory, "list.json")));
 const guide = JSON.parse(read(resolve(directory, "guide.json")));

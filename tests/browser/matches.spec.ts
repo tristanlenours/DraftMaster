@@ -109,9 +109,10 @@ test("an expired link offers a new one", async ({ page }) => {
 for (const width of [1280, 360]) {
   test(`results and replay are readable at ${String(width)} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await serve(page, player);
+    const calls = await serve(page, player);
     await page.goto("/matchs");
     await expect(page.locator(".matches-tiles")).toContainText("100 %");
+    expect(calls.map(({ path }) => path)).not.toContain("/tournaments");
     // Text typed in Lumen stays text.
     await expect(page.locator(".matches-game")).toContainText("<img src=x");
     await expect(page.locator(".matches-lines").last().locator("li:visible")).toHaveCount(5);
@@ -174,6 +175,8 @@ test("the menu stays reachable at every width, even with one more entry", async 
     const room = await page.evaluate(() => {
       const leave = document.getElementById("nav-btn-logout");
       if (leave) leave.style.display = "";
+      const admin = document.getElementById("nav-btn-admin");
+      if (admin) admin.hidden = false;
       const tools = document.querySelector(".header-tools")?.getBoundingClientRect().left ?? 0;
       return tools - (leave?.getBoundingClientRect().right ?? 0);
     });

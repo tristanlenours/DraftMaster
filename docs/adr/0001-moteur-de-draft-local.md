@@ -1,6 +1,6 @@
 # ADR 0001 : Lumen utilise le moteur de draft du site dans un processus local
 
-Date : 28 décembre 2026. Statut : proposé, accepté à la fusion.
+Date : 28 décembre 2026. Statut : remplacé par l’ADR 0003. Le moteur vit dans Veillée.
 
 ## Contexte
 

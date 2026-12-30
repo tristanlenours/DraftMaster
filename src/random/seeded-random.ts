@@ -3,35 +3,10 @@ import { createHash } from "node:crypto";
 import { uniformInt } from "pure-rand/distribution/uniformInt";
 import { xoroshiro128plus } from "pure-rand/generator/xoroshiro128plus";
 
-export type SeatNumber = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-export type RandomStreamName = "distribution" | `policy:seat:${SeatNumber}`;
-
-export function getPolicyStreamName(
-  seatId: SeatNumber,
-): Extract<RandomStreamName, `policy:seat:${SeatNumber}`> {
-  return `policy:seat:${String(seatId)}` as Extract<RandomStreamName, `policy:seat:${SeatNumber}`>;
-}
-
-export interface RandomSystemMetadata {
-  readonly algorithm: "xoroshiro128plus";
-  readonly algorithmVersion: "1";
-  readonly implementation: "pure-rand";
-  readonly implementationVersion: "8.4.2";
-  readonly seedDerivationVersion: "draftmaster-seed-v1";
-}
-
-export interface SeededRandom {
+interface SeededRandom {
   nextInt(minimum: number, maximum: number): number;
   shuffle<T>(values: readonly T[]): readonly T[];
 }
-
-export const RANDOM_SYSTEM_METADATA: RandomSystemMetadata = Object.freeze({
-  algorithm: "xoroshiro128plus",
-  algorithmVersion: "1",
-  implementation: "pure-rand",
-  implementationVersion: "8.4.2",
-  seedDerivationVersion: "draftmaster-seed-v1",
-});
 
 function assertInt32(seed: number): void {
   if (!Number.isInteger(seed) || seed < -2_147_483_648 || seed > 2_147_483_647) {
@@ -45,15 +20,15 @@ function assertRange(minimum: number, maximum: number): void {
   }
 }
 
-export function deriveStreamSeed(publicSeed: number, streamName: RandomStreamName): number {
+export function deriveStreamSeed(publicSeed: number, streamName: "distribution"): number {
   assertInt32(publicSeed);
-  const input = `${RANDOM_SYSTEM_METADATA.seedDerivationVersion}\0${String(publicSeed)}\0${streamName}`;
+  const input = `draftmaster-seed-v1\0${String(publicSeed)}\0${streamName}`;
   return createHash("sha256").update(input, "utf8").digest().readInt32BE(0);
 }
 
 export function createSeededRandom(
   publicSeed: number,
-  streamName: RandomStreamName,
+  streamName: "distribution",
 ): Readonly<SeededRandom> {
   const generator = xoroshiro128plus(deriveStreamSeed(publicSeed, streamName));
 

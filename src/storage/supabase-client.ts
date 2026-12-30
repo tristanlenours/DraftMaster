@@ -25,7 +25,7 @@ export function getCleanKey(): string | undefined {
   return raw && raw.length > 0 ? raw : undefined;
 }
 
-export function getCleanServiceRoleKey(): string | undefined {
+function getCleanServiceRoleKey(): string | undefined {
   const raw = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim().replace(/^["']|["']$/g, "");
   return raw && raw.length > 0 ? raw : undefined;
 }
@@ -34,25 +34,6 @@ export function isSupabaseConfigured(): boolean {
   const url = getCleanUrl();
   const key = getCleanKey();
   return Boolean(url && key && url.startsWith("http"));
-}
-
-export function getPublicSupabaseConfig(): {
-  readonly configured: boolean;
-  readonly url?: string;
-  readonly anonKey?: string;
-} {
-  const url = getCleanUrl();
-  const anonKey = (process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
-    ?.trim()
-    .replace(/^["']|["']$/g, "");
-  if (url && anonKey && url.startsWith("http")) {
-    return {
-      configured: true,
-      url,
-      anonKey,
-    };
-  }
-  return { configured: false };
 }
 
 export function getSupabaseClient(): SupabaseClient | null {
@@ -110,7 +91,7 @@ export function getSupabaseServiceRoleClient(): SupabaseClient | null {
   const key = getCleanServiceRoleKey();
   if (!url || !key || !url.startsWith("http")) {
     if (!hasLoggedServiceRoleStatus) {
-      console.log("ℹ️ [Tournament storage] Supabase service_role non configuré.");
+      console.log("ℹ️ [Supabase] Supabase service_role non configuré.");
       hasLoggedServiceRoleStatus = true;
     }
     return null;
@@ -119,12 +100,12 @@ export function getSupabaseServiceRoleClient(): SupabaseClient | null {
   try {
     cachedServiceRoleClient = openSupabaseServiceRoleClient();
     if (!hasLoggedServiceRoleStatus) {
-      console.log(`⚡ [Tournament storage] Connecté à Supabase PostgreSQL (${url}).`);
+      console.log(`⚡ [Supabase] Connecté à Supabase PostgreSQL (${url}).`);
       hasLoggedServiceRoleStatus = true;
     }
     return cachedServiceRoleClient;
   } catch (error) {
-    console.warn("⚠️ [Tournament storage] Échec d'initialisation de Supabase :", error);
+    console.warn("⚠️ [Supabase] Échec d'initialisation de Supabase :", error);
     return null;
   }
 }

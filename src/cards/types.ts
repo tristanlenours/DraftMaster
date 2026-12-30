@@ -1,4 +1,4 @@
-import type { MtGColor } from "../domain/coaching/types.ts";
+export type MtGColor = "W" | "U" | "B" | "R" | "G";
 
 export type PowerScoreSource =
   "untapped" | "draftsmith" | "17lands_normalized" | "cubecobra_elo" | "expert_heuristic";

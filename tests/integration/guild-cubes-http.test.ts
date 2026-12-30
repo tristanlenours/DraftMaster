@@ -13,7 +13,6 @@ import type { AskAi } from "../../src/cube-creation/concept.ts";
 import { loadCardLibrary } from "../../src/cube-creation/library.ts";
 import { createCubeDirectory } from "../../src/cubes/cube-directory.ts";
 import { loadCoachContext } from "../../src/cubes/coach-context.ts";
-import { createTournamentCubeCatalog } from "../../src/tournaments/adapters.ts";
 import { conceptAnswer, fakeCubeAi } from "../helpers/cube-creation.ts";
 
 const PASSWORD = "test-only-passcode";
@@ -32,8 +31,6 @@ async function start(options: { readonly ai?: AskAi; readonly protectedSite?: bo
       authEnabled: protectedSite,
       ...(protectedSite ? { sitePassword: PASSWORD } : {}),
       workshopDirectory: directory,
-      multiplayerDraftPath: join(directory, "multi.json"),
-      soloSessionsDirectory: join(directory, "solo"),
       ...(options.ai ? { cubeCreationAi: options.ai } : {}),
     }),
   );
@@ -87,7 +84,7 @@ afterEach(async () => {
 });
 
 describe("creating a guild cube", () => {
-  it("proposes without saving, then feeds the whole chain once saved", async () => {
+  it("proposes without saving, then supplies the cube and its physical list once saved", async () => {
     const ai = fakeCubeAi();
     await start({ ai: ai.generateJson });
     const proposal = await propose();
@@ -124,47 +121,6 @@ describe("creating a guild cube", () => {
     expect(shown.analysis?.archetypes).toHaveLength(10);
     expect(shown.analysis?.unknown).toEqual([]);
     expect(shown.suggested.length).toBeGreaterThan(10);
-
-    // Drafts
-    expect((await call(`/api/multiplayer/cube-list?cubeKey=${cubeKey}`)).json).toMatchObject({
-      list: { kind: "published", cardCount: 360, reason: null },
-    });
-    expect(
-      await call("/api/multiplayer/lobby/join", {
-        playerName: "Alice",
-        expectedRevision: 0,
-        cubeKey,
-      }),
-    ).toMatchObject({ json: { ok: true } });
-    const solo = await call("/api/draft/start", { playerName: "Alice", cubeKey, seed: 7 });
-    expect(solo.json).toMatchObject({ ok: true, session: { cubeKey, isHomologated: false } });
-
-    // Tournaments
-    const catalog = createTournamentCubeCatalog({
-      projectRoot: process.cwd(),
-      guildCubes: {
-        list: () => Promise.resolve([]),
-        directory: createCubeDirectory(process.cwd(), directory),
-      },
-    });
-    expect(await catalog.loadSnapshot(cubeKey)).toMatchObject({
-      ok: true,
-      value: { cubeKey, cubeName: cube.name },
-    });
-  });
-
-  it("resumes a solo draft on a guild cube after a restart", async () => {
-    await start({ ai: fakeCubeAi().generateJson });
-    const { cubeKey } = await createCube();
-    const solo = await call("/api/draft/start", { playerName: "Alice", cubeKey, seed: 7 });
-    const { sessionId } = solo.json.session as { sessionId: string };
-    server?.closeAllConnections();
-    await new Promise((done) => server?.close(done));
-    await start();
-    expect((await call(`/api/draft/session?sessionId=${sessionId}`)).json).toMatchObject({
-      ok: true,
-      session: { sessionId, cubeKey, isHomologated: false },
-    });
   });
 
   it("hides a retired cube but keeps it readable for what already uses it", async () => {

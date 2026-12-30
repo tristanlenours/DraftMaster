@@ -1,4 +1,45 @@
-import type { DeckSynergyProfile } from "../domain/coaching/types.ts";
+export interface DeckSynergyArchetypeProfile {
+  readonly id: string;
+  readonly name: string;
+  readonly keyCards: readonly string[];
+  readonly supportCards: readonly string[];
+  readonly targetPoints?: number | undefined;
+  readonly requiredFamilies?: readonly DeckSynergyFamilyProfile[] | undefined;
+  readonly affinities?: readonly DeckSynergyCardAffinity[] | undefined;
+}
+
+export interface DeckSynergyCardAffinity {
+  readonly oracleId: string;
+  readonly name: string;
+  readonly strength: "key" | "support";
+  readonly roles: readonly string[];
+  readonly families: readonly string[];
+  readonly evidence: readonly {
+    readonly source: string;
+    readonly detail: string;
+  }[];
+  readonly confidence: "A" | "B" | "C" | "D";
+}
+
+export interface DeckSynergyFamilyProfile {
+  readonly id: string;
+  readonly name: string;
+  readonly minimum: number;
+  readonly cardIds: readonly string[];
+}
+
+export interface DeckSynergyProfile {
+  readonly modelVersion?: string | undefined;
+  readonly cubeKey?: string | undefined;
+  readonly cubeSnapshotId?: string | undefined;
+  readonly provenance?:
+    | {
+        readonly sourceRawSha256: string;
+        readonly generatorVersion: string;
+      }
+    | undefined;
+  readonly archetypes: readonly DeckSynergyArchetypeProfile[];
+}
 
 export type ArchetypeRole =
   | "payoff"

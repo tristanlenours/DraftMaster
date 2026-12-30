@@ -22,9 +22,6 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Grenze:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@700;800&family=Alegreya:wght@700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap"
       rel="stylesheet"
     />
-    <!-- Supabase JS & Canvas Confetti pour l'effet WHAOU en direct -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   </head>
   <body>
     <!-- Top Site Navigation Header -->
@@ -50,7 +47,7 @@
         <!-- Main SPA Navigation Tabs (Desktop) -->
         <nav class="site-nav" aria-label="Navigation principale">
           <button class="nav-tab-btn" data-view="pick" id="nav-btn-pick" title="Pick du jour">
-            <span class="tab-label">Pick</span>
+            <span class="tab-label">Pick du jour</span>
           </button>
           <button class="nav-tab-btn" data-view="quiz" id="nav-btn-quiz" title="Quiz des cartes">
             <span class="tab-label">Quiz</span>
@@ -61,11 +58,8 @@
           <button class="nav-tab-btn" data-view="cards" id="nav-btn-cards" title="Cartes & Ranking">
             <span class="tab-label">Cartes</span>
           </button>
-          <button class="nav-tab-btn" data-view="bots" id="nav-btn-bots" title="Les 8 Bots">
-            <span class="tab-label">Bots</span>
-          </button>
-          <button class="nav-tab-btn" data-view="draft" id="nav-btn-draft" title="Draft Solo">
-            <span class="tab-label">Solo</span>
+          <button class="nav-tab-btn" data-view="bots" id="nav-btn-bots" title="Les Magiciens">
+            <span class="tab-label">Les Magiciens</span>
           </button>
           <button
             class="nav-tab-btn"
@@ -76,22 +70,7 @@
             <span class="tab-label">Records</span>
           </button>
           <button class="nav-tab-btn" data-view="matches" id="nav-btn-matches" title="Mes matchs">
-            <span class="tab-label">Matchs</span>
-          </button>
-          <button class="nav-tab-btn" data-view="multi" id="nav-btn-multi" title="Draft Multi">
-            <span class="tab-label">Multi</span>
-          </button>
-          <button class="nav-tab-btn" data-view="tournaments" id="nav-btn-tournaments">
-            <span class="tab-label">Tournois</span>
-          </button>
-          <button
-            class="nav-tab-btn"
-            data-view="deck-lab"
-            id="nav-btn-deck-lab"
-            aria-label="Rate my deck et Pimp my deck"
-            title="Rate my deck et Pimp my deck"
-          >
-            <span class="tab-label">Rate / Pimp</span>
+            <span class="tab-label">Mes matchs</span>
           </button>
           <button
             class="nav-tab-btn"
@@ -101,6 +80,9 @@
             title="Scans HD & Proxies FR"
           >
             <span class="tab-label">Proxies</span>
+          </button>
+          <button class="nav-tab-btn" data-view="admin" id="nav-btn-admin" hidden>
+            <span class="tab-label">Admin</span>
           </button>
           <button
             class="nav-tab-btn btn-auth-logout"
@@ -153,6 +135,9 @@
       <!-- Mobile Navigation Drawer (Dropdown / Slide-down) -->
       <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navigation mobile" hidden>
         <div class="mobile-nav-drawer-inner">
+          <button class="mobile-nav-item" data-view="home" id="mobile-nav-home">
+            <span class="mobile-nav-label">Accueil</span>
+          </button>
           <button class="mobile-nav-item" data-view="pick" id="mobile-nav-pick">
             <span class="mobile-nav-label">Pick du jour</span>
           </button>
@@ -166,30 +151,13 @@
             <span class="mobile-nav-label">Cartes & Ranking</span>
           </button>
           <button class="mobile-nav-item" data-view="bots" id="mobile-nav-bots">
-            <span class="mobile-nav-label">Les 8 Bots</span>
-          </button>
-          <button class="mobile-nav-item" data-view="draft" id="mobile-nav-draft">
-            <span class="mobile-nav-label">Draft Solo</span>
+            <span class="mobile-nav-label">Les Magiciens</span>
           </button>
           <button class="mobile-nav-item" data-view="records" id="mobile-nav-records">
             <span class="mobile-nav-label">Mur des Records</span>
           </button>
           <button class="mobile-nav-item" data-view="matches" id="mobile-nav-matches">
             <span class="mobile-nav-label">Mes matchs</span>
-          </button>
-          <button class="mobile-nav-item" data-view="multi" id="mobile-nav-multi">
-            <span class="mobile-nav-label">Draft Multi</span>
-          </button>
-          <button class="mobile-nav-item" data-view="tournaments" id="mobile-nav-tournaments">
-            <span class="mobile-nav-label">Tournois</span>
-          </button>
-          <button
-            class="mobile-nav-item"
-            data-view="deck-lab"
-            id="mobile-nav-deck-lab"
-            aria-label="Rate my deck et Pimp my deck"
-          >
-            <span class="mobile-nav-label">Rate / Pimp my deck</span>
           </button>
           <button
             class="mobile-nav-item"
@@ -198,6 +166,9 @@
             aria-label="Scans HD et impression de proxies"
           >
             <span class="mobile-nav-label">Scans & Proxies FR</span>
+          </button>
+          <button class="mobile-nav-item" data-view="admin" id="mobile-nav-admin" hidden>
+            <span class="mobile-nav-label">Admin</span>
           </button>
           <button
             class="mobile-nav-item btn-auth-logout-mobile"
@@ -229,14 +200,23 @@
             </button>
             <button type="button" class="btn-quiet" id="home-cta-quiz">Tester vos cartes</button>
             <button type="button" class="btn-quiet" id="pick-again">Ouvrir un autre booster</button>
-            <button type="button" class="btn-quiet" id="home-cta-draft">
-              Drafter ce cube en solo
+            <button type="button" class="btn-quiet" id="home-cta-cards">
+              Voir les cartes de ce cube
             </button>
             <label class="pick-source" for="pick-cube">
               <span>Booster tiré de</span>
               <select id="pick-cube"></select>
             </label>
           </div>
+        </section>
+
+        <section class="home-section-header" aria-labelledby="veillee-title">
+          <h2 class="home-section-title" id="veillee-title">Veillée</h2>
+          <p class="home-section-desc">
+            Dans Veillée, vous draftez contre les Magiciens. Un coach explique chaque choix,
+            puis vous jouez la série avec votre deck.
+          </p>
+          <p class="home-section-desc">Pour le moment, demandez l’application à Tristan.</p>
         </section>
 
         <!-- Community Cubes Overview Cards -->
@@ -476,9 +456,7 @@
           <div class="pillar-card">
             <h3 class="pillar-title">Convivialité & Communauté</h3>
             <p class="pillar-desc">
-              Des cubes vivants façonnés par des magiciens passionnés (Titou, Nico, Huge, Cédric,
-              Papayou…), complétés par un simulateur solo doté de friend-bots reproduisant les
-              personnalités et archétypes de jeu de la table des amis.
+              Les membres de la guilde créent leurs cubes, partagent leurs listes et préparent leurs proxies.
             </p>
           </div>
         </div>
@@ -533,7 +511,7 @@
         <header class="pick-page-head page-head">
           <div>
             <h1>Mes matchs</h1>
-            <p>Vos parties et vos drafts Magic Arena, envoyés par Lumen.</p>
+            <p>Vos parties et vos drafts envoyés par Lumen et Veillée.</p>
           </div>
         </header>
         <div id="matches-board"></div>
@@ -1269,7 +1247,6 @@
           <button id="cards-print">Imprimer la sélection</button>
           <button id="cards-clear" aria-label="Effacer la sélection">×</button>
         </div>
-        <button id="cards-draft">Draft<span> solo</span> →</button>
         <button id="cards-filters" aria-expanded="false">Filtres</button>
         <span id="cards-status" role="status"></span>
       </div>
@@ -1679,15 +1656,16 @@
     <!-- /view-cards -->
 
     <!-- ==========================================================================
-         VIEW 4: LES 8 BOTS DU DRAFT (La Table d'Amis)
+         VIEW 4: LES MAGICIENS
          ========================================================================== -->
     <section class="app-view view-bots" id="view-bots" hidden style="display: none">
       <div class="bots-container">
         <header class="page-head">
-          <h1>Les 8 bots de la table</h1>
+          <h1>Les Magiciens</h1>
           <p>
-            Chacun joue comme l’ami qui l’a inspiré : ses couleurs, ses cartes fétiches et ses
-            biais. Plus sa température est haute, plus ses choix surprennent.
+            Voici les huit Magiciens que vous pouvez affronter dans Veillée. Chacun a les couleurs,
+            les cartes fétiches et les habitudes de l’ami qui l’a inspiré. Plus sa température est
+            haute, plus ses choix surprennent.
           </p>
         </header>
 
@@ -1718,7 +1696,7 @@
           </div>
         </div>
 
-        <!-- 8 Bots Cards Grid -->
+        <!-- Les Magiciens -->
         <div class="bots-cards-grid" id="bots-cards-container">
           <!-- Bot 1 : Big Nixos -->
           <article class="bot-card" data-bot-id="nico" data-style="spike" data-level="elite">
@@ -2338,731 +2316,13 @@
     <!-- /view-bots -->
 
     <!-- ==========================================================================
-         VIEW 5: DRAFT SOLO (Lobby, Arena 45 Picks, Deckbuilder 23 Cartes, Résultat)
-         ========================================================================== -->
-    <section class="app-view view-draft" id="view-draft" hidden>
-      <!-- STAGE 1: LOBBY & CONFIGURATION -->
-      <div class="draft-stage" id="draft-lobby-stage">
-        <header class="page-head">
-          <h1>Draft solo</h1>
-          <p>
-            Draftez 45 cartes face à sept bots, construisez votre deck de 23 cartes et inscrivez
-            votre nom au Mur des records.
-          </p>
-        </header>
-
-        <div class="lobby-card-box">
-          <!-- Saisie du Nom du Joueur -->
-          <div class="lobby-player-input-box">
-            <div class="form-field-group">
-              <label for="draft-player-name" class="field-label">Votre nom de joueur</label>
-              <div class="player-input-wrap">
-                <input
-                  type="text"
-                  id="draft-player-name"
-                  class="arcade-input"
-                  placeholder="Entrez votre nom…"
-                  maxlength="16"
-                  value="Joueur"
-                  autocomplete="off"
-                  spellcheck="false"
-                />
-                <input type="hidden" id="draft-magicien-slug" value="" />
-              </div>
-              <span
-                class="player-input-hint"
-                style="font-size: 0.78rem; color: #94a3b8; margin-top: 6px; display: block"
-              >
-                16 caractères max • Pas de caractères spéciaux
-              </span>
-            </div>
-          </div>
-
-          <div class="lobby-cube-info-banner">
-            <span class="cube-badge-tag">Cube</span>
-            <label for="solo-cube" class="cube-badge-name">Cube</label>
-            <select id="solo-cube" class="proxy-select" aria-label="Cube du Draft solo"></select>
-            <label id="solo-practice" hidden
-              ><input type="checkbox" id="solo-use-workshop" /> Tester la liste physique en
-              entraînement</label
-            >
-            <span id="solo-version" role="status"></span>
-            <button type="button" class="proxy-mini-btn" id="solo-cards">Voir les cartes</button>
-            <span class="cube-badge-meta">45 picks • 3 packs de 15 cartes • 8 sièges</span>
-          </div>
-
-          <!-- Table preview (8 seats top-down view) -->
-          <div class="lobby-table-preview">
-            <div class="lobby-table-header-row">
-              <div>
-                <h3 class="preview-title">Table des 8 Joueurs (Vue du dessus)</h3>
-                <span class="preview-subtitle"
-                  >Ordre circulaire des rondes • Le joueur est entouré de ses deux voisins
-                  directs</span
-                >
-              </div>
-              <button
-                type="button"
-                class="btn-shuffle-table-mini"
-                id="btn-shuffle-lobby-table-top"
-                title="Mélanger aléatoirement les sièges des bots"
-              >
-                <span>Mélanger la table</span>
-              </button>
-            </div>
-
-            <div class="draft-topdown-table" id="lobby-table-topdown">
-              <!-- Row 1: Top (Seat 3, Seat 4 En Face, Seat 5) -->
-              <div class="preview-seat-card seat-pos-3" data-seat-idx="3">
-                <span class="seat-badge">Siège 3</span>
-                <span class="seat-avatar">🎭</span>
-                <span class="seat-name">HugE</span>
-                <span class="seat-role">Turbo Rien / Combo</span>
-              </div>
-              <div class="preview-seat-card seat-pos-4 seat-opposite" data-seat-idx="4">
-                <span class="seat-badge">Siège 4 • En Face</span>
-                <span class="seat-avatar">🌲</span>
-                <span class="seat-name">Le Gourmand</span>
-                <span class="seat-role">4-Couleurs Ramp</span>
-              </div>
-              <div class="preview-seat-card seat-pos-5" data-seat-idx="5">
-                <span class="seat-badge">Siège 5</span>
-                <span class="seat-avatar">👑</span>
-                <span class="seat-name">Papayourt</span>
-                <span class="seat-role">Légendaires Bombs</span>
-              </div>
-
-              <!-- Row 2: Left (Seat 2), Center Table Felt, Right (Seat 6) -->
-              <div class="preview-seat-card seat-pos-2" data-seat-idx="2">
-                <span class="seat-badge">Siège 2</span>
-                <span class="seat-avatar">🎲</span>
-                <span class="seat-name">Le Rouxeleur</span>
-                <span class="seat-role">Maître Rouxelettes</span>
-              </div>
-
-              <div class="draft-table-felt">
-                <div class="felt-inner-ring">
-                  <div class="felt-badge">TABLE 8 JOUEURS</div>
-                  <div class="felt-rotation-guide">
-                    <div
-                      class="rotation-line rot-p13"
-                      title="Sens horaire en pack 1 et 3 : passe à gauche"
-                    >
-                      <span class="rot-arrow">↺</span>
-                      <span class="rot-label"><strong>P1/P3</strong> Gauche</span>
-                    </div>
-                    <div
-                      class="rotation-line rot-p2"
-                      title="Sens anti-horaire en pack 2 : passe à droite"
-                    >
-                      <span class="rot-arrow">↻</span>
-                      <span class="rot-label"><strong>P2</strong> Droite</span>
-                    </div>
-                  </div>
-                  <button type="button" class="btn-shuffle-table" id="btn-shuffle-lobby-table">
-                    <span>Mélanger les Sièges</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="preview-seat-card seat-pos-6" data-seat-idx="6">
-                <span class="seat-badge">Siège 6</span>
-                <span class="seat-avatar">🏆</span>
-                <span class="seat-name">Jakko</span>
-                <span class="seat-role">Meilleur Joueur</span>
-              </div>
-
-              <!-- Row 3: Bottom Left (Seat 1 Voisin Gauche), Center (Seat 0 VOUS), Bottom Right (Seat 7 Voisin Droite) -->
-              <div class="preview-seat-card seat-pos-1 seat-neighbor-left" data-seat-idx="1">
-                <span class="seat-badge">Siège 1 • Voisin Gauche</span>
-                <span class="seat-avatar">⚡</span>
-                <span class="seat-name">Big Nixos</span>
-                <span class="seat-role">Spike Impitoyable</span>
-                <span class="seat-flow-tag flow-rx">Reçoit vos picks (P1/P3)</span>
-              </div>
-              <div class="preview-seat-card seat-pos-0 seat-human" data-seat-idx="0">
-                <span class="seat-badge">Siège 0 • VOUS</span>
-                <span class="seat-avatar">🧙‍♂️</span>
-                <span class="seat-name" id="preview-human-name">Vous</span>
-                <span class="seat-role">Challenger Solo</span>
-                <span class="seat-flow-tag flow-human">Au premier plan</span>
-              </div>
-              <div class="preview-seat-card seat-pos-7 seat-neighbor-right" data-seat-idx="7">
-                <span class="seat-badge">Siège 7 • Voisin Droite</span>
-                <span class="seat-avatar">📜</span>
-                <span class="seat-name">TitouBot</span>
-                <span class="seat-role">Architecte Tribal</span>
-                <span class="seat-flow-tag flow-tx">Vous nourrit (P1/P3)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="lobby-cta-row">
-            <button class="btn-start-draft-epic" id="start-solo-draft-btn">
-              <span>Lancer le draft solo</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- STAGE 2: LIVE DRAFT ARENA (45 PICKS) -->
-      <div class="draft-stage" id="draft-arena-stage" hidden>
-        <!-- Sticky Command HUD -->
-        <div class="arena-sticky-hud">
-          <div class="hud-inner">
-            <div class="hud-left">
-              <span class="hud-pill pill-player" id="hud-player-badge">Tristan</span>
-              <span class="hud-pill pill-pack" id="hud-pack-num">Pack 1 / 3</span>
-              <span class="hud-pill pill-pick" id="hud-pick-num">Pick 1 / 15</span>
-              <span class="hud-pill pill-direction" id="hud-direction"
-                >Nourri au bon lait de : TitouBot</span
-              >
-            </div>
-            <div class="hud-right">
-              <span class="hud-pill pill-homologated" id="arena-homologated-badge">Homologué</span>
-              <span class="hud-pill pill-timer" id="arena-timer">00:00</span>
-              <button
-                type="button"
-                class="btn-coach-advice"
-                id="draft-coach-advice-btn"
-                title="Demander conseil au Coach IA"
-              >
-                <span>Conseil IA</span>
-              </button>
-              <button class="btn-confirm-pick" id="draft-confirm-pick-btn" disabled>
-                <span>Sélectionnez une carte</span>
-              </button>
-              <button
-                type="button"
-                class="btn-abandon-draft"
-                id="draft-abandon-btn"
-                title="Abandonner et quitter le draft"
-              >
-                <span>✕ Quitter</span>
-              </button>
-            </div>
-          </div>
-          <div class="hud-progress-track">
-            <div class="hud-progress-fill" id="hud-progress-fill" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div class="arena-content-container">
-          <div class="booster-header-banner">
-            <h2 class="booster-title">Vos Cartes Disponibles</h2>
-            <p class="booster-hint">
-              Cliquez sur une carte pour la sélectionner, ou double-cliquez pour la drafter
-              directement. La loupe 🔍 ouvre l’agrandissement.
-            </p>
-          </div>
-
-          <!-- Interactive AI Coach Advice Panel -->
-          <div class="arena-coach-advice-box" id="arena-coach-advice-box" hidden>
-            <div class="coach-advice-header">
-              <div class="coach-advice-title-wrap">
-                <span class="coach-advice-icon">🧙‍♂️</span>
-                <h4 class="coach-advice-title">Conseil de l'IA Coach</h4>
-              </div>
-              <button
-                type="button"
-                class="coach-advice-close-btn"
-                id="coach-advice-close-btn"
-                aria-label="Fermer"
-              >
-                ✕
-              </button>
-            </div>
-            <div class="coach-advice-body" id="coach-advice-content"></div>
-          </div>
-
-          <!-- Booster Grid -->
-          <div class="draft-booster-grid" id="draft-booster-grid">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Collapsible Pool Drawer -->
-          <div class="draft-pool-drawer" id="draft-pool-drawer">
-            <div class="pool-drawer-header">
-              <span class="pool-drawer-title">Votre Pool Drafté</span>
-              <span class="pool-count-badge" id="pool-count-badge">0 / 45</span>
-            </div>
-            <div class="pool-mini-cards-row" id="draft-pool-container">
-              <!-- Mini cards populated dynamically -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STAGE 3: DECKBUILDER STUDIO (FLEXIBLE 40-CARD DECK) -->
-      <div class="draft-stage" id="draft-deckbuilder-stage" hidden>
-        <div class="deckbuilder-header-bar">
-          <div class="dh-left">
-            <h2 class="deck-stage-title">Atelier de Deckbuilding</h2>
-            <span class="deck-stage-desc"
-              >Composez librement 40 cartes avec votre pool et vos terrains de base. La cible
-              habituelle est de 16 à 18 terrains au total.</span
-            >
-          </div>
-          <div class="dh-right">
-            <button
-              type="button"
-              class="btn-coach-advice"
-              id="deck-ai-recommend-btn"
-              title="Demander au Coach DeepSeek (Gemini en secours) une liste de 40 cartes validée localement"
-            >
-              <span>Pré-construire avec l'IA</span>
-            </button>
-            <span class="counter-badge" id="deck-spells-counter">0 / 40 cartes</span>
-            <span class="counter-badge" id="total-lands-badge">0 terrain</span>
-            <span class="hud-pill pill-timer" id="deck-timer">00:00</span>
-            <button
-              type="button"
-              class="btn-abandon-draft"
-              id="deck-abandon-btn"
-              title="Abandonner et quitter le draft"
-            >
-              <span>✕ Quitter</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Banner for AI Pre-construction feedback -->
-        <div class="deckbuilder-ai-banner" id="deckbuilder-ai-banner" hidden>
-          <span class="ai-banner-icon">✨</span>
-          <span class="ai-banner-text" id="deckbuilder-ai-banner-text"
-            >Deck pré-construit par l'IA Coach avec succès !</span
-          >
-        </div>
-
-        <div class="deckbuilder-vertical-layout">
-          <!-- TOP ZONE: Main Deck (Cards grouped by Mana Curve) -->
-          <div class="deck-zone-card maindeck-zone-full">
-            <div class="zone-header maindeck-header-flex">
-              <div class="zone-title-wrap">
-                <span class="zone-icon">⚔️</span>
-                <span class="zone-title">Cartes draftées retenues</span>
-                <span class="zone-badge-pill" id="deck-maindeck-curve-stats"
-                  >0 Créatures · 0 Sorts · 0 Terrains</span
-                >
-              </div>
-              <div class="zone-header-actions">
-                <span class="zone-help"
-                  >Répartition par coût de mana. Cliquez pour retirer, 🔍 pour inspecter.</span
-                >
-              </div>
-            </div>
-            <!-- Mana Curve Columns Container -->
-            <div class="deck-mana-curve-board" id="deck-maindeck-container">
-              <!-- Populated dynamically with Mana Curve columns (0, 1, 2, 3, 4, 5, 6+) -->
-            </div>
-          </div>
-
-          <!-- BOTTOM ZONE: Sideboard / Reserve (Underneath Main Deck) -->
-          <div class="deck-zone-card sideboard-zone-full">
-            <div class="zone-header sideboard-header-flex">
-              <div class="zone-title-wrap">
-                <span class="zone-icon">📦</span>
-                <span class="zone-title">Réserve / Sideboard</span>
-                <span class="sideboard-count-pill" id="sideboard-count-pill"
-                  >Cartes disponibles</span
-                >
-              </div>
-              <div class="sideboard-filters-bar" id="sideboard-filters-bar">
-                <button type="button" class="sb-filter-btn active" data-filter="all">
-                  Tous (<span id="sb-count-all">0</span>)
-                </button>
-                <button type="button" class="sb-filter-btn" data-filter="creatures">
-                  Créatures (<span id="sb-count-creatures">0</span>)
-                </button>
-                <button type="button" class="sb-filter-btn" data-filter="spells">
-                  Sorts (<span id="sb-count-spells">0</span>)
-                </button>
-                <button type="button" class="sb-filter-btn" data-filter="lands">
-                  Terrains (<span id="sb-count-lands">0</span>)
-                </button>
-              </div>
-            </div>
-            <div class="sideboard-cards-grid" id="deck-sideboard-container">
-              <!-- Populated dynamically sorted by Mana Cost -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Basic Lands Manager Box -->
-        <div class="lands-manager-box">
-          <div class="lands-manager-header">
-            <div>
-              <h3 class="lands-title">Base de mana flexible</h3>
-              <p class="lands-subtitle">
-                Ajustez manuellement la répartition des 5 terrains de base ou réinitialisez selon
-                les symboles de vos sorts.
-              </p>
-            </div>
-            <button class="btn-action-arcade" id="auto-calculate-lands-btn">
-              Répartir Optimalement
-            </button>
-          </div>
-          <div class="lands-steppers-grid">
-            <div class="land-stepper-item">
-              <span class="land-symbol-icon mana-w">W</span>
-              <span class="land-name">Plaine</span>
-              <div class="stepper-controls">
-                <button class="btn-step" id="land-minus-plains">−</button>
-                <span class="land-val" id="land-count-plains">4</span>
-                <button class="btn-step" id="land-plus-plains">+</button>
-              </div>
-            </div>
-            <div class="land-stepper-item">
-              <span class="land-symbol-icon mana-u">U</span>
-              <span class="land-name">Île</span>
-              <div class="stepper-controls">
-                <button class="btn-step" id="land-minus-island">−</button>
-                <span class="land-val" id="land-count-island">4</span>
-                <button class="btn-step" id="land-plus-island">+</button>
-              </div>
-            </div>
-            <div class="land-stepper-item">
-              <span class="land-symbol-icon mana-b">B</span>
-              <span class="land-name">Marais</span>
-              <div class="stepper-controls">
-                <button class="btn-step" id="land-minus-swamp">−</button>
-                <span class="land-val" id="land-count-swamp">3</span>
-                <button class="btn-step" id="land-plus-swamp">+</button>
-              </div>
-            </div>
-            <div class="land-stepper-item">
-              <span class="land-symbol-icon mana-r">R</span>
-              <span class="land-name">Montagne</span>
-              <div class="stepper-controls">
-                <button class="btn-step" id="land-minus-mountain">−</button>
-                <span class="land-val" id="land-count-mountain">3</span>
-                <button class="btn-step" id="land-plus-mountain">+</button>
-              </div>
-            </div>
-            <div class="land-stepper-item">
-              <span class="land-symbol-icon mana-g">G</span>
-              <span class="land-name">Forêt</span>
-              <div class="stepper-controls">
-                <button class="btn-step" id="land-minus-forest">−</button>
-                <span class="land-val" id="land-count-forest">3</span>
-                <button class="btn-step" id="land-plus-forest">+</button>
-              </div>
-            </div>
-          </div>
-          <label class="multi-field" for="solo-land-rationale">
-            <span>Explication si la liste sort de 16–18 terrains au total</span>
-            <input
-              id="solo-land-rationale"
-              type="text"
-              placeholder="Ex. courbe très basse, deux accélérateurs et trois MDFC"
-            />
-          </label>
-        </div>
-
-        <div class="deckbuilder-footer-cta">
-          <div class="deckbuilder-publish-box">
-            <label class="publish-checkbox-label" for="publish-to-leaderboard-toggle">
-              <input
-                type="checkbox"
-                id="publish-to-leaderboard-toggle"
-                class="publish-checkbox"
-                checked
-              />
-              <span class="publish-switch"></span>
-              <div class="publish-label-text">
-                <span class="publish-title">Inscrire ce draft sur le Mur des Records</span>
-                <span class="publish-desc"
-                  >Par défaut : <strong>ACTIVÉ</strong>. Ce draft sera inscrit au Panthéon des
-                  Magiciens. Décochez pour le Mode Entraînement.</span
-                >
-              </div>
-            </label>
-          </div>
-          <button class="btn-validate-deck-epic" id="draft-validate-deck-btn" disabled>
-            <span>Valider et Inscrire au Mur des Records (0/40)</span>
-          </button>
-        </div>
-
-        <!-- Card Inspector & Fast Navigation Modal -->
-        <div class="card-inspector-backdrop" id="card-inspector-modal" hidden aria-hidden="true">
-          <div
-            class="card-inspector-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="ci-card-name"
-          >
-            <button
-              type="button"
-              class="btn-ci-close"
-              id="ci-close-btn"
-              aria-label="Fermer l'inspecteur"
-            >
-              ✕
-            </button>
-            <div class="card-inspector-layout">
-              <!-- Left: Previous Card Button -->
-              <button
-                type="button"
-                class="btn-ci-nav btn-ci-prev"
-                id="ci-prev-btn"
-                title="Carte précédente (Flèche Gauche ←)"
-              >
-                <span class="ci-nav-icon">◀</span>
-                <span class="ci-nav-hint">Précédente</span>
-              </button>
-
-              <!-- Center: Big Card Image -->
-              <div class="ci-card-visual-wrapper">
-                <img id="ci-card-image" class="ci-card-image" alt="Carte Magic" />
-                <div class="ci-card-location-badge" id="ci-card-location-badge">Main Deck</div>
-              </div>
-
-              <!-- Right: Next Card Button -->
-              <button
-                type="button"
-                class="btn-ci-nav btn-ci-next"
-                id="ci-next-btn"
-                title="Carte suivante (Flèche Droite →)"
-              >
-                <span class="ci-nav-hint">Suivante</span>
-                <span class="ci-nav-icon">▶</span>
-              </button>
-            </div>
-
-            <!-- Details & Action Bar -->
-            <div class="ci-details-bar">
-              <div class="ci-details-meta">
-                <div class="ci-meta-title-row">
-                  <h3 class="ci-card-name" id="ci-card-name">Nom de la Carte</h3>
-                  <span class="ci-card-cmc-badge" id="ci-card-cmc-badge">2</span>
-                  <span class="ci-card-index-pill" id="ci-card-index-pill">Carte 1 / 45</span>
-                </div>
-                <div class="ci-card-type" id="ci-card-type">Type — Sous-type</div>
-                <div class="ci-card-oracle" id="ci-card-oracle">Texte de règles</div>
-                <div class="ci-meta-tags" id="ci-meta-tags"></div>
-              </div>
-              <div class="ci-action-col">
-                <button type="button" class="btn-ci-toggle-deck" id="ci-toggle-deck-btn">
-                  <span id="ci-toggle-icon">➖</span>
-                  <span id="ci-toggle-text">Basculer dans la Réserve</span>
-                </button>
-                <span class="ci-keyboard-shortcuts"
-                  >Raccourcis : <strong>← / →</strong> pour naviguer · <strong>Espace</strong> pour
-                  basculer · <strong>Échap</strong> pour fermer</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STAGE 4: RESULT SCREEN & SCORE 5 AXES -->
-      <div class="draft-stage" id="draft-result-stage" hidden>
-        <div class="result-highscore-banner" id="result-highscore-banner" hidden>
-          <span class="pulse-dot"></span>
-          <span>NOUVEAU RECORD HISTORIQUE DU CUBE DÉCROCHÉ !</span>
-        </div>
-
-        <div class="result-hero-card">
-          <div class="result-score-circle result-score-tier-only">
-            <span class="result-grade-badge grade-s" id="result-score-grade">TIER S</span>
-            <span class="score-sub-label">Évaluation Globale</span>
-          </div>
-
-          <div class="result-meta-info">
-            <div class="result-archetype-wrap">
-              <span class="result-meta-label">Archétype Détecté</span>
-              <h2 class="result-archetype-title" id="result-archetype-label">
-                Azorius Control Tribal
-              </h2>
-              <p class="result-archetype-description" id="result-archetype-desc"></p>
-            </div>
-            <div class="result-stats-row">
-              <span class="stat-tag tag-table-rank rank-1" id="result-table-rank-badge"
-                >1er / 8 de la Table</span
-              >
-              <span class="stat-tag" id="result-rank-badge">Rang #1 au Mur des Records</span>
-              <span class="stat-tag tag-training" id="result-training-badge" hidden
-                >Mode Entraînement (Non publié)</span
-              >
-              <span class="stat-tag" id="result-chrono-text">Temps : 12m 30s</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5-Axis Kiviat Radar Showcase -->
-        <div class="result-axes-card">
-          <h3 class="axes-card-title">Évaluation Explicable sur les 5 Axes de Deck</h3>
-          <div class="radar-axes-list">
-            <div class="radar-axis-row">
-              <span class="axis-lbl">Puissance Brute</span>
-              <div class="axis-track">
-                <div
-                  class="axis-fill fill-power"
-                  id="result-radar-bar-power"
-                  style="width: 85%"
-                ></div>
-              </div>
-              <span class="axis-tier-badge grade-a" id="result-radar-val-power">TIER A</span>
-            </div>
-            <div class="radar-axis-row">
-              <span class="axis-lbl">Synergie & Thèmes</span>
-              <div class="axis-track">
-                <div
-                  class="axis-fill fill-synergy"
-                  id="result-radar-bar-synergy"
-                  style="width: 90%"
-                ></div>
-              </div>
-              <span class="axis-tier-badge grade-s" id="result-radar-val-synergy">TIER S</span>
-            </div>
-            <div class="radar-axis-row">
-              <span class="axis-lbl">Courbe de Mana</span>
-              <div class="axis-track">
-                <div
-                  class="axis-fill fill-curve"
-                  id="result-radar-bar-curve"
-                  style="width: 88%"
-                ></div>
-              </div>
-              <span class="axis-tier-badge grade-a" id="result-radar-val-curve">TIER A</span>
-            </div>
-            <div class="radar-axis-row">
-              <span class="axis-lbl">Stabilité du Mana</span>
-              <div class="axis-track">
-                <div
-                  class="axis-fill fill-mana"
-                  id="result-radar-bar-mana"
-                  style="width: 86%"
-                ></div>
-              </div>
-              <span class="axis-tier-badge grade-a" id="result-radar-val-mana">TIER A</span>
-            </div>
-            <div class="radar-axis-row">
-              <span class="axis-lbl">Densité d'Interaction</span>
-              <div class="axis-track">
-                <div
-                  class="axis-fill fill-interaction"
-                  id="result-radar-bar-interaction"
-                  style="width: 92%"
-                ></div>
-              </div>
-              <span class="axis-tier-badge grade-s" id="result-radar-val-interaction">TIER S</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Strengths & Weaknesses -->
-        <div class="result-feedback-grid">
-          <div class="feedback-card feedback-strengths">
-            <h4 class="feedback-title">Forces du Deck</h4>
-            <ul class="feedback-list" id="result-strengths-list"></ul>
-          </div>
-          <div class="feedback-card feedback-weaknesses">
-            <h4 class="feedback-title">Points d'Amélioration</h4>
-            <ul class="feedback-list" id="result-weaknesses-list"></ul>
-          </div>
-        </div>
-
-        <!-- 8-Seat Final Decks Comparison Table & Interactive Inspection -->
-        <div class="result-table-decks-section">
-          <div class="table-decks-header">
-            <div class="table-decks-title-row">
-              <div>
-                <h3 class="axes-card-title">Analyse Finale des 8 Decks de la Table</h3>
-                <p class="table-decks-subtitle">
-                  Comparez le résultat de votre deck face aux 7 bots de la table. Cliquez sur
-                  <strong>Inspecter 🔍</strong> pour visualiser les 40 cartes, la courbe et les
-                  caractéristiques de chaque deck.
-                </p>
-              </div>
-              <div class="table-decks-sort-controls">
-                <button type="button" class="btn-sort-toggle active" id="btn-seats-sort-rank">
-                  Par Classement
-                </button>
-                <button type="button" class="btn-sort-toggle" id="btn-seats-sort-seat">
-                  Autour de la Table
-                </button>
-              </div>
-            </div>
-            <div class="table-podium-summary" id="table-podium-summary">
-              <!-- Populated dynamically with top 3 / table standing -->
-            </div>
-          </div>
-          <div class="seats-comparison-grid" id="result-seats-comparison-grid">
-            <!-- Populated dynamically with Challenger + 7 Bots -->
-          </div>
-        </div>
-
-        <!-- Action Links & Reports -->
-        <div class="result-actions-card">
-          <h3 class="actions-card-title">Traçabilité, Rapports & Classement</h3>
-          <div class="result-buttons-row">
-            <button
-              class="btn-action-hero primary-hero"
-              id="btn-publish-training-draft"
-              style="
-                display: none;
-                background: linear-gradient(135deg, #10b981, #059669);
-                color: #fff;
-                font-weight: 800;
-                border: none;
-                box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-              "
-            >
-              <span>Inscrire ce score au Mur des Records !</span>
-            </button>
-            <button
-              class="btn-action-hero primary-hero"
-              id="btn-share-deck-showcase"
-              style="
-                background: linear-gradient(135deg, #d4af37, #f39c12);
-                color: #000;
-                font-weight: 800;
-                border: none;
-                box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-              "
-            >
-              <span>Partager mon Deck aux Magiciens</span>
-            </button>
-            <button class="btn-action-hero secondary-hero" id="btn-go-to-records">
-              <span>Consulter le Mur des Records</span>
-            </button>
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener"
-              class="btn-action-hero secondary-hero"
-              id="btn-open-walkthrough-report"
-            >
-              <span>Parcours 17Lands (45 Écrans) ↗</span>
-            </a>
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener"
-              class="btn-action-hero secondary-hero"
-              id="btn-open-boosters-report"
-            >
-              <span>Répartition 360 Cartes (24 Boosters) ↗</span>
-            </a>
-            <button class="btn-action-hero secondary-hero" id="btn-restart-draft">
-              <span>Recommencer un Draft</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- /view-draft -->
-
-    <!-- ==========================================================================
          VIEW 6: MUR DES RECORDS (Rétro Arcade High Scores & Hall of Fame)
          ========================================================================== -->
     <section class="app-view view-records" id="view-records" hidden>
       <div class="records-container">
         <header class="page-head">
           <h1>Mur des records</h1>
-          <p>Les meilleurs decks de la guilde, notés sur cinq axes.</p>
+          <p>Retrouvez les anciens decks de la guilde et leurs notes sur cinq axes.</p>
         </header>
 
         <!-- Arcade High Scores Table Card -->
@@ -3098,7 +2358,7 @@
     <!-- /view-records -->
 
     <!-- ==========================================================================
-         VIEW 7: ADMIN CONSOLE (Accès direct URL, inspection des 8 decks et rapports)
+         VIEW 7: ADMIN CONSOLE (Archives des drafts et rapports)
          ========================================================================== -->
     <section class="app-view view-admin" id="view-admin" hidden>
       <div class="admin-container">
@@ -3107,12 +2367,11 @@
           <div class="admin-banner-content">
             <div class="admin-badge-row">
               <span class="admin-badge-secret">CONSOLE D'ADMINISTRATION</span>
-              <span class="admin-badge-mode">ACCÈS DIRECT</span>
+              <span class="admin-badge-mode">LECTURE SEULE</span>
             </div>
-            <h1 class="admin-title">Historique des Drafts & Decks des Bots</h1>
+            <h1 class="admin-title">Historique des drafts et des decks</h1>
             <p class="admin-tagline">
-              Visualisez l'ensemble des sessions de draft complétées, examinez en détail les 8 decks
-              de la table (joueur humain et 7 bots) et auditez les rapports HTML 17Lands.
+              Consultez les huit decks de chaque table et les rapports HTML archivés.
             </p>
           </div>
         </div>
@@ -3193,669 +2452,9 @@
           </div>
         </div>
 
-        <!-- Section 4: Gestion des Tournois de Cube -->
-        <div class="admin-card">
-          <div class="admin-card-header">
-            <div class="ach-title-wrap">
-              <h2 class="ach-title">Gestion des Tournois de Cube</h2>
-            </div>
-            <span class="ach-badge">Archives & Administration</span>
-          </div>
-          <div class="table-responsive">
-            <table class="admin-drafts-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Nom du Tournoi</th>
-                  <th>Statut</th>
-                  <th>Format</th>
-                  <th>Participants</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admin-tournaments-tbody">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
     <!-- /view-admin -->
-
-    <!-- ==========================================================================
-         VIEW 7: DRAFT MULTI — SALON GLOBAL
-         ========================================================================== -->
-    <section class="app-view view-multi" id="view-multi" hidden style="display: none">
-      <div class="multi-page-container" id="multi-page">
-        <header class="multi-hero page-head">
-          <div>
-            <h1>Salon de draft multijoueur</h1>
-            <p>
-              Invitez vos amis par un lien, choisissez un chrono ou prenez votre temps. Les places
-              libres vont aux Friend-Bots, et un bot peut remplacer un joueur qui s'absente.
-            </p>
-          </div>
-          <span class="multi-status-pill" id="multi-lobby-status" aria-live="polite"
-            >Connexion…</span
-          >
-        </header>
-
-        <nav class="multi-salons" id="multi-salons" aria-label="Vos Salons" hidden></nav>
-        <p class="multi-feedback" id="multi-feedback" role="status" hidden></p>
-
-        <article class="multi-panel multi-draft-panel" id="multi-draft-panel" hidden>
-          <div class="multi-panel-heading">
-            <div>
-              <span class="multi-panel-step">VOTRE BOOSTER PRIVÉ</span>
-              <h2 id="multi-round-title">Pack 1 • Choix 1</h2>
-            </div>
-            <div class="multi-round-status">
-              <span class="multi-clock" id="multi-clock" role="timer" hidden></span>
-              <span class="multi-status-pill" id="multi-pool-count">0 carte</span>
-            </div>
-          </div>
-          <div class="multi-held" id="multi-held" role="status" hidden>
-            <p>Le bot remplaçant joue à votre place. Votre pool et votre siège vous attendent.</p>
-            <button class="multi-primary-btn" id="multi-reclaim-seat" type="button">
-              Reprendre la main
-            </button>
-          </div>
-          <p class="multi-waiting" id="multi-round-waiting" aria-live="polite"></p>
-          <div class="multi-absentees" id="multi-absentees"></div>
-          <div class="multi-booster-grid" id="multi-current-booster"></div>
-          <button class="multi-primary-btn" id="multi-confirm-pick" type="button" disabled>
-            Confirmer ce choix
-          </button>
-          <details class="multi-pool-drawer">
-            <summary>Votre pool drafté</summary>
-            <div class="multi-pool-grid" id="multi-drafted-pool"></div>
-          </details>
-          <button class="multi-danger-btn" id="multi-abandon-draft" type="button">
-            Abandonner et libérer le Salon
-          </button>
-          <section class="multi-deck-workshop" id="multi-deck-workshop" hidden>
-            <div class="multi-panel-heading">
-              <div>
-                <span class="multi-panel-step">CONSTRUCTEUR FINAL PARTAGÉ</span>
-                <h3>Votre Liste de 40 cartes</h3>
-              </div>
-              <span class="multi-status-pill" id="multi-deck-count">0 / 40</span>
-            </div>
-            <p class="multi-waiting" id="multi-deck-legality">
-              Demandez une première recommandation au Coach ou construisez votre liste.
-            </p>
-            <button class="multi-primary-btn" id="multi-recommend-deck" type="button">
-              Demander la meilleure liste au Coach
-            </button>
-            <div class="multi-coach-summary" id="multi-coach-summary" hidden>
-              <h4 id="multi-coach-strategy"></h4>
-              <p id="multi-coach-mana"></p>
-              <dl class="multi-radar" id="multi-coach-radar"></dl>
-              <div class="multi-reasons-grid">
-                <div>
-                  <strong>Inclusions clés</strong>
-                  <ul id="multi-included-reasons"></ul>
-                </div>
-                <div>
-                  <strong>Réserve structurante</strong>
-                  <ul id="multi-excluded-reasons"></ul>
-                </div>
-              </div>
-            </div>
-            <div class="multi-deck-grid">
-              <div>
-                <h4>Deck drafté</h4>
-                <div class="multi-card-list" id="multi-deck-cards"></div>
-              </div>
-              <div>
-                <h4>Réserve</h4>
-                <div class="multi-card-list" id="multi-sideboard-cards"></div>
-              </div>
-            </div>
-            <fieldset class="multi-basic-lands">
-              <legend>Terrains basiques</legend>
-              <label
-                >Plains <input id="multi-basic-Plains" type="number" min="0" max="40" value="0"
-              /></label>
-              <label
-                >Island <input id="multi-basic-Island" type="number" min="0" max="40" value="0"
-              /></label>
-              <label
-                >Swamp <input id="multi-basic-Swamp" type="number" min="0" max="40" value="0"
-              /></label>
-              <label
-                >Mountain <input id="multi-basic-Mountain" type="number" min="0" max="40" value="0"
-              /></label>
-              <label
-                >Forest <input id="multi-basic-Forest" type="number" min="0" max="40" value="0"
-              /></label>
-            </fieldset>
-            <label class="multi-field" for="multi-land-rationale">
-              <span>Explication si vous sortez de 16–18 terrains</span>
-              <input
-                id="multi-land-rationale"
-                type="text"
-                placeholder="Ex. courbe très basse et deux MDFC"
-              />
-            </label>
-            <div class="multi-deck-actions">
-              <button class="multi-secondary-btn" id="multi-analyze-deck" type="button">
-                Analyser ma sélection
-              </button>
-              <button class="multi-primary-btn" id="multi-finalize-deck" type="button" disabled>
-                Finaliser les 40 cartes
-              </button>
-            </div>
-            <div class="multi-export-actions" id="multi-export-actions" hidden>
-              <button class="multi-secondary-btn" id="multi-copy-export" type="button">
-                Copier pour MTGA
-              </button>
-              <button class="multi-secondary-btn" id="multi-print" type="button">
-                Imprimer le deck
-              </button>
-              <button class="multi-secondary-btn" id="multi-download-export" type="button">
-                Télécharger .txt
-              </button>
-              <button class="multi-secondary-btn" id="multi-copy-tournament-export" type="button">
-                Copier pour tournoi
-              </button>
-              <button
-                class="multi-secondary-btn"
-                id="multi-download-tournament-export"
-                type="button"
-              >
-                Télécharger pour tournoi
-              </button>
-              <button class="multi-primary-btn" id="multi-create-tournament" type="button">
-                Créer le tournoi
-              </button>
-            </div>
-          </section>
-        </article>
-
-        <div class="multi-lobby-grid" id="multi-lobby-grid">
-          <article class="multi-panel" id="multi-join-panel">
-            <span class="multi-panel-step">01 • REJOINDRE</span>
-            <h2>Entrez dans le Salon</h2>
-            <label class="multi-field" for="multi-player-name">
-              <span>Votre nom</span>
-              <input
-                id="multi-player-name"
-                type="text"
-                maxlength="40"
-                autocomplete="nickname"
-                placeholder="Ex. Alice"
-              />
-            </label>
-            <label class="multi-field" for="multi-cube-select">
-              <span>Cube du prochain draft</span>
-              <select id="multi-cube-select">
-                <option value="titou_tribal">Titou — Tribal & Chromatic</option>
-                <option value="nico_candyshop">Nico — Vintage Candyshop</option>
-                <option value="hugues_pauper" disabled>Hugues — Pauper (354/360 cartes)</option>
-                <option value="cedric_cube">Cédric — High Power</option>
-                <option value="papayou_cube">Papayou Cube — Powered Vintage</option>
-                <option value="titou_arena_peasant_plus">Titou — Arena Peasant+</option>
-              </select>
-            </label>
-            <label class="multi-field" for="multi-clock-select">
-              <span>Temps par choix</span>
-              <select id="multi-clock-select">
-                <option value="">Sans chrono</option>
-                <option value="45">45 secondes</option>
-                <option value="60">1 minute</option>
-                <option value="90">1 minute 30</option>
-                <option value="120">2 minutes</option>
-              </select>
-            </label>
-            <button class="multi-primary-btn" id="multi-join-btn" type="button">
-              Rejoindre le draft
-            </button>
-            <details class="multi-resume-import">
-              <summary>J'ai déjà un code de reprise</summary>
-              <div class="multi-resume-row">
-                <input
-                  id="multi-import-code"
-                  type="text"
-                  autocomplete="off"
-                  placeholder="Collez votre code privé"
-                />
-                <button id="multi-import-resume" class="multi-secondary-btn" type="button">
-                  Reprendre
-                </button>
-              </div>
-            </details>
-          </article>
-
-          <article class="multi-panel multi-table-panel">
-            <div class="multi-panel-heading">
-              <div>
-                <span class="multi-panel-step">02 • LA TABLE</span>
-                <h2 id="multi-cube-name">Chargement du cube…</h2>
-              </div>
-              <span class="multi-lock-label" id="multi-cube-lock">Synchronisation…</span>
-            </div>
-            <p class="multi-salon-clock" id="multi-salon-clock"></p>
-            <p class="multi-waiting" id="multi-cube-list" hidden></p>
-            <ol class="multi-seats" id="multi-participants" aria-label="Les huit sièges"></ol>
-            <p class="multi-waiting" id="multi-waiting-message" aria-live="polite">
-              Chargement du Salon…
-            </p>
-            <div class="multi-invite" id="multi-invite" hidden>
-              <label for="multi-invite-link">Lien d'invitation</label>
-              <div class="multi-resume-row">
-                <input id="multi-invite-link" type="text" readonly />
-                <button id="multi-copy-invite" class="multi-secondary-btn" type="button">
-                  Copier le lien
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <details class="multi-panel multi-open-salon" id="multi-open-salon">
-          <summary>Ouvrir un Salon privé</summary>
-          <p>
-            Une table à part, avec son cube et son lien d'invitation. Plusieurs drafts peuvent se
-            jouer en même temps.
-          </p>
-          <form id="multi-open-salon-form">
-            <label class="multi-field" for="multi-salon-name">
-              <span>Votre nom</span>
-              <input
-                id="multi-salon-name"
-                type="text"
-                maxlength="40"
-                autocomplete="nickname"
-                required
-              />
-            </label>
-            <label class="multi-field" for="multi-salon-cube">
-              <span>Cube</span>
-              <select id="multi-salon-cube"></select>
-            </label>
-            <label class="multi-field" for="multi-salon-seconds">
-              <span>Temps par choix</span>
-              <select id="multi-salon-seconds"></select>
-            </label>
-            <button class="multi-primary-btn" id="multi-open-salon-btn" type="submit">
-              Ouvrir le Salon
-            </button>
-          </form>
-        </details>
-
-        <article class="multi-panel multi-resume-panel" id="multi-resume-panel" hidden>
-          <div>
-            <span class="multi-panel-step">VOTRE ACCÈS PRIVÉ</span>
-            <h2>Gardez ce code pour retrouver votre siège</h2>
-            <p>
-              Ne le partagez qu'avec vous-même : le pseudo seul ne permet jamais de reprendre un
-              siège.
-            </p>
-          </div>
-          <div class="multi-resume-actions">
-            <button id="multi-ready-btn" class="multi-primary-btn" type="button">
-              Je suis prêt
-            </button>
-            <button id="multi-leave-btn" class="multi-secondary-btn" type="button">
-              Quitter le Salon
-            </button>
-            <div class="multi-resume-row">
-              <input
-                id="multi-resume-code"
-                type="text"
-                readonly
-                aria-label="Accès de reprise privé"
-              />
-              <button id="multi-copy-resume" class="multi-secondary-btn" type="button">
-                Copier le code
-              </button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-    <!-- /view-multi -->
-
-    <section class="app-view view-deck-lab" id="view-deck-lab" hidden style="display: none">
-      <div class="deck-lab-container">
-        <header class="deck-lab-header page-head">
-          <h1>Rate my deck · Pimp my deck</h1>
-          <p>
-            Collez une liste MTGA ou importez une photo, corrigez les cartes reconnues, puis lancez
-            l'analyse.
-          </p>
-        </header>
-        <div class="deck-lab-layout">
-          <section class="deck-lab-panel" aria-labelledby="deck-lab-input-title">
-            <h2 id="deck-lab-input-title">Votre liste</h2>
-            <label for="deck-lab-cube">Cube de référence</label>
-            <select id="deck-lab-cube" required>
-              <option value="">Chargement des cubes…</option>
-            </select>
-            <label for="deck-lab-text">Liste MTGA</label>
-            <textarea
-              id="deck-lab-text"
-              rows="14"
-              spellcheck="false"
-              placeholder="Deck&#10;1 Lightning Bolt&#10;…&#10;17 Mountain"
-            ></textarea>
-            <p id="deck-lab-count" class="deck-lab-hint">
-              Rate : jusqu'à 40 cartes, terrains de base manquants ajoutés virtuellement. Pimp : au
-              moins 22 cartes hors terrain parmi 45 cartes non basiques maximum, terrains adaptés au
-              deck.
-            </p>
-            <div id="deck-lab-photo-review" hidden>
-              <p>
-                La reconnaissance peut être incomplète. Corrigez les noms et les quantités dans la
-                liste MTGA.
-              </p>
-              <div id="deck-lab-unverified"></div>
-              <label
-                ><input id="deck-lab-photo-confirm" type="checkbox" /> J'ai vérifié et corrigé la
-                liste issue de la photo.</label
-              >
-            </div>
-            <div class="deck-lab-actions">
-              <button type="button" class="deck-lab-photo-button" id="deck-lab-photo-trigger">
-                Importer une photo
-              </button>
-              <input id="deck-lab-photo" type="file" accept="image/*" tabindex="-1" />
-              <button type="button" id="deck-lab-print">Imprimer la liste et la réserve</button>
-              <button type="button" id="deck-lab-rate">Rate my deck</button>
-              <button type="button" id="deck-lab-pimp">Pimp my deck</button>
-            </div>
-            <p id="deck-lab-status" role="status" aria-live="polite"></p>
-          </section>
-          <section class="deck-lab-panel" aria-labelledby="deck-lab-result-title">
-            <h2 id="deck-lab-result-title">Analyse</h2>
-            <div id="deck-lab-result" aria-live="polite">
-              <p>Ajoutez votre liste pour afficher la note et les cartes à garder ou à écarter.</p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         VIEW 8: GESTION DE TOURNOIS
-         ========================================================================== -->
-    <section class="app-view view-tournaments" id="view-tournaments" hidden style="display: none">
-      <div class="tournament-page-container">
-        <header class="tournament-page-header page-head">
-          <div>
-            <h1>Tournois Cube</h1>
-            <p>
-              Préparez les joueurs et leurs decks, choisissez le cube, puis retrouvez chaque tournoi
-              dans son historique.
-            </p>
-          </div>
-          <button class="tournament-primary-button" id="tournament-new-btn" type="button">
-            Nouveau tournoi
-          </button>
-        </header>
-
-        <div class="tournament-feedback" id="tournament-feedback" role="status" hidden>
-          <span id="tournament-feedback-message"></span>
-          <button class="tournament-secondary-button" id="tournament-reload" type="button" hidden>
-            Recharger
-          </button>
-        </div>
-        <div class="tournament-loading" id="tournament-loading" role="status" hidden>
-          Chargement des tournois…
-        </div>
-
-        <div class="tournament-workspace" id="tournament-workspace" aria-busy="false">
-          <aside
-            class="tournament-panel tournament-history"
-            aria-labelledby="tournament-history-title"
-          >
-            <div class="tournament-panel-heading">
-              <div>
-                <span class="tournament-panel-eyebrow">Archives</span>
-                <h2 id="tournament-history-title">Historique</h2>
-              </div>
-            </div>
-            <div class="tournament-empty-state" id="tournament-empty-state" hidden>
-              Aucun tournoi pour le moment. Créez la prochaine soirée Cube.
-            </div>
-            <div class="tournament-history-list" id="tournament-history-list"></div>
-          </aside>
-
-          <main class="tournament-main-column">
-            <section
-              class="tournament-panel tournament-create-panel"
-              id="tournament-create-panel"
-              hidden
-            >
-              <div class="tournament-panel-heading">
-                <div>
-                  <span class="tournament-panel-eyebrow">Étape 1</span>
-                  <h2>Créer le tournoi</h2>
-                </div>
-              </div>
-              <form class="tournament-create-form" id="tournament-create-form">
-                <label class="tournament-field" for="tournament-create-cube">
-                  <span>Cube</span>
-                  <select id="tournament-create-cube">
-                    <option value="">Choisir un cube</option>
-                  </select>
-                </label>
-                <label class="tournament-field tournament-field-grow" for="tournament-create-name">
-                  <span>Nom du tournoi</span>
-                  <input
-                    id="tournament-create-name"
-                    type="text"
-                    maxlength="120"
-                    placeholder="ex: Cube titou's tribal du 22/09/26"
-                    required
-                  />
-                </label>
-                <div class="tournament-form-actions">
-                  <button
-                    class="tournament-secondary-button"
-                    id="tournament-create-cancel"
-                    type="button"
-                  >
-                    Annuler
-                  </button>
-                  <button
-                    class="tournament-primary-button"
-                    id="tournament-create-submit"
-                    type="submit"
-                  >
-                    Créer
-                  </button>
-                </div>
-              </form>
-            </section>
-
-            <section class="tournament-panel tournament-editor" id="tournament-editor" hidden>
-              <div class="tournament-panel-heading">
-                <div>
-                  <span class="tournament-panel-eyebrow">Configuration</span>
-                  <h2 id="tournament-editor-title">Tournoi</h2>
-                  <span class="tournament-editor-date" id="tournament-editor-date"></span>
-                </div>
-                <div class="tournament-heading-actions">
-                  <span
-                    class="tournament-status tournament-status-preparation"
-                    id="tournament-current-status"
-                    >Préparation</span
-                  >
-                  <button
-                    class="tournament-secondary-button"
-                    id="tournament-print-decks"
-                    type="button"
-                    title="Envoyer tous les decks à l'impression, sans les terrains de base"
-                    hidden
-                  >
-                    Imprimer les decks
-                  </button>
-                  <button
-                    class="tournament-cancel-button"
-                    id="tournament-cancel-btn"
-                    type="button"
-                    title="Annuler définitivement ce tournoi"
-                  >
-                    Annuler le tournoi
-                  </button>
-                </div>
-              </div>
-
-              <form id="tournament-setup-form">
-                <div class="tournament-settings-grid">
-                  <label class="tournament-field">
-                    <span>Cube</span>
-                    <select id="tournament-cube" required>
-                      <option value="">Choisir un cube</option>
-                    </select>
-                  </label>
-                  <label class="tournament-field">
-                    <span>Nom</span>
-                    <input id="tournament-name" type="text" maxlength="120" required />
-                  </label>
-                  <label class="tournament-field">
-                    <span>Format</span>
-                    <select id="tournament-format" required>
-                      <option value="swiss">Rondes suisses</option>
-                      <option value="round-robin">Toutes rondes</option>
-                    </select>
-                  </label>
-                  <label class="tournament-field">
-                    <span>Nombre de rondes</span>
-                    <input
-                      id="tournament-round-count"
-                      type="number"
-                      min="1"
-                      max="31"
-                      value="3"
-                      required
-                    />
-                  </label>
-                </div>
-
-                <div class="tournament-players-heading">
-                  <div>
-                    <span class="tournament-panel-eyebrow">Participants</span>
-                    <h3>Joueurs et decks</h3>
-                  </div>
-                  <button
-                    class="tournament-secondary-button"
-                    id="tournament-add-player"
-                    type="button"
-                  >
-                    Ajouter un joueur
-                  </button>
-                </div>
-                <div class="tournament-player-list" id="tournament-player-list"></div>
-                <div class="tournament-form-actions tournament-form-actions-end">
-                  <button
-                    class="tournament-secondary-button"
-                    id="tournament-start"
-                    type="button"
-                    hidden
-                  >
-                    Lancer le tournoi
-                  </button>
-                  <button
-                    class="tournament-primary-button"
-                    id="tournament-setup-submit"
-                    type="submit"
-                  >
-                    Enregistrer la configuration
-                  </button>
-                </div>
-              </form>
-
-              <section class="tournament-round-view" id="tournament-round-view" hidden>
-                <div class="tournament-round-heading">
-                  <div>
-                    <span class="tournament-panel-eyebrow">Appariements</span>
-                    <h3 id="tournament-round-title">Ronde</h3>
-                  </div>
-                  <div class="tournament-round-actions">
-                    <button
-                      class="tournament-primary-button"
-                      id="tournament-next-round"
-                      type="button"
-                    >
-                      Ronde suivante
-                    </button>
-                    <button
-                      class="tournament-primary-button"
-                      id="tournament-complete"
-                      type="button"
-                      hidden
-                    >
-                      Finaliser le tournoi
-                    </button>
-                  </div>
-                </div>
-                <div
-                  class="tournament-table-list"
-                  id="tournament-table-list"
-                  aria-label="Tables de la ronde"
-                ></div>
-
-                <div class="tournament-participant-actions" id="tournament-participant-actions">
-                  <div class="tournament-standings-heading">
-                    <div>
-                      <span class="tournament-panel-eyebrow">Présences</span>
-                      <h3>Abandons</h3>
-                    </div>
-                  </div>
-                  <div id="tournament-drop-list"></div>
-                </div>
-
-                <div class="tournament-key-cards-section">
-                  <div class="tournament-standings-heading">
-                    <div>
-                      <span class="tournament-panel-eyebrow">Decks</span>
-                      <h3>Cartes clés</h3>
-                    </div>
-                  </div>
-                  <p class="tournament-section-help">
-                    Recherchez uniquement dans le Snapshot verrouillé du tournoi.
-                  </p>
-                  <div id="tournament-key-card-list"></div>
-                </div>
-
-                <div class="tournament-standings-heading">
-                  <span class="tournament-panel-eyebrow">Classement</span>
-                  <h3>Après la dernière ronde terminée</h3>
-                </div>
-                <div class="tournament-standings-scroll">
-                  <table class="tournament-standings">
-                    <thead>
-                      <tr>
-                        <th scope="col">Rang</th>
-                        <th scope="col">Joueur</th>
-                        <th scope="col">Deck</th>
-                        <th scope="col">Pts</th>
-                        <th scope="col">OMW%</th>
-                        <th scope="col">GWP%</th>
-                        <th scope="col">OGW%</th>
-                      </tr>
-                    </thead>
-                    <tbody id="tournament-standings-body"></tbody>
-                  </table>
-                </div>
-              </section>
-            </section>
-
-            <section class="tournament-panel tournament-welcome" id="tournament-welcome">
-              <h2>Préparez votre prochaine table</h2>
-              <p>
-                Créez un tournoi ou rouvrez-en un depuis l'historique pour retrouver les joueurs et
-                leurs archétypes.
-              </p>
-            </section>
-          </main>
-        </div>
-      </div>
-    </section>
 
     <!-- ==========================================================================
          VIEW 10: PROXIES & SCANS HD (Base de scans Classique + Originale Populaire FR)
@@ -4671,239 +3270,6 @@
       </div>
       <div class="proxy-print-sheets-container" id="proxy-print-sheets-container"></div>
     </div>
-    <!-- /view-tournaments -->
-
-    <!-- Tournament Deck Viewer & Editor Modal -->
-    <div class="modal-backdrop" id="tournament-deck-modal-backdrop" hidden>
-      <div
-        class="card-modal tournament-deck-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="tournament-deck-modal-title"
-      >
-        <button
-          class="modal-close-btn"
-          id="tournament-deck-close-btn"
-          type="button"
-          aria-label="Fermer la vue du deck"
-        >
-          ✕
-        </button>
-        <div class="tournament-deck-modal-body">
-          <div class="tournament-deck-modal-header">
-            <div>
-              <span class="tournament-panel-eyebrow" id="tournament-deck-player-name">Joueur</span>
-              <h2 id="tournament-deck-modal-title">Deck du tournoi</h2>
-            </div>
-            <div class="tournament-deck-modal-stats" id="tournament-deck-modal-stats">
-              <span class="tournament-deck-badge" id="tournament-deck-total-count">0 cartes</span>
-            </div>
-          </div>
-
-          <div class="tournament-deck-editor-toolbar" id="tournament-deck-editor-toolbar">
-            <div class="tournament-deck-archetype-edit">
-              <label>
-                <span>Nom de l'archétype</span>
-                <input
-                  type="text"
-                  id="tournament-deck-archetype-input"
-                  placeholder="Aggro Boros"
-                  maxlength="120"
-                />
-              </label>
-            </div>
-            <div class="tournament-deck-add-card">
-              <label>
-                <span>Ajouter une carte du Cube</span>
-                <input
-                  type="search"
-                  id="tournament-deck-add-search"
-                  placeholder="Nom de carte (ex: Lightning Bolt)"
-                />
-              </label>
-              <div
-                class="tournament-deck-search-results"
-                id="tournament-deck-search-results"
-                hidden
-              ></div>
-            </div>
-          </div>
-
-          <section class="tournament-deck-mtga-panel" aria-labelledby="tournament-deck-mtga-title">
-            <h3 id="tournament-deck-mtga-title">Liste MTGA du maindeck</h3>
-            <p>
-              Corrigez la liste reconnue sur la photo, ou collez un export Arena / Draft
-              multijoueur. Le sideboard sera signalé et ignoré.
-            </p>
-            <label for="tournament-deck-mtga-text">Texte du deck</label>
-            <textarea
-              id="tournament-deck-mtga-text"
-              rows="8"
-              spellcheck="false"
-              placeholder="Deck&#10;1 Karakas&#10;8 Plains"
-            ></textarea>
-            <div class="tournament-deck-mtga-actions">
-              <button
-                type="button"
-                class="tournament-secondary-button"
-                id="tournament-deck-mtga-apply"
-              >
-                Appliquer la liste
-              </button>
-              <button
-                type="button"
-                class="tournament-secondary-button"
-                id="tournament-deck-mtga-copy"
-              >
-                Copier MTGA
-              </button>
-              <button
-                type="button"
-                class="tournament-secondary-button"
-                id="tournament-deck-mtga-download"
-              >
-                Télécharger .txt
-              </button>
-              <button type="button" class="tournament-secondary-button" id="tournament-deck-print">
-                Imprimer ce deck
-              </button>
-            </div>
-            <p
-              id="tournament-deck-mtga-status"
-              class="tournament-deck-mtga-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </section>
-
-          <!-- 17Lands Mana Curve Columns View -->
-          <div class="tournament-deck-17lands-wrap">
-            <div id="tournament-deck-17lands-target"></div>
-          </div>
-
-          <!-- Basic lands adjusters -->
-          <div class="tournament-deck-lands-panel" id="tournament-deck-lands-panel">
-            <span class="tournament-deck-lands-title">Terrains de base :</span>
-            <div class="tournament-deck-lands-controls">
-              <div class="tournament-land-stepper" data-land="Plains">
-                <span class="tournament-land-label">Plaine</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="minus"
-                  aria-label="Moins de Plaines"
-                >
-                  −
-                </button>
-                <span class="tournament-land-qty" data-land-qty="Plains">0</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="plus"
-                  aria-label="Plus de Plaines"
-                >
-                  +
-                </button>
-              </div>
-              <div class="tournament-land-stepper" data-land="Island">
-                <span class="tournament-land-label">Île</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="minus"
-                  aria-label="Moins d'Îles"
-                >
-                  −
-                </button>
-                <span class="tournament-land-qty" data-land-qty="Island">0</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="plus"
-                  aria-label="Plus d'Îles"
-                >
-                  +
-                </button>
-              </div>
-              <div class="tournament-land-stepper" data-land="Swamp">
-                <span class="tournament-land-label">Marais</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="minus"
-                  aria-label="Moins de Marais"
-                >
-                  −
-                </button>
-                <span class="tournament-land-qty" data-land-qty="Swamp">0</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="plus"
-                  aria-label="Plus de Marais"
-                >
-                  +
-                </button>
-              </div>
-              <div class="tournament-land-stepper" data-land="Mountain">
-                <span class="tournament-land-label">Montagne</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="minus"
-                  aria-label="Moins de Montagnes"
-                >
-                  −
-                </button>
-                <span class="tournament-land-qty" data-land-qty="Mountain">0</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="plus"
-                  aria-label="Plus de Montagnes"
-                >
-                  +
-                </button>
-              </div>
-              <div class="tournament-land-stepper" data-land="Forest">
-                <span class="tournament-land-label">Forêt</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="minus"
-                  aria-label="Moins de Forêts"
-                >
-                  −
-                </button>
-                <span class="tournament-land-qty" data-land-qty="Forest">0</span>
-                <button
-                  type="button"
-                  class="tournament-land-btn"
-                  data-land-action="plus"
-                  aria-label="Plus de Forêts"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="tournament-deck-modal-actions">
-            <button
-              type="button"
-              class="tournament-secondary-button"
-              id="tournament-deck-cancel-btn"
-            >
-              Fermer
-            </button>
-            <button type="button" class="tournament-primary-button" id="tournament-deck-save-btn">
-              Valider le deck
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Deck Review Modal for Leaderboard Entries -->
     <div class="modal-backdrop" id="deck-review-backdrop" hidden>
       <div
@@ -5315,16 +3681,13 @@
       </div>
     </div>
 
-    <!-- Realtime Live Toast Container (Effet WHAOU) -->
-    <div id="live-activity-toast-container" class="live-toast-container" aria-live="polite"></div>
-
-    <!-- Modal Showcase de Deck Partageable (Effet WHAOU) -->
+    <!-- Deck partagé -->
     <div id="deck-showcase-modal" class="deck-modal-backdrop" hidden>
       <div class="deck-modal-card">
         <div class="deck-modal-header">
           <div class="dmh-title-wrap">
             <div>
-              <h2 class="dmh-title" id="deck-modal-player-title">Deck Showcase</h2>
+              <h2 class="dmh-title" id="deck-modal-player-title">Deck partagé</h2>
               <span class="dmh-subtitle" id="deck-modal-subtitle"
                 >Les Magiciens • Cube Digital Extended Universe</span
               >

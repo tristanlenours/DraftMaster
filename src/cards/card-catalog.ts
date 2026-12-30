@@ -12,7 +12,7 @@ import {
   type MasterCatalogCard,
   type MasterCardCatalog,
 } from "./types.ts";
-import type { MtGColor } from "../domain/coaching/types.ts";
+import type { MtGColor } from "./types.ts";
 
 export type CatalogErrorCode =
   | "INVALID_JSON"

@@ -16,89 +16,11 @@ import {
 import { CUBE_CONFIGS } from "./cube-config.js";
 import { initGuildCubes, loadGuildCubes } from "./guild-cubes.js";
 import { renderCubesPage, selectCube } from "./cubes-view.js";
-import { initDeckLabView } from "./deck-lab.js";
-import { initSupabaseRealtime } from "./leaderboard.js";
-import { deactivateMultiplayerDraftView, initMultiplayerDraftView } from "./multiplayer-draft.js";
 import { loadAndRenderLeaderboard, openDeckReviewModal } from "./records-view.js";
-import { SoloDraftController, openDeckShowcaseModal } from "./solo-draft.js";
-import { initTournamentManagementView, queueTournament } from "./tournaments.js";
-import { refreshWorkshop, workshop } from "./cube-workshop.js";
+import { openDeckShowcaseModal } from "./deck-showcase.js";
+import { refreshWorkshop } from "./cube-workshop.js";
 import { queuePrintCard } from "./proxy-transfer.js";
 import { initProxyStudioView } from "./proxy-studio.js";
-
-// Solo Draft & Leaderboard State
-let soloDraftCtrl = null;
-
-function initSoloDraft() {
-  soloDraftCtrl = new SoloDraftController(
-    {
-      lobbyStage: document.getElementById("draft-lobby-stage"),
-      arenaStage: document.getElementById("draft-arena-stage"),
-      deckStage: document.getElementById("draft-deckbuilder-stage"),
-      resultStage: document.getElementById("draft-result-stage"),
-
-      playerNameInput: document.getElementById("draft-player-name"),
-      startBtn: document.getElementById("start-solo-draft-btn"),
-
-      hudPlayerBadge: document.getElementById("hud-player-badge"),
-      hudPackNumber: document.getElementById("hud-pack-num"),
-      hudPickNumber: document.getElementById("hud-pick-num"),
-      hudDirection: document.getElementById("hud-direction"),
-      hudProgressBar: document.getElementById("hud-progress-fill"),
-      arenaTimer: document.getElementById("arena-timer"),
-      confirmPickBtn: document.getElementById("draft-confirm-pick-btn"),
-      boosterGrid: document.getElementById("draft-booster-grid"),
-      poolContainer: document.getElementById("draft-pool-container"),
-      poolCountBadge: document.getElementById("pool-count-badge"),
-      coachAdviceBtn: document.getElementById("draft-coach-advice-btn"),
-      coachAdviceBox: document.getElementById("arena-coach-advice-box"),
-      coachAdviceContent: document.getElementById("coach-advice-content"),
-      coachAdviceCloseBtn: document.getElementById("coach-advice-close-btn"),
-      arenaHomologatedBadge: document.getElementById("arena-homologated-badge"),
-
-      deckSpellsCounter: document.getElementById("deck-spells-counter"),
-      totalLandsBadge: document.getElementById("total-lands-badge"),
-      deckTimer: document.getElementById("deck-timer"),
-      deckAiRecommendBtn: document.getElementById("deck-ai-recommend-btn"),
-      deckAiBanner: document.getElementById("deckbuilder-ai-banner"),
-      deckAiBannerText: document.getElementById("deckbuilder-ai-banner-text"),
-      maindeckContainer: document.getElementById("deck-maindeck-container"),
-      sideboardContainer: document.getElementById("deck-sideboard-container"),
-      autoLandsBtn: document.getElementById("auto-calculate-lands-btn"),
-      landRationale: document.getElementById("solo-land-rationale"),
-      validateDeckBtn: document.getElementById("draft-validate-deck-btn"),
-
-      abandonBtn: document.getElementById("draft-abandon-btn"),
-      deckAbandonBtn: document.getElementById("deck-abandon-btn"),
-
-      resultHighScoreBanner: document.getElementById("result-highscore-banner"),
-      resultScoreVal: document.getElementById("result-score-val"),
-      resultScoreGrade: document.getElementById("result-score-grade"),
-      resultArchetypeLabel: document.getElementById("result-archetype-label"),
-      resultArchetypeDesc: document.getElementById("result-archetype-desc"),
-      resultRankBadge: document.getElementById("result-rank-badge"),
-      resultChronoText: document.getElementById("result-chrono-text"),
-      resultStrengthsList: document.getElementById("result-strengths-list"),
-      resultWeaknessesList: document.getElementById("result-weaknesses-list"),
-      resultSeatsGrid: document.getElementById("result-seats-comparison-grid"),
-      openWalkthroughBtn: document.getElementById("btn-open-walkthrough-report"),
-      openBoostersBtn: document.getElementById("btn-open-boosters-report"),
-      goToRecordsBtn: document.getElementById("btn-go-to-records"),
-      restartBtn: document.getElementById("btn-restart-draft"),
-    },
-    {
-      onNavigateToRecords: () => navigateTo("records"),
-      getCardLanguage: () => state.cardLanguage,
-      getCubeKey: () => state.activeCubeKey,
-      getPractice: () => {
-        const check = document.getElementById("solo-use-workshop");
-        return check.checked
-          ? { workshopBase: check.dataset.base, workshopRevision: Number(check.dataset.revision) }
-          : {};
-      },
-    },
-  );
-}
 
 function syncLanguageControls() {
   const isFr = state.cardLanguage === "FR";
@@ -122,7 +44,6 @@ function setGlobalCardLanguage(language) {
   refreshDailyPick();
   refreshQuiz();
   refreshMatches();
-  soloDraftCtrl?.setCardLanguage(state.cardLanguage);
   if (state.selectedDeckReview && elements.deckReviewBackdrop?.classList.contains("is-open")) {
     openDeckReviewModal(state.selectedDeckReview);
   }
@@ -139,15 +60,14 @@ async function initApp() {
   }
   syncLanguageControls();
   setupEventListeners();
-  initSoloDraft();
   initAuthControls();
-  initWhaouFeatures();
   await loadGuildCubes();
   await loadData();
   initGuildCubes(navigateTo);
   initHomeView(navigateTo);
   // The router renders the requested view. Avoid building two hidden card lists at startup.
   initRouter();
+  openSharedDeck();
 }
 
 async function initAuthControls() {
@@ -170,20 +90,10 @@ async function initAuthControls() {
     if (res.ok) {
       const data = await res.json();
       if (data.protectionEnabled && data.authenticated) {
+        elements.navBtnAdmin.hidden = false;
+        elements.mobileNavAdmin.hidden = false;
         if (btnLogout) btnLogout.style.display = "inline-flex";
         if (btnLogoutMobile) btnLogoutMobile.style.display = "flex";
-      }
-      // The server puts the account's name at every table: show it, without letting it be typed.
-      if (data.playerName) {
-        for (const id of ["draft-player-name", "multi-player-name", "multi-salon-name"]) {
-          const field = document.getElementById(id);
-          if (!field) continue;
-          field.value = data.playerName;
-          field.readOnly = true;
-          field.title = "Nom de votre compte, à changer dans Mes matchs.";
-        }
-        const seat = document.getElementById("preview-human-name");
-        if (seat) seat.textContent = data.playerName;
       }
     }
   } catch {
@@ -191,15 +101,7 @@ async function initAuthControls() {
   }
 }
 
-function initWhaouFeatures() {
-  // 1. Abonnement Supabase Realtime
-  initSupabaseRealtime(() => {
-    if (state.currentView === "records") {
-      loadAndRenderLeaderboard();
-    }
-  });
-
-  // 2. Consultation d'un deck via lien partagé ?deck=<id>
+function openSharedDeck() {
   const urlParams = new URLSearchParams(window.location.search);
   const deckParam = urlParams.get("deck");
   if (deckParam) {
@@ -214,7 +116,33 @@ function initWhaouFeatures() {
   }
 }
 
-// Router & SPA View Management
+const routes = {
+  home: "/",
+  cards: "/cards",
+  cubes: "/cubes",
+  bots: "/bots",
+  records: "/records",
+  admin: "/admin",
+  pick: "/pick",
+  quiz: "/quiz",
+  matches: "/matchs",
+  proxies: "/proxies",
+};
+
+function routeFromLocation() {
+  const { pathname, hash } = window.location;
+  const anchor = hash.toLowerCase().replace(/^#\/?/, "/");
+  const legacy = /^\/(draft|multi|tournaments|deck-lab)(?:\/|[?]|$)/;
+  if (legacy.test(pathname) || legacy.test(anchor)) {
+    window.history.replaceState({ view: "home" }, "", "/");
+    return "home";
+  }
+  return (
+    Object.keys(routes).find((key) => key !== "home" && [pathname, anchor].includes(routes[key])) ??
+    "home"
+  );
+}
+
 export function navigateTo(viewName, cubeKey = null) {
   if (cubeKey) {
     state.activeCubeKey = cubeKey;
@@ -222,18 +150,6 @@ export function navigateTo(viewName, cubeKey = null) {
     if (elements.cubeSelect) elements.cubeSelect.value = cubeKey;
   }
 
-  // Si l'utilisateur quitte le draft vers une autre section du menu (ex: les cubes, home, records...), on termine et réinitialise le draft
-  if (
-    soloDraftCtrl &&
-    viewName !== "draft" &&
-    (soloDraftCtrl.status === "drafting" || soloDraftCtrl.status === "deckbuilding")
-  ) {
-    soloDraftCtrl.abandonDraft();
-  }
-
-  if (state.currentView === "multi" && viewName !== "multi") {
-    deactivateMultiplayerDraftView();
-  }
   stopVoices();
   state.currentView = viewName;
 
@@ -241,28 +157,23 @@ export function navigateTo(viewName, cubeKey = null) {
   elements.navBtnCubes?.classList.toggle("active", viewName === "cubes");
   elements.navBtnCards?.classList.toggle("active", viewName === "cards");
   elements.navBtnBots?.classList.toggle("active", viewName === "bots");
-  elements.navBtnDraft?.classList.toggle("active", viewName === "draft");
+  elements.navBtnAdmin?.classList.toggle("active", viewName === "admin");
+  elements.mobileNavAdmin?.classList.toggle("active", viewName === "admin");
+  elements.mobileNavHome?.classList.toggle("active", viewName === "home");
   elements.navBtnRecords?.classList.toggle("active", viewName === "records");
   elements.navBtnPick?.classList.toggle("active", viewName === "pick");
   elements.navBtnQuiz?.classList.toggle("active", viewName === "quiz");
   elements.navBtnMatches?.classList.toggle("active", viewName === "matches");
-  elements.navBtnMulti?.classList.toggle("active", viewName === "multi");
-  elements.navBtnTournaments?.classList.toggle("active", viewName === "tournaments");
-  elements.navBtnDeckLab?.classList.toggle("active", viewName === "deck-lab");
   elements.navBtnProxies?.classList.toggle("active", viewName === "proxies");
 
   // Header active tabs (Mobile Drawer)
   elements.mobileNavCubes?.classList.toggle("active", viewName === "cubes");
   elements.mobileNavCards?.classList.toggle("active", viewName === "cards");
   elements.mobileNavBots?.classList.toggle("active", viewName === "bots");
-  elements.mobileNavDraft?.classList.toggle("active", viewName === "draft");
   elements.mobileNavRecords?.classList.toggle("active", viewName === "records");
   elements.mobileNavPick?.classList.toggle("active", viewName === "pick");
   elements.mobileNavQuiz?.classList.toggle("active", viewName === "quiz");
   elements.mobileNavMatches?.classList.toggle("active", viewName === "matches");
-  elements.mobileNavMulti?.classList.toggle("active", viewName === "multi");
-  elements.mobileNavTournaments?.classList.toggle("active", viewName === "tournaments");
-  elements.mobileNavDeckLab?.classList.toggle("active", viewName === "deck-lab");
   elements.mobileNavProxies?.classList.toggle("active", viewName === "proxies");
 
   // Show/Hide Views
@@ -281,10 +192,6 @@ export function navigateTo(viewName, cubeKey = null) {
   if (elements.viewBots) {
     elements.viewBots.hidden = viewName !== "bots";
     elements.viewBots.style.display = viewName === "bots" ? "block" : "none";
-  }
-  if (elements.viewDraft) {
-    elements.viewDraft.hidden = viewName !== "draft";
-    elements.viewDraft.style.display = viewName === "draft" ? "block" : "none";
   }
   if (elements.viewRecords) {
     elements.viewRecords.hidden = viewName !== "records";
@@ -306,47 +213,18 @@ export function navigateTo(viewName, cubeKey = null) {
     elements.viewMatches.hidden = viewName !== "matches";
     elements.viewMatches.style.display = viewName === "matches" ? "block" : "none";
   }
-  if (elements.viewMulti) {
-    elements.viewMulti.hidden = viewName !== "multi";
-    elements.viewMulti.style.display = viewName === "multi" ? "block" : "none";
-  }
-  if (elements.viewTournaments) {
-    elements.viewTournaments.hidden = viewName !== "tournaments";
-    elements.viewTournaments.style.display = viewName === "tournaments" ? "block" : "none";
-  }
-  if (elements.viewDeckLab) {
-    elements.viewDeckLab.hidden = viewName !== "deck-lab";
-    elements.viewDeckLab.style.display = viewName === "deck-lab" ? "block" : "none";
-  }
   if (elements.viewProxies) {
     elements.viewProxies.hidden = viewName !== "proxies";
     elements.viewProxies.style.display = viewName === "proxies" ? "block" : "none";
   }
 
-  // URL routing
-  let targetPath = "/";
-  if (viewName === "cards") targetPath = "/cards";
-  else if (viewName === "cubes") targetPath = "/cubes";
-  else if (viewName === "bots") targetPath = "/bots";
-  else if (viewName === "draft") targetPath = "/draft";
-  else if (viewName === "records") targetPath = "/records";
-  else if (viewName === "admin") targetPath = "/admin";
-  else if (viewName === "pick") targetPath = "/pick";
-  else if (viewName === "quiz") targetPath = "/quiz";
-  else if (viewName === "matches") targetPath = "/matchs";
-  else if (viewName === "multi") targetPath = "/multi";
-  else if (viewName === "tournaments") targetPath = "/tournaments";
-  else if (viewName === "deck-lab") targetPath = "/deck-lab";
-  else if (viewName === "proxies") targetPath = "/proxies";
-
+  const targetPath = routes[viewName] ?? "/";
   if (window.location.pathname !== targetPath) {
     window.history.pushState({ view: viewName, cube: cubeKey }, "", targetPath);
   }
 
   if (viewName === "cubes") {
     renderCubesPage();
-  } else if (viewName === "draft") {
-    showSoloCube(state.activeCubeKey);
   } else if (viewName === "cards") {
     renderMatrix();
     void refreshWorkshop(state.activeCubeKey).then(() => renderMatrix());
@@ -360,12 +238,6 @@ export function navigateTo(viewName, cubeKey = null) {
     showQuiz();
   } else if (viewName === "matches") {
     void showMatches();
-  } else if (viewName === "multi") {
-    initMultiplayerDraftView();
-  } else if (viewName === "tournaments") {
-    void initTournamentManagementView();
-  } else if (viewName === "deck-lab") {
-    void initDeckLabView(state.activeCubeKey);
   } else if (viewName === "proxies") {
     void initProxyStudioView(state.activeCubeKey);
   }
@@ -373,133 +245,16 @@ export function navigateTo(viewName, cubeKey = null) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function showSoloCube(cube) {
-  const select = document.getElementById("solo-cube");
-  select.value = cube;
-  document.querySelector(".cube-badge-name").textContent = CUBE_CONFIGS[cube].name;
-  const message = document.getElementById("solo-version");
-  const check = document.getElementById("solo-use-workshop");
-  const start = document.getElementById("start-solo-draft-btn");
-  check.checked = false;
-  document.getElementById("solo-practice").hidden = true;
-  const blocked = state.cubesMeta[cube]?.coachReadiness?.status === "blocked";
-  start.disabled = blocked;
-  if (blocked) {
-    message.textContent =
-      "Draft solo indisponible pour ce cube · " +
-      (state.cubesMeta[cube].coachReadiness.reason || "profil en préparation");
-    return;
-  }
-  message.textContent = "Version publiée";
-  void refreshWorkshop(cube).then(() => {
-    if (cube !== state.activeCubeKey) return;
-    const list = workshop(cube);
-    if (!list?.revision) return;
-    const missing = list.cards.filter((c) => !c.setCode || !c.scryfallId || !c.collectorNumber);
-    const reason =
-      list.cards.length < 360
-        ? "360 cartes minimum"
-        : missing.length
-          ? "édition à préciser pour " + missing[0].name
-          : !list.analysis
-            ? "analyse indisponible"
-            : list.analysis.unknown.length
-              ? "hors catalogue · " + list.analysis.unknown.slice(0, 3).join(", ")
-              : "";
-    if (reason) {
-      message.textContent =
-        "Version publiée · entraînement sur la liste physique indisponible (" + reason + ").";
-      return;
-    }
-    document.getElementById("solo-practice").hidden = false;
-    check.dataset.base = list.base;
-    check.dataset.revision = list.revision;
-    check.onchange = () => {
-      message.textContent = check.checked
-        ? "Liste physique v" +
-          list.revision +
-          " · " +
-          list.cards.length +
-          " exemplaires · profils publiés · hors Mur des records"
-        : "Version publiée · les modifications de la liste physique v" +
-          list.revision +
-          " ne sont pas incluses.";
-    };
-    check.onchange();
-  });
-}
-
 function initRouter() {
-  const solo = document.getElementById("solo-cube");
-  for (const [key, config] of Object.entries(CUBE_CONFIGS)) solo.add(new Option(config.name, key));
-  solo.onchange = () => {
-    elements.cubeSelect.value = state.activeCubeKey = state.detailCubeKey = solo.value;
-    showSoloCube(solo.value);
-  };
-  document.getElementById("cards-draft").onclick = () => navigateTo("draft", state.activeCubeKey);
-  document.getElementById("solo-cards").onclick = () => navigateTo("cards", state.activeCubeKey);
   window.addEventListener("draftmaster-print-card", (event) => {
     queuePrintCard(event.detail);
     navigateTo("proxies");
   });
-  window.addEventListener("draftmaster-tournament", ({ detail }) => {
-    queueTournament(detail.tournamentId, detail.message);
-    navigateTo("tournaments");
-  });
   window.addEventListener("draftmaster-print", (event) =>
     navigateTo("proxies", Object.hasOwn(CUBE_CONFIGS, event.detail) ? event.detail : null),
   );
-  const path = window.location.pathname;
-  const hash = window.location.hash.toLowerCase();
-
-  let initialView = "home";
-  if (path === "/cards" || hash === "#cards") {
-    initialView = "cards";
-  } else if (path === "/cubes" || hash === "#cubes") {
-    initialView = "cubes";
-  } else if (path === "/bots" || hash === "#bots") {
-    initialView = "bots";
-  } else if (path === "/draft" || hash === "#draft") {
-    initialView = "draft";
-  } else if (path === "/records" || hash === "#records") {
-    initialView = "records";
-  } else if (path === "/admin" || hash === "#admin") {
-    initialView = "admin";
-  } else if (path === "/pick" || hash === "#pick") {
-    initialView = "pick";
-  } else if (path === "/quiz" || hash === "#quiz") {
-    initialView = "quiz";
-  } else if (path === "/matchs") {
-    initialView = "matches";
-  } else if (path === "/multi" || hash === "#multi") {
-    initialView = "multi";
-  } else if (path === "/tournaments" || hash === "#tournaments") {
-    initialView = "tournaments";
-  } else if (path === "/deck-lab" || hash === "#deck-lab") {
-    initialView = "deck-lab";
-  } else if (path === "/proxies" || hash === "#proxies") {
-    initialView = "proxies";
-  }
-
-  navigateTo(initialView, state.activeCubeKey);
-
-  window.addEventListener("popstate", () => {
-    const p = window.location.pathname;
-    if (p === "/cards") navigateTo("cards");
-    else if (p === "/cubes") navigateTo("cubes");
-    else if (p === "/bots") navigateTo("bots");
-    else if (p === "/draft") navigateTo("draft");
-    else if (p === "/records") navigateTo("records");
-    else if (p === "/admin") navigateTo("admin");
-    else if (p === "/pick") navigateTo("pick");
-    else if (p === "/quiz") navigateTo("quiz");
-    else if (p === "/matchs") navigateTo("matches");
-    else if (p === "/multi") navigateTo("multi");
-    else if (p === "/tournaments") navigateTo("tournaments");
-    else if (p === "/deck-lab") navigateTo("deck-lab");
-    else if (p === "/proxies") navigateTo("proxies");
-    else navigateTo("home");
-  });
+  navigateTo(routeFromLocation(), state.activeCubeKey);
+  window.addEventListener("popstate", () => navigateTo(routeFromLocation()));
 }
 
 /** The menu leads to the list, even from an open game. */
@@ -539,14 +294,19 @@ function setupEventListeners() {
   elements.navBtnCubes?.addEventListener("click", () => navigateTo("cubes"));
   elements.navBtnCards?.addEventListener("click", () => navigateTo("cards"));
   elements.navBtnBots?.addEventListener("click", () => navigateTo("bots"));
-  elements.navBtnDraft?.addEventListener("click", () => navigateTo("draft"));
+  elements.navBtnAdmin?.addEventListener("click", () => navigateTo("admin"));
+  elements.mobileNavAdmin?.addEventListener("click", () => {
+    navigateTo("admin");
+    closeMobileNav();
+  });
+  elements.mobileNavHome?.addEventListener("click", () => {
+    navigateTo("home");
+    closeMobileNav();
+  });
   elements.navBtnRecords?.addEventListener("click", () => navigateTo("records"));
   elements.navBtnPick?.addEventListener("click", () => navigateTo("pick"));
   elements.navBtnQuiz?.addEventListener("click", () => navigateTo("quiz"));
   elements.navBtnMatches?.addEventListener("click", openMyMatches);
-  elements.navBtnMulti?.addEventListener("click", () => navigateTo("multi"));
-  elements.navBtnTournaments?.addEventListener("click", () => navigateTo("tournaments"));
-  elements.navBtnDeckLab?.addEventListener("click", () => navigateTo("deck-lab"));
   elements.navBtnProxies?.addEventListener("click", () => navigateTo("proxies"));
 
   // SPA Navigation handlers (Mobile Drawer)
@@ -562,10 +322,6 @@ function setupEventListeners() {
   });
   elements.mobileNavBots?.addEventListener("click", () => {
     navigateTo("bots");
-    closeMobileNav();
-  });
-  elements.mobileNavDraft?.addEventListener("click", () => {
-    navigateTo("draft");
     closeMobileNav();
   });
   elements.mobileNavRecords?.addEventListener("click", () => {
@@ -584,18 +340,6 @@ function setupEventListeners() {
     navigateTo("quiz");
     closeMobileNav();
   });
-  elements.mobileNavMulti?.addEventListener("click", () => {
-    navigateTo("multi");
-    closeMobileNav();
-  });
-  elements.mobileNavTournaments?.addEventListener("click", () => {
-    navigateTo("tournaments");
-    closeMobileNav();
-  });
-  elements.mobileNavDeckLab?.addEventListener("click", () => {
-    navigateTo("deck-lab");
-    closeMobileNav();
-  });
   elements.mobileNavProxies?.addEventListener("click", () => {
     navigateTo("proxies");
     closeMobileNav();
@@ -605,32 +349,6 @@ function setupEventListeners() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeMobileNav();
-    }
-  });
-
-  elements.homeCtaCubes?.addEventListener("click", () => navigateTo("cubes"));
-  elements.homeCtaCards?.addEventListener("click", () => navigateTo("cards"));
-  elements.homeCtaBots?.addEventListener("click", () => navigateTo("bots"));
-  elements.homeCtaMulti?.addEventListener("click", () => navigateTo("multi"));
-  elements.homeCtaTournaments?.addEventListener("click", () => navigateTo("tournaments"));
-
-  // Teaser VIP / Pilot Submissions
-  elements.btnMultiVip?.addEventListener("click", () => {
-    const val = elements.multiVipEmail?.value?.trim();
-    if (!val) {
-      if (elements.multiVipFeedback) {
-        elements.multiVipFeedback.textContent = "Veuillez saisir votre pseudo Discord ou e-mail.";
-        elements.multiVipFeedback.style.color = "var(--accent-coral)";
-      }
-      return;
-    }
-    if (elements.multiVipFeedback) {
-      elements.multiVipFeedback.textContent =
-        "✨ Inscription enregistrée ! Vous serez averti en priorité dès l'ouverture des pods alpha.";
-      elements.multiVipFeedback.style.color = "var(--accent-gold)";
-    }
-    if (typeof confetti === "function") {
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
     }
   });
 

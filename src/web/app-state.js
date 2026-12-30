@@ -32,7 +32,7 @@ export const MANA_SVGS = {
   COLORLESS: `<svg viewBox="0 0 100 100" class="mana-svg" aria-label="Incolore"><circle cx="50" cy="50" r="46" fill="#475569" stroke="#94a3b8" stroke-width="4"/><polygon points="50,18 78,50 50,82 22,50" fill="#ffffff"/></svg>`,
 };
 
-// Local cache for French card translations & images (shared across app and solo draft)
+// Local cache for French card translations & images
 export const localFrenchCache = new Map();
 try {
   const stored = localStorage.getItem("draftmaster_french_cache");
@@ -135,15 +135,11 @@ export const elements = {
   viewCubes: document.getElementById("view-cubes"),
   viewCards: document.getElementById("view-cards"),
   viewBots: document.getElementById("view-bots"),
-  viewDraft: document.getElementById("view-draft"),
   viewRecords: document.getElementById("view-records"),
   viewAdmin: document.getElementById("view-admin"),
   viewPick: document.getElementById("view-pick"),
   viewQuiz: document.getElementById("view-quiz"),
   viewMatches: document.getElementById("view-matches"),
-  viewMulti: document.getElementById("view-multi"),
-  viewTournaments: document.getElementById("view-tournaments"),
-  viewDeckLab: document.getElementById("view-deck-lab"),
   viewProxies: document.getElementById("view-proxies"),
 
   // Navigation Links (Desktop)
@@ -151,14 +147,11 @@ export const elements = {
   navBtnCubes: document.getElementById("nav-btn-cubes"),
   navBtnCards: document.getElementById("nav-btn-cards"),
   navBtnBots: document.getElementById("nav-btn-bots"),
-  navBtnDraft: document.getElementById("nav-btn-draft"),
+  navBtnAdmin: document.getElementById("nav-btn-admin"),
   navBtnRecords: document.getElementById("nav-btn-records"),
   navBtnPick: document.getElementById("nav-btn-pick"),
   navBtnQuiz: document.getElementById("nav-btn-quiz"),
   navBtnMatches: document.getElementById("nav-btn-matches"),
-  navBtnMulti: document.getElementById("nav-btn-multi"),
-  navBtnTournaments: document.getElementById("nav-btn-tournaments"),
-  navBtnDeckLab: document.getElementById("nav-btn-deck-lab"),
   navBtnProxies: document.getElementById("nav-btn-proxies"),
   globalLangFr: document.getElementById("global-lang-fr"),
   globalLangEn: document.getElementById("global-lang-en"),
@@ -170,27 +163,13 @@ export const elements = {
   mobileNavCubes: document.getElementById("mobile-nav-cubes"),
   mobileNavCards: document.getElementById("mobile-nav-cards"),
   mobileNavBots: document.getElementById("mobile-nav-bots"),
-  mobileNavDraft: document.getElementById("mobile-nav-draft"),
+  mobileNavHome: document.getElementById("mobile-nav-home"),
+  mobileNavAdmin: document.getElementById("mobile-nav-admin"),
   mobileNavRecords: document.getElementById("mobile-nav-records"),
   mobileNavPick: document.getElementById("mobile-nav-pick"),
   mobileNavQuiz: document.getElementById("mobile-nav-quiz"),
   mobileNavMatches: document.getElementById("mobile-nav-matches"),
-  mobileNavMulti: document.getElementById("mobile-nav-multi"),
-  mobileNavTournaments: document.getElementById("mobile-nav-tournaments"),
-  mobileNavDeckLab: document.getElementById("mobile-nav-deck-lab"),
   mobileNavProxies: document.getElementById("mobile-nav-proxies"),
-
-  // Home CTA Buttons
-  homeCtaDraft: document.getElementById("home-cta-draft"),
-  homeCtaCubes: document.getElementById("home-cta-cubes"),
-  homeCtaCards: document.getElementById("home-cta-cards"),
-  homeCtaBots: document.getElementById("home-cta-bots"),
-  homeCtaMulti: document.getElementById("home-cta-multi"),
-
-  // Multiplayer teaser interactive elements
-  btnMultiVip: document.getElementById("btn-multi-vip"),
-  multiVipEmail: document.getElementById("multi-vip-email"),
-  multiVipFeedback: document.getElementById("multi-vip-feedback"),
 
   // Deck Review Modal
   deckReviewBackdrop: document.getElementById("deck-review-backdrop"),
@@ -202,7 +181,6 @@ export const elements = {
 
   // Leaderboard & Reports tbodies
   leaderboardTbody: document.getElementById("leaderboard-tbody"),
-  reportsTbody: document.getElementById("reports-tbody"),
 
   // Cubes Detailed Panel & Mobile Controls
   cubeDetailPanel: document.getElementById("cube-detail-panel"),

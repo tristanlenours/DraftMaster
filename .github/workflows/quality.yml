@@ -63,12 +63,10 @@ jobs:
       - name: Verify coach data integrity
         run: npm run coach:data:verify
 
-      # One pass: reference, replay, audit, domain-error, coach round 1 and E2E suites
-      # are all part of the coverage run (see vitest.config.ts include).
       - name: Run test suite with coverage
         run: npm run test:coverage
 
-      - name: Verify generated reports
+      - name: Verify archived reports
         run: npm run reports:verify
 
       - name: Upload coverage report
@@ -102,25 +100,3 @@ jobs:
 
       - name: Run browser critical journeys
         run: npm run test:browser
-
-  performance:
-    name: SC-006 Performance Benchmark (Isolated)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    needs: quality
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .node-version
-          cache: npm
-
-      - name: Install locked dependencies
-        run: npm ci
-
-      - name: Run isolated performance benchmark
-        run: npm run test:performance

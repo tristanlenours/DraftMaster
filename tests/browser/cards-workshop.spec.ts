@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequestHandler } from "../../scripts/serve-web.mjs";
 
-test("edit the shared cube, check mana and exact proxy, then start solo on the chosen cube", async ({
+test("edit the shared cube, check mana, print exact editions and import a list", async ({
   page,
 }) => {
   test.setTimeout(80000);
@@ -44,7 +44,6 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
       authEnabled: true,
       sitePassword: password,
       workshopDirectory: directory,
-      soloSessionsDirectory: join(directory, "sessions"),
       isTestEnv: true,
       proxyScansFetch: (url) =>
         Promise.resolve(
@@ -148,19 +147,6 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     );
     expect(scans).toContain("https://cards.scryfall.io/png/front/a/a/" + id + ".png");
     await page.locator("#proxy-print-close-btn").click();
-    await page.goto(base + "/cards");
-    await page.locator("#cards-draft").click();
-    await page.locator("#solo-use-workshop").check();
-    const practice = page.waitForResponse((r) => r.url().endsWith("/api/draft/start"));
-    await page.locator("#start-solo-draft-btn").click();
-    const training = await practice;
-    expect(await training.json()).toMatchObject({
-      ok: true,
-      session: { cubeKey: "titou_tribal", workshopRevision: 1, isHomologated: false },
-    });
-    await page.evaluate(() => {
-      localStorage.removeItem("draftmaster_active_session_id");
-    });
     await page.goto(base + "/cards");
     await page.locator("#card-search-input").fill(print.name);
     await expect
@@ -305,16 +291,7 @@ test("edit the shared cube, check mana and exact proxy, then start solo on the c
     await expect(copies).toHaveCount(5);
     await expect(copies.first().locator(".copy-rarity")).toHaveText("S");
     await page.locator("#cards-reset").click();
-    await page.locator("#cards-draft").click();
-    await expect(page.locator(".cube-badge-name")).toContainText("Nico");
-    const started = page.waitForResponse((r) => r.url().endsWith("/api/draft/start"));
-    await page.locator("#start-solo-draft-btn").click();
-    const response = await started;
-    expect(response.request().postDataJSON()).toMatchObject({ cubeKey: "nico_candyshop" });
-    expect(await response.json()).toMatchObject({
-      ok: true,
-      session: { cubeKey: "nico_candyshop" },
-    });
+    await expect(page.locator("#cards-draft")).toHaveCount(0);
     expect(errors).toEqual([]);
   } finally {
     server.closeAllConnections();

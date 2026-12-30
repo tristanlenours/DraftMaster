@@ -5,14 +5,11 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createRequestHandler } from "../../scripts/serve-web.mjs";
 import type { LumenStore } from "../../src/lumen/types.ts";
-import type { SoloDraftStore } from "../../src/solo-draft/solo-draft-store.ts";
-import { createInMemorySoloDraftStore } from "../../src/solo-draft/solo-draft-store.ts";
 import { createFakeIdentity, createMemoryLumenStore, FIRST_PASSWORD } from "../helpers/lumen.ts";
 
 let server: Server | undefined;
 let base = "";
 let store: LumenStore;
-let soloStore: SoloDraftStore;
 /** Accounts whose access to DraftMaster was withdrawn. */
 let refused: Set<string>;
 
@@ -21,7 +18,6 @@ interface Answer {
   readonly error?: string;
   readonly authenticated?: boolean;
   readonly playerName?: string | null;
-  readonly session?: { readonly playerName: string };
 }
 
 function stop() {
@@ -44,8 +40,6 @@ async function listen(options: Parameters<typeof createRequestHandler>[0] = {}) 
       authEnabled: true,
       lumenStore: store,
       lumenIdentity: createFakeIdentity([], refused),
-      soloDraftStore: soloStore,
-      soloLanguageModel: null,
       ...options,
     }),
   );
@@ -91,7 +85,6 @@ function openBrowser() {
 beforeEach(async () => {
   store = createMemoryLumenStore();
   refused = new Set();
-  soloStore = createInMemorySoloDraftStore();
   await listen();
 });
 afterEach(async () => {
@@ -114,7 +107,7 @@ describe("Account required on the whole site", () => {
     expect((await visitor.call("/api/auth/status")).body.authenticated).toBe(false);
 
     await visitor.call("/api/lumen/site/profile", { displayName: "Alice" });
-    expect(await visitor.page("/")).toContain("draft-player-name");
+    expect(await visitor.page("/")).toContain("view-home");
     expect(await visitor.page("/")).not.toContain("gate-card");
     expect((await visitor.call("/api/leaderboard")).status).toBe(200);
     expect((await visitor.call("/api/auth/status")).body).toMatchObject({
@@ -185,20 +178,6 @@ describe("Account required on the whole site", () => {
     expect((await bob.call("/api/lumen/site/profile", { displayName: "Bob" })).status).toBe(200);
     // Changing only the case of one's own name is not taking it from anybody.
     expect((await bob.call("/api/lumen/site/profile", { displayName: "BOB" })).status).toBe(200);
-  });
-
-  it("drafts under the account's name, whatever the browser says", async () => {
-    const alice = openBrowser();
-    await alice.join("user-a", "Alice");
-    const { body } = await alice.call("/api/draft/start", { playerName: "Bob", seed: 42 });
-    expect(body.session?.playerName).toBe("Alice");
-    const salon = await alice.call("/api/multiplayer/salons", {
-      playerName: "Bob",
-      cubeKey: "titou_tribal",
-    });
-    expect(salon.status).toBe(200);
-    expect(JSON.stringify(salon.body)).toContain('"displayName":"Alice"');
-    expect(JSON.stringify(salon.body)).not.toContain('"displayName":"Bob"');
   });
 
   it("stays closed, without asking to sign in again, when accounts cannot be read", async () => {

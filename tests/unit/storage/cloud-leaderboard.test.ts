@@ -1,17 +1,16 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { rm, mkdir } from "node:fs/promises";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { createClient } from "@supabase/supabase-js";
+import * as storage from "../../../src/storage/supabase-client.ts";
+import { getLeaderboard } from "../../../src/storage/local-leaderboard.ts";
+import { rm, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
   getUnifiedLeaderboard,
-  saveUnifiedLeaderboardEntry,
   getMagiciensProfilesWithStats,
   getDeckShareData,
 } from "../../../src/storage/cloud-leaderboard.ts";
-import {
-  isSupabaseConfigured,
-  getPublicSupabaseConfig,
-} from "../../../src/storage/supabase-client.ts";
-import type { LeaderboardEntry } from "../../../src/solo-draft/solo-draft-types.ts";
+import { isSupabaseConfigured } from "../../../src/storage/supabase-client.ts";
+import type { LeaderboardEntry } from "../../../src/storage/record-types.ts";
 
 describe("Cloud Leaderboard & Supabase Storage Adapter", () => {
   const TEST_DIR = resolve(process.cwd(), "tests/fixtures/test-cloud-storage");
@@ -22,6 +21,7 @@ describe("Cloud Leaderboard & Supabase Storage Adapter", () => {
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     try {
       await rm(TEST_DIR, { recursive: true, force: true });
     } catch {
@@ -33,15 +33,25 @@ describe("Cloud Leaderboard & Supabase Storage Adapter", () => {
     // Dans l'environnement de test sans SUPABASE_URL
     const configured = isSupabaseConfigured();
     expect(typeof configured).toBe("boolean");
-
-    const pubConfig = getPublicSupabaseConfig();
-    expect(pubConfig).toBeDefined();
-    if (!configured) {
-      expect(pubConfig.configured).toBe(false);
-    }
   });
 
-  it("sauvegarde et lit un record dans le dépôt unifié localement", async () => {
+  it("lit les archives locales sans alimenter une table distante vide", async () => {
+    const methods: string[] = [];
+    const client = createClient("https://archive.invalid", "test", {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        fetch: (_url, init) => {
+          methods.push(init?.method ?? "GET");
+          return Promise.resolve(Response.json([]));
+        },
+      },
+    });
+    vi.spyOn(storage, "getSupabaseClient").mockReturnValue(client);
+    expect(await getUnifiedLeaderboard()).toEqual(await getLeaderboard());
+    expect(methods).toEqual(["GET"]);
+  });
+
+  it("lit un record dans le dépôt unifié localement", async () => {
     const entryInput: Omit<LeaderboardEntry, "id" | "rank"> & { magicienSlug: string } = {
       playerName: "Nico",
       magicienSlug: "nico",
@@ -66,12 +76,9 @@ describe("Cloud Leaderboard & Supabase Storage Adapter", () => {
       basicLands: { Plains: 0, Island: 9, Swamp: 8, Mountain: 0, Forest: 0 },
     };
 
-    const saveResult = await saveUnifiedLeaderboardEntry(entryInput, TEST_LEADERBOARD);
-    expect(saveResult.entry.id).toBeDefined();
-    expect(saveResult.entry.playerName).toBe("Nico");
-    expect(saveResult.entry.rank).toBe(1);
-
+    await writeFile(TEST_LEADERBOARD, JSON.stringify([{ ...entryInput, id: "test" }]));
     const list = await getUnifiedLeaderboard(TEST_LEADERBOARD);
+    expect(list[0]).toMatchObject({ id: "test", rank: 1 });
     expect(list.length).toBe(1);
     expect(list[0]?.playerName).toBe("Nico");
     expect(list[0]?.overallScore).toBe(88.5);

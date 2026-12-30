@@ -2,33 +2,34 @@
 
 ## Project Structure & Module Organization
 
-DraftMaster is restarting from a greenfield baseline. Product vocabulary lives in `CONTEXT.md`; binding quality and delivery rules live in `.specify/memory/constitution.md`. Keep feature artifacts under `specs/<feature>/` and durable research or decisions under `docs/`. The Magic Arena companion (Lumen, Python 3.11, Windows) lives in `companion/` with its own `AGENTS.md`; its accounts, uploads and coach API live in `src/lumen/`. Site and Lumen share one draft engine, `evaluatePack`: Lumen runs it through `src/cli/draft-engine.ts` with its own calibration (`src/domain/coaching/pack-calibration.ts`, ADR 0001). Veillée also runs this code. See ADR 0002 and `src/mtgcoachdraft/`. After scoring changes run `npm run coach:sign` on the release workstation and commit the signed artifact. CI checks it against the sources. Never add a second scoring formula in a client. Arena cubes are documented in `data/arena-cubes/` and `docs/cubes/` for the coach only: never list or serve them on the site, which presents community cubes. The preserved Titou snapshot is in `data/cubes/titou_tribal/`; its explicit bootstrap importer is `scripts/import-historical-titou-snapshot.mjs`. Future TypeScript source and tests must follow the structure approved by the active feature plan, normally `src/` and `tests/`.
+DraftMaster is the site: showcase, accounts, data collection, and the reference for cubes and cards. Drafting, playing and coaching live in Veillée, a separate repository (ADR 0003): never add a draft, a bot, a deck score or a play engine here. Product vocabulary lives in `CONTEXT.md`; binding quality and delivery rules live in `.specify/memory/constitution.md`. Keep feature artifacts under `specs/<feature>/` and durable research or decisions under `docs/`.
+
+- `scripts/serve-web.mjs` is the server, `src/web/` the pages, the other `src/` folders one concern each. `src/cards/` and `src/cubes/` are the reference and depend on nothing above them.
+- `mtgcoachdraft/v1.json` is the signed scoring engine shared by Veillée and Lumen. It is written, measured and signed in Veillée (`moteurs/draft`, `node release.mjs --publish <this repository>`). The site publishes it and CI checks its signature.
+- `/api/lumen/*` (Lumen and Veillée) and `/api/mtgcoachdraft/v1` are used by installed applications: keep their contracts.
+- Veillée copies cards and cubes from here through its `factory/`. It reads `src/cubes/coach-context.ts`, the `home-cube-card` blocks of `src/web/index.html`, `src/web/cube-art.js` and `data/`. Lumen's measures read `data/untapped_history` and `data/power-rankings`.
+- Arena cubes are documented in `data/arena-cubes/` and `docs/cubes/` for the coach only: never list or serve them on the site, which presents community cubes.
+- Old drafts and records are archives: readable, never written again, never deleted.
+- The preserved Titou snapshot is in `data/cubes/titou_tribal/`; its explicit bootstrap importer is `scripts/import-historical-titou-snapshot.mjs`.
 
 ## Build, Test, and Development Commands
 
 The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
 
-- `npm run check` — execute the complete quality gate: Prettier format check, ESLint, `tsc --noEmit`, Vitest test suite, and V8 coverage.
+- `npm run check` — execute the complete quality gate: published engine signature, Prettier, ESLint, `tsc --noEmit`, card and cube data checks, Vitest with V8 coverage, archived reports, browser journeys.
 - `npm run test` — run Vitest test suite.
 - `npm run test:coverage` — run Vitest test suite with V8 code coverage.
-- `npm run test:reference` — verify non-regression against the locked reference draft fixture (seed 42).
-- `npm run test:replay` — verify determinism, replay contract, and state reconstruction from journals.
-- `npm run test:audit` — independent draft report audit verifying full card and pick traceability without internal engine helpers.
-- `npm run test:domain-errors` — verify domain error contracts, atomicity, and rejection without mutation.
 - `npm run test:mobile` — verify web navigation contracts, ARIA accessibility, responsive rules, and mobile viewport guarantees.
-- `npm run test:e2e` — end-to-end CLI execution, pure stdout JSON, structured stderr, and offline exit codes (0, 2, 3, 4, 5).
-- `npm run test:performance` — isolated SC-006 performance benchmark running 3 warmups + 5 fresh sessions under 2 000 ms.
+- `npm run test:browser` — run the browser journeys (Playwright).
+- `npm run coach:verify` — verify the signature and contract of the published scoring engine.
 - `npm run cards:build` — rebuild the unversioned `data/cards/master-cards.json` from `data/cards/items/` (source of truth); runs on install, build and start.
 - `npm run cards:knowledge` — coverage of the knowledge base (card studies, maybeboard verdicts, Voix, analyses naming departed cards); `-- --next <cube>` lists the cards to study, `-- --apply <notes.txt>` validates and writes them. Format and upkeep: `docs/cubes/base-de-connaissance.md`.
 - `npm run cube:validate -- --file <path>` — validate cube snapshot schema (Draft 2020-12) and canonical RFC 8785 SHA-256 integrity.
-- `npm --silent run simulate -- --seed 42` — run the headless draft simulator CLI.
 - `node scripts/fetch-cubecobra-benchmarks.mjs` — refresh peer CubeCobra cube lists, their compact card details and release metadata (network).
 - `node scripts/import-peer-cube-candidates.mjs --since 2024 [--apply]` — add recent peer-cube cards missing from the catalog as upgrade candidates (Scryfall facts, Elo-calibrated score; network), then run `npm run data:sync`.
 - `node scripts/import-popular-recent-cards.mjs [--since YYYY-MM-DD] [--top 150] [--card "Name"] [--apply]` — add recent first prints most played in Commander (Scryfall EDHREC rank), or cards named explicitly, as upgrade candidates graded on their CubeCobra Elo (network), then run `npm run data:sync`.
 - `node --experimental-strip-types scripts/reconcile-cube-membership.mjs --cube <cubeKey> [--apply]` — after refreshing `data/cubes/<cubeKey>/cubecobra-raw.json`, align card items with the cube list (drop departed cards, add joined ones, create missing cards from Scryfall with an Elo-calibrated score; network), then update the cube's curation module and run `npm run data:sync`.
 - `node scripts/build-arena-cube.mjs [--check]` — validate `data/arena-cubes/arena_powered/guide.json` against the cube list, then regenerate its `cards.json` and `docs/cubes/arena-powered-cube.md`.
-- `python banc.py [--export]` (from `companion/`) — measure draft advice on 1,076 graded Powered Cube picks; `--export` rewrites `tests/fixtures/coaching/arena-powered-choices.json`, which CI checks, after a change of Lumen's raw notes. Do not tune calibrations on it.
-- `python -m unittest test_nuage` (from `companion/`) — companion tests; `companion/AGENTS.md` lists the others. They need the local Arena card database, so CI does not run them.
 - `npm run format` / `npm run format:check` — format / verify formatting across source, tests, config, and `.github/workflows/`.
 - `npm run lint` — lint source and tests with ESLint.
 - `npm run typecheck` — TypeScript typecheck with `tsc --noEmit`.
@@ -38,7 +39,7 @@ The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
 
 ## Coding Style & Naming Conventions
 
-Follow the active feature plan and nearby code. TypeScript uses strict ESM, two-space indentation, `camelCase` values/functions, `PascalCase` types, and kebab-case filenames. Prefer immutable values, explicit inputs, typed errors, and small I/O adapters around a deterministic domain engine. Preserve UTF-8.
+Follow the active feature plan and nearby code. TypeScript uses strict ESM, two-space indentation, `camelCase` values/functions, `PascalCase` types, and kebab-case filenames. Prefer immutable values, explicit inputs, typed errors, and small I/O adapters. Preserve UTF-8.
 
 ## Testing Guidelines
 
@@ -48,22 +49,9 @@ Domain behavior follows red-green-refactor. Cover every invariant, boundary, rej
 
 Use concise Conventional Commit subjects, such as `test(draft): reject duplicate seat decisions`. Keep commits focused. Pull requests must link their issue and specification, explain trade-offs and remaining risks, and list verification evidence. Required CI, Standards + Spec review, and human approval must pass before merge.
 
-## Two-Tier Analytical Architecture: Foundational Intelligence vs. Runtime Engines
+## Cube Knowledge Is Written Offline
 
-DraftMaster enforces a strict separation between offline structural cube understanding and hot runtime execution:
-
-1. **Tier 1 — Cold Foundational Cube Intelligence (Frontier Reasoning AI)**:
-   - Deep structural and strategic analysis of cubes, archetypes, functional bricks, cross-synergies, and card power calibrations.
-   - Performed offline/a-priori by high-reasoning frontier models via the [analyzing-cubes](.agents/skills/analyzing-cubes/SKILL.md) skill.
-   - Produces durable, versioned "secondary matter": `cube-meta.json`, `archetype-synergy-v1.json`, `cube.json`, `master-cards.json` (`cubeAnalyses`), and calibrated `power-ranking-v1.json`.
-   - _Invariant_: Downstream evaluations and recommendations never attempt to infer deep cube theory from raw strings on the fly; they rely strictly on verified Tier 1 secondary matter.
-
-2. **Tier 2 — Hot Runtime Execution & Decision Engines (Deterministic + Lightweight AI)**:
-   - Low-latency evaluation during live drafts, simulations, and Deck Lab (_Rate my deck_ / _Pimp my deck_).
-   - Driven primarily by deterministic domain algorithms (`evaluatePack`, `evaluateDeck`, `analyzeDeck`) consuming Tier 1 pre-compiled artifacts.
-   - When AI inference is required at runtime, delegate to specialized, cost-effective tiers:
-     - Fast tactical drafting or silent choices without user explanation: lightweight models (e.g., `Jev`) with zero reasoning overhead.
-     - Pedagogical coaching tips, interactive rationale, or deck improvement suggestions: fast flash models (e.g., Gemini Flash, DeepSeek V4.1 Flash) guided by Tier 1 structured context.
+Deep analysis of cubes, archetypes, synergies and card power is done offline by high-reasoning models with the [analyzing-cubes](.agents/skills/analyzing-cubes/SKILL.md) skill. It produces versioned data: `cube-meta.json`, `archetype-synergy-v1.json`, `cube.json`, card studies and `power-ranking-v1.json`. Veillée and Lumen consume that data at runtime and never infer cube theory from raw text on the fly. Card power scores change only at the owner's request.
 
 ## Domain and Issue Tracking
 

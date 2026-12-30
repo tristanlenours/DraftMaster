@@ -23,7 +23,7 @@ test("Maybeboard by default, global FR search, manual list and print basket", as
   expect(errors).toEqual([]);
 });
 
-test("Deck Lab preserves quantities and basics, prepares tokens and remembers printed cards", async ({
+test("Pasting a list preserves quantities and basics, prepares tokens and remembers printed cards", async ({
   page,
 }) => {
   await page.route("**/api/proxy-scans/image**", (r) => r.abort());
@@ -50,11 +50,12 @@ test("Deck Lab preserves quantities and basics, prepares tokens and remembers pr
       },
     }),
   );
-  await page.goto("/deck-lab");
+  await page.goto("/proxies");
+  await page.locator("#proxy-btn-toggle-import").click();
   await page
-    .locator("#deck-lab-text")
+    .locator("#proxy-deck-import-textarea")
     .fill("Deck\n2 Lingering Souls\n5 Island\nSideboard\n1 Lightning Bolt");
-  await page.locator("#deck-lab-print").click({ timeout: 4000 });
+  await page.locator("#proxy-btn-import-apply").click({ timeout: 4000 });
   await expect(page.locator("#proxy-tray-count")).toContainText("8 cartes");
   await page.locator("#prepare-night summary").click();
   await page.locator("#night-tokens").click();

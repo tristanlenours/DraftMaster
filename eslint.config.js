@@ -30,22 +30,15 @@ export default tseslint.config(
     },
   },
   {
-    // Modules talk to the draft engine through src/draft/index.ts only, and adapters
-    // (HTTP, storage, providers) are wired by composition roots, not by other modules.
     files: ["src/**/*.ts"],
-    ignores: ["src/draft/**", "src/companion/server.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
-            {
-              group: ["**/draft/internal/*"],
-              message: "Import from src/draft/index.ts instead of draft internals.",
-            },
             {
               group: ["**/adapters.ts"],
-              message: "Adapters are wired by composition roots (scripts/, Companion server).",
+              message: "Adapters are wired by composition roots in scripts/.",
             },
           ],
         },
@@ -53,30 +46,17 @@ export default tseslint.config(
     },
   },
   {
-    // The deterministic domain never reaches up into orchestration, adapters or products.
-    files: ["src/domain/**/*.ts"],
+    // Cards and cubes are the reference: they never depend on storage, providers or pages.
+    files: ["src/cards/**/*.ts", "src/cubes/**/*.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: [
-                "**/coach-advice/*",
-                "**/companion/*",
-                "**/bots/*",
-                "**/bots/**",
-                "**/solo-draft/*",
-                "**/multiplayer-draft/*",
-                "**/tournaments/*",
-                "**/deck-lab/*",
-                "**/deck-photos/*",
-                "**/storage/*",
-                "**/web/*",
-                "**/draft/internal/*",
-              ],
+              group: ["**/ai/*", "**/storage/*", "**/web/*"],
               allowTypeImports: true,
-              message: "Domain code must stay free of orchestration and adapter dependencies.",
+              message: "The card reference must stay free of storage, providers and pages.",
             },
           ],
         },
@@ -84,7 +64,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/companion/**/*.ts"],
+    files: ["src/ai/**/*.ts"],
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unsafe-assignment": "off",
@@ -105,7 +85,7 @@ export default tseslint.config(
   },
   {
     // Browser views and server/data scripts: syntax-aware rules without type information.
-    files: ["*.config.js", "scripts/**/*.mjs", "src/web/**/*.js", "src/companion/web/**/*.js"],
+    files: ["*.config.js", "scripts/**/*.mjs", "src/web/**/*.js"],
     extends: [...tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: "latest",

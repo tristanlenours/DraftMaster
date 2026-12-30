@@ -4,11 +4,7 @@ import { resolve } from "node:path";
 
 import { CardCatalog } from "../cards/card-catalog.ts";
 import type { MasterCatalogCard } from "../cards/types.ts";
-import type {
-  DeckEvaluationOptions,
-  DeckSynergyProfile,
-  PackEvaluationContext,
-} from "../domain/coaching/types.ts";
+import type { DeckSynergyProfile } from "./archetype-synergy-profile-types.ts";
 import { ArchetypeSynergyProfileRegistry } from "./archetype-synergy-profile.ts";
 import { publishedCubeDirectory } from "./cube-directory.ts";
 import { CubeMetaRegistry } from "./cube-meta.ts";
@@ -41,7 +37,6 @@ export interface CoachContext {
   readonly catalog: Readonly<CardCatalog>;
   readonly cubeMeta: Readonly<CubeMetaRegistry>;
   readonly synergyProfile?: DeckSynergyProfile | undefined;
-  readonly deckEvaluationOptions: DeckEvaluationOptions;
   readonly provenance: {
     readonly snapshotSha256: string;
     readonly snapshotSourceSha256: string;
@@ -72,22 +67,6 @@ function failure(
 
 function sha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
-}
-
-export function computeBombThreshold(
-  snapshot: Readonly<CubeSnapshot>,
-  catalog: Readonly<CardCatalog>,
-): number {
-  const uniqueScores = new Map<string, number>();
-  for (const instance of snapshot.cards) {
-    const card = catalog.getCardByOracleId(instance.oracleId);
-    if (card && !uniqueScores.has(card.oracleId)) {
-      uniqueScores.set(card.oracleId, card.powerScore.score);
-    }
-  }
-  const ranked = [...uniqueScores.values()].sort((left, right) => right - left);
-  const targetCount = Math.max(1, Math.ceil(ranked.length * 0.05));
-  return ranked[targetCount - 1] ?? 55;
 }
 
 function validateCardFacts(cards: readonly MasterCatalogCard[]): CoachContextResult<true> {
@@ -249,7 +228,6 @@ export async function loadCoachContext(
     }
 
     const synergyProfile = profile?.evaluationProfile;
-    const bombThreshold = computeBombThreshold(snapshot, catalog);
     return {
       ok: true,
       value: {
@@ -260,10 +238,6 @@ export async function loadCoachContext(
         catalog,
         cubeMeta,
         synergyProfile,
-        deckEvaluationOptions: {
-          bombThreshold,
-          ...(synergyProfile ? { synergyProfile } : {}),
-        },
         provenance: {
           snapshotSha256: snapshot.integrity.canonicalSha256,
           snapshotSourceSha256: snapshot.source.rawSha256,
@@ -280,17 +254,4 @@ export async function loadCoachContext(
       reason: error instanceof Error ? error.message : "Unknown error",
     });
   }
-}
-
-export function createPackEvaluationContext(
-  context: Readonly<CoachContext>,
-  input: Pick<PackEvaluationContext, "packNumber" | "pickNumber" | "offeredCards" | "priorPool">,
-): PackEvaluationContext {
-  return {
-    ...input,
-    cubeKey: context.cubeKey,
-    catalog: context.catalog,
-    cubeMeta: context.cubeMeta,
-    synergyProfile: context.synergyProfile,
-  };
 }

@@ -1,4 +1,4 @@
-// « Mes matchs »: account, results and replays sent by Lumen.
+// « Mes matchs »: account, results and replays sent by Lumen and Veillée.
 import { state } from "./app-state.js";
 import {
   RESULTS,
@@ -517,40 +517,6 @@ function breakdown(title, lines, nameOf) {
   return panel;
 }
 
-/** Results of this account in the tournaments played on the site. */
-function tournamentPanel(tournaments) {
-  return node(
-    "section",
-    "matches-panel",
-    node("h2", "", "Mes tournois"),
-    node(
-      "ul",
-      "matches-lines",
-      ...tournaments.map((line) =>
-        node(
-          "li",
-          "",
-          node("span", "matches-line-name", line.name),
-          node("strong", "", tallyLabel(line)),
-          node(
-            "small",
-            "",
-            [
-              dateOf(line.startedAt, { day: "numeric", month: "long", year: "numeric" }),
-              line.deck,
-              line.rank === null
-                ? "en cours"
-                : `${line.rank}ᵉ sur ${line.players}`.replace(/^1ᵉ/u, "1er"),
-            ]
-              .filter(Boolean)
-              .join(", "),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
 const opponentName = (key) =>
   key === "" ? "Inconnu" : /^[WUBRG]+$/u.test(key) ? colourSymbols(key) : key;
 
@@ -630,11 +596,7 @@ async function showOverview() {
   detail = null;
   try {
     const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
-    const [{ events, matches, stats }, { tournaments = [] }] = await Promise.all([
-      api(`/matches?${query}`),
-      // The guild's tournaments are kept elsewhere: without them, the games still show.
-      filters.player ? { tournaments: [] } : api("/tournaments").catch(() => ({})),
-    ]);
+    const { events, matches, stats } = await api(`/matches?${query}`);
     if (mine !== visit) return;
     const isNew = events.length === 0 && filters.player === "";
     const hasGames = matches.some(({ kind }) => kind === "game");
@@ -644,7 +606,7 @@ async function showOverview() {
             node(
               "p",
               "matches-empty",
-              "Aucune partie pour l’instant. Connectez Lumen : vos parties terminées arriveront ici toutes seules.",
+              "Aucune partie pour l’instant. Connectez Lumen ou Veillée pour retrouver vos parties ici.",
             ),
           ]
         : [
@@ -666,7 +628,6 @@ async function showOverview() {
               ? matchList(matches)
               : node("p", "matches-empty", "Aucune partie sur cette sélection."),
           ]),
-      tournaments.length > 0 ? tournamentPanel(tournaments) : "",
       accountPanel(isNew),
     );
   } catch (error) {

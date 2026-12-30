@@ -59,31 +59,25 @@ describe("Web Navigation & Mobile Target QA", () => {
       expect(htmlContent).toContain('class="brand-title"');
       expect(htmlContent).toContain('class="brand-tagline"');
       expect(htmlContent).toContain(`aria-label="Retour à l'accueil"`);
-      expect(htmlContent).not.toContain('data-view="home"');
+      expect(htmlContent).toContain('id="mobile-nav-home"');
     });
 
     it("declares desktop navigation tabs for every SPA view", () => {
       const views = [
+        "admin",
         "pick",
         "quiz",
         "matches",
         "cubes",
         "cards",
         "bots",
-        "draft",
         "records",
-        "multi",
-        "tournaments",
-        "deck-lab",
         "proxies",
       ];
       for (const view of views) {
         expect(htmlContent).toContain(`id="nav-btn-${view}"`);
         expect(htmlContent).toContain(`data-view="${view}"`);
       }
-      expect(htmlContent).not.toContain(
-        'Tournois</span>\n            <span class="nav-badge-soon"',
-      );
     });
 
     it("declares mobile hamburger button with accessible ARIA contract and bars", () => {
@@ -97,20 +91,21 @@ describe("Web Navigation & Mobile Target QA", () => {
       expect(barMatches?.length).toBe(3);
     });
 
-    it("declares mobile navigation drawer with touch targets for all 9 views", () => {
+    it("declares mobile navigation drawer with touch targets for all views", () => {
       expect(htmlContent).toContain('id="mobile-nav-drawer"');
       expect(htmlContent).toContain('class="mobile-nav-drawer"');
       expect(htmlContent).toContain('aria-label="Navigation mobile"');
 
       const mobileViews = [
+        "home",
+        "pick",
+        "quiz",
+        "matches",
+        "admin",
         "cubes",
         "cards",
         "bots",
-        "draft",
         "records",
-        "multi",
-        "tournaments",
-        "deck-lab",
         "proxies",
       ];
       for (const view of mobileViews) {
@@ -121,20 +116,21 @@ describe("Web Navigation & Mobile Target QA", () => {
       expect(htmlContent).toContain('id="mobile-nav-backdrop"');
     });
 
-    it("declares the tournament history and setup workspace without home roadmap teaser", () => {
-      expect(htmlContent).toContain('id="view-multi"');
-      expect(htmlContent).toContain('id="view-tournaments"');
+    it("presents Veillée after the pack and keeps the six exportable cubes", () => {
+      expect(htmlContent).toMatch(
+        /id="home-pick"[\s\S]*?<\/section>\s*<section[^>]*aria-labelledby="veillee-title"/u,
+      );
+      expect(htmlContent).toContain('id="veillee-title">Veillée</h2>');
+      expect(htmlContent).toContain("Tristan");
+      expect(htmlContent.match(/class="home-cube-card[ "]/gu)).toHaveLength(6);
+      expect(htmlContent).toContain("Les Magiciens");
+      for (const view of ["draft", "multi", "tournaments", "deck-lab"]) {
+        expect(htmlContent).not.toContain(`id="view-${view}"`);
+        expect(htmlContent).not.toContain(`data-view="${view}"`);
+      }
       expect(htmlContent).not.toContain('class="home-teaser-section"');
       expect(htmlContent).not.toContain('id="home-cta-tournaments"');
-      expect(htmlContent).toContain('id="tournament-history-list"');
-      expect(htmlContent).toContain('id="tournament-new-btn"');
-      expect(htmlContent).toContain('id="tournament-setup-form"');
-      expect(htmlContent).toContain('id="tournament-add-player"');
       expect(htmlContent).not.toContain('class="mystery-coming-soon-banner"');
-      expect(jsContent).toContain(
-        'import { initTournamentManagementView, queueTournament } from "./tournaments.js";',
-      );
-      expect(jsContent).toContain("void initTournamentManagementView()");
     });
 
     it("declares both desktop tier matrix and mobile LimitedGrades tier container in view-cards", () => {
@@ -215,14 +211,6 @@ describe("Web Navigation & Mobile Target QA", () => {
       );
     });
 
-    it("styles coming soon teaser elements (nav-badge-soon, home teasers, mystery banner)", () => {
-      expect(cssContent).toContain(".nav-badge-soon");
-      expect(cssContent).toContain(".home-teaser-section");
-      expect(cssContent).toContain(".home-teaser-card");
-      expect(cssContent).toContain(".mystery-coming-soon-banner");
-      expect(cssContent).toContain(".teaser-feature-card");
-    });
-
     it("enforces responsive styles for cubes view: mobile pill bar, card view, sticky table column, and 1fr grids on mobile", () => {
       expect(cssContent).toContain(".cubes-mobile-controls");
       expect(cssContent).toContain(".cubes-mobile-pill-bar");
@@ -261,14 +249,14 @@ describe("Web Navigation & Mobile Target QA", () => {
 
     it("synchronizes active navigation state on both desktop tabs and mobile drawer items for all 9 views", () => {
       const navKeys = [
+        "Admin",
+        "Pick",
+        "Quiz",
+        "Matches",
         "Cubes",
         "Cards",
         "Bots",
-        "Draft",
         "Records",
-        "Multi",
-        "Tournaments",
-        "DeckLab",
         "Proxies",
       ];
       for (const key of navKeys) {

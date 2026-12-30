@@ -118,7 +118,7 @@ export function initHomeView(navigateTo) {
   el("pick-again").addEventListener("click", openPack);
   el("home-cta-pick").addEventListener("click", () => navigateTo("pick"));
   el("home-cta-quiz").addEventListener("click", () => navigateTo("quiz"));
-  el("home-cta-draft").addEventListener("click", () => navigateTo("draft", cubeKey || null));
+  el("home-cta-cards").addEventListener("click", () => navigateTo("cards", cubeKey || null));
   openPack();
   paintCubeArt();
   paintBotArt();
