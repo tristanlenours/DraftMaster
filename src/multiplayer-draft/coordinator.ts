@@ -25,6 +25,7 @@ import {
   type MtGColor,
 } from "../domain/coaching/index.ts";
 import { createFinalDeckCoach } from "../coach-advice/final-deck-coach.ts";
+import { askJevBots, type JevBotSeat } from "../bots/jev/jev-bot-round.ts";
 import type { PickPolicy } from "../bots/pick-policy.ts";
 import type { CubeSnapshot } from "../cubes/validate-snapshot.ts";
 import { generateMtgaExport } from "./mtga-export.ts";
@@ -1520,24 +1521,52 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
       if (!choice.ok) throw new Error("BOT_POLICY_FAILED");
       return choice.value.cardInstanceId;
     };
+    const profileOf = (botId: string) => {
+      const profile = ALL_FRIEND_PROFILES.find(({ id }) => id === botId);
+      if (!profile) throw new Error("MISSING_BOT_PROFILE");
+      return profile;
+    };
+    const cardsOf = (instanceIds: readonly string[]): CardEvaluationInput[] =>
+      instanceIds.flatMap((id) => resolveCard(id) ?? []);
+    const jevPicks = await askJevBots<MultiplayerSeatId>({
+      model: this.dependencies.botModel,
+      cubeKey: session.cubeKey,
+      cubeMeta: coachContext?.cubeMeta.meta,
+      packNumber: draftView.packNumber,
+      pickNumber: draftView.pickNumber,
+      seats: session.seatAssignments.flatMap((seat): JevBotSeat<MultiplayerSeatId>[] => {
+        const table = draftView.seats[seat.seatId];
+        if (!table?.currentBooster) return [];
+        if (seat.kind === "human" && humanPicks[seat.participantId] !== undefined) return [];
+        return [
+          {
+            seatId: seat.seatId,
+            ...(seat.kind === "bot" ? { profile: profileOf(seat.botId) } : {}),
+            offeredCards: cardsOf(table.currentBooster.remainingCardInstanceIds),
+            priorPool: cardsOf(table.priorPool),
+          },
+        ];
+      }),
+    });
     const standIn = createCoachedBotPolicy(botOptions);
     const decisions = session.seatAssignments.map((seat): Readonly<SeatDecision> => {
       if (seat.kind === "human") {
         return {
           seatId: seat.seatId,
-          cardInstanceId: humanPicks[seat.participantId] ?? choose(standIn, seat.seatId),
+          cardInstanceId:
+            humanPicks[seat.participantId] ??
+            jevPicks.get(seat.seatId)?.cardInstanceId ??
+            choose(standIn, seat.seatId),
           source:
             seat.seatId === 0
               ? { kind: "caller" }
               : { kind: "policy", policyId: `human:${seat.participantId}`, policyVersion: "1" },
         };
       }
-      const profile = ALL_FRIEND_PROFILES.find(({ id }) => id === seat.botId);
-      if (!profile) throw new Error("MISSING_BOT_PROFILE");
-      const policy = createFriendBotPolicy({ profile, ...botOptions });
+      const policy = createFriendBotPolicy({ profile: profileOf(seat.botId), ...botOptions });
       return {
         seatId: seat.seatId,
-        cardInstanceId: choose(policy, seat.seatId),
+        cardInstanceId: jevPicks.get(seat.seatId)?.cardInstanceId ?? choose(policy, seat.seatId),
         source: { kind: "policy", policyId: policy.id, policyVersion: policy.version },
       };
     });
@@ -1592,6 +1621,7 @@ class DefaultMultiplayerDraftCoordinator implements MultiplayerDraftCoordinator 
         pickNumber: draftView.pickNumber,
         draftRevision: committed.revision,
         ...(late.length > 0 ? { automaticPicks: late } : {}),
+        ...(jevPicks.size > 0 ? { jevSeats: [...jevPicks.keys()].sort() } : {}),
       },
       ...handedToBot.map((participantId) => ({
         type: "SeatHandedToBot" as const,

@@ -18,6 +18,8 @@ export interface SoloDraftHttpDependencies {
   readonly languageModel?: CoachLanguageModel | undefined;
   /** Where cubes are read; absent means the published cubes of the project. */
   readonly loadContext?: SoloDraftStartInput["loadContext"];
+  /** Name of the signed-in account; it replaces whatever name the browser sends. */
+  readonly accountName?: ((request: IncomingMessage) => Promise<string | undefined>) | undefined;
   readonly reportsDirectory: string;
   readonly reportsUrlPrefix: string;
   readonly adminDraftsPath?: string | undefined;
@@ -196,7 +198,10 @@ export function createSoloDraftHttpHandler(dependencies: Readonly<SoloDraftHttpD
       failureStatus: 500,
       run: async (request) => {
         const body = await readJsonBody(request);
-        const playerName = optionalString(body.playerName)?.trim() ?? "";
+        const playerName =
+          (await dependencies.accountName?.(request)) ??
+          optionalString(body.playerName)?.trim() ??
+          "";
         if (!playerName) throw new SoloRequestError(400, "Le nom du joueur est obligatoire.");
         const cubeKey = optionalString(body.cubeKey) ?? "titou_tribal";
         if (!CUBE_KEY_PATTERN.test(cubeKey)) throw new SoloRequestError(400, "Cube inconnu.");
@@ -265,7 +270,7 @@ export function createSoloDraftHttpHandler(dependencies: Readonly<SoloDraftHttpD
           );
         }
         const session = await findSession(body.sessionId);
-        const nextState = session.makePick(cardInstanceId);
+        const nextState = await session.makePickAsync(cardInstanceId, { botEngine: "jev" });
         await persist(session);
         return { ok: true, session: nextState };
       },

@@ -4,6 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import type { CoachLanguageModel } from "../../src/coach-advice/coach-language-model.ts";
 import { createFinalDeckCoach } from "../../src/coach-advice/final-deck-coach.ts";
 import { SoloDraftSession } from "../../src/solo-draft/solo-draft-session.ts";
 import { createSoloDraftHttpHandler } from "../../src/solo-draft/http-handler.ts";
@@ -15,6 +16,7 @@ import {
   createFileSoloResultOutputs,
   type SoloResultOutputs,
 } from "../../src/solo-draft/solo-result-outputs.ts";
+import { createFakeJev } from "../helpers/jev.ts";
 
 interface SessionDto {
   readonly sessionId: string;
@@ -49,9 +51,14 @@ afterAll(async () => {
 });
 
 /** Each call is a fresh "process": a new handler with no in-memory sessions. */
-async function startApi(store: SoloDraftStore, resultOutputs?: SoloResultOutputs) {
+async function startApi(
+  store: SoloDraftStore,
+  resultOutputs?: SoloResultOutputs,
+  languageModel?: CoachLanguageModel,
+) {
   const handler = createSoloDraftHttpHandler({
     store,
+    languageModel,
     resultOutputs,
     finalDeckCoach: createFinalDeckCoach(),
     reportsDirectory: join(storageDir, "reports"),
@@ -106,6 +113,57 @@ describe("Solo draft HTTP handler", () => {
     const api = await startApi(createInMemorySoloDraftStore());
     expect((await fetch(`${api.base}/api/leaderboard`)).status).toBe(418);
     expect((await fetch(`${api.base}/api/draft/pick`)).status).toBe(418);
+  });
+
+  it("lets JEV pick for the bots, and keeps its picks after a restart", async () => {
+    const store = createInMemorySoloDraftStore();
+    const jev = createFakeJev((names) => names.at(-1));
+    const api = await startApi(store, undefined, jev.model);
+    const session = await startDraft(api);
+    const pick = await api.post("/api/draft/pick", {
+      sessionId: session.sessionId,
+      cardInstanceId: firstCard(session),
+    });
+    expect(pick.status).toBe(200);
+    expect(jev.states).toHaveLength(7);
+    const saved = await store.load(session.sessionId);
+    if (!saved.ok) throw new Error("Session non enregistrée.");
+    expect(saved.value.jevSeats).toEqual([[1, 2, 3, 4, 5, 6, 7]]);
+
+    const restored = await SoloDraftSession.restore(saved.value);
+    const step = restored.getSeatSteps(1)[0];
+    expect(step?.pickedCardInstanceId).toBe(saved.value.botPicks?.[0]?.[0]);
+    expect(step?.decisionEngine).toBe("jev");
+    expect(restored.getPersistenceSnapshot().jevSeats).toEqual(saved.value.jevSeats);
+  });
+
+  it("plays a round once when the same pick arrives twice", async () => {
+    const store = createInMemorySoloDraftStore();
+    const jev = createFakeJev((names) => names[0], { delayMs: 40 });
+    const api = await startApi(store, undefined, jev.model);
+    const session = await startDraft(api);
+    const body = { sessionId: session.sessionId, cardInstanceId: firstCard(session) };
+    const answers = await Promise.all([
+      api.post("/api/draft/pick", body),
+      api.post("/api/draft/pick", body),
+    ]);
+    expect(answers.map(({ status }) => status).sort()).toEqual([200, 400]);
+    const saved = await store.load(session.sessionId);
+    expect(saved.ok && saved.value.humanPicks).toEqual([firstCard(session)]);
+  });
+
+  it("keeps the local bots when JEV fails", async () => {
+    const store = createInMemorySoloDraftStore();
+    const api = await startApi(store, undefined, createFakeJev(() => undefined).model);
+    const session = await startDraft(api);
+    await api.post("/api/draft/pick", {
+      sessionId: session.sessionId,
+      cardInstanceId: firstCard(session),
+    });
+    const saved = await store.load(session.sessionId);
+    if (!saved.ok) throw new Error("Session non enregistrée.");
+    expect(saved.value.botPicks?.[0]).toHaveLength(7);
+    expect(saved.value.jevSeats).toBeUndefined();
   });
 
   it("persists a started draft and its picks, then resumes them after a restart", async () => {

@@ -1,6 +1,6 @@
 """Bilan à froid d’une partie terminée : ce qui a marché, les choix à revoir, et la part de l’adversaire ou de la pioche.
 
-Lumen relit la partie enregistrée tour par tour et en tire un court bilan calculé. Claude peut l’approfondir après un clic.
+Lumen relit la partie enregistrée tour par tour et en tire un court bilan calculé. DeepSeek peut l’approfondir après un clic.
 Une partie bien jouée peut être perdue : l’absence d’erreur est une réponse normale, jamais un trou à combler."""
 import re
 from collections import Counter
@@ -127,39 +127,6 @@ def base(row,turns):
     if quit:=ending(row):text+='. '+quit
     return dict(title=RESULTS.get(row['result'],'Partie').capitalize(),cause='',summary=text+'.',good=good,review=review,opponent=f"Sorts adverses observés : {also([n for n,_ in big[:6]])}." if big else '',luck=luck,keep='')
 
-SYSTEM="""Tu es Lumen, coach de Magic experte, franche et bienveillante. La partie est finie. Tu en fais le bilan à froid avec le joueur, en le tutoyant. Français simple, phrases courtes, aucun mot anglais sauf les noms des cartes, à citer sans les traduire, aucun Markdown.
-
-But : dire l’essentiel, sans sur-analyser. Beaucoup de parties se jouent sans erreur notable. Dans ce cas, laisse a_revoir vide et dis-le clairement. Si l’adversaire a mieux joué ou a eu les bonnes cartes au bon moment, dis-le aussi. Ne cherche jamais une erreur pour remplir.
-
-Un point entre dans a_revoir seulement si trois conditions sont réunies :
-1. le relevé prouve qu’une autre action était possible à ce moment : carte en main, mana payable, cible présente ;
-2. cette action aurait changé quelque chose d’important dans la partie ;
-3. tu peux nommer le tour et l’action.
-visible vaut true si le joueur pouvait le voir avec ce qu’il savait à ce moment. visible vaut false si seule la suite le montre : son choix était alors raisonnable, dis-le.
-
-Si la ligne FIN dit que le joueur a abandonné, juge cet abandon : points de vie, table, main et prochain tour possible. S’il lui restait une vraie façon de continuer, c’est un point de a_revoir au dernier tour, avec cette ligne de jeu et sans reproche. Si la position était perdue, dis dans resume que l’abandon se comprend.
-
-Limites du relevé : il peut manquer une étape, une capacité ou une cible. La main adverse est inconnue. Une absence dans le relevé n’est pas une preuve. Garder un contresort ou du mana peut être volontaire.
-Repasse chacun de ses tours. Compare chaque sort lancé à son texte entier : un bonus ou une condition à portée, mais manqués, sont souvent l’erreur la plus nette. Regarde surtout ce qui a été défaussé, sacrifié ou gardé en main.
-Le bloc CONSEILS DU COACH contient ce que toi, Lumen, tu as conseillé pendant la partie. Il peut se tromper : vérifie-le avec le relevé.
-- S’il s’en est écarté, que le conseil était juste et que cela a coûté cher, c’est un point de a_revoir. Rappelle le conseil en quelques mots.
-- S’il s’en est écarté sans dommage, n’en parle pas.
-- S’il a suivi un mauvais conseil, ce n’est pas son erreur. Ne le lui reproche pas : écris « mon conseil » et ce qu’il fallait dire.
-Lis le texte exact des cartes avant de parler d’une interaction : coût, moment, cible, « peut » ou « doit ». N’ajoute aucune capacité de mémoire. Un contresort ne fait rien contre un permanent déjà en jeu.
-Le résultat ne prouve pas qu’un choix était bon ou mauvais.
-
-Champs :
-cause : ce qui explique le mieux le résultat, un seul mot parmi jeu, adversaire, pioche, deck, partage.
-resume : deux phrases, l’histoire de la partie et son tournant.
-positifs : 1 à 3 bons choix précis, avec leur tour.
-a_revoir : 0 à 2 choix, le plus coûteux d’abord, avec leur tour, ce que tu aurais fait et pourquoi.
-adversaire : une phrase sur ce qu’il a bien fait ou sur les cartes qu’il a eues. Vide si rien de notable.
-pioche : une phrase si la pioche ou le mana a vraiment pesé, sinon vide.
-retenir : une seule idée utile pour la prochaine partie. Vide si la partie n’en donne pas.
-tour est le numéro du relevé, celui qui suit le mot TOUR. Dans les textes, ne cite aucun numéro de tour. Chaque texte fait au plus 260 caractères. Écris les noms des cartes exactement comme dans le relevé, entre « et »."""
-SHAPE='{"cause":"…","resume":"…","positifs":[{"tour":0,"texte":"…"}],"a_revoir":[{"tour":0,"visible":true,"texte":"…"}],"adversaire":"…","pioche":"…","retenir":"…"}'
-AGAIN='Relis ton bilan en arbitre sévère, surtout a_revoir. Pour chaque point : la carte était-elle en main à ce tour, le mana suffisait-il, la cible existait-elle, le texte de la carte le permet-il ? Aurait-ce vraiment changé la partie ? Supprime tout point qui échoue, même s’il ne reste rien. Vérifie ensuite que tu n’as pas oublié un bonus manqué ou un bon conseil non suivi qui a coûté cher, et que tu ne reproches pas au joueur d’avoir suivi un conseil du coach. Vérifie aussi chaque fait des autres champs. Renvoie le bilan complet corrigé, dans le même format JSON, sans commentaire.'
-
 def involved(row,turns):
     """Cartes de la partie, les plus vues d’abord."""
     n=Counter()
@@ -198,7 +165,7 @@ def dossier(row,turns,advice=()):
     return text
 
 def clean(r,facts,row,turns,titles):
-    """Bilan de Claude après contrôle. None si le résumé lui-même ne tient pas."""
+    """Bilan de DeepSeek après contrôle. None si le résumé lui-même ne tient pas."""
     deck={}
     for n in involved(row,turns)+row['deck']:
         name=fold(lookup(n).name)
@@ -223,7 +190,7 @@ def clean(r,facts,row,turns,titles):
     return out if out['summary'] else None
 
 def show(first,deep):
-    """Texte affiché. Le verdict vient de Claude ; sans lui, Lumen s’en tient aux faits."""
+    """Texte affiché. Le verdict vient de DeepSeek ; sans lui, Lumen s’en tient aux faits."""
     d=dict(first,**(deep or {}))
     d['cause']=CAUSES.get(d['cause'],'')
     d['clear']=bool(deep) and not d['review'] and not d.get('partial')
@@ -234,4 +201,4 @@ def request(row,turns,advice=()):
     from guide import job
     body=dossier(row,turns,advice)
     known=titles()
-    return job(SYSTEM,SHAPE,AGAIN,body,lambda r:clean(r,body,row,turns,known),'bilan incomplet')
+    return job('game',body,lambda r:clean(r,body,row,turns,known),'bilan incomplet')

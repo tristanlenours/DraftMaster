@@ -16,6 +16,7 @@ SETTINGS=Path(os.environ['LOCALAPPDATA'])/'Lumen-MTGA'/'draftmaster.json'
 BATCH=10
 CONTEXT=20000
 RETRY=60
+ACCOUNT='Connecte d’abord Lumen à DraftMaster, dans Mon compte.'
 
 class Refused(Exception):
     def __init__(self,message,status=0):
@@ -95,7 +96,7 @@ def export(r,turns=(),label=''):
 class Cloud:
     def __init__(self,path=SETTINGS):
         self.path=path
-        self.state=dict(url='',token='',player='',sent={})
+        self.state=dict(url='',token='',player='',sent={},revoked=False)
         self.message=''
         self.done=queue.Queue()
         self.busy=False
@@ -107,7 +108,7 @@ class Cloud:
                 self.state.update({k:saved[k] for k in self.state if type(saved.get(k)) is type(self.state[k])})
             except (OSError,ValueError,AttributeError):pass
     @property
-    def linked(self):return bool(self.state['token'])
+    def linked(self):return bool(self.state['token']) and not self.state['revoked']
     def save(self):
         if not self.path:return
         self.path.parent.mkdir(parents=True,exist_ok=True)
@@ -121,33 +122,52 @@ class Cloud:
         url,code=address(text)
         reply=post(url,'/pair',dict(code=code,label=socket.gethostname()[:40]))
         with self.lock:
-            self.state=dict(url=url,token=reply['token'],player=str(reply['player']),sent={})
+            self.state=dict(url=url,token=reply['token'],player=str(reply['player']),sent={},revoked=False)
             self.message=''
             self.after=0
             self.save()
     def unlink(self):
         with self.lock:
-            self.state=dict(url='',token='',player='',sent={})
+            self.state=dict(url='',token='',player='',sent={},revoked=False)
             self.message=''
             self.save()
-    def ask(self,context,question,history,image=None):
-        if not self.linked:return Failure('Connecte d’abord Lumen à DraftMaster, dans Mon compte.')
-        if problem:=serveur.ensure(self.state['url']):return Failure(problem)
+    def check(self):
+        """Lien et site prêts, sinon la phrase à montrer."""
+        if not self.linked:raise Refused(ACCOUNT)
+        if problem:=serveur.ensure(self.state['url']):raise Refused(problem)
+    def write(self,kind,facts,hint=''):
+        """Récit de draft, brief de deck ou bilan de partie, écrit par DeepSeek avec la clé de DraftMaster."""
+        self.check()
+        token=self.state['token']
+        try:return post(self.state['url'],'/write',dict(kind=kind,facts=facts,hint=hint),token,timeout=170)['text']
+        except Refused as err:raise Refused('Le site DraftMaster doit être mis à jour pour écrire ce texte.' if err.status==404 else self.explain(err,token),err.status) from None
+    def ask(self,context,question,history,image=None,draft=False):
+        try:self.check()
+        except Refused as err:return Failure(str(err))
         # Le début du contexte guide le serveur : la consigne se place juste après.
         head,cut,rest=context.partition('\n')
         context=head+'\nNomme toujours les cartes en anglais, comme dans Arena.'+cut+rest
         data=dict(context=context,question=question,history=history)
+        # Pendant un draft, seul DeepSeek répond : aucun modèle de secours.
+        if draft:data['draft']=True
         if image:data['image']='data:image/png;base64,'+base64.b64encode(image).decode()
-        try:reply=post(self.state['url'],'/coach',data,self.state['token'],timeout=60)
-        except Refused as err:return Failure(self.explain(err))
+        token=self.state['token']
+        try:reply=post(self.state['url'],'/coach',data,token,timeout=60)
+        except Refused as err:return Failure(self.explain(err,token))
         # Le site peut passer par son modèle de secours : on nomme celui qui a répondu.
         text=reply['answer'] if 'DeepSeek' in reply['provider'] else f"[{reply['provider']}] {reply['answer']}"
         return Quick(text) if reply.get('hurried') else text
     def warm(self):
         """DeepSeek choisi dans la liste : le site de ce PC démarre sans attendre la question."""
         if self.linked:threading.Thread(target=serveur.ensure,args=(self.state['url'],),daemon=True).start()
-    def explain(self,err):
-        return 'Lumen n’est plus connecté à DraftMaster. Reconnecte-le dans Mon compte.' if err.status==401 else str(err)
+    def explain(self,err,token):
+        """Phrase à montrer. Un compte supprimé ou un PC déconnecté depuis le site ferme aussi Lumen."""
+        if err.status!=401:return str(err)
+        with self.lock:
+            if token==self.state['token']:
+                self.state['revoked']=True
+                self.save()
+        return 'Lumen n’est plus connecté à DraftMaster. Reconnecte-le dans Mon compte.'
     def tick(self,studio):
         """Sur le thread propriétaire : relève le dernier envoi, puis prépare le suivant."""
         while not self.done.empty():
@@ -178,6 +198,6 @@ class Cloud:
     def send(self,url,token,matches,marks):
         error=''
         try:post(url,'/matches',dict(matches=matches),token)
-        except Refused as err:error=self.explain(err)
+        except Refused as err:error=self.explain(err,token)
         except Exception:error='Envoi interrompu.'
         self.done.put((token,marks,error))

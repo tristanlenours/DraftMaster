@@ -33,3 +33,42 @@ Relevé du 26 décembre 2026, sous Windows, complété le 28 décembre.
 
 - [ ] E-mail reçu, connexion réussie
 - [ ] Une partie jouée puis retrouvée dans « Mes matchs »
+
+# Compte obligatoire, DeepSeek et JEV
+
+Relevé du 30 décembre 2026.
+
+## Vérifié
+
+- Vitest : unitaires 1 061 réussis, intégration 280 réussis et 3 ignorés, contrats et ligne de commande 76 réussis. Lancés tous ensemble, deux tests dépassent leur délai de 5 s ; ils passent seuls.
+- Playwright : 92 réussis, 2 ignorés.
+- ESLint, `tsc` et `format:check` : aucune erreur.
+- Lumen : 236 tests, dont 5 ignorés. `verifier_studio.py` : les deux fenêtres ne montrent que la connexion sans compte, puis s’ouvrent.
+- Parcours réel dans un navigateur, avec des comptes simulés : mot de passe, e-mail, nom, site, déconnexion.
+- Essai réel de DeepSeek par le site, depuis Lumen : récit de draft en 4 s, brief de deck en 45 s, question de draft.
+- Essai réel de JEV : un draft complet, 294 choix de bots sur 294, 13 s au total. Note brute moyenne des cartes prises : 23,8, contre 23,3 pour les bots locaux avec la même graine. Un seul draft : ce n’est pas une preuve de niveau.
+
+### Mot de passe et accès par compte
+
+- Après l’ajout : Vitest 1 429 réussis, 3 ignorés ; Playwright 94 réussis, 2 ignorés ; ESLint, `tsc` et `format:check` sans erreur.
+- Parcours dans un navigateur, à 390 px, avec des comptes simulés : mauvais mot de passe, compte sans accès, lien, connexion, nom, changement de mot de passe.
+- Projet Supabase réel, en lecture : un compte sans le droit `draftmaster` est refusé, une adresse inventée aussi.
+- Les requêtes SQL qui donnent et retirent l’accès, essayées sur des valeurs fictives : les autres sites du compte sont gardés.
+
+## Non vérifié
+
+- Une connexion par mot de passe réussie et un changement de mot de passe sur le projet Supabase réel.
+- L’envoi d’e-mail réel.
+- Le bilan de partie par DeepSeek avec un vrai modèle, et Lumen pendant un vrai draft Arena.
+
+## Revue humaine
+
+- [ ] Accès `draftmaster` donné au propriétaire puis aux joueurs, connexion réussie avec un mot de passe
+- [ ] Écart des bots avec la règle de déterminisme accepté dans la constitution
+
+### Compte seul et dernière visite
+
+- Le mot de passe de guilde n’est plus demandé quand les comptes sont actifs, et n’ouvre plus le site. `ACCOUNT_REQUIRED=0` le rétablit.
+- Vitest : 1 431 réussis, 3 ignorés. Playwright : 94 réussis, 2 ignorés ; un parcours des proxys a dépassé son délai sous charge, puis réussi seul, deux fois sur deux.
+- Parcours dans un navigateur, à 390 px, avec des comptes simulés : connexion directe, refus, nom, entrée, changement de mot de passe.
+- Supabase réel : table `site_visits` créée, écriture essayée puis annulée, lecture et écriture publiques refusées.

@@ -6,10 +6,10 @@ import { createLumenCoach, MAX_IMAGE_LENGTH } from "../../../src/lumen/coach.ts"
 const PNG = "data:image/png;base64,iVBORw0KGgo=";
 
 function setUp() {
-  const calls: { user: string; options: LlmTextOptions }[] = [];
+  const calls: { system: string; user: string; options: LlmTextOptions }[] = [];
   const coach = createLumenCoach({
-    ask: (_system, user, options) => {
-      calls.push({ user, options });
+    ask: (system, user, options) => {
+      calls.push({ system, user, options });
       return Promise.resolve({ success: true, content: "Garde.", provider: "DeepSeek" });
     },
   });
@@ -59,6 +59,43 @@ describe("Lumen coach", () => {
     await expect(coach.answer("p", { question: "Que faire ?", image })).rejects.toThrow(
       "Capture refusée.",
     );
+    expect(calls).toHaveLength(0);
+  });
+
+  it("keeps a draft question for DeepSeek alone", async () => {
+    const { calls, coach } = setUp();
+    await coach.answer("p", { question: "Laquelle ?", draft: true });
+    await coach.answer("p", { question: "Que faire ?" });
+    expect(calls.map(({ options }) => options.primaryOnly)).toEqual([true, undefined]);
+  });
+});
+
+describe("Lumen texts", () => {
+  it("writes the story of a draft in one go, a deck brief in two", async () => {
+    const { calls, coach } = setUp();
+    await coach.write("p", { kind: "draft", facts: "DOSSIER", hint: "À CORRIGER : rien" });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.user).toBe("DOSSIER\n\nÀ CORRIGER : rien");
+    await coach.write("p", { kind: "deck", facts: "DECK" });
+    expect(calls).toHaveLength(3);
+    expect(calls[2]?.user).toContain("TA PREMIÈRE VERSION\nGarde.");
+    expect(calls.every(({ options }) => options.primaryOnly)).toBe(true);
+    expect(
+      calls.every(
+        ({ system }) =>
+          system.includes("sauf les noms des cartes") || system.includes("Noms des cartes"),
+      ),
+    ).toBe(true);
+  });
+
+  it.each([
+    { kind: "autre", facts: "x" },
+    { kind: "toString", facts: "x" },
+    { kind: "deck", facts: "  " },
+    { facts: "x" },
+  ])("refuses anything but a known text about real facts", async (input) => {
+    const { calls, coach } = setUp();
+    await expect(coach.write("p", input)).rejects.toThrow();
     expect(calls).toHaveLength(0);
   });
 });

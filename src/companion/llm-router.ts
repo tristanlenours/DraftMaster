@@ -33,6 +33,8 @@ export interface LlmTextOptions {
   readonly hurryAfterMs?: number;
   /** Only the primary model sees it; the backup answers from the text alone. */
   readonly image?: { readonly url: string; readonly caption: string };
+  /** Never hand the request to the backup model, even when the primary one fails. */
+  readonly primaryOnly?: boolean;
 }
 
 export type LlmJsonProfile = "default" | "final-deck-coach@2" | "draft-pick@1";
@@ -302,17 +304,24 @@ export class LlmRouter {
     options?: LlmTextOptions,
   ): Promise<LlmResponse<string>> {
     const pace = { hurried: false };
+    const askPrimary = async () => {
+      if (!options?.reasoning || options.hurryAfterMs === undefined)
+        return this.callOpenRouterText(systemPrompt, userPrompt, options);
+      const reply = await this.thinkOrHurry(systemPrompt, userPrompt, options);
+      pace.hurried = reply.hurried;
+      return reply.text;
+    };
+    const primary = {
+      provider: this.openrouterName(),
+      model: this.openrouterModel,
+      run: askPrimary,
+    };
     const answer = await this.firstAnswer(
-      this.attempts(
-        async () => {
-          if (!options?.reasoning || options.hurryAfterMs === undefined)
-            return this.callOpenRouterText(systemPrompt, userPrompt, options);
-          const reply = await this.thinkOrHurry(systemPrompt, userPrompt, options);
-          pace.hurried = reply.hurried;
-          return reply.text;
-        },
-        () => this.callGeminiText(systemPrompt, userPrompt),
-      ),
+      options?.primaryOnly
+        ? this.openrouterKey
+          ? [primary]
+          : []
+        : this.attempts(askPrimary, () => this.callGeminiText(systemPrompt, userPrompt)),
     );
     return pace.hurried ? { ...answer, hurried: true } : answer;
   }

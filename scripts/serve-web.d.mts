@@ -40,6 +40,8 @@ export interface CreateRequestHandlerOptions {
   /** Lumen accounts and matches (default to Supabase; tests get none unless injected). */
   readonly lumenStore?: LumenStore;
   readonly lumenIdentity?: EmailIdentity;
+  /** Everyone needs an account (defaults to true once accounts are stored, unless ACCOUNT_REQUIRED=0). */
+  readonly accountRequired?: boolean;
   readonly lumenAsk?: AskModel;
   /** Public address used in sign-in e-mails (defaults to SITE_URL). */
   readonly siteUrl?: string;

@@ -39,10 +39,50 @@ serveur, avec la clé `service_role`, y accède. Supprimer un joueur supprime to
 
 1. Dans **Authentication → URL Configuration**, ajouter `https://<adresse-du-site>/matchs` aux
    adresses de redirection.
-2. Dans **Authentication → Emails → SMTP Settings**, déclarer un serveur d'envoi. Sans lui, Supabase
-   n'écrit qu'aux membres du projet.
-3. Sur l'hébergeur, définir `SITE_URL=https://<adresse-du-site>`. À défaut, le serveur utilise
+2. Sur l'hébergeur, définir `SITE_URL=https://<adresse-du-site>`. À défaut, le serveur utilise
    `RAILWAY_PUBLIC_DOMAIN`.
+3. Facultatif : dans **Authentication → Emails → SMTP Settings**, déclarer un serveur d'envoi. Sans
+   lui, seuls les membres du projet Supabase reçoivent un lien de connexion ; les autres joueurs se
+   connectent avec leur mot de passe.
+
+### Donner accès à un joueur
+
+Le site ne crée aucun compte. Un compte par personne : un compte partagé donnerait à chacun le droit
+d'en changer le mot de passe.
+
+1. Dans **Authentication → Users → Add user**, saisir l'adresse et un premier mot de passe, avec
+   _Auto Confirm User_. Le joueur le change ensuite dans « Mes matchs → Mon compte ».
+2. Dans l'éditeur SQL, ajouter DraftMaster aux sites du compte, sans toucher aux autres :
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = jsonb_set(
+     coalesce(raw_app_meta_data, '{}'::jsonb), '{sites_prives}',
+     coalesce(raw_app_meta_data->'sites_prives', '[]'::jsonb) || '["draftmaster"]'::jsonb)
+   where email = '<adresse en minuscules>'
+     and not coalesce(raw_app_meta_data->'sites_prives', '[]'::jsonb) ? 'draftmaster';
+   ```
+
+3. Pour retirer l'accès, sans supprimer ses parties :
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = jsonb_set(
+     raw_app_meta_data, '{sites_prives}', (raw_app_meta_data->'sites_prives') - 'draftmaster')
+   where email = '<adresse en minuscules>' and raw_app_meta_data ? 'sites_prives';
+   ```
+
+   Le site et Lumen se ferment en une minute au plus.
+
+### Journal des visites
+
+Si la table `site_visits (user_id, site, day, last_at)` existe, le serveur y garde la dernière visite du
+jour de chaque compte. Rien d'autre n'est noté. Sans cette table, il le signale une fois dans son
+journal et le site fonctionne normalement.
+
+Dès que ces tables sont accessibles et que `SITE_PASSWORD` est défini, tout le site demande un compte, à la place du mot de passe de guilde.
+Donner d'abord l'accès à son propre compte, puis à ceux des joueurs. En attendant, définir
+`ACCOUNT_REQUIRED=0` laisse entrer avec le seul mot de passe de guilde.
 
 ## Mur des Records
 

@@ -1,109 +1,11 @@
-"""Commentaire du draft écrit par Claude (CLI) ou par une IA locale (Ollama), à partir du dossier calculé par commentaire.py.
+"""Récit du draft terminé, écrit par DeepSeek à partir du dossier calculé par commentaire.py.
 
 L’IA ne classe rien. Chaque phrase est contrôlée : cartes citées, coûts, chiffres et capacités.
-Avec Claude, le dossier du draft part chez Anthropic avec le compte du joueur. Avec Ollama, rien ne quitte le PC."""
-import json,os,queue,re,shutil,subprocess,tempfile,threading,time,urllib.error,urllib.request
-from pathlib import Path
+Le dossier passe par DraftMaster, qui garde la clé et les consignes : le joueur n’a besoin d’aucune IA sur son PC."""
+import json,queue,re,threading,time
 from functools import lru_cache
-import assistants,commentaire
+import commentaire,nuage
 from coach import lookup
-
-URL='http://127.0.0.1:11434'
-MODELS=('VladimirGav/gemma4-26b-16GB-VRAM:latest','qwen3.8:latest','qwen2.5-coder:14b')
-# Couches confiées à la carte graphique. Le reste va au processeur pour laisser de la mémoire à Arena.
-LAYERS=22
-ENGINES=('claude','ollama')
-# Modèle rapide : au dernier choix d’un booster, il ne reste que quelques secondes.
-CLAUDE='haiku'
-# Le guide de jeu demande de croiser le texte des cartes. Il est écrit une fois par draft, sans contrainte de temps.
-EXPERT='sonnet'
-FORMAT='{"reaction":"…","conseil":"…"}'
-# Un nouveau processus par tranche : la conversation garde le fil sans grossir pendant tout le draft.
-LENGTH=15
-CONNECT='Claude n’est pas connecté sur ce PC. Dans un terminal, lance : claude auth login'
-SYSTEM="""Tu es Lumen, coach de draft Magic, chaleureuse, vive et franche. Tu vis ce draft avec le joueur. Tu le tutoies. Tu réagis à ses hauts et à ses bas, comme une amie experte assise à côté de lui. Tes phrases seront lues à voix haute : français naturel, phrases courtes.
-
-Tu écris deux textes.
-reaction : une ou deux phrases sur le bloc CHOIX PRÉCÉDENT seulement. Raconte ce que ce choix change dans l’histoire de ce draft. S’il diffère de la préférence de Lumen, dis franchement ce qu’il gagne ou perd, sans faire la leçon. S’il n’y a pas de choix précédent, laisse vide.
-conseil : deux ou trois phrases sur le bloc BOOSTER ACTUEL seulement. Recommande la carte numéro 1, donne la raison précise pour CE deck, puis cite la numéro 2 ou 3 et ce qu’elle offrirait. Si le dossier signale une PLUS FORTE SEULE, dis en quelques mots pourquoi elle ne passe pas devant dans CE deck. Fais sentir l’ÉCART indiqué avec tes mots, sans dire « l’écart est ».
-
-Interdits : inventer une carte, une capacité, un coût, un chiffre ou une interaction. Recommander la carte déjà prise. Citer une note ou un score. Listes et Markdown. Les mots anglais comme early game, sauf les noms des cartes, à citer en entier sans les traduire. Les formules toutes faites comme excellent choix ou solide. Promettre une victoire. Prêter à une carte un plan que le deck n’a pas.
-Dans reaction, nomme la carte prise. Écris les noms des cartes exactement comme dans le dossier, entre « et ». Une carte marquée « estimée » est mal connue : reste prudente avec elle. Si le FIL DU DRAFT éclaire le moment, relie-le. Change d’ouverture et de rythme par rapport à TU AS DÉJÀ DIT : ne commence pas toujours par « Prends » ou « Avec »."""
-END="""Tu es Lumen, coach de draft Magic, chaleureuse, vive et franche. Le draft se termine. Tu le racontes au joueur en le tutoyant, à voix haute, en quatre phrases courtes au plus : le grand moment, le pari ou le regret s’il y en a un, ce que le deck sait faire. Appuie-toi seulement sur le dossier. N’invente ni carte, ni capacité, ni chiffre. Noms des cartes exactement comme dans le dossier, entre « et ». Mets ce récit dans conseil et laisse reaction vide."""
-SHAPE=dict(type='object',properties=dict(reaction=dict(type='string'),conseil=dict(type='string')),required=['reaction','conseil'])
-
-def request(path,data=None,timeout=60):
-    client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with client.open(urllib.request.Request(URL+path,json.dumps(data).encode() if data is not None else None),timeout=timeout) as r:return json.load(r)
-
-def available():
-    """Meilleur modèle installé, ou vide si Ollama ne répond pas."""
-    try:names={m['name'] for m in request('/api/tags',timeout=2)['models']}
-    except (OSError,ValueError,KeyError):return ''
-    return next((m for m in MODELS if m in names),'')
-
-class Down(OSError):
-    """Panne expliquée au joueur."""
-
-class Claude:
-    """Claude CLI gardé ouvert pendant le draft : seul le premier message paie le démarrage. Aucun outil, aucun fichier, aucune session enregistrée."""
-    def __init__(self,model=CLAUDE):
-        self.model=model
-        self.proc=None
-        self.system=''
-        self.count=0
-    def environment(self):
-        # Lancé depuis un autre Claude, le CLI hériterait de sa session au lieu du compte du joueur.
-        return {k:v for k,v in os.environ.items() if not k.upper().startswith(('CLAUDE_CODE','CLAUDECODE','CLAUDE_AGENT'))}
-    def check(self):
-        """Vérifie l’installation et la connexion, sans consommer de quota."""
-        exe=assistants.binary('claude')
-        if not exe:raise Down('Claude CLI est absent de ce PC.')
-        r=subprocess.run([exe,'auth','status'],capture_output=True,encoding='utf8',errors='replace',timeout=20,env=self.environment(),cwd=tempfile.gettempdir(),creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        try:linked=json.loads(r.stdout).get('loggedIn')
-        except ValueError:linked=not r.returncode
-        if not linked:raise Down(CONNECT)
-        return exe
-    def open(self,system,shape=FORMAT):
-        self.close()
-        exe=assistants.binary('claude')
-        if not exe:raise Down('Claude CLI est absent de ce PC.')
-        self.proc=subprocess.Popen([exe,'-p','--model',self.model,'--tools','','--no-session-persistence','--strict-mcp-config','--setting-sources','','--disable-slash-commands',
-            '--system-prompt',system+'\nRéponds uniquement par un objet JSON : '+shape+'. Aucun autre texte.','--input-format','stream-json','--output-format','stream-json','--verbose'],
-            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,encoding='utf8',errors='replace',env=self.environment(),cwd=tempfile.gettempdir(),creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        self.system=system
-        self.count=0
-    def ask(self,system,body,timeout=40,shape=FORMAT):
-        if not self.proc or self.proc.poll() is not None or self.system!=system or self.count>=LENGTH:self.open(system,shape)
-        self.count+=1
-        proc=self.proc
-        guard=threading.Timer(timeout,proc.kill)
-        guard.start()
-        try:
-            proc.stdin.write(json.dumps(dict(type='user',message=dict(role='user',content=body)),ensure_ascii=False)+'\n')
-            proc.stdin.flush()
-            for line in proc.stdout:
-                try:e=json.loads(line)
-                except ValueError:continue
-                if e.get('type')!='result':continue
-                text=str(e.get('result') or '')
-                if e.get('is_error'):
-                    self.close()
-                    raise Down(CONNECT if re.search(r'log ?in|authenticat',text,re.I) else 'Claude a refusé la demande : '+text[:140])
-                return text
-        finally:guard.cancel()
-        self.close()
-        raise Down('Claude n’a pas répondu à temps.')
-    def close(self):
-        proc,self.proc=self.proc,None
-        if not proc:return
-        if proc.poll() is None:proc.kill()
-        proc.wait(5)
-        for pipe in (proc.stdin,proc.stdout):
-            try:pipe.close()
-            except OSError:pass
-claude=Claude()
-expert=Claude(EXPERT)
 
 def parse(text):
     """Objet JSON contenu dans une réponse, même entourée de texte."""
@@ -111,31 +13,10 @@ def parse(text):
     except ValueError:r={}
     return r if isinstance(r,dict) else {}
 
-def load(model):
-    """Charge le modèle. La carte graphique refuse parfois si une mémoire vient d’être libérée : second essai."""
-    if model=='claude':return claude.check()
-    for wait in (3,5,0):
-        try:return request('/api/generate',dict(model=model,keep_alive='15m',options=options()),timeout=120)
-        except urllib.error.HTTPError:
-            if not wait:raise
-            time.sleep(wait)
-def unload(model):
-    """Rend la mémoire graphique, par exemple avant une partie."""
-    if model=='claude':
-        expert.close()
-        return claude.close()
-    try:request('/api/generate',dict(model=model,keep_alive=0),timeout=5)
-    except (OSError,ValueError):pass
-def options(**more):return dict(num_ctx=6144,**({'num_gpu':LAYERS} if LAYERS else {}),**more)
-
-def generate(model,body,system=SYSTEM,heat=.6):
-    if model=='claude':
-        r=parse(claude.ask(system,body))
-        return {k:tidy(str(r.get(k,''))) for k in ('reaction','conseil')}
-    d=request('/api/chat',dict(model=model,stream=False,think=False,format=SHAPE,keep_alive='15m',
-        messages=[dict(role='system',content=system),dict(role='user',content=body)],options=options(num_predict=320,temperature=heat)))
-    r=json.loads(d['message']['content'])
-    return {k:tidy(str(r.get(k,''))) for k in ('reaction','conseil')}
+def attempt(cloud,job):
+    """Appel réseau : jamais depuis la boucle de suivi. DraftMaster fait relire les briefs et les bilans avant de répondre."""
+    r=parse(cloud.write(job['kind'],job['body'],job['hint']))
+    return r if 'review' in job else {k:tidy(str(r.get(k,''))) for k in ('reaction','conseil')}
 
 def tidy(s):
     s=re.sub(r'\s+',' ',re.sub(r'[*"“”]','',s)).strip()
@@ -238,8 +119,8 @@ def prepare(event,packs,picks,current,done=False,said=(),reacted=False):
     if not pack and not taken and not v['recap']:return None
     if done:body+='\n\n'+('Termine par ce qui manque selon le BILAN.' if 'Il manque' in body else 'Le deck est complet : ne dis pas qu’il lui manque quelque chose. Termine par la façon de le jouer.')
     a,b=OPENINGS[len(said)%len(OPENINGS)]
-    body+=f'\n\nOUVERTURES : commence reaction {a}, conseil {b}.'
-    return dict(out=v['last']['out'] if v['last'] else '',agree=bool(v['last'] and v['last']['agree']),body=body,pack=pack,top=top,taken=taken,done=done,hint='',tries=0)
+    body+=f'\n\nOUVERTURE : commence {b}.' if done else f'\n\nOUVERTURES : commence reaction {a}, conseil {b}.'
+    return dict(kind='draft',out=v['last']['out'] if v['last'] else '',agree=bool(v['last'] and v['last']['agree']),body=body,pack=pack,top=top,taken=taken,done=done,hint='',tries=0)
 
 def review(r,job):
     """Texte prêt à afficher, ou None après un refus. Le refus prépare un second essai plus sage."""
@@ -250,31 +131,14 @@ def review(r,job):
     if not bad:return {k:plain(x) for k,x in r.items()}
     job['tries']+=1
     job['bad']=bad
-    job['hint']='\nÀ CORRIGER dans ta réponse précédente : '+' ; '.join(bad[:3])
+    job['hint']='À CORRIGER dans ta réponse précédente : '+' ; '.join(bad[:3])
     return None
-def attempt(model,job):
-    if 'ask' in job:return job['ask'](model,job)
-    body=job['body']+('' if job['top'] or job['done'] else '\nPas de booster ouvert : laisse conseil vide.')+('' if job['taken'] or job['done'] else '\nTu as déjà réagi au choix précédent : laisse reaction vide et parle du booster.')+job['hint']
-    return generate(model,body,END if job['done'] else SYSTEM,.25 if job['tries'] else .6)
-
-def tell(model,event,packs,picks,current,done=False,said=(),log=None):
-    """Version directe, pour les essais."""
-    job=prepare(event,packs,picks,current,done,said)
-    while job and job['tries']<2:
-        r=attempt(model,job)
-        text=review(r,job)
-        if log is not None:log.append((job['tries'],[] if text else job['bad'],r))
-        if text:return text
-    return None
-
 class Narrator:
     """Un seul travail à la fois, hors de la boucle de suivi. Le dernier moment demandé remplace les précédents."""
-    def __init__(self,engine='ollama'):
-        self.engine=engine
+    def __init__(self,cloud):
+        self.cloud=cloud
         self.reason=''
         self.status='repos'
-        self.model=''
-        self.server=None
         self.texts={}
         self.written={}
         self.said=[]
@@ -285,57 +149,19 @@ class Narrator:
         self.outbox=queue.Queue()
         threading.Thread(target=self.work,daemon=True).start()
     def wake(self):
-        """Démarre Ollama au besoin et charge le modèle, sans bloquer."""
+        """Vérifie le lien avec DraftMaster, sans bloquer."""
         if self.status in ('repos','indisponible') and time.monotonic()>=getattr(self,'retry',0):
             self.status='chargement'
             self.inbox.put(('load',None,None))
-    def switch(self,engine):
-        """Change d’IA. Les textes déjà écrits restent, la suite vient de la nouvelle."""
-        if engine==self.engine:return
-        if self.model:self.inbox.put(('unload',None,self.model))
-        self.engine=engine
-        self.status='repos'
-        self.reason=self.model=''
-        self.retry=0
-        self.busy=self.waiting=None
-    def rest(self):
-        """Libère la carte graphique pour la partie."""
-        if self.status=='prête' and not self.busy:
-            self.status='repos'
-            self.waiting=None
-            self.inbox.put(('unload',None,self.model))
-    def close(self):
-        if self.model and self.status!='repos':unload(self.model)
-        if self.server and self.server.poll() is None:self.server.terminate()
     def work(self):
         while True:
             op,key,job=self.inbox.get()
-            engine=self.engine
             try:
                 if op=='load':
-                    self.start()
-                    load(self.model)
-                    self.outbox.put(('ready',engine,None))
-                elif op=='unload':unload(job)
-                else:self.outbox.put(('text',key,attempt(self.model,job)))
-            except Exception as error:
-                # Une panne de l’IA que le joueur vient de quitter ne concerne plus la nouvelle.
-                if engine==self.engine:self.outbox.put(('lost',key,str(error) if isinstance(error,Down) else ''))
-    def start(self):
-        if self.engine=='claude':
-            self.model='claude'
-            return
-        self.model=available()
-        if self.model:return
-        exe=shutil.which('ollama') or str(Path(os.environ.get('LOCALAPPDATA',''))/'Programs/Ollama/ollama.exe')
-        if not Path(exe).exists():raise OSError('Ollama absent')
-        if not self.server or self.server.poll() is not None:
-            self.server=subprocess.Popen([exe,'serve'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        for _ in range(20):
-            time.sleep(.5)
-            self.model=available()
-            if self.model:return
-        raise OSError('aucun modèle')
+                    self.cloud.check()
+                    self.outbox.put(('ready',None,None))
+                else:self.outbox.put(('text',key,attempt(self.cloud,job)))
+            except Exception as error:self.outbox.put(('lost',key,str(error) if isinstance(error,nuage.Refused) else ''))
     def poll(self):
         """Récupère les réponses et les contrôle, sur le thread propriétaire. Vrai si l’affichage change."""
         changed=False
@@ -343,7 +169,7 @@ class Narrator:
             op,key,r=self.outbox.get()
             changed=True
             if op=='ready':
-                if key==self.engine:self.status,self.reason='prête',''
+                self.status,self.reason='prête',''
             elif op=='lost':
                 self.status='indisponible'
                 self.reason=r or ''

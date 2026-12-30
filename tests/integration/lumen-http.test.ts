@@ -9,6 +9,7 @@ import { DAILY_QUESTIONS } from "../../src/lumen/coach.ts";
 import {
   createFakeIdentity,
   createMemoryLumenStore,
+  FIRST_PASSWORD,
   gameId,
   uploadedGame,
 } from "../helpers/lumen.ts";
@@ -17,6 +18,7 @@ let server: Server | undefined;
 let base = "";
 let sent: { email: string; returnUrl: string }[] = [];
 let prompts: string[] = [];
+let refused = new Set<string>();
 
 type Json = Record<string, never> & {
   ok: boolean;
@@ -60,10 +62,11 @@ async function connectDevice(session: Record<string, string>) {
 beforeEach(async () => {
   sent = [];
   prompts = [];
+  refused = new Set();
   await listen({
     siteUrl: "https://draft.example.test/",
     lumenStore: createMemoryLumenStore(),
-    lumenIdentity: createFakeIdentity(sent),
+    lumenIdentity: createFakeIdentity(sent, refused),
     lumenAsk: (_system, prompt) => {
       prompts.push(prompt);
       return Promise.resolve({ success: true, content: "Prends Time Walk.", provider: "DeepSeek" });
@@ -89,6 +92,46 @@ describe("Lumen accounts", () => {
       statuses.push((await call("/site/email", { email: "a@example.test" })).status);
     expect(statuses.at(-1)).toBe(429);
     expect(sent).toHaveLength(10);
+  });
+
+  it("changes the password with the current one, and closes the other browsers", async () => {
+    const session = await signIn("user-a");
+    const elsewhere = await signIn("user-a");
+    const { headers } = await connectDevice(session);
+    const change = (current: string, next: string) =>
+      call("/site/password", { current, next }, session);
+    expect((await change(FIRST_PASSWORD, "court")).status).toBe(400);
+    expect((await change("faux", "nouveau-secret")).status).toBe(403);
+    expect((await call("/site/matches", undefined, elsewhere)).status).toBe(200);
+
+    expect((await change(FIRST_PASSWORD, "nouveau-secret")).status).toBe(200);
+    expect((await call("/site/matches", undefined, session)).status).toBe(200);
+    expect((await call("/site/matches", undefined, elsewhere)).status).toBe(401);
+    expect((await call("/device/me", {}, headers)).status).toBe(200);
+    const signInWith = async (password: string) =>
+      (await call("/site/session", { email: "user-a@example.test", password })).status;
+    expect(await signInWith(FIRST_PASSWORD)).toBe(401);
+    expect(await signInWith("nouveau-secret")).toBe(200);
+  });
+
+  it("limits password attempts from one address", async () => {
+    const statuses = [];
+    for (let i = 0; i < 11; i++)
+      statuses.push(
+        (await call("/site/session", { email: "user-a@example.test", password: "faux" })).status,
+      );
+    expect(new Set(statuses.slice(0, 10))).toEqual(new Set([401]));
+    expect(statuses.at(-1)).toBe(429);
+  });
+
+  it("disconnects Lumen when the account loses its access", async () => {
+    const { headers } = await connectDevice(await signIn("user-a"));
+    expect((await call("/device/me", {}, headers)).status).toBe(200);
+    refused.add("user-a");
+    expect((await call("/device/me", {}, headers)).status).toBe(401);
+    expect((await call("/device/matches", { matches: [uploadedGame(1)] }, headers)).status).toBe(
+      401,
+    );
   });
 
   it("refuses an unknown link and a cross-site request", async () => {
@@ -212,7 +255,21 @@ describe("Lumen coach", () => {
   });
 });
 
-describe("Lumen behind the guild password", () => {
+describe("Lumen texts", () => {
+  it("writes for a connected device only, from known instructions", async () => {
+    const { headers } = await connectDevice(await signIn("user-a"));
+    const request = { kind: "draft", facts: "DOSSIER" };
+    expect((await call("/device/write", request)).status).toBe(401);
+    expect((await call("/device/write", request, headers)).body).toMatchObject({
+      text: "Prends Time Walk.",
+      provider: "DeepSeek",
+    });
+    expect((await call("/device/write", { kind: "poème", facts: "x" }, headers)).status).toBe(400);
+    expect(prompts).toEqual(["DOSSIER"]);
+  });
+});
+
+describe("Lumen behind the account", () => {
   it("lets devices in with their own token and keeps the site part locked", async () => {
     await new Promise((done) => server?.close(done));
     await listen({
@@ -222,7 +279,7 @@ describe("Lumen behind the guild password", () => {
       lumenIdentity: createFakeIdentity(),
     });
     expect((await call("/device/pair", { code: "AAAA-AAAA" })).body.error).toContain("Code");
-    expect((await call("/site/me")).body.error).toContain("mot de passe");
+    expect((await call("/site/me")).body.error).toContain("compte");
   });
 
   it("says so when nothing durable is configured", async () => {

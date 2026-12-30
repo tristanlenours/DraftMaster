@@ -4,13 +4,18 @@ import { readJsonBody, sendJson } from "../proxy-scans/http-common.ts";
 import { WEB_SESSION_MS, type Accounts } from "./accounts.ts";
 import type { LumenCoach } from "./coach.ts";
 import { computeStats, dayOf } from "./stats.ts";
+import type { TournamentLine } from "./tournament-results.ts";
 import { LumenError, type LumenStore, type MatchSummary, type Player } from "./types.ts";
 import { readReplay, readUpload } from "./upload.ts";
 
 const SITE = "/api/lumen/site";
 const DEVICE = "/api/lumen/device";
 const COOKIE = "dm_player";
+/** A page loads dozens of files at once: one look-up serves them all. */
+const SESSION_CACHE_MS = 60_000;
+const MAX_CACHED_SESSIONS = 5_000;
 const MAX_SMALL_BODY = 64 * 1024;
+const MAX_FACTS_BODY = 256 * 1024;
 const MAX_UPLOAD_BODY = 6 * 1024 * 1024;
 /** A question and its screenshot: a full 1600 px capture stays under this even uncompressed. */
 const MAX_QUESTION_BODY = 8 * 1024 * 1024;
@@ -25,6 +30,8 @@ export interface LumenHttpDependencies {
   readonly coach: LumenCoach;
   /** Public address of the site, the only place an e-mail link may lead to. */
   readonly siteUrl: string;
+  /** The account's lines in the guild's tournaments. */
+  readonly tournamentResults?: (playerName: string) => Promise<readonly TournamentLine[]>;
   /** False when too many attempts came from this client. */
   readonly allowAttempt: (request: IncomingMessage) => boolean;
   readonly log?: (message: string) => void;
@@ -73,10 +80,56 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
   function setCookie(request: IncomingMessage, response: ServerResponse, token: string): void {
     const https = request.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
     const age = token ? Math.floor(WEB_SESSION_MS / 1000) : 0;
-    response.setHeader(
-      "Set-Cookie",
-      `${COOKIE}=${token}; Path=/api/lumen/; Max-Age=${String(age)}; HttpOnly; SameSite=Lax${https}`,
+    const cookie = (path: string, value: string, seconds: number) =>
+      `${COOKIE}=${value}; Path=${path}; Max-Age=${String(seconds)}; HttpOnly; SameSite=Lax${https}`;
+    // The first version only covered the API: its cookie would hide the new one.
+    response.appendHeader("Set-Cookie", [cookie("/", token, age), cookie("/api/lumen/", "", 0)]);
+  }
+
+  const sessions = new Map<string, { player: Promise<Player | null>; until: number }>();
+  /** Sessions are read again after any change to an account. */
+  const forgetSessions = () => {
+    sessions.clear();
+  };
+
+  let visitsFail = false;
+  /** In the background: a log that does not answer never closes the site, and is reported once. */
+  function noteVisit(player: Player): void {
+    dependencies.store?.noteVisit(player.id, now()).catch((error: unknown) => {
+      if (!visitsFail) log(`[Visites] ${error instanceof Error ? error.message : String(error)}`);
+      visitsFail = true;
+    });
+  }
+
+  /** Who is browsing the site, or null. Rejects when the storage does not answer. */
+  function currentPlayer(request: IncomingMessage): Promise<Player | null> {
+    const token = readCookie(request);
+    if (!token || !dependencies.accounts) return Promise.resolve(null);
+    const time = now().getTime();
+    const known = sessions.get(token);
+    if (known && known.until > time) return known.player;
+    const player = dependencies.accounts.findPlayer(token, "web");
+    if (sessions.size >= MAX_CACHED_SESSIONS) sessions.clear();
+    sessions.set(token, { player, until: time + SESSION_CACHE_MS });
+    // Only a real player is remembered, never a failure or a refusal.
+    player.then(
+      (found) => {
+        if (found) noteVisit(found);
+        else sessions.delete(token);
+      },
+      () => {
+        sessions.delete(token);
+      },
     );
+    return player;
+  }
+
+  async function signOut(request: IncomingMessage, response: ServerResponse): Promise<void> {
+    const token = readCookie(request);
+    setCookie(request, response, "");
+    if (!token || !dependencies.accounts) return;
+    await dependencies.accounts.signOut(token);
+    forgetSessions();
   }
 
   /** The signed-in player, or another one who shares their results. */
@@ -116,7 +169,9 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     }
     if (route === "POST /session") {
       limitAttempts(request);
-      const { token, player } = await accounts.signIn(input.accessToken);
+      const { token, player } = await (input.accessToken === undefined
+        ? accounts.signInWithPassword(input.email, input.password)
+        : accounts.signIn(input.accessToken));
       setCookie(request, response, token);
       return { player };
     }
@@ -128,11 +183,20 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     if (!player || !token) throw new LumenError("Connectez-vous pour voir vos parties.", 401);
 
     if (route === "POST /sign-out") {
-      await accounts.signOut(token);
-      setCookie(request, response, "");
+      await signOut(request, response);
       return {};
     }
-    if (route === "POST /profile") return { player: await accounts.updateProfile(player, input) };
+    if (route === "POST /profile") {
+      const updated = await accounts.updateProfile(player, input);
+      forgetSessions();
+      return { player: updated };
+    }
+    if (route === "POST /password") {
+      limitAttempts(request);
+      await accounts.changePassword(player, token, input.current, input.next);
+      forgetSessions();
+      return {};
+    }
     if (route === "POST /pairing") return { code: await accounts.createPairingCode(player) };
     if (route === "POST /disconnect-devices") {
       await accounts.disconnectDevices(player);
@@ -140,6 +204,7 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     }
     if (route === "POST /forget") {
       await accounts.deletePlayer(player);
+      forgetSessions();
       setCookie(request, response, "");
       return {};
     }
@@ -149,6 +214,9 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
           .filter(({ id }) => id !== player.id)
           .map(({ id, displayName }) => ({ id, displayName })),
       };
+
+    if (route === "GET /tournaments")
+      return { tournaments: (await dependencies.tournamentResults?.(player.displayName)) ?? [] };
 
     const [, section, id, part] = path.split("/");
     if (isRead && section === "matches") {
@@ -196,6 +264,8 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
       await store.saveMatches(player.id, uploaded);
       return { saved: uploaded.length };
     }
+    if (path === "/write")
+      return dependencies.coach.write(player.id, await readInput(request, MAX_FACTS_BODY));
     if (path === "/coach")
       return dependencies.coach.answer(player.id, await readInput(request, MAX_QUESTION_BODY));
     throw new LumenError("Adresse inconnue.", 404);
@@ -229,6 +299,8 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
   }
 
   return {
+    currentPlayer,
+    signOut,
     site: handle(SITE, site),
     device: handle(DEVICE, (request, _response, path) => device(request, path)),
   };

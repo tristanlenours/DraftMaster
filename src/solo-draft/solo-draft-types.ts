@@ -78,6 +78,8 @@ export interface SoloDraftPersistenceSnapshot {
   readonly cubeSnapshot?: CubeSnapshot | undefined;
   /** Cards picked by seats 1 to 7, per round: card scores may have changed since. */
   readonly botPicks?: readonly (readonly string[])[] | undefined;
+  /** Seats played by JEV, per round; absent when no bot used it. */
+  readonly jevSeats?: readonly (readonly number[])[] | undefined;
   readonly sessionId: string;
   readonly seed: number;
   readonly playerName: string;

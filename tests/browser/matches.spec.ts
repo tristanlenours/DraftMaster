@@ -72,12 +72,23 @@ const overflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const player = { id: "p", displayName: "Alix", shareStats: false };
 
-test("a visitor asks for a sign-in link", async ({ page }) => {
+test("a visitor signs in with a password", async ({ page }) => {
   const calls = await serve(page, null);
   await page.goto("/matchs");
-  await page.getByLabel("Votre adresse e-mail").fill("ami@example.test");
-  await page.getByRole("button", { name: "Recevoir mon lien" }).click();
-  await expect(page.getByRole("status")).toContainText("Lien envoyé");
+  await page.getByLabel("Adresse e-mail").fill("ami@example.test");
+  await page.getByLabel("Mot de passe").fill("secret");
+  await page.getByRole("button", { name: "Se connecter" }).click();
+  await expect
+    .poll(() => calls)
+    .toContainEqual({ path: "/session", body: { email: "ami@example.test", password: "secret" } });
+});
+
+test("a visitor can ask for a sign-in link instead", async ({ page }) => {
+  const calls = await serve(page, null);
+  await page.goto("/matchs");
+  await page.getByLabel("Adresse e-mail").fill("ami@example.test");
+  await page.getByRole("button", { name: "Recevoir un lien" }).click();
+  await expect(page.getByRole("status")).toContainText("Si ce compte existe");
   expect(calls.at(-1)).toEqual({ path: "/email", body: { email: "ami@example.test" } });
 });
 
@@ -135,6 +146,23 @@ test("the account gives a link to paste in Lumen", async ({ page }) => {
   await expect(page.getByLabel("Lien à coller dans Lumen")).toHaveValue(/#ABCD-EFGH$/u);
   await page.getByRole("button", { name: "Supprimer mes données" }).click();
   await expect(page.getByText("sans retour possible")).toBeVisible();
+});
+
+test("the account changes its password", async ({ page }) => {
+  const calls = await serve(page, player);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/matchs");
+  await page.getByText("Mon compte : Alix").click();
+  await page.getByLabel("Mot de passe actuel").fill("premier-secret");
+  await page.getByLabel("Nouveau mot de passe").fill("nouveau-secret");
+  await page.getByRole("button", { name: "Changer mon mot de passe" }).click();
+  await expect(page.getByText("Mot de passe changé")).toBeVisible();
+  expect(calls.at(-1)).toEqual({
+    path: "/password",
+    body: { current: "premier-secret", next: "nouveau-secret" },
+  });
+  await expect(page.getByLabel("Nouveau mot de passe")).toHaveValue("");
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
 test("the menu stays reachable at every width, even with one more entry", async ({ page }) => {

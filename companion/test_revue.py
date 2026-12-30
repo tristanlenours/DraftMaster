@@ -3,6 +3,7 @@ import json,tempfile,time,unittest
 from pathlib import Path
 from unittest import mock
 import echanges,narration as N,revue,studio
+from test_commentaire import Site
 from coach import lookup
 from parcours import Archive,dump
 from test_guide import EVENT,ID,DECK
@@ -99,14 +100,13 @@ class Button(unittest.TestCase):
     def app(self,text,turns=TURNS):
         a=Archive(':memory:');self.addCleanup(a.db.close)
         self.asked=[]
-        def ask(claude,system,body,*rest):
-            self.asked.append((system,body));return text
-        for x in (mock.patch.object(N,'load'),mock.patch.object(N,'unload'),mock.patch.object(N.Claude,'ask',ask),mock.patch.object(N.Narrator,'start',lambda n:setattr(n,'model','claude'))):x.start();self.addCleanup(x.stop)
+        def write(kind,facts,hint=''):
+            self.asked.append((kind,facts));return text
         r=row()
         a.save(r['id'],'game',r['ts'],r['event'],{k:v for k,v in r.items() if k not in ('id','kind','ts','event')})
         if turns:a.db.execute('insert into replays values(?,?,?)',(r['id'],len(turns),dump(turns)))
         a.flush()
-        app=studio.Studio(a);app.tail.error='';app.narrator=N.Narrator('claude');app.tail.session=Session()
+        app=studio.Studio(a);app.tail.error='';app.narrator=N.Narrator(Site(write));app.tail.session=Session()
         return app
     def wait(self,app,until):
         end=time.time()+5
@@ -123,23 +123,23 @@ class Button(unittest.TestCase):
         app=self.app(json.dumps(answer()));app.call('bilan',dict(id='g1'))
         g=app.live()['game'];self.assertTrue(g['asked'] and g['wait'] and g['review']['summary'])
         g=self.wait(app,lambda g:g['deep'])
-        self.assertEqual([b for _,b in self.asked][1],revue.AGAIN);self.assertEqual(g['review']['keep'],'Garde une main qui a tes couleurs.')
+        self.assertEqual([k for k,_ in self.asked],['game']);self.assertEqual(g['review']['keep'],'Garde une main qui a tes couleurs.')
         for _ in range(10):app.tick();app.live()
-        self.assertEqual(len(self.asked),2)
+        self.assertEqual(len(self.asked),1)
     def test_redo(self):
         app=self.app(json.dumps(answer()));app.call('bilan',dict(id='g1'));self.wait(app,lambda g:g['deep'])
-        app.call('bilan',dict(id='g1'));self.assertFalse(app.live()['game']['deep']);self.wait(app,lambda g:g['deep']);self.assertEqual(len(self.asked),4)
+        app.call('bilan',dict(id='g1'));self.assertFalse(app.live()['game']['deep']);self.wait(app,lambda g:g['deep']);self.assertEqual(len(self.asked),2)
     def test_deck_and_game_do_not_replace_each_other(self):
         app=self.app(json.dumps(answer()));app.tail.decks={EVENT:DECK}
         app.call('bilan',dict(id='g1'));app.call('analyse',{})
         self.wait(app,lambda g:g['deep'])
-        self.assertEqual({s for s,_ in self.asked},{revue.SYSTEM,__import__('guide').SYSTEM})
+        self.assertEqual({k for k,_ in self.asked},{'game','deck'})
     def test_a_new_game_does_not_stop_it(self):
         app=self.app(json.dumps(answer()));app.call('bilan',dict(id='g1'));app.a.playing=True
         self.assertIsNone(app.live()['game']);self.wait(app,lambda g:g['deep'])
     def test_refusal_keeps_the_facts(self):
         app=self.app('{}');app.call('bilan',dict(id='g1'));g=self.wait(app,lambda g:g['problem'])
-        self.assertTrue(g['retry'] and g['review']['summary']);self.assertFalse(g['wait'] or g['deep']);self.assertEqual(len(self.asked),4)
+        self.assertTrue(g['retry'] and g['review']['summary']);self.assertFalse(g['wait'] or g['deep']);self.assertEqual(len(self.asked),2)
     def test_no_detail_no_request(self):
         app=self.app(json.dumps(answer()),());app.call('bilan',dict(id='g1'));g=app.live()['game']
         self.assertIn('détail',g['problem']);self.assertFalse(g['wait'] or g['retry']);self.assertEqual(self.asked,[])

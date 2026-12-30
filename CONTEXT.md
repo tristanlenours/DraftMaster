@@ -126,7 +126,7 @@ Un participant present dans un Salon de draft qui a confirme vouloir commencer a
 _Avoid_: Joueur demarre, joueur valide
 
 **Acces de reprise**:
-Le secret personnel remis a un participant humain pour retrouver son siege et son etat prive sans compte DraftMaster apres une deconnexion ou sur un autre appareil.
+Le secret personnel remis a un participant humain pour retrouver son siege et son etat prive, sans repasser par son compte DraftMaster, apres une deconnexion ou sur un autre appareil.
 _Avoid_: Pseudo de connexion, compte joueur, mot de passe du salon
 
 **Tour de draft**:
