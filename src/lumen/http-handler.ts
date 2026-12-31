@@ -3,10 +3,11 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { readJsonBody, sendJson } from "../proxy-scans/http-common.ts";
 import { WEB_SESSION_MS, type Accounts } from "./accounts.ts";
 import type { LumenCoach } from "./coach.ts";
-import { computeStats, dayOf } from "./stats.ts";
+import { computeDecks, computeStats, dayOf } from "./stats.ts";
 import { LumenError, type LumenStore, type MatchSummary, type Player } from "./types.ts";
 import { readReplay, readUpload } from "./upload.ts";
-import { readReport } from "../veillee/reports.ts";
+import { toMatch, VEILLEE_EVENT, type FindCard } from "../veillee/matches.ts";
+import { readReport, type VeilleeReport } from "../veillee/reports.ts";
 
 const SITE = "/api/lumen/site";
 const DEVICE = "/api/lumen/device";
@@ -30,6 +31,8 @@ export interface LumenHttpDependencies {
   readonly accounts: Accounts | undefined;
   readonly store: LumenStore | undefined;
   readonly coach: LumenCoach;
+  /** Names the cards of a game of Veillée, which only sends their identity. */
+  readonly loadCards: () => Promise<FindCard>;
   /** Public address of the site, the only place an e-mail link may lead to. */
   readonly siteUrl: string;
   /** False when too many attempts came from this client. */
@@ -144,9 +147,25 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     const days = PERIODS[query.get("period") ?? ""];
     const since = days ? new Date(now().getTime() - days * 24 * 60 * 60 * 1000).toISOString() : "";
     const event = query.get("event") ?? "";
+    const source = query.get("source") ?? "";
     return matches.filter(
-      (match) => match.playedAt >= since && (event === "" || match.event === event),
+      (match) =>
+        match.playedAt >= since &&
+        (event === "" || match.event === event) &&
+        (source === "" || match.event.startsWith(VEILLEE_EVENT) === (source === "veillee")),
     );
+  }
+
+  /** The report is already kept: a game this page cannot show never makes the device send it again. */
+  async function showReport(playerId: string, report: VeilleeReport): Promise<void> {
+    let match;
+    try {
+      match = toMatch(report, await dependencies.loadCards());
+    } catch (error) {
+      log(`[Veillée] ${report.id}: ${error instanceof Error ? error.message : String(error)}`);
+      return;
+    }
+    if (match) await storage().store.saveMatches(playerId, [match]);
   }
 
   async function site(
@@ -233,6 +252,7 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
           events: [...new Set(all.map(({ event }) => event))].sort(),
           matches: matches.map((match) => ({ ...match, day: dayOf(match.playedAt) })),
           stats: computeStats(matches),
+          decks: computeDecks(matches),
         };
       }
       if (part === undefined) {
@@ -267,6 +287,7 @@ export function createLumenHttpHandlers(dependencies: LumenHttpDependencies) {
     if (path === "/veillee") {
       const report = readReport(await readInput(request, MAX_REPORT_BODY));
       await store.saveReport(player.id, report);
+      await showReport(player.id, report);
       return { saved: report.id };
     }
     if (path === "/matches") {

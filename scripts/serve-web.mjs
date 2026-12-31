@@ -42,6 +42,7 @@ import { LlmRouter } from "../src/ai/llm-router.ts";
 import { createAccounts, hasName } from "../src/lumen/accounts.ts";
 import { createLumenCoach } from "../src/lumen/coach.ts";
 import { createLumenHttpHandlers } from "../src/lumen/http-handler.ts";
+import { createCardFinder } from "../src/veillee/cards.ts";
 import { createSupabaseIdentity, createSupabaseLumenStore } from "../src/lumen/supabase-store.ts";
 import { getAccountHtml, getGatekeeperHtml } from "./gate-pages.mjs";
 
@@ -330,6 +331,7 @@ export function createRequestHandler(options = {}) {
     Boolean(lumenStore && lumenIdentity) &&
     (options.accountRequired ?? process.env.ACCOUNT_REQUIRED !== "0");
   const lumenHandlers = createLumenHttpHandlers({
+    loadCards: async () => createCardFinder(await loadCatalog()),
     store: lumenStore,
     accounts:
       lumenStore && lumenIdentity

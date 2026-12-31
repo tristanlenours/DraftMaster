@@ -81,6 +81,60 @@ describe("Veillée reports over HTTP", () => {
     refused.add("user-a");
     expect((await post("/device/veillee", report(), headers)).status).toBe(401);
   });
+
+  it("shows a finished game and its draft next to the games of Arena", async () => {
+    const { cookie } = await post("/site/session", { accessToken: "user-a" });
+    const { body } = await post("/site/pairing", {}, { Cookie: cookie });
+    const { token } = (await post("/device/pair", { code: body.code, label: "Veillée" })).body;
+    const headers = { Authorization: `Bearer ${token ?? ""}` };
+    // Goblin Guide has a sheet; Armus only exists in the Arena cube.
+    const [guide, armus] = [
+      "51d9564b-44fc-4de1-9119-09d7b4089378",
+      "42c77c4d-90bb-45d6-a9e0-36704b5a2b11",
+    ];
+    const pack = (text: string) => gzipSync(text).toString("base64");
+    const draft = report({
+      id: gameId(7),
+      kind: "draft",
+      images: [],
+      summary: { cube: "titou_tribal" },
+      body: pack(
+        JSON.stringify({
+          detail: { picks: [{ pack: [guide, armus], taken: guide }], deck: [guide] },
+        }),
+      ),
+    });
+    const game = report({
+      summary: {
+        finished: true,
+        won: false,
+        turns: 8,
+        series: { draft: gameId(7), cube: "titou_tribal", foe: "Rémi" },
+      },
+      body: pack(`Start(seed:1,decks:None,me:(0))\nLists(decks:([("${guide}")],[("${armus}")]))\n`),
+    });
+    const unreadable = report({ id: gameId(3), kind: "draft", images: [], body: pack("[") });
+    for (const sent of [draft, game, unreadable, report({ id: gameId(4) })])
+      expect((await post("/device/veillee", sent, headers)).status).toBe(200);
+    expect(reports.size).toBe(4);
+
+    const read = async (path: string) => {
+      const answer = await fetch(`${base}/api/lumen/site${path}`, { headers: { Cookie: cookie } });
+      return (await answer.json()) as Record<string, unknown>;
+    };
+    const { matches, decks } = await read("/matches?source=veillee");
+    expect((matches as { id: string }[]).map(({ id }) => id).sort()).toEqual([
+      gameId(1),
+      gameId(7),
+    ]);
+    expect(decks).toMatchObject([{ key: gameId(7), colors: "R", losses: 1, gameIds: [gameId(1)] }]);
+    expect((await read("/matches?source=arena")).matches).toEqual([]);
+    const { match } = await read(`/matches/${gameId(7)}`);
+    expect((match as { body: { cards: object } }).body.cards).toEqual({
+      "1": ["Goblin Guide", "Goblin Guide", 0],
+      "2": ["Armus, Skin of Evil", "", 0],
+    });
+  });
 });
 
 describe("Veillée report validation", () => {

@@ -4,6 +4,7 @@ import {
   RESULTS,
   coloursLabel,
   eventLabel,
+  isVeillee,
   ownTurns,
   percent,
   readSignInFragment,
@@ -17,7 +18,19 @@ const PERIODS = [
   ["30", "30 derniers jours"],
   ["90", "90 derniers jours"],
 ];
+const SOURCES = [
+  ["", "Arena et Veillée"],
+  ["arena", "Magic Arena"],
+  ["veillee", "Veillée"],
+];
+const TABS = [
+  ["resume", "Résumé"],
+  ["decks", "Decks"],
+  ["parties", "Parties"],
+  ["drafts", "Drafts"],
+];
 const DAYS_SHOWN = 30;
+const RECENT_SHOWN = 5;
 const LINES_SHOWN = 5;
 
 const el = (id) => document.getElementById(id);
@@ -28,9 +41,10 @@ if (arrival) history.replaceState(null, "", "/matchs");
 
 let account = null; // { player, devices }
 let players = [];
-let filters = { period: "", event: "", player: "" };
+let filters = { source: "", period: "", event: "", player: "" };
+let tab = "resume";
 let visit = 0; // Answers of an earlier screen are dropped.
-let detail = null; // { match, turns, turn, frame } of the open game or draft.
+let detail = null; // { match, turns, turn, frame, draw } of the open game, draft or deck.
 
 // --- Small helpers
 
@@ -191,7 +205,7 @@ function lumenPanel() {
         node(
           "p",
           "",
-          "Tapez ce code dans Veillée. Il sert une seule fois et expire dans dix minutes. Le jeu vous demandera ensuite ce que vous acceptez d’envoyer ici pour l’améliorer : tout, sans les images, ou rien.",
+          "Tapez ce code dans Veillée. Il sert une seule fois et expire dans dix minutes. Le jeu vous demandera ensuite ce que vous acceptez d’envoyer ici, pour retrouver vos parties et l’améliorer : tout, sans les images, ou rien.",
         ),
       );
     });
@@ -217,7 +231,7 @@ function lumenPanel() {
         node(
           "p",
           "",
-          "Dans Lumen, ouvrez Analyse, puis Mon compte, et collez ce lien. Il sert une seule fois et expire dans dix minutes.",
+          "Collez ce lien dans le panneau de Lumen. Il sert une seule fois et expire dans dix minutes.",
         ),
       );
     });
@@ -446,7 +460,11 @@ function dayChart(days) {
     const column = node("li", "matches-day");
     const text = `${dayLabel(day.key)} : ${tallyLabel(day)}`;
     column.tabIndex = 0;
-    const bars = node("span", "matches-bars");
+    const bars = node(
+      "span",
+      "matches-bars",
+      node("b", "matches-day-total", String(day.wins + day.losses)),
+    );
     for (const [amount, name] of [
       [day.losses, "is-loss"],
       [day.wins, "is-win"],
@@ -457,7 +475,6 @@ function dayChart(days) {
       bars.append(bar);
     }
     column.append(
-      node("b", "matches-day-total", String(day.wins + day.losses)),
       bars,
       node(
         "span",
@@ -527,15 +544,16 @@ function versus({ opponent, opponentColors }) {
 
 // --- List of games
 
-function matchLine(match) {
+function matchLine(match, decks) {
   const time = new Date(match.playedAt).toLocaleTimeString("fr-FR", {
     timeZone: "Europe/Paris",
     hour: "2-digit",
     minute: "2-digit",
   });
   const isDraft = match.kind === "draft";
+  const played = decks.find(({ key }) => key === match.id);
   const facts = isDraft
-    ? []
+    ? [played ? tallyLabel(played) : ""]
     : [
         match.onPlay === null ? "" : match.onPlay ? "en commençant" : "en second",
         match.turns ? `${ownTurns(match.turns)} tours` : "",
@@ -550,29 +568,121 @@ function matchLine(match) {
   return node("li", "", line);
 }
 
-function matchList(matches) {
+function matchList(title, matches, decks) {
   const days = Map.groupBy(matches, ({ day }) => day);
   return node(
     "section",
     "matches-panel matches-list",
-    node("h2", "", "Parties et drafts"),
+    node("h2", "", title),
     ...[...days].flatMap(([day, items]) => [
       node("h3", "", dayLabel(day)),
-      node("ul", "", ...items.map(matchLine)),
+      node("ul", "", ...items.map((match) => matchLine(match, decks))),
     ]),
   );
+}
+
+// --- Decks
+
+function deckLine(deck) {
+  const line = button("", "matches-game", () => openDeck(deck.key));
+  line.append(
+    node("b", "matches-rate", percent(deck.winRate)),
+    node(
+      "span",
+      "matches-versus",
+      colourSymbols(deck.colors),
+      node("span", "", eventLabel(deck.event)),
+    ),
+    node(
+      "small",
+      "",
+      `${tallyLabel(deck)}, joué le ${dateOf(deck.lastPlayedAt, { day: "numeric", month: "long" })}`,
+    ),
+  );
+  return node("li", "", line);
+}
+
+const deckList = (decks) =>
+  node(
+    "section",
+    "matches-panel matches-list",
+    node("h2", "", "Mes decks"),
+    node("ul", "", ...decks.map(deckLine)),
+  );
+
+const toList = () =>
+  button("← Mes matchs", "btn-quiet", () => {
+    history.pushState(null, "", tabAddress());
+    void showOverview();
+  });
+
+function openDeck(key) {
+  history.pushState(null, "", `/matchs?${new URLSearchParams({ deck: key })}`);
+  void showDeck(key);
+}
+
+const ownerQuery = () =>
+  filters.player ? `?${new URLSearchParams({ player: filters.player })}` : "";
+const readMatch = (id) => api(`/matches/${encodeURIComponent(id)}${ownerQuery()}`);
+
+async function showDeck(key) {
+  const mine = ++visit;
+  show(node("p", "", "Chargement…"));
+  try {
+    const { decks, matches } = await api(`/matches${ownerQuery()}`);
+    const deck = decks.find((line) => line.key === key);
+    if (!deck) throw new Error("Ce deck n’a pas encore de partie.");
+    const { match } = await readMatch(deck.gameIds[0]);
+    if (mine !== visit) return;
+    const games = matches.filter(({ id }) => deck.gameIds.includes(id));
+    const draft = matches.find(({ id }) => id === deck.draftId);
+    detail = { match, turns: [], turn: 0, frame: 0, draw: () => drawDeck(deck, games, draft) };
+    detail.draw().focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  } catch (error) {
+    if (mine === visit) show(toList(), problem(error));
+  }
+}
+
+function drawDeck(deck, games, draft) {
+  const title = node("h2", "matches-title", eventLabel(deck.event));
+  title.tabIndex = -1;
+  const known = (tally) => (tally.winRate === null ? "Aucune partie" : tallyLabel(tally));
+  // Veillée does not say who starts: two empty tiles would teach nothing.
+  const starts = deck.onPlay.winRate !== null || deck.onDraw.winRate !== null;
+  show(
+    toList(),
+    node(
+      "header",
+      "matches-detail-head",
+      title,
+      node("p", "matches-versus", colourSymbols(deck.colors)),
+    ),
+    node(
+      "dl",
+      "matches-tiles",
+      tile("Victoires", percent(deck.winRate), tallyLabel(deck)),
+      starts ? tile("En commençant", percent(deck.onPlay.winRate), known(deck.onPlay)) : null,
+      starts ? tile("En second", percent(deck.onDraw.winRate), known(deck.onDraw)) : null,
+    ),
+    deckPanel(detail.match.body.deck),
+    draft ? button("Voir le draft", "btn-quiet", () => openDetail(draft.id)) : "",
+    matchList("Ses parties", games, []),
+  );
+  return title;
 }
 
 // --- Overview
 
 function filterBar(events) {
   const change = (key) => (value) => {
-    filters = { ...filters, [key]: value, ...(key === "player" ? { event: "" } : {}) };
+    filters = { ...filters, [key]: value, ...(key === "event" ? {} : { event: "" }) };
     void showOverview();
   };
   return node(
     "div",
     "matches-filters",
+    choice("Jeu", SOURCES, filters.source, change("source")),
     choice("Période", PERIODS, filters.period, change("period")),
     choice(
       "Format",
@@ -591,15 +701,65 @@ function filterBar(events) {
   );
 }
 
+const tabAddress = () => (tab === "resume" ? "/matchs" : `/matchs?vue=${tab}`);
+
+function tabBar() {
+  const bar = node(
+    "nav",
+    "matches-tabs",
+    ...TABS.map(([key, text]) => {
+      const link = button(text, "matches-tab", () => {
+        tab = key;
+        history.pushState(null, "", tabAddress());
+        void showOverview().then(() => board().querySelector('[aria-current="page"]')?.focus());
+      });
+      if (key === tab) link.setAttribute("aria-current", "page");
+      return link;
+    }),
+  );
+  bar.setAttribute("aria-label", "Mes matchs");
+  return bar;
+}
+
+const nothing = (text) => node("p", "matches-empty", text);
+
+function summaryTab({ matches, stats, decks }) {
+  if (!matches.some(({ kind }) => kind === "game"))
+    return [nothing("Aucune partie sur cette sélection.")];
+  return [
+    tiles(stats),
+    matchList("Dernières parties", matches.slice(0, RECENT_SHOWN), decks),
+    node(
+      "div",
+      "matches-columns",
+      dayChart(stats.byDay),
+      breakdown("Par format", stats.byEvent, eventLabel),
+      breakdown("Par couleurs", stats.byColors, opponentName),
+      breakdown("Par adversaire", stats.byOpponent, opponentName),
+    ),
+  ];
+}
+
+function tabContent({ matches, stats, decks }) {
+  if (tab === "decks")
+    return [decks.length > 0 ? deckList(decks) : nothing("Aucun deck joué sur cette sélection.")];
+  if (tab === "resume") return summaryTab({ matches, stats, decks });
+  const [kind, title, empty] =
+    tab === "drafts"
+      ? ["draft", "Mes drafts", "Aucun draft sur cette sélection."]
+      : ["game", "Mes parties", "Aucune partie sur cette sélection."];
+  const shown = matches.filter((match) => match.kind === kind);
+  return [shown.length > 0 ? matchList(title, shown, decks) : nothing(empty)];
+}
+
 async function showOverview() {
   const mine = ++visit;
   detail = null;
   try {
     const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
-    const { events, matches, stats } = await api(`/matches?${query}`);
+    const { events, matches, stats, decks } = await api(`/matches?${query}`);
     if (mine !== visit) return;
     const isNew = events.length === 0 && filters.player === "";
-    const hasGames = matches.some(({ kind }) => kind === "game");
     show(
       ...(isNew
         ? [
@@ -609,25 +769,7 @@ async function showOverview() {
               "Aucune partie pour l’instant. Connectez Lumen ou Veillée pour retrouver vos parties ici.",
             ),
           ]
-        : [
-            filterBar(events),
-            ...(hasGames
-              ? [
-                  tiles(stats),
-                  node(
-                    "div",
-                    "matches-columns",
-                    dayChart(stats.byDay),
-                    breakdown("Par format", stats.byEvent, eventLabel),
-                    breakdown("Par couleurs", stats.byColors, opponentName),
-                    breakdown("Par adversaire", stats.byOpponent, opponentName),
-                  ),
-                ]
-              : []),
-            matches.length > 0
-              ? matchList(matches)
-              : node("p", "matches-empty", "Aucune partie sur cette sélection."),
-          ]),
+        : [tabBar(), filterBar(events), ...tabContent({ matches, stats, decks })]),
       accountPanel(isNew),
     );
   } catch (error) {
@@ -671,6 +813,15 @@ function deckRow(ids) {
     "div",
     "matches-cards",
     ...sorted.map(([id, all]) => cardChip(id, all.length > 1 ? `× ${all.length}` : "")),
+  );
+}
+
+function deckPanel(deck) {
+  return node(
+    "section",
+    "matches-panel",
+    node("h2", "", `Deck, ${deck.length} cartes`),
+    deck.length > 0 ? deckRow(deck) : node("p", "matches-none", "Deck inconnu."),
   );
 }
 
@@ -763,7 +914,9 @@ function drawReplay() {
   if (focused) place.querySelector(`[data-replay="${focused}"]`)?.focus();
 }
 
-function gameDetail({ body }) {
+function gameDetail({ event, body }) {
+  // Veillée keeps its games in its own journal: only the deck and the result are shown here.
+  if (isVeillee(event)) return [deckPanel(body.deck)];
   return [
     node(
       "section",
@@ -778,15 +931,15 @@ function gameDetail({ body }) {
       "matches-panel",
       node("h2", "", "Main de départ"),
       cardRow(body.hand, "Main de départ inconnue."),
-      node("h2", "", `Deck, ${body.deck.length} cartes`),
-      body.deck.length > 0 ? deckRow(body.deck) : node("p", "matches-none", "Deck inconnu."),
     ),
+    deckPanel(body.deck),
   ];
 }
 
 function draftDetail({ body }) {
   const pool = body.picks.flatMap(([, , , chosen]) => chosen);
   return [
+    ...(body.deck?.length > 0 ? [deckPanel(body.deck)] : []),
     node(
       "section",
       "matches-panel",
@@ -827,14 +980,11 @@ function drawDetail() {
   const { match } = detail;
   const isDraft = match.kind === "draft";
   const { topic, note } = match.body;
-  const back = button("← Toutes les parties", "btn-quiet", () => {
-    history.pushState(null, "", "/matchs");
-    void showOverview();
-  });
+  const { deck } = detail;
   const title = node("h2", "matches-title", isDraft ? "Draft" : RESULTS[match.result]);
   title.tabIndex = -1;
   show(
-    back,
+    toList(),
     node(
       "header",
       "matches-detail-head",
@@ -857,6 +1007,11 @@ function drawDetail() {
           .join(", "),
       ),
     ),
+    deck
+      ? button(isDraft ? `Ses parties : ${tallyLabel(deck)}` : "Voir ce deck", "btn-quiet", () =>
+          openDeck(deck.key),
+        )
+      : "",
     ...(topic || note
       ? [
           node(
@@ -882,25 +1037,19 @@ async function showDetail(id) {
   const mine = ++visit;
   show(node("p", "", "Chargement…"));
   try {
-    const owner = filters.player ? `?${new URLSearchParams({ player: filters.player })}` : "";
-    const path = `/matches/${encodeURIComponent(id)}`;
-    const [{ match }, { turns }] = await Promise.all([
-      api(path + owner),
-      api(`${path}/replay${owner}`),
+    const [{ match }, { turns }, { decks }] = await Promise.all([
+      readMatch(id),
+      api(`/matches/${encodeURIComponent(id)}/replay${ownerQuery()}`),
+      api(`/matches${ownerQuery()}`),
     ]);
     if (mine !== visit) return;
-    detail = { match, turns, turn: 0, frame: 0 };
+    const deck = decks.find(({ key, gameIds }) => key === id || gameIds.includes(id));
+    detail = { match, turns, turn: 0, frame: 0, deck, draw: drawDetail };
     drawDetail().focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   } catch (error) {
     if (mine !== visit) return;
-    show(
-      problem(error),
-      button("← Toutes les parties", "btn-quiet", () => {
-        history.pushState(null, "", "/matchs");
-        void showOverview();
-      }),
-    );
+    show(toList(), problem(error));
   }
 }
 
@@ -927,8 +1076,14 @@ export async function showMatches() {
     }
     ({ players } = await api("/players"));
     if (mine !== visit) return;
-    const id = new URLSearchParams(location.search).get("partie");
-    await (id ? showDetail(id) : showOverview());
+    const address = new URLSearchParams(location.search);
+    const [id, deck, asked] = ["partie", "deck", "vue"].map((name) => address.get(name));
+    if (id) await showDetail(id);
+    else if (deck) await showDeck(deck);
+    else {
+      tab = TABS.some(([key]) => key === asked) ? asked : "resume";
+      await showOverview();
+    }
   } catch (error) {
     if (mine === visit) show(problem(error));
   }
@@ -936,5 +1091,5 @@ export async function showMatches() {
 
 /** Card names follow the language chosen in the header. */
 export function refreshMatches() {
-  if (detail && !el("view-matches").hidden) drawDetail();
+  if (detail && !el("view-matches").hidden) detail.draw();
 }

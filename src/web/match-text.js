@@ -1,11 +1,24 @@
 // Words shown on the « Mes matchs » page, without any access to the page itself.
 export const RESULTS = { V: "Victoire", D: "Défaite", N: "Nulle" };
+/** Cubes drafted in Veillée. Any other keeps its own name. */
+const VEILLEE_CUBES = {
+  titou_tribal: "Titou Tribal",
+  nico_candyshop: "Nico Candyshop",
+  arena_powered: "Powered Cube",
+};
 const COLOURS = { W: "blanc", U: "bleu", B: "noir", R: "rouge", G: "vert" };
 
 const count = (amount, word) => `${amount} ${word}${amount > 1 ? "s" : ""}`;
 
-/** Arena's name of an event, in words a player uses. */
+/** Veillée names its events after itself, Arena never does. */
+export const isVeillee = (event) => event.startsWith("Veillee");
+
+/** Arena's or Veillée's name of an event, in words a player uses. */
 export function eventLabel(event) {
+  if (isVeillee(event)) {
+    const cube = event.slice("Veillee_".length);
+    return cube ? `Veillée, ${VEILLEE_CUBES[cube] ?? cube.replaceAll("_", " ")}` : "Veillée";
+  }
   const day = /_(\d{4})(\d{2})(\d{2})$/u.exec(event);
   const base = day ? event.slice(0, day.index) : event;
   const known = {

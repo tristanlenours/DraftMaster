@@ -1,4 +1,5 @@
 export const RESULTS: Readonly<Record<"V" | "D" | "N", string>>;
+export function isVeillee(event: string): boolean;
 export function eventLabel(event: string): string;
 export function coloursLabel(colours: string): string;
 export function percent(rate: number | null): string;

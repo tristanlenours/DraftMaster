@@ -27,6 +27,7 @@ export interface MatchBody {
   readonly hand?: readonly number[] | undefined;
   /** [turn, "PlayLand" | "CastSpell", card] */
   readonly actions?: readonly (readonly [number, string, number])[] | undefined;
+  /** Of a game, or of a draft of Veillée once its deck is built. */
   readonly deck?: readonly number[] | undefined;
   readonly side?: readonly number[] | undefined;
   /** [booster, pick, pack, chosen] */
