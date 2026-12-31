@@ -6,4 +6,4 @@
 - [x] T4 Déplacer moteur de draft, bancs et Lumen dans Veillée, retirer leurs sources du site
 - [x] T5 `coach:verify` vérifie signature et contrat du paquet publié
 - [x] T6 Mettre à jour `AGENTS.md`, `CONTEXT.md`, `README.md` et la constitution
-- [ ] T7 Revue contradictoire (Neon), `npm run check`, contrôle à l’écran
+- [x] T7 Revue contradictoire (Neon), `npm run check`, contrôle à l’écran
