@@ -13,7 +13,7 @@ import {
 export function createArtRoute(dependencies: ProxyScansHttpDependencies): ProxyRoute {
   const activity =
     dependencies.workshop && dependencies.allowChanges
-      ? artActivity(dependencies.workshop.directory)
+      ? artActivity(dependencies.workshop.directory, dependencies.workshop.cloud)
       : null;
 
   return async function handleArt({ request, response, parsedUrl }: ProxyRequest): Promise<void> {
@@ -65,6 +65,7 @@ export async function handleProjects({
       dependencies.workshop.directory,
       parsedUrl.searchParams,
       post ? await readJsonBody(request, 48 * 1024 * 1024) : undefined,
+      dependencies.workshop.cloud,
     );
     if (Buffer.isBuffer(result)) {
       response.writeHead(200, {
@@ -97,6 +98,7 @@ export async function handleLibrary({
     const entry = communityCard(
       dependencies.workshop.directory,
       parsedUrl.searchParams.get("oracleId") ?? "",
+      dependencies.workshop.cloud,
     );
     const id = parsedUrl.searchParams.get("image");
     if (request.method === "GET" && id) {

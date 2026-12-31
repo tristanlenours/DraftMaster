@@ -1,7 +1,6 @@
-import { publishFile, pngDimensions } from "./asset-storage.ts";
+import type { WorkshopCloud } from "../storage/workshop-cloud.ts";
+import { proxyFiles, pngDimensions } from "./asset-storage.ts";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, readdir, stat } from "node:fs/promises";
-import { join } from "node:path";
 import { InvalidChange } from "../cube-workshop/workshop.ts";
 const hash = /^[a-f0-9]{64}$/u;
 function invalid(): never {
@@ -15,13 +14,17 @@ function label(v: unknown, max = 200): string {
   if (typeof v !== "string" || !v.trim() || v.length > max) invalid();
   return v.trim();
 }
-export async function projects(root: string, query: URLSearchParams, body?: unknown) {
-  const dir = join(root, "projects");
-  await mkdir(dir, { recursive: true });
+export async function projects(
+  root: string,
+  query: URLSearchParams,
+  body?: unknown,
+  cloud?: WorkshopCloud,
+) {
+  const store = proxyFiles(root, "projects", cloud);
   const asset = query.get("asset");
   if (asset !== null) {
     if (!hash.test(asset)) invalid();
-    return readFile(join(dir, asset + ".png"));
+    return store.image(asset + ".png");
   }
   if (body !== undefined) {
     const input = object(body);
@@ -30,7 +33,7 @@ export async function projects(root: string, query: URLSearchParams, body?: unkn
       const { width, height } = pngDimensions(bytes);
       if (width > 6500 || height > 9000) invalid();
       const id = createHash("sha256").update(bytes).digest("hex");
-      await publishFile(dir, id + ".png", bytes);
+      await store.publish(id + ".png", bytes);
       return { ok: true, asset: id };
     }
     if (!Array.isArray(input.items) || !input.items.length || input.items.length > 1200) invalid();
@@ -55,8 +58,7 @@ export async function projects(root: string, query: URLSearchParams, body?: unkn
       const front = label(item.front),
         back = item.back ? label(item.back) : null;
       for (const key of [front, back])
-        if (key && (!hash.test(key) || !(await stat(join(dir, key + ".png")).catch(() => null))))
-          invalid();
+        if (key && (!hash.test(key) || !(await store.exists(key + ".png")))) invalid();
       const text = object(item.french);
       if (Object.values(text).some((v) => typeof v !== "string" || v.length > 8000)) invalid();
       items.push({
@@ -83,8 +85,7 @@ export async function projects(root: string, query: URLSearchParams, body?: unkn
       )
         invalid();
     }
-    await publishFile(
-      dir,
+    await store.publish(
       id + ".json",
       JSON.stringify({ name, id, cube, at, profile, items, offsets }),
     );
@@ -95,13 +96,13 @@ export async function projects(root: string, query: URLSearchParams, body?: unkn
     if (!/^[a-f0-9-]{36}$/u.test(id)) invalid();
     return {
       ok: true,
-      project: JSON.parse(await readFile(join(dir, id + ".json"), "utf8")) as unknown,
+      project: JSON.parse(await store.text(id + ".json")) as unknown,
     };
   }
   const list = [];
-  for (const file of await readdir(dir)) {
+  for (const file of await store.names()) {
     if (!file.endsWith(".json")) continue;
-    const { name, id, at, cube } = object(JSON.parse(await readFile(join(dir, file), "utf8")));
+    const { name, id, at, cube } = object(JSON.parse(await store.text(file)));
     list.push({ name, id, at, cube });
   }
   return { ok: true, list };
