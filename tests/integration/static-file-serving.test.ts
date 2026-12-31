@@ -94,7 +94,7 @@ describe("static file serving boundaries", () => {
   it("still serves public cube data and the web shell", async () => {
     expect((await rawGet(port, "/data/cubes/titou_tribal/cube-meta.json")).status).toBe(200);
     expect((await rawGet(port, "/app.js")).status).toBe(200);
-    expect((await rawGet(port, "/draft")).status).toBe(200);
+    expect((await rawGet(port, "/cards")).status).toBe(200);
   });
 
   it("compresses text assets when the client accepts gzip", async () => {

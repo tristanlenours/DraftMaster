@@ -176,6 +176,12 @@ test("Records deck review modal renders 17lands mana curve across full width wit
   // Close modal
   await page.locator("#deck-review-close-btn").click();
   await expect(page.locator("#deck-review-backdrop")).toBeHidden();
+
+  // Escape closes it too
+  await page.locator(".btn-review-deck").click();
+  await expect(page.locator("#deck-review-backdrop")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#deck-review-backdrop")).toBeHidden();
 });
 
 test("Card Explorer filters cards and opens a loadable card image", async ({ page }) => {

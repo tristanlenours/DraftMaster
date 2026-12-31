@@ -36,6 +36,25 @@ export interface BasicLandCounts {
   readonly Forest: number;
 }
 
+const BASIC_NAMES = {
+  W: "Plains",
+  U: "Island",
+  B: "Swamp",
+  R: "Mountain",
+  G: "Forest",
+} as const;
+
+/** The oldest records count basic lands by colour letter; readers only know their names. */
+export function namedBasicLands(counts: object | null | undefined): BasicLandCounts {
+  const known = new Map<string, unknown>(Object.entries(counts ?? {}));
+  const named = { Plains: 0, Island: 0, Swamp: 0, Mountain: 0, Forest: 0 };
+  for (const [color, land] of Object.entries(BASIC_NAMES)) {
+    const count = known.get(land) ?? known.get(color);
+    if (typeof count === "number") named[land] = count;
+  }
+  return named;
+}
+
 export interface LeaderboardDeckCard {
   readonly instanceId: string;
   readonly name: string;

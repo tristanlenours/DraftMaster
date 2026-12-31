@@ -51,6 +51,31 @@ describe("Cloud Leaderboard & Supabase Storage Adapter", () => {
     expect(methods).toEqual(["GET"]);
   });
 
+  it("n'envoie jamais à la base un identifiant qui porterait un filtre", async () => {
+    const asked: string[] = [];
+    const client = createClient("https://archive.invalid", "test", {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        fetch: (url) => {
+          asked.push(url instanceof Request ? url.url : url.toString());
+          return Promise.resolve(Response.json([]));
+        },
+      },
+    });
+    vi.spyOn(storage, "getSupabaseClient").mockReturnValue(client);
+    for (const id of ["x,player_name.ilike.T*", "a.b", "a)", "", "a".repeat(129)]) {
+      expect(await getDeckShareData(id)).toBeNull();
+    }
+    expect(asked).toEqual([]);
+    await getDeckShareData("rec-abc_1");
+    expect(asked).toHaveLength(1);
+  });
+
+  it("rend leurs terrains aux records comptés par couleur", async () => {
+    const deck = await getDeckShareData("rec-tristan-rakdos-control-20260914");
+    expect(deck?.basicLands).toEqual({ Plains: 0, Island: 0, Swamp: 9, Mountain: 8, Forest: 0 });
+  });
+
   it("lit un record dans le dépôt unifié localement", async () => {
     const entryInput: Omit<LeaderboardEntry, "id" | "rank"> & { magicienSlug: string } = {
       playerName: "Nico",

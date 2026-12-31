@@ -66,15 +66,24 @@ describe("Site vitrine", () => {
     expect(await response.json()).toMatchObject({ ok: false });
   });
 
-  it.each(["/draft", "/multi", "/tournaments", "/deck-lab"])(
-    "serves the home page at %s",
-    async (route) => {
-      const response = await fetch(base + route);
-      expect(response.status).toBe(200);
-      expect(response.headers.get("content-type")).toContain("text/html");
-      expect(await response.text()).toBe(await (await fetch(base + "/")).text());
-    },
-  );
+  // An identifier or a final slash would break every relative asset of the page.
+  it.each([
+    "/draft",
+    "/multi",
+    "/tournaments",
+    "/deck-lab",
+    "/draft/",
+    "/multi/ABCD",
+    "/Tournaments/s.1",
+  ])("sends %s to the home page", async (route) => {
+    const response = await fetch(base + route, { redirect: "manual" });
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("/");
+  });
+
+  it("does not take a longer word for an old address", async () => {
+    expect((await fetch(base + "/drafting", { redirect: "manual" })).status).toBe(200);
+  });
 
   it("reads records, shared decks, Magiciens, reports and admin archives without changing files", async () => {
     async function get(route: string): Promise<unknown> {

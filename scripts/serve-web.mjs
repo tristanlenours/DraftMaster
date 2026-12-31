@@ -715,7 +715,7 @@ export function createRequestHandler(options = {}) {
           .filter((f) => f.endsWith(".html"))
           .map((filename) => ({
             filename,
-            url: `/reports/${filename}`,
+            url: `/reports/${encodeURIComponent(filename)}`,
             isBoosters: filename.endsWith("-boosters.html"),
           }));
         sendJson(res, 200, { ok: true, reports: htmlReports });
@@ -760,6 +760,16 @@ export function createRequestHandler(options = {}) {
     // ==========================================
     // STATIC FILE SERVING
     // ==========================================
+    // Old addresses, with or without an identifier: the page has nothing to show for them.
+    if (
+      req.method === "GET" &&
+      /^\/(?:draft|multi|tournaments|deck-lab)(?:\/|$)/iu.test(pathname)
+    ) {
+      res.writeHead(302, { Location: "/" });
+      res.end();
+      return;
+    }
+
     const ext = extname(pathname).toLowerCase();
     const isAppRoute = !pathname.startsWith("/data/") && !pathname.startsWith("/reports/") && !ext;
     let filePath =

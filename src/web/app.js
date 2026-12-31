@@ -132,7 +132,7 @@ const routes = {
 function routeFromLocation() {
   const { pathname, hash } = window.location;
   const anchor = hash.toLowerCase().replace(/^#\/?/, "/");
-  const legacy = /^\/(draft|multi|tournaments|deck-lab)(?:\/|[?]|$)/;
+  const legacy = /^\/(draft|multi|tournaments|deck-lab)(?:\/|[?]|$)/i;
   if (legacy.test(pathname) || legacy.test(anchor)) {
     window.history.replaceState({ view: "home" }, "", "/");
     return "home";
@@ -582,7 +582,19 @@ function setupEventListeners() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!elements.modalBackdrop.classList.contains("is-open")) return;
+    if (!elements.modalBackdrop.classList.contains("is-open")) {
+      // The enlarged card closes first, then the deck beneath it.
+      if (e.key === "Escape") {
+        for (const id of ["deck-showcase-modal", "deck-review-backdrop"]) {
+          const deck = document.getElementById(id);
+          if (deck) {
+            deck.classList.remove("is-open");
+            deck.hidden = true;
+          }
+        }
+      }
+      return;
+    }
     if (e.key === "Escape") closeModal();
     if (e.key === "ArrowLeft") stepCard(-1);
     if (e.key === "ArrowRight") stepCard(1);

@@ -6,7 +6,7 @@ import { fetchLeaderboard, renderLeaderboardTable } from "./leaderboard.js";
 
 export async function loadAndRenderLeaderboard() {
   if (elements.leaderboardTbody) {
-    elements.leaderboardTbody.innerHTML = `<tr><td colspan="8" class="arcade-empty-cell">Chargement du Mur des Records...</td></tr>`;
+    elements.leaderboardTbody.innerHTML = `<tr><td colspan="7" class="arcade-empty-cell">Chargement du Mur des Records...</td></tr>`;
   }
   const entries = await fetchLeaderboard();
   renderLeaderboardTable(entries, elements.leaderboardTbody, (entry) => {
@@ -31,7 +31,7 @@ export function openDeckReviewModal(entry) {
     if (entry.id) {
       copyBtn.hidden = false;
       copyBtn.onclick = async () => {
-        const shareUrl = `${window.location.origin}/?deck=${entry.id}`;
+        const shareUrl = `${window.location.origin}/?deck=${encodeURIComponent(entry.id)}`;
         try {
           await navigator.clipboard.writeText(shareUrl);
           copyBtn.innerHTML = "<span>✅ Lien Copié !</span>";

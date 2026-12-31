@@ -22,7 +22,7 @@ export function takePrintList() {
 /** Cards of the physical list keep their exact edition; the others are matched by name. */
 export function printDraft(cards, lands = {}, cube) {
   const basicLands = Object.fromEntries(
-    Object.entries(lands).filter(([name]) => !cards.some((c) => c.name === name)),
+    Object.entries(lands ?? {}).filter(([name]) => !cards.some((c) => c.name === name)),
   );
   const exact = cards.filter((c) => c.workshopPrint);
   const named = cards.filter((c) => !c.workshopPrint);

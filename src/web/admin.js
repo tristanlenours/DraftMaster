@@ -28,7 +28,8 @@ async function loadAdminDrafts() {
   const tbody = document.getElementById("admin-drafts-tbody");
   if (!tbody) return;
 
-  tbody.innerHTML = '<tr><td colspan="7" class="loading-cell">Chargement des sessions de draft...</td></tr>';
+  tbody.innerHTML =
+    '<tr><td colspan="7" class="loading-cell">Chargement des sessions de draft...</td></tr>';
 
   try {
     const res = await fetch("/api/admin/drafts");
@@ -41,11 +42,18 @@ async function loadAdminDrafts() {
         selectDraft(allDrafts[0].id);
       }
     } else {
-      tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">Erreur lors de la récupération des sessions.</td></tr>';
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="empty-cell">Erreur lors de la récupération des sessions.</td></tr>';
     }
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">Erreur de connexion : ${err.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">Erreur de connexion : ${escapeHtml(err.message)}</td></tr>`;
   }
+}
+
+/** Only our own archived pages are linked, and only when they exist. */
+function reportLink(url, title, label) {
+  if (typeof url !== "string" || !url.startsWith("/reports/")) return "";
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="report-mini-btn" title="${title}">${label}</a>`;
 }
 
 function renderAdminDrafts(drafts) {
@@ -69,24 +77,24 @@ function renderAdminDrafts(drafts) {
     .map((draft) => {
       const dateStr = draft.completedAt ? new Date(draft.completedAt).toLocaleString("fr-FR") : "—";
       const humanSeat = draft.seats ? draft.seats.find((s) => s.seatId === 0) : null;
-      const humanScore = humanSeat ? humanSeat.deck.overallScore : "—";
-      const humanArchetype = humanSeat ? humanSeat.deck.archetype.label : "—";
+      const humanScore = humanSeat?.deck?.overallScore ?? "—";
+      const humanArchetype = humanSeat?.deck?.archetype?.label ?? "—";
 
       return `
-        <tr class="admin-draft-row ${currentDraft && currentDraft.id === draft.id ? "active-draft" : ""}" data-draft-id="${draft.id}">
+        <tr class="admin-draft-row ${currentDraft && currentDraft.id === draft.id ? "active-draft" : ""}" data-draft-id="${escapeHtml(draft.id)}">
           <td><strong>${dateStr}</strong></td>
-          <td><code>${draft.seed}</code></td>
+          <td><code>${escapeHtml(draft.seed)}</code></td>
           <td><span class="player-tag">${escapeHtml(draft.playerName)}</span></td>
           <td><span class="score-badge score-${getScoreClass(humanScore)}">${humanScore}/100</span></td>
           <td><span class="archetype-pill">${escapeHtml(humanArchetype)}</span></td>
           <td>
             <div class="report-links-row">
-              <a href="${draft.reports.walkthroughUrl}" target="_blank" rel="noopener noreferrer" class="report-mini-btn" title="Ouvrir le rapport 17Lands">📊 17Lands</a>
-              <a href="${draft.reports.boostersUrl}" target="_blank" rel="noopener noreferrer" class="report-mini-btn" title="Ouvrir la distribution des boosters">📦 Boosters</a>
+              ${reportLink(draft.reports?.walkthroughUrl, "Ouvrir le rapport 17Lands", "📊 17Lands")}
+              ${reportLink(draft.reports?.boostersUrl, "Ouvrir la distribution des boosters", "📦 Boosters")}
             </div>
           </td>
           <td>
-            <button type="button" class="btn btn-sm btn-primary inspect-draft-btn" data-draft-id="${draft.id}">
+            <button type="button" class="btn btn-sm btn-primary inspect-draft-btn" data-draft-id="${escapeHtml(draft.id)}">
               🔍 Inspecter (8 Decks)
             </button>
           </td>
@@ -126,7 +134,9 @@ function selectDraft(draftId) {
     titleEl.textContent = `Inspection de la Table • Seed ${currentDraft.seed} (${currentDraft.playerName})`;
   }
   if (metaEl) {
-    const dateStr = currentDraft.completedAt ? new Date(currentDraft.completedAt).toLocaleString("fr-FR") : "";
+    const dateStr = currentDraft.completedAt
+      ? new Date(currentDraft.completedAt).toLocaleString("fr-FR")
+      : "";
     metaEl.textContent = `${dateStr} • 8 Decks Disponibles`;
   }
 
@@ -270,7 +280,8 @@ function renderSeatDetail(seat) {
 
     <!-- AI Evaluation Strengths / Weaknesses -->
     ${
-      (deck.strengths && deck.strengths.length > 0) || (deck.weaknesses && deck.weaknesses.length > 0)
+      (deck.strengths && deck.strengths.length > 0) ||
+      (deck.weaknesses && deck.weaknesses.length > 0)
         ? `
         <div class="seat-eval-notes">
           ${
@@ -354,7 +365,8 @@ async function loadAdminReports() {
       tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Aucun rapport trouvé.</td></tr>';
     }
   } catch {
-    tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Erreur de chargement des rapports.</td></tr>';
+    tbody.innerHTML =
+      '<tr><td colspan="3" class="empty-cell">Erreur de chargement des rapports.</td></tr>';
   }
 }
 
@@ -363,7 +375,8 @@ function renderAdminReports(reports) {
   if (!tbody) return;
 
   if (reports.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Aucun rapport HTML archivé dans reports/.</td></tr>';
+    tbody.innerHTML =
+      '<tr><td colspan="3" class="empty-cell">Aucun rapport HTML archivé dans reports/.</td></tr>';
     return;
   }
 
@@ -379,7 +392,7 @@ function renderAdminReports(reports) {
           <td>${typeBadge}</td>
           <td><code>${escapeHtml(r.filename)}</code></td>
           <td>
-            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+            <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
               Ouvrir le rapport ↗
             </a>
           </td>

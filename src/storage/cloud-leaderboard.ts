@@ -1,6 +1,7 @@
 import { getSupabaseClient } from "./supabase-client.ts";
 import { getLeaderboard, rankLeaderboardEntries } from "./local-leaderboard.ts";
-import type { BasicLandCounts, LeaderboardDeckCard, LeaderboardEntry } from "./record-types.ts";
+import { namedBasicLands } from "./record-types.ts";
+import type { LeaderboardDeckCard, LeaderboardEntry } from "./record-types.ts";
 import type { DeckArchetype, KiviatRadarScores } from "./record-types.ts";
 
 interface MagicienProfileDto {
@@ -35,7 +36,7 @@ interface DbDraftRecord {
   readonly cube_key: string;
   readonly is_homologated: boolean;
   readonly maindeck_cards: readonly LeaderboardDeckCard[];
-  readonly basic_lands: BasicLandCounts;
+  readonly basic_lands: object | null;
   readonly reports: {
     readonly walkthroughUrl: string;
     readonly boostersUrl: string;
@@ -189,7 +190,7 @@ function recordFromRow(row: DbDraftRecord): LeaderboardEntry {
     isHomologated: row.is_homologated,
     reports: row.reports,
     maindeckCards: row.maindeck_cards,
-    basicLands: row.basic_lands,
+    basicLands: namedBasicLands(row.basic_lands),
   };
 }
 
@@ -282,6 +283,8 @@ export async function getDeckShareData(
   idOrSessionId: string,
   customPath?: string,
 ): Promise<LeaderboardEntry | null> {
+  // The value comes from the address bar and enters a filter: no comma, dot or parenthesis.
+  if (!/^[\w-]{1,128}$/u.test(idOrSessionId)) return null;
   const supabase = customPath ? null : getSupabaseClient();
   if (supabase) {
     try {
