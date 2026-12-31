@@ -1052,7 +1052,6 @@ export function renderWorkshopCards(cards, redraw, createItem) {
   el("cards-add").hidden = !list || (!list.editable && !maybe);
   el("cards-add").title = maybe ? "Ajouter à la maybeboard" : "Ajouter au cube";
   el("cards-csv").hidden = maybe;
-  el("cards-draft").hidden = maybe;
   el("cards-export").disabled = !list;
   el("cards-status").textContent =
     message ||

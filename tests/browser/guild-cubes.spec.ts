@@ -11,7 +11,7 @@ import { fakeCubeAi } from "../helpers/cube-creation.ts";
 const password = "browser-test-passcode";
 const NAME = "Cube <i>maison</i>";
 
-test("de l'idée au draft, puis à l'impression, avec un cube de guilde", async ({ page }) => {
+test("de l’idée à l’impression, avec un cube de guilde", async ({ page }) => {
   test.setTimeout(90_000);
   const directory = await mkdtemp(join(tmpdir(), "dm-guild-cubes-ui-"));
   const server = createServer(
@@ -20,8 +20,6 @@ test("de l'idée au draft, puis à l'impression, avec un cube de guilde", async 
       sitePassword: password,
       isTestEnv: true,
       workshopDirectory: directory,
-      multiplayerDraftPath: join(directory, "multi.json"),
-      soloSessionsDirectory: join(directory, "solo"),
       cubeCreationAi: fakeCubeAi().generateJson,
     }),
   );
@@ -67,20 +65,13 @@ test("de l'idée au draft, puis à l'impression, avec un cube de guilde", async 
     // After a reload, every selector offers it exactly once.
     await page.goto(`${base}/cubes`);
     await expect(card).toHaveCount(1);
-    for (const id of ["cube-select", "solo-cube", "multi-cube-select"])
-      await expect(page.locator(`#${id} option[value^="guilde_"]`)).toHaveCount(1);
+    await expect(page.locator('#cube-select option[value^="guilde_"]')).toHaveCount(1);
 
     await card.click();
+    await expect(actions.getByRole("button", { name: /Drafter/u })).toHaveCount(0);
     await actions.getByRole("button", { name: "Imprimer" }).click();
     await expect(page.locator("#proxy-source-select")).toHaveValue(/^guilde_/u);
     await expect(page.locator("#view-proxies")).toContainText("360");
-
-    await page.goto(`${base}/cubes`);
-    await card.click();
-    await actions.getByRole("button", { name: "Drafter en solo" }).click();
-    await expect(page.locator("#solo-cube")).toHaveValue(/^guilde_/u);
-    await page.locator("#start-solo-draft-btn").click();
-    await expect(page.locator("#view-draft")).toContainText("Pack 1");
 
     // Withdrawn: gone from every list, and the page moves to a published cube.
     await page.goto(`${base}/cubes`);

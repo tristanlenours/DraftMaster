@@ -18,12 +18,13 @@ const moduleRoutes = [
   ["Accueil", "/", "#view-home"],
   ["Cubes", "/cubes", "#view-cubes"],
   ["Card Explorer", "/cards", "#view-cards"],
-  ["Bots", "/bots", "#view-bots"],
-  ["Draft Solo", "/draft", "#view-draft"],
+  ["Les Magiciens", "/bots", "#view-bots"],
+  ["Pick du jour", "/pick", "#view-pick"],
+  ["Quiz", "/quiz", "#view-quiz"],
+  ["Mes matchs", "/matchs", "#view-matches"],
+  ["Proxies", "/proxies", "#view-proxies"],
   ["Records", "/records", "#view-records"],
   ["Administration", "/admin", "#view-admin"],
-  ["Draft Multi", "/multi", "#view-multi"],
-  ["Tournois", "/tournaments", "#view-tournaments"],
 ] as const;
 
 for (const [moduleName, route, viewSelector] of moduleRoutes) {
@@ -175,6 +176,12 @@ test("Records deck review modal renders 17lands mana curve across full width wit
   // Close modal
   await page.locator("#deck-review-close-btn").click();
   await expect(page.locator("#deck-review-backdrop")).toBeHidden();
+
+  // Escape closes it too
+  await page.locator(".btn-review-deck").click();
+  await expect(page.locator("#deck-review-backdrop")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#deck-review-backdrop")).toBeHidden();
 });
 
 test("Card Explorer filters cards and opens a loadable card image", async ({ page }) => {
@@ -261,150 +268,11 @@ test("Card Explorer filters upgrade proposals and displays meta added value anal
   );
 });
 
-for (const width of [360, 1280]) {
-  test(`Solo Draft shows the Cube cue at ${String(width)} px`, async ({ page }, testInfo) => {
-    await page.setViewportSize({ width, height: 900 });
-    await emulateCleanDeploymentImages(page);
-    await page.goto("/draft");
-    const opening = page.waitForResponse(
-      (r) => r.url().endsWith("/api/draft/start") && r.request().method() === "POST",
-    );
-    await page.locator("#start-solo-draft-btn").click();
-    const { session } = (await (await opening).json()) as {
-      session: { currentBooster: { instanceId: string; name: string }[] };
-    };
-    const first = session.currentBooster[0];
-    if (!first) throw Error("No card in opening pack");
-    const message =
-      "Tu as déjà quatre sorts à 4 manas ou plus avec un seul accélérateur précoce. Cherche des réponses à 1 ou 2 manas.";
-    await page.route("**/api/draft/advice", (route) =>
-      route.fulfill({
-        json: {
-          ok: true,
-          advice: {
-            topPickId: first.instanceId,
-            topPickName: first.name,
-            reason: "Une réponse dans tes couleurs.",
-            provider: "engine",
-            alternatives: [],
-            mindset: { primaryCue: { title: "Haut de courbe chargé", message } },
-          },
-        },
-      }),
-    );
-    const button = page.locator("#draft-coach-advice-btn");
-    await button.focus();
-    await button.press("Enter");
-    const cue = page.locator(".coach-mindset-cue");
-    await expect(cue).toBeVisible();
-    await expect(cue).toContainText(message);
-    await cue.scrollIntoViewIfNeeded();
-    await expect(cue).toBeInViewport();
-    expect(
-      await cue.evaluate(
-        (el) =>
-          el.scrollWidth <= el.clientWidth &&
-          el.getBoundingClientRect().right <= innerWidth + 1 &&
-          el.getBoundingClientRect().left >= -1,
-      ),
-    ).toBe(true);
-    await testInfo.attach("Cube cue", { body: await page.screenshot(), contentType: "image/png" });
-  });
-}
-
-test("Solo Draft Coach starts, displays 15 cards, and accepts the first pick", async ({ page }) => {
-  await emulateCleanDeploymentImages(page);
-  await page.goto("/draft");
-
-  await expect(page.locator("#draft-lobby-stage")).toBeVisible();
-  const startResponsePromise = page.waitForResponse(
-    (response) =>
-      response.url().endsWith("/api/draft/start") && response.request().method() === "POST",
-  );
-  await page.locator("#start-solo-draft-btn").click();
-  const startPayload = (await (await startResponsePromise).json()) as {
-    session: {
-      nextBoosterFromBotName?: string;
-      currentBooster: {
-        frenchImageUrl?: string;
-        imageUrl?: string;
-        instanceId: string;
-      }[];
-    };
-  };
-
-  const cards = page.locator(".booster-card-item");
-  await expect(cards).toHaveCount(15);
-  await expect(page.locator(".booster-card-item .card-info-footer")).toHaveCount(0);
-  await expect
-    .poll(
-      () =>
-        page
-          .locator(".booster-card-img")
-          .evaluateAll(
-            (images: HTMLImageElement[]) =>
-              images.filter((image) => image.complete && image.naturalWidth > 0).length,
-          ),
-      { timeout: 10000 },
-    )
-    .toBe(15);
-
-  const localizedCard = startPayload.session.currentBooster.find(
-    (card) => card.frenchImageUrl && card.frenchImageUrl !== card.imageUrl,
-  );
-  expect(localizedCard).toBeDefined();
-  if (!localizedCard?.frenchImageUrl || !localizedCard.imageUrl) {
-    throw new Error("No localized card in seeded booster");
-  }
-  await expect
-    .poll(() =>
-      page
-        .locator(`.booster-card-item[data-instance-id="${localizedCard.instanceId}"] img`)
-        .getAttribute("src"),
-    )
-    .toBe(localizedCard.imageUrl);
-
-  await page.locator("#global-lang-fr").click();
-  await expect(page.locator("#global-lang-fr")).toHaveAttribute("aria-pressed", "true");
-  await expect
-    .poll(() =>
-      page
-        .locator(`.booster-card-item[data-instance-id="${localizedCard.instanceId}"] img`)
-        .getAttribute("src"),
-    )
-    .toBe(localizedCard.frenchImageUrl);
-  await page
-    .locator(`.booster-card-item[data-instance-id="${localizedCard.instanceId}"] .card-zoom-btn`)
-    .click();
-  await expect(
-    page.locator(`.booster-card-item[data-instance-id="${localizedCard.instanceId}"]`),
-  ).not.toHaveClass(/selected-pick/);
-  await expect(page.locator("#draft-confirm-pick-btn")).toBeDisabled();
-  await expect(page.locator("#card-hover-popover")).toBeVisible();
-  await expect
-    .poll(() => page.locator("#popover-img").getAttribute("src"))
-    .toBe(localizedCard.frenchImageUrl);
-  await page.locator("#card-hover-close-btn").evaluate((button: HTMLButtonElement) => {
-    button.click();
-  });
-  const expectedFeeder = startPayload.session.nextBoosterFromBotName ?? "TitouBot";
-  await expect(page.locator("#hud-direction")).toContainText(
-    `Nourri au bon lait de : ${expectedFeeder}`,
-  );
-
-  await cards.first().click();
-  await expect(page.locator("#draft-confirm-pick-btn")).toBeEnabled();
-  await page.locator("#draft-confirm-pick-btn").click();
-
-  await expect(page.locator("#pool-count-badge")).toHaveText("1 / 45");
-  await expect(page.locator("#hud-pick-num")).toHaveText("Pick 2 / 15");
-});
-
 test("The global card-language switch persists across modules and reloads", async ({ page }) => {
   await page.goto("/cards");
   await page.locator("#global-lang-fr").click();
 
-  await page.goto("/draft");
+  await page.goto("/cubes");
   await expect(page.locator("#global-lang-fr")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#global-lang-en")).toHaveAttribute("aria-pressed", "false");
   await expect
@@ -413,54 +281,6 @@ test("The global card-language switch persists across modules and reloads", asyn
 
   await page.reload();
   await expect(page.locator("#global-lang-fr")).toHaveAttribute("aria-pressed", "true");
-});
-
-test.describe("Solo Draft Coach on mobile", () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
-
-  test("selects with one tap and only enlarges from the zoom control", async ({ page }) => {
-    await emulateCleanDeploymentImages(page);
-    await page.goto("/draft");
-    await page.locator("#start-solo-draft-btn").click();
-
-    const firstCard = page.locator(".booster-card-item").first();
-    await firstCard.tap();
-    await expect(firstCard).toHaveClass(/selected-pick/);
-    await expect(page.locator("#card-hover-popover")).toBeHidden();
-
-    await firstCard.locator(".card-zoom-btn").tap();
-    await expect(page.locator("#card-hover-popover")).toBeVisible();
-    await expect(page.locator("#card-hover-close-btn")).toBeVisible();
-
-    await page.locator("#card-hover-close-btn").tap();
-    await expect(page.locator("#card-hover-popover")).toBeHidden();
-    await expect(page.locator(".booster-card-item").nth(3)).toBeVisible();
-  });
-
-  test("renders topdown draft table cleanly on mobile without horizontal scroll", async ({
-    page,
-  }) => {
-    await emulateCleanDeploymentImages(page);
-    await page.goto("/draft");
-    await expect(page.locator("#draft-lobby-stage")).toBeVisible();
-    await expect(page.locator(".draft-topdown-table")).toBeVisible();
-
-    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-    const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
-    expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
-
-    // Verify all 8 seats are visible
-    const seatCards = page.locator(".draft-topdown-table .preview-seat-card");
-    await expect(seatCards).toHaveCount(8);
-
-    // Verify Seat 0 is visible and has human badge
-    await expect(page.locator(".seat-pos-0")).toBeVisible();
-
-    // Verify shuffle button works on mobile
-    const shuffleBtn = page.locator("#btn-shuffle-lobby-table-top");
-    await expect(shuffleBtn).toBeVisible();
-    await shuffleBtn.tap();
-  });
 });
 
 test.describe("Cubes view on mobile", () => {
@@ -512,4 +332,63 @@ test.describe("Cubes view on mobile", () => {
     const bodyScrollWidth = await page.evaluate(() => document.body.scrollWidth);
     expect(bodyScrollWidth).toBeLessThanOrEqual(390);
   });
+});
+
+for (const slug of ["draft", "multi", "tournaments", "deck-lab"]) {
+  test("opens home and replaces the old " + slug + " address", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    for (const address of ["/" + slug + "?session=old", "/#" + slug]) {
+      await page.goto("/records");
+      await expect(page.locator("#view-records")).toBeVisible();
+      await page.goto(address);
+      await expect(page).toHaveURL("/");
+      await expect(page.getByRole("heading", { name: "Veillée", exact: true })).toBeVisible();
+      await expect(page.locator(".home-cube-card")).toHaveCount(6);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        360,
+      );
+      await page.goBack();
+      await expect(page).toHaveURL("/records");
+    }
+  });
+}
+
+test("the opening booster leads to the same cube in Cards", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#home-pick")).toBeVisible();
+  const key = await page.locator("#pick-cube").inputValue();
+  await page.locator("#home-cta-cards").click();
+  await expect(page.locator("#view-cards")).toBeVisible();
+  await expect(page.locator("#cube-select")).toHaveValue(key);
+});
+
+test("a shared record opens its deck directly and can be printed", async ({ page }) => {
+  await page.route("**/api/deck/shared", (route) =>
+    route.fulfill({
+      json: {
+        ok: true,
+        deck: {
+          id: "shared",
+          playerName: "Alice",
+          cubeKey: "titou_tribal",
+          overallScore: 82,
+          archetype: { label: "Mono-Rouge" },
+          radar: { power: 90, synergy: 80, curve: 76, mana: 88, interaction: 76 },
+          maindeckCards: [
+            { name: "Lightning Bolt", cmc: 1, typeLine: "Instant", colors: ["R"], isLand: false },
+          ],
+          basicLands: { Mountain: 17 },
+        },
+      },
+    }),
+  );
+  await page.goto("/?deck=shared");
+  const modal = page.locator("#deck-showcase-modal");
+  await expect(modal).toBeVisible();
+  await expect(modal.locator("#deck-modal-player-title")).toContainText("Alice");
+  await expect(modal.locator(".radar-bar-item")).toHaveCount(5);
+  await expect(modal.locator(".deck-17lands-board")).toBeVisible();
+  await expect(modal.getByRole("button", { name: "Imprimer ce deck" })).toBeVisible();
+  await modal.locator("#deck-modal-close-btn").click();
+  await expect(modal).toBeHidden();
 });

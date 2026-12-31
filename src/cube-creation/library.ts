@@ -3,9 +3,8 @@ import { join, resolve } from "node:path";
 
 import { CardCatalog } from "../cards/card-catalog.ts";
 import type { MasterCatalogCard } from "../cards/types.ts";
-import { classifyInteraction } from "../domain/coaching/interaction-classifier.ts";
-import type { MtGColor } from "../domain/coaching/types.ts";
-import { toCardEvaluationInput } from "../cards/evaluation-input.ts";
+import type { MtGColor } from "../cards/types.ts";
+import { isInteraction } from "../cards/interaction.ts";
 import { CreationError, type CubeCobraRow, type LibraryCard, type PowerLevel } from "./types.ts";
 
 export const COLORS: readonly MtGColor[] = ["W", "U", "B", "R", "G"];
@@ -91,7 +90,7 @@ function toLibraryCard({ card, rows }: KnownCard, power: PowerLevel): LibraryCar
     oracleText: card.oracleText,
     isLand: card.isLand,
     isCreature: /\bCreature\b/u.test(card.typeLine),
-    isInteraction: classifyInteraction(toCardEvaluationInput(card, card.oracleId)).length > 0,
+    isInteraction: isInteraction(card.oracleText || (card.frenchText ?? "")),
     colors: uniqueColors(card.colors.length > 0 ? card.colors : card.colorIdentity),
     fixes: card.isLand ? landFixing(card) : [],
     tags: new Set(tags.filter((tag): tag is string => typeof tag === "string")),

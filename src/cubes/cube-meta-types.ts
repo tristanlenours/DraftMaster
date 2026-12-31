@@ -1,4 +1,4 @@
-import type { MtGColor } from "../domain/coaching/types.ts";
+import type { MtGColor } from "../cards/types.ts";
 
 export type MetaPacing =
   "blistering_fast" | "aggro_favored" | "balanced" | "midrange_attrition" | "control_combo_heavy";

@@ -1,41 +1,31 @@
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
-import { dirname, join, extname, resolve, relative, isAbsolute } from "node:path";
+import { join, extname, resolve, relative, isAbsolute } from "node:path";
 import { promisify } from "node:util";
 import {
   brotliCompress as brotliCompressCallback,
   gzip as gzipCallback,
   constants as zlibConstants,
 } from "node:zlib";
-import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { loadLocalEnvFiles } from "../src/config/env-files.ts";
-import { createSoloDraftHttpHandler } from "../src/solo-draft/http-handler.ts";
-import { createFileSoloDraftStore } from "../src/solo-draft/solo-draft-store.ts";
-import { soloSessionTtlMs, startSoloSessionExpiry } from "../src/solo-draft/session-expiry.ts";
 import {
   getUnifiedLeaderboard,
   getMagiciensProfilesWithStats,
   getDeckShareData,
 } from "../src/storage/cloud-leaderboard.ts";
 import {
-  getPublicSupabaseConfig,
   isSupabaseConfigured,
   getCleanUrl,
   getCleanKey,
   getSupabaseServiceRoleClient,
   openSupabaseServiceRoleClient,
 } from "../src/storage/supabase-client.ts";
-import { getAdminDrafts, getAdminDraftById } from "../src/solo-draft/admin-drafts.ts";
-import { loadActiveCubeSnapshot } from "../src/cubes/load-active-snapshot.ts";
-import { loadCoachContext } from "../src/cubes/coach-context.ts";
+import { getAdminDrafts, getAdminDraftById } from "../src/storage/admin-drafts.ts";
 import { CardCatalog } from "../src/cards/card-catalog.ts";
-import { MasterCardsIndex } from "../src/cards/master-cards-index.ts";
-import { toCardEvaluationInput } from "../src/cards/evaluation-input.ts";
 import { createDailyPick } from "../src/daily-pick/daily-pick.ts";
 import { createPublishedCubes } from "../src/daily-pick/cubes.ts";
 import { createDailyPickHttpHandler } from "../src/daily-pick/http-handler.ts";
-import { createDeckLabHttpHandler } from "../src/deck-lab/http-handler.ts";
-import { createPlayableCubes } from "../src/cube-workshop/playable-cube.ts";
 import { createWorkshopStore } from "../src/cube-workshop/store.ts";
 import { createGuildCubes } from "../src/cube-creation/guild-cubes.ts";
 import { createGuildCubesHttpHandler } from "../src/cube-creation/http-handler.ts";
@@ -48,35 +38,18 @@ import {
 import { createProxyScansHttpHandler } from "../src/proxy-scans/http-handler.ts";
 import { readTranslationProviders } from "../src/proxy-scans/translate.ts";
 import { cardNameToSlug } from "../src/cards/types.ts";
-import { LlmRouter } from "../src/companion/llm-router.ts";
+import { LlmRouter } from "../src/ai/llm-router.ts";
 import { createAccounts, hasName } from "../src/lumen/accounts.ts";
 import { createLumenCoach } from "../src/lumen/coach.ts";
 import { createLumenHttpHandlers } from "../src/lumen/http-handler.ts";
-import { createTournamentResults } from "../src/lumen/tournament-results.ts";
 import { createSupabaseIdentity, createSupabaseLumenStore } from "../src/lumen/supabase-store.ts";
-import { createDraftSalons } from "../src/multiplayer-draft/index.ts";
-import {
-  createLocalFileMultiplayerDraftStore,
-  createMultiplayerDraftHttpHandler,
-} from "../src/multiplayer-draft/adapters.ts";
-import { createFinalDeckCoach } from "../src/coach-advice/final-deck-coach.ts";
-import { draftStoragePaths } from "../src/storage/draft-storage.ts";
 import { getAccountHtml, getGatekeeperHtml } from "./gate-pages.mjs";
-import { createTournamentCoordinator } from "../src/tournaments/index.ts";
-import {
-  createJsonLineTournamentObservability,
-  createSupabaseTournamentStore,
-  createTournamentCubeCatalog,
-  createTournamentHttpHandler,
-  createTournamentSupabaseGateway,
-} from "../src/tournaments/adapters.ts";
 
 loadLocalEnvFiles();
 
 const rootDir = process.cwd();
 const webDir = resolve(rootDir, "src", "web");
 const reportsDir = resolve(rootDir, "reports");
-const fallbackMultiplayerResumeSecret = randomBytes(32);
 const brotliCompress = promisify(brotliCompressCallback);
 const gzip = promisify(gzipCallback);
 
@@ -277,25 +250,6 @@ function sendJson(res, statusCode, data) {
   res.end(JSON.stringify(data));
 }
 
-function createUnavailableTournamentStore() {
-  const unavailable = () =>
-    Promise.resolve({
-      ok: false,
-      error: {
-        code: "STORE_UNAVAILABLE",
-        message: "Le stockage durable des tournois n'est pas configuré.",
-        details: {},
-      },
-    });
-  return {
-    list: unavailable,
-    load: unavailable,
-    commit: unavailable,
-    delete: unavailable,
-    checkReadiness: unavailable,
-  };
-}
-
 export function createRequestHandler(options = {}) {
   const sitePassword =
     options.sitePassword !== undefined ? options.sitePassword : process.env.SITE_PASSWORD;
@@ -314,9 +268,7 @@ export function createRequestHandler(options = {}) {
   const handlerReportsDir = resolve(options.reportsDirectory ?? reportsDir);
   const configuredWorkshopDirectory = options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR;
   const workshopDirectory = resolve(configuredWorkshopDirectory ?? join(rootDir, ".cube-workshop"));
-  const draftStorage = draftStoragePaths(rootDir, configuredWorkshopDirectory);
   const cubeDirectory = createCubeDirectory(rootDir, workshopDirectory);
-  const loadCubeContext = (cubeKey) => loadCoachContext(rootDir, cubeKey, cubeDirectory(cubeKey));
   const staticRoots = {
     dataDir: resolve(rootDir, "data"),
     guildCubesDir: guildCubesDirectory(workshopDirectory),
@@ -328,74 +280,21 @@ export function createRequestHandler(options = {}) {
   );
   const adminDraftsPath = options.adminDraftsPath;
   const leaderboardPath = options.leaderboardPath;
-  const multiplayerResumeSecret =
-    options.multiplayerResumeSecret ??
-    process.env.MULTIPLAYER_RESUME_SECRET ??
-    fallbackMultiplayerResumeSecret;
-  let multiplayerCatalogPromise;
-  const loadMultiplayerCatalog = async () => {
-    multiplayerCatalogPromise ??= CardCatalog.fromFileCached(
+  let catalogPromise;
+  const loadCatalog = async () => {
+    catalogPromise ??= CardCatalog.fromFileCached(
       resolve(rootDir, "data", "cards", "master-cards.json"),
     );
-    const result = await multiplayerCatalogPromise;
+    const result = await catalogPromise;
     if (!result.ok) throw new Error(result.error.message);
     return result.value;
   };
-  const multiplayerArenaMetadata = new Map();
-  const multiplayerCoachContexts = new Map();
-  const loadMultiplayerCoachContext = async (cubeKey) => {
-    if (!multiplayerCoachContexts.has(cubeKey)) {
-      multiplayerCoachContexts.set(
-        cubeKey,
-        loadCubeContext(cubeKey).then((result) => {
-          if (!result.ok) {
-            multiplayerCoachContexts.delete(cubeKey);
-            throw new Error(`${result.error.code}: ${result.error.message}`);
-          }
-          return result.value;
-        }),
-      );
-    }
-    return multiplayerCoachContexts.get(cubeKey);
-  };
-  const loadArenaMetadata = async (cubeKey) => {
-    if (!multiplayerArenaMetadata.has(cubeKey)) {
-      multiplayerArenaMetadata.set(
-        cubeKey,
-        readFile(join(cubeDirectory(cubeKey), "cubecobra-raw.json"), "utf8").then((text) => {
-          const raw = JSON.parse(text);
-          return new Map(
-            (raw.cards?.mainboard ?? []).flatMap((entry) => {
-              const details = entry.details;
-              return details?.oracle_id ? [[details.oracle_id, details]] : [];
-            }),
-          );
-        }),
-      );
-    }
-    return multiplayerArenaMetadata.get(cubeKey);
-  };
-  const multiplayerLlm = new LlmRouter();
-  const finalDeckCoach =
-    options.finalDeckCoach ??
-    createFinalDeckCoach({
-      generateJson: (systemPrompt, userPrompt, profile) =>
-        multiplayerLlm.generateJson(systemPrompt, userPrompt, profile),
-    });
-  // Solo advice and bots: the provider is chosen here, at the composition root. Tests get the
-  // deterministic engine unless they inject one explicitly.
-  const soloLanguageModel =
-    options.soloLanguageModel !== undefined
-      ? (options.soloLanguageModel ?? undefined)
-      : isTestEnv
-        ? undefined
-        : multiplayerLlm;
+  const llm = new LlmRouter();
   const workshop = createWorkshopStore(rootDir, workshopDirectory, cubeDirectory);
   const cubeCreationAi =
     options.cubeCreationAi ??
-    (!isTestEnv && multiplayerLlm.hasConfiguredKeys()
-      ? (systemPrompt, userPrompt, limits) =>
-          multiplayerLlm.generateJson(systemPrompt, userPrompt, limits)
+    (!isTestEnv && llm.hasConfiguredKeys()
+      ? (systemPrompt, userPrompt, limits) => llm.generateJson(systemPrompt, userPrompt, limits)
       : undefined);
   const guildCubes = createGuildCubes({
     workshopDirectory,
@@ -410,7 +309,7 @@ export function createRequestHandler(options = {}) {
     dailyPick: createDailyPick({
       directory: join(workshopDirectory, "daily-picks"),
       ...createPublishedCubes(rootDir, async (oracleId) =>
-        Boolean((await loadMultiplayerCatalog()).getCardByOracleId(oracleId)),
+        Boolean((await loadCatalog()).getCardByOracleId(oracleId)),
       ),
       now: options.dailyPickNow ?? (() => new Date()),
     }),
@@ -430,9 +329,6 @@ export function createRequestHandler(options = {}) {
     authRequired &&
     Boolean(lumenStore && lumenIdentity) &&
     (options.accountRequired ?? process.env.ACCOUNT_REQUIRED !== "0");
-  const accountName = accountRequired
-    ? async (request) => (await lumenHandlers.currentPlayer(request))?.displayName
-    : undefined;
   const lumenHandlers = createLumenHttpHandlers({
     store: lumenStore,
     accounts:
@@ -442,12 +338,10 @@ export function createRequestHandler(options = {}) {
     coach: createLumenCoach({
       ask:
         options.lumenAsk ??
-        (!isTestEnv && multiplayerLlm.hasConfiguredKeys()
-          ? (systemPrompt, userPrompt, limits) =>
-              multiplayerLlm.generateText(systemPrompt, userPrompt, limits)
+        (!isTestEnv && llm.hasConfiguredKeys()
+          ? (systemPrompt, userPrompt, limits) => llm.generateText(systemPrompt, userPrompt, limits)
           : undefined),
     }),
-    tournamentResults: (name) => tournamentResults(name),
     siteUrl: (
       options.siteUrl ??
       process.env.SITE_URL ??
@@ -461,192 +355,6 @@ export function createRequestHandler(options = {}) {
       if (lumenAttempts.retryAfterSeconds(client) > 0) return false;
       lumenAttempts.recordFailure(client);
       return true;
-    },
-  });
-  const playableCubes = createPlayableCubes({
-    workshop,
-    loadContext: loadMultiplayerCoachContext,
-  });
-  const soloDraftHandler = createSoloDraftHttpHandler({
-    workshop,
-    store:
-      options.soloDraftStore ??
-      createFileSoloDraftStore(options.soloSessionsDirectory ?? draftStorage.soloSessionsDirectory),
-    finalDeckCoach,
-    languageModel: soloLanguageModel,
-    loadContext: loadCubeContext,
-    accountName,
-    reportsDirectory: handlerReportsDir,
-    reportsUrlPrefix: "/reports",
-    adminDraftsPath,
-    leaderboardPath,
-  });
-  const multiplayerCoordinator =
-    options.multiplayerCoordinator ??
-    createDraftSalons({
-      openStore: (salonId) => {
-        const sharedPath = resolve(
-          options.multiplayerDraftPath ?? draftStorage.multiplayerDraftPath,
-        );
-        return createLocalFileMultiplayerDraftStore({
-          filePath:
-            salonId === "global"
-              ? sharedPath
-              : join(dirname(sharedPath), "salons", `${salonId}.json`),
-        });
-      },
-      createSalonId: (requestId) =>
-        createHmac("sha256", multiplayerResumeSecret)
-          .update(`salon:${requestId}`)
-          .digest("hex")
-          .slice(0, 16),
-      now: options.multiplayerNow ?? (() => new Date().toISOString()),
-      createId: randomUUID,
-      createSessionId: () => randomBytes(6).toString("hex"),
-      createSeed: () => randomBytes(4).readInt32BE(0),
-      createResumeToken: (requestId) =>
-        createHmac("sha256", multiplayerResumeSecret).update(requestId).digest("base64url"),
-      finalDeckCoach,
-      // Same choice as in solo: without a key, bots keep their own policies.
-      botModel: soloLanguageModel,
-      loadCoachContext: (cubeKey, played) => playableCubes.contextFor(cubeKey, played),
-      loadCardPool: async (_cubeKey, cards) => {
-        const catalog = await loadMultiplayerCatalog();
-        return cards.map((card) => {
-          const document =
-            catalog.getCardByOracleId(card.oracleId) ?? catalog.getCardByName(card.name);
-          if (!document) throw new Error(`Missing catalog card: ${card.oracleId}`);
-          return toCardEvaluationInput(document, card.instanceId);
-        });
-      },
-      loadMtgaPool: async (cubeKey, cards) => {
-        const [catalog, metadata] = await Promise.all([
-          loadMultiplayerCatalog(),
-          loadArenaMetadata(cubeKey),
-        ]);
-        return cards.map((card) => {
-          const details = metadata.get(card.oracleId);
-          const games = details?.gamesEverAvailable ?? details?.games ?? [];
-          const document =
-            catalog.getCardByOracleId(card.oracleId) ?? catalog.getCardByName(card.name);
-          const hasArena = games.includes("arena");
-          return {
-            instanceId: card.instanceId,
-            name: card.name,
-            arenaName: details?.name ?? card.name,
-            arenaAvailability: details?.hasFlavorName
-              ? "ambiguous"
-              : details
-                ? hasArena
-                  ? "available"
-                  : "unavailable"
-                : "unknown",
-            cmc: document?.cmc ?? details?.cmc ?? 0,
-            isLand: document?.isLand ?? String(details?.type ?? "").includes("Land"),
-          };
-        });
-      },
-      loadSnapshot: async (cubeKey) => (await playableCubes.resolve(cubeKey)).snapshot,
-    });
-  const multiplayerHandler = createMultiplayerDraftHttpHandler({
-    coordinator: multiplayerCoordinator,
-    describeCubeList: async (cubeKey) => (await playableCubes.resolve(cubeKey)).list,
-    accountName,
-  });
-  const tournamentCoordinator =
-    options.tournamentCoordinator ??
-    createTournamentCoordinator({
-      store: (() => {
-        const client = getSupabaseServiceRoleClient();
-        return client === null
-          ? createUnavailableTournamentStore()
-          : createSupabaseTournamentStore({
-              gateway: createTournamentSupabaseGateway(client),
-            });
-      })(),
-      cubeCatalog: createTournamentCubeCatalog({
-        projectRoot: rootDir,
-        guildCubes: { list: guildCubes.documents, directory: cubeDirectory },
-      }),
-      now: () => new Date().toISOString(),
-      createId: randomUUID,
-      createSeed: () => randomBytes(4).readInt32BE(0),
-    });
-  const tournamentResults = createTournamentResults(tournamentCoordinator);
-  const tournamentHandler = createTournamentHttpHandler({
-    coordinator: tournamentCoordinator,
-    observability:
-      options.tournamentObservability ??
-      (isTestEnv ? undefined : createJsonLineTournamentObservability()),
-    deckRecognizer: options.deckRecognizer,
-    loadFinishedDraft: async (resumeToken) => {
-      const roster = await multiplayerCoordinator.getDraftRoster(resumeToken);
-      if (!roster.ok) return roster;
-      const index = MasterCardsIndex.getInstance(rootDir);
-      const describe = (card) => {
-        const known = index.findExactCard(card.name);
-        return known?.oracleId === card.oracleId ? { ...known, count: card.count } : card;
-      };
-      const players = roster.value.players.map(({ displayName, deck }) => ({
-        displayName,
-        deck: deck && { ...deck, cards: deck.cards.map(describe) },
-      }));
-      return { ok: true, value: { ...roster.value, players } };
-    },
-    loadCubeSnapshot: async (cubeKey) => {
-      try {
-        const snap = await loadActiveCubeSnapshot(rootDir, cubeKey, cubeDirectory(cubeKey));
-        if (snap.ok) {
-          return snap.value.cards.map((c) => c.name);
-        }
-      } catch {
-        // Fallback
-      }
-      return [];
-    },
-  });
-  const deckLabHandler = createDeckLabHttpHandler({
-    projectRoot: rootDir,
-    loadContext: async (cubeKey) => {
-      const context = await loadCubeContext(cubeKey);
-      if (context.ok) {
-        return {
-          ...context.value,
-          coverage: "full",
-          provenance: {
-            source: "coach-context@1",
-            ...context.value.provenance,
-            catalogGeneratedAt: context.value.catalog.catalog.generatedAt,
-          },
-        };
-      }
-      if (context.error.code !== "CONTEXT_NOT_READY") {
-        throw new Error(context.error.message);
-      }
-      const snapshot = await loadActiveCubeSnapshot(rootDir, cubeKey, cubeDirectory(cubeKey));
-      if (!snapshot.ok && snapshot.error.code !== "INSUFFICIENT_CARDS") {
-        throw new Error(snapshot.error.message);
-      }
-      const catalog = await loadMultiplayerCatalog();
-      return {
-        cubeKey,
-        snapshotId: snapshot.ok ? snapshot.value.snapshotId : null,
-        ...(snapshot.ok ? { snapshot: snapshot.value } : {}),
-        catalog,
-        deckEvaluationOptions: {},
-        coverage: snapshot.ok ? "basic" : "catalog_only",
-        provenance: {
-          source: snapshot.ok ? "snapshot-catalog" : "catalog-only",
-          catalogCardCount: catalog.totalCards,
-          catalogGeneratedAt: catalog.catalog.generatedAt,
-          ...(snapshot.ok
-            ? {
-                snapshotSha256: snapshot.value.integrity.canonicalSha256,
-                snapshotSourceSha256: snapshot.value.source.rawSha256,
-              }
-            : {}),
-        },
-      };
     },
   });
   const proxyScansHandler = createProxyScansHttpHandler({
@@ -668,7 +376,7 @@ export function createRequestHandler(options = {}) {
         : undefined,
     resolveCardFallback: async (oracleId, name) => {
       try {
-        const catalog = await loadMultiplayerCatalog();
+        const catalog = await loadCatalog();
         const card =
           (oracleId ? catalog.getCardByOracleId(oracleId) : undefined) ??
           (name ? catalog.getCardByName(name) : undefined);
@@ -824,14 +532,10 @@ export function createRequestHandler(options = {}) {
     }
 
     if (pathname === "/health/ready" && req.method === "GET") {
-      const tournamentReadiness = await tournamentCoordinator.checkReadiness();
-      sendJson(res, tournamentReadiness.ok ? 200 : 503, {
-        status: tournamentReadiness.ok ? "ready" : "unavailable",
+      sendJson(res, 200, {
+        status: "ready",
         uptimeSeconds: Math.floor(process.uptime()),
         timestamp: new Date().toISOString(),
-        tournaments: tournamentReadiness.ok
-          ? { ready: true }
-          : { ready: false, errorCode: tournamentReadiness.error.code },
       });
       return;
     }
@@ -952,16 +656,6 @@ export function createRequestHandler(options = {}) {
     // API ENDPOINTS
     // ==========================================
 
-    if (await multiplayerHandler(req, res)) {
-      return;
-    }
-
-    if (await tournamentHandler(req, res)) {
-      return;
-    }
-    if (await deckLabHandler(req, res)) {
-      return;
-    }
     if (await guildCubesHandler(req, res)) {
       return;
     }
@@ -975,16 +669,10 @@ export function createRequestHandler(options = {}) {
       return;
     }
 
-    // 0. Configuration Supabase pour le frontend (Client Realtime)
-    if (pathname === "/api/config/supabase" && req.method === "GET") {
-      sendJson(res, 200, { ok: true, config: getPublicSupabaseConfig() });
-      return;
-    }
-
     // 0b. Panthéon & Profils des 8 Magiciens
     if (pathname === "/api/magiciens" && req.method === "GET") {
       try {
-        const magiciens = await getMagiciensProfilesWithStats();
+        const magiciens = await getMagiciensProfilesWithStats(leaderboardPath);
         sendJson(res, 200, { ok: true, magiciens });
       } catch (err) {
         sendJson(res, 500, { ok: false, error: err.message });
@@ -996,7 +684,7 @@ export function createRequestHandler(options = {}) {
     if (pathname.startsWith("/api/deck/") && req.method === "GET") {
       const deckId = pathname.slice("/api/deck/".length);
       try {
-        const deck = await getDeckShareData(deckId);
+        const deck = await getDeckShareData(deckId, leaderboardPath);
         if (!deck) {
           sendJson(res, 404, { ok: false, error: "Deck introuvable." });
           return;
@@ -1008,7 +696,7 @@ export function createRequestHandler(options = {}) {
       return;
     }
 
-    // 1. Leaderboard (Cloud Supabase + Local Sync)
+    // 1. Leaderboard (Supabase ou archives locales)
     if (pathname === "/api/leaderboard" && req.method === "GET") {
       try {
         const list = await getUnifiedLeaderboard(leaderboardPath);
@@ -1027,7 +715,7 @@ export function createRequestHandler(options = {}) {
           .filter((f) => f.endsWith(".html"))
           .map((filename) => ({
             filename,
-            url: `/reports/${filename}`,
+            url: `/reports/${encodeURIComponent(filename)}`,
             isBoosters: filename.endsWith("-boosters.html"),
           }));
         sendJson(res, 200, { ok: true, reports: htmlReports });
@@ -1064,13 +752,24 @@ export function createRequestHandler(options = {}) {
       return;
     }
 
-    if (await soloDraftHandler(req, res)) {
+    if (pathname.startsWith("/api/")) {
+      sendJson(res, 404, { ok: false, error: "Adresse inconnue." });
       return;
     }
 
     // ==========================================
     // STATIC FILE SERVING
     // ==========================================
+    // Old addresses, with or without an identifier: the page has nothing to show for them.
+    if (
+      req.method === "GET" &&
+      /^\/(?:draft|multi|tournaments|deck-lab)(?:\/|$)/iu.test(pathname)
+    ) {
+      res.writeHead(302, { Location: "/" });
+      res.end();
+      return;
+    }
+
     const ext = extname(pathname).toLowerCase();
     const isAppRoute = !pathname.startsWith("/data/") && !pathname.startsWith("/reports/") && !ext;
     let filePath =
@@ -1137,12 +836,6 @@ const server = createServer(createRequestHandler());
 const PORT = parseInt(process.env.PORT || "3000", 10);
 
 if (process.argv[1] && process.argv[1].endsWith("serve-web.mjs")) {
-  // Abandoned drafts and unpublished training results are dropped after the TTL.
-  const { soloSessionsDirectory } = draftStoragePaths(rootDir, process.env.CUBE_WORKSHOP_DIR);
-  startSoloSessionExpiry(createFileSoloDraftStore(soloSessionsDirectory), {
-    maxAgeMs: soloSessionTtlMs(process.env),
-    intervalMs: 6 * 60 * 60 * 1000,
-  });
   server.listen(PORT, () => {
     console.log(`\n======================================================`);
     console.log(`  DraftMaster — Serveur Web Mobile-First Actif !`);

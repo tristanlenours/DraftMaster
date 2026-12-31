@@ -4,7 +4,6 @@
  * et audit des rapports HTML archivés.
  */
 import { render17LandsDeckView } from "./deck-viewer-17lands.js";
-import { formatTournamentDate } from "./tournaments.js";
 
 let allDrafts = [];
 let currentDraft = null;
@@ -21,15 +20,16 @@ export async function initAdminView() {
   await loadAdminData();
 }
 
-export async function loadAdminData() {
-  await Promise.all([loadAdminDrafts(), loadAdminReports(), loadAdminTournaments()]);
+async function loadAdminData() {
+  await Promise.all([loadAdminDrafts(), loadAdminReports()]);
 }
 
 async function loadAdminDrafts() {
   const tbody = document.getElementById("admin-drafts-tbody");
   if (!tbody) return;
 
-  tbody.innerHTML = '<tr><td colspan="7" class="loading-cell">Chargement des sessions de draft...</td></tr>';
+  tbody.innerHTML =
+    '<tr><td colspan="7" class="loading-cell">Chargement des sessions de draft...</td></tr>';
 
   try {
     const res = await fetch("/api/admin/drafts");
@@ -42,11 +42,18 @@ async function loadAdminDrafts() {
         selectDraft(allDrafts[0].id);
       }
     } else {
-      tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">Erreur lors de la récupération des sessions.</td></tr>';
+      tbody.innerHTML =
+        '<tr><td colspan="7" class="empty-cell">Erreur lors de la récupération des sessions.</td></tr>';
     }
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">Erreur de connexion : ${err.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">Erreur de connexion : ${escapeHtml(err.message)}</td></tr>`;
   }
+}
+
+/** Only our own archived pages are linked, and only when they exist. */
+function reportLink(url, title, label) {
+  if (typeof url !== "string" || !url.startsWith("/reports/")) return "";
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="report-mini-btn" title="${title}">${label}</a>`;
 }
 
 function renderAdminDrafts(drafts) {
@@ -58,8 +65,7 @@ function renderAdminDrafts(drafts) {
       <tr>
         <td colspan="7" class="empty-cell">
           <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
-            <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Aucune session de draft enregistrée</p>
-            <p style="font-size: 0.9rem;">Effectuez un Draft Solo pour que la session et les 8 decks de la table soient archivés ici.</p>
+            <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem;">Aucun draft dans les archives</p>
           </div>
         </td>
       </tr>
@@ -71,24 +77,24 @@ function renderAdminDrafts(drafts) {
     .map((draft) => {
       const dateStr = draft.completedAt ? new Date(draft.completedAt).toLocaleString("fr-FR") : "—";
       const humanSeat = draft.seats ? draft.seats.find((s) => s.seatId === 0) : null;
-      const humanScore = humanSeat ? humanSeat.deck.overallScore : "—";
-      const humanArchetype = humanSeat ? humanSeat.deck.archetype.label : "—";
+      const humanScore = humanSeat?.deck?.overallScore ?? "—";
+      const humanArchetype = humanSeat?.deck?.archetype?.label ?? "—";
 
       return `
-        <tr class="admin-draft-row ${currentDraft && currentDraft.id === draft.id ? "active-draft" : ""}" data-draft-id="${draft.id}">
+        <tr class="admin-draft-row ${currentDraft && currentDraft.id === draft.id ? "active-draft" : ""}" data-draft-id="${escapeHtml(draft.id)}">
           <td><strong>${dateStr}</strong></td>
-          <td><code>${draft.seed}</code></td>
+          <td><code>${escapeHtml(draft.seed)}</code></td>
           <td><span class="player-tag">${escapeHtml(draft.playerName)}</span></td>
           <td><span class="score-badge score-${getScoreClass(humanScore)}">${humanScore}/100</span></td>
           <td><span class="archetype-pill">${escapeHtml(humanArchetype)}</span></td>
           <td>
             <div class="report-links-row">
-              <a href="${draft.reports.walkthroughUrl}" target="_blank" rel="noopener noreferrer" class="report-mini-btn" title="Ouvrir le rapport 17Lands">📊 17Lands</a>
-              <a href="${draft.reports.boostersUrl}" target="_blank" rel="noopener noreferrer" class="report-mini-btn" title="Ouvrir la distribution des boosters">📦 Boosters</a>
+              ${reportLink(draft.reports?.walkthroughUrl, "Ouvrir le rapport 17Lands", "📊 17Lands")}
+              ${reportLink(draft.reports?.boostersUrl, "Ouvrir la distribution des boosters", "📦 Boosters")}
             </div>
           </td>
           <td>
-            <button type="button" class="btn btn-sm btn-primary inspect-draft-btn" data-draft-id="${draft.id}">
+            <button type="button" class="btn btn-sm btn-primary inspect-draft-btn" data-draft-id="${escapeHtml(draft.id)}">
               🔍 Inspecter (8 Decks)
             </button>
           </td>
@@ -105,7 +111,7 @@ function renderAdminDrafts(drafts) {
   });
 }
 
-export function selectDraft(draftId) {
+function selectDraft(draftId) {
   currentDraft = allDrafts.find((d) => d.id === draftId) || null;
   if (!currentDraft) return;
 
@@ -128,7 +134,9 @@ export function selectDraft(draftId) {
     titleEl.textContent = `Inspection de la Table • Seed ${currentDraft.seed} (${currentDraft.playerName})`;
   }
   if (metaEl) {
-    const dateStr = currentDraft.completedAt ? new Date(currentDraft.completedAt).toLocaleString("fr-FR") : "";
+    const dateStr = currentDraft.completedAt
+      ? new Date(currentDraft.completedAt).toLocaleString("fr-FR")
+      : "";
     metaEl.textContent = `${dateStr} • 8 Decks Disponibles`;
   }
 
@@ -272,7 +280,8 @@ function renderSeatDetail(seat) {
 
     <!-- AI Evaluation Strengths / Weaknesses -->
     ${
-      (deck.strengths && deck.strengths.length > 0) || (deck.weaknesses && deck.weaknesses.length > 0)
+      (deck.strengths && deck.strengths.length > 0) ||
+      (deck.weaknesses && deck.weaknesses.length > 0)
         ? `
         <div class="seat-eval-notes">
           ${
@@ -356,7 +365,8 @@ async function loadAdminReports() {
       tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Aucun rapport trouvé.</td></tr>';
     }
   } catch {
-    tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Erreur de chargement des rapports.</td></tr>';
+    tbody.innerHTML =
+      '<tr><td colspan="3" class="empty-cell">Erreur de chargement des rapports.</td></tr>';
   }
 }
 
@@ -365,7 +375,8 @@ function renderAdminReports(reports) {
   if (!tbody) return;
 
   if (reports.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Aucun rapport HTML archivé dans reports/.</td></tr>';
+    tbody.innerHTML =
+      '<tr><td colspan="3" class="empty-cell">Aucun rapport HTML archivé dans reports/.</td></tr>';
     return;
   }
 
@@ -381,7 +392,7 @@ function renderAdminReports(reports) {
           <td>${typeBadge}</td>
           <td><code>${escapeHtml(r.filename)}</code></td>
           <td>
-            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+            <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
               Ouvrir le rapport ↗
             </a>
           </td>
@@ -406,108 +417,4 @@ function escapeHtml(text) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
-}
-
-async function loadAdminTournaments() {
-  const tbody = document.getElementById("admin-tournaments-tbody");
-  if (!tbody) return;
-
-  tbody.innerHTML = '<tr><td colspan="6" class="loading-cell">Chargement des tournois...</td></tr>';
-
-  try {
-    const res = await fetch("/api/tournaments?status=all&limit=100");
-    const data = await res.json();
-    if (data.ok && Array.isArray(data.tournaments)) {
-      renderAdminTournaments(data.tournaments);
-    } else {
-      tbody.innerHTML = '<tr><td colspan="6" class="empty-cell">Erreur lors de la récupération des tournois.</td></tr>';
-    }
-  } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="6" class="empty-cell">Erreur de connexion : ${err.message}</td></tr>`;
-  }
-}
-
-function tournamentStatusBadge(status) {
-  if (status === "active") {
-    return '<span class="tournament-status tournament-status-active">En cours</span>';
-  }
-  if (status === "completed") {
-    return '<span class="tournament-status tournament-status-completed">Terminé</span>';
-  }
-  return '<span class="tournament-status tournament-status-preparation">Préparation</span>';
-}
-
-function tournamentFormatLabel(format) {
-  if (format === "round-robin" || format === "round-robin-three") return "Toutes rondes";
-  if (format === "swiss") return "Rondes suisses";
-  return "À choisir";
-}
-
-function renderAdminTournaments(tournaments) {
-  const tbody = document.getElementById("admin-tournaments-tbody");
-  if (!tbody) return;
-
-  if (tournaments.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6" class="empty-cell">
-          <div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">
-            <p style="font-size: 1rem; font-weight: 600;">Aucun tournoi enregistré</p>
-          </div>
-        </td>
-      </tr>
-    `;
-    return;
-  }
-
-  tbody.innerHTML = tournaments
-    .map((t) => {
-      const dateStr = formatTournamentDate(t.createdAt) || "—";
-      return `
-        <tr data-tournament-id="${t.tournamentId}">
-          <td><strong>${dateStr}</strong></td>
-          <td><span class="player-tag">${escapeHtml(t.name)}</span></td>
-          <td>${tournamentStatusBadge(t.status)}</td>
-          <td><span class="archetype-pill">${escapeHtml(tournamentFormatLabel(t.format))}</span></td>
-          <td>${t.participantCount} joueurs</td>
-          <td>
-            <button type="button" class="btn btn-sm btn-danger delete-tournament-btn" data-tournament-id="${t.tournamentId}" data-tournament-name="${escapeHtml(t.name)}" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 6px; padding: 0.3rem 0.65rem; cursor: pointer; font-weight: 600;">
-              🗑️ Supprimer
-            </button>
-          </td>
-        </tr>
-      `;
-    })
-    .join("");
-
-  tbody.querySelectorAll(".delete-tournament-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const tournamentId = btn.dataset.tournamentId;
-      const tournamentName = btn.dataset.tournamentName || "ce tournoi";
-      if (!tournamentId) return;
-
-      const confirmed = window.confirm(`Supprimer définitivement le tournoi "${tournamentName}" ?`);
-      if (!confirmed) return;
-
-      btn.disabled = true;
-      btn.textContent = "Suppression...";
-      try {
-        const res = await fetch(`/api/tournaments/${encodeURIComponent(tournamentId)}`, {
-          method: "DELETE",
-        });
-        const body = await res.json();
-        if (res.ok && body.ok) {
-          await loadAdminTournaments();
-        } else {
-          alert(body.error?.message || "Échec de la suppression.");
-          btn.disabled = false;
-          btn.textContent = "🗑️ Supprimer";
-        }
-      } catch (err) {
-        alert(`Erreur réseau : ${err.message}`);
-        btn.disabled = false;
-        btn.textContent = "🗑️ Supprimer";
-      }
-    });
-  });
 }

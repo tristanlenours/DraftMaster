@@ -1,7 +1,7 @@
 /**
- * Single setting for every text and photo AI call: OpenRouter with the model named
+ * Single setting for every text AI call: OpenRouter with the model named
  * by `AI_MODEL`. Gemini is only the backup, when its keys are configured.
- * Jev decisions and the paid Gemini image upscale are separate services.
+ * The paid Gemini image upscale is a separate service.
  */
 export const DEFAULT_AI_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 

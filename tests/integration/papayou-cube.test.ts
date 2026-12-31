@@ -3,8 +3,6 @@ import { expect, it } from "vitest";
 import { createWorkshopStore } from "../../src/cube-workshop/store.ts";
 import { loadSnapshot } from "../../src/cubes/load-snapshot.ts";
 import { loadActiveCubeSnapshot } from "../../src/cubes/load-active-snapshot.ts";
-import { SoloDraftSession } from "../../src/solo-draft/solo-draft-session.ts";
-import { decksToPrint } from "../../src/web/tournament-print.js";
 import { getCardImageUrl } from "../../src/web/card-language.js";
 
 const cubeKey = "papayou_cube";
@@ -17,8 +15,6 @@ it("keeps every Papayou printing and finish in the workshop and published snapsh
     cubeKey,
   );
   expect(cards).toHaveLength(817);
-  const deck = decksToPrint({ payload: snapshot.value }, [{ cards }]);
-  expect(deck.cards.map((c) => c.workshopPrint)).toEqual(cards.map((c) => c.scryfallId));
   expect(cards.filter((c) => c.doubleFaced)).toHaveLength(30);
   expect(cards.filter((c) => c.metadata?.Finish === "Foil")).toHaveLength(294);
   expect(cards.filter((c) => c.metadata?.Finish === "Etched")).toHaveLength(5);
@@ -143,18 +139,4 @@ it("corrects 75 finishes and switches only Nicol Bolas to the matching foil prin
   }
   expect(corrections).toBe(75);
   expect(replacements).toBe(1);
-});
-
-it("uses the published prints even outside workshop practice", async () => {
-  const session = await SoloDraftSession.create({ cubeKey, playerName: "Test", seed: 42 });
-  const state = session.getStateDto();
-  expect(state.workshopRevision).toBeUndefined();
-  const snapshot = await loadActiveCubeSnapshot(process.cwd(), cubeKey);
-  if (!snapshot.ok) throw Error(snapshot.error.message);
-  expect(state.currentBooster).toHaveLength(15);
-  for (const card of state.currentBooster) {
-    const original = snapshot.value.cards.find((c) => c.instanceId === card.instanceId);
-    expect(card.workshopPrint).toBe(original?.printingId);
-    expect(card.imageUrl).toContain(original?.printingId);
-  }
 });

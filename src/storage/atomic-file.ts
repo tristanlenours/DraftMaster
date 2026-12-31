@@ -30,7 +30,7 @@ export function withFileLock<T>(path: string, task: () => Promise<T>): Promise<T
 export async function replaceFile(path: string, content: string | Uint8Array): Promise<void> {
   const temporary = `${path}.${randomUUID()}.tmp`;
   try {
-    await writeFile(temporary, content);
+    await writeFile(temporary, content, { flush: true });
     await rename(temporary, path);
   } catch (error: unknown) {
     await unlink(temporary).catch(() => undefined);
@@ -38,11 +38,7 @@ export async function replaceFile(path: string, content: string | Uint8Array): P
   }
 }
 
-/**
- * Returns null only when the file does not exist. A file that is not a JSON array is
- * renamed next to itself first, so starting over never destroys its content. Callers
- * hold the file lock.
- */
+/** Missing archive files can fall back to a seed. Damaged archives stay in place. */
 export async function readJsonArray<T>(path: string): Promise<T[] | null> {
   let content: string;
   try {
@@ -57,8 +53,6 @@ export async function readJsonArray<T>(path: string): Promise<T[] | null> {
   } catch {
     // Handled below with every other unusable document.
   }
-  const aside = `${path}.corrupt-${String(Date.now())}`;
-  await rename(path, aside);
-  console.warn(`[Stockage] Fichier illisible, conservé sous ${aside}.`);
-  return null;
+  console.warn(`[Stockage] Archive illisible : ${path}.`);
+  return [];
 }

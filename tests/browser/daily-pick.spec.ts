@@ -21,8 +21,6 @@ test.beforeAll(async () => {
       authEnabled: true,
       sitePassword: PASSWORD,
       workshopDirectory: directory,
-      multiplayerDraftPath: join(directory, "multi.json"),
-      soloSessionsDirectory: join(directory, "solo"),
       dailyPickNow: () => new Date("2026-12-26T12:00:00Z"),
     }),
   );

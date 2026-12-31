@@ -1,6 +1,6 @@
 import type { RawCubeRow } from "../cube-workshop/raw-card.ts";
 import type { CubeArchetypeDefinition, MetaPacing } from "../cubes/cube-meta-types.ts";
-import type { MtGColor } from "../domain/coaching/types.ts";
+import type { MtGColor } from "../cards/types.ts";
 
 export const CUBE_SIZES = [360, 450, 540] as const;
 export type CubeSize = (typeof CUBE_SIZES)[number];

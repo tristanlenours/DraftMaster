@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer, request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { access, mkdir, rm, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { createRequestHandler } from "../../scripts/serve-web.mjs";
 
 // Raw request: fetch() would normalise the path before sending it.
@@ -96,7 +94,7 @@ describe("static file serving boundaries", () => {
   it("still serves public cube data and the web shell", async () => {
     expect((await rawGet(port, "/data/cubes/titou_tribal/cube-meta.json")).status).toBe(200);
     expect((await rawGet(port, "/app.js")).status).toBe(200);
-    expect((await rawGet(port, "/draft")).status).toBe(200);
+    expect((await rawGet(port, "/cards")).status).toBe(200);
   });
 
   it("compresses text assets when the client accepts gzip", async () => {
@@ -116,35 +114,6 @@ describe("static file serving boundaries", () => {
     });
     expect(second.status).toBe(304);
     expect(second.body).toBe("");
-  });
-
-  it("rejects a solo session id that would escape the sessions directory", async () => {
-    const victimDir = resolve(process.cwd(), "data", "draft-sessions-victim");
-    const victim = resolve(victimDir, "victim.json");
-    await mkdir(victimDir, { recursive: true });
-    await writeFile(victim, "{}", "utf8");
-    try {
-      const res = await rawGet(
-        port,
-        "/api/draft/abandon",
-        "POST",
-        JSON.stringify({ sessionId: "../draft-sessions-victim/victim" }),
-      );
-      expect(res.status).toBe(400);
-      await expect(access(victim)).resolves.toBeUndefined();
-    } finally {
-      await rm(victimDir, { recursive: true, force: true });
-    }
-  });
-
-  it("rejects a cube key that would leave the cubes directory", async () => {
-    const res = await rawGet(
-      port,
-      "/api/draft/start",
-      "POST",
-      JSON.stringify({ playerName: "Traversal", cubeKey: "../../package" }),
-    );
-    expect(res.status).toBe(400);
   });
 
   it("does not grant cross-origin access to arbitrary sites", async () => {

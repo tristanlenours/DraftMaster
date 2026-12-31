@@ -159,7 +159,7 @@ ${STYLE}  </style>
     <div class="gate-icon">⚔️</div>
     <div><span class="magic-badge">✨ Cube des 8 Magiciens</span></div>
     <h1>Accès Réservé</h1>
-    <p class="tagline">Ce cube et ses drafts sont réservés aux membres de la guilde. Veuillez saisir votre clé d'accès.</p>
+    <p class="tagline">Ce site est réservé aux membres de la guilde. Veuillez saisir votre clé d'accès.</p>
 
     <form id="gate-form" method="POST" action="/api/auth/login">
       <label for="password">Mot de passe de guilde</label>
@@ -213,7 +213,7 @@ ${STYLE}  </style>
 
 /**
  * The player's own account. `step` is "email" until they sign in, then
- * "name" until they choose the name shown at the tables.
+ * "name" until they choose the name shown in Mes matchs.
  */
 export function getAccountHtml(step) {
   const naming = step === "name";
@@ -233,8 +233,8 @@ ${STYLE}  </style>
     <h1>${naming ? "Votre nom de joueur" : "Connexion"}</h1>
     <p class="tagline">${
       naming
-        ? "Il s’affiche aux tables de draft, dans les tournois et dans le palmarès."
-        : "Il sert à drafter à plusieurs, à garder vos résultats et à connecter Lumen. Pas encore de compte ? Demandez-le à l’hôte."
+        ? "Les autres membres voient ce nom quand vous partagez vos résultats."
+        : "Il vous permet de retrouver vos résultats et de connecter Lumen. Pas encore de compte ? Demandez-le à l’hôte."
     }</p>
     <form id="account-form">
       ${

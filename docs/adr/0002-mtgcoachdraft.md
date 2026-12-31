@@ -1,6 +1,6 @@
 # ADR 0002 — Distribuer MTGCoachDraft aux clients locaux
 
-Proposé dans #145, suite de l’ADR 0001.
+Proposé dans #145, suite de l’ADR 0001. Sa partie « construction » est remplacée par l’ADR 0003 : le paquet se construit et se signe dans Veillée. La distribution décrite ici reste valable.
 
 Le paquet MTGCoachDraft est construit dans DraftMaster. Le site exécute directement les sources TypeScript. La CI reconstruit ces mêmes fonctions et compare le code au paquet signé, y compris les calibrations. Lumen et Veillée exécutent ce paquet dans un processus Node local. Ce choix évite un second portage de la formule en Rust. Veillée inclut le runtime et ses licences.
 

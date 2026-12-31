@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { LlmTextOptions } from "../../../src/companion/llm-router.ts";
+import type { LlmTextOptions } from "../../../src/ai/llm-router.ts";
 import { createLumenCoach, MAX_IMAGE_LENGTH } from "../../../src/lumen/coach.ts";
 
 const PNG = "data:image/png;base64,iVBORw0KGgo=";

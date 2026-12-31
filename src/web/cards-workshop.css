@@ -105,9 +105,6 @@
   background: #e9ddbe;
   color: var(--accent-ink);
 }
-#cards-draft {
-  margin-left: auto;
-}
 #cards-selection {
   position: fixed;
   bottom: max(18px, env(safe-area-inset-bottom));
@@ -129,8 +126,7 @@
   cursor: default;
 }
 #cards-status,
-.cards-dialog p,
-#solo-version {
+.cards-dialog p {
   font-size: 0.84rem;
   color: #c4ccca;
   line-height: 1.55;
@@ -138,9 +134,6 @@
 #cards-status:not(:empty) {
   flex: 1 1 260px;
   order: 1;
-}
-#cards-draft {
-  order: 2;
 }
 #view-cards .controls-bar,
 #view-cards .meta-subbar {
@@ -758,13 +751,9 @@ h4 + .cost-group {
 .cards-dialog p {
   margin: 14px 0;
 }
-.cards-dialog input,
-#solo-cube {
+.cards-dialog input {
   max-width: 100%;
   min-width: 0;
-}
-#solo-cube {
-  width: min(100%, 340px);
 }
 #edition-dialog {
   width: min(480px, 100vw);
@@ -950,9 +939,6 @@ body:has(.cards-dialog[open]) {
     padding: 4px 7px;
     min-height: 36px;
   }
-  #cards-draft {
-    margin-left: 0;
-  }
   .cube-columns {
     grid-template-columns: repeat(min(2, var(--columns)), minmax(0, 1fr));
   }
@@ -1013,7 +999,6 @@ body:has(.cards-dialog[open]) {
     padding: 3px;
   }
   #cards-csv span,
-  #cards-draft span,
   #cards-add span {
     display: none;
   }
@@ -1021,15 +1006,11 @@ body:has(.cards-dialog[open]) {
     order: 1;
   }
   #cards-select,
-  #cards-csv,
-  #cards-draft {
+  #cards-csv {
     order: 2;
   }
   #cards-status {
     order: 3;
-  }
-  #cards-draft {
-    margin-left: auto;
   }
   .cube-columns {
     grid-template-columns: 1fr;

@@ -1,17 +1,10 @@
 import { getSupabaseClient } from "./supabase-client.ts";
-import {
-  getLeaderboard,
-  addLeaderboardEntry,
-  rankLeaderboardEntries,
-} from "./local-leaderboard.ts";
-import type {
-  BasicLandCounts,
-  LeaderboardDeckCard,
-  LeaderboardEntry,
-} from "../solo-draft/solo-draft-types.ts";
-import type { DeckArchetype, KiviatRadarScores } from "../domain/coaching/types.ts";
+import { getLeaderboard, rankLeaderboardEntries } from "./local-leaderboard.ts";
+import { namedBasicLands } from "./record-types.ts";
+import type { LeaderboardDeckCard, LeaderboardEntry } from "./record-types.ts";
+import type { DeckArchetype, KiviatRadarScores } from "./record-types.ts";
 
-export interface MagicienProfileDto {
+interface MagicienProfileDto {
   readonly id: string;
   readonly slug: string;
   readonly name: string;
@@ -28,11 +21,8 @@ export interface MagicienProfileDto {
 
 interface DbDraftRecord {
   readonly id: string;
-  readonly session_id: string;
-  readonly magicien_slug: string | null;
   readonly player_name: string;
   readonly overall_score: number;
-  readonly tier: string;
   readonly archetype: DeckArchetype;
   readonly radar: KiviatRadarScores;
   readonly macro_axes: {
@@ -46,7 +36,7 @@ interface DbDraftRecord {
   readonly cube_key: string;
   readonly is_homologated: boolean;
   readonly maindeck_cards: readonly LeaderboardDeckCard[];
-  readonly basic_lands: BasicLandCounts;
+  readonly basic_lands: object | null;
   readonly reports: {
     readonly walkthroughUrl: string;
     readonly boostersUrl: string;
@@ -184,9 +174,29 @@ const DEFAULT_MAGICIENS: readonly MagicienProfileDto[] = [
   },
 ];
 
+function recordFromRow(row: DbDraftRecord): LeaderboardEntry {
+  return {
+    id: row.id,
+    playerName: row.player_name,
+    overallScore: row.overall_score,
+    macroAxes: row.macro_axes,
+    radar: row.radar,
+    archetype: row.archetype,
+    draftDurationSeconds: row.draft_duration_seconds,
+    totalDurationSeconds: row.total_duration_seconds,
+    seed: row.seed,
+    cubeKey: row.cube_key,
+    occurredAt: row.created_at,
+    isHomologated: row.is_homologated,
+    reports: row.reports,
+    maindeckCards: row.maindeck_cards,
+    basicLands: namedBasicLands(row.basic_lands),
+  };
+}
+
 export async function getUnifiedLeaderboard(customPath?: string): Promise<LeaderboardEntry[]> {
-  const supabase = getSupabaseClient();
-  if (supabase && !customPath) {
+  const supabase = customPath ? null : getSupabaseClient();
+  if (supabase) {
     try {
       const response = await supabase
         .from("draft_records")
@@ -198,70 +208,7 @@ export async function getUnifiedLeaderboard(customPath?: string): Promise<Leader
       if (!response.error) {
         const rows = response.data as unknown as readonly DbDraftRecord[];
         if (rows.length > 0) {
-          const mappedEntries: LeaderboardEntry[] = rows.map((row) => ({
-            id: row.id,
-            playerName: row.player_name,
-            overallScore: row.overall_score,
-            macroAxes: row.macro_axes,
-            radar: row.radar,
-            archetype: row.archetype,
-            draftDurationSeconds: row.draft_duration_seconds,
-            totalDurationSeconds: row.total_duration_seconds,
-            seed: row.seed,
-            cubeKey: row.cube_key,
-            occurredAt: row.created_at,
-            isHomologated: row.is_homologated,
-            reports: row.reports,
-            maindeckCards: row.maindeck_cards,
-            basicLands: row.basic_lands,
-          }));
-
-          return rankLeaderboardEntries(mappedEntries);
-        } else {
-          // Table Supabase vide : synchroniser automatiquement les entrées locales vers Supabase
-          const localEntries = await getLeaderboard(customPath);
-          if (localEntries.length > 0) {
-            for (const entry of localEntries) {
-              try {
-                const scoreTier =
-                  entry.overallScore >= 90
-                    ? "S"
-                    : entry.overallScore >= 82
-                      ? "A"
-                      : entry.overallScore >= 74
-                        ? "B"
-                        : entry.overallScore >= 65
-                          ? "C"
-                          : "D";
-
-                await supabase.from("draft_records").insert({
-                  id: entry.id,
-                  session_id: entry.id,
-                  magicien_slug:
-                    entry.magicienSlug ??
-                    (entry.playerName.toLowerCase() === "tristan" ? "titou" : null),
-                  player_name: entry.playerName,
-                  overall_score: entry.overallScore,
-                  tier: scoreTier,
-                  archetype: entry.archetype,
-                  radar: entry.radar,
-                  macro_axes: entry.macroAxes,
-                  draft_duration_seconds: entry.draftDurationSeconds,
-                  total_duration_seconds: entry.totalDurationSeconds,
-                  seed: entry.seed,
-                  cube_key: entry.cubeKey,
-                  is_homologated: entry.isHomologated,
-                  maindeck_cards: entry.maindeckCards,
-                  basic_lands: entry.basicLands,
-                  reports: entry.reports,
-                  created_at: entry.occurredAt,
-                });
-              } catch (seedErr) {
-                console.warn("⚠️ [Storage] Échec auto-sync local vers Supabase :", seedErr);
-              }
-            }
-            return rankLeaderboardEntries(localEntries);
-          }
+          return rankLeaderboardEntries(rows.map(recordFromRow));
         }
       }
     } catch (err) {
@@ -273,115 +220,10 @@ export async function getUnifiedLeaderboard(customPath?: string): Promise<Leader
   return getLeaderboard(customPath);
 }
 
-export async function saveUnifiedLeaderboardEntry(
-  entryData: Omit<LeaderboardEntry, "id" | "rank"> & {
-    readonly magicienSlug?: string | undefined;
-    readonly sessionId?: string | undefined;
-  },
-  customLeaderboardPath?: string,
-  entryId?: string,
-): Promise<{
-  readonly entry: LeaderboardEntry;
-  readonly isNewHighScore: boolean;
-}> {
-  // 1. Toujours enregistrer en local pour garantir la résilience offline
-  const localResult = await addLeaderboardEntry(entryData, customLeaderboardPath, entryId);
-
-  // 2. Si Supabase est actif, sauvegarder dans le cloud PostgreSQL
-  const supabase = getSupabaseClient();
-  if (supabase) {
-    try {
-      const scoreTier =
-        entryData.overallScore >= 90
-          ? "S"
-          : entryData.overallScore >= 82
-            ? "A"
-            : entryData.overallScore >= 74
-              ? "B"
-              : entryData.overallScore >= 65
-                ? "C"
-                : "D";
-
-      const dbRecord: Omit<DbDraftRecord, "created_at"> & { created_at: string } = {
-        id: localResult.entry.id,
-        session_id: entryData.sessionId ?? localResult.entry.id,
-        magicien_slug: entryData.magicienSlug ?? null,
-        player_name: entryData.playerName,
-        overall_score: entryData.overallScore,
-        tier: scoreTier,
-        archetype: entryData.archetype,
-        radar: entryData.radar,
-        macro_axes: entryData.macroAxes,
-        draft_duration_seconds: entryData.draftDurationSeconds,
-        total_duration_seconds: entryData.totalDurationSeconds,
-        seed: entryData.seed,
-        cube_key: entryData.cubeKey,
-        is_homologated: entryData.isHomologated,
-        maindeck_cards: entryData.maindeckCards,
-        basic_lands: entryData.basicLands,
-        reports: entryData.reports,
-        created_at: entryData.occurredAt,
-      };
-
-      // A record already stored under this id (a retried publication) is left as is,
-      // and the profile counters below are not incremented a second time.
-      const { data: inserted, error: insertError } = await supabase
-        .from("draft_records")
-        .upsert(dbRecord, { onConflict: "id", ignoreDuplicates: true })
-        .select("id");
-      const isNewRecord = !insertError && Array.isArray(inserted) && inserted.length > 0;
-      if (insertError) {
-        console.warn("⚠️ [Storage] Erreur insertion Supabase draft_records :", insertError);
-      } else if (!isNewRecord) {
-        console.log(`☁️ [Storage] Draft record ${dbRecord.id} déjà publié, conservé tel quel.`);
-      } else {
-        console.log(
-          `☁️ [Storage] Draft record sauvé sur Supabase (Score: ${String(entryData.overallScore)})`,
-        );
-      }
-
-      // 3. Mettre à jour les stats du profil du Magicien s'il est lié
-      if (entryData.magicienSlug && isNewRecord) {
-        const profileResponse = await supabase
-          .from("magiciens_profiles")
-          .select("total_drafts, best_score, trophies_count")
-          .eq("slug", entryData.magicienSlug)
-          .single();
-
-        const profileData = profileResponse.data as unknown as {
-          total_drafts?: number | null;
-          best_score?: number | null;
-          trophies_count?: number | null;
-        } | null;
-
-        if (profileData) {
-          const newDrafts = (profileData.total_drafts ?? 0) + 1;
-          const newBest = Math.max(profileData.best_score ?? 0, entryData.overallScore);
-          const newTrophies =
-            localResult.entry.rank === 1
-              ? (profileData.trophies_count ?? 0) + 1
-              : (profileData.trophies_count ?? 0);
-
-          await supabase
-            .from("magiciens_profiles")
-            .update({
-              total_drafts: newDrafts,
-              best_score: newBest,
-              trophies_count: newTrophies,
-            })
-            .eq("slug", entryData.magicienSlug);
-        }
-      }
-    } catch (err) {
-      console.warn("⚠️ [Storage] Échec synchronisation Supabase :", err);
-    }
-  }
-
-  return localResult;
-}
-
-export async function getMagiciensProfilesWithStats(): Promise<MagicienProfileDto[]> {
-  const supabase = getSupabaseClient();
+export async function getMagiciensProfilesWithStats(
+  customPath?: string,
+): Promise<MagicienProfileDto[]> {
+  const supabase = customPath ? null : getSupabaseClient();
   if (supabase) {
     try {
       const response = await supabase
@@ -416,7 +258,7 @@ export async function getMagiciensProfilesWithStats(): Promise<MagicienProfileDt
   }
 
   // Calcul dynamique des statistiques depuis le leaderboard local
-  const localEntries = await getLeaderboard();
+  const localEntries = await getLeaderboard(customPath);
   return DEFAULT_MAGICIENS.map((m) => {
     const playerEntries = localEntries.filter(
       (e) =>
@@ -437,8 +279,13 @@ export async function getMagiciensProfilesWithStats(): Promise<MagicienProfileDt
   }).sort((a, b) => b.bestScore - a.bestScore);
 }
 
-export async function getDeckShareData(idOrSessionId: string): Promise<LeaderboardEntry | null> {
-  const supabase = getSupabaseClient();
+export async function getDeckShareData(
+  idOrSessionId: string,
+  customPath?: string,
+): Promise<LeaderboardEntry | null> {
+  // The value comes from the address bar and enters a filter: no comma, dot or parenthesis.
+  if (!/^[\w-]{1,128}$/u.test(idOrSessionId)) return null;
+  const supabase = customPath ? null : getSupabaseClient();
   if (supabase) {
     try {
       const response = await supabase
@@ -447,32 +294,14 @@ export async function getDeckShareData(idOrSessionId: string): Promise<Leaderboa
         .or(`id.eq.${idOrSessionId},session_id.eq.${idOrSessionId}`)
         .maybeSingle();
 
-      if (!response.error && response.data) {
-        const data = response.data as unknown as DbDraftRecord;
-        return {
-          id: data.id,
-          playerName: data.player_name,
-          overallScore: data.overall_score,
-          macroAxes: data.macro_axes,
-          radar: data.radar,
-          archetype: data.archetype,
-          draftDurationSeconds: data.draft_duration_seconds,
-          totalDurationSeconds: data.total_duration_seconds,
-          seed: data.seed,
-          cubeKey: data.cube_key,
-          occurredAt: data.created_at,
-          isHomologated: data.is_homologated,
-          reports: data.reports,
-          maindeckCards: data.maindeck_cards,
-          basicLands: data.basic_lands,
-        };
-      }
+      const row = response.error ? null : (response.data as DbDraftRecord | null);
+      if (row) return recordFromRow(row);
     } catch (err) {
       console.warn("⚠️ [Storage] Échec récupération share deck Supabase :", err);
     }
   }
 
   // Repli local
-  const entries = await getLeaderboard();
+  const entries = await getLeaderboard(customPath);
   return entries.find((e) => e.id === idOrSessionId) ?? null;
 }

@@ -1,20 +1,7 @@
 import { createHash } from "node:crypto";
 import { calculateSnapshotDigest } from "../cubes/canonical-snapshot.ts";
-import { computeBombThreshold, type CoachContext } from "../cubes/coach-context.ts";
 import { validateSnapshot, type CubeSnapshot } from "../cubes/validate-snapshot.ts";
-import { InvalidChange, type Workshop, type WorkshopCard } from "./workshop.ts";
-
-export function trainingSnapshot(
-  cubeKey: string,
-  list: Workshop & { revision: number },
-): CubeSnapshot {
-  const at = list.history.at(-1)?.at;
-  if (!at || list.cards.length < 360)
-    throw new InvalidChange("Une révision de 360 cartes minimum est nécessaire.");
-  const { cards, revision } = list;
-  const cubeName = cubeKey + " · atelier v" + String(revision);
-  return guildSnapshot({ cubeKey, cubeName, revision, at, cards });
-}
+import { InvalidChange, type WorkshopCard } from "./workshop.ts";
 
 /** Freezes a list of exact printings kept by DraftMaster itself, not by CubeCobra. */
 export function guildSnapshot(list: {
@@ -81,38 +68,6 @@ export function guildSnapshot(list: {
     ...snapshot,
     integrity: { ...snapshot.integrity, canonicalSha256: calculateSnapshotDigest(snapshot) },
   });
-  if (!result.ok) throw new InvalidChange("La liste physique ne permet pas de lancer un draft.");
+  if (!result.ok) throw new InvalidChange("La liste physique du cube est invalide.");
   return result.value;
-}
-export function practiceContext(base: CoachContext, input: CubeSnapshot): CoachContext {
-  if (input.source.provider !== "DraftMaster")
-    throw new InvalidChange("Révision de l’atelier invalide.");
-  return contextWithSnapshot(base, input);
-}
-
-/** The cube's coaching data applied to another list than the published one. */
-export function contextWithSnapshot(base: CoachContext, input: CubeSnapshot): CoachContext {
-  const result = validateSnapshot(input);
-  if (!result.ok || input.cubeKey !== base.cubeKey)
-    throw new InvalidChange("Révision du cube invalide.");
-  const snapshot = result.value;
-  for (const c of snapshot.cards) {
-    const doc = base.catalog.getCardByOracleId(c.oracleId);
-    if (!doc || !Number.isFinite(doc.cmc) || doc.cmc > 25)
-      throw new InvalidChange("Carte absente du catalogue validé · " + c.name);
-  }
-  return {
-    ...base,
-    snapshot,
-    snapshotId: snapshot.snapshotId,
-    deckEvaluationOptions: {
-      ...base.deckEvaluationOptions,
-      bombThreshold: computeBombThreshold(snapshot, base.catalog),
-    },
-    provenance: {
-      ...base.provenance,
-      snapshotSha256: snapshot.integrity.canonicalSha256,
-      snapshotSourceSha256: snapshot.source.rawSha256,
-    },
-  };
 }

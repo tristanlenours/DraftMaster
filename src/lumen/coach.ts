@@ -1,4 +1,4 @@
-import type { LlmTextOptions } from "../companion/llm-router.ts";
+import type { LlmTextOptions } from "../ai/llm-router.ts";
 import { TEXT_RECIPES, type TextKind } from "./texts.ts";
 import { LumenError } from "./types.ts";
 

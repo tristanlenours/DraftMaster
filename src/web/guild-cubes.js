@@ -69,11 +69,9 @@ async function request(path, body) {
   return result;
 }
 
-/** Every page keeps its own cube selector: guild cubes follow the published ones in each. */
 function syncSelectors() {
-  for (const id of ["cube-select", "solo-cube", "multi-cube-select", "multi-salon-cube"]) {
-    const select = byId(id);
-    if (!select?.options.length) continue;
+  const select = byId("cube-select");
+  if (select?.options.length) {
     const current = select.value;
     for (const option of select.querySelectorAll('option[value^="guilde_"]')) option.remove();
     for (const cube of cubes) select.add(new Option(cube.name, cube.cubeKey));
@@ -162,16 +160,9 @@ function renderActions(cubeKey) {
     node(
       "p",
       "",
-      `${cube.name} : archétypes écrits par l’IA, sans relecture. Les drafts solo de ce cube ne comptent pas pour les records.`,
+      `${cube.name} : archétypes écrits par l’IA, sans relecture.`,
     ),
     button("guild-btn", "Voir et modifier les cartes", () => navigate("cards", cubeKey)),
-    button("guild-btn", "Drafter en solo", () => navigate("draft", cubeKey)),
-    button("guild-btn", "Drafter à plusieurs", () => {
-      navigate("multi", cubeKey);
-      byId("multi-cube-select").value = cubeKey;
-      byId("multi-cube-select").dataset.userSelected = "true";
-      byId("multi-salon-cube").value = cubeKey;
-    }),
     button("guild-btn", "Imprimer", () => {
       navigate("proxies", cubeKey);
       // The studio opens on the maybeboard, empty for a new cube: show the cube itself.
@@ -185,7 +176,7 @@ function renderActions(cubeKey) {
 }
 
 async function retire(cube) {
-  const question = `Retirer « ${cube.name} » pour toute la guilde ? Il quittera les listes. Les drafts déjà commencés continueront.`;
+  const question = `Retirer « ${cube.name} » pour toute la guilde ? Il quittera les listes.`;
   if (busy || !window.confirm(question)) return;
   busy = true;
   try {
