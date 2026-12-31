@@ -63,6 +63,10 @@ jobs:
       - name: Verify coach data integrity
         run: npm run coach:data:verify
 
+      - name: Check graceful shutdown on Linux
+        if: runner.os == 'Linux'
+        run: node --test tests/railway-shutdown.mjs
+
       - name: Run test suite with coverage
         run: npm run test:coverage
 

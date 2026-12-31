@@ -831,11 +831,36 @@ export function createRequestHandler(options = {}) {
   };
 }
 
+const standalone = process.argv[1]?.endsWith("serve-web.mjs");
+if (standalone && process.argv.includes("--build-cards")) {
+  await import("./build-master-catalog.ts");
+}
+
 const server = createServer(createRequestHandler());
 
 const PORT = parseInt(process.env.PORT || "3000", 10);
 
-if (process.argv[1] && process.argv[1].endsWith("serve-web.mjs")) {
+if (standalone) {
+  let stopping = false;
+  function shutdown(signal) {
+    if (stopping) return;
+    stopping = true;
+    // Leave headroom before Railway's 15-second deadline.
+    const deadline = setTimeout(() => {
+      console.error("HTTP drain timed out");
+      server.closeAllConnections();
+      process.exitCode = 1;
+    }, 10000);
+    deadline.unref();
+    server.close(() => {
+      clearTimeout(deadline);
+      console.log("HTTP server closed");
+    });
+    console.log(`Received ${signal}, draining HTTP requests`);
+  }
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
+
   server.listen(PORT, () => {
     console.log(`\n======================================================`);
     console.log(`  DraftMaster — Serveur Web Mobile-First Actif !`);
@@ -845,7 +870,7 @@ if (process.argv[1] && process.argv[1].endsWith("serve-web.mjs")) {
       console.log(`  🔓 Mode libre (SITE_PASSWORD non défini)`);
     }
     console.log(`  Ouvrez l'application dans votre navigateur :`);
-    console.log(`  👉 http://localhost:${PORT}`);
+    console.log(`  👉 http://localhost:${server.address().port}`);
     console.log(`======================================================\n`);
   });
 }

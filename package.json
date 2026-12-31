@@ -11,7 +11,7 @@
   },
   "scripts": {
     "prestart": "npm run --silent cards:build",
-    "start": "npm run web",
+    "start": "node --no-warnings --experimental-strip-types scripts/serve-web.mjs",
     "build": "npm run cards:build",
     "coach:verify": "node mtgcoachdraft/verify.mjs",
     "check": "npm run coach:verify && npm run format:check && npm run lint && npm run typecheck && npm run cards:facts:verify && npm run synergy:profiles:verify && npm run coach:data:verify && npm run test:coverage && npm run reports:verify && npm run test:browser",
