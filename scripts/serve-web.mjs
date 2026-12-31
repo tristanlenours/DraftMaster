@@ -665,9 +665,13 @@ export function createRequestHandler(options = {}) {
     // API ENDPOINTS
     // ==========================================
 
-    if (cloud && pathname.startsWith("/data/cubes/"+GUILD_CUBE_PREFIX)) {
-      try { await guildCubes.hydrate(pathname.split("/")[3]); }
-      catch {sendJson(res,503,{ok:false,error:"Cube indisponible."});return;}
+    if (cloud && pathname.startsWith("/data/cubes/" + GUILD_CUBE_PREFIX)) {
+      try {
+        await guildCubes.hydrate(pathname.split("/")[3]);
+      } catch {
+        sendJson(res, 503, { ok: false, error: "Cube indisponible." });
+        return;
+      }
     }
     if (await guildCubesHandler(req, res)) {
       return;
@@ -850,6 +854,10 @@ if (standalone && process.argv.includes("--build-cards")) {
 }
 
 const startup = {};
+if (standalone && process.env.RAILWAY_SERVICE_ID && !process.env.RAILWAY_VOLUME_MOUNT_PATH &&
+    process.env.CUBE_WORKSHOP_DIR && !process.argv.includes("--supabase-workshop")) {
+  throw new Error("No persistent workshop configured on Railway");
+}
 if (standalone && process.argv.includes("--supabase-workshop")) {
   startup.workshopCloud = await productionWorkshop();
   const source = process.env.RAILWAY_VOLUME_MOUNT_PATH ? process.env.CUBE_WORKSHOP_DIR : undefined;
