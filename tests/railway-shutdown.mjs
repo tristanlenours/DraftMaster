@@ -43,6 +43,7 @@ for (const [signal, stalled] of [
           req.flushHeaders();
           await ready;
           const response = once(req, "response").catch((error) => [error]);
+          const started = performance.now();
           child.kill(signal);
           for await (const message of lines) {
             if (message.includes("SIGTERM")) break;
@@ -52,6 +53,8 @@ for (const [signal, stalled] of [
             const [error] = await response;
             assert.equal(error.code, "ECONNRESET");
             assert.deepEqual(await exit, [1, null]);
+            const elapsed = performance.now() - started;
+            assert.ok(elapsed >= 9900 && elapsed < deploy.drainingSeconds * 1000, elapsed + " ms");
             return;
           }
           req.end("{}");
