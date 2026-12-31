@@ -1,3 +1,5 @@
+import type { WorkshopCloud } from "../storage/workshop-cloud.ts";
+import { withFileLock, replaceFile } from "../storage/atomic-file.ts";
 import { randomBytes, randomUUID } from "node:crypto";
 import { access, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -69,6 +71,7 @@ export interface GuildCubeSummary {
 }
 
 export interface GuildCubes {
+  readonly hydrate?: (key: string) => Promise<void>;
   readonly canCreate: boolean;
   propose(input: Readonly<Record<string, unknown>>): Promise<CubeProposal>;
   save(input: Readonly<Record<string, unknown>>): Promise<GuildCubeSummary>;
@@ -80,6 +83,7 @@ export interface GuildCubes {
 
 export interface GuildCubesDependencies {
   readonly workshopDirectory: string;
+  readonly cloud?: WorkshopCloud;
   readonly loadLibrary: () => Promise<CardLibrary>;
   /** Absent when no AI provider is configured. */
   readonly askAi?: AskAi | undefined;
@@ -160,18 +164,45 @@ export function createGuildCubes(dependencies: GuildCubesDependencies): GuildCub
     };
   }
 
-  async function documents(): Promise<readonly CubeDocument[]> {
-    const keys = await readdir(directory).catch((error: unknown) => {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-      throw error;
+  // Immutable cube bundles are materialised for the existing file-based analysis and static routes.
+  const { cloud } = dependencies;
+  const cached = new Set<string>();
+  async function hydrate(cubeKey: string) {
+    if (!cloud || !isGuildCubeKey(cubeKey) || cached.has(cubeKey)) return;
+    const folder = join(directory, cubeKey);
+    await withFileLock(folder, async () => {
+      if (cached.has(cubeKey)) return;
+      const row = await cloud.read("created-cubes", cubeKey);
+      if (!row) return;
+      const files = JSON.parse(row.body) as Record<string, string>;
+      if (!files["cube.json"]) throw new Error("Missing cube document");
+      await mkdir(folder, { recursive: true });
+      for (const [name, content] of Object.entries(files)) {
+        if (!/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.json$/u.test(name) || typeof content !== "string")
+          throw new Error("Invalid cube bundle");
+        await replaceFile(join(folder, name), content);
+      }
+      cached.add(cubeKey);
     });
+  }
+  async function documents(): Promise<readonly CubeDocument[]> {
+    const keys = cloud
+      ? await cloud.names("created-cubes")
+      : await readdir(directory).catch((error: unknown) => {
+          if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+          throw error;
+        });
+    const retiredKeys = new Set(cloud ? await cloud.names("retired-cubes") : []);
     const cubes = await Promise.all(
       keys.filter(isGuildCubeKey).map(async (cubeKey) => {
-        const retired = await access(join(directory, cubeKey, RETIRED_FILE)).then(
-          () => true,
-          () => false,
-        );
+        const retired = cloud
+          ? retiredKeys.has(cubeKey)
+          : await access(join(directory, cubeKey, RETIRED_FILE)).then(
+              () => true,
+              () => false,
+            );
         if (retired) return [];
+        await hydrate(cubeKey);
         const cube = await CubeRegistry.loadCubeFile(join(directory, cubeKey, "cube.json"));
         return cube.ok ? [cube.value] : [];
       }),
@@ -180,6 +211,7 @@ export function createGuildCubes(dependencies: GuildCubesDependencies): GuildCub
   }
 
   return {
+    hydrate,
     canCreate: Boolean(dependencies.askAi),
     documents,
     list: async () => (await documents()).map(summarize),
@@ -245,15 +277,27 @@ export function createGuildCubes(dependencies: GuildCubesDependencies): GuildCub
         const cubeKey = createKey(name);
         const files = guildCubeFiles({ ...prepared, cubeKey, name, owner, at: now() });
         const folder = join(directory, cubeKey);
-        await mkdir(folder, { recursive: true });
-        // `cube.json` makes the cube exist, so an interrupted save leaves nothing visible.
-        for (const [file, content] of files)
-          if (file !== "cube.json")
-            await writeFile(join(folder, file), content, { flag: "wx", flush: true });
-        await writeFile(join(folder, "cube.json"), files.get("cube.json") ?? "", {
-          flag: "wx",
-          flush: true,
-        });
+        if (cloud) {
+          if (
+            !(await cloud.insert(
+              "created-cubes",
+              cubeKey,
+              JSON.stringify(Object.fromEntries(files)),
+            ))
+          )
+            throw new CreationError("Ce cube existe déjà.", 409);
+          await hydrate(cubeKey);
+        } else {
+          await mkdir(folder, { recursive: true });
+          // `cube.json` makes the cube exist, so an interrupted save leaves nothing visible.
+          for (const [file, content] of files)
+            if (file !== "cube.json")
+              await writeFile(join(folder, file), content, { flag: "wx", flush: true });
+          await writeFile(join(folder, "cube.json"), files.get("cube.json") ?? "", {
+            flag: "wx",
+            flush: true,
+          });
+        }
         const saved = await CubeRegistry.loadCubeFile(join(folder, "cube.json"));
         if (!saved.ok) throw new Error(saved.error.message);
         return summarize(saved.value);
@@ -268,6 +312,10 @@ export function createGuildCubes(dependencies: GuildCubesDependencies): GuildCub
         ? (await documents()).find((item) => item.cubeKey === cubeKey)
         : undefined;
       if (!cube) throw new CreationError("Ce cube de guilde n’existe pas.", 404);
+      if (cloud) {
+        await cloud.insert("retired-cubes", cubeKey, JSON.stringify({ at: now() }));
+        return;
+      }
       await writeFile(join(directory, cubeKey, RETIRED_FILE), JSON.stringify({ at: now() }));
     },
   };

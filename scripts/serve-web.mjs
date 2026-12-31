@@ -1,3 +1,6 @@
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { productionWorkshop, verifyWorkshop } from "./workshop-volume.mjs";
 import { createServer } from "node:http";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { join, extname, resolve, relative, isAbsolute } from "node:path";
@@ -267,6 +270,7 @@ export function createRequestHandler(options = {}) {
     options.trustProxyHeaders ?? Boolean(process.env.RAILWAY_ENVIRONMENT_NAME);
   const loginLimiter = createLoginLimiter();
   const handlerReportsDir = resolve(options.reportsDirectory ?? reportsDir);
+  const cloud = options.workshopCloud;
   const configuredWorkshopDirectory = options.workshopDirectory ?? process.env.CUBE_WORKSHOP_DIR;
   const workshopDirectory = resolve(configuredWorkshopDirectory ?? join(rootDir, ".cube-workshop"));
   const cubeDirectory = createCubeDirectory(rootDir, workshopDirectory);
@@ -291,7 +295,7 @@ export function createRequestHandler(options = {}) {
     return result.value;
   };
   const llm = new LlmRouter();
-  const workshop = createWorkshopStore(rootDir, workshopDirectory, cubeDirectory);
+
   const cubeCreationAi =
     options.cubeCreationAi ??
     (!isTestEnv && llm.hasConfiguredKeys()
@@ -299,9 +303,11 @@ export function createRequestHandler(options = {}) {
       : undefined);
   const guildCubes = createGuildCubes({
     workshopDirectory,
+    cloud,
     loadLibrary: () => loadCardLibrary(rootDir),
     askAi: cubeCreationAi,
   });
+  const workshop = createWorkshopStore(rootDir, workshopDirectory, cubeDirectory, cloud, guildCubes.hydrate);
   const guildCubesHandler = createGuildCubesHttpHandler({
     cubes: guildCubes,
     allowChanges: authRequired,
@@ -309,6 +315,7 @@ export function createRequestHandler(options = {}) {
   const dailyPickHandler = createDailyPickHttpHandler({
     dailyPick: createDailyPick({
       directory: join(workshopDirectory, "daily-picks"),
+      cloud,
       ...createPublishedCubes(rootDir, async (oracleId) =>
         Boolean((await loadCatalog()).getCardByOracleId(oracleId)),
       ),
@@ -658,6 +665,14 @@ export function createRequestHandler(options = {}) {
     // API ENDPOINTS
     // ==========================================
 
+    if (cloud && pathname.startsWith("/data/cubes/" + GUILD_CUBE_PREFIX)) {
+      try {
+        await guildCubes.hydrate(pathname.split("/")[3]);
+      } catch {
+        sendJson(res, 503, { ok: false, error: "Cube indisponible." });
+        return;
+      }
+    }
     if (await guildCubesHandler(req, res)) {
       return;
     }
@@ -838,7 +853,20 @@ if (standalone && process.argv.includes("--build-cards")) {
   await import("./build-master-catalog.ts");
 }
 
-const server = createServer(createRequestHandler());
+const startup = {};
+if (standalone && process.env.RAILWAY_SERVICE_ID && !process.env.RAILWAY_VOLUME_MOUNT_PATH &&
+    process.env.CUBE_WORKSHOP_DIR && !process.argv.includes("--supabase-workshop")) {
+  throw new Error("No persistent workshop configured on Railway");
+}
+if (standalone && process.argv.includes("--supabase-workshop")) {
+  startup.workshopCloud = await productionWorkshop();
+  const source = process.env.RAILWAY_VOLUME_MOUNT_PATH ? process.env.CUBE_WORKSHOP_DIR : undefined;
+  if (process.env.RAILWAY_VOLUME_MOUNT_PATH && !source) throw new Error("Missing volume source");
+  const count = await verifyWorkshop(startup.workshopCloud, source);
+  startup.workshopDirectory = await mkdtemp(join(tmpdir(), "guild-cache-"));
+  console.log("[workshop] Supabase ready, verified revisions:", count);
+}
+const server = createServer(createRequestHandler(startup));
 
 const PORT = parseInt(process.env.PORT || "3000", 10);
 

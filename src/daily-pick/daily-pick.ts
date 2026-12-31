@@ -1,3 +1,4 @@
+import type { WorkshopCloud } from "../storage/workshop-cloud.ts";
 import { createHash } from "node:crypto";
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -25,6 +26,7 @@ export interface PickCube {
 
 export interface DailyPickDependencies {
   readonly directory: string;
+  readonly cloud?: WorkshopCloud;
   readonly listCubes: () => Promise<readonly PickCube[]>;
   readonly loadCards: (cubeKey: string) => Promise<readonly PackCard[]>;
   readonly now: () => Date;
@@ -91,6 +93,10 @@ export function createDailyPick(dependencies: DailyPickDependencies) {
 
   async function readDay(date: string): Promise<DayRecord | null> {
     try {
+      if (dependencies.cloud) {
+        const row = await dependencies.cloud.read("daily-picks", date);
+        return row ? (JSON.parse(row.body) as DayRecord) : null;
+      }
       return JSON.parse(await readFile(pathOf(date), "utf8")) as DayRecord;
     } catch (error) {
       if (error instanceof Error && "code" in error && error.code === "ENOENT") return null;
@@ -106,6 +112,9 @@ export function createDailyPick(dependencies: DailyPickDependencies) {
   async function loadDay(date: string): Promise<DayRecord> {
     const saved = await readDay(date);
     if (saved) return saved;
+    return newDay(date);
+  }
+  async function newDay(date: string): Promise<DayRecord> {
     const cubes = await sortedCubes();
     const cube = cubes[(dayNumber(date) ?? 0) % cubes.length];
     if (!cube) throw new DailyPickError("Aucun cube disponible.", 503);
@@ -156,6 +165,8 @@ export function createDailyPick(dependencies: DailyPickDependencies) {
   /** Runs one change on a day, alone, and saves it with its pack. */
   function change(date: string, edit: (record: DayRecord) => DayRecord): Promise<DayRecord> {
     return withFileLock(pathOf(date), async () => {
+      if (dependencies.cloud)
+        return dependencies.cloud.edit("daily-picks", date, () => newDay(date), edit);
       const record = await loadDay(date);
       const next = edit(record);
       if (next !== record) {

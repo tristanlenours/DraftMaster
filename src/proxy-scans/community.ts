@@ -1,30 +1,23 @@
-import { publishFile, pngDimensions } from "./asset-storage.ts";
+import type { WorkshopCloud } from "../storage/workshop-cloud.ts";
+import { proxyFiles, pngDimensions } from "./asset-storage.ts";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
 import { InvalidChange } from "../cube-workshop/workshop.ts";
 
-export function communityCard(directory: string, oracleId: string) {
+export function communityCard(directory: string, oracleId: string, cloud?: WorkshopCloud) {
   if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(oracleId))
     throw new InvalidChange("Identité invalide.");
-  const dir = join(directory, "library", oracleId);
+  const store = proxyFiles(directory, "library/" + oracleId, cloud);
   async function list() {
-    let files: string[];
-    try {
-      files = await readdir(dir);
-    } catch (err) {
-      if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
-      throw err;
-    }
+    const files = await store.names();
     return Promise.all(
       files
         .filter((f) => f.endsWith(".json"))
-        .map(async (f) => JSON.parse(await readFile(join(dir, f), "utf8")) as unknown),
+        .map(async (f) => JSON.parse(await store.text(f)) as unknown),
     );
   }
   async function image(id: string) {
     if (!/^[0-9a-f]{64}$/u.test(id)) throw new InvalidChange("Version inconnue.");
-    return readFile(join(dir, id + ".png"));
+    return store.image(id + ".png");
   }
   async function save(input: Record<string, unknown>) {
     const { print, edition, key, png, translation } = input;
@@ -74,9 +67,9 @@ export function communityCard(directory: string, oracleId: string) {
       .update(bytes ?? "")
       .digest("hex");
     const record = { id, print, edition, key, width, height, text, at: new Date().toISOString() };
-    await mkdir(dir, { recursive: true });
-    if (bytes) await publishFile(dir, id + ".png", bytes);
-    await publishFile(dir, id + ".json", JSON.stringify(record));
+
+    if (bytes) await store.publish(id + ".png", bytes);
+    await store.publish(id + ".json", JSON.stringify(record));
     return record;
   }
   return { save, list, image };

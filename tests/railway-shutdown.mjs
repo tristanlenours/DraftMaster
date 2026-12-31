@@ -9,6 +9,9 @@ import assert from "node:assert/strict";
 const { deploy } = JSON.parse(readFileSync("railway.json", "utf8"));
 const [command, ...args] = deploy.startCommand.split(" ");
 assert.equal(command, "node");
+assert.ok(args.includes("--supabase-workshop"));
+// Isolate process signals from external services. The live storage test is check-workshop-cloud.mjs.
+const localArgs = args.filter((arg) => arg !== "--supabase-workshop");
 
 for (const [signal, stalled] of [
   ["SIGINT", false],
@@ -19,7 +22,7 @@ for (const [signal, stalled] of [
     "web shutdown " + signal + (stalled ? " with stalled request" : ""),
     { timeout: 30000, skip: process.platform === "win32" },
     async (t) => {
-      const child = spawn(process.execPath, args, {
+      const child = spawn(process.execPath, localArgs, {
         env: { ...process.env, PORT: "0", NODE_ENV: "test" },
         stdio: ["ignore", "pipe", "inherit"],
       });

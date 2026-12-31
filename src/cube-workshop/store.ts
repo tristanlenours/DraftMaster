@@ -1,3 +1,4 @@
+import { revisionName, type WorkshopCloud } from "../storage/workshop-cloud.ts";
 import { loadWorkshopAnalysis } from "./analysis.ts";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, mkdir, link, unlink, writeFile, readdir } from "node:fs/promises";
@@ -25,9 +26,12 @@ export function createWorkshopStore(
   root: string,
   directory: string,
   cubeDirectory: CubeDirectory = createCubeDirectory(root, directory),
+  cloud?: WorkshopCloud,
+  hydrate?: (cube: string) => Promise<void>,
 ) {
   const seeds = new Map<string, Promise<Seed>>();
   async function seed(cube: string): Promise<Seed> {
+    await hydrate?.(cube);
     const list = await readCubeList<RawCubeRow>(cubeDirectory(cube));
     const exported = list.exported.map(workshopCardFromRaw);
     const cards = list.current.map(workshopCardFromRaw);
@@ -48,22 +52,31 @@ export function createWorkshopStore(
       seeds.delete(cube);
       throw error;
     });
-    const dir = join(directory, cube);
-    let files: string[];
-    try {
-      files = await readdir(dir);
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") return start;
-      throw error;
+    let data: Version;
+    let revision: number;
+    if (cloud) {
+      const row = await cloud.latest("revisions/" + cube);
+      if (!row) return start;
+      data = JSON.parse(row.body) as Version;
+      revision = Number.parseInt(row.name, 10);
+      if (!Number.isSafeInteger(revision) || revision < 1 || row.name !== revisionName(revision))
+        throw new Conflict("Révision invalide.");
+    } else {
+      const dir = join(directory, cube);
+      let files: string[];
+      try {
+        files = await readdir(dir);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return start;
+        throw error;
+      }
+      revision = files.reduce(
+        (max, f) => (/^\d+\.json$/u.test(f) ? Math.max(max, Number.parseInt(f, 10)) : max),
+        0,
+      );
+      if (!revision) return start;
+      data = JSON.parse(await readFile(join(dir, `${String(revision)}.json`), "utf8")) as Version;
     }
-    const revision = files.reduce(
-      (max, f) => (/^\d+\.json$/u.test(f) ? Math.max(max, Number.parseInt(f, 10)) : max),
-      0,
-    );
-    if (!revision) return start;
-    const data = JSON.parse(
-      await readFile(join(dir, `${String(revision)}.json`), "utf8"),
-    ) as Version;
     if (data.revision !== revision || data.base !== start.base)
       throw new Conflict(
         "La liste CubeCobra a changé. Réconciliation requise avant de modifier le cube.",
@@ -85,6 +98,17 @@ export function createWorkshopStore(
       base,
       revision: revision + 1,
     };
+    if (cloud) {
+      if (
+        !(await cloud.insert(
+          "revisions/" + cube,
+          revisionName(data.revision),
+          JSON.stringify(data),
+        ))
+      )
+        throw new Conflict(stale);
+      return data;
+    }
     const dir = join(directory, cube);
     await mkdir(dir, { recursive: true });
     const temp = join(dir, randomUUID() + ".tmp");
@@ -143,5 +167,5 @@ export function createWorkshopStore(
       return { ...list, suggested, dismissed, analysis: null };
     }
   }
-  return { load, save, describe, suggestions, directory };
+  return { load, save, describe, suggestions, directory, cloud };
 }
