@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { computeStats, dayOf } from "../../../src/lumen/stats.ts";
+import { computeDecks, computeStats, dayOf } from "../../../src/lumen/stats.ts";
 import type { MatchSummary } from "../../../src/lumen/types.ts";
 
 const game = (minute: number, changes: Partial<MatchSummary> = {}): MatchSummary => ({
@@ -56,6 +56,26 @@ describe("Lumen stats", () => {
     expect(stats.total.winRate).toBeNull();
     expect(stats.streak).toBe(0);
     expect(stats.averageTurns).toBeNull();
+  });
+
+  it("gives one line per deck, a draft keeping its own whatever its colours", () => {
+    const decks = computeDecks([
+      game(1, { draftId: "d", colors: "UG" }),
+      game(5, { draftId: "d", colors: "UBG", result: "D", onPlay: false }),
+      game(2),
+      game(3, { event: "Ladder" }),
+      game(4),
+      game(6, { kind: "draft", id: "d", result: null }),
+    ]);
+    expect(decks.map(({ key }) => key)).toEqual(["d", "Cube|UG", "Ladder|UG"]);
+    expect(decks[0]).toMatchObject({
+      draftId: "d",
+      colors: "UBG",
+      wins: 1,
+      losses: 1,
+      gameIds: ["5", "1"],
+    });
+    expect(decks[0]?.onDraw.losses).toBe(1);
   });
 
   it("files a late game under the player's own evening", () => {

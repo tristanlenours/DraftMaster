@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   coloursLabel,
   eventLabel,
+  isVeillee,
   ownTurns,
   percent,
   readSignInFragment,
@@ -39,5 +40,14 @@ describe("match texts", () => {
     });
     expect(readSignInFragment("")).toBeNull();
     expect(readSignInFragment("#quiz")).toBeNull();
+  });
+});
+
+describe("events of Veillée", () => {
+  it("names the cube drafted, and stays apart from Arena", () => {
+    expect(eventLabel("Veillee_titou_tribal")).toBe("Veillée, Titou Tribal");
+    expect(eventLabel("Veillee_autre_cube")).toBe("Veillée, autre cube");
+    expect(eventLabel("Veillee")).toBe("Veillée");
+    expect(isVeillee("CubeDraft_Powered_20261215")).toBe(false);
   });
 });

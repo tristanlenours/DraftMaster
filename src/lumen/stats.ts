@@ -83,3 +83,42 @@ export function computeStats(matches: readonly MatchSummary[]): MatchStats {
     ),
   };
 }
+
+export interface DeckLine extends Tally {
+  /** The draft the deck comes from, else its format and colours. */
+  readonly key: string;
+  readonly draftId: string | null;
+  readonly event: string;
+  readonly colors: string;
+  /** ISO date of the latest game. */
+  readonly lastPlayedAt: string;
+  /** Oldest last, like the games of the page. The first one holds the list shown. */
+  readonly gameIds: readonly string[];
+  readonly onPlay: Tally;
+  readonly onDraw: Tally;
+}
+
+/** One line per deck, latest played first. A draft gives one deck, whatever its later changes. */
+export function computeDecks(matches: readonly MatchSummary[]): DeckLine[] {
+  const games = matches
+    .filter(({ kind }) => kind === "game")
+    .sort((a, b) => b.playedAt.localeCompare(a.playedAt));
+  const keyOf = ({ draftId, event, colors }: MatchSummary) => draftId ?? `${event}|${colors}`;
+  return [...Map.groupBy(games, keyOf)].flatMap(([key, items]) => {
+    const [latest] = items;
+    if (!latest) return [];
+    return [
+      {
+        key,
+        draftId: latest.draftId,
+        event: latest.event,
+        colors: latest.colors,
+        lastPlayedAt: latest.playedAt,
+        gameIds: items.map(({ id }) => id),
+        ...tally(items),
+        onPlay: tally(items.filter(({ onPlay }) => onPlay === true)),
+        onDraw: tally(items.filter(({ onPlay }) => onPlay === false)),
+      },
+    ];
+  });
+}
