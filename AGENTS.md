@@ -7,7 +7,7 @@ DraftMaster is the site: showcase, accounts, data collection, and the reference 
 - `scripts/serve-web.mjs` is the server, `src/web/` the pages, the other `src/` folders one concern each. `src/cards/` and `src/cubes/` are the reference and depend on nothing above them.
 - `mtgcoachdraft/v1.json` is the signed scoring engine shared by Veillée and Lumen. It is written, measured and signed in Veillée (`moteurs/draft`, `node release.mjs --publish <this repository>`). The site publishes it and CI checks its signature.
 - `/api/lumen/*` (Lumen and Veillée) and `/api/mtgcoachdraft/v1` are used by installed applications: keep their contracts.
-- Veillée copies cards and cubes from here through its `factory/`. It reads `src/cubes/coach-context.ts`, the `home-cube-card` blocks of `src/web/index.html`, `src/web/cube-art.js` and `data/`. Lumen's measures read `data/untapped_history` and `data/power-rankings`.
+- Veillée copies cards and cubes from here through its `factory/`. It reads `src/cubes/coach-context.ts`, the `home-cube-card` blocks of `src/web/index.html`, `src/web/cube-art.js` and `data/`. Lumen's bench reads `data/untapped_history`.
 - Arena cubes are documented in `data/arena-cubes/` and `docs/cubes/` for the coach only: never list or serve them on the site, which presents community cubes.
 - Old drafts and records are archives: readable, never written again, never deleted.
 - The preserved Titou snapshot is in `data/cubes/titou_tribal/`; its explicit bootstrap importer is `scripts/import-historical-titou-snapshot.mjs`.
@@ -30,6 +30,7 @@ The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
 - `node scripts/import-popular-recent-cards.mjs [--since YYYY-MM-DD] [--top 150] [--card "Name"] [--apply]` — add recent first prints most played in Commander (Scryfall EDHREC rank), or cards named explicitly, as upgrade candidates graded on their CubeCobra Elo (network), then run `npm run data:sync`.
 - `node --experimental-strip-types scripts/reconcile-cube-membership.mjs --cube <cubeKey> [--apply]` — after refreshing `data/cubes/<cubeKey>/cubecobra-raw.json`, align card items with the cube list (drop departed cards, add joined ones, create missing cards from Scryfall with an Elo-calibrated score; network), then update the cube's curation module and run `npm run data:sync`.
 - `node scripts/build-arena-cube.mjs [--check]` — validate `data/arena-cubes/arena_powered/guide.json` against the cube list, then regenerate its `cards.json` and `docs/cubes/arena-powered-cube.md`.
+- `node scripts/build-arena-power.mjs [--check]` — recompute `data/arena-cubes/arena_powered/power.json`, the base power out of 10 that Veillée and Lumen read, from 17Lands, LimitedGrades, Untapped and the catalog. Run it after a change of one of them or of the cube list. A card without any source needs an entry in `text-estimates.json`.
 - `npm run format` / `npm run format:check` — format / verify formatting across source, tests, config, and `.github/workflows/`.
 - `npm run lint` — lint source and tests with ESLint.
 - `npm run typecheck` — TypeScript typecheck with `tsc --noEmit`.
