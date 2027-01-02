@@ -1,273 +1,164 @@
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { resolve, join } from 'node:path';
-import { spawnSync } from 'node:child_process';
+// Complète data/cards/images, le référentiel d'images de tous les projets voisins (Veillée le recopie).
+// Usage : node scripts/download-card-images.mjs [--check] [--cube <clé>] [--limit N] [--force]
+//   --check  compte ce qui manque, sans réseau ; sortie 1 s'il manque une image
+// Couvre toutes les fiches du catalogue, les listes de data/arena-cubes et les terrains de base.
+// Trois copies par carte : cards/<slug>.jpg, art/<slug>.jpg et, à la racine, <slug>.jpg.
+// Les fiches ne sont jamais modifiées : ce dossier n'est pas suivi par git, elles ne doivent pas en dépendre.
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, resolve } from "node:path";
 
-const rootDir = process.cwd();
-
-// Parse command line arguments
 const args = process.argv.slice(2);
-function getArg(flag, defaultValue) {
-  const idx = args.indexOf(flag);
-  if (idx !== -1 && idx + 1 < args.length) {
-    return args[idx + 1];
-  }
-  return defaultValue;
+const option = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : null);
+const [check, force] = [args.includes("--check"), args.includes("--force")];
+const cube = option("--cube");
+const limit = option("--limit") === null ? Infinity : Number(option("--limit"));
+
+const read = (path) => JSON.parse(readFileSync(path, "utf8"));
+const images = resolve("data/cards/images");
+const slugOf = (name) =>
+  name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+/** L'édition choisie par la fiche, toujours chez Scryfall, même si la fiche cite un miroir. */
+function printing(card) {
+  const url = card.image?.url ?? card.imageUrl ?? "";
+  const id = /[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/;
+  return id.exec(url)?.[0] ?? card.scryfallId ?? null;
 }
 
-const hasCubeArg = args.includes('--cube');
-const targetCube = getArg('--cube', 'titou_tribal');
-const isAll = args.includes('--all') || !hasCubeArg;
-const limitArg = getArg('--limit', null);
-const limit = limitArg ? parseInt(limitArg, 10) : null;
-const concurrency = parseInt(getArg('--concurrency', '6'), 10);
-const isForce = args.includes('--force');
-
-console.log('🎨 Starting Card Image Downloader...');
-console.log(`   Scope: ${isAll ? 'ALL CUBES / ALL CARDS' : `Cube: ${targetCube}`}`);
-console.log(`   Concurrency: ${concurrency} workers`);
-console.log(`   Limit: ${limit !== null ? limit : 'No limit'}`);
-console.log(`   Force overwrite: ${isForce ? 'YES' : 'NO'}`);
-
-// Ensure image directories exist
-const imagesDir = resolve(rootDir, 'data/cards/images');
-const cardsDir = join(imagesDir, 'cards');
-const artDir = join(imagesDir, 'art');
-mkdirSync(cardsDir, { recursive: true });
-mkdirSync(artDir, { recursive: true });
-
-// Load cards from items directory
-const itemsDir = resolve(rootDir, 'data/cards/items');
-const itemFiles = readdirSync(itemsDir).filter((f) => f.endsWith('.json'));
-
-const allCards = [];
-for (const f of itemFiles) {
-  try {
-    const raw = readFileSync(join(itemsDir, f), 'utf8');
-    allCards.push(JSON.parse(raw));
-  } catch (err) {
-    console.warn(`   ⚠️ Could not read ${f}:`, err.message);
-  }
+const items = resolve("data/cards/items");
+const catalogue = readdirSync(items)
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => read(join(items, file)));
+const cards = catalogue
+  .filter((card) => cube === null || card.presentInCubes?.includes(cube))
+  .map((card) => ({ name: card.name, slug: card.slug, id: printing(card) }));
+const known = new Set(
+  catalogue.flatMap((card) => [slugOf(card.name), slugOf(card.name.split(" // ")[0])]),
+);
+const arena = resolve("data/arena-cubes");
+const extra = ["Plains", "Island", "Swamp", "Mountain", "Forest"].map((name) => ({
+  name,
+  cube: "basics",
+}));
+for (const key of existsSync(arena) ? readdirSync(arena) : []) {
+  const list = join(arena, key, "list.json");
+  if (!existsSync(list)) continue;
+  for (const name of Object.values(read(list).sections).flat()) extra.push({ name, cube: key });
+}
+for (const { name, cube: from } of extra) {
+  const slug = slugOf(name);
+  if (
+    known.has(slug) ||
+    known.has(slugOf(name.split(" // ")[0])) ||
+    (cube !== null && cube !== from)
+  )
+    continue;
+  known.add(slug);
+  cards.push({ name, slug, id: null });
 }
 
-// Filter cards for target
-const candidateCards = allCards.filter((card) => {
-  if (isAll) return true;
-  return card.presentInCubes && card.presentInCubes.includes(targetCube);
+const files = ({ slug }) => ({
+  card: join(images, "cards", `${slug}.jpg`),
+  art: join(images, "art", `${slug}.jpg`),
+  root: join(images, `${slug}.jpg`),
 });
-
-// Identify which cards actually need download
-const cardsNeedingDownload = candidateCards.filter((card) => {
-  if (isForce) return true;
-  const slug = card.slug;
-  const hasCard = existsSync(join(cardsDir, `${slug}.jpg`));
-  const hasArt = existsSync(join(artDir, `${slug}.jpg`));
-  return !hasCard || !hasArt;
-});
-
-console.log(`📋 Total candidates: ${candidateCards.length}`);
-console.log(`⏭️  Already cached: ${candidateCards.length - cardsNeedingDownload.length}`);
-console.log(`📥 To download: ${cardsNeedingDownload.length}`);
-
-const cardsToProcess = limit ? cardsNeedingDownload.slice(0, limit) : cardsNeedingDownload;
-
-if (cardsToProcess.length === 0) {
-  console.log('\n✨ All requested card images are already downloaded and cached.');
-  process.exit(0);
+const lacking = cards.filter(
+  (card) => force || Object.values(files(card)).some((path) => !existsSync(path)),
+);
+console.log(
+  `${cards.length} cartes, ${lacking.length} ${force ? "à refaire" : "sans image complète"} · ${images}`,
+);
+if (check) {
+  for (const { name } of lacking.slice(0, 20)) console.log(`  ${name}`);
+  if (lacking.length > 20) console.log(`  … et ${lacking.length - 20} autres`);
+  process.exit(lacking.length ? 1 : 0);
 }
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
-
-const imgHeaders = {
-  'User-Agent':
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/119.0',
-  Accept: 'image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5',
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+// Sans « image/webp » : le serveur rendrait du WebP sous un nom en .jpg, que d'autres lecteurs refusent.
+const headers = {
+  "User-Agent": "card-image-cache/1.0",
+  Accept: "image/jpeg,application/json;q=0.9",
 };
-
-async function fetchWithRetry(url, options = {}, retries = 2) {
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    try {
-      const res = await fetch(url, { ...options, redirect: 'follow' });
-      if (res.ok) return res;
-      if (attempt < retries && (res.status === 429 || res.status >= 500)) {
-        await sleep(500 * (attempt + 1));
-        continue;
-      }
-      return res;
-    } catch (err) {
-      if (attempt < retries) {
-        await sleep(500 * (attempt + 1));
-        continue;
-      }
-      throw err;
+async function get(url) {
+  for (let attempt = 0; ; attempt++) {
+    const answer = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) }).catch(
+      (error) => error,
+    );
+    if (answer.ok) return answer;
+    const status = answer.status ?? 0;
+    if (attempt === 3 || (status !== 0 && status !== 429 && status < 500)) {
+      throw new Error(`${status || answer.message} · ${url}`);
     }
+    await pause(status === 429 ? 30_000 : 1000 * 2 ** attempt);
   }
 }
 
-async function resolveCardImageUrls(card) {
-  let normalUrl = card.image?.url || card.imageUrl || null;
-  let artCropUrl = card.image?.artCropUrl || null;
-
-  // If we don't have direct URLs or if normalUrl is placeholder
-  if (!normalUrl || !normalUrl.startsWith('http')) {
-    const scryfallUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card.name)}`;
-    const metaRes = await fetchWithRetry(scryfallUrl, {
-      headers: {
-        'User-Agent': 'DraftMaster/1.0 (local-card-cache; github.com/tristanlenours/DraftMaster)',
-        Accept: 'application/json',
-      },
-    });
-
-    if (metaRes.ok) {
-      const data = await metaRes.json();
-      const uris = data.image_uris || data.card_faces?.[0]?.image_uris;
-      if (uris) {
-        normalUrl = uris.normal || uris.border_crop || uris.large;
-        artCropUrl = uris.art_crop || normalUrl;
-      }
-    }
-  }
-
-  // Handle Scryfall redirect URLs
-  if (normalUrl && normalUrl.includes('api.scryfall.com/cards/named') && !artCropUrl) {
-    artCropUrl = normalUrl + '&version=art_crop';
-  }
-
-  if (!artCropUrl) {
-    artCropUrl = normalUrl;
-  }
-
-  return { normalUrl, artCropUrl };
+// L'API demande dix requêtes par seconde au plus ; les fichiers d'images n'ont pas cette limite.
+let turn = Promise.resolve();
+function lookup(name) {
+  const url = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}`;
+  const mine = turn.then(() => get(url));
+  turn = mine.catch(() => {}).then(() => pause(120));
+  return mine.then((answer) => answer.json());
 }
 
-async function processCard(card, index, total) {
-  const slug = card.slug;
-  const cardPath = join(cardsDir, `${slug}.jpg`);
-  const artPath = join(artDir, `${slug}.jpg`);
-  const rootPath = join(imagesDir, `${slug}.jpg`);
-
-  const hasCard = existsSync(cardPath);
-  const hasArt = existsSync(artPath);
-
-  if (!isForce && hasCard && hasArt) {
-    return { status: 'skipped', name: card.name };
-  }
-
-  let { normalUrl, artCropUrl } = await resolveCardImageUrls(card);
-
-  if (!normalUrl) {
-    // Ultimate fallback to direct Scryfall redirect
-    normalUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card.name)}&format=image`;
-    artCropUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card.name)}&format=image&version=art_crop`;
-  }
-
-  let downloadedCard = false;
-
-  // Download full card image
-  if (isForce || !hasCard) {
-    let cardRes = await fetchWithRetry(normalUrl, { headers: imgHeaders });
-    // If failed and not from scryfall named fallback, try scryfall named fallback
-    if (!cardRes.ok && !normalUrl.includes('api.scryfall.com')) {
-      const fallbackUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card.name)}&format=image`;
-      cardRes = await fetchWithRetry(fallbackUrl, { headers: imgHeaders });
-      if (cardRes.ok) {
-        normalUrl = cardRes.url || fallbackUrl;
-      }
-    }
-
-    if (cardRes.ok) {
-      const buffer = Buffer.from(await cardRes.arrayBuffer());
-      writeFileSync(cardPath, buffer);
-      writeFileSync(rootPath, buffer);
-      downloadedCard = true;
-    } else {
-      throw new Error(`Failed to download card image (${cardRes.status}) from ${normalUrl}`);
-    }
-  }
-
-  // Download art crop image
-  if (isForce || !hasArt) {
-    let artRes = await fetchWithRetry(artCropUrl, { headers: imgHeaders });
-    if (!artRes.ok && !artCropUrl.includes('api.scryfall.com')) {
-      const fallbackArt = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card.name)}&format=image&version=art_crop`;
-      artRes = await fetchWithRetry(fallbackArt, { headers: imgHeaders });
-      if (artRes.ok) {
-        artCropUrl = artRes.url || fallbackArt;
-      }
-    }
-
-    if (artRes.ok) {
-      const buffer = Buffer.from(await artRes.arrayBuffer());
-      writeFileSync(artPath, buffer);
-    } else if (downloadedCard || hasCard) {
-      // If art crop specifically fails, copy card image as fallback so UI never breaks
-      const srcBuf = existsSync(cardPath) ? readFileSync(cardPath) : null;
-      if (srcBuf) {
-        writeFileSync(artPath, srcBuf);
-      }
-    }
-  }
-
-  // Update card item JSON with valid localPath
-  const itemJsonPath = join(itemsDir, `${slug}.json`);
-  if (existsSync(itemJsonPath)) {
-    const itemData = JSON.parse(readFileSync(itemJsonPath, 'utf8'));
-    itemData.image = {
-      url: normalUrl,
-      localPath: `data/cards/images/cards/${slug}.jpg`,
-      artCropUrl: artCropUrl,
-      localArtPath: `data/cards/images/art/${slug}.jpg`,
-    };
-    itemData.imageUrl = normalUrl;
-    writeFileSync(itemJsonPath, JSON.stringify(itemData, null, 2) + '\n', 'utf8');
-  }
-
-  return { status: 'downloaded', name: card.name, index, total };
+let received = 0;
+async function save(url, path) {
+  const bytes = Buffer.from(await (await get(url)).arrayBuffer());
+  if (bytes.length < 1000 || bytes.readUInt16BE(0) !== 0xffd8)
+    throw new Error(`pas un JPEG · ${url}`);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(`${path}.part`, bytes);
+  renameSync(`${path}.part`, path);
+  received += bytes.length;
 }
 
-let downloadedCount = 0;
-let errorCount = 0;
-let completedCount = 0;
-
-// Worker pool for concurrent downloading
-async function runWorkerPool() {
-  let currentIndex = 0;
-
-  async function worker() {
-    while (currentIndex < cardsToProcess.length) {
-      const index = currentIndex++;
-      const card = cardsToProcess[index];
-      try {
-        const res = await processCard(card, index + 1, cardsToProcess.length);
-        if (res.status === 'downloaded') {
-          downloadedCount++;
-        }
-        completedCount++;
-        const pct = Math.round((completedCount / cardsToProcess.length) * 100);
-        console.log(`   [${completedCount}/${cardsToProcess.length}] (${pct}%) ✅ ${card.name}`);
-      } catch (err) {
-        errorCount++;
-        completedCount++;
-        console.error(`   [${completedCount}/${cardsToProcess.length}] ❌ ${card.name}: ${err.message}`);
-      }
-    }
+let done = 0;
+const failed = [];
+async function complete(card) {
+  const { card: full, art, root } = files(card);
+  const address = (id, size) =>
+    `https://cards.scryfall.io/${size}/front/${id[0]}/${id[1]}/${id}.jpg`;
+  const fetchBoth = async (id) => {
+    if (force || !existsSync(full)) await save(address(id, "normal"), full);
+    if (force || !existsSync(art)) await save(address(id, "art_crop"), art);
+  };
+  try {
+    if (!card.id) throw new Error("édition inconnue");
+    await fetchBoth(card.id);
+  } catch (error) {
+    if (card.id && !error.message.startsWith("404")) throw error;
+    await fetchBoth((await lookup(card.name)).id);
   }
-
-  const workers = Array.from({ length: concurrency }, () => worker());
-  await Promise.all(workers);
+  if (force || !existsSync(root)) copyFileSync(full, root);
 }
 
-await runWorkerPool();
-
-console.log('\n=============================================');
-console.log('🎉 Card Images Download Summary:');
-console.log(`   Downloaded: ${downloadedCount}`);
-console.log(`   Previously cached: ${candidateCards.length - cardsNeedingDownload.length}`);
-console.log(`   Errors: ${errorCount}`);
-console.log('=============================================\n');
-
-if (downloadedCount > 0) {
-  console.log('🔄 Synchronizing data models with updated local image paths...');
-  spawnSync('node', ['scripts/sync-data-models.mjs'], { stdio: 'inherit' });
-}
+const queue = lacking.slice(0, limit);
+const total = queue.length;
+await Promise.all(
+  Array.from({ length: 6 }, async () => {
+    for (let card = queue.shift(); card; card = queue.shift()) {
+      await complete(card).catch((error) => failed.push(`${card.name} : ${error.message}`));
+      if (++done % 100 === 0) console.log(`${done}/${total}`);
+    }
+  }),
+);
+console.log(
+  `${total - failed.length} complétées, ${failed.length} en échec, ${(received / 1e6).toFixed(0)} Mo reçus`,
+);
+for (const line of failed) console.warn(`  ${line}`);
+process.exitCode = failed.length ? 1 : 0;

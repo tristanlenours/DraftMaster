@@ -22,6 +22,12 @@ Follow [ADR 0003](docs/adr/0003-roles-du-site-et-de-l-application.md) for the ar
 - Old drafts and records are archives: readable, never written again, never deleted.
 - The preserved Titou snapshot is in `data/cubes/titou_tribal/`; its explicit bootstrap importer is `scripts/import-historical-titou-snapshot.mjs`.
 
+## Card Reference: Facts, Lists and Images
+
+DraftMaster is the single card reference for every sibling project: card facts, cube lists, descriptions, scores and **images**. Veillée (`MTGClient`) only copies from here. Fix a missing or wrong card, description or image here, never in the consumer.
+
+Images live in `data/cards/images/`, which git ignores: this repository is public and the artwork is not ours to redistribute. Each machine therefore fills its own folder with `npm run cards:download-images`. Tracked card items must not assume that a local image exists.
+
 ## Build, Test, and Development Commands
 
 The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
@@ -33,6 +39,7 @@ The TypeScript runtime on Node.js 26 LTS and npm is active. Available scripts:
 - `npm run test:browser` — run the browser journeys (Playwright).
 - `npm run coach:verify` — verify the signature and contract of the published scoring engine.
 - `npm run cards:build` — rebuild the unversioned `data/cards/master-cards.json` from `data/cards/items/` (source of truth); runs on install, build and start.
+- `npm run cards:download-images` — complete `data/cards/images/` (network, Scryfall) for every catalog card, every `data/arena-cubes/` list and the basic lands; `-- --check` counts what is missing, offline. Run it after adding cards.
 - `npm run cards:knowledge` — coverage of the knowledge base (card studies, maybeboard verdicts, Voix, analyses naming departed cards); `-- --next <cube>` lists the cards to study, `-- --apply <notes.txt>` validates and writes them. Format and upkeep: `docs/cubes/base-de-connaissance.md`.
 - `npm run cube:validate -- --file <path>` — validate cube snapshot schema (Draft 2020-12) and canonical RFC 8785 SHA-256 integrity.
 - `node scripts/fetch-cubecobra-benchmarks.mjs` — refresh peer CubeCobra cube lists, their compact card details and release metadata (network).
