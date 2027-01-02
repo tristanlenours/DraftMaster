@@ -1,8 +1,18 @@
 # Repository Guidelines
 
+## Shared product goals and ownership
+
+The two products aim to deliver an exceptional Cube experience from draft through deckbuilding and play, and help a player reach world-class Cube skill. Track how play feels and what the player can explain and repeat without coaching on a fresh problem.
+
+- DraftMaster owns collection, curation and web presentation of card facts, artwork, base power, archetypes, functional families, synergies and critical turns. It owns authentication, consented records, player and bot profiles, version metadata and results. Check which fields exist before relying on them.
+- MTGClient (Veillée, including Lumen) consumes that context. It owns the draft and build engines, bot decisions, rules integration, game AI, two stages of coaching and all playable client interactions. Veillée builds and signs the single draft engine. DraftMaster distributes and verifies the signed package. Keep installed API contracts stable.
+- Use `$draftmaster-cartes`, `$analyzing-cubes`, `$draftmaster-site` or `$draftmaster-comptes` for their respective loops. Compare against a baseline, verify the downstream effect in Veillée and record the next experiment. Review reusable upstream work before adding custom infrastructure.
+- Internal dashboard and skill map live in MTGClient under `docs/specs/16-pilotage.md`. From MTGClient, point `DRAFTMASTER` at this checkout and run `node factory/pilotage/index.mjs`. Keep reports, private logs and player identifiers out of the public site.
+- Before working on cards, cubes, site or accounts, check MTGClient's `factory/pilotage/draftmaster.json`. Record deferred issues with a stable DM identifier, evidence, a review trigger, next action and closure criteria. Keep verified entries and proof for regression tracking. Refresh the local site and account checks from MTGClient with `node factory/pilotage/index.mjs --bancs-draftmaster`.
+
 ## Project Structure & Module Organization
 
-DraftMaster is the site: showcase, accounts, data collection, and the reference for cubes and cards. Drafting, playing and coaching live in Veillée, a separate repository (ADR 0003): never add a draft, a bot, a deck score or a play engine here. Product vocabulary lives in `CONTEXT.md`; binding quality and delivery rules live in `.specify/memory/constitution.md`. Keep feature artifacts under `specs/<feature>/` and durable research or decisions under `docs/`.
+Follow [ADR 0003](docs/adr/0003-roles-du-site-et-de-l-application.md) for the architecture boundary. Product vocabulary lives in `CONTEXT.md`; binding quality and delivery rules live in `.specify/memory/constitution.md`. Keep feature artifacts under `specs/<feature>/` and durable research or decisions under `docs/`.
 
 - `scripts/serve-web.mjs` is the server, `src/web/` the pages, the other `src/` folders one concern each. `src/cards/` and `src/cubes/` are the reference and depend on nothing above them.
 - `mtgcoachdraft/v1.json` is the signed scoring engine shared by Veillée and Lumen. It is written, measured and signed in Veillée (`moteurs/draft`, `node release.mjs --publish <this repository>`). The site publishes it and CI checks its signature.
