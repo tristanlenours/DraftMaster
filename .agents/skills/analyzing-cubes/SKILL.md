@@ -5,7 +5,7 @@ description: Deep foundational analysis of Magic cubes to discover archetypes, c
 
 # Foundational Cube Analysis (`analyzing-cubes`)
 
-DraftMaster separates **Cold Foundational Intelligence** (offline, deep structural analysis performed by frontier reasoning models) from **Hot Runtime Execution** (fast, deterministic pick/deck engines and lightweight tactical models like `Jev`, `Gemini Flash`, or `DeepSeek V4.1 Flash`). Downstream draft coaching, *Rate my deck*, and *Pimp my deck* are only as accurate as the secondary matter compiled by this skill.
+DraftMaster owns offline cube knowledge. Veillée and Lumen use it for draft, build and play. Compare the critical window and target turn with interaction, fixing and realistic threats. Document counterexamples and keep base power unchanged unless the owner explicitly requests a change.
 
 ---
 
@@ -61,7 +61,7 @@ Classify cards into strict functional roles and `requiredFamilies` so runtime en
 
 Propagate the foundational cube intelligence into all runtime catalogs and verify non-regression:
 
-1. Compile synergy profiles. For `cedric_cube`, `hugues_pauper`, `nico_candyshop` and `titou_arena_peasant_plus`, edit the curation module in `scripts/archetype-curation/<cube>.mjs`: it is the source of truth for archetypes, families and key/support cards, and the builder regenerates both `archetype-synergy-v1.json` and the `archetypes` of `cube-meta.json` from it.
+1. Compile synergy profiles. For curated cubes, follow the imports in `scripts/build-archetype-synergy-profiles.mjs` to edit the module in `scripts/archetype-curation/`: it is the source of truth for archetypes, families and key/support cards, and the builder regenerates both `archetype-synergy-v1.json` and the `archetypes` of `cube-meta.json` from it.
    ```bash
    node scripts/build-archetype-synergy-profiles.mjs
    ```
@@ -71,7 +71,9 @@ Propagate the foundational cube intelligence into all runtime catalogs and verif
    ```
 3. Verify coach data integrity and test witnesses:
    ```bash
-   npx vitest run tests/unit/cubes/ tests/unit/cards/ tests/unit/deck-lab/ tests/integration/coaching/
+   npm run synergy:profiles:verify
+   npm run coach:data:verify
+   npx vitest run tests/unit/cubes/ tests/unit/cards/
    ```
 
-**Completion criterion**: All 4 commands exit 0 with zero catalog/ranking/profile drift.
+**Completion criterion**: Check for catalog/ranking/profile drift. Distinguish intentional passthrough categories from missing profiles. Compare a working plan and a pool missing an essential family in the Veillée export. Record the observed change and remaining uncertainty.
